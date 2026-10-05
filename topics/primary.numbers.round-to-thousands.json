@@ -1,0 +1,771 @@
+{
+ "id": "primary.numbers.round-to-thousands",
+ "title": "Round multi-digit numbers to the nearest thousand, ten thousand and hundred thousand",
+ "strand": "Numbers & Operations",
+ "grade": "4",
+ "grade_note": "4",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "For a whole number up to 999,999 that is not itself a multiple, name the consecutive multiples of 1,000 (and of 10,000) just below and just above it, mark their halfway point on a number line, and tell which one is nearer, stating that a number exactly halfway rounds up (e.g. 6,482 is between 6,000 and 7,000 and below 6,500, so it is nearer 6,000). Recognize that an exact multiple, including 0, is already a benchmark and rounds to itself. Measured on mixed sets with at least 90% correct (provisional, to calibrate in pilot)."
+  },
+  {
+   "stage": 2,
+   "text": "Round whole numbers from 0 to 999,999 in one step, from the original number, to a requested place: the nearest 10 or 100 (four-digit numbers first, then 5- and 6-digit numbers), the nearest 1,000, the nearest 10,000 and the nearest 100,000. Include numbers below the rounding unit, exact multiples, exact halfway values and rounding up across a 9 (9,962 to the nearest 100 is 10,000; 39,812 to the nearest 1,000 is 40,000; 950,000 to the nearest 100,000 is 1,000,000). Measured on mixed-place sets with at least 19 of 20 correct and no wrong-place errors (provisional, to calibrate in pilot); no calculator."
+  },
+  {
+   "stage": 3,
+   "text": "Compare one-step rounding with a named step-by-step chain (e.g. nearest ten, then hundred, then thousand: 2,465 -> 2,470 -> 2,500 -> 3,000, versus 2,000 in one step). Use the halfway point to explain why the one-step result is correct when the routes disagree and why they agree when they do, make up an example and a non-example for a named chain, and round the original value (not an earlier rounded value) when reporting an amount at a requested precision, writing an 'about' statement with its unit. Measured on 4 of 5 explained cases and 4 of 5 reporting contexts (provisional, to calibrate in pilot)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "4.NBT.A.3",
+   "4.NBT.A.2"
+  ],
+  "teks": [
+   "4.2D"
+  ],
+  "best": [
+   "MA.4.NSO.1.4"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.numbers.number-sense-to-1000000",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "identify-benchmark-multiples",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.round-to-tens-hundreds",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "nearest-thousand-by-midpoint",
+   "kind": "required",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.round-to-tens-hundreds",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "run-chain-rounding",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.round-to-thousands",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "OUTGOING -> primary.numbers.estimation-multiplication-division (target stage and sub-goal to be set in that topic's spec, cf. 39-Q5)",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.round-to-thousands",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "OUTGOING -> primary.numbers.estimation-advanced (target stage and sub-goal to be set in that topic's spec)",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "identify-benchmark-multiples",
+   "stage": 1,
+   "order": 1,
+   "title": "Identify multiples of 1,000 and of 10,000 as rounding benchmarks",
+   "new_element": "A multiple of 1,000 (or 10,000) as a benchmark: a number with zero hundreds, tens and ones (and also zero thousands for 10,000)",
+   "cases": "Four-digit numbers first, then 5- and 6-digit numbers. Include 0, 1,000, 10,000 and 40,000. Contrast them with 40,500, 3,100, 400 and 700. Point out that every multiple of 10,000 is also a multiple of 1,000.",
+   "prior": [
+    {
+     "skill": "Read multi-digit numbers and name the value of each digit up to 6 digits",
+     "topic": "primary.numbers.number-sense-to-1000000",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "10 thousands = 1 ten thousand",
+     "topic": "primary.numbers.number-sense-to-100000",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.factors.rejects-zero-and-larger-round-multiples",
+    "mc.factors.trailing-zero-means-thousand-multiple"
+   ],
+   "standards": [
+    "4.NBT.A.3",
+    "4.2D",
+    "MA.4.NSO.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "bracket-between-thousands",
+   "stage": 1,
+   "order": 2,
+   "title": "Name the consecutive multiples of 1,000 just below and just above a number that is not a multiple",
+   "new_element": "Consecutive bounding benchmarks for a non-multiple: the thousand just below and the thousand just above (an exact multiple is its own benchmark)",
+   "cases": "Start with 4-digit numbers that are not multiples (6,240; 6,382). Then use 5- and 6-digit numbers (64,382; 264,718) and numbers below 1,000 (382 lies between 0 and 1,000). Contrast with exact multiples (6,000; 0): they are not bracketed, because the number is already a benchmark and rounds to itself (practiced again in zero-and-exact-cases). No crossing of a ten thousand yet.",
+   "prior": [
+    {
+     "skill": "identify benchmark multiples",
+     "topic": "subgoal:identify-benchmark-multiples",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read and compare 6-digit numbers",
+     "topic": "primary.numbers.number-sense-to-1000000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.exact-multiple-must-change",
+    "mc.place-value.drops-higher-digits-when-rounding",
+    "mc.decimals.brackets-without-requested-grid"
+   ],
+   "standards": [
+    "4.NBT.A.3",
+    "4.NBT.A.2",
+    "4.2D",
+    "MA.4.NSO.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "next-benchmark-across-nine",
+   "stage": 1,
+   "order": 3,
+   "title": "Name the next thousand or ten thousand across a place-value boundary",
+   "new_element": "The next benchmark across a 9 (99 thousands + 1 thousand = 100 thousands)",
+   "cases": "9,000 -> 10,000; 39,000 -> 40,000; 99,000 -> 100,000; 999,000 -> 1,000,000; 90,000 -> 100,000 (ten thousands). Then bracket numbers that cross: 9,620 (9,000 and 10,000) and 39,812 (39,000 and 40,000).",
+   "prior": [
+    {
+     "skill": "bracket between consecutive thousands",
+     "topic": "subgoal:bracket-between-thousands",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Count forward by 1,000s and 10,000s",
+     "topic": "primary.numbers.number-sense-to-1000000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.restarts-benchmark-unit-count-at-one",
+    "mc.decimals.ten-or-more-in-one-place"
+   ],
+   "standards": [
+    "4.NBT.A.3",
+    "4.NBT.A.2",
+    "4.2D",
+    "MA.4.NSO.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "thousand-midpoint",
+   "stage": 1,
+   "order": 4,
+   "title": "Find the halfway point between two consecutive thousands",
+   "new_element": "The midpoint of a thousand interval is x,500, which is 500 above the lower benchmark",
+   "cases": "First the intervals 1,000-2,000 up to 8,000-9,000, then 64,000-65,000 and 0-1,000. Split the interval into ten hundreds on a number line. The midpoint is 500 above the lower benchmark (6,500; 64,500; 500).",
+   "prior": [
+    {
+     "skill": "bracket between consecutive thousands",
+     "topic": "subgoal:bracket-between-thousands",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "1,000 is ten hundreds, and 500 is half of 1,000",
+     "topic": "primary.numbers.number-sense-to-1000",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.midpoint-adds-five-or-fifty",
+    "mc.place-value.midpoint-halves-upper-endpoint"
+   ],
+   "standards": [
+    "4.NBT.A.3",
+    "4.2D",
+    "MA.4.NSO.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "nearest-thousand-by-midpoint",
+   "stage": 1,
+   "order": 5,
+   "title": "Decide which thousand is nearer by comparing the number with the midpoint",
+   "new_element": "Nearest means 'which side of the midpoint', with round-half-up as the tie convention",
+   "cases": "Clearly below (6,120), clearly above (6,870), near the middle (6,482 vs 6,517), an exact tie (6,500 is equally near both; the US convention rounds up to 7,000), and a number below 1,000 (382 is nearer 0).",
+   "prior": [
+    {
+     "skill": "thousand midpoint",
+     "topic": "subgoal:thousand-midpoint",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Rounding concept from tens and hundreds: two neighboring multiples, a halfway point, round half up",
+     "topic": "primary.numbers.round-to-tens-hundreds",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Compare multi-digit numbers (6,482 < 6,500)",
+     "topic": "primary.numbers.number-sense-to-1000000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.always-rounds-up",
+    "mc.place-value.double-rounding",
+    "mc.place-value.halfway-tie-confusion"
+   ],
+   "standards": [
+    "4.NBT.A.3",
+    "4.2D",
+    "MA.4.NSO.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "ten-thousand-benchmarks",
+   "stage": 1,
+   "order": 6,
+   "title": "Extend the benchmark-and-midpoint model to ten-thousand intervals",
+   "new_element": "Changing the unit: the interval is 10,000 wide and the midpoint is 5,000 above the lower benchmark",
+   "cases": "5-digit numbers between 10,000 and 90,000 (36,200: between 30,000 and 40,000, midpoint 35,000), a 6-digit number (264,718: 260,000 and 270,000), a number below 10,000 (4,200: 0 and 10,000), a crossing (96,000: 90,000 and 100,000), and a tie (35,000).",
+   "prior": [
+    {
+     "skill": "nearest thousand by midpoint",
+     "topic": "subgoal:nearest-thousand-by-midpoint",
+     "level": "understood",
+     "role": "transfer"
+    },
+    {
+     "skill": "next benchmark across a 9",
+     "topic": "subgoal:next-benchmark-across-nine",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "10 thousands = 1 ten thousand",
+     "topic": "primary.numbers.number-sense-to-100000",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.perseverates-on-previous-item",
+    "mc.place-value.midpoint-adds-five-or-fifty"
+   ],
+   "standards": [
+    "4.NBT.A.3",
+    "4.2D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "hundreds-digit-rule",
+   "stage": 2,
+   "order": 7,
+   "title": "Round a 4-digit number to the nearest thousand in one step using the hundreds digit",
+   "new_element": "The hundreds digit carries the midpoint decision: 0-4 stays, 5-9 goes up",
+   "cases": "Numbers from 1,000 to 8,999 with hundreds digit 0, 4, 5 or 9, but no carry past the thousands place: 6,382 -> 6,000; 6,718 -> 7,000; 6,500 -> 7,000; 6,499 -> 6,000; 4,050 -> 4,000. Introduced only after the number-line meaning (nearest-thousand-by-midpoint).",
+   "prior": [
+    {
+     "skill": "nearest thousand by midpoint",
+     "topic": "subgoal:nearest-thousand-by-midpoint",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Compare a single digit with 5 without counting",
+     "topic": "primary.numbers.number-sense-to-10",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Deciding-digit rule for the nearest 100 (same structure one place lower)",
+     "topic": "primary.numbers.round-to-tens-hundreds",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.chooses-unrelated-rounding-decider",
+    "mc.place-value.keeps-lower-digits-after-rounding",
+    "mc.place-value.apparent-bigness-justifies-rounding-up",
+    "mc.place-value.reports-digit-instead-of-value"
+   ],
+   "standards": [
+    "4.NBT.A.3",
+    "4.2D",
+    "MA.4.NSO.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "internal-thousands-place",
+   "stage": 2,
+   "order": 8,
+   "title": "Round 5- and 6-digit numbers to the nearest thousand, keeping the higher digits",
+   "new_element": "When the rounding place is not the leftmost place, the digits above it are kept as a prefix; in these no-carry cases they are copied unchanged (a carry that changes several higher digits comes next, in round-up-across-nine)",
+   "cases": "64,382 -> 64,000; 234,620 -> 235,000. Zeros inside the number: 40,629 -> 41,000; 204,120 -> 204,000; 70,099 -> 70,000. No carry through a 9 yet, so only the thousands digit can change.",
+   "prior": [
+    {
+     "skill": "hundreds-digit rule",
+     "topic": "subgoal:hundreds-digit-rule",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read and write 6-digit numbers with zeros inside them",
+     "topic": "primary.numbers.number-sense-to-1000000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.drops-higher-digits-when-rounding",
+    "mc.place-value.counts-whole-number-places-from-left",
+    "mc.place-value.rounds-to-wrong-place"
+   ],
+   "standards": [
+    "4.NBT.A.3",
+    "4.2D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "round-up-across-nine",
+   "stage": 2,
+   "order": 9,
+   "title": "Round up when the thousands digit is 9 (regroup into the next ten thousand or hundred thousand)",
+   "new_element": "Rounding up adds 1 to the whole prefix of kept digits (39 thousands + 1 = 40 thousands), which can change several higher digits at once",
+   "cases": "9,620 -> 10,000 (within the 0-10,000 range first); 39,812 -> 40,000; 99,500 -> 100,000; 199,700 -> 200,000; 999,500 -> 1,000,000",
+   "prior": [
+    {
+     "skill": "internal thousands place",
+     "topic": "subgoal:internal-thousands-place",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "next benchmark across a 9",
+     "topic": "subgoal:next-benchmark-across-nine",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.restarts-benchmark-unit-count-at-one",
+    "mc.place-value.rounding-refuses-carry-to-higher-place",
+    "mc.decimals.ten-or-more-in-one-place"
+   ],
+   "standards": [
+    "4.NBT.A.3",
+    "4.2D",
+    "MA.4.NSO.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "zero-and-exact-cases",
+   "stage": 2,
+   "order": 10,
+   "title": "Round numbers below 1,000 and exact multiples to the nearest thousand",
+   "new_element": "Results at the boundaries: a number can round to 0, and an exact multiple stays the same",
+   "cases": "382 -> 0; 499 -> 0; 500 -> 1,000; 640 -> 1,000; 6,000 -> 6,000; 24,000 -> 24,000, mixed in with ordinary items",
+   "prior": [
+    {
+     "skill": "hundreds-digit rule",
+     "topic": "subgoal:hundreds-digit-rule",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "identify benchmark multiples",
+     "topic": "subgoal:identify-benchmark-multiples",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.exact-multiple-must-change",
+    "mc.place-value.rounding-requires-occupied-target-place",
+    "mc.place-value.cannot-round-to-zero"
+   ],
+   "standards": [
+    "4.NBT.A.3",
+    "4.2D",
+    "MA.4.NSO.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "round-larger-numbers-to-tens-hundreds",
+   "stage": 2,
+   "order": 11,
+   "title": "Round four-digit (and larger) numbers to the nearest 10 and the nearest 100, keeping the higher digits",
+   "new_element": "The place-general rule applied below the thousands place: keep all higher digits (including the thousands digit) as the prefix and use the next digit to the right as the deciding digit, so a round-up can carry into the next thousand or into 10,000",
+   "cases": "Core range 0-10,000 (B.E.S.T.): 6,748 -> 6,750 (nearest 10) and 6,700 (nearest 100); 6,325 -> 6,300; ties 4,235 -> 4,240 and 3,850 -> 3,900; exact multiples 5,670 (nearest 10) and 8,400 (nearest 100) stay the same; carries 4,996 -> 5,000 (nearest 10), 3,972 -> 4,000 (nearest 100), 9,962 -> 10,000 (nearest 100), 9,995 -> 10,000 (nearest 10). Then a few 5- and 6-digit items for 4.NBT.A.3 'any place' and TEKS 4.2D (64,382 -> 64,400; 239,996 -> 240,000). Each number is also rounded to the nearest 1,000, always from the original (6,748 -> 7,000), never from the nearest-10 or nearest-100 answer.",
+   "prior": [
+    {
+     "skill": "Round numbers to 1,000 to the nearest 10 and 100 (rounding concept, deciding-digit rule, round half up)",
+     "topic": "primary.numbers.round-to-tens-hundreds",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "internal thousands place (keep the higher digits as a prefix)",
+     "topic": "subgoal:internal-thousands-place",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "round up across a 9",
+     "topic": "subgoal:round-up-across-nine",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "zero and exact cases",
+     "topic": "subgoal:zero-and-exact-cases",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.double-rounding",
+    "mc.place-value.chooses-unrelated-rounding-decider",
+    "mc.place-value.drops-higher-digits-when-rounding",
+    "mc.place-value.restarts-benchmark-unit-count-at-one",
+    "mc.decimals.ten-or-more-in-one-place"
+   ],
+   "standards": [
+    "4.NBT.A.3",
+    "4.2D",
+    "MA.4.NSO.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "ten-thousands-digit-rule",
+   "stage": 2,
+   "order": 12,
+   "title": "Round to the nearest ten thousand in one step using the thousands digit",
+   "new_element": "The deciding digit moves one place left (to the thousands digit), and the answer ends in four zeros",
+   "cases": "34,900 -> 30,000; 45,000 -> 50,000; 264,718 -> 260,000; 96,000 -> 100,000; 995,000 -> 1,000,000; 4,200 -> 0; 6,100 -> 10,000",
+   "prior": [
+    {
+     "skill": "ten-thousand benchmarks and midpoint",
+     "topic": "subgoal:ten-thousand-benchmarks",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "internal thousands place",
+     "topic": "subgoal:internal-thousands-place",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "round up across a 9",
+     "topic": "subgoal:round-up-across-nine",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "zero and exact cases",
+     "topic": "subgoal:zero-and-exact-cases",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.double-rounding",
+    "mc.place-value.chooses-unrelated-rounding-decider",
+    "mc.place-value.rounds-with-one-too-few-zero-places"
+   ],
+   "standards": [
+    "4.NBT.A.3",
+    "4.2D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "hundred-thousands-digit-rule",
+   "stage": 2,
+   "order": 13,
+   "title": "Round to the nearest hundred thousand in one step using the ten-thousands digit",
+   "new_element": "Changing the unit to 100,000: benchmarks are multiples of 100,000 (up to 1,000,000), the midpoint is 50,000 above the lower one, so the ten-thousands digit decides and the answer ends in five zeros",
+   "cases": "First on a number line from 200,000 to 300,000 (midpoint 250,000), then in one step: 264,718 -> 300,000; 349,999 -> 300,000; 450,000 -> 500,000 (tie); 700,000 -> 700,000 (exact); 38,000 -> 0; 62,500 -> 100,000; 950,000 -> 1,000,000",
+   "prior": [
+    {
+     "skill": "ten-thousands-digit rule",
+     "topic": "subgoal:ten-thousands-digit-rule",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "ten-thousand benchmarks and midpoint (benchmark-and-midpoint model)",
+     "topic": "subgoal:ten-thousand-benchmarks",
+     "level": "understood",
+     "role": "transfer"
+    },
+    {
+     "skill": "Read 6-digit numbers and name the hundred-thousands and ten-thousands digits",
+     "topic": "primary.numbers.number-sense-to-1000000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.rounding-keeps-digit-count",
+    "mc.place-value.chooses-unrelated-rounding-decider",
+    "mc.place-value.rounds-with-one-too-few-zero-places"
+   ],
+   "standards": [
+    "4.NBT.A.3",
+    "4.2D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "mixed-precision-from-original",
+   "stage": 2,
+   "order": 14,
+   "title": "In mixed practice, pick the requested place and round from the original number",
+   "new_element": "Choose the deciding digit from the requested place, and always apply it to the original number",
+   "cases": "Nearest-10, -100, -1,000, -10,000 and -100,000 items mixed together across 0-999,999, with a B.E.S.T. block of four-digit numbers rounded to the nearest 10, 100 and 1,000. The same number is rounded several ways: 6,748 -> 6,750, 6,700 and 7,000; 24,500 -> 25,000 and 20,000; 34,900 -> 35,000 and 30,000; 264,718 -> 265,000, 260,000 and 300,000.",
+   "prior": [
+    {
+     "skill": "round larger numbers to tens and hundreds",
+     "topic": "subgoal:round-larger-numbers-to-tens-hundreds",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "ten-thousands-digit rule",
+     "topic": "subgoal:ten-thousands-digit-rule",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "hundred-thousands-digit rule",
+     "topic": "subgoal:hundred-thousands-digit-rule",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "round up across a 9",
+     "topic": "subgoal:round-up-across-nine",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "zero and exact cases",
+     "topic": "subgoal:zero-and-exact-cases",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.perseverates-on-previous-item",
+    "mc.place-value.double-rounding"
+   ],
+   "standards": [
+    "4.NBT.A.3",
+    "4.2D",
+    "MA.4.NSO.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "run-chain-rounding",
+   "stage": 3,
+   "order": 15,
+   "title": "Round the same number step by step and in one step, and record both",
+   "new_element": "Chain rounding as a procedure in which each rounded value becomes the input for the next step",
+   "cases": "Every item names its chain. Hundreds -> thousands: disagree for 2,465 (2,500 -> 3,000), 4,499 (4,500 -> 5,000) and 14,489 (14,500 -> 15,000); agree for 2,430, 4,320, 2,710 and 4,449 (4,400 -> 4,000). Tens -> hundreds -> thousands: disagree for 2,465 (2,470 -> 2,500 -> 3,000), 4,499 and 4,449 (4,450 -> 4,500 -> 5,000); agree for 2,430, 4,320, 2,710 and 4,444 (4,440 -> 4,400 -> 4,000).",
+   "prior": [
+    {
+     "skill": "mixed precision from the original number",
+     "topic": "subgoal:mixed-precision-from-original",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Round directly to the nearest 10 and the nearest 100",
+     "topic": "primary.numbers.round-to-tens-hundreds",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.chain-rounding-means-repeating-target-place",
+    "mc.place-value.more-rounding-steps-means-more-accurate"
+   ],
+   "standards": [
+    "4.NBT.A.3",
+    "4.2D",
+    "MA.4.NSO.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "explain-chain-error",
+   "stage": 3,
+   "order": 16,
+   "title": "Use the midpoint to explain why one-step rounding is correct when the two routes disagree",
+   "new_element": "An in-between rounding step can move a number onto or past the final midpoint",
+   "cases": "Disagreement cases. Hundreds -> thousands: the first step moves 2,465 (below the midpoint 2,500) onto 2,500, then on to 3,000; likewise 4,499 -> 4,500 -> 5,000 versus 4,000. Tens -> hundreds -> thousands: the first step gives 2,470 and the second step moves that intermediate value onto 2,500; 4,449 -> 4,450 -> 4,500 -> 5,000 versus 4,000. Agreement contrasts: 4,449 in the hundreds -> thousands chain (4,400 -> 4,000) and 4,444 in both chains (4,440 -> 4,400 -> 4,000): no in-between value reaches 4,500, so every value stays on the same side of the midpoint. The midpoint argument on a number line is the required justification; a distance argument (465 from 2,000 versus 535 from 3,000) is optional and never required.",
+   "prior": [
+    {
+     "skill": "run chain rounding",
+     "topic": "subgoal:run-chain-rounding",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "nearest thousand by midpoint",
+     "topic": "subgoal:nearest-thousand-by-midpoint",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Compare the original and the in-between values with a midpoint",
+     "topic": "primary.numbers.number-sense-to-1000000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.accepts-any-target-place-multiple-as-rounded",
+    "mc.place-value.more-rounding-steps-means-more-accurate"
+   ],
+   "standards": [
+    "4.NBT.A.3",
+    "4.2D",
+    "MA.4.NSO.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "which-numbers-disagree",
+   "stage": 3,
+   "order": 17,
+   "title": "Make up a number where the two routes disagree and one where they agree, and justify each",
+   "new_element": "Constructing an example and a non-example of a number for which chain rounding gives a different answer",
+   "cases": "Core: for a named chain (hundreds -> thousands, or tens -> hundreds -> thousands), the student makes up an example where the routes disagree and a non-example where they agree, and justifies each with the midpoint. Optional enrichment (not required for mastery): describe the complete range of disagreeing numbers in a thousand interval and justify both endpoints: hundreds -> thousands gives x,450-x,499; tens -> hundreds -> thousands gives x,445-x,499.",
+   "prior": [
+    {
+     "skill": "explain the chain-rounding error",
+     "topic": "subgoal:explain-chain-error",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.rounding-routes-disagree-near-midpoint",
+    "mc.reasoning-language.different-rules-differ-everywhere"
+   ],
+   "standards": [
+    "4.NBT.A.3",
+    "4.2D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "transfer-to-ten-thousands",
+   "stage": 3,
+   "order": 18,
+   "title": "Apply the same explanation to rounding thousands, then ten thousands",
+   "new_element": "The same midpoint argument at the ten-thousand scale",
+   "cases": "Thousands -> ten thousands: 24,500 -> 25,000 -> 30,000 versus 20,000; 34,600 -> 35,000 -> 40,000 versus 30,000; 24,200 -> 24,000 -> 20,000, where the routes agree",
+   "prior": [
+    {
+     "skill": "explain the chain-rounding error",
+     "topic": "subgoal:explain-chain-error",
+     "level": "understood",
+     "role": "transfer"
+    },
+    {
+     "skill": "mixed precision from the original number",
+     "topic": "subgoal:mixed-precision-from-original",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "ten-thousand benchmarks and midpoint",
+     "topic": "subgoal:ten-thousand-benchmarks",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.double-rounding",
+    "mc.place-value.rounding-route-pattern-tied-to-place"
+   ],
+   "standards": [
+    "4.NBT.A.3",
+    "4.2D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "report-from-original",
+   "stage": 3,
+   "order": 19,
+   "title": "Round the original value when reporting an amount at a requested precision",
+   "new_element": "Using the original data, not an earlier rounded value, as the input for an approximate report",
+   "cases": "Stadium attendance, city populations, miles on a road trip, car prices in dollars. A draft report has already been rounded ('about 25,000') and a different precision is requested. Include at least one context within 0-10,000 (a school fundraiser raised $6,748; report to the nearest $100 after a draft said 'about $6,750').",
+   "prior": [
+    {
+     "skill": "transfer to ten thousands",
+     "topic": "subgoal:transfer-to-ten-thousands",
+     "level": "understood",
+     "role": "transfer"
+    },
+    {
+     "skill": "mixed precision from the original number",
+     "topic": "subgoal:mixed-precision-from-original",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.double-rounding",
+    "mc.estimation.rounded-value-treated-as-exact"
+   ],
+   "standards": [
+    "4.NBT.A.3",
+    "4.2D",
+    "MA.4.NSO.1.4"
+   ],
+   "scope": "core"
+  }
+ ]
+}

@@ -1,0 +1,761 @@
+{
+ "id": "primary.measurement.money-price-comparison-best-buy",
+ "title": "Money: compare prices and find the best buy",
+ "strand": "Measurement",
+ "grade": "6",
+ "grade_note": "6",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Explain why two prices can be compared only for the same quantity and unit. Compare two offers by scaling one or both to a common quantity in a labeled two-column table (quantity | price; quantities to 24, scale factors 2 to 4, prices to the cent), and interpret the price for 1 unit as the unit price with a correct label ('dollars per item', not 'items per dollar'). Correct on at least 4 of 5 unfamiliar items, one of them a misleading low-sticker case (provisional cutoff, to calibrate in pilot)."
+  },
+  {
+   "stage": 2,
+   "text": "Compute and rank the unit prices of two or three offers in matching units (exact-cent results, including results below $1, ties, and offers given as amount per dollar), stating which way 'better' goes for each rate. For a stated need where only whole packages can be bought, find the fewest packages that meet the need, the total paid for each offer, and choose the offer with the lowest total. At least 9 of 10 untimed two-offer rankings and 4 of 5 package problems correct (provisional cutoffs, to calibrate in pilot)."
+  },
+  {
+   "stage": 3,
+   "text": "Use labeled calculations to justify why the offer with the lower unit price can cost more in total when whole packages must be bought, explain when the two rankings agree, and show how a change in the amount needed can change the choice. Apply this to realistic shelf tags and labels (unit prices to the thousandth of a dollar, tags in cents with a tenth of a cent, labels in different units of one measurement system), then choose and defend a best buy as the lowest total amount paid among purchases that meet the stated need, budget and use-before-spoilage rules, in 3 of 4 scenarios (provisional cutoff, to calibrate in pilot)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "6.RP.A.3.b",
+   "6.RP.A.2",
+   "6.RP.A.3.a",
+   "6.RP.A.3.d",
+   "6.NS.B.3",
+   "4.OA.A.3",
+   "5.NBT.A.3.b",
+   "5.NBT.A.4"
+  ],
+  "teks": [
+   "6.4B",
+   "6.4D",
+   "6.5A",
+   "6.4H",
+   "6.3E",
+   "4.4H",
+   "5.2B"
+  ],
+  "best": [
+   "MA.6.AR.3.2",
+   "MA.6.AR.3.5",
+   "MA.6.NSO.2.1",
+   "MA.6.NSO.2.3",
+   "MA.4.AR.1.1",
+   "MA.5.AR.1.1",
+   "MA.5.NSO.1.4",
+   "MA.5.M.2.1"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.measurement.money-decimals-dollars-cents",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "fair-basis",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.decimal-multiplication-simple",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "scale-by-factor",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.data.read-table-simple",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "scale-by-factor",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.division-facts",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "per-one-unit",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.ratios.compare-ratios",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "scale-by-factor",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.ratios.calculate-price-per-unit",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "rank-by-unit-price",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.round-decimals",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "unit-price-precision",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.calculator-reasoned-use",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "unit-price-precision",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.measurement.convert-weight-lb-oz-kg-g",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "convert-units-first",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.measurement.capacity-units-cups-pints-quarts-gallons-ml",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "convert-units-first",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.ratios.percent-of-quantity",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "promo-effective-price",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "fair-basis",
+   "stage": 1,
+   "order": 1,
+   "title": "Decide whether a sticker price alone can show the better deal (same-quantity requirement)",
+   "new_element": "Requirement that compared prices refer to the same quantity",
+   "cases": "Same quantity with different prices (price decides). Different quantities at the same price (quantity decides). Different quantities and different prices (price alone cannot decide). Same product and quality. Item counts or whole-number ounces from 1 to 24. Prices under $20. Same unit for both offers, no conversions. Include a misleading low-sticker case. No calculator.",
+   "prior": [
+    {
+     "skill": "Read decimal dollar amounts and compare two of them, including equivalent forms such as $2.50 and $2.5",
+     "topic": "primary.measurement.money-decimals-dollars-cents",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.compares-by-one-quantity",
+    "mc.ratio-rate.bulk-always-cheaper"
+   ],
+   "standards": [
+    "6.RP.A.3.b",
+    "6.RP.A.3.a",
+    "6.4B",
+    "MA.6.AR.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "scale-by-factor",
+   "stage": 1,
+   "order": 2,
+   "title": "Scale one offer to the other's quantity (one quantity a multiple of the other) with cent-valued prices, then compare (retrieval check plus extension to cents)",
+   "new_element": "Applying whole-number scaling of a price-quantity pair to prices written to the cent",
+   "cases": "Opens with a 2-item retrieval check of the whole-number scaling already taught in 'Compare ratios' stage 1 (4 for $6 vs 8 for $11). Students who pass go straight to cent prices; students who miss get a short targeted re-teach with the labeled table before continuing. Then cent prices (6 for $2.40 vs 12 for $4.50). Scale factors 2 to 4. Items or ounces. The scaled price is shown in a labeled two-column table (quantity | price), the one required representation; a double number line may illustrate but is not assessed. No calculator.",
+   "prior": [
+    {
+     "skill": "same-quantity requirement",
+     "topic": "subgoal:fair-basis",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Scale one ratio by a whole-number factor to a shared reference quantity and compare (whole numbers)",
+     "topic": "primary.ratios.compare-ratios",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Recall products of two one-digit numbers from memory",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a cent-valued price by a small whole number (3 × $1.25)",
+     "topic": "primary.numbers.decimal-multiplication-simple",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read a labeled two-column table and keep each price paired with its quantity",
+     "topic": "primary.data.read-table-simple",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.compares-deals-by-price-difference",
+    "mc.ratio-rate.assumed-price-increment-for-extra-items"
+   ],
+   "standards": [
+    "6.RP.A.3.a",
+    "6.RP.A.3.b",
+    "6.5A",
+    "6.4B",
+    "MA.6.AR.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "common-multiple-quantity",
+   "stage": 1,
+   "order": 3,
+   "title": "Scale both offers to a common quantity when neither quantity is a multiple of the other (retrieval check in a price context)",
+   "new_element": "A common multiple of the two package quantities as the shared comparison quantity for price offers",
+   "cases": "Short retrieval of 'Compare ratios' scale-both-common-multiple, now with prices: 4 for $6 vs 6 for $8 (compare at 12); 4 yogurts for $3.00 vs 6 for $4.20; 8 oz vs 12 oz (compare at 24 oz). Common multiple found by listing multiples in a two-column table; no LCM procedure required. Students who miss the first two items get targeted re-teach. No calculator.",
+   "prior": [
+    {
+     "skill": "scaling a single offer by a whole-number factor (including cent prices, in a labeled table)",
+     "topic": "subgoal:scale-by-factor",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Scale both ratios to a common reference amount (whole numbers)",
+     "topic": "primary.ratios.compare-ratios",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Recall products of two one-digit numbers from memory",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "List multiples of small numbers (2 to 12)",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a cent-valued price by a small whole number",
+     "topic": "primary.numbers.decimal-multiplication-simple",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.compares-after-scaling-one-offer",
+    "mc.ratio-rate.needs-divisible-terms-to-compare"
+   ],
+   "standards": [
+    "6.RP.A.3.a",
+    "6.RP.A.3.b",
+    "6.5A",
+    "6.4B",
+    "MA.6.AR.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "per-one-unit",
+   "stage": 1,
+   "order": 4,
+   "title": "Interpret price per one unit as the special common quantity of 1",
+   "new_element": "Price per one unit (unit price) as the comparison at a common quantity of 1",
+   "cases": "Exact whole-dollar unit prices from the division-fact set only (divisor and quotient at most 10): 4 notebooks for $12 gives $3 per notebook. Item counts and whole-number weights. The labeled table is scaled down to a quantity of 1. Distinguish 'dollars per item' from 'items per dollar' by label. No calculator.",
+   "prior": [
+    {
+     "skill": "scaling both offers to a common quantity",
+     "topic": "subgoal:common-multiple-quantity",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Find an exact quotient within the division-fact set and read it as the amount in each of b equal groups (a ÷ b)",
+     "topic": "primary.numbers.division-facts",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.unit-rate-division-reversed"
+   ],
+   "standards": [
+    "6.RP.A.2",
+    "6.RP.A.3.b",
+    "6.4D",
+    "MA.6.AR.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "rank-by-unit-price",
+   "stage": 2,
+   "order": 5,
+   "title": "Compute and rank unit prices of two or three offers, including ties",
+   "new_element": "Ranking offers by unit price (lower dollars per unit = cheaper rate)",
+   "cases": "Exact-cent unit prices, including results below $1. Matched units. Include equal rates, a larger package with a higher rate, and a higher sticker price with a lower rate (6 for $3, 10 for $5, 12 for $6.60). No calculator (divisions come out to whole cents).",
+   "prior": [
+    {
+     "skill": "Compute a unit price as price ÷ quantity with a correct label",
+     "topic": "primary.ratios.calculate-price-per-unit",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Compare money amounts in decimal notation",
+     "topic": "primary.measurement.money-decimals-dollars-cents",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "meaning of price per one unit",
+     "topic": "subgoal:per-one-unit",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.equal-deals-need-winner",
+    "mc.ratio-rate.bulk-always-cheaper"
+   ],
+   "standards": [
+    "6.RP.A.3.b",
+    "6.NS.B.3",
+    "6.4B",
+    "6.4D",
+    "6.3E",
+    "MA.6.AR.3.2",
+    "MA.6.AR.3.5",
+    "MA.6.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "rate-direction",
+   "stage": 2,
+   "order": 6,
+   "title": "Compare offers given as dollars per unit vs units per dollar, and decide which way 'better' goes",
+   "new_element": "Direction of 'better' for the reciprocal rate (amount per dollar: higher is better)",
+   "cases": "First, both rates are supplied for each offer, and the student compares like with like and states the direction. Next, mixed-direction offers whose conversions are exact ($0.20 per oz = 5 oz per dollar; $0.25 per item = 4 items per dollar). The student converts one offer to the other orientation, then judges. A verbal justification of the direction is required throughout. No calculator.",
+   "prior": [
+    {
+     "skill": "ranking offers by unit price",
+     "topic": "subgoal:rank-by-unit-price",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Calculate amount per dollar from unit price (and back) for exact cases",
+     "topic": "primary.ratios.unit-price-amount-per-dollar",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.judges-rate-by-number-size"
+   ],
+   "standards": [
+    "6.RP.A.2",
+    "6.RP.A.3.b",
+    "6.4B",
+    "MA.6.AR.3.2",
+    "MA.6.AR.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "whole-packages-needed",
+   "stage": 2,
+   "order": 7,
+   "title": "Find the minimum number of whole packages that meets a stated need (round the quotient up)",
+   "new_element": "Whole-package sufficiency constraint: a nonzero remainder means one more package",
+   "cases": "One package size per offer. Package contents from 2 to 9 items or ounces (one-digit divisors); a package of 10 appears only when the need is at most 10, so one package suffices. Needs from 1 to 40, with at most 9 packages, so every count and check is a one-digit product. Include a need below one package, exact multiples, and non-multiples (13 napkins in packs of 6 gives 3 packs). Find the quotient and remainder by division, or locate the two neighboring multiples (6 × 2 = 12 < 13 ≤ 18 = 6 × 3). Each answer includes a sufficiency check. No ceiling-function notation. No calculator.",
+   "prior": [
+    {
+     "skill": "Find a whole-number quotient and remainder with a one-digit divisor and interpret the remainder in context (4.NBT.B.6, 4.OA.A.3)",
+     "topic": "primary.numbers.partial-quotients-division",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Recall one-digit products from memory to locate neighboring multiples and check that the packages cover the need",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.fractional-answer-for-whole-items",
+    "mc.mul-div.drops-remainder"
+   ],
+   "standards": [
+    "4.OA.A.3",
+    "6.RP.A.3.b",
+    "4.4H",
+    "MA.4.AR.1.1",
+    "MA.5.AR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "lowest-sufficient-total",
+   "stage": 2,
+   "order": 8,
+   "title": "Compute the total paid for each sufficient purchase and choose the lowest total",
+   "new_element": "Minimizing the payable total among purchases that meet the need",
+   "cases": "Two offers, each bought repeatedly in one package size (all from A or all from B). Package sizes and needs as in whole-packages-needed. At most 9 packages per option, so each total is a one-digit multiple of a package price. Totals under $50. Include ties, and a case where the lower-unit-price offer costs more in total. No mixing of package sizes, no tax, no coupons. No calculator.",
+   "prior": [
+    {
+     "skill": "minimum whole packages for a need",
+     "topic": "subgoal:whole-packages-needed",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a package price by a whole number of packages",
+     "topic": "primary.numbers.decimal-multiplication-simple",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Compare money totals",
+     "topic": "primary.measurement.money-decimals-dollars-cents",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.ignores-package-constraints",
+    "mc.ratio-rate.rate-alone-decides-total"
+   ],
+   "standards": [
+    "6.RP.A.3.b",
+    "6.NS.B.3",
+    "6.4B",
+    "MA.6.NSO.2.3",
+    "MA.5.M.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "counterexample-rate-vs-total",
+   "stage": 3,
+   "order": 9,
+   "title": "Refute 'a lower unit price always means lower spending' with a numerical counterexample",
+   "new_element": "Counterexample-based justification of the difference between a rate and the amount paid",
+   "cases": "Package cases already mastered (exact-cent prices, matched units), with the same product and quality. The argument must show both unit-price calculations and the sufficient-purchase totals. No calculator.",
+   "prior": [
+    {
+     "skill": "ranking offers by unit price",
+     "topic": "subgoal:rank-by-unit-price",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "lowest sufficient total",
+     "topic": "subgoal:lowest-sufficient-total",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.rate-alone-decides-total"
+   ],
+   "standards": [
+    "6.RP.A.3.b",
+    "6.4B",
+    "MA.6.AR.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "when-rankings-agree",
+   "stage": 3,
+   "order": 10,
+   "title": "Explain when a lower unit price does guarantee a lower total",
+   "new_element": "Conditions under which unit-price and total-spend rankings agree (equal purchasable quantity)",
+   "cases": "The exact required amount can be bought at fixed rates, with the same product and no extra charges (bulk or by-weight goods). Contrast with whole-package purchases. Words, tables or numerical examples. No calculator.",
+   "prior": [
+    {
+     "skill": "Scale a unit price to a required quantity (unit price × quantity)",
+     "topic": "primary.ratios.calculate-price-per-unit",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "rate-vs-total counterexample",
+     "topic": "subgoal:counterexample-rate-vs-total",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.unit-price-never-predicts-cost"
+   ],
+   "standards": [
+    "6.RP.A.3.b",
+    "6.4B",
+    "MA.6.AR.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "need-changes-choice",
+   "stage": 3,
+   "order": 11,
+   "title": "Show how a change in the amount needed can change the lowest-total choice",
+   "new_element": "Dependence of the purchase decision on the amount needed",
+   "cases": "Package prices and sizes held fixed while only the need varies. Two specified needs, not a search over all quantities. Package and need ranges as in whole-packages-needed. Include one pair where the winner stays the same. No calculator.",
+   "prior": [
+    {
+     "skill": "lowest sufficient total",
+     "topic": "subgoal:lowest-sufficient-total",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "rate-vs-total counterexample",
+     "topic": "subgoal:counterexample-rate-vs-total",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.one-offer-best-for-every-quantity"
+   ],
+   "standards": [
+    "6.RP.A.3.b",
+    "6.4B",
+    "MA.6.AR.3.5",
+    "MA.6.NSO.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "unit-price-precision",
+   "stage": 3,
+   "order": 12,
+   "title": "Keep enough precision to separate unit prices that do not come out to whole cents",
+   "new_element": "Choosing a precision for unit prices that still separates the offers (a rate is not a payable amount)",
+   "cases": "All rates written in dollars here. Opens with a 2-item entry probe on rounding to the thousandth (the next-digit rule from 'Round decimals', applied one place further); students who miss it get a short targeted practice set before the main items. $3.49 / 16 oz ≈ $0.218 per oz vs $3.29 / 15 oz ≈ $0.219. Terminating thousandths ($3.24 / 8 oz = $0.405 vs $4.06 / 10 oz = $0.406). Ties that separate only in the thousandths place. Items marked 'calculator' for the division; the comparison and rounding decisions are the student's. Distinguish a comparison rate from a payable checkout amount.",
+   "prior": [
+    {
+     "skill": "ranking offers by unit price",
+     "topic": "subgoal:rank-by-unit-price",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Round a decimal with the next-digit rule (to the hundredth; extended to the thousandth with an entry probe)",
+     "topic": "primary.numbers.round-decimals",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Compare decimals to thousandths (taught in the thousandths bridge at the start of 'Round decimals')",
+     "topic": "primary.numbers.round-decimals",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Use a calculator for a division and read the display as a decimal in context",
+     "topic": "primary.numbers.calculator-reasoned-use",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.more-fractional-positions-means-greater",
+    "mc.estimation.equal-after-rounding-means-equal"
+   ],
+   "standards": [
+    "6.NS.B.3",
+    "5.NBT.A.3.b",
+    "5.NBT.A.4",
+    "6.RP.A.3.b",
+    "6.3E",
+    "5.2B",
+    "MA.6.NSO.2.1",
+    "MA.5.NSO.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "rate-in-cents",
+   "stage": 3,
+   "order": 13,
+   "title": "Read a unit price written in cents with a tenth of a cent and convert it to dollars to compare",
+   "new_element": "Fractional-cent notation for rates (tenths of a cent ↔ thousandths of a dollar)",
+   "cases": "Shelf-tag formats, explicitly taught: 21.8¢ per oz = $0.218 per oz, and 13¢ = $0.13. Compare a cents tag with a dollars tag for the same unit. Whole-cent and tenth-of-a-cent tags both occur, as authentic cases rather than a universal US format (NIST SP 1181 allows either). Same unit of measure on both tags. No calculator.",
+   "prior": [
+    {
+     "skill": "Convert between cents and dollars (35¢ = $0.35)",
+     "topic": "primary.measurement.money-decimals-dollars-cents",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Place value of tenths, hundredths and thousandths",
+     "topic": "primary.numbers.round-decimals",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "precise unit-price comparison in dollars",
+     "topic": "subgoal:unit-price-precision",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.money.reads-cents-as-dollars",
+    "mc.reasoning-language.compares-unlike-units-or-things"
+   ],
+   "standards": [
+    "6.RP.A.3.b",
+    "5.NBT.A.3.b",
+    "6.4B",
+    "5.2B",
+    "MA.6.AR.3.5",
+    "MA.5.NSO.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "convert-units-first",
+   "stage": 3,
+   "order": 14,
+   "title": "Convert to a common unit before comparing offers labeled in different units of the same system",
+   "new_element": "Normalizing the measurement unit before computing and comparing unit prices",
+   "cases": "Weight first: $/lb vs a pack in oz (16 oz = 1 lb), and 1 lb 8 oz vs 20 oz. Then capacity: 1 gal vs 64 fl oz, with the needed equivalences (128 fl oz = 1 gal, 32 fl oz = 1 qt) printed on the item. Metric (kg vs g) as a second case. Never compare oz with fl oz. Cross-system conversion is out of core scope (Grade 7: MA.7.AR.3.3, TEKS 7.4E) and is an optional extension with the factor given. Items marked 'calculator' only where a non-terminating unit price must be compared.",
+   "prior": [
+    {
+     "skill": "ranking offers by unit price",
+     "topic": "subgoal:rank-by-unit-price",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Convert pounds and ounces (and kg and g) within one system",
+     "topic": "primary.measurement.convert-weight-lb-oz-kg-g",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Customary capacity units and their size relations (gallon, quart; fluid-ounce equivalences are printed on the item)",
+     "topic": "primary.measurement.capacity-units-cups-pints-quarts-gallons-ml",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.compares-unlike-units-or-things"
+   ],
+   "standards": [
+    "6.RP.A.3.d",
+    "6.RP.A.3.b",
+    "6.4H",
+    "MA.6.AR.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "defend-best-buy",
+   "stage": 3,
+   "order": 15,
+   "title": "Choose and defend the best buy under stated constraints: the lowest total paid among purchases that meet the need, budget and use-before-spoilage rules",
+   "new_element": "Applying stated purchase constraints (budget, use-before-spoilage) to decide which purchases count before minimizing the total paid",
+   "cases": "Every item states the need, any budget ceiling, and whether leftovers are thrown away (perishable, used-by date) or kept. Default: leftovers have no value. Cases: (a) unit price and lowest total agree; (b) they conflict because the lower-rate package leaves a leftover that is thrown away; (c) a budget ceiling or a spoilage limit rules out an option before totals are compared. Quantities are given in one unit (for milk, in fluid ounces), so no conversion is needed. Sales tax is excluded, or given as the same rate for both options. Items marked 'calculator' where unit prices are non-terminating. Weighing waste against spending under some other rule (for example cost per unit actually used) is an optional extension with that rule stated, not part of this sub-goal.",
+   "prior": [
+    {
+     "skill": "lowest sufficient total",
+     "topic": "subgoal:lowest-sufficient-total",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "precise unit-price comparison",
+     "topic": "subgoal:unit-price-precision",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "conditions where rankings agree",
+     "topic": "subgoal:when-rankings-agree",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.rate-alone-decides-total",
+    "mc.ratio-rate.cheapest-package-despite-shortfall"
+   ],
+   "standards": [
+    "6.RP.A.3.b",
+    "6.4B",
+    "MA.6.AR.3.5",
+    "MA.6.NSO.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "promo-effective-price",
+   "stage": 3,
+   "order": 16,
+   "title": "Extension: find the effective price under a stated store promotion and compare it with the shelf offer",
+   "new_element": "Effective price per unit and total paid under a stated promotion rule (multi-buy, BOGO, fixed-dollar coupon, club price, percent off)",
+   "cases": "Optional, built later, never required by core. The item states eligibility, minimum purchase and package rules. '2 for $5', BOGO, fixed-dollar coupons and club prices use existing arithmetic and whole-package reasoning. Percent-off cases only for students who have completed percent of a quantity. Sales tax, if shown, is the same rate for all options or given as a local rate (tax-included register totals are a further optional item).",
+   "prior": [
+    {
+     "skill": "lowest sufficient total",
+     "topic": "subgoal:lowest-sufficient-total",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Find a percent of a quantity (percent-off cases only)",
+     "topic": "primary.ratios.percent-of-quantity",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.promotion-value-ignores-needed-quantity",
+    "mc.percent.adds-or-subtracts-percent-numeral"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "6.RP.A.3.b"
+   ],
+   "scope": "extension"
+  }
+ ]
+}

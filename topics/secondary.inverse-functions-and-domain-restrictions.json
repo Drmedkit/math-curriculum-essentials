@@ -1,0 +1,825 @@
+{
+ "id": "secondary.inverse-functions-and-domain-restrictions",
+ "title": "Inverse functions and domain restrictions",
+ "strand": "Functions & Trigonometry",
+ "grade": "HS",
+ "grade_note": "HS Algebra 2 (core: F-BF.B.4.a solving f(x)=c and writing simple inverses, A-CED.A.4 within inverse work); secondary tag Integrated Math III. Verifying, reading, graphing and restricting inverses (CCSSM (+) F-BF.B.4.b-d) are built now as state-scope content because TEKS 2A.2B-D and P.2E and B.E.S.T. MA.912.F.3.6-3.9 require them; they may be taught in Algebra 2 or Precalculus and never gate core paths.",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Recover an input from an output by reversing a mapping's pairs and undoing a rule's steps in reverse order; decide from a table, mapping, graph or equation whether the reversal is a function (one-to-one) or only an inverse relation, by exhibiting f(a)=f(b) with a ≠ b or showing each output has exactly one input; use f⁻¹ notation and explain why f⁻¹(x) is not 1/f(x). State scope: classify a relation between finite sets as injective, surjective or bijective."
+  },
+  {
+   "stage": 2,
+   "text": "Solve f(x)=c, solve y=f(x) for x with the output kept as a letter, and write f⁻¹(x) for one-to-one linear, cubic and simple fractional-linear functions, stating every excluded value; at least 90% correct on linear inverses. State scope: read inverse values and the swapped domain and range from a table or graph, sketch f⁻¹ as the reflection in y=x, use sqrt(x²)=|x|, and restrict a quadratic to a branch to write its inverse."
+  },
+  {
+   "stage": 3,
+   "text": "In a context, interpret an inverse as recovering the input quantity from an output, with swapped units and a domain set by the context (discrete or continuous), e.g. number of flyers from cost or °F to °C. State scope: verify by composition that f(g(x))=x on the domain of g and g(f(x))=x on the domain of f, and justify why and how a non-one-to-one function is restricted before inverting. Optional extension: (f∘g)⁻¹ = g⁻¹∘f⁻¹."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSF-BF.B.4.a",
+   "HSF-BF.B.4.b",
+   "HSF-BF.B.4.c",
+   "HSF-BF.B.4.d",
+   "HSA-CED.A.4",
+   "HSF-IF.B.5"
+  ],
+  "teks": [
+   "A.2A",
+   "A.12E",
+   "2A.2B",
+   "2A.2C",
+   "2A.2D",
+   "P.2E"
+  ],
+  "best": [
+   "MA.912.F.3.6",
+   "MA.912.F.3.7",
+   "MA.912.F.3.8",
+   "MA.912.F.3.9",
+   "MA.912.LT.5.2",
+   "MA.912.AR.1.2"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t7-10-function-operations-and-composition",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "inverse-notation",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t7-10-function-operations-and-composition",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "verify-inverses",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-30-solving-linear-equations",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "solve-for-input",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-28-square-roots-and-cube-roots",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "inverse-cubic",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-28-square-roots-and-cube-roots",
+   "from_stage": 3,
+   "to_stage": 2,
+   "to_subgoal": "principal-root-abs",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "restrict-branch",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-02-reasoning-with-units-and-quantities",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "context-inverse",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-27-integer-exponents-and-scientific-notation",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "inverse-notation",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "inverse-reverse-pairs",
+   "stage": 1,
+   "order": 1,
+   "title": "Reverse a mapping's input-output pairs and undo a two-step rule in reverse order to recover an input (in words and arrows)",
+   "new_element": "Inverse as the reversed input-output mapping that undoes a rule",
+   "cases": "Finite one-to-one mappings and tables with the arrows reversed. A many-to-one mapping whose reversal is named an inverse relation (not a function). A two-step rule ('multiply by 2, then add 1') undone step by step to get back to the starting input. No f⁻¹ notation yet.",
+   "prior": [
+    {
+     "skill": "Undoing operations in reverse order when solving equations",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Input-output pairs of a mapping",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.inverse-as-negation-or-axis-reflection",
+    "mc.linear-equations.undoes-in-wrong-order"
+   ],
+   "standards": [
+    "HSF-BF.B.4.a",
+    "MA.912.F.3.6",
+    "MA.912.LT.5.2",
+    "P.2E"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "one-to-one-test",
+   "stage": 1,
+   "order": 2,
+   "title": "Decide whether a function has an inverse function (is one-to-one) from a table, a mapping, a graph or an equation",
+   "new_element": "One-to-one criterion for having an inverse function",
+   "cases": "Tables with a repeated output, a constant function, a parabola, a cubic, an absolute value graph; horizontal-line test contrasted with the vertical-line test. Equation-only cases f(x)=x²+1, (x-2)², |x+1|, x³-4, 2x-5 and 2^x, decided in one of two ways: exhibit two inputs with the same output (f(a)=f(b) with a ≠ b, e.g. f(1)=f(3) for (x-2)²), or show that solving y=f(x) for x gives exactly one x for each y in the range (2x-5 here; x³-4 from a table and graph here, with the algebraic one-x argument completed in inverse-cubic; 2^x from its always-increasing table and graph).",
+   "prior": [
+    {
+     "skill": "Reverse input-output pairs; inverse relation",
+     "topic": "subgoal:inverse-reverse-pairs",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Definition of a function (each input has exactly one output)",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Solve a two-step linear equation (for the 2x-5 case)",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.function-means-one-to-one",
+    "mc.functions-concept.invertibility-test-wrong",
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "HSF-BF.B.4.a",
+    "HSF-BF.B.4.d",
+    "MA.912.F.3.6",
+    "2A.2C",
+    "P.2E"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "inverse-notation",
+   "stage": 1,
+   "order": 3,
+   "title": "Use f⁻¹ for the inverse of a one-to-one function and distinguish f⁻¹(x) from 1/f(x) and -f(x)",
+   "new_element": "Meaning of the notation f⁻¹",
+   "cases": "Linear examples only; say 'f inverse' aloud. Read f⁻¹(b) from small one-to-one tables. Contrast the triples x/2, 1/(2x) and -2x. Name the clash explicitly: for numbers x⁻¹ = 1/x, but for functions f⁻¹ means the inverse function, not 1/f. Avoid inverse trig notation here.",
+   "prior": [
+    {
+     "skill": "One-to-one test (f⁻¹ is introduced only for functions whose reversal is a function)",
+     "topic": "subgoal:one-to-one-test",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Reverse input-output pairs",
+     "topic": "subgoal:inverse-reverse-pairs",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Function notation f(a) (cross-topic, core; prior component with entry probe)",
+     "topic": "secondary-t7-10-function-operations-and-composition",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Reciprocal versus additive opposite",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Negative exponent x⁻¹ = 1/x (non-blocking recommendation)",
+     "topic": "secondary-t5-27-integer-exponents-and-scientific-notation",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.inverse-as-reciprocal"
+   ],
+   "standards": [
+    "HSF-BF.B.4.a",
+    "2A.2B",
+    "MA.912.F.3.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "relation-bijective",
+   "stage": 1,
+   "order": 4,
+   "title": "For a relation from a finite set A to a set B, decide whether it is a function, one-to-one and onto B, and classify it as injective, surjective or bijective",
+   "new_element": "Codomain, onto (range equals codomain) and bijective",
+   "cases": "Mapping diagrams and ordered-pair lists between small finite sets: a relation that is not a function; a one-to-one function that is not onto (B has an unused element); an onto function that is not one-to-one; a bijection. Explain that the inverse relation always exists, but is a function from B to A exactly when the original is a bijection.",
+   "prior": [
+    {
+     "skill": "One-to-one test",
+     "topic": "subgoal:one-to-one-test",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Reverse input-output pairs; inverse relation",
+     "topic": "subgoal:inverse-reverse-pairs",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Domain and range as input and output sets (cross-topic, core)",
+     "topic": "secondary-t7-10-function-operations-and-composition",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Definition of a function",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.range-equals-codomain"
+   ],
+   "standards": [
+    "MA.912.LT.5.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "solve-for-input",
+   "stage": 2,
+   "order": 5,
+   "title": "Solve f(x)=c to find the input that gives a stated output",
+   "new_element": "Solving f(x)=c as finding the input for a given output (core F-BF.4a)",
+   "cases": "Linear f with integer and simple fractional coefficients and a numeric c; check by evaluating f at the answer; contrast with evaluating f(c).",
+   "prior": [
+    {
+     "skill": "Solve linear equations, including parentheses",
+     "topic": "secondary-t5-30-solving-linear-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Function notation (cross-topic, core)",
+     "topic": "secondary-t7-10-function-operations-and-composition",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Undoing to recover an input",
+     "topic": "subgoal:inverse-reverse-pairs",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.evaluates-instead-of-solving"
+   ],
+   "standards": [
+    "HSF-BF.B.4.a",
+    "MA.912.F.3.9"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "solve-for-x-literal",
+   "stage": 2,
+   "order": 6,
+   "title": "Solve y=f(x) for x with the output kept as a letter (literal rearrangement)",
+   "new_element": "Treating the output y as a known letter while isolating x (A-CED.A.4)",
+   "cases": "y=3x-6, y=(x+4)/2, y=-2x+5, then a formula such as F=1.8C+32 solved for C; compare each step with the same equation for a numeric y.",
+   "prior": [
+    {
+     "skill": "Solve f(x)=c for numeric c",
+     "topic": "subgoal:solve-for-input",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solve linear equations, including parentheses",
+     "topic": "secondary-t5-30-solving-linear-equations",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.expressions.combines-unlike-terms",
+    "mc.functions-concept.swaps-x-y-without-solving"
+   ],
+   "standards": [
+    "HSA-CED.A.4",
+    "A.12E",
+    "MA.912.AR.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "inverse-affine-algebraic",
+   "stage": 2,
+   "order": 7,
+   "title": "Write the inverse of a linear function: solve y=f(x) for x, then rename to write f⁻¹(x)",
+   "new_element": "Renaming the solved rule as the inverse function f⁻¹(x)",
+   "cases": "f(x)=ax+b with a≠0: positive, negative and simple fractional coefficients; check with a table value.",
+   "prior": [
+    {
+     "skill": "Literal rearrangement of y=f(x)",
+     "topic": "subgoal:solve-for-x-literal",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "f⁻¹ notation",
+     "topic": "subgoal:inverse-notation",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Inverse as undoing in reverse order",
+     "topic": "subgoal:inverse-reverse-pairs",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.inverse-as-negation-or-axis-reflection",
+    "mc.functions-concept.swaps-x-y-without-solving",
+    "mc.linear-equations.undoes-in-wrong-order"
+   ],
+   "standards": [
+    "HSF-BF.B.4.a",
+    "2A.2B",
+    "MA.912.F.3.7",
+    "P.2E"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "inverse-cubic",
+   "stage": 2,
+   "order": 8,
+   "title": "Extend algebraic inversion to one-to-one cubic functions",
+   "new_element": "Undoing a cube with a cube root inside an inverse",
+   "cases": "x³, 2x³, x³-4, 2x³+1, a(x-h)³+k with small integers; show that solving y=f(x) for x gives exactly one x for every real y (completing the one-to-one argument for x³-4).",
+   "prior": [
+    {
+     "skill": "Linear inversion procedure",
+     "topic": "subgoal:inverse-affine-algebraic",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Cube roots as undoing cubing",
+     "topic": "secondary-t5-28-square-roots-and-cube-roots",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.plus-minus-on-odd-roots",
+    "mc.linear-equations.undoes-in-wrong-order"
+   ],
+   "standards": [
+    "HSF-BF.B.4.a",
+    "2A.2B",
+    "MA.912.F.3.6",
+    "MA.912.F.3.7",
+    "P.2E"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "isolate-by-factoring",
+   "stage": 2,
+   "order": 9,
+   "title": "Isolate an unknown that appears in two terms: collect its terms, factor it out and divide, stating when the divisor is nonzero",
+   "new_element": "Factoring out the unknown and dividing under a nonzero condition",
+   "cases": "xy - x = y + 1, ax + b = cx + d solved for x with letters, 2x + xy = 5; state the condition (y ≠ 1, a ≠ c, y ≠ -2).",
+   "prior": [
+    {
+     "skill": "Literal rearrangement",
+     "topic": "subgoal:solve-for-x-literal",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Factor out a common factor (distributive property in reverse)",
+     "topic": "secondary-t5-18-expressions-expand-and-factor",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Division by zero is undefined",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.self-referential-quotient-counts-as-isolation",
+    "mc.linear-equations.omits-nonzero-divisor-condition"
+   ],
+   "standards": [
+    "HSA-CED.A.4",
+    "A.12E",
+    "MA.912.AR.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "inverse-rational",
+   "stage": 2,
+   "order": 10,
+   "title": "Find the inverse of a simple fractional-linear function: clear the denominator under its exclusion, then collect and factor out x",
+   "new_element": "Clearing a variable denominator, under its exclusion, to start an inversion",
+   "cases": "(x+1)/(x-1), (2x-3)/(x+4) with ad-bc≠0; state the exclusions of f and of f⁻¹. Exclusions come from division by zero, not from Topic A.",
+   "prior": [
+    {
+     "skill": "Collect, factor out and divide under a condition",
+     "topic": "subgoal:isolate-by-factoring",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Linear inversion procedure",
+     "topic": "subgoal:inverse-affine-algebraic",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Division by zero is undefined (denominator exclusions)",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.inverse-as-reciprocal",
+    "mc.linear-equations.omits-nonzero-divisor-condition"
+   ],
+   "standards": [
+    "HSF-BF.B.4.a",
+    "2A.2B",
+    "MA.912.F.3.7",
+    "P.2E",
+    "A.12E"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "inverse-domain-range-swap",
+   "stage": 2,
+   "order": 11,
+   "title": "Read inverse values from an invertible table or graph and state the inverse's domain and range (swapped from f)",
+   "new_element": "Exchange of domain and range between f and f⁻¹",
+   "cases": "Finite one-to-one tables, then simple monotone graphs with exact points.",
+   "prior": [
+    {
+     "skill": "f⁻¹ notation and lookups",
+     "topic": "subgoal:inverse-notation",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "One-to-one test",
+     "topic": "subgoal:one-to-one-test",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Domain and range as input and output sets (cross-topic, core)",
+     "topic": "secondary-t7-10-function-operations-and-composition",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read values from tables and graphs",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.evaluates-instead-of-solving",
+    "mc.functions-concept.inverse-domain-not-swapped"
+   ],
+   "standards": [
+    "HSF-BF.B.4.c",
+    "2A.2B",
+    "2A.2C",
+    "MA.912.F.3.7",
+    "P.2E"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "inverse-graph-reflection",
+   "stage": 2,
+   "order": 12,
+   "title": "Graph f⁻¹ as the reflection of f across y=x by swapping the coordinates of points",
+   "new_element": "Reflection across y=x as the graph of the inverse",
+   "cases": "Point-plotted functions, then linear, then x³ and 2^x.",
+   "prior": [
+    {
+     "skill": "Domain/range swap and inverse lookup",
+     "topic": "subgoal:inverse-domain-range-swap",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Plot points in all four quadrants",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.inverse-as-negation-or-axis-reflection",
+    "mc.functions-concept.inverse-relabels-axes-only"
+   ],
+   "standards": [
+    "HSF-BF.B.4.c",
+    "2A.2B",
+    "MA.912.F.3.7",
+    "P.2E"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "principal-root-abs",
+   "stage": 2,
+   "order": 13,
+   "title": "Use the principal square root: sqrt(x²)=|x|, so sqrt undoes squaring only for nonnegative inputs",
+   "new_element": "sqrt(x²)=|x| (the principal root is never negative)",
+   "cases": "Numeric checks sqrt((-3)²)=3 and sqrt(5²)=5; contrast solving x²=9 (two solutions) with sqrt(9) (one value); then x on x≥0 vs x≤0.",
+   "prior": [
+    {
+     "skill": "Principal square root vs the two solutions of a square equation",
+     "topic": "secondary-t5-28-square-roots-and-cube-roots",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Absolute value as distance from 0",
+     "topic": "secondary-t5-07-negative-numbers-and-the-number-line",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.sqrt-of-x-squared-as-x",
+    "mc.exponents-roots.principal-root-as-plus-minus"
+   ],
+   "standards": [
+    "HSF-BF.B.4.d",
+    "2A.2C",
+    "MA.912.F.3.8"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "restrict-branch",
+   "stage": 2,
+   "order": 14,
+   "title": "Restrict a quadratic to a one-to-one branch and write the matching inverse with its domain and range",
+   "new_element": "Choosing a domain restriction that makes a function invertible",
+   "cases": "x² on x≥0 (sqrt) and on x≤0 (-sqrt), then (x-3)²+1 on either side of the vertex, then |x|.",
+   "prior": [
+    {
+     "skill": "One-to-one test",
+     "topic": "subgoal:one-to-one-test",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Linear inversion procedure",
+     "topic": "subgoal:inverse-affine-algebraic",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "sqrt(x²)=|x|",
+     "topic": "subgoal:principal-root-abs",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Vertex and symmetry of a quadratic graph",
+     "topic": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Domain/range swap",
+     "topic": "subgoal:inverse-domain-range-swap",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.retains-both-root-branches-as-an-inverse-function",
+    "mc.functions-concept.wrong-branch-sign"
+   ],
+   "standards": [
+    "HSF-BF.B.4.d",
+    "2A.2C",
+    "MA.912.F.3.8",
+    "P.2E",
+    "MA.912.AR.1.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "context-inverse",
+   "stage": 3,
+   "order": 15,
+   "title": "Interpret an inverse in context as recovering the input quantity from an output, with swapped units and a domain set by the context",
+   "new_element": "Contextual meaning of an inverse (input recovered, units swapped, domain from context)",
+   "cases": "Discrete: a print shop's cost C(n)=0.25n+3 dollars for n ∈ {0,1,...,400} flyers; C⁻¹(c)=4(c-3) has the discrete domain {3+0.25n : n ∈ {0,1,...,400}} (that is $3.00, $3.25, ..., $103.00) and range {0,1,...,400}, not the interval from $3 to $103. Continuous: °F <-> °C with F(C)=1.8C+32 for -40 ≤ C ≤ 100, whose inverse has domain -40 ≤ F ≤ 212; distance at constant speed d(t)=55t miles for 0 ≤ t ≤ 4 hours, inverse t(d)=d/55 for 0 ≤ d ≤ 220.",
+   "prior": [
+    {
+     "skill": "Linear inversion",
+     "topic": "subgoal:inverse-affine-algebraic",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Domain and range as input and output sets, discrete vs continuous (cross-topic, core)",
+     "topic": "secondary-t7-10-function-operations-and-composition",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Quantities and units",
+     "topic": "secondary-t6-02-reasoning-with-units-and-quantities",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.inverse-domain-not-swapped",
+    "mc.functions-concept.inverse-output-units",
+    "mc.functions-concept.discrete-quantity-allows-fractions"
+   ],
+   "standards": [
+    "HSF-BF.B.4.a",
+    "HSF-IF.B.5",
+    "MA.912.F.3.9",
+    "A.2A",
+    "P.2E"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "verify-inverses",
+   "stage": 3,
+   "order": 16,
+   "title": "Verify by composition that two functions are inverses: f(g(x))=x on the domain of g and g(f(x))=x on the domain of f",
+   "new_element": "Two-sided identity check (each on its own domain) as the criterion for inverses",
+   "cases": "Linear pair, cube/cube-root pair, a non-pair that agrees at one point, and x² with sqrt(x) on all reals vs on [0,∞) (one direction gives |x|). Note that g∘f is the identity on the domain of f and f∘g is the identity on the domain of g; these are different functions unless the two sets are equal.",
+   "prior": [
+    {
+     "skill": "Symbolic composition (cross-topic, state scope)",
+     "topic": "secondary-t7-10-function-operations-and-composition",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Restricted inverses",
+     "topic": "subgoal:restrict-branch",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "An identity holds for all x, unlike an equation true for one value (infinitely-many-solutions case)",
+     "topic": "secondary-t5-30-solving-linear-equations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.incomplete-inverse-verification",
+    "mc.functions-concept.inverse-verification-ignores-domains",
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "HSF-BF.B.4.b",
+    "2A.2D",
+    "MA.912.F.3.7"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "justify-branch-restriction",
+   "stage": 3,
+   "order": 17,
+   "title": "Explain why a restriction is needed to invert a non-one-to-one function, and why either branch works algebraically",
+   "new_element": "Uniqueness argument for a restricted inverse",
+   "cases": "Both branches of x² and of (x-h)²+k; contrast an algebraic choice with a context-forced choice (side length from the area of a square, A(s)=s² square feet for s≥0 feet).",
+   "prior": [
+    {
+     "skill": "Restrict to a branch",
+     "topic": "subgoal:restrict-branch",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Two-sided verification",
+     "topic": "subgoal:verify-inverses",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "sqrt(x²)=|x|",
+     "topic": "subgoal:principal-root-abs",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.wrong-branch-sign",
+    "mc.functions-concept.inverse-domain-restriction-is-arbitrary"
+   ],
+   "standards": [
+    "HSF-BF.B.4.d",
+    "2A.2C",
+    "MA.912.F.3.8",
+    "MA.912.F.3.9"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "inverse-of-composite",
+   "stage": 3,
+   "order": 18,
+   "title": "Optional extension: explain why undoing a composite reverses the order, (f∘g)⁻¹ = g⁻¹∘f⁻¹",
+   "new_element": "Reverse-order rule for the inverse of a composite",
+   "cases": "Two linear steps (add 4, then multiply by 3); °C -> °F and back; socks-and-shoes analogy; state that both functions must be invertible on compatible domains. Optional and non-gating: it is a prerequisite of nothing.",
+   "prior": [
+    {
+     "skill": "Linear inversion",
+     "topic": "subgoal:inverse-affine-algebraic",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Two-sided verification",
+     "topic": "subgoal:verify-inverses",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Inner-first reading of f∘g (cross-topic, state scope)",
+     "topic": "secondary-t7-10-function-operations-and-composition",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.undoes-in-wrong-order"
+   ],
+   "standards": [
+    "HSF-BF.B.4.b"
+   ],
+   "scope": "extension"
+  }
+ ]
+}

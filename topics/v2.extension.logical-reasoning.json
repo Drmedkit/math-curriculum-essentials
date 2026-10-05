@@ -1,0 +1,480 @@
+{
+ "id": "v2.extension.logical-reasoning",
+ "title": "Conditional statements and logical language",
+ "strand": "Algebra & Modeling",
+ "grade": "HS",
+ "grade_note": "HS Geometry, Reasoning and Proof unit (grades 9-10); secondary integrated-pathway tag: Integrated Math II. CCSSM alignment is through MP3 and MP6 only (no CCSSM content standard prescribes formal conditional logic); the explicit expectations are state standards TEKS G.4B and B.E.S.T. MA.912.LT.4.3 / LT.4.5.",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Understand: tell a statement from an open sentence and give truth values over a stated domain; rewrite a statement in if-then form, name its hypothesis and conclusion, and explain with the four hypothesis/conclusion cases why a conditional is false only when the hypothesis is true and the conclusion is false; negate a simple statement, keeping boundary cases (the negation of x > 3 is x ≤ 3). At least 9/10 correct on mixed items (provisional, to calibrate in pilot)."
+  },
+  {
+   "stage": 2,
+   "text": "Perform: form the converse of a conditional and state a biconditional as a conditional together with its converse; decide whether 'all' and 'some' statements are true over a stated domain, naming the deciding exception or a witness; decide whether two statements are equivalent by checking every case (every member of a stated domain, or all four truth assignments of a statement form), and show non-equivalence with one case where the truth values differ. At least 4/5 per task type (provisional, to calibrate in pilot)."
+  },
+  {
+   "stage": 3,
+   "text": "Justify and apply: correctly negate 'all' and 'some' statements without changing the domain ('not all A are B' means 'some A is not B'); form and label the converse, inverse and contrapositive of a conditional, with negations correct at boundaries; check each written negation or related conditional at a boundary value to justify it. At least 9/10 forms correct and labeled (provisional, to calibrate in pilot)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "MP3",
+   "MP6"
+  ],
+  "teks": [
+   "G.4B"
+  ],
+  "best": [
+   "MA.912.LT.4.3",
+   "MA.912.LT.4.5"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t5-10-one-step-equations-and-inequalities",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "statement-truth-value",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "v2.extension.factors-primes",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "statement-truth-value",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "statement-truth-value",
+   "stage": 1,
+   "order": 1,
+   "title": "Tell statements from open sentences and give truth values",
+   "new_element": "A statement has exactly one truth value; an open sentence's truth depends on the value assigned and the stated domain",
+   "cases": "Closed number statements ('7 is prime', '12 is a multiple of 5'); closed shape statements about sides and right angles; open sentences ('x + 2 = 5', 'x > 3') evaluated at chosen values over a stated domain such as the integers 0-20; non-statements ('Find the area'). Entry diagnostic before the sub-goal (resolution 321-Q4): a short untimed recognition check of even/odd, small multiples of 2, 3, 4 and 5, and primes below 50; students who miss it get targeted factors-primes practice, not a gate on factors-primes stage 2.",
+   "prior": [
+    {
+     "skill": "Substitute a value into an equation or inequality and check whether it is true (6.EE.B.5)",
+     "topic": "secondary-t5-10-one-step-equations-and-inequalities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize even/odd, small multiples (of 2, 3, 4, 5) and primes below 50 by known facts; prime factorization and systematic factor listing are not required",
+     "topic": "v2.extension.factors-primes",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.open-sentence-given-unconditional-truth",
+    "mc.geometric-proof.domain-of-variable-ignored"
+   ],
+   "standards": [
+    "MP6",
+    "MA.912.LT.4.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "negate-simple",
+   "stage": 1,
+   "order": 2,
+   "title": "Negate a simple statement",
+   "new_element": "Negation (~p) is true exactly when p is false",
+   "cases": "Equalities; strict and non-strict inequalities (x > 3 becomes x ≤ 3); property statements ('n is positive' becomes 'n ≤ 0', not 'n is negative'; zero is neither positive nor negative); no quantifiers yet.",
+   "prior": [
+    {
+     "skill": "Statement vs open sentence, truth values",
+     "topic": "subgoal:statement-truth-value",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read inequality symbols and solution sets, including boundary points",
+     "topic": "secondary-t5-10-one-step-equations-and-inequalities",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.negation-as-opposite"
+   ],
+   "standards": [
+    "MP6",
+    "MA.912.LT.4.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "conditional-form",
+   "stage": 1,
+   "order": 3,
+   "title": "Write a conditional in if-then form and name hypothesis and conclusion",
+   "new_element": "Conditional statement p → q with hypothesis and conclusion",
+   "cases": "Explicit if-then; 'all A are B'; 'q if p'; 'whenever'; definitions stated as conditionals; number contexts (divisibility by 2 and 4); shape-class statements only with the inclusive definitions printed in the item (for example 'A rectangle is a quadrilateral with four right angles. A square is a rectangle with four sides of equal length.'). Hierarchical classification is not assumed. The 'only if' phrasing is taught in necessary-condition (proof topic).",
+   "prior": [
+    {
+     "skill": "Statement vs open sentence",
+     "topic": "subgoal:statement-truth-value",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Check a figure against a supplied definition by its sides and right angles",
+     "topic": "primary.geometry.2d-shape-properties-sides-angles",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize multiples of 2 and 4",
+     "topic": "v2.extension.factors-primes",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.wrong-clause-as-hypothesis"
+   ],
+   "standards": [
+    "MP6",
+    "G.4B",
+    "MA.912.LT.4.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "conditional-truth",
+   "stage": 1,
+   "order": 4,
+   "title": "Decide when a conditional is true or false",
+   "new_element": "Truth condition of p → q: only hypothesis-true-and-conclusion-false falsifies it",
+   "cases": "All four hypothesis/conclusion truth pairs, given as supplied cases (cards, numbers) and as a supplied four-case list in words; both false-hypothesis cases explicitly; number contexts with even/multiple-of-4; words before p → q notation. No general truth-table calculus.",
+   "prior": [
+    {
+     "skill": "If-then form with hypothesis and conclusion",
+     "topic": "subgoal:conditional-form",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize even numbers and small multiples (of 2, 3, 4, 5)",
+     "topic": "v2.extension.factors-primes",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.converse-assumed-true",
+    "mc.geometric-proof.material-implication-requires-causation",
+    "mc.geometric-proof.false-hypothesis-breaks-conditional"
+   ],
+   "standards": [
+    "MP3",
+    "G.4B",
+    "MA.912.LT.4.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "form-converse",
+   "stage": 2,
+   "order": 5,
+   "title": "Form the converse and see that it is a different statement",
+   "new_element": "Converse q → p as a separate statement",
+   "cases": "Converses of definitions (true) and of number facts or supplied-definition shape statements (often false); formation first, truth decided only informally here (the justified decision is converse-truth in the proof topic).",
+   "prior": [
+    {
+     "skill": "If-then form",
+     "topic": "subgoal:conditional-form",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Truth condition of a conditional",
+     "topic": "subgoal:conditional-truth",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.converse-as-logical-negation",
+    "mc.geometric-proof.converse-assumed-true"
+   ],
+   "standards": [
+    "G.4B",
+    "MA.912.LT.4.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "biconditional",
+   "stage": 2,
+   "order": 6,
+   "title": "Interpret 'if and only if' as both directions",
+   "new_element": "Biconditional p ↔ q as a conditional and its converse together",
+   "cases": "True biconditionals (good definitions); statements where only one direction holds; everyday 'if' meant as 'iff'.",
+   "prior": [
+    {
+     "skill": "Form the converse",
+     "topic": "subgoal:form-converse",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Truth condition of a conditional",
+     "topic": "subgoal:conditional-truth",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.iff-one-direction-only",
+    "mc.geometric-proof.converse-assumed-true"
+   ],
+   "standards": [
+    "G.4B",
+    "MA.912.LT.4.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "universal-quantifier",
+   "stage": 2,
+   "order": 7,
+   "title": "Interpret 'all/every' statements over a domain, including implicit ones",
+   "new_element": "Universal quantifier: the claim must hold for every member of the domain",
+   "cases": "Explicit 'all', 'every', 'for any' over a finite set, then over all integers; the implicit 'for all' in identities (a + b = b + a) and theorems; ∀ only as optional notation after the verbal meaning.",
+   "prior": [
+    {
+     "skill": "Statement vs open sentence",
+     "topic": "subgoal:statement-truth-value",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Variable as a generalized number standing for any member of a set (6.EE.B.6); readiness check only, guaranteed upstream because t5-09 stage 2 gates t5-10 stage 1",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.all-limited-to-checked-examples"
+   ],
+   "standards": [
+    "MP6",
+    "MA.912.LT.4.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "existential-quantifier",
+   "stage": 2,
+   "order": 8,
+   "title": "Interpret 'some/there is' statements and name a witness",
+   "new_element": "Existential quantifier: one witness in the domain makes the claim true",
+   "cases": "'Some', 'there is', 'at least one' over finite sets; one or several witnesses; 'some' still true when all members qualify; existence vs uniqueness.",
+   "prior": [
+    {
+     "skill": "Universal quantifier over a domain",
+     "topic": "subgoal:universal-quantifier",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.misreads-all-and-some"
+   ],
+   "standards": [
+    "MP6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "logical-equivalence",
+   "stage": 2,
+   "order": 9,
+   "title": "Tell equivalence from agreement in one case",
+   "new_element": "Equivalence requires the same truth value in every case: every member of a stated domain (equivalent on that domain) or every truth assignment (logically equivalent statement forms)",
+   "cases": "(a) Domain-relative: two open sentences compared at every member of a complete small domain, labeled 'equivalent on D' (for example 'x > 1' and 'x ≥ 2' are equivalent on the integers but not on D = {1.5, 2}). (b) Form-level: two statement forms in p and q compared over the four hypothesis/conclusion truth assignments, using the supplied four-case list from conditional-truth (for example p → q vs q → p differ in one case). Separate both from numerical equality and from equivalent algebraic expressions. Agreement on a finite numerical domain is never called logical equivalence of forms. No general truth-table calculus.",
+   "prior": [
+    {
+     "skill": "Biconditional as both directions",
+     "topic": "subgoal:biconditional",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Universal quantifier over a domain",
+     "topic": "subgoal:universal-quantifier",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Truth condition of a conditional over the four cases",
+     "topic": "subgoal:conditional-truth",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Check inequalities by substitution",
+     "topic": "secondary-t5-10-one-step-equations-and-inequalities",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "MP6",
+    "MA.912.LT.4.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "negate-universal",
+   "stage": 3,
+   "order": 10,
+   "title": "Negate an 'all' statement",
+   "new_element": "Negation of a universal statement is an existential statement of an exception",
+   "cases": "Single quantifier only; keep the domain; 'not all A are B' = 'some A is not B'; number contexts and supplied-definition shape contexts.",
+   "prior": [
+    {
+     "skill": "Negate a simple statement",
+     "topic": "subgoal:negate-simple",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Universal quantifier",
+     "topic": "subgoal:universal-quantifier",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Existential quantifier",
+     "topic": "subgoal:existential-quantifier",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.not-all-means-none"
+   ],
+   "standards": [
+    "MP3",
+    "MP6",
+    "MA.912.LT.4.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "negate-existential",
+   "stage": 3,
+   "order": 11,
+   "title": "Negate a 'some' statement",
+   "new_element": "Negation of an existential statement is a universal statement of failure",
+   "cases": "Single quantifier; 'not (some A is B)' = 'no A is B' = 'every A is not B'; no nested quantifiers or empty-domain conventions.",
+   "prior": [
+    {
+     "skill": "Negate a simple statement",
+     "topic": "subgoal:negate-simple",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Negate an 'all' statement",
+     "topic": "subgoal:negate-universal",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.existential-negation-keeps-some"
+   ],
+   "standards": [
+    "MP6",
+    "MA.912.LT.4.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "form-inverse",
+   "stage": 3,
+   "order": 12,
+   "title": "Form the inverse",
+   "new_element": "Inverse ~p → ~q",
+   "cases": "Number, inequality and property conditionals where negating the hypothesis and conclusion needs care at boundaries (x > 5 becomes x ≤ 5). Formation only; which related conditionals must be true is decided in contrapositive-equivalence (proof topic).",
+   "prior": [
+    {
+     "skill": "Negate a simple statement",
+     "topic": "subgoal:negate-simple",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Form the converse",
+     "topic": "subgoal:form-converse",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.inverse-formed-as-contrapositive",
+    "mc.geometric-proof.inverse-negates-only-one-clause"
+   ],
+   "standards": [
+    "G.4B",
+    "MA.912.LT.4.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "form-contrapositive",
+   "stage": 3,
+   "order": 13,
+   "title": "Form the contrapositive",
+   "new_element": "Contrapositive ~q → ~p",
+   "cases": "The same conditionals as for the inverse; mixed sets where students must write and label converse, inverse and contrapositive.",
+   "prior": [
+    {
+     "skill": "Form the inverse",
+     "topic": "subgoal:form-inverse",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Form the converse",
+     "topic": "subgoal:form-converse",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Negate a simple statement",
+     "topic": "subgoal:negate-simple",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.conditional-forms-mixed-up",
+    "mc.geometric-proof.negation-as-opposite"
+   ],
+   "standards": [
+    "G.4B",
+    "MA.912.LT.4.3"
+   ],
+   "scope": "core"
+  }
+ ]
+}

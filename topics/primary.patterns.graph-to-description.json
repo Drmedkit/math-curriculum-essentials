@@ -1,0 +1,666 @@
+{
+ "id": "primary.patterns.graph-to-description",
+ "title": "Turn a graph into a table and description",
+ "strand": "Data & Patterns",
+ "grade": "5",
+ "grade_note": "5",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Given a line graph of 4 to 8 marked observations on labeled whole-number scales (any connecting segments only show the order of the observations) and a two-column table, find the row that matches a marked point and the point that matches a given row, and state the observation in a sentence that names both quantities with their units, writing 'about' for a value estimated between gridlines. Success: at least 9 of 10 matching items correct in both directions and at least 4 of 5 complete sentences (cutoffs provisional, to calibrate in pilot)."
+  },
+  {
+   "stage": 2,
+   "text": "From a line graph with 4 to 8 marked observations, make a labeled two-column table that lists exactly the marked observations (no skipped or invented rows; estimated readings marked 'about'). Then write 2-3 sentences that say from which observation to which the values increase, decrease or stay the same, give the highest and lowest recorded values and when they occurred, and say by how much exactly readable values changed over stated equal intervals, including which interval had the greatest recorded increase."
+  },
+  {
+   "stage": 3,
+   "text": "Using paired values, labels and units, explain what a table and a written description keep from the graph's recorded observations and what they leave out (omitted rows, exact amounts, which entries are estimates and which come from rounded measurements). Explain that values between or beyond the observations were never recorded, so a conversion neither keeps nor loses them, and choose and justify the graph, the table or a sentence for a stated question (at least 4 of 5 purposes, provisional)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "5.G.A.2",
+   "5.G.A.1",
+   "3.MD.B.3",
+   "MP3",
+   "MP5",
+   "MP6",
+   "MP7"
+  ],
+  "teks": [
+   "5.8A",
+   "5.8C",
+   "5.9C",
+   "3.5E",
+   "5.1C",
+   "5.1D",
+   "5.1E",
+   "5.1G"
+  ],
+  "best": [
+   "MA.5.GR.4.2",
+   "MA.5.DP.1.1",
+   "MA.K12.MTR.2.1",
+   "MA.K12.MTR.4.1",
+   "MA.K12.MTR.6.1",
+   "MA.K12.MTR.7.1"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.data.line-graphs",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "read-point-as-pair",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.patterns.description-to-table",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "table-headings",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.subtraction-to-100",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "quantify-change",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.measurement.telling-time-half-hours",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "quantify-change",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "read-point-as-pair",
+   "stage": 1,
+   "order": 1,
+   "title": "Read a marked point as a pair of values using the scale labels",
+   "new_element": "reading both coordinates of a data point in context from the scale labels (not by counting gridlines)",
+   "cases": "Line graph with marked points on gridlines. Horizontal axis = elapsed time, days or weeks (no clock times yet). Vertical gridline steps of 1, 2, 5, 10 or 25, and the two axes may use different steps. Include labels on only every other gridline, so the student works out the step from two labels. Include a zero coordinate. A scaled bar graph is an optional warm-up only and is not part of the mastery set. If a student cannot work out the step from two labels, reteach it with the line-graph scale work before going on. No calculator.",
+   "prior": [
+    {
+     "skill": "Read values from a line graph, including working out the value of one gridline step from two axis labels",
+     "topic": "primary.data.line-graphs",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read and plot points in the first quadrant (horizontal value first)",
+     "topic": "primary.geometry.coordinates-first-quadrant",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read a value off a scaled bar graph (optional warm-up only)",
+     "topic": "primary.data.read-bar-graph",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.reverses-coordinate-order",
+    "mc.measurement-units.misjudges-interval-value"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "5.G.A.1",
+    "5.8A",
+    "MA.5.GR.4.2",
+    "MA.5.DP.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "estimate-between-gridlines",
+   "stage": 1,
+   "order": 2,
+   "title": "Locate a value between two labeled gridlines using the halfway point",
+   "new_element": "locating a value between two labeled gridlines with the halfway benchmark (exact when the display fixes it at halfway, otherwise an estimate written with 'about')",
+   "cases": "Taught strategy: halve the gap between the two labels and add it to the lower label. Every observation is a visibly marked point. Exact cases: a marked observation exactly halfway (on a dashed half-gridline, or the item states it is exactly halfway) on an interval of even width, such as 60-70 -> 65, 20-40 -> 30, 4-6 -> 5. Estimate cases: a marked observation between gridlines with no exact value label and no exact-position specification, clearly above or below halfway. The answer must lie strictly between the gridlines, on the correct side of halfway, and be written with 'about' (for example 'about 67°F'). Whole-number answers only. No quarter positions, no odd-width halfway points (scale of 5 or 25), and no rounding (192-Q2). No calculator.",
+   "prior": [
+    {
+     "skill": "Read a marked point as a pair",
+     "topic": "subgoal:read-point-as-pair",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Place and locate whole numbers on a number line within 100, including the number halfway between two labeled numbers",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.between-gridlines-adds-one",
+    "mc.data-displays.visual-estimate-as-exact",
+    "mc.data-displays.snaps-to-labeled-gridline"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "MP6",
+    "5.1C",
+    "MA.5.GR.4.2",
+    "MA.K12.MTR.6.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "match-point-to-row",
+   "stage": 1,
+   "order": 3,
+   "title": "Match a marked point to its table row, and a highlighted row to its point",
+   "new_element": "point-to-row correspondence (horizontal value = row label, vertical value = paired entry)",
+   "cases": "Both directions. Table rows in axis order; rows out of order; a reversed-coordinate distractor; a table with one wrong entry to spot. Elapsed time, days or weeks on the horizontal axis.",
+   "prior": [
+    {
+     "skill": "Read a marked point as a pair",
+     "topic": "subgoal:read-point-as-pair",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Locate an entry by its row and column headings in a two-column table",
+     "topic": "primary.data.read-table-simple",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.reverses-coordinate-order",
+    "mc.data-displays.matches-rows-to-points-by-order"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "5.8C",
+    "MA.5.GR.4.2",
+    "MA.5.DP.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "point-to-sentence",
+   "stage": 1,
+   "order": 4,
+   "title": "State one matched point in a sentence with both quantities and units",
+   "new_element": "verbal statement of one data pair in context, with units",
+   "cases": "First pick the matching sentence from 3 options (one with the axes reversed, one bare number), then write it yourself. Oral answers are accepted. For a visual estimate, the sentence keeps 'about'.",
+   "prior": [
+    {
+     "skill": "Match a point to its table row",
+     "topic": "subgoal:match-point-to-row",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Interpret axis labels and units on a line graph",
+     "topic": "primary.data.line-graphs",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.reverses-coordinate-order",
+    "mc.reasoning-language.bare-number-without-meaning"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "MP6",
+    "3.5E",
+    "5.1G",
+    "MA.5.GR.4.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "table-headings",
+   "stage": 2,
+   "order": 5,
+   "title": "Set up table headings from the graph's axis labels and units",
+   "new_element": "choosing a table structure (quantity names and units as headings) from graph labels",
+   "cases": "A blank two-column table; clearly labeled axes; either column order accepted when the headings and values stay consistent.",
+   "prior": [
+    {
+     "skill": "Build a labeled two-column table with headers and units, one pair per row",
+     "topic": "primary.patterns.description-to-table",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Verbal statement of a pair with units",
+     "topic": "subgoal:point-to-sentence",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.table-must-copy-graph-layout",
+    "mc.measurement-units.omits-unit"
+   ],
+   "standards": [
+    "MP6",
+    "3.5E",
+    "5.1E",
+    "MA.5.DP.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "complete-table",
+   "stage": 2,
+   "order": 6,
+   "title": "Convert every marked point into a complete table",
+   "new_element": "systematic enumeration of all marked observations into rows, without losing or inventing pairs",
+   "cases": "Line graph with 4 to 8 marked observations, possibly joined by segments (order only). Scales up to 100, possibly a different step on each axis. Some observations have no tick label on the horizontal axis. Repeated vertical values. Uneven gaps between horizontal values. One observation marked exactly halfway between gridlines (exact entry) and one marked observation between gridlines with no exact value label or exact-position specification (entry written 'about'). Every observation is visibly marked; nothing is read off a segment. Bar graph with up to 6 categories as an optional warm-up, outside the mastery set. No calculator.",
+   "prior": [
+    {
+     "skill": "Match a point to its table row",
+     "topic": "subgoal:match-point-to-row",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read a marked point as a pair",
+     "topic": "subgoal:read-point-as-pair",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Set up headings",
+     "topic": "subgoal:table-headings",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Locate a value between gridlines with the halfway benchmark",
+     "topic": "subgoal:estimate-between-gridlines",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.axis-labels-as-data",
+    "mc.data-displays.omits-points-at-unlabeled-positions",
+    "mc.data-displays.interpolated-as-recorded",
+    "mc.statistics.repeated-values-counted-once"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "MP6",
+    "3.5E",
+    "5.1E",
+    "MA.5.DP.1.1",
+    "MA.K12.MTR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "describe-direction",
+   "stage": 2,
+   "order": 7,
+   "title": "Say whether the value increases, decreases or stays the same from one observation to the next",
+   "new_element": "direction-of-change vocabulary tied to consecutive pairs of observations (intervals of the horizontal axis)",
+   "cases": "Monotone graph; rise then fall; two equal consecutive values; segments joining the points (they show order only). An 'about' entry is used only where the direction is clear from the display. Optional control (outside the mastery set): a categorical bar graph, where categories are compared and nothing 'goes up'.",
+   "prior": [
+    {
+     "skill": "Complete table from the graph",
+     "topic": "subgoal:complete-table",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read changes from a line graph",
+     "topic": "primary.data.line-graphs",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Compare two whole numbers within 100",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.assumes-steady-change",
+    "mc.data-displays.ordered-data-as-time",
+    "mc.functions-concept.graph-as-picture"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "3.5E",
+    "5.1D",
+    "MA.5.GR.4.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "name-extremes",
+   "stage": 2,
+   "order": 8,
+   "title": "Name the highest and lowest recorded values and when they occurred",
+   "new_element": "identifying the extreme recorded observations as pairs (value and when)",
+   "cases": "Single peak in the middle; highest value at an endpoint; a tie for the highest value; lowest value not at the start. Extremes are exactly readable or clearly separated from the next value.",
+   "prior": [
+    {
+     "skill": "Complete table from the graph",
+     "topic": "subgoal:complete-table",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Compare and order whole numbers within 100 (find the greatest and least)",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.last-reading-as-maximum",
+    "mc.data-displays.axis-ceiling-as-observed-maximum",
+    "mc.reasoning-language.bare-number-without-meaning"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "5.9C",
+    "MA.5.GR.4.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "quantify-change",
+   "stage": 2,
+   "order": 9,
+   "title": "Quantify a change as the difference between two rows",
+   "new_element": "change as a difference between two table rows, with direction and unit",
+   "cases": "Exactly readable recorded values only (on a labeled gridline, or marked exactly halfway); no 'about' entries in assessed items. An increase; a decrease; no change (0). Values within 100. Clock-time axes labeled '9 AM ... 3 PM' (not 9-15) appear from here on, with at least one interval that crosses noon (for example 11 AM to 1 PM). Teacher note: if a table contains an 'about' entry, any change computed from it is itself 'about'; such changes are not assessed here. No calculator.",
+   "prior": [
+    {
+     "skill": "Direction of change between observations",
+     "topic": "subgoal:describe-direction",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract within 100",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.output-value-as-change",
+    "mc.time.noon-crossing-hour-count-error"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "5.9C",
+    "MA.5.GR.4.2",
+    "MA.K12.MTR.7.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "compare-changes",
+   "stage": 2,
+   "order": 10,
+   "title": "Compare changes over equal intervals to find the greatest recorded increase",
+   "new_element": "comparing change amounts across intervals (largest change versus largest value)",
+   "cases": "Only equal elapsed intervals (every hour, every week). Exactly readable recorded values only, and the greatest increase is unique. The greatest increase does not end at the highest value. A decrease interval as a distractor. Questions ask for the 'greatest recorded increase', never 'fastest'. Rate comparison over unequal gaps is deferred to the rate topics. No calculator.",
+   "prior": [
+    {
+     "skill": "Quantify a change between two rows",
+     "topic": "subgoal:quantify-change",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Highest and lowest recorded values",
+     "topic": "subgoal:name-extremes",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Compare and order whole numbers within 100",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.new-value-as-change"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "5.9C",
+    "MP7",
+    "MA.5.GR.4.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "table-preserves-pairs",
+   "stage": 3,
+   "order": 11,
+   "title": "Justify that a complete table keeps every recorded pair and its meaning",
+   "new_element": "criterion for preservation: same recorded pairs, kept together, with labels and units (row order does not matter)",
+   "cases": "Finite marked-point graphs. Tables with reordered rows or swapped columns (correct headings) versus a table whose numbers are all present but re-paired.",
+   "prior": [
+    {
+     "skill": "Complete table",
+     "topic": "subgoal:complete-table",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Verbal statement of a pair with units",
+     "topic": "subgoal:point-to-sentence",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.layout-change-changes-data",
+    "mc.data-displays.table-columns-as-independent-lists"
+   ],
+   "standards": [
+    "MP3",
+    "MP6",
+    "5.1D",
+    "5.1G",
+    "MA.K12.MTR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "subset-table-omits",
+   "stage": 3,
+   "order": 12,
+   "title": "Identify what an incomplete but correct table leaves out",
+   "new_element": "distinction between an accurate subset and a complete conversion",
+   "cases": "A 4-6 point graph paired with a table whose entries are correct but which misses one or two rows; a complete-table control item.",
+   "prior": [
+    {
+     "skill": "Preservation criterion",
+     "topic": "subgoal:table-preserves-pairs",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.description-information"
+   ],
+   "standards": [
+    "MP3",
+    "MP6",
+    "5.1G",
+    "MA.K12.MTR.4.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "recorded-vs-inferred",
+   "stage": 3,
+   "order": 13,
+   "title": "Separate recorded observations from values the graph never recorded",
+   "new_element": "recorded versus inferred values: values between or beyond the observations were never recorded, so a complete conversion neither keeps nor loses them",
+   "cases": "Marked observations joined by segments: a value read off a segment is an estimate that assumes steady change, not a recorded observation. A missing intermediate observation. A student adds a predicted next row. Whole-number coordinates only. Optional control (outside the mastery set): a categorical bar graph, where there is nothing between categories.",
+   "prior": [
+    {
+     "skill": "Subset table omits observations",
+     "topic": "subgoal:subset-table-omits",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Direction of change between observations (equal values do not prove constancy)",
+     "topic": "subgoal:describe-direction",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.interpolated-as-recorded",
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "MP3",
+    "MP6",
+    "5.1G",
+    "MA.K12.MTR.4.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "entry-certainty",
+   "stage": 3,
+   "order": 14,
+   "title": "Explain how certain each table entry is",
+   "new_element": "measurement precision as a second, independent certainty question: besides how exactly the display fixes an entry (exact or 'about'), whether the original measurement was rounded",
+   "cases": "Two separate questions for every entry. Question 1 (display): is the value fixed by the display (an observation on a labeled gridline, or marked exactly halfway: 65 is the only correct value, 66 is wrong) or only estimated (a marked observation between gridlines with no exact value label or exact-position specification, written 'about': about 67 and about 68 can both be acceptable)? Question 2 (measurement): does the caption say the values were measured to the nearest degree or inch? If so, the entry stands for a rounded measurement, even when it is exactly readable from the display, and no conversion adds precision. An entry can be both exactly readable and a rounded measurement. Teach first, briefly: 'measured to the nearest degree' means the real amount could be a little above or below the recorded number. No rounding computation is asked (192-Q2).",
+   "prior": [
+    {
+     "skill": "Locate a value between gridlines with the halfway benchmark ('about' notation)",
+     "topic": "subgoal:estimate-between-gridlines",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Preservation criterion",
+     "topic": "subgoal:table-preserves-pairs",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.exact-reading-and-rounded-report-incompatible",
+    "mc.data-displays.visual-estimate-as-exact",
+    "mc.data-displays.reading-precision-tolerance",
+    "mc.measurement-units.no-interpolation-between-marks"
+   ],
+   "standards": [
+    "MP3",
+    "MP6",
+    "5.1G",
+    "MA.K12.MTR.6.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "words-keep-lose",
+   "stage": 3,
+   "order": 15,
+   "title": "Explain what a verbal description keeps and what it leaves out",
+   "new_element": "distinguishing a verbal summary (keeps direction, order, extremes) from a complete verbal record of the observations (keeps every recorded value)",
+   "cases": "A qualitative summary versus a quantified description versus a complete verbal listing of all recorded pairs with units (which keeps every recorded observation, as a complete table does). Estimated values keep 'about'.",
+   "prior": [
+    {
+     "skill": "Direction of change between observations",
+     "topic": "subgoal:describe-direction",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Quantify change",
+     "topic": "subgoal:quantify-change",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Recorded versus inferred values",
+     "topic": "subgoal:recorded-vs-inferred",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.description-information",
+    "mc.data-displays.words-always-lose-information"
+   ],
+   "standards": [
+    "MP3",
+    "MP6",
+    "3.5E",
+    "5.1D",
+    "MA.K12.MTR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "choose-representation",
+   "stage": 3,
+   "order": 16,
+   "title": "Choose and justify graph, table or words for a stated question",
+   "new_element": "purpose-based choice of representation",
+   "cases": "'Exact recorded value at minute 4?' (table); 'See the overall pattern at a glance' (graph); 'Tell a friend the main fact' (words); 'Which week had the greatest recorded increase?' (table with differences, or the graph when the weeks are equally spaced). Accept several valid choices when justified. No 'fastest' or rate questions.",
+   "prior": [
+    {
+     "skill": "Preservation criterion for tables",
+     "topic": "subgoal:table-preserves-pairs",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Recorded versus inferred values",
+     "topic": "subgoal:recorded-vs-inferred",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "What words keep and lose",
+     "topic": "subgoal:words-keep-lose",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.same-display-best-for-every-purpose"
+   ],
+   "standards": [
+    "MP3",
+    "MP5",
+    "5.1D",
+    "MA.K12.MTR.2.1",
+    "MA.K12.MTR.7.1"
+   ],
+   "scope": "core"
+  }
+ ]
+}

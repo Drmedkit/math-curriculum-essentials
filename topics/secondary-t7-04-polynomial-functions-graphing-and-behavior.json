@@ -1,0 +1,1299 @@
+{
+ "id": "secondary-t7-04-polynomial-functions-graphing-and-behavior",
+ "title": "Polynomial functions: graphs and behavior",
+ "strand": "Functions & Trigonometry",
+ "grade": "HS",
+ "grade_note": "HS Algebra 2 (Integrated Math III); revisited in AP Precalculus Unit 1, topics 1.4-1.6",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "For a polynomial of degree 3-6, state its degree, leading coefficient and end behavior (in arrow notation) from either standard or factored form. From a supplied factorization, list its real zeros with their multiplicities and predict at each zero whether the graph crosses the x-axis, touches it without crossing, or flattens and crosses. Identify turning points on a graph and use the bound of at most n - 1 turning points to decide whether a graph could have a given degree."
+  },
+  {
+   "stage": 2,
+   "text": "Sketch by hand a polynomial of degree 3-5 that is given in factored form or factors by GCF, trinomial or difference of squares. The sketch must be a smooth curve showing both tails, all real x-intercepts with correct crossing or touching, the y-intercept, the correct sign between zeros, and no more than n - 1 turning points. Use technology to check more complicated cases."
+  },
+  {
+   "stage": 3,
+   "text": "Justify why the graph crosses the x-axis at a zero of odd multiplicity and touches it without crossing at a zero of even multiplicity, by writing f(x) = (x - r)^m g(x) with g(r) not zero and reasoning about signs near r. Apply the reasoning to judge a sketch, a technology window or a claim, to write a least-degree polynomial that matches stated graph features, and to analyze a polynomial model of a real situation (contextual domain in interval or set-builder notation, viable zeros, relative extrema estimated with technology, and end behavior interpreted with units)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSF-IF.C.7.c",
+   "HSA-APR.B.3",
+   "HSF-IF.B.4",
+   "HSF-IF.B.5",
+   "HSA-SSE.A.2",
+   "HSA-SSE.A.1.a",
+   "HSA-SSE.A.1.b",
+   "HSA-CED.A.2",
+   "HSA-APR.B.2"
+  ],
+  "teks": [
+   "2A.2A",
+   "2A.6A",
+   "P.2F",
+   "P.2G",
+   "P.2I",
+   "P.2J",
+   "P.2N",
+   "P.5K"
+  ],
+  "best": [
+   "MA.912.AR.6.1",
+   "MA.912.AR.6.2",
+   "MA.912.AR.6.3",
+   "MA.912.AR.6.4",
+   "MA.912.AR.6.5",
+   "MA.912.AR.6.6"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t5-32-functions-concept-and-representations",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "zero-intercept",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "zero-intercept",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "touch-cross-rule",
+   "kind": "required",
+   "role": "transfer",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t7-03-factoring-higher-degree-polynomials",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "extended-factor-sketch",
+   "kind": "recommended",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t7-05-polynomial-division-long-and-synthetic",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "extended-factor-sketch",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t7-05-polynomial-division-long-and-synthetic",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "model-theorems",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "cubic-transform",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t5-28-square-roots-and-cube-roots",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "cubic-parent",
+   "kind": "recommended",
+   "role": "component",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t6-03-radicals-and-rational-exponents",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "power-model-scaling",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "lead-term-read",
+   "stage": 1,
+   "order": 1,
+   "title": "Read degree and leading coefficient from standard or factored form",
+   "new_element": "Degree and leading coefficient of a product read from its factors without expanding",
+   "cases": "Standard form in descending order and out of order (3 + 2x - x^3); factored form with repeated factors and a constant factor (-2(x-1)^2(x+3)); non-monic factors ((2x-1)(x+4)^2 gives leading coefficient 2); degrees 3-6. [no calculator]",
+   "prior": [
+    {
+     "skill": "Multiply polynomials; product-of-powers rule for the leading terms",
+     "topic": "secondary-t7-02-polynomial-operations-and-identities",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Polynomial vocabulary: term, degree, leading coefficient, standard form",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.ignores-multiplicity-count",
+    "mc.linear-functions.m-b-by-position",
+    "mc.quadratic-polynomial.leading-coefficient-outside-only"
+   ],
+   "standards": [
+    "HSF-IF.C.7.c",
+    "HSA-SSE.A.1.a",
+    "MA.912.AR.6.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "signed-powers",
+   "stage": 1,
+   "order": 2,
+   "title": "Sign of a power of a negative number by parity of the exponent",
+   "new_element": "Parity of the exponent decides the sign of a power of a negative number",
+   "cases": "(-3)^2, (-3)^3, (-1)^n for n = 2..6; distinguish (-x)^n from -x^n; sign of a product of 3-4 factors from their signs. [no calculator]",
+   "prior": [
+    {
+     "skill": "Sign of a product of signed numbers",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Order of operations with exponents and unary minus",
+     "topic": "primary.numbers.order-of-operations",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.integers.even-power-of-negative-negative",
+    "mc.exponents-roots.confuses-negative-power-notation"
+   ],
+   "standards": [
+    "HSF-IF.C.7.c",
+    "MA.912.AR.6.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "power-tails",
+   "stage": 1,
+   "order": 3,
+   "title": "End behavior of power functions y = ax^n (four cases)",
+   "new_element": "The four tail patterns of ax^n, set by the parity of n and the sign of a",
+   "cases": "n = 1..6, with a > 0 and a < 0; all four parity/sign combinations; x^3 and x^4 shapes shown next to x^2; verbal (up/down) first, then arrow notation (as x -> infinity, y -> -infinity). [no calculator]",
+   "prior": [
+    {
+     "skill": "subgoal: signed-powers",
+     "topic": "subgoal:signed-powers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Parabola shape and reflection when a < 0",
+     "topic": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.odd-like-even-ends"
+   ],
+   "standards": [
+    "HSF-IF.C.7.c",
+    "MA.912.AR.6.5",
+    "P.2F",
+    "P.2J",
+    "2A.2A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "cubic-parent",
+   "stage": 1,
+   "order": 4,
+   "title": "The parent cubic f(x) = x^3 and its key attributes",
+   "new_element": "Key attributes of the parent cubic: domain and range all reals, intercept (0,0), odd (origin) symmetry, increasing everywhere, and max/min on a closed interval at the endpoints",
+   "cases": "Graph y = x^3 from a table for x = -2..2 (anchor points (-1,-1), (0,0), (1,1), plus (+-2, +-8)); state domain and range in words and in interval notation; odd symmetry checked with f(-x) = -f(x) on the table; increasing everywhere (the flattening at 0 is not a turn); maximum and minimum on given closed intervals such as [-2, 1] (at the endpoints); compare with y = cbrt(x) as the reflection over y = x (swap the table columns), as a preview only. [no calculator]",
+   "prior": [
+    {
+     "skill": "subgoal: power-tails (x^3 shape and odd-degree tails)",
+     "topic": "subgoal:power-tails",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Graph of a function as the set of points (x, f(x))",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Cube roots of perfect cubes (for the inverse comparison only)",
+     "topic": "secondary-t5-28-square-roots-and-cube-roots",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.extremum-only-at-turning-points",
+    "mc.quadratic-polynomial.odd-like-even-ends",
+    "mc.calculus.zero-derivative-means-extremum"
+   ],
+   "standards": [
+    "2A.2A"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "lead-term-dominance",
+   "stage": 1,
+   "order": 5,
+   "title": "End behavior of any polynomial comes from its leading term",
+   "new_element": "Leading-term dominance for large |x| as the reason for end behavior",
+   "cases": "Standard form out of order (5 + 4x^2 - x^3); factored form; lower terms with large coefficients (-x^4 + 100x^2 + 1); a table at x = 10, 100, 1000 showing the leading term dominating; a small window that hides the true tails. [no calculator, except the large-x table, which may use a calculator]",
+   "prior": [
+    {
+     "skill": "subgoal: lead-term-read",
+     "topic": "subgoal:lead-term-read",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: power-tails",
+     "topic": "subgoal:power-tails",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate a polynomial expression at a given input",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.near-zero-shows-end-behavior",
+    "mc.linear-functions.m-b-by-position"
+   ],
+   "standards": [
+    "HSF-IF.C.7.c",
+    "MA.912.AR.6.4",
+    "MA.912.AR.6.5",
+    "P.2J"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "zero-intercept",
+   "stage": 1,
+   "order": 6,
+   "title": "Read real zeros from supplied linear factors and link them to x-intercepts",
+   "new_element": "Three-way equivalence: real zero r of f = solution of f(x) = 0 = x-intercept (r, 0)",
+   "cases": "Short bridge check first: the zero-product property extended from two factors to three or more ('a product is 0 exactly when some factor is 0'). Then supplied factorizations only: monic factors (x + 4); non-monic (2x - 3); a bare factor x; a constant factor (no zero); an irreducible factor x^2 + 1 (no real zero, so no x-intercept). The terms zero, root, solution and x-intercept are defined once. [no calculator]",
+   "prior": [
+    {
+     "skill": "Solve a linear factor equation ax + b = 0 (restricted part of two-step equation solving)",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Zero-product property: zeros of a quadratic read from its factored form",
+     "topic": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Graph of a function as the set of points (x, f(x))",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.sqrt-of-negative-as-positive",
+    "mc.linear-functions.intercept-zero-swap",
+    "mc.quadratic-polynomial.zero-of-bx-c-as-c",
+    "mc.quadratic-polynomial.all-factors-zero",
+    "mc.quadratic-polynomial.wrong-sign-zero-factor"
+   ],
+   "standards": [
+    "HSA-APR.B.3",
+    "HSF-IF.C.7.c",
+    "MA.912.AR.6.4",
+    "P.2I"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "multiplicity-read",
+   "stage": 1,
+   "order": 7,
+   "title": "Identify the multiplicity of each real zero",
+   "new_element": "Multiplicity as the total number of copies of the linear factor belonging to a zero",
+   "cases": "Supplied factorizations of total degree at most 6; exponents 1-3; repeated factors written separately (5(x-2)^2(x-2)(x+1)); x^2 at the origin; non-monic repeated factors (2x-3)^2; a scalar coefficient that is not a multiplicity; an irreducible quadratic factor in a separate short example. [no calculator]",
+   "prior": [
+    {
+     "skill": "subgoal: zero-intercept",
+     "topic": "subgoal:zero-intercept",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Combine powers of the same factor",
+     "topic": "secondary-t7-02-polynomial-operations-and-identities",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.coefficient-exponent-zero-mixed",
+    "mc.quadratic-polynomial.multiplicity-copies-not-collected",
+    "mc.quadratic-polynomial.bare-variable-power-zero-missed"
+   ],
+   "standards": [
+    "HSA-APR.B.3",
+    "HSF-IF.C.7.c",
+    "MA.912.AR.6.4",
+    "MA.912.AR.6.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "touch-cross-rule",
+   "stage": 1,
+   "order": 8,
+   "title": "Behavior at a zero from multiplicity parity",
+   "new_element": "Parity of multiplicity decides crossing versus touching without crossing",
+   "cases": "Multiplicity 1 (crosses straight through); even (touches and turns without crossing); odd and at least 3 (flattens and crosses); zeros at the origin and away from it; positive and negative scalar multiples; matching graphs to equations; exponent slider in Desmos. [no calculator for items; the Desmos slider is a teaching demo]",
+   "prior": [
+    {
+     "skill": "subgoal: multiplicity-read",
+     "topic": "subgoal:multiplicity-read",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: power-tails (shapes of x^2 and x^3 near 0)",
+     "topic": "subgoal:power-tails",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Double-root parabola touches the x-axis at its vertex",
+     "topic": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.touch-cross-confused",
+    "mc.quadratic-polynomial.multiplicity-counts-bounces",
+    "mc.quadratic-polynomial.turning-points-require-zero-height"
+   ],
+   "standards": [
+    "HSA-APR.B.3",
+    "HSF-IF.C.7.c",
+    "MA.912.AR.6.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "degree-zero-bound",
+   "stage": 1,
+   "order": 9,
+   "title": "Degree bounds but does not fix the number of real zeros",
+   "new_element": "A degree-n polynomial has at most n real zeros counted with multiplicity",
+   "cases": "Degrees 2-6; repeated real factors; factors such as x^2 + 1 with no real zero; degree 4 with 0, 1, 2, 3 or 4 distinct real zeros; the multiplicities of the real zeros add up to at most n. [no calculator]",
+   "prior": [
+    {
+     "skill": "subgoal: lead-term-read",
+     "topic": "subgoal:lead-term-read",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: multiplicity-read",
+     "topic": "subgoal:multiplicity-read",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.n-real-zeros"
+   ],
+   "standards": [
+    "HSA-APR.B.3",
+    "HSF-IF.C.7.c",
+    "MA.912.AR.6.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "turning-point-identify",
+   "stage": 1,
+   "order": 10,
+   "title": "Identify turning points on a polynomial graph",
+   "new_element": "A turning point is a point where the graph switches between increasing and decreasing (a relative maximum or minimum); a flattened crossing is not a turn",
+   "cases": "Bridge before the bound: read increasing/decreasing intervals left to right on drawn graphs; mark each relative maximum and minimum; contrast y = x^2 at 0 (a turn) with y = x^3 at 0 (flat but still increasing, so no turn); a touch-without-crossing zero is always a turn; turns away from the x-axis; count turns on graphs of degree 3-5. Locations are read approximately from the picture, never computed. [no calculator]",
+   "prior": [
+    {
+     "skill": "Graph of a function as the set of points (x, f(x)); reading a graph left to right",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal: touch-cross-rule (x^2 versus x^3 behavior at a zero)",
+     "topic": "subgoal:touch-cross-rule",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.turning-points-at-zeros",
+    "mc.quadratic-polynomial.turning-points-require-zero-height",
+    "mc.calculus.zero-derivative-means-extremum"
+   ],
+   "standards": [
+    "HSF-IF.B.4",
+    "MA.912.AR.6.4",
+    "P.2I"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "turning-point-bound",
+   "stage": 1,
+   "order": 11,
+   "title": "At most n - 1 turning points",
+   "new_element": "Upper bound n - 1 on the number of turning points of a degree-n polynomial",
+   "cases": "Deciding whether a given graph could have degree 3 or must have degree at least 5; degree n with n - 1, fewer, or (for even n) one turn; turning points counted, never located exactly; used later as a check on sketches. [no calculator]",
+   "prior": [
+    {
+     "skill": "subgoal: turning-point-identify",
+     "topic": "subgoal:turning-point-identify",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: degree-zero-bound",
+     "topic": "subgoal:degree-zero-bound",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.turning-point-bound-misused"
+   ],
+   "standards": [
+    "HSF-IF.B.4",
+    "HSF-IF.C.7.c",
+    "MA.912.AR.6.4",
+    "P.2I"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "y-intercept",
+   "stage": 2,
+   "order": 12,
+   "title": "Find the y-intercept (0, f(0))",
+   "new_element": "The y-intercept as the point (0, f(0)) computed from factored form",
+   "cases": "Standard and factored forms of degree 2-5; positive, negative and zero y-intercepts; a zero at the origin is both an x- and a y-intercept. [no calculator]",
+   "prior": [
+    {
+     "skill": "Evaluate expressions with signed numbers",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiplication facts",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.intercept-zero-swap",
+    "mc.quadratic-polynomial.constant-term-from-one-factor"
+   ],
+   "standards": [
+    "HSF-IF.B.4",
+    "HSF-IF.C.7.c",
+    "MA.912.AR.6.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "continuity-informal",
+   "stage": 2,
+   "order": 13,
+   "title": "Polynomial graphs are unbroken",
+   "new_element": "Informal continuity: no jumps or holes, so a change of sign requires passing through zero",
+   "cases": "Contrast with a table of isolated points; a sign change between two inputs forces a zero between them; a nonzero value keeps its sign near that input; contrast with 1/x, which has a break. [no calculator]",
+   "prior": [
+    {
+     "skill": "Graph of a function as the set of points (x, f(x))",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal: zero-intercept",
+     "topic": "subgoal:zero-intercept",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.sign-change-without-zero"
+   ],
+   "standards": [
+    "HSF-IF.C.7.c",
+    "MA.912.AR.6.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "smooth-curve",
+   "stage": 2,
+   "order": 14,
+   "title": "Polynomial graphs are smooth: no corners or cusps",
+   "new_element": "Smoothness: polynomial graphs have rounded turns and no corners, which does not follow from being unbroken",
+   "cases": "Stated as a fact without a calculus proof. Contrast y = x^2 with y = |x| (unbroken but with a corner) and with a piecewise-linear 'connect the dots' sketch. Turning points are rounded. The graph flattens locally at a zero of multiplicity at least 2 (horizontal tangent), as in x^2 and x^3 near 0. Judge sketches for sharp corners. [no calculator]",
+   "prior": [
+    {
+     "skill": "subgoal: continuity-informal",
+     "topic": "subgoal:continuity-informal",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal: power-tails (shapes of x^2 and x^3 near 0)",
+     "topic": "subgoal:power-tails",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: touch-cross-rule",
+     "topic": "subgoal:touch-cross-rule",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.straight-segments-for-curve",
+    "mc.quadratic-polynomial.polynomial-turns-drawn-as-corners",
+    "mc.calculus.continuous-implies-differentiable"
+   ],
+   "standards": [
+    "HSF-IF.C.7.c",
+    "MA.912.AR.6.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sign-chart",
+   "stage": 2,
+   "order": 15,
+   "title": "Sign of a polynomial on the intervals between its zeros",
+   "new_element": "A sign chart that organizes the sign of f across zero-free intervals",
+   "cases": "Given complete real factorizations; two or three distinct zeros; repeated factors (sign does not alternate at even multiplicity); integer zeros, then simple rational zeros; test-point and factor-sign methods. [no calculator]",
+   "prior": [
+    {
+     "skill": "subgoal: touch-cross-rule",
+     "topic": "subgoal:touch-cross-rule",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: signed-powers",
+     "topic": "subgoal:signed-powers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: continuity-informal",
+     "topic": "subgoal:continuity-informal",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Order rational numbers on the number line and pick a test input between two zeros",
+     "topic": "secondary-t5-07-negative-numbers-and-the-number-line",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.sign-flips-every-zero"
+   ],
+   "standards": [
+    "HSA-APR.B.3",
+    "HSF-IF.B.4",
+    "MA.912.AR.6.4",
+    "P.2I"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sketch-factored",
+   "stage": 2,
+   "order": 16,
+   "title": "Sketch a polynomial from factored form",
+   "new_element": "Left-to-right sweep that combines end behavior, intercepts, signs and cross/touch into one rough sketch",
+   "cases": "Degree 3-5; integer and simple fractional zeros; at least one repeated zero; negative leading coefficient; by hand, no technology; extra easy points when needed; extrema marked as approximate; smooth rounded turns. The sketch may not show more than n - 1 turning points. [no calculator]",
+   "prior": [
+    {
+     "skill": "subgoal: lead-term-dominance",
+     "topic": "subgoal:lead-term-dominance",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: multiplicity-read",
+     "topic": "subgoal:multiplicity-read",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: touch-cross-rule",
+     "topic": "subgoal:touch-cross-rule",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: y-intercept",
+     "topic": "subgoal:y-intercept",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: smooth-curve",
+     "topic": "subgoal:smooth-curve",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal: sign-chart",
+     "topic": "subgoal:sign-chart",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Plot points in four quadrants and choose a readable scale, including fractional zeros",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: turning-point-bound",
+     "topic": "subgoal:turning-point-bound",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.extra-crossings-and-turns-as-free-choices",
+    "mc.functions-concept.straight-segments-for-curve",
+    "mc.quadratic-polynomial.polynomial-turns-drawn-as-corners",
+    "mc.quadratic-polynomial.approximation-as-exact",
+    "mc.quadratic-polynomial.odd-like-even-ends"
+   ],
+   "standards": [
+    "HSA-APR.B.3",
+    "HSF-IF.C.7.c",
+    "MA.912.AR.6.4",
+    "MA.912.AR.6.5",
+    "P.2F",
+    "P.2G"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "factor-then-sketch",
+   "stage": 2,
+   "order": 17,
+   "title": "Factor a standard-form polynomial first, then sketch",
+   "new_element": "Factoring as the preprocessing step before reading zeros for a sketch",
+   "cases": "Core only: GCF only (x^3 - 4x^2); GCF + trinomial (x^3 - x^2 - 6x); nested difference of squares (x^4 - 16, where x^2 + 4 gives no zero). Scored with the same feature rubric as sketch-factored, including no more than n - 1 turns. Harder factorizations are in the extension sub-goal extended-factor-sketch. [no calculator]",
+   "prior": [
+    {
+     "skill": "Factor GCF, trinomials and differences of squares",
+     "topic": "secondary-t6-05-factoring-polynomials",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: sketch-factored",
+     "topic": "subgoal:sketch-factored",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: turning-point-bound",
+     "topic": "subgoal:turning-point-bound",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.n-real-zeros",
+    "mc.quadratic-polynomial.lost-factor-zero"
+   ],
+   "standards": [
+    "HSA-SSE.A.2",
+    "HSA-APR.B.3",
+    "HSF-IF.C.7.c",
+    "MA.912.AR.6.5",
+    "P.2F"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "extended-factor-sketch",
+   "stage": 2,
+   "order": 18,
+   "title": "Sketch after a harder factorization (grouping, quadratic-type, cubes, or a given zero)",
+   "new_element": "Completing a factorization beyond basic factoring (grouping, quadratic substitution, sums/differences of cubes, or dividing out x - r for a given zero r) before sketching",
+   "cases": "Grouping (x^3 + 2x^2 - 9x - 18); quadratic-type (x^4 - 5x^2 + 4); sum/difference of cubes (x^3 - 8, where x^2 + 2x + 4 gives no real zero); a given zero: 'x = 2 is a zero of x^3 - 3x^2 - 4x + 12', divide by x - 2 (synthetic division) and factor the quotient. Only after the factoring and division sources are in place; never required by core sub-goals. [no calculator]",
+   "prior": [
+    {
+     "skill": "Factor by grouping, quadratic-type substitution and sums/differences of cubes",
+     "topic": "secondary-t7-03-factoring-higher-degree-polynomials",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Synthetic division by x - r; reading quotient and remainder",
+     "topic": "secondary-t7-05-polynomial-division-long-and-synthetic",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: factor-then-sketch",
+     "topic": "subgoal:factor-then-sketch",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.n-real-zeros",
+    "mc.quadratic-polynomial.lost-factor-zero",
+    "mc.quadratic-polynomial.stops-before-complete"
+   ],
+   "standards": [
+    "HSA-SSE.A.2",
+    "HSA-APR.B.2",
+    "HSA-APR.B.3",
+    "MA.912.AR.6.1"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "cubic-transform",
+   "stage": 2,
+   "order": 19,
+   "title": "Transformations of the parent cubic: af(x), f(bx), f(x - c), f(x) + d",
+   "new_element": "Effect of a, b, c and d on y = x^3, tracked by moving the center (0,0) to (c, d) and transforming the anchor points (+-1, +-1)",
+   "cases": "One parameter at a time, then combined: y = 2x^3, y = -x^3, y = (1/2)x^3; y = (2x)^3 and y = (-x)^3 (note (-x)^3 = -x^3: a horizontal reflection equals a vertical one for an odd function); y = (x - 3)^3, y = (x + 1)^3; y = x^3 - 4; combined y = -2(x - 1)^3 + 3 with center (1, 3). Domain and range stay all reals; the graph is increasing or decreasing everywhere depending on the signs of a and b. Applied to x^3 only: the cube-root parent and transformations of other parents belong to Radical equations and functions and Transformations of functions. [no calculator]",
+   "prior": [
+    {
+     "skill": "subgoal: cubic-parent",
+     "topic": "subgoal:cubic-parent",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Vertex-form shifts, stretches and reflections of the parabola",
+     "topic": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.horizontal-scale-not-reciprocal",
+    "mc.quadratic-polynomial.wrong-sign-zero-factor",
+    "mc.calculus.zero-derivative-means-extremum"
+   ],
+   "standards": [
+    "2A.6A"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "isolate-repeated-factor",
+   "stage": 3,
+   "order": 20,
+   "title": "Write f(x) = (x - r)^m g(x) with g(r) not zero",
+   "new_element": "Local decomposition using the full multiplicity and a residual factor that is nonzero at r",
+   "cases": "Given factorizations of degree 2-6; separated repeated factors; g(r) checked explicitly; a negative leading coefficient kept inside g. [no calculator]",
+   "prior": [
+    {
+     "skill": "subgoal: multiplicity-read",
+     "topic": "subgoal:multiplicity-read",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Regroup factored expressions",
+     "topic": "secondary-t7-02-polynomial-operations-and-identities",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: y-intercept (evaluating a factored expression at a given input)",
+     "topic": "subgoal:y-intercept",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.multiplicity-copies-not-collected"
+   ],
+   "standards": [
+    "HSA-SSE.A.1.b",
+    "HSA-APR.B.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "local-sign-argument",
+   "stage": 3,
+   "order": 21,
+   "title": "Justify touch versus cross with a local sign argument",
+   "new_element": "Local sign argument that proves the multiplicity rule: g keeps its sign near r, so only (x - r)^m decides whether the sign changes",
+   "cases": "Odd and even m; g(r) positive or negative (this does not change touch/cross); zero at the origin; written explanation plus sign chart; values such as f(1.9) and f(2.1) as supporting evidence, not as the argument. [no calculator]",
+   "prior": [
+    {
+     "skill": "subgoal: isolate-repeated-factor",
+     "topic": "subgoal:isolate-repeated-factor",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: sign-chart",
+     "topic": "subgoal:sign-chart",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: continuity-informal",
+     "topic": "subgoal:continuity-informal",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal: signed-powers",
+     "topic": "subgoal:signed-powers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.sign-flips-every-zero",
+    "mc.reasoning-language.memorized-rule-as-justification"
+   ],
+   "standards": [
+    "HSA-APR.B.3",
+    "HSF-IF.C.7.c",
+    "MA.912.AR.6.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "refute-claim",
+   "stage": 3,
+   "order": 22,
+   "title": "Refute a false claim about graph behavior with a counterexample",
+   "new_element": "A justified counterexample to evaluate a universal claim about polynomial graphs",
+   "cases": "Claims that every repeated zero touches, that every flattened intercept is a bounce, that a degree-4 polynomial must cross four times; powers 2-5 and shifted versions. [no calculator]",
+   "prior": [
+    {
+     "skill": "subgoal: local-sign-argument",
+     "topic": "subgoal:local-sign-argument",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: touch-cross-rule",
+     "topic": "subgoal:touch-cross-rule",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.touch-cross-confused"
+   ],
+   "standards": [
+    "HSA-APR.B.3",
+    "HSF-IF.C.7.c"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "tech-window-check",
+   "stage": 3,
+   "order": 23,
+   "title": "Check a technology graph against the algebra",
+   "new_element": "Critical reading of a calculator/Desmos window against the algebraic structure",
+   "cases": "y = (x - 1)^3 in a wide window (looks flat or like a touch); y = (x - 1)(x - 1.02) (two close simple zeros look like a touch); y = x^2(x - 50), with a zero off-screen in the standard window; -x^4 + 100x^2 + 1, whose tails are hidden. [calculator: graphing technology required]",
+   "prior": [
+    {
+     "skill": "subgoal: local-sign-argument",
+     "topic": "subgoal:local-sign-argument",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: lead-term-dominance",
+     "topic": "subgoal:lead-term-dominance",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: degree-zero-bound",
+     "topic": "subgoal:degree-zero-bound",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.rough-graph-overrides-exact-algebra"
+   ],
+   "standards": [
+    "HSF-IF.C.7.c",
+    "MA.912.AR.6.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "infer-parity",
+   "stage": 3,
+   "order": 24,
+   "title": "Infer multiplicity parity, not exact multiplicity, from a graph",
+   "new_element": "The information limit of reading the multiplicity rule backwards (parity only)",
+   "cases": "A guaranteed crossing or touch-without-crossing at an isolated zero; a flattened-looking versus straight crossing as a hint only; contrast with an unreliable coarse plot. [no calculator]",
+   "prior": [
+    {
+     "skill": "subgoal: local-sign-argument",
+     "topic": "subgoal:local-sign-argument",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: touch-cross-rule",
+     "topic": "subgoal:touch-cross-rule",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.multiplicity-from-picture"
+   ],
+   "standards": [
+    "HSA-APR.B.3",
+    "HSF-IF.C.7.c"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "least-degree-product",
+   "stage": 3,
+   "order": 25,
+   "title": "Build a least-degree factor product from stated graph features",
+   "new_element": "Least-degree factor product a(x - r1)^m1 (x - r2)^m2 ... built from stated zeros and their behaviors",
+   "cases": "Stated features only, with the scale a left unknown: integer zeros; a crossing gives exponent 1; a touch without crossing gives exponent 2; a crossing where a horizontal tangent is stated explicitly gives exponent 3 (a visually flattened crossing alone is not enough). Check that the degree parity of the product agrees with the stated tails. Feature sets are chosen so they are consistent; an inconsistent set is flagged, not repaired. [no calculator]",
+   "prior": [
+    {
+     "skill": "subgoal: infer-parity",
+     "topic": "subgoal:infer-parity",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: zero-intercept",
+     "topic": "subgoal:zero-intercept",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: lead-term-read",
+     "topic": "subgoal:lead-term-read",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: lead-term-dominance",
+     "topic": "subgoal:lead-term-dominance",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.apparent-flatness-forces-higher-multiplicity",
+    "mc.quadratic-polynomial.touch-zero-odd-exponent",
+    "mc.quadratic-polynomial.least-degree-accepts-extra-multiplicity",
+    "mc.quadratic-polynomial.wrong-sign-zero-factor"
+   ],
+   "standards": [
+    "HSA-APR.B.3",
+    "HSA-CED.A.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "fit-scale",
+   "stage": 3,
+   "order": 26,
+   "title": "Fix the scale factor from a given point and check it against the tails",
+   "new_element": "Determining the scale factor a by substituting one non-zero point, then checking the sign of a against the tails",
+   "cases": "A supplied point whose x-coordinate is not a zero, e.g. the y-intercept when 0 is not a zero, or (1, y) when 0 is a zero; explain why a point on the x-axis (such as (0, 0) when 0 is a zero) cannot fix a; sign of a checked against the stated end behavior; the result is described as matching the stated features, not as recovering the whole graph. [no calculator]",
+   "prior": [
+    {
+     "skill": "subgoal: least-degree-product",
+     "topic": "subgoal:least-degree-product",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: y-intercept (evaluating a factored expression at a given input)",
+     "topic": "subgoal:y-intercept",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solve a linear equation of the form ka = c for the scale factor (restricted part of two-step equation solving)",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: power-tails",
+     "topic": "subgoal:power-tails",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.assumes-a-is-1",
+    "mc.quadratic-polynomial.tail-check-skipped",
+    "mc.quadratic-polynomial.scale-from-a-zero"
+   ],
+   "standards": [
+    "HSA-APR.B.3",
+    "HSA-CED.A.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "model-in-context",
+   "stage": 3,
+   "order": 27,
+   "title": "Analyze a polynomial model of a real situation",
+   "new_element": "Interpreting polynomial key features (zeros, sign, relative extrema, end behavior) in the units and constraints of a context, with a contextual domain narrower than the algebraic one",
+   "cases": "Write or use the model: open-top box from an L-by-W sheet with corner squares of side x, V(x) = x(L - 2x)(W - 2x), written from a diagram (L = 20 in., W = 12 in.); supplied revenue, cost, production or population polynomials of degree 3-4. Find the contextual domain from the factors (0 < x < 6 for the box) and write it as an inequality, in interval notation and in set-builder notation; evaluate model values by substitution; estimate relative extrema with technology and state them with units (maximum volume and the x that gives it); interpret zeros (which real roots are viable), sign and end behavior, and explain why end behavior outside the domain has no meaning; answer an inverse question ('which x gives V = 200 in.^3?') with technology. Positive-integer power models (area ~ x^2, volume ~ x^3) are included here; fractional and negative exponents are in power-model-scaling. [calculator for extrema and inverse questions; no calculator for the domain and the zeros]",
+   "prior": [
+    {
+     "skill": "subgoal: sketch-factored",
+     "topic": "subgoal:sketch-factored",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: sign-chart",
+     "topic": "subgoal:sign-chart",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: turning-point-identify (relative extrema)",
+     "topic": "subgoal:turning-point-identify",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: tech-window-check (choosing a window that shows the domain)",
+     "topic": "subgoal:tech-window-check",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply polynomial factors to write and check a model expression",
+     "topic": "secondary-t7-02-polynomial-operations-and-identities",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Write and read the solution set of a compound linear inequality (0 < x < 6)",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.context-domain-all-reals",
+    "mc.functions-concept.reports-wrong-coordinate",
+    "mc.functions-concept.extrapolates-model"
+   ],
+   "standards": [
+    "HSF-IF.B.4",
+    "HSF-IF.B.5",
+    "MA.912.AR.6.6",
+    "P.2N"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "power-model-scaling",
+   "stage": 3,
+   "order": 28,
+   "title": "Power-function models y = kx^p and how output scales with input",
+   "new_element": "Scaling behavior of a power model: multiplying the input by c multiplies the output by c^p, for integer, fractional and negative p",
+   "cases": "Supplied models only: area of similar figures ~ x^2 and volume ~ x^3 (doubling length gives 8 times the volume); pendulum period T = 2.01 L^(1/2) (T in s, L in m); intensity I = k/d^2 = kd^(-2); state the contextual domain (positive inputs), interpret k with units, answer output and inverse questions, describe increasing/decreasing and end behavior for x > 0, and explain model limitations (a power model used far outside its data range). [calculator]",
+   "prior": [
+    {
+     "skill": "subgoal: model-in-context",
+     "topic": "subgoal:model-in-context",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate and rewrite rational and negative exponents",
+     "topic": "secondary-t6-03-radicals-and-rational-exponents",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: power-tails (behavior of x^p for x > 0)",
+     "topic": "subgoal:power-tails",
+     "level": "fluent",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.negative-exponent-makes-negative",
+    "mc.functions-concept.extrapolates-model",
+    "mc.ratio-rate.scales-non-proportional"
+   ],
+   "standards": [
+    "P.2N"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "model-theorems",
+   "stage": 3,
+   "order": 29,
+   "title": "Use the Remainder and Factor Theorems inside a polynomial model",
+   "new_element": "The Remainder Theorem in a model context: the remainder of p(x) divided by x - a equals p(a), and remainder 0 means x - a is a factor; used to evaluate the model and to find and judge all of its real zeros",
+   "cases": "Supplied cubic or quartic models (box volume set equal to a target, V(x) - 192 = 0; production or revenue models): evaluate p(a) by synthetic division and confirm by substitution; test a candidate value with the Factor Theorem; after one zero is found, factor the quotient to get the remaining real zeros; use the degree bound (at most n real zeros) to confirm none are missing; decide which zeros are viable in the contextual domain. The full Fundamental Theorem of Algebra count over the complex numbers is owned and reviewed in Polynomial theorems and complex zeros. [no calculator for the division; calculator allowed to check]",
+   "prior": [
+    {
+     "skill": "subgoal: model-in-context",
+     "topic": "subgoal:model-in-context",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Synthetic division; p = dq + r with quotient and remainder",
+     "topic": "secondary-t7-05-polynomial-division-long-and-synthetic",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: degree-zero-bound",
+     "topic": "subgoal:degree-zero-bound",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal: zero-intercept",
+     "topic": "subgoal:zero-intercept",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.context-domain-all-reals",
+    "mc.quadratic-polynomial.wrong-sign-zero-factor",
+    "mc.quadratic-polynomial.nonzero-remainder-not-in-domain"
+   ],
+   "standards": [
+    "MA.912.AR.6.2",
+    "MA.912.AR.6.3",
+    "MA.912.AR.6.6"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "solve-polynomial-inequality",
+   "stage": 3,
+   "order": 30,
+   "title": "Solve polynomial inequalities with a sign chart",
+   "new_element": "Solving p(x) > 0, >= 0, < 0 or <= 0 by reading the sign chart, with zeros included only for non-strict inequalities, and writing the solution as a union of intervals",
+   "cases": "Degree 2-4, strict and non-strict; move all terms to one side first (x^3 > 4x becomes x^3 - 4x > 0); factor by core methods or find real zeros with technology; repeated roots ((x - 1)^2(x + 2) <= 0 has the isolated solution x = 1); answers as a union of intervals with correct brackets; read the solution from a graph as a check; real-world constraint: box volume at least a target, intersected with the contextual domain. [no calculator for factorable items; calculator when zeros come from technology]",
+   "prior": [
+    {
+     "skill": "subgoal: sign-chart",
+     "topic": "subgoal:sign-chart",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: touch-cross-rule (no sign change at even multiplicity)",
+     "topic": "subgoal:touch-cross-rule",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: model-in-context (contextual domain)",
+     "topic": "subgoal:model-in-context",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Solution sets of linear inequalities: strict versus non-strict, graphed on a number line",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.omits-nonzero-divisor-condition",
+    "mc.quadratic-polynomial.boundary-zero-membership-from-neighboring-signs",
+    "mc.quadratic-polynomial.sign-chart-before-zero-comparison"
+   ],
+   "standards": [
+    "P.5K"
+   ],
+   "scope": "state"
+  }
+ ]
+}

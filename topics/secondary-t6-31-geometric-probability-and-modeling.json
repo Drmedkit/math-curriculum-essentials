@@ -1,0 +1,978 @@
+{
+ "id": "secondary-t6-31-geometric-probability-and-modeling",
+ "title": "Geometric probability and modeling",
+ "strand": "Statistics & Probability",
+ "grade": "HS",
+ "grade_note": "HS Geometry. Texas requires the area case in Geometry (TEKS G.13B). No CCSSM standard names geometric probability, so in CCSS states it is a partially aligned extension of 7.SP.C.5-7 and HSS-CP.A.1. Simple interval and area cases can be previewed as grade 7 enrichment under 7.SP.C.7.a.",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "A point is chosen uniformly from a segment, plane region or solid (equally likely to land anywhere, so regions of equal length, area or volume have equal probability). The student identifies the sample region and the event subregion, explains with equal-measure partitions why the probability equals the event's length, area or volume divided by the whole's, and explains why a single point (or a segment under area sampling) has probability 0 but is not impossible. Correct on at least 4 of 5 varied items (provisional, to calibrate in pilot)."
+  },
+  {
+   "stage": 2,
+   "text": "For a point chosen uniformly from a stated region, calculate the probability of an event as favorable measure divided by total measure, in matching units. Core cases: lengths (including time intervals within one cycle or hour), polygon areas, complements, disjoint unions, circles, rings and sectors, and volumes of rectangular prisms, with whole-number, fractional and decimal measures. Answers are exact (in terms of pi where needed) or given as a decimal or percent, in any equivalent form. At least 9 of 10 routine items correct (provisional, to calibrate in pilot). Optional extension items: curved-solid volumes, two independent uniform quantities as a point in a square, and meeting problems."
+  },
+  {
+   "stage": 3,
+   "text": "Decide, with a context-based reason, whether a real sampling mechanism justifies the uniform model. When it does not, explain with a numerical counterexample why the measure ratio need not equal the event's probability, even though it may match for one event. Judge the uniform model by comparing its predicted counts with observed frequencies against the spread of repeated uniform simulations, separating 'evidence against the model' from 'consistent with the model'. Correct on at least 4 of 5 items (provisional, to calibrate in pilot)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "7.SP.C.5",
+   "7.SP.C.6",
+   "7.SP.C.7",
+   "7.SP.C.7.a",
+   "7.SP.C.7.b",
+   "7.G.B.4",
+   "7.G.B.6",
+   "HSS-CP.A.1",
+   "HSS-CP.A.2",
+   "HSG-C.B.5",
+   "HSG-GMD.A.3",
+   "HSG-MG.A.1",
+   "HSS-IC.A.2"
+  ],
+  "teks": [
+   "G.13B",
+   "G.12C",
+   "7.6I"
+  ],
+  "best": [
+   "MA.7.DP.2.2",
+   "MA.7.DP.2.3",
+   "MA.7.DP.2.4",
+   "MA.912.DP.4.1",
+   "MA.912.DP.4.2",
+   "MA.912.GR.6.4"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t5-24-probability-concepts",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "equal-measure-equal-chance",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "v2.extension.volume-foundation",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "sample-region-event",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.measurement.measure-length-ruler",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "length-ratio",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.ratios.convert-percentage-fraction-decimal",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "length-ratio",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.geometry.coordinates-first-quadrant",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "area-ratio-polygons",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-29-area-and-perimeter-of-composite-figures",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "complement-region",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-04-dividing-fractions-by-fractions",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "fractional-decimal-measures",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "fractional-decimal-measures",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-13-volume-of-rectangular-prisms-fractional-edges",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "volume-ratio",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-30-surface-area-and-volume-of-prisms-cylinders-pyramids-cones-spheres",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "curved-solid-volume-ratio",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t7-17-probability-conditional-and-independent-events",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "two-variable-square",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t5-24-probability-concepts",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "model-vs-data",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "sample-region-event",
+   "stage": 1,
+   "order": 1,
+   "title": "Represent a spatial chance experiment as a sample region with an event subregion",
+   "new_element": "Geometric sample space: the whole region is the sample space and the event is a subregion",
+   "cases": "A point chosen on a segment, in a plane region, or inside a solid (a box or cube only; the volume concept comes from the linked volume-foundation topic). Boundary versus interior sampling: a point uniformly along the perimeter versus uniformly anywhere in the square. Every item states the sampling region and mechanism, including whether the point is guaranteed to land in the region.",
+   "prior": [
+    {
+     "skill": "Meaning of an event and of probability as a number from 0 to 1 (7.SP.C.5)",
+     "topic": "secondary-t5-24-probability-concepts",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Area as a measure of a plane region",
+     "topic": "primary.measurement.area-unit-squares",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Volume as the space inside a solid, measured in unit cubes (5.MD.C.3)",
+     "topic": "v2.extension.volume-foundation",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.pictured-region-not-sampled-region"
+   ],
+   "standards": [
+    "7.SP.C.5",
+    "7.SP.C.7.a",
+    "HSS-CP.A.1",
+    "G.13B",
+    "MA.7.DP.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "equal-measure-equal-chance",
+   "stage": 1,
+   "order": 2,
+   "title": "Explain that under uniform sampling, equal lengths, areas or volumes have equal chance",
+   "new_element": "Uniformity relative to measure: equal measure means equal probability",
+   "cases": "A square split into congruent pieces versus the same square split into unequal pieces. Equal-area regions with different shapes and locations. Segments split into equal and unequal parts. Define 'uniform' as 'regions of equal measure have equal probability', extending the uniform probability model of 7.SP.C.7.a, and contrast it with 'random' (a random mechanism need not be uniform).",
+   "prior": [
+    {
+     "skill": "Region/subregion representation",
+     "topic": "subgoal:sample-region-event",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Uniform probability model with equally likely outcomes (7.SP.C.7.a)",
+     "topic": "secondary-t5-24-probability-concepts",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Area is additive: parts add up to the whole",
+     "topic": "primary.measurement.area-composite-shapes",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.equiprobability-bias",
+    "mc.probability.random-implies-uniform"
+   ],
+   "standards": [
+    "7.SP.C.7.a",
+    "G.13B",
+    "MA.7.DP.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "measure-ratio-rule",
+   "stage": 1,
+   "order": 3,
+   "title": "Justify P(event) = favorable measure / total measure as the continuous counterpart of favorable/total outcomes",
+   "new_element": "The normalized measure-ratio rule for a continuous sample space",
+   "cases": "Bridge case first: a board of 4-20 equal-area grid cells, where counting cells and computing areas agree. Then regions where counting is impossible (circles, triangles). Include a distractor where students might divide by the unfavorable region. Uniform sampling over the whole board is stated in every item.",
+   "prior": [
+    {
+     "skill": "Equal measure means equal chance",
+     "topic": "subgoal:equal-measure-equal-chance",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Theoretical probability as favorable/total equally likely outcomes",
+     "topic": "secondary-t5-24-probability-concepts",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Fraction as a part of a whole",
+     "topic": "primary.fractions.fraction-as-part-of-whole",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.infinite-points-no-probability",
+    "mc.ratio-rate.confuses-whole-with-other-part"
+   ],
+   "standards": [
+    "7.SP.C.5",
+    "7.SP.C.7.a",
+    "G.13B",
+    "MA.7.DP.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "measure-zero-events",
+   "stage": 1,
+   "order": 4,
+   "title": "Recognize that a single point (uniform length sampling) or a segment (uniform area sampling) has probability 0 without being impossible",
+   "new_element": "Events of measure zero: probability 0 but possible, relative to the sampling measure",
+   "cases": "A singleton under uniform sampling on an interval. A dividing line or edge under uniform sampling over a plane region. Contrast: the same square edge has probability 1/4 under uniform sampling along the perimeter, so 'probability 0' depends on the sampling measure. 'Less than' versus 'at most' in uniform waiting-time items gives the same probability.",
+   "prior": [
+    {
+     "skill": "Measure-ratio rule",
+     "topic": "subgoal:measure-ratio-rule",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Boundary versus interior sample regions",
+     "topic": "subgoal:sample-region-event",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.line-zero-under-every-sampling-model",
+    "mc.statistics.assigns-positive-mass-to-continuous-points",
+    "mc.probability.probability-zero-means-impossible"
+   ],
+   "standards": [
+    "7.SP.C.5",
+    "HSS-CP.A.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "length-ratio",
+   "stage": 2,
+   "order": 5,
+   "title": "Calculate probabilities as ratios of lengths, including time intervals",
+   "new_element": "Mapping a situation onto a 1D interval and taking the ratio of interval lengths",
+   "cases": "Whole-number endpoints. First an interval starting at 0, then intervals with a nonzero start such as [10, 30]. Waiting-time items on one cycle measured in minutes: a bus on a fixed 15-minute schedule with arrival uniform over one cycle, a traffic-light cycle, arriving uniformly between 1:00 and 2:00 PM (times read as minutes after 1:00). A complement item such as 'wait more than ...'. Items whose times cross the hour are an optional variant behind a readiness check on elapsed time across the hour. Fractional and decimal endpoints are handled in fractional-decimal-measures. No calculator.",
+   "prior": [
+    {
+     "skill": "Measure-ratio rule",
+     "topic": "subgoal:measure-ratio-rule",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Interval length with a nonzero starting point on a ruler or number line (length = end minus start)",
+     "topic": "primary.measurement.measure-length-ruler",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract the endpoints within 100",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Find an equivalent simpler fraction (readiness check on ancestor; simplest form not required in answers)",
+     "topic": "primary.fractions.simplify-fractions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Convert the ratio between fraction, decimal and percent",
+     "topic": "primary.ratios.convert-percentage-fraction-decimal",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.continuous-quantity-as-whole-only",
+    "mc.probability.uses-complementary-region",
+    "mc.probability.interval-length-misread"
+   ],
+   "standards": [
+    "7.SP.C.7.a",
+    "HSG-MG.A.1",
+    "MA.7.DP.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "area-ratio-polygons",
+   "stage": 2,
+   "order": 6,
+   "title": "Calculate probabilities as ratios of areas for polygonal regions",
+   "new_element": "Ratio of 2D measures (area, not side length)",
+   "cases": "A shaded rectangle or triangle inside a rectangle. Polygons on the first-quadrant coordinate plane with given vertices (no negative coordinates). Whole-number dimensions, no calculator. Matching units (in., sq in.). The point is stated to land uniformly on the whole figure (landing inside is guaranteed). Fractional dimensions are handled in fractional-decimal-measures.",
+   "prior": [
+    {
+     "skill": "Measure-ratio rule",
+     "topic": "subgoal:measure-ratio-rule",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Area of rectangles, triangles and other polygons",
+     "topic": "secondary-t5-12-area-of-polygons",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Part/whole ratio set-up and equivalent forms",
+     "topic": "subgoal:length-ratio",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read and plot first-quadrant points and read side lengths of axis-aligned polygons (coordinate variants)",
+     "topic": "primary.geometry.coordinates-first-quadrant",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "One-digit products from memory (3.OA.C.7; readiness check on ancestor)",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Division facts for halving triangle areas and finding equivalent fractions (readiness check on ancestor)",
+     "topic": "primary.numbers.division-facts",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Find an equivalent simpler area ratio (readiness check on ancestor)",
+     "topic": "primary.fractions.simplify-fractions",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.area-scales-by-length-factor"
+   ],
+   "standards": [
+    "7.SP.C.7.a",
+    "7.G.B.6",
+    "HSG-MG.A.1",
+    "G.13B",
+    "MA.7.DP.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "complement-region",
+   "stage": 2,
+   "order": 7,
+   "title": "Find the probability of landing outside an inner region (complements and regions with holes)",
+   "new_element": "Complement event as a geometric remainder (whole minus inner region)",
+   "cases": "Nested rectangles. A rug with a patch. A square board minus an inscribed shape. The inner region lies entirely inside the sample region, with no overlap. Landing on the outer region is guaranteed and uniform over it. Matching units only.",
+   "prior": [
+    {
+     "skill": "Polygon area ratios",
+     "topic": "subgoal:area-ratio-polygons",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Area of composite figures by subtracting regions",
+     "topic": "secondary-t6-29-area-and-perimeter-of-composite-figures",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.ignores-cutout-uses-enclosing-area",
+    "mc.ratio-rate.confuses-whole-with-other-part"
+   ],
+   "standards": [
+    "HSS-CP.A.1",
+    "7.G.B.6",
+    "G.13B",
+    "MA.912.DP.4.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "disjoint-union-regions",
+   "stage": 2,
+   "order": 8,
+   "title": "Find the probability for several disjoint favorable regions by adding their measures",
+   "new_element": "Union of disjoint events as the total favorable measure",
+   "cases": "Two or three non-overlapping intervals. Two or three separate shaded polygons. Whole-number measures. No overlapping events (no inclusion-exclusion). Uniform sampling over the whole region is stated.",
+   "prior": [
+    {
+     "skill": "Length ratios",
+     "topic": "subgoal:length-ratio",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Polygon area ratios",
+     "topic": "subgoal:area-ratio-polygons",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.averages-disjoint-piece-probabilities",
+    "mc.probability.equiprobability-bias"
+   ],
+   "standards": [
+    "HSS-CP.A.1",
+    "G.13B",
+    "MA.912.DP.4.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "fractional-decimal-measures",
+   "stage": 2,
+   "order": 9,
+   "title": "Calculate measure-ratio probabilities when lengths or areas are fractions or decimals",
+   "new_element": "Computing a measure ratio as a quotient of fractional or decimal measures",
+   "cases": "Decimal endpoints such as [2.5, 7.5] in [0, 12.5] (decimal subtraction). Fractional dimensions such as a 3/4 in. by 1/2 in. sticker on a 3 in. by 2 in. card. Ratios whose numerator and denominator are both fractions, so the probability needs division by a fraction (e.g., (3/8)/(5/2)). Any equivalent exact answer accepted; percent when the item asks for it. Uniform sampling over the whole region stated. No calculator.",
+   "prior": [
+    {
+     "skill": "Length ratios",
+     "topic": "subgoal:length-ratio",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Polygon area ratios",
+     "topic": "subgoal:area-ratio-polygons",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Divide fractions by fractions (6.NS.A.1)",
+     "topic": "secondary-t5-04-dividing-fractions-by-fractions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add, subtract, multiply and divide multi-digit decimals (6.NS.B.3)",
+     "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a fraction by a fraction for fractional areas",
+     "topic": "primary.fractions.multiply-fraction-by-fraction",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.operates-on-whole-part-only",
+    "mc.percent.divides-whole-by-part"
+   ],
+   "standards": [
+    "7.SP.C.7.a",
+    "6.NS.A.1",
+    "6.NS.B.3",
+    "G.13B",
+    "MA.7.DP.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "circle-sector-targets",
+   "stage": 2,
+   "order": 10,
+   "title": "Calculate probabilities on circular targets: bullseyes, rings and sectors (spinners)",
+   "new_element": "Area ratios for circular regions (disks, annuli, sectors)",
+   "cases": "Concentric circles (radius ratio 1:3 gives area ratio 1:9). A ring between two circles. A sector given by its central angle. A circular target on a square board. Every item states the sampling region (the target or the board) and whether hitting it is guaranteed or the probability is conditional on hitting it. Exact answers in terms of pi (pi cancels where it can) are no-calculator items; decimal approximations involving pi are calculator items. Circle and sector area formulas may come from the reference sheet.",
+   "prior": [
+    {
+     "skill": "Complement/remainder regions",
+     "topic": "subgoal:complement-region",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Area of a circle",
+     "topic": "secondary-t5-21-area-and-circumference-of-circles",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Sector area as a fraction of 360 degrees times pi r^2",
+     "topic": "secondary-t6-27-arc-length-and-sector-area",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "One-digit products and squares from memory (readiness check on ancestor)",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.area-scales-by-length-factor",
+    "mc.circles.ring-area-subtract-radii-first"
+   ],
+   "standards": [
+    "7.G.B.4",
+    "HSG-C.B.5",
+    "G.13B",
+    "G.12C",
+    "MA.912.GR.6.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "volume-ratio",
+   "stage": 2,
+   "order": 11,
+   "title": "Calculate probabilities as ratios of volumes of rectangular prisms",
+   "new_element": "Ratio of 3D measures (volume, not surface area or edge length)",
+   "cases": "A small cube or rectangular prism inside a larger one, whole-number edges, computed either as total volumes or as the product of edge ratios ((1/2)^3 = 1/8). Include a half-size cube to bring out the 1/8 ratio. Uniform sampling over the whole solid stated. No calculator. Curved solids are in the extension sub-goal curved-solid-volume-ratio.",
+   "prior": [
+    {
+     "skill": "Measure-ratio rule",
+     "topic": "subgoal:measure-ratio-rule",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Area-ratio set-up",
+     "topic": "subgoal:area-ratio-polygons",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Volume of rectangular prisms, V = l x w x h (linked, required)",
+     "topic": "secondary-t5-13-volume-of-rectangular-prisms-fractional-edges",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a fraction by a fraction for edge-ratio cubes (readiness check on ancestor)",
+     "topic": "primary.fractions.multiply-fraction-by-fraction",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.volume.length-or-area-ratio-as-volume-ratio",
+    "mc.area-perimeter.confuses-surface-area-with-volume"
+   ],
+   "standards": [
+    "7.SP.C.7.a",
+    "7.G.B.6",
+    "HSG-MG.A.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "curved-solid-volume-ratio",
+   "stage": 2,
+   "order": 12,
+   "title": "(Extension) Calculate volume-ratio probabilities with curved solids",
+   "new_element": "Volume ratios where a sphere, cylinder or cone is the event or the sample region",
+   "cases": "A sphere inside a cube (ratio pi/6). Cylinder or cone portions of a tank (filled to a given height). Uniform sampling over the whole solid stated. Formulas from the reference sheet allowed. Exact answers in terms of pi (no calculator) or decimal approximations (calculator). Entered only after a readiness check on curved-solid volume; never required for stage 2 mastery.",
+   "prior": [
+    {
+     "skill": "Rectangular-prism volume ratios",
+     "topic": "subgoal:volume-ratio",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Volume of cylinders, cones and spheres (8.G.C.9; readiness check, entry probe)",
+     "topic": "secondary-t5-39-volume-cones-cylinders-spheres",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Volume of prisms, cylinders, pyramids, cones and spheres (recommended, non-blocking)",
+     "topic": "secondary-t6-30-surface-area-and-volume-of-prisms-cylinders-pyramids-cones-spheres",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.volume.drops-formula-coefficient",
+    "mc.volume.length-or-area-ratio-as-volume-ratio"
+   ],
+   "standards": [
+    "HSG-GMD.A.3",
+    "8.G.C.9",
+    "HSG-MG.A.1"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "two-variable-square",
+   "stage": 2,
+   "order": 13,
+   "title": "(Extension) Represent two independent, uniformly distributed quantities as one uniformly random point in a square",
+   "new_element": "Two-variable sample space represented as a square, uniform by area when the two quantities are independent and each uniform",
+   "cases": "Two independent arrival times, each uniform on 1:00-2:00 PM. Two independent uniform numbers in [0, 1]. First-quadrant coordinates only. Rectangular or corner events only ('both before 1:20 PM'; 'x < 0.5 and y > 0.5'), cross-checked with the product rule P(A and B) = P(A)P(B). A contrast case where the two times are linked (Ana and Ben always arrive together), so the point lies on the diagonal and is not uniform in the square.",
+   "prior": [
+    {
+     "skill": "Polygon area ratios",
+     "topic": "subgoal:area-ratio-polygons",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Plot points and rectangular regions in the first quadrant",
+     "topic": "primary.geometry.coordinates-first-quadrant",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Independent events: P(A and B) = P(A)P(B) (HSS-CP.A.2; recommended link, readiness check)",
+     "topic": "secondary-t7-17-probability-conditional-and-independent-events",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.adds-stage-counts",
+    "mc.probability.assumes-independence-by-default"
+   ],
+   "standards": [
+    "HSS-CP.A.2",
+    "MA.912.DP.4.2"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "meeting-problems",
+   "stage": 2,
+   "order": 14,
+   "title": "(Extension) Solve meeting problems on a supplied arrival-time square by subtracting the two non-meeting triangles",
+   "new_element": "The 'within c minutes' event as the square minus two corner right triangles",
+   "cases": "Two independent arrival times, each uniform over one hour (1:00-2:00 PM, read as minutes 0-60), and each person waits c minutes (c = 10, 12, 15, 20, 30). The arrival-time square and the two boundary lines (one person exactly c minutes later than the other) are supplied as a drawing; students decide which side is 'meet' by testing sample points, not by graphing inequalities. Non-meeting regions are two congruent right triangles with legs 60 - c. Answers as exact fractions, any equivalent form. No calculator.",
+   "prior": [
+    {
+     "skill": "Two independent uniform quantities as a uniform point in a square",
+     "topic": "subgoal:two-variable-square",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Complement as whole minus remainder regions",
+     "topic": "subgoal:complement-region",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Area of right triangles from leg lengths",
+     "topic": "secondary-t5-12-area-of-polygons",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.meeting-problem-triangles-mis-sized",
+    "mc.probability.one-dimensional-answer-for-two-variables",
+    "mc.probability.meeting-corner-triangle-leg-as-wait-time"
+   ],
+   "standards": [
+    "HSS-CP.A.2",
+    "HSG-MG.A.1",
+    "G.13B"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "detect-nonuniformity",
+   "stage": 3,
+   "order": 15,
+   "title": "Recognize non-uniform sampling when equal-measure regions get unequal probabilities",
+   "new_element": "Diagnostic criterion: unequal probabilities on equal measures means sampling is not uniform",
+   "cases": "Two to four equal-area regions with given probabilities (0.8/0.2; 0.1/0.4/0.2/0.3), the point always landing in the whole region. Qualitative concentration diagrams only when their meaning is stated.",
+   "prior": [
+    {
+     "skill": "Equal measure means equal chance under uniformity",
+     "topic": "subgoal:equal-measure-equal-chance",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Non-uniform probability models (7.SP.C.7.b)",
+     "topic": "secondary-t5-24-probability-concepts",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Compare simple probabilities given as fractions, decimals or percents",
+     "topic": "primary.ratios.convert-percentage-fraction-decimal",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.equiprobability-bias"
+   ],
+   "standards": [
+    "7.SP.C.7",
+    "7.SP.C.7.b"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "ratio-vs-probability-counterexample",
+   "stage": 3,
+   "order": 16,
+   "title": "Use a numerical counterexample to show that a measure ratio need not equal the event's probability",
+   "new_element": "Rejecting an unjustified geometric probability by counterexample",
+   "cases": "Simple unequal probability allocations to known regions, with the probabilities given directly. No density functions or integration.",
+   "prior": [
+    {
+     "skill": "Recognize non-uniformity",
+     "topic": "subgoal:detect-nonuniformity",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Area ratios",
+     "topic": "subgoal:area-ratio-polygons",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.measure-ratio-range-proves-probability"
+   ],
+   "standards": [
+    "7.SP.C.7",
+    "7.SP.C.7.b"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "single-event-coincidence",
+   "stage": 3,
+   "order": 17,
+   "title": "Distinguish a rule that holds for all events from an accidental equality for one event",
+   "new_element": "Equality for one event does not establish uniformity, and non-uniformity does not forbid equality for one event",
+   "cases": "A non-uniform model on four equal-area cells with probabilities given as whole-number percents (10%, 40%, 20%, 30%) or tenths written as fractions, and a two-cell event whose probability happens to equal its area share. Additions stay within whole-number percents, so no decimal arithmetic is required.",
+   "prior": [
+    {
+     "skill": "Counterexample reasoning",
+     "topic": "subgoal:ratio-vs-probability-counterexample",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Add the measures/probabilities of disjoint pieces",
+     "topic": "subgoal:disjoint-union-regions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read probabilities as percents and compare with area shares",
+     "topic": "primary.ratios.convert-percentage-fraction-decimal",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.one-match-proves-uniformity"
+   ],
+   "standards": [
+    "7.SP.C.7.b",
+    "HSS-CP.A.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "evaluate-real-mechanism",
+   "stage": 3,
+   "order": 18,
+   "title": "Decide whether a real-world sampling mechanism justifies the uniform geometric model, with a context-based reason",
+   "new_element": "Checking the equal-likelihood assumption against the physical or human process",
+   "cases": "Raindrops on a patio (plausibly uniform). A meteorite landing on Earth (roughly uniform by area). A skilled darts player aiming at the bullseye (not uniform). Shoppers parking near the entrance (not uniform). Particles concentrated near a source (not uniform). State whether misses outside the region are possible and whether the probability is conditional on landing in the region.",
+   "prior": [
+    {
+     "skill": "Sample region representation",
+     "topic": "subgoal:sample-region-event",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Counterexample reasoning",
+     "topic": "subgoal:ratio-vs-probability-counterexample",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Circle/target area ratios",
+     "topic": "subgoal:circle-sector-targets",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.random-implies-uniform",
+    "mc.probability.nonuniform-probability-does-not-exist"
+   ],
+   "standards": [
+    "7.SP.C.7",
+    "HSG-MG.A.1",
+    "G.13B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "model-vs-data",
+   "stage": 3,
+   "order": 19,
+   "title": "Compare the measure-ratio prediction with observed frequencies, using repeated uniform simulations as a variability benchmark, and judge the evidence about the uniform model",
+   "new_element": "Model-versus-data check for a spatial probability model against a simulated variability benchmark",
+   "cases": "Expected count from the model (7.SP.C.6). Repeated simulated uniform samples of the same size (spreadsheet or applet; technology items) to see how much counts vary by chance; simulation results may also be supplied as a table. Observed data far outside that spread (evidence against the uniform model) versus data inside it (consistent with, but not proof of, uniformity). Several regions checked at once (e.g., four quadrants plus the bullseye), since a non-uniform mechanism can match one region's share. Small versus large numbers of trials. No formal hypothesis testing.",
+   "prior": [
+    {
+     "skill": "Evaluate the sampling mechanism",
+     "topic": "subgoal:evaluate-real-mechanism",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Single-event match does not prove uniformity",
+     "topic": "subgoal:single-event-coincidence",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Predict approximate relative frequency from a probability and expect chance variation (7.SP.C.6)",
+     "topic": "secondary-t5-24-probability-concepts",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Compare model probabilities with observed relative frequencies and explain discrepancies (7.SP.C.7, 7.SP.C.7.b)",
+     "topic": "secondary-t5-24-probability-concepts",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.sample-should-mirror-population",
+    "mc.probability.one-match-proves-uniformity"
+   ],
+   "standards": [
+    "7.SP.C.6",
+    "7.SP.C.7",
+    "7.SP.C.7.b",
+    "HSS-IC.A.2",
+    "7.6I",
+    "MA.7.DP.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "monte-carlo-estimate",
+   "stage": 3,
+   "order": 20,
+   "title": "(Extension) Estimate an unknown area from the fraction of uniformly random points that land inside it",
+   "new_element": "Inverting the measure ratio: unknown area is about the hit proportion times the known total area",
+   "cases": "Estimate the area of a lake on a map from points dropped uniformly over the map. Estimate pi from uniform points in a 2 by 2 square with an inscribed circle of radius 1: the estimated circle area (hit proportion times 4) approximates pi because the circle's area is pi times 1 squared. Compare estimates for 100 and for 1,000 points (technology). Not required for stage 3 mastery.",
+   "prior": [
+    {
+     "skill": "Area ratios",
+     "topic": "subgoal:area-ratio-polygons",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Model-versus-data reasoning about sample size",
+     "topic": "subgoal:model-vs-data",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Fraction of a quantity (proportion times total area)",
+     "topic": "primary.fractions.fraction-of-quantity",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Circle area A = pi r^2, read with r = 1 as A = pi (pi variant only)",
+     "topic": "secondary-t5-21-area-and-circumference-of-circles",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.sample-statistic-as-exact-parameter",
+    "mc.probability.raw-hit-count-as-area-estimate"
+   ],
+   "standards": [
+    "7.SP.C.6",
+    "HSS-IC.A.2",
+    "HSG-MG.A.1"
+   ],
+   "scope": "extension"
+  }
+ ]
+}

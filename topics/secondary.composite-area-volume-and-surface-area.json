@@ -1,0 +1,1018 @@
+{
+ "id": "secondary.composite-area-volume-and-surface-area",
+ "title": "Composite area, volume, and surface area",
+ "strand": "Geometry",
+ "grade": "7",
+ "grade_note": "7",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Split a composite polygon or composite solid into pieces whose interiors do not overlap, and label every dimension of each piece, including unlabeled lengths found by subtracting from aligned totals (whole numbers), on at least 4 of 5 unfamiliar figures."
+  },
+  {
+   "stage": 2,
+   "text": "Find the area of a composite polygon and the volume of a composite solid made of right prisms, by adding non-overlapping parts or subtracting a removed part, using V = Bh for right prisms with triangular, trapezoid or composite-polygon bases, with whole-number, fraction and decimal dimensions, and giving answers in square or cubic units. (TEKS: model the pyramid as one third of a prism and find pyramid volume with V = (1/3)Bh.)"
+  },
+  {
+   "stage": 3,
+   "text": "Find the surface area of a composite solid by identifying exposed surfaces and internal contact regions (whole or partial faces), and justify why joining solids adds their volumes but requires subtracting twice each contact area. Choose area, surface area or volume, and the region counted, to solve real-world problems. (B.E.S.T./TEKS: cylinder volume and surface area from a net, and missing-height or missing-base problems.)"
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "7.G.B.6",
+   "5.MD.C.5.c",
+   "6.G.A.1",
+   "6.G.A.2",
+   "6.G.A.4",
+   "3.MD.C.7.d"
+  ],
+  "teks": [
+   "7.8A",
+   "7.8B",
+   "7.9A",
+   "7.9C",
+   "6A.12C",
+   "7A.10C",
+   "7A.10D",
+   "7A.10E",
+   "7A.11B",
+   "7A.11C",
+   "7A.11D",
+   "7A.11E",
+   "G.11B"
+  ],
+  "best": [
+   "MA.6.GR.2.2",
+   "MA.6.GR.2.3",
+   "MA.7.GR.1.2",
+   "MA.7.GR.2.1",
+   "MA.7.GR.2.2",
+   "MA.7.GR.2.3"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t5-13-volume-of-rectangular-prisms-fractional-edges",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "vol-additive",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-14-surface-area-and-nets",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "sa-whole-face",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-21-area-and-circumference-of-circles",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "area-additive",
+   "kind": "recommended",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-21-area-and-circumference-of-circles",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "cyl-volume-bh",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.geometry.nets-rectangular-prism-cylinder-pyramid",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "cyl-surface-area-net",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "vol-missing-dimension",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "area-additive",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.fractions.unlike-fractions",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "area-additive",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.column-subtraction",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "area-subtractive",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-02-unit-rates-and-ratio-tables",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "apply-cost-coverage",
+   "kind": "recommended",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-23-cross-sections-and-composite-area-volume",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "vol-prism-bh",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "comp-partition",
+   "stage": 1,
+   "order": 1,
+   "title": "Represent a composite solid (and composite polygon) as pieces whose interiors do not overlap",
+   "new_element": "An exhaustive decomposition: the pieces cover the solid exactly once (no overlap of interiors, no gaps)",
+   "cases": "Start with exploded physical models (blocks or snap-cube solids pulled apart), then exploded drawings, then oblique drawings (217-Q1: no drawing-reading gate). L-shaped or stepped solid of 2 rectangular prisms, then 3, then a box with a triangular-prism roof (partition only, no volume yet). Two different valid partitions of the same solid. Recognize an overlapping or gap-leaving partition as invalid. Shared boundary faces are allowed. Log drawing-reading errors separately from partition errors.",
+   "prior": [
+    {
+     "skill": "Volume as filling with cubic units; block solids as layers of cubes",
+     "topic": "v2.extension.volume-foundation",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Additivity of area for rectilinear figures",
+     "topic": "primary.measurement.area-composite-shapes",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Recognize right rectangular and triangular prisms",
+     "topic": "primary.geometry.3d-shape-properties-faces-edges-vertices",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.accepts-gaps-or-overlaps-in-covering"
+   ],
+   "standards": [
+    "7.G.B.6",
+    "5.MD.C.5.c",
+    "6.G.A.1",
+    "MA.7.GR.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "comp-hidden-dimension",
+   "stage": 1,
+   "order": 2,
+   "title": "Infer an unlabeled part dimension from aligned total and partial lengths (whole numbers)",
+   "new_element": "An unlabeled part dimension is a part-whole relationship (total length minus labeled part)",
+   "cases": "Stepped polygons and stepped solids with right-angle and alignment markings. Whole-number lengths 1-20 only in this stage. Fractional and decimal hidden lengths first appear in area-additive, after their arithmetic readiness is gated. No measuring or estimating from the picture. No calculator.",
+   "prior": [
+    {
+     "skill": "Exhaustive non-overlapping partition",
+     "topic": "subgoal:comp-partition",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract whole-number lengths within 20 (readiness check at entry)",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.does-not-deduce-unlabeled-lengths",
+    "mc.area-perimeter.uses-whole-length-for-a-part"
+   ],
+   "standards": [
+    "7.G.B.6",
+    "6.G.A.1",
+    "3.MD.C.7.d",
+    "MA.7.GR.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "area-additive",
+   "stage": 2,
+   "order": 3,
+   "title": "Composite polygon area when part dimensions must be inferred: one plan, several area formulas",
+   "new_element": "Using inferred (unlabeled) part dimensions as the bases and heights in a decomposition that applies different area formulas to different parts",
+   "cases": "Brief review of familiar polygon decomposition (6.G.A.1, 3.MD.C.7.d), treated as review rather than new content. Then stepped and house-shaped figures where at least one part's length or height must be inferred from the whole. Then trapezoid and parallelogram parts. Whole numbers first, with every multiplication step one-digit x multi-digit or a multiple of 10 (no calculator). Then fractional and decimal sides, including fractional and decimal hidden lengths (calculator allowed for decimal-heavy items). Two decompositions give the same area. Square units, in customary and metric contexts. Optional (only after circle area, recommended link L4): figures with a semicircle or quarter circle; these serve TEKS 7.9C/7A.11B, which are owned for circle parts by Area and perimeter of composite figures.",
+   "prior": [
+    {
+     "skill": "Area formulas for rectangle, triangle, parallelogram, trapezoid, selecting the perpendicular height (ancestor; readiness check at stage 2 entry, targeted review if not fluent)",
+     "topic": "secondary-t5-12-area-of-polygons",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Exhaustive partition",
+     "topic": "subgoal:comp-partition",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Infer hidden lengths",
+     "topic": "subgoal:comp-hidden-dimension",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Recall one-digit multiplication facts (ancestor; readiness check; a fact chart or calculator is allowed for students not yet automatic, so the geometry is not blocked)",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Add, subtract and multiply the decimals used (decimal cases only)",
+     "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add and subtract fractions and mixed numbers with unlike denominators (fractional hidden lengths and area sums)",
+     "topic": "primary.fractions.unlike-fractions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply fractions for fractional part areas (ancestor; readiness check)",
+     "topic": "primary.fractions.multiply-fraction-by-fraction",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.ignores-cutout-uses-enclosing-area",
+    "mc.measurement-units.wrong-unit-dimension",
+    "mc.area-perimeter.uses-slant-side-as-height",
+    "mc.area-perimeter.uses-whole-length-for-a-part"
+   ],
+   "standards": [
+    "7.G.B.6",
+    "6.G.A.1",
+    "3.MD.C.7.d",
+    "MA.6.GR.2.2",
+    "MA.7.GR.1.2",
+    "7.9C",
+    "7A.11B",
+    "G.11B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "area-subtractive",
+   "stage": 2,
+   "order": 4,
+   "title": "Composite area by subtracting a removed region (whole minus hole)",
+   "new_element": "Complement subtraction for area (area of enclosing figure minus area of removed region)",
+   "cases": "Rectangle with a corner notch; picture frame or walkway around a pool; rectangular or triangular hole. Choosing between adding and subtracting. Whole numbers, then fractions and decimals. Consistent units, no prices (costing is in apply-cost-coverage).",
+   "prior": [
+    {
+     "skill": "Additive composite area",
+     "topic": "subgoal:area-additive",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multi-digit subtraction of the areas involved",
+     "topic": "primary.numbers.column-subtraction",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract decimals (decimal cases only)",
+     "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract fractions and mixed numbers with unlike denominators (fractional cases only)",
+     "topic": "primary.fractions.unlike-fractions",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.adds-cutout-area",
+    "mc.area-perimeter.mixes-lengths-into-area-sums",
+    "mc.area-perimeter.copies-a-nearby-length"
+   ],
+   "standards": [
+    "7.G.B.6",
+    "MA.7.GR.1.2",
+    "7.9C",
+    "7A.11B",
+    "G.11B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "vol-additive",
+   "stage": 2,
+   "order": 5,
+   "title": "Composite volume by adding the volumes of non-overlapping rectangular prisms",
+   "new_element": "Additivity of volume applied to a self-chosen 3D partition (solids meeting only along faces)",
+   "cases": "Rectangular prisms only: two (5.MD.C.5.c), then three. Whole-number edges with every multiplication step one-digit x multi-digit or a multiple of 10 (no calculator). Then fractional and decimal edges. Check that two partitions give the same volume. Reasonableness by bounds: the bounding box's volume is an upper bound. Cubic units, customary and metric. Triangular-prism parts wait for vol-prism-bh.",
+   "prior": [
+    {
+     "skill": "Volume of a right rectangular prism V = lwh = Bh with whole-number and fractional edges",
+     "topic": "secondary-t5-13-volume-of-rectangular-prisms-fractional-edges",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Infer part dimensions",
+     "topic": "subgoal:comp-hidden-dimension",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Exhaustive partition",
+     "topic": "subgoal:comp-partition",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Recall one-digit multiplication facts (or calculator/fact support)",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Add fractional volumes with unlike denominators, including mixed numbers",
+     "topic": "primary.fractions.unlike-fractions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply and add decimals (decimal cases only)",
+     "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.accepts-gaps-or-overlaps-in-covering",
+    "mc.volume.uses-bounding-box-for-composite-solid",
+    "mc.area-perimeter.subtracts-contact-face-area-from-volume"
+   ],
+   "standards": [
+    "7.G.B.6",
+    "5.MD.C.5.c",
+    "6.G.A.2",
+    "MA.6.GR.2.3",
+    "7.9A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "vol-subtractive",
+   "stage": 2,
+   "order": 6,
+   "title": "Remaining volume by subtracting a removed rectangular solid",
+   "new_element": "Complement subtraction for volume (enclosing prism minus removed prism)",
+   "cases": "One rectangular notch, cavity or through-tunnel with given dimensions in an enclosing rectangular prism. Whole numbers, then fractions and decimals. Surface area is not computed here.",
+   "prior": [
+    {
+     "skill": "Additive composite volume",
+     "topic": "subgoal:vol-additive",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Complement idea for area",
+     "topic": "subgoal:area-subtractive",
+     "level": "accurate",
+     "role": "transfer"
+    },
+    {
+     "skill": "Multi-digit subtraction",
+     "topic": "primary.numbers.column-subtraction",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract fractions and mixed numbers with unlike denominators (fractional cases)",
+     "topic": "primary.fractions.unlike-fractions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract decimals (decimal cases)",
+     "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.keeps-enclosing-volume-after-removal",
+    "mc.volume.subtracts-opening-area-instead-of-cavity-volume"
+   ],
+   "standards": [
+    "7.G.B.6",
+    "7.9A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "vol-prism-bh",
+   "stage": 2,
+   "order": 7,
+   "title": "Volume of a right prism with a non-rectangular base: V = Bh",
+   "new_element": "Every section of a right prism parallel to its base is congruent to the base, so volume = base area B x perpendicular distance h between the bases (layers of B unit cubes, h deep)",
+   "cases": "Triangular prism as half of a rectangular box cut through two opposite edges (check that V = Bh gives half the box). Then right triangular and trapezoid-base prisms, with B from one polygon formula. Prism lying on its side, so the base is not at the bottom. h is the perpendicular distance between the bases, never a slanted edge.",
+   "prior": [
+    {
+     "skill": "Cross-section parallel to a base",
+     "topic": "secondary-t5-23-cross-sections-and-composite-area-volume",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "V = lwh = Bh for rectangular prisms",
+     "topic": "secondary-t5-13-volume-of-rectangular-prisms-fractional-edges",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Triangle and trapezoid area (readiness check as in area-additive)",
+     "topic": "secondary-t5-12-area-of-polygons",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Additive composite volume (half-box argument)",
+     "topic": "subgoal:vol-additive",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.volume.bh-only-for-boxes",
+    "mc.volume.uses-nonperpendicular-edge-as-height",
+    "mc.shapes.base-is-the-bottom-face"
+   ],
+   "standards": [
+    "7.G.B.6",
+    "7.9A",
+    "6A.12C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "vol-composite-base-prism",
+   "stage": 2,
+   "order": 8,
+   "title": "Volume of a right prism whose base is a composite polygon (composite solids with a uniform cross-section)",
+   "new_element": "A composite solid with a uniform cross-section can be treated as one prism whose B is a composite polygon, as an alternative to splitting the solid",
+   "cases": "House-shaped tent (box plus triangular-prism roof), solved both as one prism with a pentagon base and as box + triangular prism. L-shaped base (links back to vol-additive). Trapezoid-plus-rectangle base. Prism lying on its side. Optional, only after circle area (recommended link L4): a solid with a constant cross-section that includes a semicircle, such as a rectangular prism joined to a half-cylinder; it is not a prism (its base is not a polygon), but the same reasoning applies: volume = cross-section area x length.",
+   "prior": [
+    {
+     "skill": "V = Bh for non-rectangular right prisms",
+     "topic": "subgoal:vol-prism-bh",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Composite polygon area",
+     "topic": "subgoal:area-additive",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Additive composite volume (cross-check method)",
+     "topic": "subgoal:vol-additive",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.methods-can-disagree",
+    "mc.volume.base-length-product-regardless-of-shape",
+    "mc.shapes.base-is-the-bottom-face"
+   ],
+   "standards": [
+    "7.G.B.6",
+    "7.9A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "pyramid-one-third-prism",
+   "stage": 2,
+   "order": 9,
+   "title": "A pyramid holds one third of the prism with the same base and height",
+   "new_element": "The 1/3 relationship between a pyramid and a prism with congruent bases and equal heights: V_pyramid = V_prism / 3 = (1/3)Bh",
+   "cases": "Physical or virtual filling/pouring models: a rectangular prism and a rectangular pyramid, then a triangular prism and a triangular pyramid, each pair with congruent bases and equal heights (the pyramid is filled and poured three times). Explain the relationship verbally and symbolically and connect V = Bh to V = (1/3)Bh, with B the base area. Contrast pairs with unequal heights or different bases, where the 1/3 relation does not apply. h is the perpendicular height, not the slant height.",
+   "prior": [
+    {
+     "skill": "V = Bh for right prisms with rectangular and triangular bases",
+     "topic": "subgoal:vol-prism-bh",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize a right rectangular pyramid, its base, apex and perpendicular height",
+     "topic": "secondary-t5-23-cross-sections-and-composite-area-volume",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.volume.one-third-for-any-pair",
+    "mc.volume.cone-half-of-cylinder",
+    "mc.volume.uses-nonperpendicular-edge-as-height"
+   ],
+   "standards": [
+    "7.8A",
+    "7.8B",
+    "7A.10D",
+    "7A.10E"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "pyramid-volume",
+   "stage": 2,
+   "order": 10,
+   "title": "Volume of rectangular and triangular pyramids with V = (1/3)Bh",
+   "new_element": "Computing pyramid volume as one third of base area times perpendicular height, with B found from the rectangle or triangle formula",
+   "cases": "Rectangular pyramids, then triangular pyramids (two different heights: the triangle's height inside B, and the pyramid's perpendicular height h). Slant height given as a distractor. Whole numbers, then B or h not divisible by 3 (fraction answers accepted in any equivalent form), then decimals. Real-world contexts (tents, roofs, paperweights). Mixed practice with prism volume V = Bh. Missing height or base area is in vol-missing-dimension (stage 3).",
+   "prior": [
+    {
+     "skill": "Pyramid as one third of a prism",
+     "topic": "subgoal:pyramid-one-third-prism",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Rectangle and triangle area",
+     "topic": "secondary-t5-12-area-of-polygons",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply by a fraction (1/3 of a whole number or fraction)",
+     "topic": "primary.fractions.multiply-fraction-by-fraction",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Prism volume for mixed practice",
+     "topic": "subgoal:vol-prism-bh",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.uses-base-triangle-height-as-pyramid-height",
+    "mc.volume.drops-formula-coefficient",
+    "mc.volume.cone-half-of-cylinder",
+    "mc.volume.uses-nonperpendicular-edge-as-height"
+   ],
+   "standards": [
+    "7.9A",
+    "7A.11D"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "partition-independence",
+   "stage": 3,
+   "order": 11,
+   "title": "Justify why different valid partitions (or add versus subtract) give the same area or volume",
+   "new_element": "Partition independence follows from exact coverage without overlapping interiors (an argument, not matching numbers)",
+   "cases": "One stepped solid or rectilinear region with two supplied additive partitions; then an additive method compared with a complement method. Includes a pair in which one 'partition' overlaps and gives a wrong total.",
+   "prior": [
+    {
+     "skill": "Exhaustive partition",
+     "topic": "subgoal:comp-partition",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Additive composite volume",
+     "topic": "subgoal:vol-additive",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtractive volume",
+     "topic": "subgoal:vol-subtractive",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.methods-can-disagree",
+    "mc.area-perimeter.accepts-work-because-total-matches"
+   ],
+   "standards": [
+    "7.G.B.6",
+    "5.MD.C.5.c"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sa-contact-classify",
+   "stage": 3,
+   "order": 12,
+   "title": "Distinguish internal contact regions from exposed surfaces (including hidden but external faces)",
+   "new_element": "A surface's status changes where pieces touch: contact regions become internal, while hidden is not the same as internal",
+   "cases": "Two prisms joined across a whole face; physical and exploded models before opaque drawings. Include bottom and back faces that are not visible in the drawing but are still external. Classification only, no surface-area totals.",
+   "prior": [
+    {
+     "skill": "Surface area as the set of all faces of a prism, exterior versus interior; accurately list every face, including hidden ones",
+     "topic": "secondary-t5-14-surface-area-and-nets",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Exhaustive partition",
+     "topic": "subgoal:comp-partition",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.counts-only-visible-parts-of-solid"
+   ],
+   "standards": [
+    "7.G.B.6",
+    "6.G.A.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sa-whole-face",
+   "stage": 3,
+   "order": 13,
+   "title": "Composite surface area by summing exposed faces (whole-face contact)",
+   "new_element": "An exposed-face inventory as the method for composite surface area",
+   "cases": "Two unit cubes (10 faces, not 12), rows of cubes, two equal-face boxes stacked, then a triangular-prism roof on a box (right-triangle roof faces with given slant dimensions). List exposed faces explicitly. Same-unit dimensions 1-10 at first.",
+   "prior": [
+    {
+     "skill": "Contact versus exposed classification",
+     "topic": "subgoal:sa-contact-classify",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Single-prism face areas and their sum",
+     "topic": "secondary-t5-14-surface-area-and-nets",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.counts-hidden-contact-faces",
+    "mc.shapes.counts-only-visible-parts-of-solid"
+   ],
+   "standards": [
+    "7.G.B.6",
+    "6.G.A.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sa-double-subtraction",
+   "stage": 3,
+   "order": 14,
+   "title": "Justify subtracting twice the contact area: S = S1 + S2 - 2A",
+   "new_element": "Double-counting explanation: the contact region was counted once in each part, so it is removed twice",
+   "cases": "Two solids with disjoint interiors sharing one planar contact region of area A. Derive the rule from the exposed-face inventory and check it against the face count.",
+   "prior": [
+    {
+     "skill": "Exposed-face inventory",
+     "topic": "subgoal:sa-whole-face",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Volume additivity (contrast case)",
+     "topic": "subgoal:vol-additive",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.removes-shared-part-only-once",
+    "mc.area-perimeter.subtracts-contact-face-area-from-volume"
+   ],
+   "standards": [
+    "7.G.B.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sa-partial-contact",
+   "stage": 3,
+   "order": 15,
+   "title": "Composite surface area with partial contact (a smaller block on a larger face)",
+   "new_element": "A contact region may be only part of a face (subtract twice the footprint, not a whole face)",
+   "cases": "Small box centered on a large box, then offset, then flush with one edge. Footprint fully inside the larger face. Check S1 + S2 - 2A against a direct exposed-face count. Solid on the ground with the bottom excluded only when the task says so.",
+   "prior": [
+    {
+     "skill": "Double-subtraction rule",
+     "topic": "subgoal:sa-double-subtraction",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Single-prism surface area",
+     "topic": "secondary-t5-14-surface-area-and-nets",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Complement idea for area (exposed ring = face minus footprint)",
+     "topic": "subgoal:area-subtractive",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.removes-whole-face-under-partial-contact",
+    "mc.area-perimeter.removes-shared-part-only-once"
+   ],
+   "standards": [
+    "7.G.B.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sa-cut-join-invariance",
+   "stage": 3,
+   "order": 16,
+   "title": "Predict and justify how volume and surface area change when solids are joined, cut or rearranged",
+   "new_element": "Contrast argument: volume is invariant under cutting and joining, surface area is not",
+   "cases": "Joining two blocks (volume adds, surface area drops by 2 x contact). Cutting one block (total volume unchanged, surface area grows by 2 x the cross-section area). Rearranging the same cubes into different shapes (same volume, different surface area).",
+   "prior": [
+    {
+     "skill": "Partial-contact surface area",
+     "topic": "subgoal:sa-partial-contact",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Cross-section as the new cut surface",
+     "topic": "secondary-t5-23-cross-sections-and-composite-area-volume",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Partition independence of volume",
+     "topic": "subgoal:partition-independence",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.cutting-preserves-total-surface-area",
+    "mc.area-perimeter.area-and-perimeter-change-together"
+   ],
+   "standards": [
+    "7.G.B.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "apply-choose-measure",
+   "stage": 3,
+   "order": 17,
+   "title": "Choose area, surface area or volume, and the region counted, for a real-world composite task",
+   "new_element": "The task's physical purpose determines both the attribute measured and the region counted",
+   "cases": "Fill versus coat the same composite (soil, concrete or water versus paint or wrap). Carpet or sod (area). The task states explicitly whether the bottom is coated. Dimensions in one consistent unit (customary or metric), whole numbers then decimals (calculator allowed for decimal items). No prices, rates or unit conversions.",
+   "prior": [
+    {
+     "skill": "Additive composite volume",
+     "topic": "subgoal:vol-additive",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Composite surface area with partial contact",
+     "topic": "subgoal:sa-partial-contact",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Decimal operations (decimal cases)",
+     "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.counts-hidden-contact-faces",
+    "mc.area-perimeter.always-excludes-bottom-faces",
+    "mc.area-perimeter.confuses-surface-area-with-volume",
+    "mc.measurement-units.labels-length-with-cubic-units"
+   ],
+   "standards": [
+    "7.G.B.6",
+    "7.9A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "cyl-volume-bh",
+   "stage": 3,
+   "order": 18,
+   "title": "Volume of a right circular cylinder as V = Bh",
+   "new_element": "Extending V = Bh to a cylinder: every section parallel to the base is a congruent circle, so B = pi r^2 and V = pi r^2 h",
+   "cases": "Radius given, then diameter given. Tanks, cans, pipes. Volume exact in terms of pi, then approximated (pi key or 3.14, as the item states; calculator allowed), in cubic units; bound check 3r^2h < V < 3.2r^2h. The formula is rebuilt from V = Bh, not memorized. The radius is never the unknown; a missing height is in vol-missing-dimension. A cylinder is not a prism.",
+   "prior": [
+    {
+     "skill": "V = Bh from congruent parallel sections",
+     "topic": "subgoal:vol-prism-bh",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Circle area from radius or diameter, exact and approximated",
+     "topic": "secondary-t5-21-area-and-circumference-of-circles",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.circles.diameter-for-radius",
+    "mc.properties.exponent-applied-beyond-base",
+    "mc.measurement-units.labels-length-with-cubic-units",
+    "mc.volume.circumference-times-height"
+   ],
+   "standards": [
+    "MA.7.GR.2.3",
+    "7A.10C",
+    "7A.11E"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "cyl-surface-area-net",
+   "stage": 3,
+   "order": 19,
+   "title": "Surface area of a right circular cylinder from its net, in context",
+   "new_element": "Labeling a cylinder's net as two circles of area pi r^2 and a lateral rectangle of length 2 pi r (or pi d) and width h, and choosing from the context which parts count",
+   "cases": "Net given, then 3D figure given (sketch and label the net). Closed tank (both bases plus lateral), open-top can (one base plus lateral), label (lateral area only). Covering problems, and material cost only as one multiplication by a given price per square unit. Answers in terms of pi or approximated (calculator allowed), in square units. No memorized formula; the radius is never the unknown. One shared sub-goal for MA.7.GR.2.1 and MA.7.GR.2.2.",
+   "prior": [
+    {
+     "skill": "Cylinder net: the lateral surface unrolls into a rectangle whose length is the distance around the base",
+     "topic": "primary.geometry.nets-rectangular-prism-cylinder-pyramid",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Circumference and area of a circle from radius or diameter",
+     "topic": "secondary-t5-21-area-and-circumference-of-circles",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Choose the measure and the region counted from the context",
+     "topic": "subgoal:apply-choose-measure",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Use a given unit price (cost cases only)",
+     "topic": "secondary-t5-02-unit-rates-and-ratio-tables",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.adds-side-increase-directly-to-area",
+    "mc.area-perimeter.ignores-context-on-which-surfaces-count",
+    "mc.area-perimeter.uses-pi-r-squared-for-curved-surface",
+    "mc.circles.distance-around-as-across"
+   ],
+   "standards": [
+    "MA.7.GR.2.1",
+    "MA.7.GR.2.2",
+    "7A.11C"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "vol-missing-dimension",
+   "stage": 3,
+   "order": 20,
+   "title": "Find a missing height or base area from a given volume (prism, pyramid, cylinder)",
+   "new_element": "Using a volume formula backward: undo the multiplication to find the missing height or base area (h = V/B for a prism or cylinder, h = 3V/B for a pyramid)",
+   "cases": "Right prism missing height (whole numbers), then rectangular or triangular pyramid missing height or base area, then cylinder missing height with the volume given exactly in pi (divide pi out) or approximately (calculator allowed). Written as an equation and solved by inverse operations. The radius is never the unknown (no square roots).",
+   "prior": [
+    {
+     "skill": "Solve one- and two-step equations by undoing operations",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Prism volume V = Bh",
+     "topic": "subgoal:vol-prism-bh",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Pyramid volume V = (1/3)Bh",
+     "topic": "subgoal:pyramid-volume",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Cylinder volume V = pi r^2 h",
+     "topic": "subgoal:cyl-volume-bh",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.divides-to-undo-unit-fraction-factor",
+    "mc.volume.divides-by-part-of-base",
+    "mc.volume.keeps-pi-in-length"
+   ],
+   "standards": [
+    "7.9A",
+    "7A.11D",
+    "MA.7.GR.2.3",
+    "7A.11E"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "apply-cost-coverage",
+   "stage": 3,
+   "order": 21,
+   "title": "Optional extension: turn a composite measure into cost or a number of containers using a rate",
+   "new_element": "Converting a measured quantity into a purchase via a rate, rounding up when only whole containers can be bought",
+   "cases": "Sod or carpet at a price per square foot; concrete or soil at a price per cubic foot. Paint coverage in square feet per quart or gallon, where paint is sold only in whole containers, so the quotient is rounded up. Cubic yards appear only with the conversion stated as a given rate (27 cu ft = 1 cu yd). Calculator allowed. Gated separately from the measure-selection core.",
+   "prior": [
+    {
+     "skill": "Choose measure and region",
+     "topic": "subgoal:apply-choose-measure",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Use unit rates (price per unit, coverage per container) and given conversion rates",
+     "topic": "secondary-t5-02-unit-rates-and-ratio-tables",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply and divide decimals with money",
+     "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.arithmetic-on-unconverted-unit-numerals",
+    "mc.mul-div.fractional-answer-for-whole-items",
+    "mc.estimation.rounds-nearest-when-context-needs-direction",
+    "mc.ratio-rate.divides-unit-cost-by-quantity"
+   ],
+   "standards": [
+    "7.G.B.6"
+   ],
+   "scope": "extension"
+  }
+ ]
+}

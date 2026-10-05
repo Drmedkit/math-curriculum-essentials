@@ -1,0 +1,679 @@
+{
+ "id": "v2.extension.integral-calculus",
+ "title": "Definite integral as accumulation",
+ "strand": "Functions & Trigonometry",
+ "grade": "HS",
+ "grade_note": "Grade 11-12: AP Calculus AB/BC, Florida B.E.S.T. Calculus (MA.912.C), or college Calculus I. Beyond CCSSM; not counted as on-grade CCSSM coverage. Selected objectives from AP CED 6.1-6.3 (6.2 now including trapezoidal sums), 6.6 and the graph/table parts of 8.2-8.3. AP 8.1 (average value) is NOT covered here.",
+ "scope": "extension",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Explain the definite integral of f(x) dx from a to b, with fixed numerical bounds, as the limit of Riemann sums: the signed amount a rate accumulates over [a, b]. Estimate it with left, right, midpoint and trapezoidal sums from a formula, graph or table, read its notation (integrand, dx, bounds) in context, and evaluate it exactly from a graph of segments and semicircles as signed area."
+  },
+  {
+   "stage": 2,
+   "text": "Use the properties of definite integrals with supplied values and graphs, justifying each from Riemann sums: reversed and equal bounds, additivity over adjacent intervals, the sum and constant-multiple rules, and the comparison property with the bounds m(b - a) <= integral <= M(b - a). Use a spreadsheet or a calculator's numerical integration to compute and refine approximations, reporting them to 3 decimal places and labeling them as approximations."
+  },
+  {
+   "stage": 3,
+   "text": "Use the definite integral of a rate to find the net change in a quantity and a final amount from an initial value, exactly from graphs or supplied values and approximately (labeled as estimates, with the named sum) from tables. State and justify the units of the result (integrand units x variable units), and explain with numbers why displacement (signed integral) and total distance (integral of the absolute value) differ."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSN-Q.A.1"
+  ],
+  "teks": [],
+  "best": [
+   "MA.912.C.4.1",
+   "MA.912.C.4.2",
+   "MA.912.C.4.3",
+   "MA.912.C.4.6",
+   "MA.912.C.5.5"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t8-15-limits-intuitive-and-algebraic",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "integral-as-limit",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t8-16-introduction-to-derivatives-pre-calculus",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "net-change-interpretation",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t5-12-area-of-polygons",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "accum-piecewise-constant",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-21-area-and-circumference-of-circles",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "geometric-signed-area",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-02-reasoning-with-units-and-quantities",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "integral-units",
+   "kind": "recommended",
+   "role": "component",
+   "level": "fluent"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "accum-piecewise-constant",
+   "stage": 1,
+   "order": 1,
+   "title": "Accumulated amount from a piecewise-constant rate is the area under the rate-time graph",
+   "new_element": "Area under a rate-time graph = accumulated amount (rate x width per piece)",
+   "cases": "One constant rate; two or three constant pieces; unequal piece widths; units gal/min, mi/h, $/day (metric second: L/min, km/h). No calculator.",
+   "prior": [
+    {
+     "skill": "amount = constant rate x elapsed time",
+     "topic": "secondary-t5-16-proportional-relationships",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "rectangle area from width and height, including fractional dimensions",
+     "topic": "secondary-t5-12-area-of-polygons",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.rate-values-added-without-widths",
+    "mc.calculus.last-rate-as-accumulated-amount"
+   ],
+   "standards": [
+    "MA.912.C.4.3",
+    "MA.912.C.4.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "riemann-sums",
+   "stage": 1,
+   "order": 2,
+   "title": "Estimate accumulation for a varying rate with left, right and midpoint Riemann sums",
+   "new_element": "Approximating a varying rate by constant pieces (Riemann sum)",
+   "cases": "Formula, table and graph; n = 2 to 6; equal and unequal subintervals from a table; over/under judgments only for left and right sums of a monotone f; midpoint sums are computed, and monotonicity alone does not settle their over/under direction. No calculator.",
+   "prior": [
+    {
+     "skill": "accumulation as area under a piecewise-constant rate",
+     "topic": "subgoal:accum-piecewise-constant",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "reading f(x_i) from a formula, table or graph",
+     "topic": "secondary-t7-21-function-notation-and-analysis-advanced",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "multiplying and adding fractions and decimals",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.rate-values-added-without-widths",
+    "mc.calculus.approximation-always-underestimates",
+    "mc.calculus.tangent-error-from-slope-not-concavity"
+   ],
+   "standards": [
+    "MA.912.C.4.1",
+    "MA.912.C.4.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "trapezoidal-sums",
+   "stage": 1,
+   "order": 3,
+   "title": "Estimate accumulation with a trapezoidal sum and relate it to the left and right sums",
+   "new_element": "Trapezoidal approximation: each piece uses the average of its endpoint heights x width, so T = (L + R)/2 on the same partition",
+   "cases": "Formula, graph and table; equal and unequal widths (from a table); show T = (L + R)/2 on the same partition; over/under judgment when the graph is concave up or concave down on the whole interval, with concavity defined in-topic geometrically (concave up: each chord lies on or above the graph, so each trapezoid overestimates; concave down: the reverse); no second derivative needed. Results labeled as approximations. No calculator.",
+   "prior": [
+    {
+     "skill": "left and right Riemann sums on a given partition",
+     "topic": "subgoal:riemann-sums",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "trapezoid area from parallel sides and height",
+     "topic": "secondary-t5-12-area-of-polygons",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.trapezoid-equal-width-formula-on-unequal",
+    "mc.calculus.trapezoidal-concavity-error-reversed",
+    "mc.calculus.trapezoid-height-not-endpoint-average",
+    "mc.quadratic-polynomial.approximation-as-exact"
+   ],
+   "standards": [
+    "MA.912.C.4.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "signed-contributions",
+   "stage": 1,
+   "order": 4,
+   "title": "Include negative rate contributions in an accumulation sum",
+   "new_element": "Signed contributions: a negative rate x width lowers the accumulated amount",
+   "cases": "Rates above and below zero; one sign change, then two; cancellation to zero net change. No calculator.",
+   "prior": [
+    {
+     "skill": "Riemann sums",
+     "topic": "subgoal:riemann-sums",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "adding and multiplying signed numbers",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.signed-integral-as-total-area"
+   ],
+   "standards": [
+    "MA.912.C.4.1",
+    "MA.912.C.4.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "sigma-notation",
+   "stage": 1,
+   "order": 5,
+   "title": "Write and evaluate a finite Riemann sum in sigma notation",
+   "new_element": "Summation (sigma) notation for a finite sum of rate x width terms",
+   "cases": "3 to 6 terms; index i with x_i = a + i*dx (right) or a + (i - 1)*dx (left); expand a sigma expression into its terms and evaluate it; write a described left or right sum in sigma form. No calculator.",
+   "prior": [
+    {
+     "skill": "Riemann sums",
+     "topic": "subgoal:riemann-sums",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "evaluating f at expressions such as a + i*dx",
+     "topic": "secondary-t7-21-function-notation-and-analysis-advanced",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.rate-values-added-without-widths",
+    "mc.calculus.riemann-index-used-as-sample-point",
+    "mc.sequences-series.sigma-summand-not-varied"
+   ],
+   "standards": [
+    "MA.912.C.4.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "integral-as-limit",
+   "stage": 1,
+   "order": 6,
+   "title": "Explain the definite integral as the limit of increasingly fine Riemann sums",
+   "new_element": "The definite integral as the limiting value of Riemann sums as the widths go to 0",
+   "cases": "Continuous f on a finite interval; equal partitions; n = 4, 8, 16 shown graphically and written as sigma sums",
+   "prior": [
+    {
+     "skill": "Riemann sums",
+     "topic": "subgoal:riemann-sums",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "signed contributions",
+     "topic": "subgoal:signed-contributions",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "sigma notation for a finite sum",
+     "topic": "subgoal:sigma-notation",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "limit as the value approached",
+     "topic": "secondary-t8-15-limits-intuitive-and-algebraic",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.integral-not-seen-as-rate-times-width",
+    "mc.quadratic-polynomial.approximation-as-exact"
+   ],
+   "standards": [
+    "MA.912.C.4.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "integral-notation",
+   "stage": 1,
+   "order": 7,
+   "title": "Read and interpret definite-integral notation in context",
+   "new_element": "The notation for the integral of f(x) dx from a to b and its verbal interpretation in context",
+   "cases": "Identify integrand, variable of integration, bounds (limits of integration) and f(x) dx as 'height x thin width'; time and distance contexts; renamed variables (t, x)",
+   "prior": [
+    {
+     "skill": "integral as a limit of sums",
+     "topic": "subgoal:integral-as-limit",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.integral-not-seen-as-rate-times-width"
+   ],
+   "standards": [
+    "MA.912.C.4.1",
+    "MA.912.C.4.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "geometric-signed-area",
+   "stage": 1,
+   "order": 8,
+   "title": "Evaluate definite integrals exactly from a graph as signed area",
+   "new_element": "Exact evaluation of a definite integral by geometry, with regions below the axis counted negative",
+   "cases": "Region fully above the axis; fully below; crossing the axis; graphs built from line segments and semicircles. Exact answers may contain pi. No calculator.",
+   "prior": [
+    {
+     "skill": "integral notation",
+     "topic": "subgoal:integral-notation",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "signed contributions",
+     "topic": "subgoal:signed-contributions",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "areas of triangles and trapezoids",
+     "topic": "secondary-t5-12-area-of-polygons",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "area of a circle and semicircle",
+     "topic": "secondary-t5-21-area-and-circumference-of-circles",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.signed-integral-as-total-area"
+   ],
+   "standards": [
+    "MA.912.C.4.2",
+    "MA.912.C.5.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "bound-orientation",
+   "stage": 2,
+   "order": 9,
+   "title": "Use the orientation of the bounds: reversed bounds and equal bounds",
+   "new_element": "Reversing the bounds changes the sign; equal bounds give 0",
+   "cases": "a < b, a > b, a = b; supplied numerical values and graphs before symbolic ones; justified by the Riemann sum, since going from b to a makes every width negative and a = b makes every width 0. No calculator.",
+   "prior": [
+    {
+     "skill": "geometric signed area",
+     "topic": "subgoal:geometric-signed-area",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Riemann sums with widths dx = (b - a)/n",
+     "topic": "subgoal:riemann-sums",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.bound-orientation-ignored"
+   ],
+   "standards": [
+    "MA.912.C.4.6"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "interval-additivity",
+   "stage": 2,
+   "order": 10,
+   "title": "Combine or split definite integrals over adjacent intervals",
+   "new_element": "Additivity over adjacent intervals",
+   "cases": "Two or three adjacent intervals; supplied values and graphs of segments, including piecewise-defined graphs; combined with reversed bounds. No calculator.",
+   "prior": [
+    {
+     "skill": "bound orientation",
+     "topic": "subgoal:bound-orientation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "signed contributions",
+     "topic": "subgoal:signed-contributions",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.subinterval-integrals-averaged",
+    "mc.calculus.split-integral-subtraction-reversed"
+   ],
+   "standards": [
+    "MA.912.C.4.6"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "integral-linearity",
+   "stage": 2,
+   "order": 11,
+   "title": "Use the sum and constant-multiple properties of definite integrals",
+   "new_element": "Linearity of the definite integral: the integral of (k*f + m*g) = k*(integral of f) + m*(integral of g) over the same interval",
+   "cases": "Supplied integral values for f and g on the same interval; f + g, f - g, k*f and combinations such as 2f - 3g; combined with reversed bounds and additivity; justified by splitting each Riemann-sum term; contrast that the integral of f*g is not the product of the integrals. No calculator.",
+   "prior": [
+    {
+     "skill": "Riemann sums (to justify the property term by term)",
+     "topic": "subgoal:riemann-sums",
+     "level": "fluent",
+     "role": "foundation"
+    },
+    {
+     "skill": "interval additivity and bound orientation",
+     "topic": "subgoal:interval-additivity",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "signed rational-number arithmetic",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.integral-of-product-as-product",
+    "mc.properties.partial-distribution"
+   ],
+   "standards": [
+    "MA.912.C.4.6"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "integral-comparison",
+   "stage": 2,
+   "order": 12,
+   "title": "Order or bound integrals without evaluating them, using the comparison property",
+   "new_element": "Comparison property: if f(x) <= g(x) on [a, b] with a < b, then the integral of f <= the integral of g; special case m(b - a) <= integral of f <= M(b - a)",
+   "cases": "Two graphs with one below the other; supplied bounds m <= f(x) <= M read from a graph or stated; ordering two integrals; bounding one integral between two numbers; reversed bounds (a > b) reverse the inequality; justified term by term from Riemann sums or from the integral of the nonnegative difference g - f via linearity; the converse (integrals ordered implies functions ordered) shown false by a counterexample. No calculator.",
+   "prior": [
+    {
+     "skill": "linearity of the definite integral (for the integral of g - f)",
+     "topic": "subgoal:integral-linearity",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Riemann sums (term-by-term comparison)",
+     "topic": "subgoal:riemann-sums",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "bound orientation",
+     "topic": "subgoal:bound-orientation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "multiplying an inequality by a positive or negative number",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.integral-comparison-pointwise",
+    "mc.calculus.bound-orientation-ignored"
+   ],
+   "standards": [
+    "MA.912.C.4.6"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "numerical-integration-technology",
+   "stage": 2,
+   "order": 13,
+   "title": "Use a spreadsheet or calculator to compute and refine approximations of a definite integral",
+   "new_element": "Technology-based numerical integration (spreadsheet sums with large n; a calculator's numerical integral command) to check and refine approximations",
+   "cases": "Spreadsheet left, right, midpoint and trapezoidal sums with n = 10, 100 and 1000, showing the values settle toward one number; calculator numerical integration of formula integrands, including ones students cannot integrate by hand; checking a hand estimate from a table or graph; reporting to 3 decimal places with 'approximately'; catching setup errors (reversed bounds, wrong function entry, degree mode). Every item marked 'calculator'.",
+   "prior": [
+    {
+     "skill": "trapezoidal and Riemann sums",
+     "topic": "subgoal:trapezoidal-sums",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "integral as a limit of sums",
+     "topic": "subgoal:integral-as-limit",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "bound orientation",
+     "topic": "subgoal:bound-orientation",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.approximation-as-exact"
+   ],
+   "standards": [
+    "MA.912.C.4.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "net-change-interpretation",
+   "stage": 3,
+   "order": 14,
+   "title": "Interpret the integral of a rate as the net change in the underlying quantity",
+   "new_element": "The integral of a rate Q'(t) dt from a to b is the net change Q(b) - Q(a), read in context as accumulated rate x time",
+   "cases": "Displacement from velocity; volume change from a signed net flow rate; temperature change from a deg F/min rate. The rate comes as a graph of segments (exact, by geometry), as a supplied integral value, or as a short table (approximate, by a named Riemann or trapezoidal sum, labeled as an estimate).",
+   "prior": [
+    {
+     "skill": "integral notation in context",
+     "topic": "subgoal:integral-notation",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "geometric signed area",
+     "topic": "subgoal:geometric-signed-area",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Riemann and trapezoidal estimates from tables",
+     "topic": "subgoal:trapezoidal-sums",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "derivative as the rate of a changing quantity",
+     "topic": "secondary-t8-16-introduction-to-derivatives-pre-calculus",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.drops-start-value",
+    "mc.quadratic-polynomial.approximation-as-exact",
+    "mc.calculus.signed-integral-as-total-area"
+   ],
+   "standards": [
+    "MA.912.C.4.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "initial-value-reconstruction",
+   "stage": 3,
+   "order": 15,
+   "title": "Find a final amount from an initial value plus accumulated change",
+   "new_element": "Reconstruction formula Q(b) = Q(a) + integral of Q'(t) dt from a to b",
+   "cases": "Known Q(a); positive and negative changes; rate as a graph of segments (exact) or a short table (approximate, labeled as an estimate with the method named)",
+   "prior": [
+    {
+     "skill": "net-change interpretation",
+     "topic": "subgoal:net-change-interpretation",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "initial value plus change in linear models",
+     "topic": "secondary-t6-09-linear-functions-and-slope",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Riemann and trapezoidal estimates from tables",
+     "topic": "subgoal:trapezoidal-sums",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.drops-start-value"
+   ],
+   "standards": [
+    "MA.912.C.4.3",
+    "MA.912.C.5.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "integral-units",
+   "stage": 3,
+   "order": 16,
+   "title": "Derive the units of a definite integral and detect unit mismatches",
+   "new_element": "Units of the integral = units of the integrand x units of the integration variable",
+   "cases": "ft/s x s; gal/min x min; $/day x days; a rate in gal/h with t in minutes (needs conversion); square units only when both axes are lengths. Begins with a short in-topic warm-up on multiplying and canceling compound units (P14).",
+   "prior": [
+    {
+     "skill": "compound-unit multiplication and time-unit conversion",
+     "topic": "secondary-t6-02-reasoning-with-units-and-quantities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "rate x width meaning of f(x) dx",
+     "topic": "subgoal:integral-notation",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.integral-units-wrong",
+    "mc.calculus.integral-keeps-integrand-units"
+   ],
+   "standards": [
+    "MA.912.C.4.3",
+    "HSN-Q.A.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "displacement-vs-distance",
+   "stage": 3,
+   "order": 17,
+   "title": "Explain signed vs total area in context: displacement vs total distance",
+   "new_element": "The integral of |rate| as total change, contrasted with the signed integral",
+   "cases": "Velocity graph of segments changing sign once, then twice; net change zero with nonzero total; nonzero f with integral 0. Table data only when the sign on every subinterval is given or a model assumption (e.g. linear between samples) is stated.",
+   "prior": [
+    {
+     "skill": "geometric signed area",
+     "topic": "subgoal:geometric-signed-area",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "interval additivity (splitting at sign changes)",
+     "topic": "subgoal:interval-additivity",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "net-change interpretation",
+     "topic": "subgoal:net-change-interpretation",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "absolute value",
+     "topic": "secondary-t5-07-negative-numbers-and-the-number-line",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.zero-net-change-means-nothing",
+    "mc.calculus.signed-integral-as-total-area"
+   ],
+   "standards": [
+    "MA.912.C.4.3",
+    "MA.912.C.5.5"
+   ],
+   "scope": "state"
+  }
+ ]
+}

@@ -1,0 +1,1132 @@
+{
+ "id": "secondary-t7-21-function-notation-and-analysis-advanced",
+ "title": "Function analysis: key features and local vs global claims",
+ "strand": "Functions & Trigonometry",
+ "grade": "HS",
+ "grade_note": "HS, Algebra 2 through Precalculus (integrated pathway tag: Mathematics III). Graph key-feature work is introduced in Algebra 1 (HSF-IF.B.4, HSF-IF.C.7.a); this topic extends it. Local-vs-global justification follows AP Precalculus 1.4-1.6 and TEKS P.2I; set-builder and rational-function domain work follows TEKS Algebra II (2A.6G, 2A.6K, 2A.7I).",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Given a complete graph or mapping of a function, state: its domain and range (interval notation for intervals and unions, roster notation for discrete sets, an interval united with a roster set for isolated points, and set-builder notation when asked); the x-intervals where it is increasing, decreasing, constant, positive or negative; and its relative (local) and absolute (global) maximum and minimum values with the inputs where they occur, or 'none'. Success: at least 9 of 10 mixed graphs correct (provisional)."
+  },
+  {
+   "stage": 2,
+   "text": "Given a quadratic, absolute-value, square-root, reciprocal or exponential function as a formula, without a calculator find: its domain (denominator and radicand restrictions, including simple quadratic radicands, kept after simplification); its range; and its relative and absolute extrema on the whole domain or on a given closed interval, using the structure of transformed parent functions. Success: at least 9 of 10 formulas correct (provisional)."
+  },
+  {
+   "stage": 3,
+   "text": "State whether a claim about a function holds at a point, near a point, on an interval or on the whole domain. Justify a global claim with an argument valid for every allowed input, or refute it with a counterexample from the domain or an end-behavior argument. Use a graphing tool with a deliberately chosen window, reporting results as approximations to a stated precision and treating global conclusions as provisional unless a completeness argument is given. Explain why a cropped graph, or a finite sample of inputs from an infinite domain, cannot by itself settle a global claim without structural reasoning, while a table listing every input of a finite domain can. Compare the key features of two functions given in different representations, and apply local vs global reasoning to a context with a restricted domain. Success: at least 4 of 5 justified answers per task type (provisional)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSF-IF.A.1",
+   "HSF-IF.A.2",
+   "HSF-IF.B.4",
+   "HSF-IF.B.5",
+   "HSF-IF.C.7",
+   "HSF-IF.C.7.a",
+   "HSF-IF.C.7.b",
+   "HSF-IF.C.7.c",
+   "HSF-IF.C.7.e",
+   "HSF-IF.C.8.a"
+  ],
+  "teks": [
+   "2A.2A",
+   "2A.6G",
+   "2A.6K",
+   "2A.7I",
+   "P.2I"
+  ],
+  "best": [
+   "MA.912.F.1.7"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t7-11-transformations-of-functions-general",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "range-from-formula",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t7-12-piecewise-and-step-functions",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "range-from-graph",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t6-34-function-families-overview",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "range-from-formula",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t7-07-radical-equations-and-functions",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "range-from-formula",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t7-13-absolute-value-functions-and-equations",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "range-from-formula",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "domain-quadratic-radicand",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-12-solving-quadratic-equations",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "domain-denominator",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t7-06-rational-expressions-and-equations",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "domain-preserved-rewriting",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t7-04-polynomial-functions-graphing-and-behavior",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "technology-window",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "v2.extension.logical-reasoning",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "claim-scope",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "interval-notation",
+   "stage": 1,
+   "order": 1,
+   "title": "Write sets of real numbers in interval notation, using roster braces for isolated points",
+   "new_element": "Notation for sets of real numbers: interval notation (parentheses/brackets, infinity, union), with roster braces for isolated points",
+   "cases": "Bounded intervals with open/closed endpoints; unbounded intervals with infinity (always a parenthesis); 'all real numbers' as (-infinity, infinity); unions of two intervals; a single excluded point written as a union; a finite set in roster notation {-2, 0, 3}; an interval plus an isolated point, [0, 2] U {5}; translating both ways between inequality and interval notation. Set-builder notation is taught in the next sub-goal.",
+   "prior": [
+    {
+     "skill": "Read and write inequalities, including compound inequalities, and graph them on a number line with open/closed circles",
+     "topic": "secondary-t6-07-solving-linear-equations-and-inequalities-algebra-i",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Order signed rational numbers on the number line",
+     "topic": "secondary-t5-07-negative-numbers-and-the-number-line",
+     "level": "fluent",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.interval-as-ordered-pair",
+    "mc.functions-concept.non-us-interval-delimiters",
+    "mc.functions-concept.bracket-at-infinity",
+    "mc.linear-equations.outward-ray-union-replaced-by-gap",
+    "mc.functions-concept.singleton-interval-membership-unchecked"
+   ],
+   "standards": [
+    "HSF-IF.A.1",
+    "2A.7I"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "set-builder-notation",
+   "stage": 1,
+   "order": 2,
+   "title": "Write sets of real numbers in set-builder notation and translate among interval, inequality and set-builder forms",
+   "new_element": "Set-builder notation {x | condition} as a third form for a set of real numbers",
+   "cases": "{x | x >= -1}; {x | x is a real number, x != a}; all real numbers {x | x is a real number}; unions {x | x < 3 or x > 7}; a set with an isolated value, {x | 0 <= x <= 2 or x = 5}; translation in all six directions among inequality, interval and set-builder forms; contrast set-builder braces with roster braces {5}. Domains and ranges of rational functions in all three forms are practised in reciprocal-transformations.",
+   "prior": [
+    {
+     "skill": "Interval and roster notation",
+     "topic": "subgoal:interval-notation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Compound inequalities with 'and'/'or'",
+     "topic": "secondary-t6-07-solving-linear-equations-and-inequalities-algebra-i",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.and-or-confused",
+    "mc.functions-concept.set-builder-misread",
+    "mc.advanced-algebra.set-builder-bar-misread"
+   ],
+   "standards": [
+    "2A.7I",
+    "2A.6K"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "graph-endpoint-markers",
+   "stage": 1,
+   "order": 3,
+   "title": "Decide from open and closed dots, arrows and a 'complete graph' label whether a point belongs to a function's graph",
+   "new_element": "Graph membership conventions: an open dot is excluded, a closed dot is included, an arrow continues indefinitely",
+   "cases": "Open vs closed dot at the same x on a jump (which output is f(a)); a closed endpoint vs an open endpoint; arrow = the graph continues without end; a graph stopping at the window edge with no arrow, labelled complete vs cropped; link to open/closed circles on a number line",
+   "prior": [
+    {
+     "skill": "Read coordinates and axis scales in all four quadrants",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "foundation"
+    },
+    {
+     "skill": "Open/closed circles for strict and non-strict inequalities on a number line",
+     "topic": "secondary-t6-07-solving-linear-equations-and-inequalities-algebra-i",
+     "level": "fluent",
+     "role": "transfer"
+    },
+    {
+     "skill": "A graph is the set of points (a, f(a))",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.cropped-graph-is-whole",
+    "mc.functions-concept.open-dot-counted-as-point"
+   ],
+   "standards": [
+    "HSF-IF.A.1",
+    "HSF-IF.B.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "domain-from-graph",
+   "stage": 1,
+   "order": 4,
+   "title": "State the domain of a function from a complete graph or mapping as the set of permitted inputs",
+   "new_element": "Domain as the set of permitted inputs (projection of the graph onto the x-axis)",
+   "cases": "Continuous segment with open/closed endpoints; arrows (unbounded); a hole or gap (union); an isolated point (interval U {c}); a discrete graph or finite mapping (roster notation); a graph cut off by the viewing window vs an explicitly complete graph; coordinates between -10 and 10 first",
+   "prior": [
+    {
+     "skill": "Function as input-output assignment; f(a) is the output at input a and (a, f(a)) lies on the graph",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "fluent",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read coordinates and axis scales",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Graph membership conventions (open/closed dots, arrows)",
+     "topic": "subgoal:graph-endpoint-markers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Interval and roster notation",
+     "topic": "subgoal:interval-notation",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.cropped-graph-is-whole",
+    "mc.functions-concept.domain-range-swap",
+    "mc.functions-concept.interval-spans-break",
+    "mc.functions-concept.discrete-quantity-allows-fractions",
+    "mc.linear-equations.endpoint-style-convention"
+   ],
+   "standards": [
+    "HSF-IF.A.1",
+    "HSF-IF.B.5",
+    "2A.7I",
+    "P.2I"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "range-from-graph",
+   "stage": 1,
+   "order": 5,
+   "title": "State the range of a function from a complete graph as the set of attained outputs",
+   "new_element": "Range as the set of outputs actually attained (projection onto the y-axis)",
+   "cases": "Many-to-one graphs; constant pieces; disconnected graphs (including piecewise graphs whose jumps make the range a union); a turning point above or below both endpoints; an output attained elsewhere even though one input is excluded; an open endpoint whose output is not attained",
+   "prior": [
+    {
+     "skill": "Domain from a graph",
+     "topic": "subgoal:domain-from-graph",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate a single function from a graph, table or formula",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.domain-range-swap",
+    "mc.functions-concept.range-drops-attained-output",
+    "mc.functions-concept.range-from-endpoints-only"
+   ],
+   "standards": [
+    "HSF-IF.A.1",
+    "2A.7I",
+    "P.2I"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "monotonic-intervals",
+   "stage": 1,
+   "order": 6,
+   "title": "Name the x-intervals where a function is increasing, decreasing or constant",
+   "new_element": "Increasing/decreasing as an ordered-input comparison on an x-interval (output rises as input rises)",
+   "cases": "Parabola; cubic with two turning points; graph with a constant piece; function with a vertical asymptote (decreasing on two separate intervals); graph below the x-axis that is increasing; answer keys use open intervals (see conventions); all from supplied complete graphs with labelled key points",
+   "prior": [
+    {
+     "skill": "Describe qualitatively where a graph rises or falls (8.F.B.5)",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Domain from a graph",
+     "topic": "subgoal:domain-from-graph",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Compare signed outputs",
+     "topic": "secondary-t5-07-negative-numbers-and-the-number-line",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.slope-as-height",
+    "mc.functions-concept.sign-vs-direction",
+    "mc.functions-concept.interval-spans-break",
+    "mc.functions-concept.intervals-in-y-values"
+   ],
+   "standards": [
+    "HSF-IF.B.4",
+    "P.2I"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sign-intervals",
+   "stage": 1,
+   "order": 7,
+   "title": "Name the intervals where a function is positive, negative or zero",
+   "new_element": "Sign of a function as a comparison of the output with zero",
+   "cases": "Graphs crossing the x-axis; graphs touching it without crossing; excluded inputs; strict inequalities (zeros excluded from positive/negative intervals)",
+   "prior": [
+    {
+     "skill": "Increasing/decreasing intervals",
+     "topic": "subgoal:monotonic-intervals",
+     "level": "fluent",
+     "role": "foundation"
+    },
+    {
+     "skill": "Interval notation",
+     "topic": "subgoal:interval-notation",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.sign-vs-direction",
+    "mc.linear-equations.strict-includes-boundary"
+   ],
+   "standards": [
+    "HSF-IF.B.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "local-extrema",
+   "stage": 1,
+   "order": 8,
+   "title": "Identify relative (local) maximums and minimums, stating both location (x) and value (y)",
+   "new_element": "Local extremum: highest or lowest compared with nearby inputs only",
+   "cases": "Endpoint and constant-piece conventions stated first (see conventions); smooth turning point; corner (absolute value); several local maxima of different heights; a local maximum lower than a local minimum; all from supplied complete graphs",
+   "prior": [
+    {
+     "skill": "Increasing/decreasing intervals",
+     "topic": "subgoal:monotonic-intervals",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Order signed numbers, including on the vertical axis",
+     "topic": "secondary-t5-07-negative-numbers-and-the-number-line",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.reports-wrong-coordinate",
+    "mc.functions-concept.local-maximum-requires-global-ranking",
+    "mc.functions-concept.extremum-requires-smooth-turn"
+   ],
+   "standards": [
+    "HSF-IF.B.4",
+    "P.2I"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "absolute-extrema",
+   "stage": 1,
+   "order": 9,
+   "title": "Identify the absolute (global) maximum and minimum over the whole domain or a given interval, including 'none'",
+   "new_element": "Absolute extremum: an output attained and compared against every input of the domain or interval",
+   "cases": "Closed interval with the extremum at an endpoint; closed interval with the extremum at the vertex; open or half-open interval where a bound is not attained; unbounded domain; a tie between two inputs; all from supplied complete graphs with labelled points and endpoint markers",
+   "prior": [
+    {
+     "skill": "Local extrema",
+     "topic": "subgoal:local-extrema",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Domain from a graph",
+     "topic": "subgoal:domain-from-graph",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Range from a graph",
+     "topic": "subgoal:range-from-graph",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.extremum-only-at-turning-points",
+    "mc.functions-concept.assumes-feature-always-exists",
+    "mc.functions-concept.unattained-bound-treated-as-reached"
+   ],
+   "standards": [
+    "HSF-IF.B.4",
+    "2A.2A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "domain-denominator",
+   "stage": 2,
+   "order": 10,
+   "title": "Find the domain of a formula restricted by a denominator",
+   "new_element": "Denominator restriction: denominator != 0 turned into excluded inputs",
+   "cases": "Linear denominator; factored quadratic denominator; numerator zeros that stay in the domain; result written as a union (set-builder form {x | x != a, x != b} also accepted)",
+   "prior": [
+    {
+     "skill": "Domain as permitted inputs",
+     "topic": "subgoal:domain-from-graph",
+     "level": "fluent",
+     "role": "foundation"
+    },
+    {
+     "skill": "Zeros of a factored quadratic by the zero-product property",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solve linear equations",
+     "topic": "secondary-t6-07-solving-linear-equations-and-inequalities-algebra-i",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.domain-ignores-excluded-inputs",
+    "mc.fractions-concept.zero-numerator-misread"
+   ],
+   "standards": [
+    "HSF-IF.A.2",
+    "HSF-IF.B.5",
+    "2A.6K"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "domain-radicand",
+   "stage": 2,
+   "order": 11,
+   "title": "Find the domain of a formula restricted by an even root with a linear radicand, alone and combined with a denominator",
+   "new_element": "Radicand restriction: radicand >= 0 for a real-valued even root",
+   "cases": "sqrt of a linear expression (endpoint included); cube root (no restriction); square root in a denominator (endpoint excluded); two restrictions combined, e.g. sqrt(x - 2)/(x - 5)",
+   "prior": [
+    {
+     "skill": "Meaning of a real square root; why a negative radicand has no real root",
+     "topic": "secondary-t5-28-square-roots-and-cube-roots",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Solve linear inequalities",
+     "topic": "secondary-t6-07-solving-linear-equations-and-inequalities-algebra-i",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Denominator restrictions",
+     "topic": "subgoal:domain-denominator",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.stops-after-some-conditions",
+    "mc.rational-radical.strict-inequality-for-radicand",
+    "mc.exponents-roots.odd-root-of-negative-undefined"
+   ],
+   "standards": [
+    "HSF-IF.B.5",
+    "HSF-IF.C.7.b"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "domain-quadratic-radicand",
+   "stage": 2,
+   "order": 12,
+   "title": "Find the domain when a radicand is a simple quadratic, by reading the sign of its parabola",
+   "new_element": "Solution set of a quadratic inequality read from the zeros and opening direction of its parabola",
+   "cases": "4 - x^2 >= 0 (between the zeros, [-2, 2]); x^2 - 9 >= 0 (outside the zeros, a union); x^2 + 1 (always positive, all reals); a factored quadratic under a root in a denominator (strict inequality); factored or difference-of-squares forms only",
+   "prior": [
+    {
+     "skill": "Zeros of a factored quadratic or difference of squares",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Opening direction and zeros of a parabola",
+     "topic": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Positive/negative intervals of a function",
+     "topic": "subgoal:sign-intervals",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Radicand restriction",
+     "topic": "subgoal:domain-radicand",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.quad-ineq-like-linear",
+    "mc.quadratic-polynomial.between-outside-swapped",
+    "mc.quadratic-polynomial.square-inequality-uses-plus-minus-bound"
+   ],
+   "standards": [
+    "HSF-IF.B.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "domain-preserved-rewriting",
+   "stage": 2,
+   "order": 13,
+   "title": "Keep the original domain when a formula is simplified",
+   "new_element": "Domain preservation under algebraic rewriting (a simplified formula can hide an exclusion)",
+   "cases": "Cancelling a common linear factor (hole); expressions that agree on shared inputs vs functions with different domains",
+   "prior": [
+    {
+     "skill": "Factor simple polynomials and cancel common factors in rational expressions",
+     "topic": "secondary-t7-06-rational-expressions-and-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Denominator restrictions",
+     "topic": "subgoal:domain-denominator",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.rational-radical.drops-restriction-after-simplifying"
+   ],
+   "standards": [
+    "HSF-IF.B.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "reciprocal-parent",
+   "stage": 2,
+   "order": 14,
+   "title": "Sketch the reciprocal parent y = 1/x and state its domain, range, asymptotes and monotonic intervals",
+   "new_element": "The reciprocal parent graph: two branches approaching the asymptotes x = 0 and y = 0",
+   "cases": "Table of values including x = ±0.1, ±1, ±10; branches in quadrants I and III; anchor points (1, 1) and (-1, -1); x = 0 excluded; output 0 never attained; decreasing on each branch separately",
+   "prior": [
+    {
+     "skill": "Denominator restrictions",
+     "topic": "subgoal:domain-denominator",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate a function from a formula",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Range from a graph",
+     "topic": "subgoal:range-from-graph",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Increasing/decreasing intervals",
+     "topic": "subgoal:monotonic-intervals",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.interval-spans-break",
+    "mc.functions-concept.connects-across-jump-or-asymptote",
+    "mc.functions-concept.unattained-bound-treated-as-reached"
+   ],
+   "standards": [
+    "HSF-IF.C.7",
+    "2A.2A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "range-from-formula",
+   "stage": 2,
+   "order": 15,
+   "title": "Find range and extrema from a formula by its structure, on the whole domain or a given interval",
+   "new_element": "Inferring output bounds from the structure of a transformed parent formula and the allowed inputs",
+   "cases": "Vertex-form quadratic -2(x + 1)^2 + 3; sqrt(x - 2) + 1; |x - 4| - 1; 1/x + 2; 3*2^x - 5; then the same families restricted to a closed interval, e.g. (x - 2)^2 + 1 on [3, 5]",
+   "prior": [
+    {
+     "skill": "Translate, reflect and stretch parent functions",
+     "topic": "secondary-t7-11-transformations-of-functions-general",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize and compare linear, quadratic and exponential parent graphs",
+     "topic": "secondary-t6-34-function-families-overview",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Square-root parent graph: starting point, shape, domain and range",
+     "topic": "secondary-t7-07-radical-equations-and-functions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Absolute-value parent graph: vertex and V shape",
+     "topic": "secondary-t7-13-absolute-value-functions-and-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Reciprocal parent graph",
+     "topic": "subgoal:reciprocal-parent",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Vertex of a quadratic as its maximum/minimum",
+     "topic": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Absolute extrema",
+     "topic": "subgoal:absolute-extrema",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Radicand and denominator restrictions",
+     "topic": "subgoal:domain-radicand",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.copies-domain-as-range",
+    "mc.functions-concept.range-copied-from-parent",
+    "mc.functions-concept.reflection-preserves-range-direction",
+    "mc.functions-concept.unattained-bound-treated-as-reached"
+   ],
+   "standards": [
+    "HSF-IF.B.4",
+    "HSF-IF.C.7.a",
+    "HSF-IF.C.7.b",
+    "HSF-IF.C.7.e",
+    "HSF-IF.C.8.a",
+    "2A.2A",
+    "P.2I"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "reciprocal-transformations",
+   "stage": 2,
+   "order": 16,
+   "title": "Graph y = a/(b(x - c)) + d from the reciprocal parent and state its domain and range in interval, inequality and set-builder form",
+   "new_element": "Transforming the reciprocal parent: asymptotes move to x = c and y = d, and the anchor points (±1, ±1) move under a, b, c and d",
+   "cases": "af(x) with a = 2, 1/2 and -1 (reflection across the x-axis); f(bx) with b = 2 and -1, explaining 1/(bx) = (1/b)(1/x), so a horizontal stretch or compression of 1/x is also a vertical one; f(x - c) with c = 3 and -2; f(x) + d with d = 1 and -4; combined, e.g. y = 2/(x - 3) + 1; domain {x | x != c} and range {y | y != d} written in all three forms; the horizontal-asymptote output d is never attained; a rational function with a hole, (x^2 - 1)/(x - 1), whose domain {x | x != 1} differs from that of x + 1",
+   "prior": [
+    {
+     "skill": "Reciprocal parent graph",
+     "topic": "subgoal:reciprocal-parent",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Translate, reflect and stretch parent functions",
+     "topic": "secondary-t7-11-transformations-of-functions-general",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Range by structure of a transformed parent",
+     "topic": "subgoal:range-from-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Set-builder notation and translation among forms",
+     "topic": "subgoal:set-builder-notation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Domain preservation under rewriting (holes)",
+     "topic": "subgoal:domain-preserved-rewriting",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.wrong-sign-zero-factor",
+    "mc.functions-concept.unattained-bound-treated-as-reached",
+    "mc.functions-concept.inside-outside-confusion",
+    "mc.functions-concept.unique-equation-for-graph"
+   ],
+   "standards": [
+    "2A.6G",
+    "2A.6K",
+    "2A.7I"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "claim-scope",
+   "stage": 3,
+   "order": 17,
+   "title": "State the scope of a function claim: at a point, near a point (local), on an interval, or on the whole domain (global)",
+   "new_element": "Explicit scope of a claim: the set of inputs over which it must hold",
+   "cases": "Brief diagnostic and reteach of ordinary-language 'every', 'some' and 'not' (e.g. 'not every output is positive' vs 'every output is not positive'), taught inline. Then f(2) = 5; 'f has a local maximum at 2'; 'f is increasing on [0, 3]'; 'f(x) <= 5 for every x in the domain'; 'f is positive on [0, 5]' vs 'f is positive everywhere'. Formal logic is a non-blocking recommendation, not a gate.",
+   "prior": [
+    {
+     "skill": "A counterexample shows that a statement is not always true",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Local and absolute extrema",
+     "topic": "subgoal:absolute-extrema",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.interval-behavior-assumed-global",
+    "mc.functions-concept.local-global-claim-scope",
+    "mc.geometric-proof.not-all-means-none"
+   ],
+   "standards": [
+    "HSF-IF.B.4",
+    "P.2I"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "counterexample-refutation",
+   "stage": 3,
+   "order": 18,
+   "title": "Refute a global claim with one valid counterexample from the domain",
+   "new_element": "A witness input in the domain as a refutation of a universal function claim",
+   "cases": "A relative maximum claimed to be absolute (x^3 - 3x: f(3) = 18 > 2); 1/x decreasing on each piece but not on its domain; a table increasing at x = 0, 1, 2, 3 offered as proof; a proposed counterexample outside the domain (invalid)",
+   "prior": [
+    {
+     "skill": "Scope of a claim",
+     "topic": "subgoal:claim-scope",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Increasing/decreasing intervals",
+     "topic": "subgoal:monotonic-intervals",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate functions and compare outputs",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.interval-spans-break",
+    "mc.functions-concept.invalid-counterexample",
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "HSF-IF.B.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "tool-feature-estimates",
+   "stage": 3,
+   "order": 19,
+   "title": "Estimate extrema and their locations with a graphing tool and report them as approximations to a stated precision",
+   "new_element": "A graphing tool's numerical feature commands as approximations with a stated precision",
+   "cases": "Entering a function; zoom/trace vs table vs CALC > maximum/minimum/zero; a reading such as x = -1.9999987 reported as x ≈ -2.000 (3 decimal places); a value is called exact only when algebra confirms it (e.g. vertex form, a rational zero checked by substitution); the CALC 'maximum' depends on the chosen left/right bounds, so it is local",
+   "prior": [
+    {
+     "skill": "Local extrema",
+     "topic": "subgoal:local-extrema",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Absolute extrema",
+     "topic": "subgoal:absolute-extrema",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Counterexample refutation of a global claim",
+     "topic": "subgoal:counterexample-refutation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate functions and compare outputs",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.rounded-value-treated-as-exact",
+    "mc.functions-concept.local-peak-assumed-absolute"
+   ],
+   "standards": [
+    "HSF-IF.C.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "technology-window",
+   "stage": 3,
+   "order": 20,
+   "title": "Choose a graphing window from the domain, intercepts and end behavior, and state what the window may still hide",
+   "new_element": "Strategic window choice from domain, intercepts and end behavior, with an explicit caveat that any window can still miss features unless a completeness argument is given",
+   "cases": "Cubic x^3 - 12x (turning points outside the standard window; zeros 0 and ±sqrt(12) guide the x-range; at most two turning points, so two found turning points are all of them); quartic with three turning points (degree bound of three); rational function with a hole (located algebraically from the formula, not from the screen); a feature outside the default window; a small feature hidden at a wide scale. For general polynomials, tasks ask only for estimated observed features, and global conclusions (all extrema, the whole range) are marked provisional unless supported by the degree bound on turning points plus end behavior. Optional exact extension for a selected example only: 16 - (x^3 - 12x) = (x + 2)^2(4 - x) >= 0 for x <= 4, so the local maximum is exactly 16 at x = -2",
+   "prior": [
+    {
+     "skill": "End behavior, zeros and the maximum number of turning points (degree - 1) of polynomial graphs",
+     "topic": "secondary-t7-04-polynomial-functions-graphing-and-behavior",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Tool estimates as approximations",
+     "topic": "subgoal:tool-feature-estimates",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Range and extrema by structure",
+     "topic": "subgoal:range-from-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Domain preservation under rewriting (holes)",
+     "topic": "subgoal:domain-preserved-rewriting",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.cropped-graph-is-whole",
+    "mc.estimation.rounded-value-treated-as-exact",
+    "mc.functions-concept.local-peak-assumed-absolute",
+    "mc.rational-radical.unbroken-screen-proves-no-hole",
+    "mc.data-displays.graph-window-assumed-complete"
+   ],
+   "standards": [
+    "HSF-IF.C.7",
+    "HSF-IF.C.7.c"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "end-behavior-argument",
+   "stage": 3,
+   "order": 21,
+   "title": "Argue from end behavior that a function has no absolute maximum or minimum",
+   "new_element": "End-behavior argument: unbounded outputs rule out a global extremum",
+   "cases": "Odd-degree polynomial (no absolute max or min); even-degree polynomial with negative leading coefficient (absolute max exists, no min); exponential growth (no max); contrast with a closed interval, where an absolute max exists",
+   "prior": [
+    {
+     "skill": "End behavior of polynomial functions",
+     "topic": "secondary-t7-04-polynomial-functions-graphing-and-behavior",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Counterexample refutation",
+     "topic": "subgoal:counterexample-refutation",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.cropped-graph-is-whole",
+    "mc.functions-concept.absolute-extrema-from-unrestricted-turning-points"
+   ],
+   "standards": [
+    "HSF-IF.B.4",
+    "HSF-IF.C.7.c",
+    "P.2I"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "global-bound-proof",
+   "stage": 3,
+   "order": 22,
+   "title": "Justify a global claim with reasoning valid for every allowed input, separating a bound from its attainment",
+   "new_element": "Whole-domain justification by an invariant bound, plus a check that the bound is attained",
+   "cases": "Bounds from squares and absolute values; transformed familiar functions; the same bound with the attaining input removed, where the student must show every output is beaten by another allowed input; distinguishing an arbitrary lower bound (e.g. 0) from the greatest lower bound",
+   "prior": [
+    {
+     "skill": "Nonnegativity of squares; vertex form shows the extreme value",
+     "topic": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Scope of a claim",
+     "topic": "subgoal:claim-scope",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Absolute extrema including non-attained bounds",
+     "topic": "subgoal:absolute-extrema",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.unattained-bound-treated-as-reached",
+    "mc.functions-concept.any-bound-is-tightest"
+   ],
+   "standards": [
+    "HSF-IF.B.4",
+    "HSF-IF.C.8.a"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "partial-evidence-limits",
+   "stage": 3,
+   "order": 23,
+   "title": "Explain what a cropped graph window or a finite sample of inputs from an infinite domain cannot establish globally, and when a table can",
+   "new_element": "Limits of partial graphical or numerical evidence for a global claim, contrasted with exhaustive evidence over a finite domain",
+   "cases": "Cropped graph vs explicitly complete graph; finitely many table values for a function on an interval or all reals (cannot settle a claim about unexamined inputs without structural reasoning such as a known family shape, degree bound or end behavior); calculator 'maximum' in a narrow window; contrast: a table listing every input of a finite-domain function does establish its global maximum or a universal claim; no formal limits",
+   "prior": [
+    {
+     "skill": "Counterexample refutation",
+     "topic": "subgoal:counterexample-refutation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Strategic window choice and completeness arguments",
+     "topic": "subgoal:technology-window",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Domain and range of a discrete function or finite mapping",
+     "topic": "subgoal:domain-from-graph",
+     "level": "fluent",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.cropped-graph-is-whole",
+    "mc.reasoning-language.checking-never-proves-anything",
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "HSF-IF.B.4",
+    "HSF-IF.B.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "compare-two-functions-features",
+   "stage": 3,
+   "order": 24,
+   "title": "Compare the key features of two functions given in different representations",
+   "new_element": "Coordinating feature extraction across two representations and two function types in one comparison",
+   "cases": "Representations: equation, complete graph, table, written description. Features: domain, range, intercepts, intervals of increase/decrease, positive/negative values, relative and absolute extrema, end behavior and asymptotes. Pairs: a cubic as an equation vs a rational function as a graph; a vertex-form quadratic vs a table; an exponential described in words vs a transformed reciprocal graph; radical and piecewise cases. Students state which function has the larger or earlier feature, or that the given representation cannot settle it (finite table, cropped graph). Logarithmic cases are built as review items in the logarithmic-functions topic after its family lessons; this topic does not require logarithms.",
+   "prior": [
+    {
+     "skill": "Range and extrema from formula structure",
+     "topic": "subgoal:range-from-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Intervals of increase/decrease and sign",
+     "topic": "subgoal:sign-intervals",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "End-behavior argument",
+     "topic": "subgoal:end-behavior-argument",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Limits of partial evidence",
+     "topic": "subgoal:partial-evidence-limits",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Exponential parent features, including the horizontal asymptote",
+     "topic": "secondary-t6-34-function-families-overview",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.cropped-graph-is-whole",
+    "mc.functions-concept.compares-unlike-function-features",
+    "mc.functions-concept.max-from-listed-values",
+    "mc.linear-functions.first-output-as-intercept"
+   ],
+   "standards": [
+    "MA.912.F.1.7"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "context-domain-optimum",
+   "stage": 3,
+   "order": 25,
+   "title": "Apply local vs global reasoning inside a model's stated domain, where the optimum may sit at an endpoint",
+   "new_element": "The context domain overrides the formula's natural domain when locating a global optimum",
+   "cases": "Revenue with a capped ticket price in $ (vertex outside the allowed domain); area with a limited fence length in feet; temperature in °F from 6 a.m. to 6 p.m.; a conclusion claimed outside the model's validity interval",
+   "prior": [
+    {
+     "skill": "Range and extrema from formula structure on an interval",
+     "topic": "subgoal:range-from-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Global bound justification",
+     "topic": "subgoal:global-bound-proof",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Limits of partial evidence",
+     "topic": "subgoal:partial-evidence-limits",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.absolute-extrema-from-unrestricted-turning-points",
+    "mc.functions-concept.extrapolates-model"
+   ],
+   "standards": [
+    "HSF-IF.B.4",
+    "HSF-IF.B.5"
+   ],
+   "scope": "core"
+  }
+ ]
+}

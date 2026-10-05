@@ -1,0 +1,978 @@
+{
+ "id": "secondary-t5-36-dilations-and-similarity",
+ "title": "Dilations and similarity",
+ "strand": "Geometry",
+ "grade": "8",
+ "grade_note": "8",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Perform a dilation from a given center with any positive rational scale factor, including the coordinate rule (x, y) -> (kx, ky) for center at the origin. Explain why corresponding angles keep their measure, orientation is kept and every corresponding length is multiplied by the same factor k, and describe similar figures as figures related by a dilation followed by rigid motions."
+  },
+  {
+   "stage": 2,
+   "text": "Given two figures, establish the vertex correspondence, decide whether they are similar from complete angle and side data, and find the directed scale factor and missing side lengths or angle measures (forward and inverse) in figures stated to be similar."
+  },
+  {
+   "stage": 3,
+   "text": "Decide whether a similarity claim, including a stated vertex correspondence, is true, false or not decidable from the given information. Justify with all corresponding angles and side ratios or with a transformation sequence, explain informally why two angle pairs are enough for triangles and use that criterion, refute a false claim with a counterexample, and solve context problems (shadows, ramps, maps, photos) that need a unit conversion."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "8.G.A.3",
+   "8.G.A.4",
+   "8.G.A.5",
+   "HSG-SRT.A.1.b",
+   "HSG-SRT.A.2"
+  ],
+  "teks": [
+   "8.3A",
+   "8.3B",
+   "8.3C",
+   "8.8D",
+   "8.10A",
+   "8.10B",
+   "8.10D",
+   "7A.5D",
+   "7A.5E",
+   "7A.10H",
+   "7A.12D"
+  ],
+  "best": [
+   "MA.8.GR.2.1",
+   "MA.8.GR.2.2",
+   "MA.8.GR.2.3",
+   "MA.8.GR.2.4"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t5-35-congruence-via-transformations",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "correspondence-from-mapping",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.geometry.enlarge-reduce-scale-factor",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "dilation-center-ray",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.fractions.multiply-whole-number-by-fraction",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "dilation-reduction-identity",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "coordinate-dilation-origin",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-17-operations-with-rational-numbers",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "coordinate-dilation-origin",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.geometry.measuring-angles",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "angle-invariance",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.ratios.equivalent-ratios",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "directed-scale-factor",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "directed-scale-factor",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-04-dividing-fractions-by-fractions",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "inverse-missing-length",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-37-angle-relationships-in-parallel-lines-and-triangles",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "third-angle-across-figures",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.measurement.convert-length-simple",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "context-missing-length-units",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "correspondence-from-mapping",
+   "stage": 1,
+   "order": 1,
+   "title": "Name corresponding sides and angles from a given vertex mapping or similarity statement",
+   "new_element": "Correspondence of sides and angles induced by a vertex mapping",
+   "cases": "Labeled triangles and convex quadrilaterals, separated and in the same orientation. The mapping is given explicitly (A->R, B->P, C->Q) or as a statement in vertex order (triangle ABC ~ triangle FDE). No similarity inference yet.",
+   "prior": [
+    {
+     "skill": "Corresponding parts of congruent figures match under a rigid motion",
+     "topic": "secondary-t5-35-congruence-via-transformations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.matches-parts-by-position-or-letters",
+    "mc.transformations.matches-sides-by-apparent-length"
+   ],
+   "standards": [
+    "8.G.A.4",
+    "8.3A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "dilation-center-ray",
+   "stage": 1,
+   "order": 2,
+   "title": "Perform and describe a dilation with a center and a whole-number scale factor",
+   "new_element": "A dilation is defined by a center and a ratio of distances: P' lies on ray OP with OP' = k * OP",
+   "cases": "k = 2 or 3. The center is outside the figure, on a vertex, or inside it. Distances 1-10 units on a square grid. The center stays fixed.",
+   "prior": [
+    {
+     "skill": "Enlarge or reduce a shape by a numerical scale factor",
+     "topic": "primary.geometry.enlarge-reduce-scale-factor",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.additive-keep-difference",
+    "mc.transformations.dilation-center-is-figure-middle",
+    "mc.transformations.dilation-center-ignored"
+   ],
+   "standards": [
+    "8.G.A.3",
+    "8.G.A.4",
+    "HSG-SRT.A.1.b",
+    "MA.8.GR.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "dilation-reduction-identity",
+   "stage": 1,
+   "order": 3,
+   "title": "Dilate with scale factors less than 1, equal to 1, and fractional factors greater than 1",
+   "new_element": "Behavior of a dilation across the positive scale-factor range (k < 1 shrinks, k = 1 is the identity, k > 1 enlarges)",
+   "cases": "k = 1/2, 1/3, 3/4, 1, 3/2 (also written 1.5). Whole-number distances are chosen so products are exact. Zero and negative factors are excluded.",
+   "prior": [
+    {
+     "skill": "Dilation by center and distance ratio",
+     "topic": "subgoal:dilation-center-ray",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Multiply a whole number by a fraction",
+     "topic": "primary.fractions.multiply-whole-number-by-fraction",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.additive-scaling",
+    "mc.transformations.misjudges-enlarge-vs-reduce"
+   ],
+   "standards": [
+    "8.G.A.3",
+    "8.G.A.4",
+    "8.3B",
+    "MA.8.GR.2.3",
+    "7A.5D",
+    "7A.5E"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "coordinate-dilation-origin",
+   "stage": 1,
+   "order": 4,
+   "title": "Dilate a figure on the coordinate plane with center at the origin, for any positive rational scale factor",
+   "new_element": "The coordinate rule (x, y) -> (kx, ky) for a dilation centered at the origin, and what k tells about the image (enlargement, reduction, congruent)",
+   "cases": "Vertices in all four quadrants, including negative coordinates. k = 2, 3, 1/2 first, then non-unit and other fractions (1/3, 3/4), fractional enlargements (3/2, 5/2) and k = 1. Images may have fractional coordinates (e.g. (-4, 2) with k = 1/3 gives (-4/3, 2/3)). Students use the rule to explain whether the image is an enlargement (k > 1), a reduction (0 < k < 1) or congruent (k = 1), and compare attributes of the figure and its image (angles equal, side lengths multiplied by k). Multiplying both coordinates by k works only when the center is the origin: one contrast item with a non-origin center shows that multiplying the coordinates then gives the wrong image (the general rule (a + k(x - a), b + k(y - b)) is not assessed here).",
+   "prior": [
+    {
+     "skill": "Positive scale-factor range of a dilation",
+     "topic": "subgoal:dilation-reduction-identity",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Plot and read points in all four quadrants, including fractional coordinates",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a whole number by a fraction",
+     "topic": "primary.fractions.multiply-whole-number-by-fraction",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a signed integer or signed fraction by a positive whole number or positive fraction (sign rules)",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.integers.drops-sign-of-computed-result",
+    "mc.transformations.additive-scaling",
+    "mc.transformations.scales-one-step-of-slanted-side",
+    "mc.fractions-concept.fraction-must-be-less-than-one"
+   ],
+   "standards": [
+    "8.G.A.3",
+    "8.3B",
+    "8.3C",
+    "MA.8.GR.2.3",
+    "7A.5D",
+    "7A.5E"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "angle-invariance",
+   "stage": 1,
+   "order": 5,
+   "title": "Explain that a dilation keeps every angle measure and the orientation, and compare dilations with rigid motions",
+   "new_element": "The invariants of a dilation with positive k: angle measure and orientation are kept, lengths are kept only when k = 1",
+   "cases": "Acute, right and obtuse angles; enlargements and reductions; measured or overlaid figures and figures with given measures. Orientation: with corresponding vertex order, a figure labeled clockwise has a clockwise image under a dilation with k > 0. Finish with a generalization table for translations, reflections, rotations and dilations on the coordinate plane: which keep orientation (all but reflections) and which keep congruence (the rigid motions, and a dilation only when k = 1).",
+   "prior": [
+    {
+     "skill": "Positive scale-factor range of a dilation, including k = 1",
+     "topic": "subgoal:dilation-reduction-identity",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Angle measure is an amount of turn, independent of the length of its rays",
+     "topic": "primary.geometry.measuring-angles",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Rigid motions preserve lengths and angle measures; reflections reverse orientation (inherited through secondary-t5-35; no separate link)",
+     "topic": "secondary-t5-34-transformations-translations-reflections-rotations",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.size-change-confused-with-rigid-motion",
+    "mc.transformations.rotation-or-dilation-reverses-orientation",
+    "mc.transformations.scales-angles"
+   ],
+   "standards": [
+    "8.G.A.4",
+    "HSG-SRT.A.2",
+    "8.3B",
+    "8.10A",
+    "8.10B",
+    "7A.5D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "proportional-sides-common-ratio",
+   "stage": 1,
+   "order": 6,
+   "title": "Explain that every image length divided by the original length equals k (proportional, not additive)",
+   "new_element": "Proportional corresponding sides as one shared multiplicative ratio k",
+   "cases": "Whole and fractional k; triangle and quadrilateral sides, including sides not on rays through the center; contrast items where the same length is added to every side.",
+   "prior": [
+    {
+     "skill": "Name corresponding parts from a mapping",
+     "topic": "subgoal:correspondence-from-mapping",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Positive scale-factor range of a dilation",
+     "topic": "subgoal:dilation-reduction-identity",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Compare two ratio pairs for equality (e.g. 6/4 vs 8/6); inherited through primary.geometry.enlarge-reduce-scale-factor (L1), checked with an entry probe, no separate edge",
+     "topic": "primary.ratios.equivalent-ratios",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.additive-keep-difference"
+   ],
+   "standards": [
+    "8.G.A.4",
+    "HSG-SRT.A.1.b",
+    "8.3A",
+    "8.10D",
+    "7A.5D",
+    "7A.5E",
+    "7A.12D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "similarity-as-transformations",
+   "stage": 1,
+   "order": 7,
+   "title": "Define similar figures as related by a dilation followed by rigid motions",
+   "new_element": "Similarity defined through a sequence of a dilation and rigid motions (orientation does not matter)",
+   "cases": "Dilation then rotation, dilation then reflection, dilation then translation; congruent figures as the case k = 1; the sequence is supplied at first.",
+   "prior": [
+    {
+     "skill": "Invariants of a dilation",
+     "topic": "subgoal:angle-invariance",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Proportional sides with common ratio k",
+     "topic": "subgoal:proportional-sides-common-ratio",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Rigid motions preserve lengths and angle measures; congruence defined by them",
+     "topic": "secondary-t5-35-congruence-via-transformations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.turned-or-flipped-copy-not-congruent",
+    "mc.transformations.similarity-judged-by-appearance"
+   ],
+   "standards": [
+    "8.G.A.4",
+    "HSG-SRT.A.2",
+    "8.3A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "correspondence-across-orientation",
+   "stage": 2,
+   "order": 8,
+   "title": "Infer and record a correspondence between figures stated to be similar, in different orientations",
+   "new_element": "Inferring the correspondence independently of orientation",
+   "cases": "Similarity is always stated in the item. Separated figures: same orientation, rotated, reflected; correspondence from angle marks or measures; statement with permuted vertex order. Overlapping figures excluded (they are in secondary-t6-22).",
+   "prior": [
+    {
+     "skill": "Name corresponding parts from a mapping",
+     "topic": "subgoal:correspondence-from-mapping",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Similarity as dilation plus rigid motions",
+     "topic": "subgoal:similarity-as-transformations",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Apply translations, reflections and rotations to labeled figures (inherited through secondary-t5-35; no separate link)",
+     "topic": "secondary-t5-34-transformations-translations-reflections-rotations",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.matches-parts-by-position-or-letters"
+   ],
+   "standards": [
+    "8.G.A.4",
+    "HSG-SRT.A.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "directed-scale-factor",
+   "stage": 2,
+   "order": 9,
+   "title": "Compute the scale factor from one pair of corresponding sides in a stated direction",
+   "new_element": "k = target length / source length, direction-sensitive",
+   "cases": "Enlargement and reduction; whole, fraction and terminating-decimal results (8 to 12 gives 3/2; 12 to 8 gives 2/3; 2.4 to 3.6 gives 1.5); source and target named. Also a preimage and its image under a single dilation on a coordinate grid (center at the origin): name the transformation as a dilation and give k from corresponding coordinates or lengths. Any equivalent form of k is accepted (3/2, 1.5, 6/4).",
+   "prior": [
+    {
+     "skill": "Infer the correspondence across orientations",
+     "topic": "subgoal:correspondence-across-orientation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Proportional sides with common ratio k",
+     "topic": "subgoal:proportional-sides-common-ratio",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Coordinate rule for a dilation about the origin",
+     "topic": "subgoal:coordinate-dilation-origin",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Complete, simplify and compare ratio pairs",
+     "topic": "primary.ratios.equivalent-ratios",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Divide multi-digit and terminating decimals",
+     "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.scale-factor-larger-over-smaller",
+    "mc.mul-div.missing-factor-by-subtraction"
+   ],
+   "standards": [
+    "8.G.A.4",
+    "8.3A",
+    "MA.8.GR.2.1",
+    "MA.8.GR.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "identify-similar-polygons",
+   "stage": 2,
+   "order": 10,
+   "title": "Decide whether two polygons are similar by checking every side ratio and every angle under one correspondence",
+   "new_element": "All corresponding ratios equal AND all corresponding angles equal, not one pair",
+   "cases": "A positive verdict always rests on complete data: all side lengths AND all angle measures (or right angles marked). Triangles and quadrilaterals with full side-and-angle data; rectangles; rhombi; one near miss per set where only one ratio fails; equiangular non-similar rectangles and equal-sided non-similar rhombi. Triangles given only by three sides appear solely for disproof (a failing ratio under every correspondence); concluding similarity from three sides alone (SSS) is deferred to secondary-t6-22.",
+   "prior": [
+    {
+     "skill": "Directed scale factor",
+     "topic": "subgoal:directed-scale-factor",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Invariants of a dilation",
+     "topic": "subgoal:angle-invariance",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Compare ratio pairs for equality",
+     "topic": "primary.ratios.equivalent-ratios",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.checks-one-side-ratio",
+    "mc.transformations.equal-angles-make-polygons-similar",
+    "mc.transformations.equal-ratios-make-polygons-similar"
+   ],
+   "standards": [
+    "8.G.A.4",
+    "8.3A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "forward-missing-length",
+   "stage": 2,
+   "order": 11,
+   "title": "Find an image length from a source length and the scale factor",
+   "new_element": "Forward missing-length calculation (multiply by k)",
+   "cases": "Similarity given; k = 1/2, 2/3, 3/2, 2, 3 or 1.5; source lengths about 1-30 units; same units. The scale-factor route is taught; the within-figure ratio (BC/AB = EF/DE) is offered as an optional strategy only and is not required.",
+   "prior": [
+    {
+     "skill": "Directed scale factor",
+     "topic": "subgoal:directed-scale-factor",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a whole number by a fraction",
+     "topic": "primary.fractions.multiply-whole-number-by-fraction",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply terminating decimals",
+     "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.additive-keep-difference"
+   ],
+   "standards": [
+    "8.G.A.4",
+    "8.10D",
+    "MA.8.GR.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "inverse-missing-length",
+   "stage": 2,
+   "order": 12,
+   "title": "Recover a source length from an image length and the scale factor",
+   "new_element": "Inverse missing-length calculation (divide by k)",
+   "cases": "Unknown source rather than image; enlargement and reduction; fractional k (2/3, 3/2, 3/4) only with whole-number image lengths and exact quotients; decimal lengths only with terminating-decimal k (0.5, 1.5, 2.5); no decimal length divided by a fraction; mixed forward and inverse sets. Within-figure proportions remain an optional strategy; no proportion-solving prerequisite.",
+   "prior": [
+    {
+     "skill": "Forward missing length",
+     "topic": "subgoal:forward-missing-length",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Divide a whole number by a non-unit fraction (e.g. 12 / (3/2))",
+     "topic": "secondary-t5-04-dividing-fractions-by-fractions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Divide terminating decimals",
+     "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.scale-factor-wrong-operation"
+   ],
+   "standards": [
+    "8.G.A.4",
+    "MA.8.GR.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "missing-angle-direct",
+   "stage": 2,
+   "order": 13,
+   "title": "Find a missing angle that corresponds to a given angle in a similar figure",
+   "new_element": "Using angle invariance with correspondence to recover an unknown angle",
+   "cases": "Triangles and quadrilaterals with similarity given; angles 20-150 degrees; the scale factor is shown as a distractor.",
+   "prior": [
+    {
+     "skill": "Infer the correspondence across orientations",
+     "topic": "subgoal:correspondence-across-orientation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Invariants of a dilation",
+     "topic": "subgoal:angle-invariance",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.matches-parts-by-position-or-letters",
+    "mc.transformations.scales-angles"
+   ],
+   "standards": [
+    "8.G.A.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "third-angle-across-figures",
+   "stage": 2,
+   "order": 14,
+   "title": "Find a third angle when the known angles are spread over two similar triangles",
+   "new_element": "Chaining correspondence with the triangle angle sum across two figures",
+   "cases": "Similarity given; only two different angles known across both triangles; the triangle angle sum gives the third.",
+   "prior": [
+    {
+     "skill": "Missing corresponding angle",
+     "topic": "subgoal:missing-angle-direct",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Triangle angle sum is 180 degrees",
+     "topic": "secondary-t5-37-angle-relationships-in-parallel-lines-and-triangles",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.matches-parts-by-position-or-letters",
+    "mc.transformations.scales-angles"
+   ],
+   "standards": [
+    "8.G.A.4",
+    "8.G.A.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "context-missing-length-units",
+   "stage": 3,
+   "order": 15,
+   "title": "Find a missing length in a context diagram of stated-similar figures (shadows, ramps, maps), converting to one unit first",
+   "new_element": "Unit consistency inside a similarity calculation",
+   "cases": "Final application stage (P24). Every item gives a labeled diagram and states that the figures are similar; students do not model the situation or justify the similarity (why sun-ray triangles are similar is an AA application, not assessed here). Same units first; then mixed feet and inches (whole numbers); metric as a second context.",
+   "prior": [
+    {
+     "skill": "Inverse missing length",
+     "topic": "subgoal:inverse-missing-length",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Convert feet and inches (whole numbers)",
+     "topic": "primary.measurement.convert-length-simple",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.arithmetic-on-unconverted-unit-numerals"
+   ],
+   "standards": [
+    "8.G.A.4",
+    "MA.8.GR.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "refute-universal-claim",
+   "stage": 3,
+   "order": 16,
+   "title": "Test a general similarity claim about a family of polygons and refute it with a counterexample",
+   "new_element": "A counterexample to a universal similarity claim",
+   "cases": "'All rectangles are similar' (false), 'all rhombi are similar' (false), 'all squares are similar' (true); figure properties stated on the diagram. Inclusive definitions apply (a square is a rectangle and a rhombus).",
+   "prior": [
+    {
+     "skill": "Decide similarity from complete data",
+     "topic": "subgoal:identify-similar-polygons",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.equal-angles-make-polygons-similar"
+   ],
+   "standards": [
+    "8.G.A.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "refute-stated-correspondence",
+   "stage": 3,
+   "order": 17,
+   "title": "Check whether a stated similarity statement has the right vertex order and correct it",
+   "new_element": "Correspondence-sensitive verification of a stated claim",
+   "cases": "Every positive case either states that the figures are similar or gives complete corresponding side-and-angle data; angle-only data is never used to conclude similarity here (angle-only triangle cases come only in aa-apply, after aa-informal-argument). Similar figures with correct order; similar figures with wrong order; side-only data used only to show 'not similar under any order' through unequal ratios.",
+   "prior": [
+    {
+     "skill": "Infer the correspondence across orientations",
+     "topic": "subgoal:correspondence-across-orientation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Decide similarity from complete data",
+     "topic": "subgoal:identify-similar-polygons",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.ignores-vertex-labels-when-matching-images",
+    "mc.transformations.failed-search-proves-impossible"
+   ],
+   "standards": [
+    "8.G.A.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sufficiency-of-evidence",
+   "stage": 3,
+   "order": 18,
+   "title": "Classify a claim as established, disproved, or not decidable from the given information",
+   "new_element": "Logical sufficiency of the available evidence",
+   "cases": "One side pair only; all angles only for quadrilaterals; complete angle-and-side data; at least two insufficient-information cases.",
+   "prior": [
+    {
+     "skill": "Decide similarity from complete data",
+     "topic": "subgoal:identify-similar-polygons",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Verify a stated correspondence",
+     "topic": "subgoal:refute-stated-correspondence",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.failed-argument-as-disproof",
+    "mc.transformations.checks-one-side-ratio"
+   ],
+   "standards": [
+    "8.G.A.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "measurement-vs-exact",
+   "stage": 3,
+   "order": 19,
+   "title": "Distinguish approximate measured evidence from an exact similarity justification",
+   "new_element": "The evidential limit of approximate measurements",
+   "cases": "Drawings not to scale; rounded ruler or protractor ratios versus exact labels or a specified transformation.",
+   "prior": [
+    {
+     "skill": "Sufficiency of evidence",
+     "topic": "subgoal:sufficiency-of-evidence",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Similarity as dilation plus rigid motions",
+     "topic": "subgoal:similarity-as-transformations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "8.G.A.4",
+    "HSG-SRT.A.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "transformation-witness",
+   "stage": 3,
+   "order": 20,
+   "title": "Justify similarity by giving a dilation and rigid-motion sequence that maps the whole figure",
+   "new_element": "An explicit transformation sequence as the witness for a similarity claim",
+   "cases": "Both figures given by vertex coordinates on a grid. First one dilation then one rigid motion; then a dilation followed by two rigid motions (translation then reflection, rotation then translation); whole and fractional factors (reductions included); name center, factor and each rigid motion; verify every vertex at each step.",
+   "prior": [
+    {
+     "skill": "Dilation by center and distance ratio",
+     "topic": "subgoal:dilation-center-ray",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Positive scale-factor range of a dilation",
+     "topic": "subgoal:dilation-reduction-identity",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Coordinate rule for a dilation about the origin",
+     "topic": "subgoal:coordinate-dilation-origin",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Similarity as dilation plus rigid motions",
+     "topic": "subgoal:similarity-as-transformations",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Infer the correspondence across orientations",
+     "topic": "subgoal:correspondence-across-orientation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Apply and describe translations, reflections and rotations, including on coordinates (inherited through secondary-t5-35; no separate link)",
+     "topic": "secondary-t5-34-transformations-translations-reflections-rotations",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.partial-match-as-whole-mapping"
+   ],
+   "standards": [
+    "8.G.A.4",
+    "HSG-SRT.A.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "aa-informal-argument",
+   "stage": 3,
+   "order": 21,
+   "title": "Explain informally, with rigid motions and a dilation, why two pairs of equal angles make two triangles similar",
+   "new_element": "An informal transformation argument that AA guarantees similarity of triangles",
+   "cases": "Triangle pairs with two marked equal angle pairs, different sizes, same and opposite orientation; physical overlay, tracing paper or geometry software. Argument: rigid motions place one equal angle on the other (rays along rays); a dilation centered at that vertex makes one side pair match; the equal second angle forces the image of the third side onto the same line, so the third vertex lands on its partner. Grade 8 informal level only; HSG-SRT.A.3 is not claimed, and the formal AA proof and SAS/SSS stay in secondary-t6-22.",
+   "prior": [
+    {
+     "skill": "Transformation sequence as similarity witness",
+     "topic": "subgoal:transformation-witness",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Similarity as dilation plus rigid motions",
+     "topic": "subgoal:similarity-as-transformations",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Invariants of a dilation",
+     "topic": "subgoal:angle-invariance",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.two-matched-vertices-force-triangle-coincidence",
+    "mc.geometric-proof.step-without-reason"
+   ],
+   "standards": [
+    "8.G.A.5",
+    "8.8D",
+    "7A.10H"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "aa-apply",
+   "stage": 3,
+   "order": 22,
+   "title": "Use two pairs of equal angles to decide that two triangles are similar (informal AA)",
+   "new_element": "For triangles, two equal angle pairs are enough (AA), unlike for quadrilaterals",
+   "cases": "Two angles given in each triangle, sometimes needing the third angle; angle-only triangle verdicts are allowed from here on; contrast with quadrilaterals whose angles are all equal but are not similar.",
+   "prior": [
+    {
+     "skill": "Informal AA argument",
+     "topic": "subgoal:aa-informal-argument",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Counterexample to a universal similarity claim",
+     "topic": "subgoal:refute-universal-claim",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Third angle across two similar triangles",
+     "topic": "subgoal:third-angle-across-figures",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.equal-angles-make-polygons-similar",
+    "mc.transformations.requires-side-measurements-despite-aa"
+   ],
+   "standards": [
+    "8.G.A.5",
+    "8.8D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "practical-resizing-claim",
+   "stage": 3,
+   "order": 23,
+   "title": "Judge a practical resizing claim as a similarity requirement and compute the shape-preserving size",
+   "new_element": "Interpreting a practical shape-preservation constraint as a similarity requirement",
+   "cases": "Photos, screens, signs; inches or feet first, then centimeters; same units within a task; proportional and distorted resizing.",
+   "prior": [
+    {
+     "skill": "Decide similarity from complete data",
+     "topic": "subgoal:identify-similar-polygons",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Forward missing length",
+     "topic": "subgoal:forward-missing-length",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Sufficiency of evidence",
+     "topic": "subgoal:sufficiency-of-evidence",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.additive-keep-difference"
+   ],
+   "standards": [
+    "8.G.A.4",
+    "8.10D"
+   ],
+   "scope": "core"
+  }
+ ]
+}

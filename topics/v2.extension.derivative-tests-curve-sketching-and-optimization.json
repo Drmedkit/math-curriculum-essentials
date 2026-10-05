@@ -1,0 +1,729 @@
+{
+ "id": "v2.extension.derivative-tests-curve-sketching-and-optimization",
+ "title": "Derivative tests, curve sketching and optimization",
+ "strand": "Functions & Trigonometry",
+ "grade": "HS",
+ "grade_note": "11-12 (AP Calculus AB/BC Unit 5 or college Calculus I; Florida B.E.S.T. Calculus MA.912.C.1.11, C.2.10, C.3.3-C.3.7). Beyond CCSSM: CCSSM codes listed are prerequisite/supporting only.",
+ "scope": "extension",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "For supplied functions and supplied derivatives: state the feasible domain of an objective in context (closed, open or unbounded, with endpoint meanings); distinguish local from absolute extrema; decide whether the Extreme Value Theorem and the Mean Value Theorem apply and, for the MVT, find c with f'(c) equal to the average rate of change (Rolle's Theorem as the equal-endpoint case) and say what fails when a hypothesis fails; and determine where f increases or decreases from the sign of f' on intervals. Success: at least 4 of 5 items correct with reasons (provisional, to calibrate in pilot)."
+  },
+  {
+   "stage": 2,
+   "text": "Find all critical points of a function (stationary points inside the domain and interior points where f' does not exist), classify them with the first derivative test and the second derivative test, find absolute extrema on a closed interval with the Candidates Test after confirming continuity, determine intervals of concavity and inflection points from the sign of f'', and write an optimization objective as a function of one variable through a constraint with its feasible domain. Success: about 90% correct on routine items and 4 of 5 on modeling items (provisional, to calibrate in pilot)."
+  },
+  {
+   "stage": 3,
+   "text": "Sketch f from its domain, intercepts, asymptotes and a combined sign chart of f' and f'', and match or compare graphs of f, f' and f''. For an optimization problem in context, check the objective, its derivative and its feasible domain, find all critical points in the domain, and justify in writing that the answer is an absolute maximum or minimum: on a closed interval of continuity by comparing endpoint and critical values; on an open or unbounded interval by a sign-of-f' or only-critical-point argument for a continuous function. Report the optimal input and value with units. Success: complete written justifications on at least 4 of 5 items (provisional, to calibrate in pilot)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSF-IF.B.4",
+   "HSF-IF.B.5",
+   "HSF-IF.B.6",
+   "HSA-APR.B.3",
+   "HSA-SSE.B.3",
+   "HSA-CED.A.2",
+   "HSA-REI.B.4",
+   "HSG-GMD.A.3",
+   "HSG-MG.A.3"
+  ],
+  "teks": [],
+  "best": [
+   "MA.912.C.1.11",
+   "MA.912.C.2.9",
+   "MA.912.C.2.10",
+   "MA.912.C.3.1",
+   "MA.912.C.3.3",
+   "MA.912.C.3.4",
+   "MA.912.C.3.5",
+   "MA.912.C.3.6",
+   "MA.912.C.3.7",
+   "MA.912.C.4.5"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t8-16-introduction-to-derivatives-pre-calculus",
+   "from_stage": 3,
+   "to_stage": 1,
+   "to_subgoal": "sign-to-monotonicity",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t8-15-limits-intuitive-and-algebraic",
+   "from_stage": 3,
+   "to_stage": 1,
+   "to_subgoal": "evt-hypotheses",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-15-limits-intuitive-and-algebraic",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "open-domain-justification",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-12-solving-quadratic-equations",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "stationary-candidates",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-06-creating-equations-and-inequalities",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "objective-one-variable",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-30-surface-area-and-volume-of-prisms-cylinders-pyramids-cones-spheres",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "objective-one-variable",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "v2.extension.differential-equations",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "stationary-candidates",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "v2.extension.differential-equations",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "audit-and-report",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-10-rational-functions-graphing-and-analysis",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "curve-sketch-f-fprime-fdoubleprime",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "feasible-domain",
+   "stage": 1,
+   "order": 1,
+   "title": "State the feasible domain of a supplied objective in its context, say whether it is closed, open or unbounded, and say what the endpoints mean",
+   "new_element": "Feasible-domain audit as part of the optimization check",
+   "cases": "Objective functions supplied (construction comes in objective-one-variable): box V(x) = x(12-2x)^2 with 0 < x < 6 (the endpoints give volume 0); fence A(x) = x(600-2x) with 0 <= x <= 300; can surface area S(r) = 2pi r^2 + 32pi/r with r > 0 (unbounded); nondegenerate rectangle 0 < x < 10; mathematical domain vs contextual feasibility; interval notation",
+   "prior": [
+    {
+     "skill": "Domain in context and interval notation",
+     "topic": "secondary-t7-21-function-notation-and-analysis-advanced",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.local-evidence-as-global-justification",
+    "mc.functions-concept.context-domain-all-reals"
+   ],
+   "standards": [
+    "MA.912.C.3.7"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "local-vs-absolute",
+   "stage": 1,
+   "order": 2,
+   "title": "Distinguish local (relative) from absolute (global) extrema, and an extremum's location from its value",
+   "new_element": "Local vs whole-domain extremum comparison",
+   "cases": "Graphs with several turning points; extremum at an endpoint; f(x) = x^3 - 3x on [-2, 3]",
+   "prior": [
+    {
+     "skill": "Read turning points and values from polynomial graphs",
+     "topic": "secondary-t7-04-polynomial-functions-graphing-and-behavior",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Feasible domain",
+     "topic": "subgoal:feasible-domain",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.local-peak-assumed-absolute",
+    "mc.functions-concept.reports-wrong-coordinate"
+   ],
+   "standards": [
+    "MA.912.C.3.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "evt-hypotheses",
+   "stage": 1,
+   "order": 3,
+   "title": "Decide whether the Extreme Value Theorem guarantees an absolute max and min",
+   "new_element": "Extreme Value Theorem and its hypotheses",
+   "cases": "Continuity on [a, b] defined as continuity at each interior point plus one-sided continuity at the endpoints; continuous on a closed bounded interval; open interval f(x) = x on (0, 1); a function with a jump on a closed interval; failed hypotheses do not prove that no extremum exists",
+   "prior": [
+    {
+     "skill": "Continuity at a point and one-sided limits",
+     "topic": "secondary-t8-15-limits-intuitive-and-algebraic",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Local vs absolute extrema",
+     "topic": "subgoal:local-vs-absolute",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.unattained-bound-treated-as-reached",
+    "mc.calculus.failed-hypothesis-means-no-conclusion"
+   ],
+   "standards": [
+    "MA.912.C.1.11"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "mean-value-theorem",
+   "stage": 1,
+   "order": 4,
+   "title": "Check the hypotheses of the Mean Value Theorem and find c with f'(c) = [f(b) - f(a)]/(b - a), with Rolle's Theorem as the equal-endpoint case",
+   "new_element": "Mean Value Theorem (existence of a tangent parallel to the secant)",
+   "cases": "Hypotheses: continuous on [a, b], differentiable on (a, b); formulas whose derivative is supplied or quadratic, so f'(c) = k is linear or of the form x^2 = k (f(x) = x^2 - 4x on [0, 5]; x^3 on [0, 3] with f'(x) = 3x^2 supplied); tables of f values, where only existence of c is concluded; Rolle's Theorem when f(a) = f(b); geometric meaning (tangent parallel to secant); rate context (a car that travels 120 mi in 2 h reaches 60 mph at some instant); failed hypotheses: |x| on [-1, 1] (no c exists), a jump discontinuity",
+   "prior": [
+    {
+     "skill": "Average rate of change as secant slope",
+     "topic": "secondary-t7-21-function-notation-and-analysis-advanced",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Derivative function from the definition; no derivative at a corner",
+     "topic": "secondary-t8-16-introduction-to-derivatives-pre-calculus",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Theorem hypotheses (continuity on a closed interval)",
+     "topic": "subgoal:evt-hypotheses",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.mvt-without-differentiability",
+    "mc.calculus.mvt-point-is-midpoint",
+    "mc.calculus.existence-theorem-determines-witness",
+    "mc.functions-concept.context-domain-all-reals"
+   ],
+   "standards": [
+    "MA.912.C.2.10"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "sign-analysis-bridge",
+   "stage": 1,
+   "order": 5,
+   "title": "Find the sign of a factored expression on each interval between its zeros and undefined points",
+   "new_element": "Interval sign analysis of a factored expression",
+   "cases": "Only the expression families this topic uses (polynomial derivatives, products with e^x, rational expressions whose denominator zeros are known). Simple roots; repeated (even-multiplicity) roots, where the sign does not change; factors that are always positive (e^x, x^2+1, r^2 for r > 0 in the can objective); one denominator zero that splits the intervals",
+   "prior": [
+    {
+     "skill": "Zeros of a polynomial from a suitable factorization (HSA-APR.B.3)",
+     "topic": "secondary-t7-04-polynomial-functions-graphing-and-behavior",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Excluded values of rational expressions",
+     "topic": "secondary-t7-06-rational-expressions-and-equations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Signed-number arithmetic",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.sign-flips-every-zero",
+    "mc.calculus.always-positive-factor-sign-varies",
+    "mc.rational-radical.sign-chart-omits-excluded-values"
+   ],
+   "standards": [
+    "MA.912.C.3.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "sign-to-monotonicity",
+   "stage": 1,
+   "order": 6,
+   "title": "Conclude where f increases or decreases from the sign of a supplied f' on intervals",
+   "new_element": "Derivative-sign test for monotonicity on an interval (one-directional implication)",
+   "cases": "f' > 0 throughout an open interval implies f increasing there, and f' < 0 implies decreasing, justified by the Mean Value Theorem; the converse is not exact: x^3 is strictly increasing although f'(0) = 0, and isolated zeros of f' do not break monotonicity; intervals split at zeros of f', at points where f' is undefined and at domain breaks; reasoning stays inside the feasible domain; reading increasing/decreasing intervals of f from a graph of f'",
+   "prior": [
+    {
+     "skill": "Interval sign analysis",
+     "topic": "subgoal:sign-analysis-bridge",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Mean Value Theorem",
+     "topic": "subgoal:mean-value-theorem",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Sign of f'(a) and what f'(a) = 0 does and does not establish",
+     "topic": "secondary-t8-16-introduction-to-derivatives-pre-calculus",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.increasing-requires-positive-derivative-everywhere",
+    "mc.functions-concept.sign-vs-direction"
+   ],
+   "standards": [
+    "MA.912.C.3.3",
+    "MA.912.C.4.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "stationary-candidates",
+   "stage": 2,
+   "order": 7,
+   "title": "Solve f'(x) = 0 and keep only the solutions inside the feasible domain as candidates, not conclusions",
+   "new_element": "Stationary points as domain-filtered candidates",
+   "cases": "Box V(x) = x(12-2x)^2 gives V'(x) = 12(x-2)(x-6), so x = 2 and x = 6, and only 2 is interior; no interior root (extremum at an endpoint); a quadratic f' that does not factor nicely (quadratic formula, calculator allowed for decimal values); f(x) = x^3 (stationary but not an extremum); f' containing e^x > 0 or a positive denominator",
+   "prior": [
+    {
+     "skill": "Differentiate the objective (rule selection)",
+     "topic": "v2.extension.differential-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solve quadratic and factored polynomial equations",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Feasible domain",
+     "topic": "subgoal:feasible-domain",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.context-domain-all-reals",
+    "mc.calculus.zero-derivative-means-extremum"
+   ],
+   "standards": [
+    "MA.912.C.3.4",
+    "MA.912.C.3.7"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "nondifferentiable-candidates",
+   "stage": 2,
+   "order": 8,
+   "title": "Add interior points where f' does not exist but f is defined; exclude points outside f's domain",
+   "new_element": "Nondifferentiable interior critical points",
+   "cases": "Corner and cusp (x^(2/3) at 0, with f'(x) = 2/(3x^(1/3))); vertical tangent (x^(1/3) at 0); contrast with 1/x at 0 (not in the domain); endpoints kept on a separate boundary list",
+   "prior": [
+    {
+     "skill": "Stationary candidates",
+     "topic": "subgoal:stationary-candidates",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "When no derivative exists at an interior point (corner, cusp, vertical tangent)",
+     "topic": "secondary-t8-16-introduction-to-derivatives-pre-calculus",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.critical-points-only-derivative-zeros",
+    "mc.calculus.undefined-derivative-critical-without-domain-check"
+   ],
+   "standards": [
+    "MA.912.C.3.4",
+    "MA.912.C.2.9",
+    "MA.912.C.3.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "first-derivative-test",
+   "stage": 2,
+   "order": 9,
+   "title": "Classify an interior critical point c of a function continuous at c as a local max, local min or neither, from the sign of f' throughout an interval on each side",
+   "new_element": "First derivative test (with its continuity hypothesis)",
+   "cases": "+ to -, - to +, no sign change (x^3), a continuous corner; a jump discontinuity where f' changes sign but there is no extremum (continuity at c fails, so the test does not apply); signs must hold throughout an interval on each side, not at one test point only; classification read from a graph of f'",
+   "prior": [
+    {
+     "skill": "Derivative-sign test for monotonicity",
+     "topic": "subgoal:sign-to-monotonicity",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Local vs absolute extrema",
+     "topic": "subgoal:local-vs-absolute",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Critical points (stationary and nondifferentiable)",
+     "topic": "subgoal:nondifferentiable-candidates",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Continuity at a point",
+     "topic": "secondary-t8-15-limits-intuitive-and-algebraic",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.extremum-tests-ignore-continuity",
+    "mc.calculus.extremum-test-signs-reversed",
+    "mc.calculus.zero-derivative-means-extremum"
+   ],
+   "standards": [
+    "MA.912.C.3.4",
+    "MA.912.C.4.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "closed-interval-test",
+   "stage": 2,
+   "order": 10,
+   "title": "After confirming f is continuous on [a, b], find absolute extrema by evaluating f at the endpoints and all critical points and comparing (Candidates Test)",
+   "new_element": "Comparing candidate function values to choose the absolute extremum",
+   "cases": "Interior max; max at an endpoint; f(x) = x^3 - 3x on [0, 3] (the critical point x = 1 gives the minimum -2, and the max 18 is at x = 3); tied values; fence A(x) = x(600-2x) on 0 <= x <= 300; a function discontinuous on [a, b], where the test is not valid",
+   "prior": [
+    {
+     "skill": "EVT hypotheses (continuity on a closed interval)",
+     "topic": "subgoal:evt-hypotheses",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Stationary candidates",
+     "topic": "subgoal:stationary-candidates",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Nondifferentiable candidates",
+     "topic": "subgoal:nondifferentiable-candidates",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate functions at given inputs",
+     "topic": "secondary-t7-21-function-notation-and-analysis-advanced",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.extremum-tests-ignore-continuity",
+    "mc.functions-concept.extremum-only-at-turning-points",
+    "mc.calculus.compares-derivative-values"
+   ],
+   "standards": [
+    "MA.912.C.3.4",
+    "MA.912.C.1.11",
+    "MA.912.C.3.7"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "concavity-inflection",
+   "stage": 2,
+   "order": 11,
+   "title": "Determine where f is concave up or down from the sign of f'', and locate inflection points",
+   "new_element": "Concavity from the sign of f'' and inflection points as sign changes of f''",
+   "cases": "Concave up as f' increasing (f'' > 0), concave down as f' decreasing (f'' < 0); candidates where f'' = 0 or f'' is undefined, tested by the sign of f'' on each side; an inflection point only where f is continuous and the concavity changes, reported as a point (x, f(x)); counterexample x^4 (f''(0) = 0, no inflection); f(x) = x^(1/3) (inflection where f'' is undefined); concavity change at a vertical asymptote is not an inflection point",
+   "prior": [
+    {
+     "skill": "Second derivatives",
+     "topic": "v2.extension.differential-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Interval sign analysis",
+     "topic": "subgoal:sign-analysis-bridge",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Derivative-sign test for monotonicity (applied to f')",
+     "topic": "subgoal:sign-to-monotonicity",
+     "level": "fluent",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.inflection-at-excluded-input",
+    "mc.functions-concept.sign-vs-direction",
+    "mc.functions-concept.reports-wrong-coordinate",
+    "mc.quadratic-polynomial.second-derivative-zero-sufficient"
+   ],
+   "standards": [
+    "MA.912.C.3.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "second-derivative-test",
+   "stage": 2,
+   "order": 12,
+   "title": "Classify a stationary point with the second derivative test, and switch to the first derivative test when it is inconclusive",
+   "new_element": "Second derivative test for local extrema",
+   "cases": "f'(c) = 0 and f''(c) > 0 gives a local min, f''(c) < 0 a local max; f''(c) = 0 is inconclusive (x^3, x^4, -x^4 all have f''(0) = 0); the test does not apply where f'(c) does not exist; f(x) = x^3 - 3x at x = 1 and x = -1",
+   "prior": [
+    {
+     "skill": "Concavity from f''",
+     "topic": "subgoal:concavity-inflection",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Stationary candidates",
+     "topic": "subgoal:stationary-candidates",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "First derivative test",
+     "topic": "subgoal:first-derivative-test",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.second-derivative-test-where-f-prime-nonzero",
+    "mc.calculus.second-derivative-zero-means-no-extremum",
+    "mc.calculus.second-derivative-test-labels-reversed"
+   ],
+   "standards": [
+    "MA.912.C.3.5",
+    "MA.912.C.3.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "objective-one-variable",
+   "stage": 2,
+   "order": 13,
+   "title": "Write the objective as a function of one variable by eliminating a variable through the constraint, then restate its feasible domain",
+   "new_element": "Eliminating a variable through the constraint equation",
+   "cases": "Open-top box from a 12 in × 12 in sheet (no elimination); pen with 600 ft of fence along a river (eliminate y); closed can holding 16pi in^3 that minimizes material (eliminate h with h = 16/r^2; optimum r = 2 in); cost in $ per square foot; formulas supplied in the first items and cylinder formulas always available on a reference sheet (P19); contextual domains from feasible-domain revisited",
+   "prior": [
+    {
+     "skill": "Write equations in two variables from context",
+     "topic": "secondary-t6-06-creating-equations-and-inequalities",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Apply rectangle area, box volume/surface area and cylinder volume/surface area formulas (supplied if needed)",
+     "topic": "secondary-t6-30-surface-area-and-volume-of-prisms-cylinders-pyramids-cones-spheres",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Feasible domain",
+     "topic": "subgoal:feasible-domain",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.objective-keeps-two-variables",
+    "mc.calculus.optimizes-constraint"
+   ],
+   "standards": [
+    "MA.912.C.3.7"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "curve-sketch-f-fprime-fdoubleprime",
+   "stage": 3,
+   "order": 14,
+   "title": "Sketch f from its domain, intercepts, asymptotes and a combined sign chart of f' and f'', and match or compare graphs of f, f' and f''",
+   "new_element": "Combining first- and second-derivative information into a graph and reading f, f', f'' relationships",
+   "cases": "Polynomial, exponential (x e^(-x)) and rational functions with vertical, horizontal or slant asymptotes (f(x) = x^2/(x-1) with f'(x) = x(x-2)/(x-1)^2 and f''(x) = 2/(x-1)^3); combined chart: increasing/decreasing, local extrema, concavity, inflection points; stationary points that are not extrema (x^3) and zeros of f'' that are not inflection points (x^4); matching tasks: zeros of f' at extrema of f, extrema of f' at inflection points of f, sign of f'' as direction of f'; sketch checked against technology",
+   "prior": [
+    {
+     "skill": "First derivative test",
+     "topic": "subgoal:first-derivative-test",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Concavity and inflection points",
+     "topic": "subgoal:concavity-inflection",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Rational function graphs: excluded values, vertical, horizontal and slant asymptotes, assembled sketch",
+     "topic": "secondary-t8-10-rational-functions-graphing-and-analysis",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Infinite limits and limits at infinity",
+     "topic": "secondary-t8-15-limits-intuitive-and-algebraic",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.inflection-at-excluded-input",
+    "mc.quadratic-polynomial.turning-points-at-zeros",
+    "mc.calculus.f-prime-graph-read-as-f",
+    "mc.quadratic-polynomial.second-derivative-zero-sufficient"
+   ],
+   "standards": [
+    "MA.912.C.3.6"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "open-domain-justification",
+   "stage": 3,
+   "order": 15,
+   "title": "Justify an absolute extremum on an open or unbounded interval with a written global argument for a continuous function",
+   "new_element": "Global argument for an absolute extremum where the Candidates Test does not apply",
+   "cases": "Two valid arguments. (1) f is continuous on the interval, f' > 0 throughout the part left of c and f' < 0 throughout the part right of c (or the reverse), so f(c) is the absolute max (or min). (2) c is the only critical point on the interval, f is continuous there, and c is shown to be a local extremum by the first or second derivative test, so it is absolute. Box and can contexts; boundary behavior and unattained limiting values (1/x on (0, infinity) has no minimum). A written sentence is required, not just the chart.",
+   "prior": [
+    {
+     "skill": "First derivative test",
+     "topic": "subgoal:first-derivative-test",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Second derivative test",
+     "topic": "subgoal:second-derivative-test",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Derivative-sign test for monotonicity",
+     "topic": "subgoal:sign-to-monotonicity",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Continuity, one-sided limits and limits at infinity",
+     "topic": "secondary-t8-15-limits-intuitive-and-algebraic",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.local-peak-assumed-absolute",
+    "mc.calculus.local-evidence-as-global-justification",
+    "mc.functions-concept.context-domain-all-reals"
+   ],
+   "standards": [
+    "MA.912.C.3.4",
+    "MA.912.C.3.7"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "audit-and-report",
+   "stage": 3,
+   "order": 16,
+   "title": "Audit a complete proposed optimization solution and report the optimum asked for, with units",
+   "new_element": "Integrated audit of an optimization argument and its answer in context",
+   "cases": "Invalid candidate kept; endpoint omitted; wrong derivative (flagged numerically, confirmed exactly); input reported instead of the maximum value (x = 2 in vs 128 in^3); wrong units (in vs in^3 vs $); reasonableness check against a table of values",
+   "prior": [
+    {
+     "skill": "Closed-interval test",
+     "topic": "subgoal:closed-interval-test",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Open-domain justification",
+     "topic": "subgoal:open-domain-justification",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "One-variable objective and constraint",
+     "topic": "subgoal:objective-one-variable",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Numerical check of a derivative (diagnostic, with exact confirmation)",
+     "topic": "v2.extension.differential-equations",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.local-evidence-as-global-justification",
+    "mc.functions-concept.reports-wrong-coordinate"
+   ],
+   "standards": [
+    "MA.912.C.3.7"
+   ],
+   "scope": "state"
+  }
+ ]
+}

@@ -1,0 +1,819 @@
+{
+ "id": "primary.fractions.add-subtract-mixed-numbers",
+ "title": "Add and subtract mixed numbers with like denominators",
+ "strand": "Fractions",
+ "grade": "4",
+ "grade_note": "4",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Exchange one whole for b parts of size 1/b (1 = b/b) and reverse that exchange inside a mixed number (e.g. 3 1/4 = 2 5/4; 2 7/4 = 3 3/4), decompose a fraction greater than 1 or a mixed number into same-denominator sums in at least two ways, and show with a fraction strip or number line and an equation that the value stays the same (denominators 2, 3, 4, 5, 6, 8)."
+  },
+  {
+   "stage": 2,
+   "text": "Add and subtract mixed numbers and fractions greater than 1 with like denominators (2, 3, 4, 5, 6, 8, 10, 12; optionally 100; 16 in the Florida pathway), with and without regrouping, including subtracting from a whole number; decide on your own whether a whole must be composed, decomposed or not exchanged; and solve one-step join, separate, compare and missing-addend measurement problems about the same whole, scoring at least 9 of 10 on mixed computation items (provisional, to calibrate in pilot)."
+  },
+  {
+   "stage": 3,
+   "text": "Given a worked mixed-number sum or difference, identify the first invalid step, use a labeled fraction strip or number line to explain why it changes the value or the unit, correct it, and use whole-number bounds to accept or reject a result as possible."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "4.NF.B.3.b",
+   "4.NF.B.3.c",
+   "4.NF.B.3.d"
+  ],
+  "teks": [
+   "4.3A",
+   "4.3B",
+   "4.3E",
+   "4.3F"
+  ],
+  "best": [
+   "MA.4.FR.2.1",
+   "MA.4.FR.2.2",
+   "MA.4.AR.1.2",
+   "MA.K12.MTR.6.1"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.fractions.mixed-numbers-improper-fractions-understand",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "s1-whole-as-b-units",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.numbers.addition-across-ten",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "s1-rename-decompose",
+   "kind": "required",
+   "role": "component",
+   "level": "automatic"
+  },
+  {
+   "topic": "primary.numbers.subtraction-across-ten",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "s1-compose-whole",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.fractions.add-subtract-like-denominators",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "s2-add-no-regroup",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.addition-to-100",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "s2-add-no-regroup",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.subtraction-to-100",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "s2-add-regroup",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.fractions.compare-order",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "s2-sub-regroup",
+   "kind": "recommended",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.fractions.convert-mixed-improper",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "s2-alt-method-improper",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "s1-whole-as-b-units",
+   "stage": 1,
+   "order": 1,
+   "title": "Exchange one whole for b units of size 1/b without changing its value, and reverse the exchange",
+   "new_element": "Value-preserving exchange: one whole = b copies of 1/b",
+   "cases": "One strip partitioned into 2, 3, 4, 5, 6 or 8 equal parts. Write 1 = b/b (b copies of 1/b) and b/b = 1. Fraction strips first, then the number line, then symbols. Denominators 10 and 12 come in at stage 2; 100 only in s2-hundredths-extension and 16 only in s2-sixteenths. Rewriting a whole number n as nb/b is not part of this sub-goal (it belongs to the optional improper-fraction method). Entry probe on improper fractions and 1 = b/b before this sub-goal (state sequences differ on fractions greater than 1 in Grade 3).",
+   "prior": [
+    {
+     "skill": "Read a/b as a copies of 1/b, including a > b, and know 1 = b/b (3.NF.A.1, 3.NF.A.3.c)",
+     "topic": "primary.fractions.mixed-numbers-improper-fractions-understand",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Equal partitions of a fixed whole",
+     "topic": "primary.fractions.fraction-as-part-of-whole",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.fractions-concept.whole-counted-as-one-piece",
+    "mc.place-value.regrouping-changes-total"
+   ],
+   "standards": [
+    "4.NF.B.3.b",
+    "4.3A",
+    "MA.4.FR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-rename-decompose",
+   "stage": 1,
+   "order": 2,
+   "title": "Rename a mixed number by decomposing one whole (3 1/4 = 2 5/4)",
+   "new_element": "Coordinating the loss of one whole with the gain of b fractional units",
+   "cases": "Mixed numbers with a nonzero fraction part, whole parts 1-10, denominators {2, 3, 4, 5, 6, 8}, so new numerators are at most 7 + 8 = 15. Equation form 3 1/4 = 2 + 4/4 + 1/4 = 2 5/4. Strips, then number line, then symbols.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: one whole = b/b",
+     "topic": "subgoal:s1-whole-as-b-units",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read and model a mixed number as whole + fraction",
+     "topic": "primary.fractions.mixed-numbers-improper-fractions-understand",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Sums of two one-digit numbers from memory (numerator + b, e.g. 7 + 8 = 15 eighths); fact fluency is owned by the addition/subtraction facts topic",
+     "topic": "primary.numbers.addition-across-ten",
+     "level": "automatic",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.regroup-without-reducing",
+    "mc.decimals.mixed-number-whole-decreased-without-fraction-trade",
+    "mc.fraction-ops.whole-traded-for-wrong-number-of-units"
+   ],
+   "standards": [
+    "4.NF.B.3.b",
+    "4.3B",
+    "MA.4.FR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-compose-whole",
+   "stage": 1,
+   "order": 3,
+   "title": "Compose one whole from b fractional units (2 7/4 = 3 3/4)",
+   "new_element": "Reverse exchange: b fractional units become one whole",
+   "cases": "Fraction part exactly b/b (2 4/4 = 3). Fraction part between b/b and 2b/b (7/4 = 1 3/4; 2 7/4 = 3 3/4). Fractions greater than 1 with no whole part (11/8 = 1 3/8). Denominators {2, 3, 4, 5, 6, 8}, so numerators are at most 15 and differences stay within 20. The task explicitly asks for a fraction part less than 1.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: one whole = b/b",
+     "topic": "subgoal:s1-whole-as-b-units",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Improper fractions as quantities greater than 1",
+     "topic": "primary.fractions.mixed-numbers-improper-fractions-understand",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Subtraction within 20 crossing ten (numerator - b, e.g. 13 - 8)",
+     "topic": "primary.numbers.subtraction-across-ten",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.fractions-concept.fraction-must-be-less-than-one",
+    "mc.fractions-concept.different-forms-different-numbers"
+   ],
+   "standards": [
+    "4.NF.B.3.b",
+    "4.NF.B.3.c",
+    "4.3B",
+    "MA.4.FR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-decompose-many-ways",
+   "stage": 1,
+   "order": 4,
+   "title": "Decompose a fraction greater than 1 or a mixed number into same-denominator sums in at least two ways",
+   "new_element": "Generating and recording more than one same-denominator decomposition of the same quantity",
+   "cases": "Fractions greater than 1 and mixed numbers, denominators {2, 3, 4, 5, 6, 8}, whole parts 1-3. At least two different decompositions per item, e.g. 2 1/8 = 1 + 1 + 1/8 = 8/8 + 8/8 + 1/8 = 1 + 9/8; 7/4 = 4/4 + 3/4 = 2/4 + 2/4 + 3/4. Each decomposition shown with pieces (strips or fraction tiles), a drawing and an equation. Check that every decomposition has the same total. (Merges the decomposition part of the B.E.S.T. coverage addition with 4.NF.B.3.b 'in more than one way'.)",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: rename by decomposing a whole",
+     "topic": "subgoal:s1-rename-decompose",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal: compose a whole",
+     "topic": "subgoal:s1-compose-whole",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read a/b as a copies of 1/b (unit-fraction decomposition)",
+     "topic": "primary.fractions.mixed-numbers-improper-fractions-understand",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.fraction-ops.decomposition-requires-matching-denominators",
+    "mc.add-sub.accepts-nonconserving-decomposition",
+    "mc.fraction-ops.only-one-decomposition"
+   ],
+   "standards": [
+    "4.NF.B.3.b",
+    "4.3B",
+    "MA.4.FR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-add-no-regroup",
+   "stage": 2,
+   "order": 5,
+   "title": "Add mixed numbers with like denominators when the fraction sum is less than 1",
+   "new_element": "Adding whole parts and fraction parts separately, justified by the commutative and associative properties of addition",
+   "cases": "Fraction sum < 1. Whole plus mixed (3 + 1 2/5); a proper fraction plus a mixed number. Whole parts 1-10, so whole sums are at most 20. Denominators {2, 3, 4, 5, 6, 8, 10, 12}. At least one item per set asks the student to write the regrouped form 2 1/5 + 1 3/5 = (2 + 1) + (1/5 + 3/5) and say which property allows it (properties assessed explicitly, P30).",
+   "prior": [
+    {
+     "skill": "Add like-denominator fractions, keeping the unit",
+     "topic": "primary.fractions.add-subtract-like-denominators",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Sums of two one-digit numbers from memory (fraction-part numerators and one-digit whole parts)",
+     "topic": "primary.numbers.addition-across-ten",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Whole-part sums involving 10 (10 + 10, 10 + 7) within 30",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Mixed number as whole + fraction (additive decomposition)",
+     "topic": "primary.fractions.mixed-numbers-improper-fractions-understand",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.fraction-ops.adds-or-subtracts-denominators"
+   ],
+   "standards": [
+    "4.NF.B.3.c",
+    "4.3E",
+    "MA.4.FR.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-add-regroup",
+   "stage": 2,
+   "order": 6,
+   "title": "Add mixed numbers and fractions greater than 1 and compose a whole from a fraction sum of at least 1",
+   "new_element": "Carrying the composed whole into the whole-number part of a sum",
+   "cases": "Fraction sum exactly 1 (2 3/5 + 1 2/5 = 4). Fraction sum between 1 and 2 (2 3/5 + 1 4/5 = 3 7/5 = 4 2/5). An addend with no whole part (3/4 + 2 3/4) or written as a fraction greater than 1 (5/4 + 2 3/4). Denominators {2, 3, 4, 5, 6, 8, 10, 12}; twelfths and tenths bring numerator sums up to 22 (11/12 + 11/12) and differences such as 21 - 12 = 9. Whole parts 1-10 bring whole sums up to 21. When no form is requested, 3 7/5 is an equivalent correct answer.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: compose a whole",
+     "topic": "subgoal:s1-compose-whole",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal: add without regrouping",
+     "topic": "subgoal:s2-add-no-regroup",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Two-digit sums within 30 (11 + 11 = 22; 10 + 10 + 1 = 21)",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Differences with minuends up to 23 (21 - 12 = 9; 22 - 12 = 10)",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.fraction-ops.composed-whole-lost-or-doubled",
+    "mc.fractions-concept.mixed-number-form-unfinished",
+    "mc.fraction-ops.composed-whole-written-in-numerator"
+   ],
+   "standards": [
+    "4.NF.B.3.c",
+    "4.3E",
+    "MA.4.FR.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-sub-no-regroup",
+   "stage": 2,
+   "order": 7,
+   "title": "Subtract mixed numbers with like denominators without regrouping",
+   "new_element": "Subtracting whole parts and fraction parts separately",
+   "cases": "Minuend fraction part at least as large as the subtrahend's. Equal fraction parts (5 3/4 - 2 3/4 = 3). Equal whole parts giving a proper-fraction answer (4 5/8 - 4 2/8). Mixed minus whole. Fraction greater than 1 minus a proper fraction (9/4 - 3/4). Nonnegative results. Denominators {2, 3, 4, 5, 6, 8, 10, 12}, whole parts 1-10.",
+   "prior": [
+    {
+     "skill": "Subtract like-denominator fractions",
+     "topic": "primary.fractions.add-subtract-like-denominators",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtraction within 20",
+     "topic": "primary.numbers.subtraction-across-ten",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.fraction-ops.zero-whole-part-notation-uncertainty",
+    "mc.fraction-ops.subtracts-numerators-and-denominators",
+    "mc.fraction-ops.mixed-subtraction-always-requires-regrouping"
+   ],
+   "standards": [
+    "4.NF.B.3.c",
+    "4.3E",
+    "MA.4.FR.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-sub-regroup",
+   "stage": 2,
+   "order": 8,
+   "title": "Subtract mixed numbers by decomposing one whole of the minuend (5 1/4 - 2 3/4)",
+   "new_element": "Decomposing a minuend whole inside subtraction when its fraction part is too small",
+   "cases": "Minuend fraction part smaller than the subtrahend's (decided by same-denominator comparison, 1/4 < 3/4). Positive differences, including a result less than 1 (3 1/4 - 2 3/4). Denominators {2, 3, 4, 5, 6, 8, 10, 12}, so renamed numerators go up to 10 + 12 = 22. Equivalent answers (2 2/4, 2 1/2, 10/4) are all accepted unless the task asks for a specific form.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: rename by decomposing a whole",
+     "topic": "subgoal:s1-rename-decompose",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal: subtract without regrouping",
+     "topic": "subgoal:s2-sub-no-regroup",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Compare two fractions with the same denominator (3.NF.A.3.d only; checked by an entry probe at point of use)",
+     "topic": "primary.fractions.compare-order",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Two-digit sums within 30 to rename the minuend (10 + 12 = 22)",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Two-digit differences within 30 after renaming (22 - 11 = 11)",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.regroup-without-reducing",
+    "mc.decimals.smaller-from-larger",
+    "mc.fraction-ops.whole-traded-for-wrong-number-of-units"
+   ],
+   "standards": [
+    "4.NF.B.3.c",
+    "4.3E",
+    "MA.4.FR.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-sub-from-whole",
+   "stage": 2,
+   "order": 9,
+   "title": "Subtract a mixed number or fraction from a whole number (4 - 1 2/3)",
+   "new_element": "Renaming when the minuend has no written fraction part (n = (n - 1) + b/b)",
+   "cases": "Whole minus proper fraction (3 - 3/8). Whole minus mixed number (5 - 2 3/8). Whole minus fraction greater than 1 (4 - 7/4). Whole-number minuends 1-10, denominators {2, 3, 4, 5, 6, 8, 10, 12}. Mixed-number analogue of regrouping across zero; only one whole is exchanged.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: one whole = b/b",
+     "topic": "subgoal:s1-whole-as-b-units",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal: subtract with regrouping",
+     "topic": "subgoal:s2-sub-regroup",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.fraction-ops.fraction-brought-down-from-whole",
+    "mc.fraction-ops.whole-traded-for-one-fractional-unit",
+    "mc.fraction-ops.whole-minus-fraction-believed-impossible"
+   ],
+   "standards": [
+    "4.NF.B.3.c",
+    "4.3E",
+    "MA.4.FR.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-choose-exchange",
+   "stage": 2,
+   "order": 10,
+   "title": "Decide whether to compose a whole, decompose a whole, or make no exchange in mixed practice",
+   "new_element": "Choosing the exchange (or none) on your own before computing",
+   "cases": "Interleaved addition and subtraction items from s2-add-no-regroup through s2-sub-from-whole, with no worksheet cue. Some items need an exchange and some do not. Denominators {2, 3, 4, 5, 6, 8, 10, 12}.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: add with regrouping (its chain includes add without regrouping)",
+     "topic": "subgoal:s2-add-regroup",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal: subtract a mixed number from a whole (its chain includes subtraction with and without regrouping)",
+     "topic": "subgoal:s2-sub-from-whole",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Compare a fraction part with one whole and with another same-denominator fraction (checked by an entry probe at point of use)",
+     "topic": "primary.fractions.compare-order",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.fraction-ops.regroups-by-habit"
+   ],
+   "standards": [
+    "4.NF.B.3.c",
+    "4.3E",
+    "MA.4.FR.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-alt-method-improper",
+   "stage": 2,
+   "order": 11,
+   "title": "Optional alternative method: rewrite mixed numbers as fractions greater than 1, compute, rename the result",
+   "new_element": "Converting the whole problem to equivalent fractions as a second strategy (4.NF.B.3.c)",
+   "cases": "Optional branch, not required to complete stage 2 and not a stage gate (4.NF.B.3.c says 'e.g.' and 'and/or'). Assign only after a readiness check on mixed <-> improper conversion. Whole parts up to 5 and denominators {2, 3, 4, 5, 6, 8}, so improper numerators stay at or below 47 and sums at or below 94 (21/4 - 11/4 = 10/4 = 2 2/4). Rewriting whole numbers as nb/b (5 = 20/4) belongs here. Compare with the renaming method on the same item and check by addition.",
+   "prior": [
+    {
+     "skill": "Convert mixed number <-> improper fraction, including n = nb/b (checked when the method is assigned)",
+     "topic": "primary.fractions.convert-mixed-improper",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal: subtract with regrouping",
+     "topic": "subgoal:s2-sub-regroup",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.fractions-concept.whole-counted-as-one-piece",
+    "mc.fractions-concept.misreads-mixed-number-notation",
+    "mc.fractions-concept.mixed-number-whole-over-denominator"
+   ],
+   "standards": [
+    "4.NF.B.3.c",
+    "MA.4.FR.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-hundredths-extension",
+   "stage": 2,
+   "order": 12,
+   "title": "Add and subtract fractions greater than 1 and mixed numbers with denominator 100 by making or taking from a whole",
+   "new_element": "Carrying out the one-whole exchange with 100 units per whole, using make-a-whole and take-from-a-whole strategies for two-digit numerators",
+   "cases": "Optional branch in the CCSSM/TEKS pathway (no stage-level gate); REQUIRED in the Florida B.E.S.T. pathway (MA.4.FR.2.1-2.2 list 100 among Grade 4 denominators). Both denominators are 100; no tenths-hundredths conversion (that is 4.NF.C.5). Models: hundred grid; 100 cents = 1 dollar as a picture of 1/100 (no written money mixed numbers such as $2 1/4). Decompose a hundredths fraction greater than 1 or mixed number in at least two ways (1 35/100 = 100/100 + 35/100 = 1 + 20/100 + 15/100), with pieces, a drawing and an equation. Add/subtract proper fractions, fractions greater than 1 and mixed numbers, whole parts 1-10: no exchange (2 45/100 + 1 30/100); compose a whole by making 100 (60/100 + 55/100 = 60/100 + 40/100 + 15/100 = 1 15/100); decompose a whole by taking from 100/100 (4 25/100 - 1 70/100: 100 - 70 = 30, 30 + 25 = 55, so 2 55/100). Numerator arithmetic stays within 100. Unsimplified answers accepted.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: choose the exchange in mixed practice",
+     "topic": "subgoal:s2-choose-exchange",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal: one whole = b/b (here 1 = 100/100)",
+     "topic": "subgoal:s1-whole-as-b-units",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal: decompose in at least two ways",
+     "topic": "subgoal:s1-decompose-many-ways",
+     "level": "accurate",
+     "role": "transfer"
+    },
+    {
+     "skill": "Add within 100, including complements to 100",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract within 100, including 100 - n",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.fractions-concept.mixed-number-form-unfinished",
+    "mc.fraction-ops.whole-traded-for-wrong-number-of-units"
+   ],
+   "standards": [
+    "4.NF.B.3.b",
+    "4.NF.B.3.c",
+    "MA.4.FR.2.1",
+    "MA.4.FR.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-sixteenths",
+   "stage": 2,
+   "order": 13,
+   "title": "Decompose, add and subtract fractions and mixed numbers in sixteenths (inch ruler, ounces in a pound)",
+   "new_element": "Applying the one-whole exchange with 16 units per whole in ruler and weight models",
+   "cases": "Florida B.E.S.T. pathway only (denominator 16 is in the B.E.S.T. Grade 4 set, not in the CCSSM list). Models: inch ruler marked in sixteenths; 1 lb = 16 oz, so 1 oz is 1/16 lb (used as a picture of sixteenths, not as a unit-conversion task). Decompose a fraction, a fraction greater than 1 or a mixed number in sixteenths in at least two ways with pieces, a drawing and an equation (1 5/16 = 16/16 + 5/16 = 1 + 4/16 + 1/16). Add and subtract proper fractions, fractions greater than 1 and mixed numbers, with and without exchanging a whole (2 9/16 + 1 11/16 = 3 20/16 = 4 4/16; 5 3/16 - 2 7/16). Whole parts 1-10; numerators up to 31, within 100. Unsimplified answers (4 4/16) accepted unless a form is requested.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: choose the exchange in mixed practice",
+     "topic": "subgoal:s2-choose-exchange",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal: decompose in at least two ways",
+     "topic": "subgoal:s1-decompose-many-ways",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Two-digit sums and differences within 40 (9 + 11 = 20; 19 - 16 = 3; 16 + 3 = 19)",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Two-digit differences within 40 after renaming (19 - 7 = 12)",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.fraction-ops.whole-traded-for-wrong-number-of-units",
+    "mc.measurement-units.answer-in-unexpected-unit",
+    "mc.count.counts-points-not-intervals"
+   ],
+   "standards": [
+    "MA.4.FR.2.1",
+    "MA.4.FR.2.2",
+    "MA.4.AR.1.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "s2-word-problems",
+   "stage": 2,
+   "order": 14,
+   "title": "Solve one-step word problems with like-denominator mixed numbers in measurement contexts",
+   "new_element": "Mapping a measurement situation to a mixed-number equation",
+   "cases": "Join, separate, compare and missing-addend situations (situation types are owned by the addition/subtraction topics and applied here). Customary (inches, feet, cups, pounds, miles), metric (meters, liters, kilograms) and time (hours) contexts. All quantities use the same unit and refer to the same whole; no unit conversion. No written money mixed numbers. Denominators {2, 3, 4, 5, 6, 8, 10, 12}; in the Florida pathway also 16 and 100 after s2-sixteenths and s2-hundredths-extension. Items marked 'no calculator'.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: choose the exchange in mixed practice",
+     "topic": "subgoal:s2-choose-exchange",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Like-denominator fraction word problems and situation types (4.NF.B.3.d)",
+     "topic": "primary.fractions.add-subtract-like-denominators",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.fractions-concept.adds-shares-with-mismatched-wholes",
+    "mc.reasoning-language.keyword-operation-choice"
+   ],
+   "standards": [
+    "4.NF.B.3.d",
+    "4.3E",
+    "MA.4.AR.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-fix-renaming-error",
+   "stage": 3,
+   "order": 15,
+   "title": "Find and repair a renaming step that changes the minuend's value, using a model",
+   "new_element": "Using value preservation to diagnose someone else's renaming step",
+   "cases": "Fraction units added without lowering the whole (5 1/4 -> 5 5/4). Whole lowered without adding units. Whole traded for 10 parts (borrow-ten). Fraction brought down in whole minus mixed number. Strips or a number line with identical wholes.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: rename by decomposing a whole",
+     "topic": "subgoal:s1-rename-decompose",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal: subtract a mixed number from a whole",
+     "topic": "subgoal:s2-sub-from-whole",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Represent fractions greater than 1 on strips and a number line, counting intervals",
+     "topic": "primary.fractions.fractions-on-number-line",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.fraction-ops.renaming-value-not-checked",
+    "mc.fraction-ops.recomputes-without-locating-invalid-renaming"
+   ],
+   "standards": [
+    "4.NF.B.3.c",
+    "4.3E",
+    "MA.4.FR.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-fix-reversed-difference",
+   "stage": 3,
+   "order": 16,
+   "title": "Correct a subtraction that takes the smaller fraction part from the larger",
+   "new_element": "Diagnosing an operand-order error from the meaning of subtraction",
+   "cases": "Items that need an exchange where the student computed 4 - 1 instead of renaming. Positive totals; no negative numbers in the explanation. Check by adding the difference to the subtrahend.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: subtract with regrouping",
+     "topic": "subgoal:s2-sub-regroup",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Check a subtraction by adding, composing a whole (difference + subtrahend = minuend)",
+     "topic": "subgoal:s2-add-regroup",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Represent fractions greater than 1 on strips and a number line",
+     "topic": "primary.fractions.fractions-on-number-line",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.smaller-from-larger"
+   ],
+   "standards": [
+    "4.NF.B.3.c",
+    "4.3E",
+    "MA.4.FR.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-fix-denominator-error",
+   "stage": 3,
+   "order": 17,
+   "title": "Correct a step that adds or subtracts denominators, using a model",
+   "new_element": "Using preservation of the fractional unit to diagnose an invalid denominator operation",
+   "cases": "Non-regrouping items isolate the error (3 5/8 - 1 2/8 = 2 3/0; 2 1/5 + 1 3/5 = 3 4/10). The explanation uses the idea that the denominator names the unit and the numerator counts units.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: subtract without regrouping",
+     "topic": "subgoal:s2-sub-no-regroup",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Denominator as the size of the fractional unit",
+     "topic": "primary.fractions.add-subtract-like-denominators",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.fraction-ops.adds-or-subtracts-denominators",
+    "mc.fraction-ops.subtracts-numerators-and-denominators"
+   ],
+   "standards": [
+    "4.NF.B.3.c",
+    "4.3E",
+    "MA.4.FR.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-benchmark-check",
+   "stage": 3,
+   "order": 18,
+   "title": "Bound a mixed-number sum or difference between whole numbers to judge whether a result is possible",
+   "new_element": "Whole-number bounds as a strict check on mixed-number results",
+   "cases": "Place each mixed number between consecutive whole numbers (6 < 6 1/8 < 7; 2 < 2 7/8 < 3). A sum lies strictly between the sum of the lower bounds and the sum of the upper bounds. A difference is greater than (lower minuend bound - upper subtrahend bound) and less than (upper minuend bound - lower subtrahend bound). Use the bound to reject results: 4 - 1 2/3 must be between 2 and 3, so 3 2/3 is impossible; 6 1/8 - 2 7/8 must be greater than 3, so 2 6/8 is impossible. Estimation by rounding to the nearest whole or half is not taught or assessed here, because a rounded estimate is not a bound (P28).",
+   "prior": [
+    {
+     "skill": "Locate mixed numbers between consecutive whole numbers on a number line",
+     "topic": "primary.fractions.fractions-on-number-line",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Whole-number reasoning that a smaller subtrahend leaves a larger difference",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Earlier sub-goal: choose the exchange in mixed practice (produces the results to be checked)",
+     "topic": "subgoal:s2-choose-exchange",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal: correct a reversed difference",
+     "topic": "subgoal:s3-fix-reversed-difference",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.accepts-result-without-size-check",
+    "mc.estimation.nearest-estimate-treated-as-bound"
+   ],
+   "standards": [
+    "4.NF.B.3.c",
+    "4.3F",
+    "MA.K12.MTR.6.1"
+   ],
+   "scope": "core"
+  }
+ ]
+}

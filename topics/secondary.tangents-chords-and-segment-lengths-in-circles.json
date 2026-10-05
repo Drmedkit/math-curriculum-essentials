@@ -1,0 +1,608 @@
+{
+ "id": "secondary.tangents-chords-and-segment-lengths-in-circles",
+ "title": "Tangents, chords and segment lengths in circles",
+ "strand": "Geometry",
+ "grade": "HS",
+ "grade_note": "HS Geometry (typically grade 10; grade 9 accelerated). CCSSM Appendix A Geometry Unit 5, directly after Circle theorems: arcs and angles",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "State, and decide from the givens whether each applies: a perpendicular from the center to a chord bisects it (after checking the midpoint definition); congruent chords in the same or congruent circles have congruent corresponding arcs; two tangent segments from one exterior point are congruent. Use each in one-step numeric problems and in linear-expression problems such as 2x + 3 = 15, naming the condition that makes it apply (at least 9 of 10 correct; provisional, to calibrate in pilot)."
+  },
+  {
+   "stage": 2,
+   "text": "Find tangent-segment lengths, chord lengths, radii and distances to the center with the Pythagorean Theorem in the radius-tangent and radius/distance/half-chord right triangles, giving exact square-root answers when the result is not a whole number (at least 9 of 10 correct; provisional, to calibrate in pilot). TEKS/B.E.S.T. scope: find unknown segment lengths with the intersecting-chords product and the exterior-point products (secant-secant, tangent-secant), telling external parts from whole secants, with numeric and linear unknowns."
+  },
+  {
+   "stage": 3,
+   "text": "Justify and use the tangent converse with the Pythagorean converse and the contrapositive of the tangent-radius theorem. Model a simple physical situation with a tangent or chord length relationship, stating the modeling assumptions. TEKS/B.E.S.T. scope: construct the tangents from an exterior point with compass and straightedge and justify the construction; justify the segment products with similar triangles; solve quadratic segment problems, rejecting inadmissible roots, and real-world arch and tunnel problems; solve mixed angle-and-length circle problems with no theorem named."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSG-C.A.2",
+   "HSG-C.A.4",
+   "HSG-MG.A.1"
+  ],
+  "teks": [
+   "G.12A",
+   "G.4B"
+  ],
+  "best": [
+   "MA.912.GR.6.1",
+   "MA.912.GR.6.2",
+   "MA.912.GR.5.5"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t6-26-circle-theorems",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "chord-perpendicular-bisector",
+   "kind": "required",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.geometry.lines-planes-parallel-perpendicular-intersecting",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "midpoint-and-bisect",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "equal-tangent-segments",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-26-circle-theorems",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "tangent-length-pythagoras",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-38-pythagorean-theorem",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "tangent-length-pythagoras",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-26-circle-theorems",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "tangent-converse",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-35-geometric-constructions",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "construct-tangent-from-point",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-22-similarity-criteria-and-applications",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "justify-segment-products",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-12-solving-quadratic-equations",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "products-quadratic-and-models",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "midpoint-and-bisect",
+   "stage": 1,
+   "order": 1,
+   "title": "Define and check midpoint and 'bisects a segment' before the chord theorems",
+   "new_element": "Midpoint and segment bisection as a checkable condition (M on AB and AM = MB)",
+   "cases": "Midpoint on the segment with equal parts; a point with equal distances to A and B that is not on AB (not a midpoint); a line or segment through the midpoint bisects AB (not necessarily perpendicular); find AB from AM and AM from AB",
+   "prior": [
+    {
+     "skill": "Segment, point on a segment, intersecting lines; perpendicular lines",
+     "topic": "primary.geometry.lines-planes-parallel-perpendicular-intersecting",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.every-segment-bisector-perpendicular",
+    "mc.geometric-proof.midpoint-bisector-misdefined"
+   ],
+   "standards": [
+    "HSG-C.A.2",
+    "G.12A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "chord-perpendicular-bisector",
+   "stage": 1,
+   "order": 2,
+   "title": "A perpendicular from the center to a chord bisects the chord (the center lies on the chord's perpendicular bisector)",
+   "new_element": "Perpendicular-from-center bisects a chord",
+   "cases": "Non-diameter chords; perpendicular given vs only drawn; find a half-chord or the whole chord from the other",
+   "prior": [
+    {
+     "skill": "Chord (chord-vs-radius)",
+     "topic": "secondary-t6-26-circle-theorems",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Perpendicular lines",
+     "topic": "primary.geometry.lines-planes-parallel-perpendicular-intersecting",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Midpoint and 'bisects a segment'",
+     "topic": "subgoal:midpoint-and-bisect",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.circles.center-segment-bisects-any-chord"
+   ],
+   "standards": [
+    "HSG-C.A.2",
+    "G.12A",
+    "MA.912.GR.6.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "congruent-chords-arcs",
+   "stage": 1,
+   "order": 3,
+   "title": "In the same circle or congruent circles, congruent chords have congruent corresponding minor arcs (and so congruent corresponding major arcs)",
+   "new_element": "Chord-arc congruence under the equal-radius condition",
+   "cases": "One circle; explicitly congruent circles; contrast circles of different radii; minor arc paired with minor arc, never a minor arc with a major arc",
+   "prior": [
+    {
+     "skill": "Chord (chord-vs-radius)",
+     "topic": "secondary-t6-26-circle-theorems",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Arc measure, minor vs major arcs (arc-measure)",
+     "topic": "secondary-t6-26-circle-theorems",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.circles.equal-chords-equal-arcs-any-circles",
+    "mc.circles.minor-major-arc-mismatch"
+   ],
+   "standards": [
+    "HSG-C.A.2",
+    "G.12A",
+    "MA.912.GR.6.1",
+    "MA.912.GR.6.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "equal-tangent-segments",
+   "stage": 1,
+   "order": 4,
+   "title": "Two tangent segments from the same exterior point are congruent",
+   "new_element": "Equal tangent segments from a common exterior point",
+   "cases": "Find a tangent length; perimeter of a triangle or polygon circumscribed about a circle; tangent lengths given as linear expressions (2x + 3 = 15); nonexample of tangents from different exterior points",
+   "prior": [
+    {
+     "skill": "Tangent line, tangent segment, point of tangency (secant-vs-tangent)",
+     "topic": "secondary-t6-26-circle-theorems",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Solve one-variable equations ax + b = c",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.circles.all-tangent-segments-equal",
+    "mc.linear-equations.reports-x-not-asked-quantity"
+   ],
+   "standards": [
+    "HSG-C.A.2",
+    "G.12A",
+    "MA.912.GR.6.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "tangent-length-pythagoras",
+   "stage": 2,
+   "order": 5,
+   "title": "Find a tangent-segment length (or the distance to the center) with the Pythagorean Theorem in the radius-tangent right triangle",
+   "new_element": "Right-triangle model for tangent length",
+   "cases": "Missing tangent (leg); missing center distance (hypotenuse); missing radius; Pythagorean triples first, then exact square-root answers (r = 4, OP = 9 gives PT = sqrt(65)); no calculator",
+   "prior": [
+    {
+     "skill": "Radius-tangent right angle (tangent-radius-perpendicular)",
+     "topic": "secondary-t6-26-circle-theorems",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Pythagorean Theorem for a missing leg or hypotenuse, exact square-root answers",
+     "topic": "secondary-t5-38-pythagorean-theorem",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.right-triangles-trig.adds-lengths-not-squares",
+    "mc.right-triangles-trig.known-leg-as-hypotenuse"
+   ],
+   "standards": [
+    "HSG-C.A.2",
+    "G.12A",
+    "MA.912.GR.6.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "chord-length-pythagoras",
+   "stage": 2,
+   "order": 6,
+   "title": "Find a chord length or its distance from the center with the right triangle radius / distance / half-chord",
+   "new_element": "Right-triangle model with the half-chord",
+   "cases": "Find the chord (double the half-chord); find the distance to the center; Pythagorean triples first; no calculator",
+   "prior": [
+    {
+     "skill": "Perpendicular from center bisects chord",
+     "topic": "subgoal:chord-perpendicular-bisector",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Pythagorean Theorem",
+     "topic": "secondary-t5-38-pythagorean-theorem",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.right-triangles-trig.half-chord-reported-as-whole",
+    "mc.right-triangles-trig.whole-instead-of-half"
+   ],
+   "standards": [
+    "HSG-C.A.2",
+    "G.12A",
+    "MA.912.GR.6.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "chord-chord-products",
+   "stage": 2,
+   "order": 7,
+   "title": "Use the intersecting-chords relationship a x b = c x d to find segment lengths",
+   "new_element": "Intersecting-chords segment product",
+   "cases": "Find one missing part; find a whole chord from its parts; one linear unknown such as 3(x + 2) = 4 x 6; identify the four parts at the intersection point; no quadratics in this stage; no calculator",
+   "prior": [
+    {
+     "skill": "Chord (chord-vs-radius)",
+     "topic": "secondary-t6-26-circle-theorems",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Solve one-variable equations ax + b = c",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.circles.intersecting-chords-wrong-pieces",
+    "mc.circles.squares-whole-intersecting-chords"
+   ],
+   "standards": [
+    "MA.912.GR.6.1",
+    "G.12A"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "exterior-segment-products",
+   "stage": 2,
+   "order": 8,
+   "title": "Use the exterior-point products: (external part)(whole secant) is the same for two secants, and tangent^2 = (external part)(whole secant)",
+   "new_element": "Exterior-point segment products with external vs whole lengths",
+   "cases": "Two secants from P; a tangent and a secant from P; the two-tangent case reduces to equal tangents; whole secant computed from external part plus internal chord; linear unknowns; tangent found as a positive square root (t^2 = 4 x 9); exact answers; no calculator",
+   "prior": [
+    {
+     "skill": "Secant, tangent and tangent segment (secant-vs-tangent)",
+     "topic": "secondary-t6-26-circle-theorems",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Intersecting-chords product",
+     "topic": "subgoal:chord-chord-products",
+     "level": "accurate",
+     "role": "transfer"
+    },
+    {
+     "skill": "Square roots for exact lengths",
+     "topic": "secondary-t5-38-pythagorean-theorem",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.circles.secant-tangent-wrong-pieces",
+    "mc.circles.tangent-equals-external-secant-part"
+   ],
+   "standards": [
+    "MA.912.GR.6.1",
+    "G.12A"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "tangent-converse",
+   "stage": 3,
+   "order": 9,
+   "title": "Justify and use the tangent converse: a line through a point A on the circle that is perpendicular to radius OA is tangent at A",
+   "new_element": "Perpendicular-to-radius-at-the-circle -> tangent (tangent converse)",
+   "cases": "Justification: any other point Q of the line gives right triangle OAQ with OQ > OA = r, so Q is outside the circle. Hypotheses: A on the circle (OA = r) and the line perpendicular to OA at A. Positive case with the right angle given; positive case where the right angle is first established from side lengths by the Pythagorean converse (5, 12, 13); negative case refuted by the contrapositive of the tangent-radius theorem (5, 11, 12); nonexample where A is not on the circle",
+   "prior": [
+    {
+     "skill": "Converse vs theorem, and contrapositive (converse-vs-theorem, contrapositive)",
+     "topic": "secondary-t6-26-circle-theorems",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Tangent perpendicular to radius (the direct theorem)",
+     "topic": "secondary-t6-26-circle-theorems",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Pythagorean converse; hypotenuse longer than a leg",
+     "topic": "secondary-t5-38-pythagorean-theorem",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.circles.skips-on-circle-check",
+    "mc.geometric-proof.inverse-error",
+    "mc.geometric-proof.converse-assumed-true"
+   ],
+   "standards": [
+    "HSG-C.A.2",
+    "G.4B",
+    "G.12A",
+    "MA.912.GR.6.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "construct-tangent-from-point",
+   "stage": 3,
+   "order": 10,
+   "title": "Construct the tangents from an exterior point to a circle with compass and straightedge, and justify the construction",
+   "new_element": "The compass-and-straightedge tangent construction",
+   "cases": "Given circle O and exterior point P: construct the midpoint M of OP with a perpendicular-bisector construction, draw the circle centered at M through O, mark its intersections T1 and T2 with the given circle, draw PT1 and PT2. Justify: angle OT1P is inscribed in a semicircle of the auxiliary circle, so it is a right angle, and a line perpendicular to a radius at its endpoint on the circle is tangent. Varied positions of P; compass and straightedge only",
+   "prior": [
+    {
+     "skill": "Construct a perpendicular bisector and read off the midpoint; draw a circle with a given center through a given point",
+     "topic": "secondary-t6-35-geometric-constructions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Diameter-subtended inscribed angle is right (semicircle-right-angle)",
+     "topic": "secondary-t6-26-circle-theorems",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Tangent converse",
+     "topic": "subgoal:tangent-converse",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.compass-on-wrong-center",
+    "mc.geometric-proof.diagram-appearance-as-given"
+   ],
+   "standards": [
+    "HSG-C.A.4",
+    "MA.912.GR.5.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "justify-segment-products",
+   "stage": 3,
+   "order": 11,
+   "title": "Justify the segment-product relationships with similar triangles",
+   "new_element": "Similar-triangle proof of the power-of-a-point products",
+   "cases": "Intersecting chords: draw two auxiliary chords; inscribed angles on the same arc and vertical angles give AA similarity, then the proportion gives a x b = c x d. Two secants: triangles sharing the exterior angle with same-arc inscribed angles. Tangent and secant: the tangent-chord angle equals the inscribed angle on the same arc. Each proof ends by rewriting the proportion as a product",
+   "prior": [
+    {
+     "skill": "Prove triangles similar by AA and deduce a proportion",
+     "topic": "secondary-t6-22-similarity-criteria-and-applications",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Same-arc inscribed angles are congruent (same-arc-congruent)",
+     "topic": "secondary-t6-26-circle-theorems",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Tangent-chord angle (tangent-chord-angle)",
+     "topic": "secondary-t6-26-circle-theorems",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Exterior-point products",
+     "topic": "subgoal:exterior-segment-products",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.diagram-appearance-as-given",
+    "mc.ratio-rate.scale-factor-without-side-correspondence"
+   ],
+   "standards": [
+    "MA.912.GR.6.1",
+    "G.12A"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "products-quadratic-and-models",
+   "stage": 3,
+   "order": 12,
+   "title": "Solve segment-product problems that lead to quadratic equations, rejecting inadmissible roots, and apply the products to real-world arches and tunnels",
+   "new_element": "Quadratic segment-product equations with root admissibility",
+   "cases": "x(x + 5) = 6 x 4 gives x = 3 (reject -8); tangent and secant parts given as expressions; rejecting zero or negative lengths; arch or tunnel: span 24 ft and rise 6 ft give 12 x 12 = 6(2r - 6), so r = 15 ft; exact answers for bare items, calculator allowed for context items",
+   "prior": [
+    {
+     "skill": "Solve quadratic equations by factoring or the quadratic formula",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Intersecting-chords product",
+     "topic": "subgoal:chord-chord-products",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Exterior-point products",
+     "topic": "subgoal:exterior-segment-products",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.circles.external-parts-assigned-to-wrong-secants",
+    "mc.functions-concept.context-domain-all-reals"
+   ],
+   "standards": [
+    "MA.912.GR.6.1",
+    "G.12A"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "circle-modeling",
+   "stage": 3,
+   "order": 13,
+   "title": "Model a simple physical situation with a tangent or chord length relationship and state the modeling assumptions",
+   "new_element": "Context-to-circle model with explicit assumptions",
+   "cases": "Ideal circular object with a straight tangent path; whole-number lengths in feet or inches; no unit conversion; calculator allowed for rounded answers",
+   "prior": [
+    {
+     "skill": "Tangent length by Pythagoras",
+     "topic": "subgoal:tangent-length-pythagoras",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Hypothesis check (hypothesis-check)",
+     "topic": "secondary-t6-26-circle-theorems",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.assumptions-unstated-or-ignored"
+   ],
+   "standards": [
+    "HSG-C.A.2",
+    "HSG-MG.A.1",
+    "MA.912.GR.6.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "mixed-circle-relationships",
+   "stage": 3,
+   "order": 14,
+   "title": "Solve mixed non-contextual circle problems by choosing between angle-arc and segment-length relationships, with no theorem named",
+   "new_element": "Choosing the relationship family from where the lines meet (center, on, inside or outside the circle) and whether an angle or a length is asked",
+   "cases": "One figure asking for both an angle and a length; sort by vertex or intersection location; algebraic (linear) expressions; distractor information; no theorem named",
+   "prior": [
+    {
+     "skill": "Multi-step angle chase and the interior/exterior angle-arc theorems (multi-step-chase, exterior-angle-arcs)",
+     "topic": "secondary-t6-26-circle-theorems",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Intersecting-chords product",
+     "topic": "subgoal:chord-chord-products",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Exterior-point products",
+     "topic": "subgoal:exterior-segment-products",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.circles.angle-and-length-theorems-interchanged",
+    "mc.circles.interior-rule-for-exterior-angle"
+   ],
+   "standards": [
+    "G.12A",
+    "MA.912.GR.6.1",
+    "MA.912.GR.6.2"
+   ],
+   "scope": "state"
+  }
+ ]
+}

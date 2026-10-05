@@ -1,0 +1,913 @@
+{
+ "id": "primary.data.line-graphs",
+ "title": "Interpret a line graph over time",
+ "strand": "Data & Patterns",
+ "grade": "5",
+ "grade_note": "5",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "On a single-series line graph over time, identify which axis shows time (in order) and which shows the measured quantity with its unit; state the time and value of a plotted data point; and explain that each line segment joins two consecutive observations and adds no new recorded observations, so a value read between points is at most an estimate, and only where the quantity changes continuously. Evidence: correct axis roles, point statements and segment explanations on at least 4 of 5 unfamiliar graphs."
+  },
+  {
+   "stage": 2,
+   "text": "On line graphs with whole-number scales (values 0-100, gridlines counting by 1, 2, 5 or 10, possibly starting above zero): work out unlabeled gridline values; read the value at a given time and estimate values between gridlines; find the recorded time(s) for a given value and, in continuous contexts, estimate the span of time in which the line crosses a value; find the greatest and least recorded values; describe each change as an increase, a decrease or no change; and compute the change between two times with its direction and unit (for example, 'rose 15°F'), identifying the equal interval with the greatest change. Evidence: at least 9 of 10 correct on each fluent sub-goal check (cutoffs provisional, to calibrate in pilot)."
+  },
+  {
+   "stage": 3,
+   "text": "Describe the overall pattern of a line graph using evidence from several observations across the period, and use it to evaluate claims: explain with values from the graph why a single unusual data point does or does not change the pattern, and judge how well a prediction is supported by the data shown and any stated context, treating long extensions and few observations as reasons for less confidence. Evidence: a defensible verdict with data-based reasons on at least 3 of 4 claims or predictions."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "5.G.A.2"
+  ],
+  "teks": [],
+  "best": [
+   "MA.5.GR.4.2",
+   "MA.5.DP.1.1"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.data.read-bar-graph",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "point-as-pair",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.geometry.coordinates-first-quadrant",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "point-as-pair",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.numbers.number-sense-to-100",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "axes-roles",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.subtraction-to-100",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "net-change",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.measurement.telling-time-whole-hours",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "clock-hour-labels",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.measurement.calendar-days-weeks-months",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "month-labels",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.multiplication-facts-2-5-10-introduction",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "multiplicative-scales",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.number-sense-to-1000",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "hundreds-values",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.column-subtraction",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "hundreds-values",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.decimal-arithmetic",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "decimal-values",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "axes-roles",
+   "stage": 1,
+   "order": 1,
+   "title": "Name what each axis shows: time along the bottom, and up the side the measured quantity with its unit",
+   "new_element": "The two-axis structure of a time graph: one axis says when, and the other says how much of a named quantity, in a stated unit",
+   "cases": "Single-series graphs with a title and axis labels. Time labels are numbered days or weeks. Familiar quantities are named on the axis label with their unit: plant height in inches, whole-dollar $ prices, °F temperature (kept above zero). Knowing how to read a thermometer helps with temperature examples but is not required. Fully labeled whole-number scales. One contrast item shows a line plot (dot plot) next to a line graph.",
+   "prior": [
+    {
+     "skill": "Read whole numbers on a number line and count by 1s, 2s, 5s and 10s",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Use a graph's title, axis labels and scale (bar graph)",
+     "topic": "primary.data.read-bar-graph",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.graph-as-picture",
+    "mc.data-displays.vertical-axis-always-count"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "MA.5.GR.4.2",
+    "MA.5.DP.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "time-order-axis",
+   "stage": 1,
+   "order": 2,
+   "title": "Read the time axis as chronological order: earlier on the left, later on the right, in equal steps",
+   "new_element": "The time axis as an ordered sequence of equally spaced moments (chronological order)",
+   "cases": "Numbered days (1 to 7), weeks (1 to 10), and elapsed whole hours (hour 0, 1, 2, ...). Every time gridline is labeled. Steps of 1 and steps of 2 (days 0, 2, 4, ...).",
+   "prior": [
+    {
+     "skill": "Order whole numbers on a number line",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Axis roles",
+     "topic": "subgoal:axes-roles",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.time-axis-right-to-left",
+    "mc.data-displays.axis-swap"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "MA.5.GR.4.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "point-as-pair",
+   "stage": 1,
+   "order": 3,
+   "title": "Read a plotted point as one observation paired with its time ('on day 4 it was 60°F')",
+   "new_element": "A data point is a (time, value) pair",
+   "cases": "Points on labeled gridlines. The point is highlighted, with guide lines to both axes. Value scales count by 1, 2, 5 or 10. Numbered-day or elapsed-hour time labels. 5 to 8 data points.",
+   "prior": [
+    {
+     "skill": "Read a value on an equally spaced, scaled vertical axis counting by 1, 2, 5 or 10 (narrowed L1: scale reading only, not category comparison)",
+     "topic": "primary.data.read-bar-graph",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Axis roles",
+     "topic": "subgoal:axes-roles",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Ordered time axis",
+     "topic": "subgoal:time-order-axis",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.axis-swap",
+    "mc.data-displays.single-reading-represents-whole-interval"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "MA.5.GR.4.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "segment-meaning",
+   "stage": 1,
+   "order": 4,
+   "title": "Explain a line segment as the connection between two consecutive observations, not a picture of a path",
+   "new_element": "A segment joins two consecutive observations; its role differs from that of a recorded point",
+   "cases": "Observations joined in time order. Up, down and flat segments. Water-depth and temperature contexts. Segments must be told apart from axes and gridlines.",
+   "prior": [
+    {
+     "skill": "Point as a (time, value) pair",
+     "topic": "subgoal:point-as-pair",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Ordered time axis",
+     "topic": "subgoal:time-order-axis",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.graph-as-picture"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "MA.5.DP.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "recorded-vs-between",
+   "stage": 1,
+   "order": 5,
+   "title": "Tell recorded data points apart from the connecting line: the line adds no new observations, and a value read between points is only an assumption-based estimate, and only where the quantity changes continuously",
+   "new_element": "Connecting segments supply no recorded observations; a between-point value is at most an estimate that rests on an assumption about the in-between behavior",
+   "cases": "Continuous context: temperature recorded every 2 hours, with a question about an odd hour (an estimate, under the assumption that it changed steadily between readings). Discrete-count context: daily library visitors joined by a line that only guides the eye, so there is no meaningful value between days. A flat segment between two equal readings. Midpoint examples that need no arithmetic.",
+   "prior": [
+    {
+     "skill": "Segment meaning",
+     "topic": "subgoal:segment-meaning",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.assumes-steady-change",
+    "mc.data-displays.segment-points-always-contextually-possible",
+    "mc.data-displays.interpolated-as-recorded"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "MA.5.DP.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "clock-hour-labels",
+   "stage": 1,
+   "order": 6,
+   "title": "(Conditional variant, needed before clock-time graphs) Read clock-hour labels on a time axis in order, including the a.m./p.m. switch at noon",
+   "new_element": "The a.m./p.m. hour-label sequence across noon as ordered, equally spaced positions on an axis",
+   "cases": "Hourly labels from 6 a.m. to 6 p.m. that cross 12 p.m. (noon). A 'noon' label. Labels every 2 hours (8 a.m., 10 a.m., 12 p.m., 2 p.m.), with every gridline labeled. No elapsed-time arithmetic across hours. No minute-level labels (those would require repointing the source to five-minute clock reading). US 12-hour labels only; no 24-hour axis.",
+   "prior": [
+    {
+     "skill": "Read and write time to the hour",
+     "topic": "primary.measurement.telling-time-whole-hours",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Ordered time axis",
+     "topic": "subgoal:time-order-axis",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.time.noon-hour-labelled-am"
+   ],
+   "standards": [
+    "5.G.A.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "month-labels",
+   "stage": 1,
+   "order": 7,
+   "title": "(Conditional variant, needed before month-by-month graphs) Read month labels on a time axis in order, including a series that crosses into a new year",
+   "new_element": "Month labels as an ordered, equally spaced time sequence that may wrap from Dec to Jan",
+   "cases": "Month abbreviations Jan to Dec. A series that starts mid-year (Sep to Feb) and crosses the year boundary. Every month labeled.",
+   "prior": [
+    {
+     "skill": "Name and order the months of the year",
+     "topic": "primary.measurement.calendar-days-weeks-months",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Ordered time axis",
+     "topic": "subgoal:time-order-axis",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.time.month-axis-always-starts-january",
+    "mc.time.month-abbreviations-misordered"
+   ],
+   "standards": [
+    "5.G.A.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "scale-interval",
+   "stage": 2,
+   "order": 8,
+   "title": "Work out what one unlabeled gridline step stands for on the value axis, by checking which skip-count (by 2, 5 or 10) lands exactly on the next label",
+   "new_element": "Finding the value of one unlabeled interval by partitioning the gap between two labeled ticks into equal steps (checked by skip-counting)",
+   "cases": "Value scales from 0 to 100. Only these unlabeled pairings are used in the core: labels every 10 with 1 unlabeled gridline between labels (step 5); labels every 10 with 4 unlabeled gridlines (step 2); labels every 20 with 1 unlabeled gridline (step 10). Other pairings (for example a 20-unit gap with 4 unlabeled gridlines, giving a step of 4) are excluded. Fully labeled scales counting by 1, 2, 5 or 10 are mixed in. The time axis is labeled at every gridline. The unit opens with a short entry check, followed by reteaching if needed, on skip-counting by 5 and 10 within 100 (2.NBT.A.2) and on counting by 2 within 100 (a preparation skill checked and retaught here, not attributed to 2.NBT.A.2). Scales counting by 25 or other steps found by multiplication or division are in the multiplicative-scales extension.",
+   "prior": [
+    {
+     "skill": "Read a value on a scaled vertical axis",
+     "topic": "primary.data.read-bar-graph",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Skip-count by 5 and 10 within 100 (2.NBT.A.2); count by 2 within 100 (entry-checked)",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.misjudges-interval-value"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "MA.5.GR.4.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "read-value-at-time",
+   "stage": 2,
+   "order": 9,
+   "title": "Read the value at a given time for a point that sits on a gridline, with its unit",
+   "new_element": "Reading a value efficiently by projecting from the point to the value axis",
+   "cases": "Points on labeled and unlabeled gridlines. Zero-based whole-number scales from 0 to 100 counting by 1, 2, 5 or 10, using only the scale-interval pairings. Every time gridline labeled.",
+   "prior": [
+    {
+     "skill": "Point as a (time, value) pair",
+     "topic": "subgoal:point-as-pair",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Scale interval",
+     "topic": "subgoal:scale-interval",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.line-slip",
+    "mc.data-displays.snaps-to-labeled-gridline"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "MA.5.GR.4.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "between-gridlines",
+   "stage": 2,
+   "order": 10,
+   "title": "Estimate a value that falls between gridlines, using the size of the interval ('about 65°F')",
+   "new_element": "Estimating a position between two gridlines",
+   "cases": "Core: scales counting by 10, with a point at the midpoint or clearly near one gridline (whole-number estimates); scales counting by 2, with a point at the midpoint (an odd whole number). Answers are stated as estimates ('about'). Midpoints of 5-unit intervals (half-unit values) are in the decimal-values extension.",
+   "prior": [
+    {
+     "skill": "Read value at a time",
+     "topic": "subgoal:read-value-at-time",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Scale interval",
+     "topic": "subgoal:scale-interval",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.between-gridlines-adds-one",
+    "mc.data-displays.snaps-to-labeled-gridline"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "MA.5.GR.4.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "nonzero-start",
+   "stage": 2,
+   "order": 11,
+   "title": "Read values when the vertical scale starts above zero",
+   "new_element": "Keeping the offset of a scale that does not start at zero",
+   "cases": "A clearly labeled lower bound such as 40 or 60. Increments of 2, 5 or 10. No unlabeled axis breaks. Zero-based and nonzero-based scales mixed.",
+   "prior": [
+    {
+     "skill": "Read value at a time",
+     "topic": "subgoal:read-value-at-time",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.assumes-axis-starts-at-zero"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "MA.5.GR.4.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "reverse-lookup",
+   "stage": 2,
+   "order": 12,
+   "title": "Find the recorded time or times at which a given value was observed (value to time)",
+   "new_element": "Reverse lookup from a value to the recorded time(s)",
+   "cases": "One recorded match. Two recorded matches (the value is observed while rising and again while falling). The same value recorded at consecutive times, joined by a flat segment: the answer is the recorded times, and staying at that value throughout is only the line's assumption. A value not among the recorded points: the answer is 'not shown among the observations', not 'never reached'.",
+   "prior": [
+    {
+     "skill": "Read value at a time",
+     "topic": "subgoal:read-value-at-time",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Recorded vs. between-point values",
+     "topic": "subgoal:recorded-vs-between",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.unrecorded-value-as-never-occurring",
+    "mc.data-displays.names-one-of-tied",
+    "mc.data-displays.axis-swap"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "MA.5.GR.4.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "estimated-crossing",
+   "stage": 2,
+   "order": 13,
+   "title": "In a continuous context, estimate when the line crosses a value that falls between two recorded readings, and state the answer as a time span between readable labels",
+   "new_element": "An estimated crossing time, which rests on the assumption of steady change between readings",
+   "cases": "Temperature or water depth only. The value lies between two consecutive readings, so the answer is 'between hour 2 and hour 4'. A value crossed twice (going up and coming down). Answers use readable labels only; finer time interpolation is out of scope (follow-up content).",
+   "prior": [
+    {
+     "skill": "Reverse lookup from recorded points",
+     "topic": "subgoal:reverse-lookup",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Recorded vs. between-point values",
+     "topic": "subgoal:recorded-vs-between",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.visual-estimate-as-exact",
+    "mc.data-displays.interpolated-as-recorded"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "MA.5.GR.4.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "max-min",
+   "stage": 2,
+   "order": 14,
+   "title": "Find the greatest and least recorded values and when each was recorded",
+   "new_element": "Extreme values (maximum and minimum) of the recorded series",
+   "cases": "A unique maximum or minimum. A maximum recorded at two points. A minimum at the first point.",
+   "prior": [
+    {
+     "skill": "Read value at a time",
+     "topic": "subgoal:read-value-at-time",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Compare two-digit numbers",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.axis-swap"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "MA.5.GR.4.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "direction-of-change",
+   "stage": 2,
+   "order": 15,
+   "title": "Classify each segment as an increase, a decrease or no change, and say it in words",
+   "new_element": "Classifying the change between consecutive observations as an increase, a decrease or no change",
+   "cases": "Rising, falling and flat segments. All values positive. Time runs left to right. A falling segment placed high on the graph.",
+   "prior": [
+    {
+     "skill": "Segment meaning",
+     "topic": "subgoal:segment-meaning",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Read value at a time",
+     "topic": "subgoal:read-value-at-time",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.flat-segment-as-zero"
+   ],
+   "standards": [
+    "5.G.A.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "net-change",
+   "stage": 2,
+   "order": 16,
+   "title": "Compute the change between two times as a difference stated with direction and unit ('rose 15°F', 'fell 8 inches')",
+   "new_element": "Change as the difference of two read values over a stated interval",
+   "cases": "Adjacent points. Non-adjacent points with ups and downs in between. Subtraction within 100, with and without regrouping. Zero change. Nonzero-start scales. All values and changes are whole numbers within 100.",
+   "prior": [
+    {
+     "skill": "Read value at a time",
+     "topic": "subgoal:read-value-at-time",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Nonzero-start scales",
+     "topic": "subgoal:nonzero-start",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Direction of change",
+     "topic": "subgoal:direction-of-change",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract within 100 with regrouping",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.sums-movements-for-net-change",
+    "mc.measurement-units.new-value-as-change",
+    "mc.data-displays.axis-swap"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "MA.5.GR.4.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "greatest-change",
+   "stage": 2,
+   "order": 17,
+   "title": "Find the interval with the greatest increase or decrease (equal time intervals) and connect it to the steepest segment",
+   "new_element": "Steepness shows the size of the change per equal interval",
+   "cases": "Equal intervals only. The steepest segment sits LOW on the graph. Two intervals with equal change. 2 to 4 intervals compared. Unequal-interval rate comparisons are out of scope (grade 6 ratio content).",
+   "prior": [
+    {
+     "skill": "Net change",
+     "topic": "subgoal:net-change",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Direction of change",
+     "topic": "subgoal:direction-of-change",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.new-value-as-change"
+   ],
+   "standards": [
+    "5.G.A.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "multiplicative-scales",
+   "stage": 2,
+   "order": 23,
+   "title": "(Extension) Work out the gridline step on scales whose interval must be found by multiplication or division, such as steps of 25 or 50",
+   "new_element": "Finding an unlabeled interval by dividing a labeled gap by the number of equal steps (or checking with a multiple), beyond skip-counts of 2, 5 and 10",
+   "cases": "Labels every 100 with 3 unlabeled gridlines (step 25); labels every 100 with 1 unlabeled gridline (step 50); labels every 20 with 4 unlabeled gridlines (step 4); labels every 50 with 1 unlabeled gridline (step 25). Read values on these scales. Built after the core; never required by core content.",
+   "prior": [
+    {
+     "skill": "Scale interval (steps 2, 5, 10)",
+     "topic": "subgoal:scale-interval",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiplication facts for 2, 5 and 10 and the equal-groups meaning of multiplication",
+     "topic": "primary.numbers.multiplication-facts-2-5-10-introduction",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.counting-step-conflicts-with-axis-labels"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "MA.5.GR.4.2"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "hundreds-values",
+   "stage": 2,
+   "order": 24,
+   "title": "(Extension) Read values and compute changes on line graphs with values in the hundreds",
+   "new_element": "Applying point reading and net change to scales and values from 100 to 1,000",
+   "cases": "Library visits or attendance from 120 to 310 on scales counting by 10, 20, 50 or 100. Net change between adjacent and non-adjacent points with subtraction within 1,000, with and without regrouping. Built after the core; never required by core content (175-Q4).",
+   "prior": [
+    {
+     "skill": "Read value at a time",
+     "topic": "subgoal:read-value-at-time",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Net change",
+     "topic": "subgoal:net-change",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read, order and skip-count three-digit numbers",
+     "topic": "primary.numbers.number-sense-to-1000",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract within 1,000 with the standard algorithm",
+     "topic": "primary.numbers.column-subtraction",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.add-sub.omits-required-column-exchange",
+    "mc.place-value.omits-hundreds-digit-when-reading"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "MA.5.GR.4.2"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "decimal-values",
+   "stage": 2,
+   "order": 25,
+   "title": "(Extension) Read values and compute changes on line graphs with money decimals and half-unit values",
+   "new_element": "Applying point reading, between-gridline estimation and net change to decimal values (dollars and cents, half units)",
+   "cases": "Prices in dollars and cents ($2.40 to $3.10) on a scale counting by $0.10 or $0.05. Midpoints of 5-unit intervals read as half-unit values (62.5°F). Changes such as 'rose $0.35'. Built after the core; never required by core content (175-Q4). Supports the decimal-value graphs in FL MA.5.DP.1.1.",
+   "prior": [
+    {
+     "skill": "Read value at a time",
+     "topic": "subgoal:read-value-at-time",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Between-gridline estimation",
+     "topic": "subgoal:between-gridlines",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Net change",
+     "topic": "subgoal:net-change",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add and subtract decimals to hundredths",
+     "topic": "primary.numbers.decimal-arithmetic",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.counting-step-conflicts-with-axis-labels",
+    "mc.decimals.cents-conversion-placement-error"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "MA.5.GR.4.2",
+    "MA.5.DP.1.1"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "trend-vs-single-statement",
+   "stage": 3,
+   "order": 18,
+   "title": "Tell a statement about one data point apart from a trend statement across several points",
+   "new_element": "A trend summarizes a pattern across many observations",
+   "cases": "4 to 6 observations. Clearly rising, falling or steady series. A stated time window.",
+   "prior": [
+    {
+     "skill": "Read value at a time",
+     "topic": "subgoal:read-value-at-time",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Direction of change",
+     "topic": "subgoal:direction-of-change",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.single-reading-proves-trend",
+    "mc.data-displays.single-reading-represents-whole-interval"
+   ],
+   "standards": [
+    "5.G.A.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "describe-trend",
+   "stage": 3,
+   "order": 19,
+   "title": "Describe the overall pattern over the whole period when the data dip or reverse ('generally rising with a dip', 'rose then fell', 'no clear trend')",
+   "new_element": "Overall tendency vs. local ups and downs",
+   "cases": "A steady trend. A rising trend with small dips. A trend that reverses once. Data that go up and down with no clear direction. Pairs of graphs with nearly the same first and last values but different shapes. No fitted trend line.",
+   "prior": [
+    {
+     "skill": "Trend vs. single statement",
+     "topic": "subgoal:trend-vs-single-statement",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Net change",
+     "topic": "subgoal:net-change",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.trend-every-segment-rises",
+    "mc.data-displays.whole-pattern-from-two-readings",
+    "mc.data-displays.narrates-point-by-point"
+   ],
+   "standards": [
+    "5.G.A.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "single-point-claim",
+   "stage": 3,
+   "order": 20,
+   "title": "Judge a claim based on one unusual data point (a spike, a dip or the last reading) against the overall trend",
+   "new_element": "Weighing a single unusual data point against the trend as evidence for a claim",
+   "cases": "A single dip in a rising trend. A single spike. A claim that uses only the last point. A claim that is true about the point but wrong about the trend. All counts within 100.",
+   "prior": [
+    {
+     "skill": "Describe trend",
+     "topic": "subgoal:describe-trend",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.single-reading-proves-trend"
+   ],
+   "standards": [
+    "5.G.A.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "prediction-conditional",
+   "stage": 3,
+   "order": 21,
+   "title": "Explain that a prediction past the last data point assumes the pattern continues and is not guaranteed",
+   "new_element": "A prediction beyond the data depends on a continuation assumption and is uncertain",
+   "cases": "'Must be' claims vs. 'if the pattern continues' claims. Familiar weather and water-level contexts. One step past the data.",
+   "prior": [
+    {
+     "skill": "Describe trend",
+     "topic": "subgoal:describe-trend",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Net change",
+     "topic": "subgoal:net-change",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.extrapolates-without-limit",
+    "mc.statistics.all-predictions-worthless"
+   ],
+   "standards": [
+    "5.G.A.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "prediction-support",
+   "stage": 3,
+   "order": 22,
+   "title": "Judge how well a prediction is supported by the data shown and any stated contextual information",
+   "new_element": "Weighing a prediction against the displayed evidence and stated contextual assumptions; forecast distance and few observations reduce confidence",
+   "cases": "A short extension of a steady trend, reasonably supported but still conditional. A long extension, where confidence is lower but stated context could still support it. A prediction based only on the last segment that ignores the overall pattern. A prediction from very few observations. A prediction that conflicts with a contextual limit given in the item. All values whole numbers within 100.",
+   "prior": [
+    {
+     "skill": "Prediction is conditional",
+     "topic": "subgoal:prediction-conditional",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Single-point claims",
+     "topic": "subgoal:single-point-claim",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.extrapolates-without-limit",
+    "mc.statistics.all-predictions-worthless"
+   ],
+   "standards": [
+    "5.G.A.2"
+   ],
+   "scope": "core"
+  }
+ ]
+}

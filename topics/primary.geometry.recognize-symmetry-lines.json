@@ -1,0 +1,596 @@
+{
+ "id": "primary.geometry.recognize-symmetry-lines",
+ "title": "Recognize symmetry: find a line of symmetry",
+ "strand": "Geometry",
+ "grade": "4",
+ "grade_note": "4",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Explain and show by folding that a line is a line of symmetry when the figure folds along it so that the two parts land exactly on each other, and tell this apart from a line that only cuts the figure into two equal pieces (for example, the diagonal of a non-square rectangle); correct on at least 4 of 5 supplied folds, including at least one non-example."
+  },
+  {
+   "stage": 2,
+   "text": "(a) Identify line-symmetric figures and draw all their lines of symmetry, including figures with none, in varied orientations (correct count and drawing on at least 8 of 10 figures); (b) given a line of symmetry and one half of a simple figure, complete the other half on grid paper or by folding or tracing, and check the result by overlap (at least 4 of 5 outlines fully correct)."
+  },
+  {
+   "stage": 3,
+   "text": "Reject a proposed line of symmetry using one specific located mismatch, explain that this rules out the proposed line only, and separately determine whether the figure has another line of symmetry (a 'no symmetry' conclusion requires a complete search); decide with a justification whether real objects, letters or designs are exactly or only approximately line-symmetric (at least 4 of 5 items)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "4.G.A.3"
+  ],
+  "teks": [
+   "4.6B"
+  ],
+  "best": [
+   "MA.2.GR.1.3",
+   "MA.3.GR.1.3"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.geometry.recognize-2d-shapes-basic",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "orientation-invariance",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.numbers.number-sense-to-10",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "count-grid-intervals",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.geometry.2d-shape-properties-sides-angles",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "find-all-lines",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.geometry.recognize-more-2d-shapes",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "find-all-lines",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.geometry.2d-shape-properties-sides-angles",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "reject-with-mismatch",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.geometry.recognize-more-2d-shapes",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "reject-with-mismatch",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "overlay-match",
+   "stage": 1,
+   "order": 1,
+   "title": "Two shapes match only when one covers the other exactly",
+   "new_element": "Exact covering (superposition) is the test for 'the same shape and size', whatever the orientation",
+   "cases": "Paper cut-outs laid on top of each other: identical pairs in different orientations, near-identical pairs with one corner or edge off, and pairs of the same size but a different shape. No folding yet. Shapes are shown, not named; recognizing named shapes in any orientation helps but is not required. Florida edition (Grade 2 entry stage, MA.2.GR.1.3): paper cut-outs and simple drawings of triangles, quadrilaterals, pentagons, hexagons, octagons, circles and letters only.",
+   "prior": [],
+   "misconceptions": [
+    "mc.transformations.symmetry-judged-by-overall-look"
+   ],
+   "standards": [
+    "4.G.A.3",
+    "4.6B",
+    "MA.2.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "fold-test",
+   "stage": 1,
+   "order": 2,
+   "title": "A line of symmetry is a fold where the two parts land exactly on each other",
+   "new_element": "The fold-and-coincide criterion for a line of symmetry",
+   "cases": "Cut-out hearts, rectangles, letters and irregular blobs, with supplied vertical folds that do and do not work, including a fold noticeably off-center. The figure is treated as two parts on either side of the fold (the composition idea of 1.G.A.2). Student-facing term: 'line of symmetry' ('axis of symmetry' accepted as a synonym in answers). Florida edition (Grade 2 entry stage): cut-outs and simple drawings of the listed shapes and letters.",
+   "prior": [
+    {
+     "skill": "Exact-cover test for matching",
+     "topic": "subgoal:overlay-match",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.any-central-fold-is-symmetry"
+   ],
+   "standards": [
+    "4.G.A.3",
+    "4.6B",
+    "MA.2.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "mirror-vs-equal-halves",
+   "stage": 1,
+   "order": 3,
+   "title": "Equal-sized halves are not necessarily mirror halves",
+   "new_element": "Congruent or equal-area parts need not coincide under the given fold (mirror match versus match by turning or sliding)",
+   "cases": "A non-square rectangle cut along its diagonal compared with one cut along its midline; a parallelogram that is neither a rectangle nor a rhombus (for example, drawn on a grid with corners at (0,0), (4,0), (5,2), (1,2)) cut along a diagonal or a midline; S- or Z-shapes whose halves match by turning but not by folding. Contrast case: the diagonal of a non-square rhombus, which does fold onto itself. Area may be stated but is not computed. Florida edition (Grade 2 entry stage): fold-and-check with paper cut-outs only.",
+   "prior": [
+    {
+     "skill": "Fold-and-coincide criterion",
+     "topic": "subgoal:fold-test",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Exact-cover test",
+     "topic": "subgoal:overlay-match",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.line-symmetry-only-vertical-lines",
+    "mc.transformations.line-symmetry-from-equal-halves"
+   ],
+   "standards": [
+    "4.G.A.3",
+    "4.6B",
+    "MA.2.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "orientation-invariance",
+   "stage": 1,
+   "order": 4,
+   "title": "Lines of symmetry can run in any direction",
+   "new_element": "The fold criterion does not change when the whole figure is rotated, so lines of symmetry may be horizontal or oblique",
+   "cases": "Cut-outs already tested are turned so that the same line appears horizontal or slanted; a square tilted as a 'diamond'. Figure complexity stays the same. Florida edition (Grade 2 entry stage): cut-outs and simple drawings of the listed shapes and letters.",
+   "prior": [
+    {
+     "skill": "Fold-and-coincide criterion",
+     "topic": "subgoal:fold-test",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Recognizing a shape as the same shape when it is turned (orientation-independent recognition)",
+     "topic": "primary.geometry.recognize-2d-shapes-basic",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.symmetry-lines-must-be-vertical",
+    "mc.transformations.line-symmetry-only-vertical-lines"
+   ],
+   "standards": [
+    "4.G.A.3",
+    "4.6B",
+    "MA.2.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "mental-fold-check",
+   "stage": 2,
+   "order": 5,
+   "title": "Predict whether a drawn line is a line of symmetry, then check it",
+   "new_element": "Predicting the result of a fold on a drawn figure by visualizing it, with tracing or folding as the check",
+   "cases": "Drawn shapes, letters (in a stated sans-serif US print font; the answer refers to the letters as shown) and pictures with vertical, horizontal and slanted candidate lines, including tilted figures, the diagonals of a non-square rectangle, and the diagonals of a non-square rhombus (which do work). The student first predicts by imagining the fold, then checks by tracing or folding. Tools stay available throughout; visualization keeps developing during the finding and rejecting sub-goals that follow. Florida edition (Grade 2 entry stage): simple drawings of triangles, quadrilaterals, pentagons, hexagons, octagons, circles and letters, checked by folding a paper copy.",
+   "prior": [
+    {
+     "skill": "Mirror vs. equal halves",
+     "topic": "subgoal:mirror-vs-equal-halves",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Orientation-independent fold criterion",
+     "topic": "subgoal:orientation-invariance",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.line-symmetry-must-pass-through-corners",
+    "mc.transformations.diagonal-always-symmetry-line",
+    "mc.transformations.line-symmetry-only-vertical-lines"
+   ],
+   "standards": [
+    "4.G.A.3",
+    "4.6B",
+    "MA.2.GR.1.3",
+    "MA.3.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "straightedge-segment",
+   "stage": 2,
+   "order": 6,
+   "title": "Draw a straight line through two marked points with a straightedge",
+   "new_element": "Lining up a straightedge with two given points and drawing along it",
+   "cases": "Entry check first; students who pass skip the brief instruction. Two dots on plain and grid paper, close together and far apart, in horizontal, vertical and slanted positions; extending the line past both dots. Brief instruction: line the edge up with both dots, hold it still, and draw along the edge. Not part of the Florida Grade 2 entry stage (identifying lines there is done by folding, pointing or tracing a fold crease).",
+   "prior": [],
+   "misconceptions": [
+    "mc.measurement-units.tool-shifts-or-misaligns",
+    "mc.geometric-proof.omits-or-loses-straightedge-guidance"
+   ],
+   "standards": [
+    "4.G.A.3",
+    "4.6B",
+    "MA.3.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "find-one-line",
+   "stage": 2,
+   "order": 7,
+   "title": "Find and draw a line of symmetry when none is given",
+   "new_element": "Generating a candidate line instead of testing a supplied one",
+   "cases": "Figures chosen to have exactly one line: non-equilateral isosceles triangles (for example, grid corners (0,0), (4,0), (2,5)), a heart, the letter A, simple silhouettes. The line is vertical first, then horizontal, then oblique. The line is drawn with a straightedge. Florida edition (Grade 2 entry stage, MA.2.GR.1.3): the line is found by folding a paper cut-out and identified along the crease or on a simple drawing; drawing with a straightedge belongs to the Grade 3 Florida work (MA.3.GR.1.3).",
+   "prior": [
+    {
+     "skill": "Predict-and-check fold judgment on drawn figures (tools available)",
+     "topic": "subgoal:mental-fold-check",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Drawing a straight line through two points with a straightedge",
+     "topic": "subgoal:straightedge-segment",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.accepts-work-because-whole-looks-right"
+   ],
+   "standards": [
+    "4.G.A.3",
+    "4.6B",
+    "MA.2.GR.1.3",
+    "MA.3.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "find-all-lines",
+   "stage": 2,
+   "order": 8,
+   "title": "Find all lines of symmetry, including none",
+   "new_element": "Systematic search for the complete set of lines of symmetry, including the empty set",
+   "cases": "Concrete figures, drawn on grid paper or supplied as cut-outs. 0 lines: a scalene triangle (grid corners (0,0), (6,0), (2,3)) and a parallelogram that is neither a rectangle nor a rhombus (grid corners (0,0), (4,0), (5,2), (1,2)). 1 line: a non-equilateral isosceles triangle (grid corners (0,0), (4,0), (2,5)). 2 lines: a non-square rectangle (6 by 3) and a non-square rhombus (grid corners (0,2), (3,0), (6,2), (3,4); its diagonals are the lines). 3 lines: an equilateral triangle (cut-out or isometric dot paper). 4 lines: a square. A square is also a rectangle and a rhombus, so the count of 2 is stated only for non-square rectangles and rhombuses. A regular pentagon, hexagon and octagon (for example, a stop-sign outline) may be used as concrete figures, counted by folding. The general rule for regular n-gons is an optional extension with separate instruction (not required). Florida edition (Grade 2 entry stage): fold-and-check on paper cut-outs and simple drawings of the listed shapes and letters; counts are found by folding.",
+   "prior": [
+    {
+     "skill": "Find and draw one line",
+     "topic": "subgoal:find-one-line",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Predict-and-check fold judgment on drawn figures (tools available)",
+     "topic": "subgoal:mental-fold-check",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Mirror vs. equal halves (rejecting the diagonals of non-square rectangles and of parallelograms that are not rhombuses)",
+     "topic": "subgoal:mirror-vs-equal-halves",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.line-symmetry-only-vertical-lines",
+    "mc.transformations.line-symmetry-from-equal-halves",
+    "mc.transformations.stops-after-one-symmetry-line"
+   ],
+   "standards": [
+    "4.G.A.3",
+    "4.6B",
+    "MA.2.GR.1.3",
+    "MA.3.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "circle-many-lines",
+   "stage": 2,
+   "order": 9,
+   "title": "A circle has a line of symmetry in every direction through its center",
+   "new_element": "A figure can have infinitely many lines of symmetry: every fold of a circle through its center works",
+   "cases": "Paper circles folded through the center in several directions; contrast with folds that miss the center (which fail); answer 'infinitely many' or 'too many to count, every line through the center'. Used in the Florida edition, where circles are among the figures for MA.2.GR.1.3 and MA.3.GR.1.3; available as optional enrichment elsewhere.",
+   "prior": [
+    {
+     "skill": "Systematic search for all lines of symmetry",
+     "topic": "subgoal:find-all-lines",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Fold-and-coincide criterion",
+     "topic": "subgoal:fold-test",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.line-symmetry-must-pass-through-corners",
+    "mc.transformations.circle-only-familiar-symmetry-directions"
+   ],
+   "standards": [
+    "MA.2.GR.1.3",
+    "MA.3.GR.1.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "count-grid-intervals",
+   "stage": 2,
+   "order": 10,
+   "title": "Count grid spaces from a starting line",
+   "new_element": "A distance on the grid is the number of spaces (intervals) crossed from the starting line, not the number of grid lines touched",
+   "cases": "Entry diagnostic first; students who pass skip the brief instruction. A square grid with a highlighted vertical line; dots 1 to 5 spaces away on the left and on the right. Counting spaces (jumps) is contrasted with counting grid lines, so the starting line is not counted. Then students mark a dot a given number of spaces from the line. This targets the off-by-one error of counting marks instead of intervals (Progressions pp. 26-27, 96). Grid distances stay at 5 or fewer; dimensionless grid spaces only, no customary or metric lengths. Grade 4 only (not part of the Florida Grade 2 entry stage).",
+   "prior": [
+    {
+     "skill": "Accurately count a small collection (1 to 5)",
+     "topic": "primary.numbers.number-sense-to-10",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.count.counts-points-not-intervals"
+   ],
+   "standards": [
+    "4.G.A.3",
+    "4.6B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "mirror-point",
+   "stage": 2,
+   "order": 11,
+   "title": "Place the mirror partner of one point across a vertical line",
+   "new_element": "A point's partner lies on the same row, the same distance away, on the opposite side of the line",
+   "cases": "An unlabeled square grid; a supplied vertical line; points 1 to 5 grid spaces from the line; candidate points on the same row with distractors at the wrong distance or height. Folding first establishes the rule. Grade 4 only.",
+   "prior": [
+    {
+     "skill": "Fold-and-coincide criterion",
+     "topic": "subgoal:fold-test",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Counting grid spaces from a starting line",
+     "topic": "subgoal:count-grid-intervals",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.opposite-sides-suffice-for-reflection"
+   ],
+   "standards": [
+    "4.G.A.3",
+    "4.6B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "on-line-points-fixed",
+   "stage": 2,
+   "order": 12,
+   "title": "Points on the line of symmetry stay where they are",
+   "new_element": "Points on the mirror line map to themselves",
+   "cases": "Single points and outline endpoints lying on a supplied vertical line, mixed with off-line points from the previous sub-goal. Grade 4 only.",
+   "prior": [
+    {
+     "skill": "Mirror partner of a point",
+     "topic": "subgoal:mirror-point",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.reflection-jumps-whole-figure"
+   ],
+   "standards": [
+    "4.G.A.3",
+    "4.6B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "complete-half-vertical",
+   "stage": 2,
+   "order": 13,
+   "title": "Complete the missing half across a vertical line on grid paper",
+   "new_element": "Assembling mirrored points into the corresponding connected, flipped outline",
+   "cases": "Half-outlines with 3 to 5 vertices, at most 5 spaces from the line, with endpoints on the line; first convex, then with a notch; half touching the line versus separated from it. Grade 4 only (Dutch-origin construction kept in the core; an informal reflection beyond the identify/draw wording of 4.G.A.3).",
+   "prior": [
+    {
+     "skill": "Mirror partner of a point",
+     "topic": "subgoal:mirror-point",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "On-line points fixed",
+     "topic": "subgoal:on-line-points-fixed",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Joining two marked points with a straightedge",
+     "topic": "subgoal:straightedge-segment",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.vertex-order-ignored",
+    "mc.transformations.reflection-as-slide"
+   ],
+   "standards": [
+    "4.G.A.3",
+    "4.6B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "complete-half-other-orientations",
+   "stage": 2,
+   "order": 14,
+   "title": "Complete the missing half when the line is horizontal or slanted",
+   "new_element": "Transferring the completion procedure to a mirror line that is not vertical",
+   "cases": "First, a horizontal mirror line on grid paper. Turning the paper a quarter turn makes this line vertical while the grid still lines up, so rotation alone is allowed here. Next, whole-display rotations of tasks already solved. Then lines that run obliquely to the grid, handled only by folding or tracing. For these, turning the paper is only a viewing aid: the grid turns with the line, so it does not reduce the task to same-row counting. Counting perpendicular distances across a 45-degree line on a grid is excluded here; it belongs to primary.geometry.reflect-2d-shapes. Grade 4 only.",
+   "prior": [
+    {
+     "skill": "Complete half across a vertical line",
+     "topic": "subgoal:complete-half-vertical",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Orientation-independent fold criterion",
+     "topic": "subgoal:orientation-invariance",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.turning-paper-aligns-mirror-with-grid",
+    "mc.transformations.reflects-not-perpendicular-to-line"
+   ],
+   "standards": [
+    "4.G.A.3",
+    "4.6B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "reject-with-mismatch",
+   "stage": 3,
+   "order": 15,
+   "title": "Reject a proposed line of symmetry by pointing to one part that does not match",
+   "new_element": "Counterexample logic: one specific non-matching part is enough to reject a proposed line",
+   "cases": "The diagonal of a non-square rectangle; a diagonal or midline of a parallelogram that is neither a rectangle nor a rhombus (for example, grid corners (0,0), (4,0), (5,2), (1,2)); a near-symmetric outline with one extra notch; letters such as N, S, Z in a stated sans-serif font. Contrast item: a diagonal of a non-square rhombus, which must not be rejected. Decorated figures are used only after stating that the decoration is part of the figure. The mismatch is shown by folding or tracing; the counterexample logic is taught in this sub-goal, with no logic-topic prerequisite. On grid figures, saying where a corner should have landed (using mirror-point) is an optional explanatory strategy, not a requirement. Florida edition (Grade 2 entry stage): fold-and-check on paper cut-outs and simple drawings of the listed shapes and letters, showing the mismatch on the folded paper.",
+   "prior": [
+    {
+     "skill": "Mirror vs. equal halves",
+     "topic": "subgoal:mirror-vs-equal-halves",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Fold-and-match checking of a proposed line (prediction checked by folding or tracing, tools available)",
+     "topic": "subgoal:mental-fold-check",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.diagram-appearance-as-given",
+    "mc.transformations.symmetry-judged-by-overall-look"
+   ],
+   "standards": [
+    "4.G.A.3",
+    "4.6B",
+    "MA.2.GR.1.3",
+    "MA.3.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "scope-of-rejection",
+   "stage": 3,
+   "order": 16,
+   "title": "A failed line does not mean the figure has no symmetry",
+   "new_element": "Rejecting one candidate line rules out only that line; a 'no symmetry' conclusion needs a complete search",
+   "cases": "A rejected candidate line in a figure that has another valid line, especially the diagonal of a non-square rectangle; contrast with a figure that truly has none (a parallelogram that is neither a rectangle nor a rhombus, or a scalene triangle), where the 'none' conclusion comes from the complete search of find-all-lines, not from the single failed fold.",
+   "prior": [
+    {
+     "skill": "Reject with a mismatch",
+     "topic": "subgoal:reject-with-mismatch",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Find all lines",
+     "topic": "subgoal:find-all-lines",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.failed-search-proves-impossible"
+   ],
+   "standards": [
+    "4.G.A.3",
+    "4.6B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "symmetry-in-context",
+   "stage": 3,
+   "order": 17,
+   "title": "Judge line symmetry in real objects, letters and designs",
+   "new_element": "Mapping the ideal geometric criterion onto real, imperfect objects (exact versus approximate symmetry)",
+   "cases": "Photos of butterflies and buildings (only nearly symmetric), the US flag as a non-example, a stop sign, trademark-free logos, capital letters in a stated sans-serif US print font, designing a symmetric pattern. Each item states whether the outline or the full decorated figure is being tested.",
+   "prior": [
+    {
+     "skill": "Find all lines",
+     "topic": "subgoal:find-all-lines",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Reject with a mismatch",
+     "topic": "subgoal:reject-with-mismatch",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.real-object-symmetry-assumed",
+    "mc.transformations.symmetry-judged-by-overall-look"
+   ],
+   "standards": [
+    "4.G.A.3",
+    "4.6B",
+    "MA.3.GR.1.3"
+   ],
+   "scope": "core"
+  }
+ ]
+}

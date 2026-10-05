@@ -1,0 +1,575 @@
+{
+ "id": "secondary.sum-difference-and-double-angle-identities",
+ "title": "Sum, difference, and double-angle identities",
+ "strand": "Functions & Trigonometry",
+ "grade": "HS",
+ "grade_note": "Precalculus",
+ "scope": "extension",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Show with a counterexample that sin(a + b) ≠ sin a + sin b, and explain with equal chords on the unit circle why cos(a - b) = cos a cos b + sin a sin b, verifying it at special-angle pairs (at least 4 of 5 items correct, untimed; provisional cutoff, to calibrate in pilot)."
+  },
+  {
+   "stage": 2,
+   "text": "Use the sum and difference formulas for sine, cosine and tangent, the double-angle formulas (all three forms of cos 2x) and, for B.E.S.T., the half-angle formulas to find exact values (sin 75°, tan(π/12)), to find values from given ratios and quadrants, and to expand or contract expressions, stating where the tangent formulas are undefined (at least 4 of 5 correct per item type; provisional cutoffs, untimed)."
+  },
+  {
+   "stage": 3,
+   "text": "Prove the addition and subtraction formulas for sine, cosine and tangent for all angles, prove identities that use them with restrictions stated, and apply them to a supplied model or a geometric context, for example showing with R = (v²/g) sin 2θ that complementary launch angles give equal ranges and 45° gives the maximum."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSF-TF.C.9"
+  ],
+  "teks": [
+   "P.5M"
+  ],
+  "best": [
+   "MA.912.T.1.6",
+   "MA.912.T.1.7"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t8-04-trigonometric-identities",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "cos-difference-informal",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t8-04-trigonometric-identities",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "cos-difference-informal",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t8-04-trigonometric-identities",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "sum-difference-family",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t8-04-trigonometric-identities",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "sum-difference-family",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t8-04-trigonometric-identities",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "tangent-sum-difference",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t8-04-trigonometric-identities",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "prove-addition-formulas",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "addition-not-linear",
+   "stage": 1,
+   "order": 1,
+   "title": "Recognize that sine and cosine do not distribute over a sum",
+   "new_element": "Non-additivity of trig functions: f(a + b) ≠ f(a) + f(b) in general",
+   "cases": "sin(π/6 + π/3) = 1 vs sin(π/6) + sin(π/3) = (1 + √3)/2; cos(2 · π/3) vs 2 cos(π/3); sin(30° + 60°) vs sin 30° + sin 60°; agreement when a = 0 or b = 0 as a trap; a graph overlay of sin(x + π/4) and sin x + sin(π/4) as supporting evidence only (calculator item).",
+   "prior": [
+    {
+     "skill": "Counterexample vs proof logic",
+     "topic": "secondary-t8-04-trigonometric-identities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read trig notation (sin 2x vs 2 sin x)",
+     "topic": "secondary-t8-04-trigonometric-identities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Exact sin and cos at special angles",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.function-distributes-over-sum"
+   ],
+   "standards": [
+    "HSF-TF.C.9",
+    "MA.912.T.1.6",
+    "P.5M"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "cos-difference-informal",
+   "stage": 1,
+   "order": 2,
+   "title": "See why cos(a - b) = cos a cos b + sin a sin b from equal chords",
+   "new_element": "The cosine difference formula as the statement that rotating two unit-circle points keeps their distance",
+   "cases": "Points P(a) and P(b) on the unit circle and the same pair rotated by -b, giving P(a - b) and (1, 0). Squared chord lengths by the distance formula, (cos a - cos b)² + (sin a - sin b)² and (cos(a - b) - 1)² + sin²(a - b), each simplified with sin² + cos² = 1. Verified numerically for special pairs (a = π/2, b = π/6; a = 3π/4, b = π/4; 90° and 30°). The complete written proof for all angles comes in prove-addition-formulas (stage 3). Unit-circle chord route only, so no similarity prerequisite.",
+   "prior": [
+    {
+     "skill": "Pythagorean identity proved from the unit circle (pythagorean-proof)",
+     "topic": "secondary-t8-04-trigonometric-identities",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Rearranged Pythagorean forms (pythagorean-forms)",
+     "topic": "secondary-t8-04-trigonometric-identities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Distance between two points from the Pythagorean theorem (8.G.B.8)",
+     "topic": "secondary-t5-38-pythagorean-theorem",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Exact sin and cos at special angles",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.function-distributes-over-sum"
+   ],
+   "standards": [
+    "HSF-TF.C.9",
+    "MA.912.T.1.6"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "sum-difference-family",
+   "stage": 2,
+   "order": 3,
+   "title": "Obtain and use the sum and difference formulas for sine and cosine",
+   "new_element": "The sine and cosine sum and difference formulas as one family generated from cos(a - b)",
+   "cases": "cos(a + b) from cos(a - (-b)) with the negative-angle identities; sin(a + b) from cos(π/2 - (a + b)) with the cofunction identities; sin(a - b) from sin(a + (-b)). Expand sin(x + π/2), cos(π - x), sin(x - π/6) and simplify; sign patterns (cosine: opposite sign; sine: same sign). No calculator.",
+   "prior": [
+    {
+     "skill": "Cosine difference formula",
+     "topic": "subgoal:cos-difference-informal",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Negative-angle identities (even-odd-identities)",
+     "topic": "secondary-t8-04-trigonometric-identities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Cofunction identities for all angles (cofunction-identities)",
+     "topic": "secondary-t8-04-trigonometric-identities",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.sum-formula-sign-mix"
+   ],
+   "standards": [
+    "HSF-TF.C.9",
+    "P.5M",
+    "MA.912.T.1.6"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "exact-values-decomposition",
+   "stage": 2,
+   "order": 4,
+   "title": "Find exact values of non-special angles as sums or differences of special angles",
+   "new_element": "Decomposing an angle into special angles to evaluate it exactly",
+   "cases": "sin 75° = sin(45° + 30°), cos 15°, sin 105°, cos(5π/12), sin(π/12), cos(7π/12), with radian fractions rewritten (π/4 + π/6 = 5π/12); results such as (√6 + √2)/4, any equivalent exact form accepted. Exact work is no-calculator; a calculator check of the decimal value follows.",
+   "prior": [
+    {
+     "skill": "Sum and difference formulas",
+     "topic": "subgoal:sum-difference-family",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Exact sin and cos at special angles",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply and simplify radicals (√2 · √3 = √6)",
+     "topic": "secondary-t6-03-radicals-and-rational-exponents",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.fraction-ops.adds-or-subtracts-denominators",
+    "mc.functions-concept.function-distributes-over-sum"
+   ],
+   "standards": [
+    "HSF-TF.C.9",
+    "P.5M",
+    "MA.912.T.1.6"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "sum-difference-given-values",
+   "stage": 2,
+   "order": 5,
+   "title": "Find sin(a ± b) and cos(a ± b) from given ratios and quadrants",
+   "new_element": "Combining two value-finding results inside a sum or difference formula",
+   "cases": "sin a = 3/5 with a in quadrant II and cos b = -5/13 with b in quadrant III: find sin(a + b), cos(a + b), cos(a - b) and the quadrant of a + b; Pythagorean-triple data first, then radical results. No calculator.",
+   "prior": [
+    {
+     "skill": "Sum and difference formulas",
+     "topic": "subgoal:sum-difference-family",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Find the other values from sin or cos and the quadrant (pythagorean-find-values)",
+     "topic": "secondary-t8-04-trigonometric-identities",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.sign-from-wrong-angles-quadrant",
+    "mc.trig-functions.reference-values-without-quadrant-sign"
+   ],
+   "standards": [
+    "HSF-TF.C.9",
+    "P.5M",
+    "MA.912.T.1.6"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "tangent-sum-difference",
+   "stage": 2,
+   "order": 6,
+   "title": "Derive and use the tangent sum and difference formulas, with their restrictions",
+   "new_element": "tan(a ± b) = (tan a ± tan b)/(1 ∓ tan a tan b), obtained from the quotient identity and valid only where tan a, tan b and tan(a ± b) are defined",
+   "cases": "Derivation: write tan(a + b) = sin(a + b)/cos(a + b) and divide numerator and denominator by cos a cos b. tan 75° = 2 + √3, tan(π/12) = 2 - √3; tan(x + π/4) = (1 + tan x)/(1 - tan x). Restrictions: the sum is undefined where tan a tan b = 1; the formula cannot be used when a or b is π/2 + kπ (tan(x + π/2) = -cot x is found from sin and cos instead).",
+   "prior": [
+    {
+     "skill": "Quotient rewriting tan x = sin x/cos x (tan-quotient-rewrite)",
+     "topic": "secondary-t8-04-trigonometric-identities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Complex fractions with trig chunks (common-denominator-trig)",
+     "topic": "secondary-t8-04-trigonometric-identities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Sum and difference formulas for sine and cosine",
+     "topic": "subgoal:sum-difference-family",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.function-distributes-over-sum",
+    "mc.trig-functions.tan-sum-formula-with-undefined-tangent"
+   ],
+   "standards": [
+    "HSF-TF.C.9",
+    "MA.912.T.1.6"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "double-angle-formulas",
+   "stage": 2,
+   "order": 7,
+   "title": "Derive the double-angle formulas, including the three forms of cos 2x",
+   "new_element": "Double-angle formulas as the case a = b of the sum formulas",
+   "cases": "sin 2x = 2 sin x cos x; cos 2x = cos²x - sin²x = 1 - 2 sin²x = 2 cos²x - 1 (switching forms with the Pythagorean identity); tan 2x = 2 tan x/(1 - tan²x) where defined; contrast sin 2x with 2 sin x.",
+   "prior": [
+    {
+     "skill": "Sum formulas for sine and cosine",
+     "topic": "subgoal:sum-difference-family",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Tangent sum formula",
+     "topic": "subgoal:tangent-sum-difference",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Rearranged Pythagorean forms (pythagorean-forms)",
+     "topic": "secondary-t8-04-trigonometric-identities",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.one-form-of-cos-2x",
+    "mc.trig-functions.pulls-coefficient-out-of-argument"
+   ],
+   "standards": [
+    "HSF-TF.C.9",
+    "MA.912.T.1.6"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "double-angle-values",
+   "stage": 2,
+   "order": 8,
+   "title": "Find sin 2θ, cos 2θ and tan 2θ from one given value and the quadrant",
+   "new_element": "Locating 2θ and choosing the double-angle form that fits the given data",
+   "cases": "cos θ = -3/5 with θ in quadrant II gives sin 2θ = -24/25, cos 2θ = -7/25, tan 2θ = 24/7, so 2θ lies in quadrant III; given tan θ; choosing 1 - 2 sin²θ when only sin θ is known. No calculator.",
+   "prior": [
+    {
+     "skill": "Double-angle formulas",
+     "topic": "subgoal:double-angle-formulas",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Find the other values from sin or cos and the quadrant (pythagorean-find-values)",
+     "topic": "secondary-t8-04-trigonometric-identities",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.sign-from-wrong-angles-quadrant"
+   ],
+   "standards": [
+    "HSF-TF.C.9",
+    "MA.912.T.1.6"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "contract-expanded-forms",
+   "stage": 2,
+   "order": 9,
+   "title": "Contract an expanded sum or double-angle pattern to a single function",
+   "new_element": "Reverse use (contraction) of the sum, difference and double-angle formulas",
+   "cases": "sin 40° cos 20° + cos 40° sin 20° = sin 60°; cos 80° cos 20° + sin 80° sin 20° = cos 60°; 2 sin 15° cos 15° = sin 30°; cos²(π/8) - sin²(π/8) = cos(π/4); (tan 25° + tan 20°)/(1 - tan 25° tan 20°) = tan 45°; near-miss patterns that do not contract (wrong sign or mismatched angles). No calculator.",
+   "prior": [
+    {
+     "skill": "Sum and difference formulas for sine and cosine",
+     "topic": "subgoal:sum-difference-family",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Tangent sum and difference formulas",
+     "topic": "subgoal:tangent-sum-difference",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Double-angle formulas",
+     "topic": "subgoal:double-angle-formulas",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.sum-formula-sign-mix"
+   ],
+   "standards": [
+    "HSF-TF.C.9",
+    "P.5M",
+    "MA.912.T.1.6",
+    "MA.912.T.1.7"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "half-angle-formulas",
+   "stage": 2,
+   "order": 10,
+   "title": "Derive and use the power-reducing and half-angle formulas",
+   "new_element": "Half-angle formulas from solving the cos 2x forms for sin² and cos², with the sign chosen by the quadrant of θ/2",
+   "cases": "sin²x = (1 - cos 2x)/2 and cos²x = (1 + cos 2x)/2; sin(θ/2) = ±√((1 - cos θ)/2), cos(θ/2) = ±√((1 + cos θ)/2); exact sin 15°, cos(π/8), sin 112.5°; sign from the quadrant of θ/2, not of θ; tan(θ/2) = (1 - cos θ)/sin θ where defined. No calculator for exact values.",
+   "prior": [
+    {
+     "skill": "Double-angle formulas (three forms of cos 2x)",
+     "topic": "subgoal:double-angle-formulas",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Quadrant sign selection after a square root (pythagorean-find-values)",
+     "topic": "secondary-t8-04-trigonometric-identities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Simplify nested and fractional radicals (√((2 + √2)/4) = √(2 + √2)/2)",
+     "topic": "secondary-t6-03-radicals-and-rational-exponents",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.sign-from-wrong-angles-quadrant",
+    "mc.trig-functions.pulls-coefficient-out-of-argument"
+   ],
+   "standards": [
+    "MA.912.T.1.6"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "prove-addition-formulas",
+   "stage": 3,
+   "order": 11,
+   "title": "Prove the addition and subtraction formulas for sine, cosine and tangent for all angles",
+   "new_element": "A complete written proof of cos(a - b) valid for all real a and b, and the chain of proofs for the rest of the family",
+   "cases": "Unit-circle chord proof with general a and b (no acute-angle or a > b assumption; the rotation argument covers every configuration); then cos(a + b), sin(a ± b) and tan(a ± b), each proved from earlier results with a named identity for every step and the tangent restrictions stated; contrast with a 'proof' that only checks special angles.",
+   "prior": [
+    {
+     "skill": "Chord argument for cos(a - b)",
+     "topic": "subgoal:cos-difference-informal",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Sum and difference family",
+     "topic": "subgoal:sum-difference-family",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Tangent sum and difference formulas",
+     "topic": "subgoal:tangent-sum-difference",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Valid identity-proof structure (identity-proof-structure)",
+     "topic": "secondary-t8-04-trigonometric-identities",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.proof-covers-only-drawn-case",
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "HSF-TF.C.9",
+    "MA.912.T.1.6"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "prove-with-addition-formulas",
+   "stage": 3,
+   "order": 12,
+   "title": "Prove identities that use the sum, difference and double-angle formulas",
+   "new_element": "Choosing which sum or double-angle form makes a proof close",
+   "cases": "(sin x + cos x)² = 1 + sin 2x; cos⁴x - sin⁴x = cos 2x; sin 3x = 3 sin x - 4 sin³x; (1 - cos 2x)/sin 2x = tan x for x ≠ kπ/2; restrictions stated for every quotient.",
+   "prior": [
+    {
+     "skill": "Double-angle formulas",
+     "topic": "subgoal:double-angle-formulas",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Contracting expanded forms",
+     "topic": "subgoal:contract-expanded-forms",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Valid identity-proof structure, trig-chunk factoring and common domain (identity-proof-structure, factor-trig-chunks, common-domain)",
+     "topic": "secondary-t8-04-trigonometric-identities",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.rational-radical.division-preserves-identity-domain",
+    "mc.trig-functions.chooses-unhelpful-identity"
+   ],
+   "standards": [
+    "HSF-TF.C.9",
+    "P.5M",
+    "MA.912.T.1.6",
+    "MA.912.T.1.7"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "addition-formula-applications",
+   "stage": 3,
+   "order": 13,
+   "title": "Apply the addition and double-angle formulas in context",
+   "new_element": "Using the formulas to rewrite a supplied model or to get exact lengths, and interpreting the result in context",
+   "cases": "Supplied projectile-range model R = (v²/g) sin 2θ (no air resistance): equal ranges for θ and 90° - θ because sin(180° - 2θ) = sin 2θ, and the maximum at θ = 45°. Exact heights or lengths in right triangles with 15° or 75° angles (a 20 ft ladder at 75° reaches 20 sin 75° = 5(√6 + √2) ft ≈ 19.3 ft). Calculator items give decimals only after the exact form; US customary units.",
+   "prior": [
+    {
+     "skill": "Exact values by decomposition",
+     "topic": "subgoal:exact-values-decomposition",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Double-angle values",
+     "topic": "subgoal:double-angle-values",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Right-triangle ratios for sides and angles",
+     "topic": "secondary-t6-23-right-triangle-trigonometry",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.intermediate-precision-always-invalid",
+    "mc.functions-concept.extrapolates-model"
+   ],
+   "standards": [
+    "HSF-TF.C.9",
+    "MA.912.T.1.6"
+   ],
+   "scope": "state"
+  }
+ ]
+}

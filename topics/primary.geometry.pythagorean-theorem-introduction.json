@@ -1,0 +1,809 @@
+{
+ "id": "primary.geometry.pythagorean-theorem-introduction",
+ "title": "Pythagorean theorem: introduction and use",
+ "strand": "Geometry",
+ "grade": "8",
+ "grade_note": "8",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Identify the legs and the hypotenuse of a right triangle in any orientation. Use squares drawn on its sides (including tilted squares on grid paper) to show that the two leg-square areas add up to the hypotenuse-square area (a^2 + b^2 = c^2). Recognize that the relation may fail for triangles that are not right, so a right angle must be known before the relation is used."
+  },
+  {
+   "stage": 2,
+   "text": "Given two whole-number sides of a right triangle in the same unit, write the Pythagorean equation and find the unknown hypotenuse or leg. Give whole-number answers exactly. Give other answers both as an exact square root and as a decimal rounded to the nearest tenth, with a linear unit."
+  },
+  {
+   "stage": 3,
+   "text": "In a real-world or geometric situation, sketch the right triangle and mark the right angle and the hypotenuse before computing. Solve with consistent units, and check the result by substitution, by size conditions (the hypotenuse is the longest side and shorter than the sum of the legs), and by an estimate that allows for rounding. Explain a supplied rearrangement proof of why a^2 + b^2 = c^2 holds for every right triangle, including why the central figure is a square of side c."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "8.G.B.6",
+   "8.G.B.7",
+   "8.EE.A.2",
+   "8.NS.A.2"
+  ],
+  "teks": [
+   "8.6C",
+   "8.7C",
+   "8.2B",
+   "7A.10G",
+   "7A.11F"
+  ],
+  "best": [
+   "MA.8.GR.1.1",
+   "MA.8.GR.1.3",
+   "MA.8.NSO.1.1",
+   "MA.8.AR.2.3"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.geometry.angle-types",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "name-legs-hypotenuse",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.squares-powers",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "square-area-labels",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.square-roots-of-perfect-squares",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "side-from-area",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.measurement.area-rectangle-formula",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "square-area-labels",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-12-area-of-polygons",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "tilted-square-area",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-10-one-step-equations-and-inequalities",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "area-relation-right",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t5-09-algebraic-expressions",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "write-equation",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-10-one-step-equations-and-inequalities",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "missing-leg",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.column-subtraction",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "missing-leg",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-28-square-roots-and-cube-roots",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "irrational-exact-approx",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.round-decimals",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "irrational-exact-approx",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.measurement.convert-length-simple",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "unit-consistency",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-10-one-step-equations-and-inequalities",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "substitution-check",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-20-scale-drawings-and-geometric-constructions",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "size-check",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "name-legs-hypotenuse",
+   "stage": 1,
+   "order": 1,
+   "title": "Identify the hypotenuse as the side opposite the right angle and the other two sides as legs",
+   "new_element": "Side roles (legs, hypotenuse) defined by their position relative to the right angle",
+   "cases": "Right angle at bottom-left, at the top, rotated or reflected; triangles inside rectangles; vertex labels other than a, b, c; the letter c sometimes placed on a leg; diagrams not drawn to scale. No calculator.",
+   "prior": [
+    {
+     "skill": "Recognize a right angle from its mark, a 90-degree label, or perpendicular sides in any orientation",
+     "topic": "primary.geometry.angle-types",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.right-triangles-trig.hypotenuse-always-labeled-c",
+    "mc.right-triangles-trig.hypotenuse-from-visual-cues"
+   ],
+   "standards": [
+    "8.G.B.7",
+    "8.7C",
+    "MA.8.GR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "square-area-labels",
+   "stage": 1,
+   "order": 2,
+   "title": "Draw a square on each side of a right triangle and label its area as the square of that side",
+   "new_element": "Correspondence between each triangle side and the area of the square built on it",
+   "cases": "Upright 3-4-5 and 6-8-10 triangles on grid paper first, then letters a, b, c; inches or centimeters with square units for areas (US customary first). No calculator.",
+   "prior": [
+    {
+     "skill": "Area of a square as side x side with square units, distinguished from perimeter",
+     "topic": "primary.measurement.area-rectangle-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Interpret s^2 as s x s and evaluate whole-number squares up to 25^2 with efficient strategies (not memorized)",
+     "topic": "primary.numbers.squares-powers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Recall one-digit products from memory (e.g. 7 x 7, 8 x 6); entry probe with targeted retrieval practice where needed (fact fluency is owned by the multiplication-facts topic, 3.OA.C.7)",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Identify legs and hypotenuse",
+     "topic": "subgoal:name-legs-hypotenuse",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.confuses-area-with-perimeter",
+    "mc.exponents-roots.power-as-base-times-exponent"
+   ],
+   "standards": [
+    "8.G.B.6",
+    "8.6C",
+    "7A.10G"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "tilted-square-area",
+   "stage": 1,
+   "order": 3,
+   "title": "Find the area of a tilted square on grid paper by surround-and-subtract or by rearranging pieces",
+   "new_element": "Area of a tilted square found as the upright surrounding square minus four right triangles",
+   "cases": "Squares with vertices on grid points and side steps (1,1), (1,2), (1,3), (2,3), (3,4), giving areas 2, 5, 10, 13, 25. No calculator.",
+   "prior": [
+    {
+     "skill": "Area of polygons by composing and decomposing; a right triangle as half a rectangle",
+     "topic": "secondary-t5-12-area-of-polygons",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Area of a square drawn on a side",
+     "topic": "subgoal:square-area-labels",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.bundle-counted-as-one",
+    "mc.right-triangles-trig.adds-lengths-not-squares"
+   ],
+   "standards": [
+    "8.G.B.6",
+    "8.6C",
+    "7A.10G"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "area-relation-right",
+   "stage": 1,
+   "order": 4,
+   "title": "State and interpret a^2 + b^2 = c^2 as an area relation for right triangles, with c the hypotenuse",
+   "new_element": "The Pythagorean area relation: the two leg-square areas add up to the hypotenuse-square area",
+   "cases": "Upright and tilted square diagrams (areas from the previous sub-goal); verbal statement, symbols, and missing-area items (9 + 16 = ?); a brief bridge on the equal sign as 'same value' (true/false items such as 9 + 16 = 25 and 25 = 9 + 16) for students who miss the entry probe. No calculator.",
+   "prior": [
+    {
+     "skill": "Side-to-square-area correspondence",
+     "topic": "subgoal:square-area-labels",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Tilted square area",
+     "topic": "subgoal:tilted-square-area",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Equal sign as a statement that both sides have the same value, not an instruction to calculate (1.OA.D.7, 6.EE.B.5); narrow entry probe, not completion of the equation topic",
+     "topic": "secondary-t5-10-one-step-equations-and-inequalities",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Whole-number squares",
+     "topic": "primary.numbers.squares-powers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add two- and three-digit whole numbers",
+     "topic": "primary.numbers.column-addition",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.equal-sign.answer-must-come-after-equals",
+    "mc.right-triangles-trig.adds-lengths-not-squares",
+    "mc.right-triangles-trig.hypotenuse-always-labeled-c"
+   ],
+   "standards": [
+    "8.G.B.6",
+    "8.6C",
+    "7A.10G",
+    "MA.8.GR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "relation-fails-nonright",
+   "stage": 1,
+   "order": 5,
+   "title": "Recognize that the area relation is guaranteed only when the triangle is known to be right",
+   "new_element": "The right angle as the condition for using the relation: it may not be applied to a triangle not known to be right",
+   "cases": "A few triangles whose angle type is given or independently identified (an equilateral 4-4-4 triangle, an obtuse grid triangle, an acute grid triangle) where the leg-square areas visibly do not add to the largest square, shown next to right triangles; whether the largest square is bigger or smaller is observed but not generalized. This is preparation only: the converse, the general acute/obtuse inequalities and 'equality only for right triangles' are taught in secondary-t5-38-pythagorean-theorem (resolution 170-Q1). No calculator.",
+   "prior": [
+    {
+     "skill": "Distinguish acute, right and obtuse angles",
+     "topic": "primary.geometry.angle-types",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Area relation for right triangles",
+     "topic": "subgoal:area-relation-right",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.right-triangles-trig.pythagorean-without-right-angle"
+   ],
+   "standards": [
+    "8.G.B.6",
+    "8.7C",
+    "MA.8.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "side-from-area",
+   "stage": 2,
+   "order": 6,
+   "title": "Name the side of a square with a non-perfect-square area exactly as a square root and bracket it between whole numbers",
+   "new_element": "Exact radical notation sqrt(A) for the side of a square whose area A is not a perfect square",
+   "cases": "Perfect-square areas (25 -> 5, 169 -> 13) as retrieval warm-up only; tilted grid squares from stage 1 with areas 2, 5, 10, 13 -> sides sqrt(2), sqrt(5), sqrt(10), sqrt(13); other non-perfect areas up to 625 bracketed between neighboring whole numbers; no decimal approximation here. No calculator.",
+   "prior": [
+    {
+     "skill": "Square roots of perfect squares as side lengths, using neighboring squares to bracket other roots (retrieval practice)",
+     "topic": "primary.numbers.square-roots-of-perfect-squares",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Tilted square area",
+     "topic": "subgoal:tilted-square-area",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Area relation for right triangles",
+     "topic": "subgoal:area-relation-right",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.confuses-area-with-perimeter",
+    "mc.exponents-roots.root-as-dividing-by-index",
+    "mc.exponents-roots.only-whole-lengths-exact"
+   ],
+   "standards": [
+    "8.EE.A.2",
+    "8.NS.A.2",
+    "8.2B",
+    "MA.8.NSO.1.1",
+    "MA.8.AR.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "write-equation",
+   "stage": 2,
+   "order": 7,
+   "title": "Translate a labeled right triangle into the correct Pythagorean equation before calculating",
+   "new_element": "Placing the given lengths and the unknown into the theorem according to side role",
+   "cases": "Unknown hypotenuse or either leg; rotated diagrams; unknown named x, h or another letter; known whole-number sides up to 25. No calculator.",
+   "prior": [
+    {
+     "skill": "Identify legs and hypotenuse (fluent at stage 2 entry; automatic is developed during stage 2 and checked before model-context)",
+     "topic": "subgoal:name-legs-hypotenuse",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Area relation for right triangles",
+     "topic": "subgoal:area-relation-right",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Substitute numbers for variables and evaluate powers before adding or subtracting",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.right-triangles-trig.hypotenuse-always-labeled-c",
+    "mc.right-triangles-trig.unknown-always-hypotenuse"
+   ],
+   "standards": [
+    "8.G.B.7",
+    "8.7C",
+    "7A.11F",
+    "MA.8.GR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "hypotenuse-whole",
+   "stage": 2,
+   "order": 8,
+   "title": "Find the hypotenuse from two legs when the answer is a whole number",
+   "new_element": "The procedure c = sqrt(a^2 + b^2)",
+   "cases": "Triples 3-4-5, 6-8-10, 5-12-13, 8-15-17, 9-12-15, 7-24-25; legs given in either order; linear unit in the answer. No calculator.",
+   "prior": [
+    {
+     "skill": "Write the Pythagorean equation",
+     "topic": "subgoal:write-equation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Whole-number squares",
+     "topic": "primary.numbers.squares-powers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Side length from square area (perfect squares and bracketing)",
+     "topic": "subgoal:side-from-area",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add whole numbers",
+     "topic": "primary.numbers.column-addition",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.power-as-base-times-exponent",
+    "mc.right-triangles-trig.adds-lengths-not-squares",
+    "mc.circles.r-squared-read-as-radius"
+   ],
+   "standards": [
+    "8.G.B.7",
+    "8.EE.A.2",
+    "8.7C",
+    "7A.11F",
+    "MA.8.GR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "missing-leg",
+   "stage": 2,
+   "order": 9,
+   "title": "Find a missing leg by subtracting the known leg's square from the hypotenuse's square",
+   "new_element": "Rearranging the relation (subtracting) when a leg is unknown",
+   "cases": "Either leg unknown; whole-number answers first (13 and 5 -> 12; 17 and 8 -> 15); then mixed sets that shuffle hypotenuse-unknown and leg-unknown items. No calculator.",
+   "prior": [
+    {
+     "skill": "Write the Pythagorean equation",
+     "topic": "subgoal:write-equation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Hypotenuse with whole-number answer",
+     "topic": "subgoal:hypotenuse-whole",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solve an unknown-addend equation such as u + 25 = 169",
+     "topic": "secondary-t5-10-one-step-equations-and-inequalities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract multi-digit whole numbers with regrouping",
+     "topic": "primary.numbers.column-subtraction",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.right-triangles-trig.missing-leg-adds-squares",
+    "mc.right-triangles-trig.missing-leg-subtraction-reversed",
+    "mc.right-triangles-trig.adds-lengths-not-squares"
+   ],
+   "standards": [
+    "8.G.B.7",
+    "8.EE.A.2",
+    "8.7C",
+    "7A.11F",
+    "MA.8.GR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "irrational-exact-approx",
+   "stage": 2,
+   "order": 10,
+   "title": "Report a non-whole side length exactly as a square root and as a decimal rounded to the nearest tenth",
+   "new_element": "Decimal approximation of a computed irrational side (≈ to a stated place) alongside its exact sqrt form",
+   "cases": "Hypotenuse and leg unknowns; whole-number inputs only (legs 1 and 1 -> sqrt(2); 2 and 3 -> sqrt(13); hypotenuse 10, leg 7 -> sqrt(51)); decimals arise only from rounding (resolution 170-Q2); bracket between whole numbers before using the calculator; calculator allowed for the decimal step (exact form and bracket done without one); no radical simplification required, any equivalent exact form accepted.",
+   "prior": [
+    {
+     "skill": "Missing leg (mixed with hypotenuse cases)",
+     "topic": "subgoal:missing-leg",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Exact radical side length and whole-number bracket",
+     "topic": "subgoal:side-from-area",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Approximate a non-perfect-square root by a decimal (calculator or successive bracketing)",
+     "topic": "secondary-t5-28-square-roots-and-cube-roots",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Round a decimal to the nearest tenth or hundredth",
+     "topic": "primary.numbers.round-decimals",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.intermediate-precision-always-invalid",
+    "mc.expressions.multiplies-sums-part-by-part",
+    "mc.ratio-rate.whole-number-rates-factors-only"
+   ],
+   "standards": [
+    "8.G.B.7",
+    "8.NS.A.2",
+    "8.EE.A.2",
+    "8.2B",
+    "MA.8.GR.1.1",
+    "MA.8.NSO.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "model-context",
+   "stage": 3,
+   "order": 11,
+   "title": "Find the right triangle in a situation, sketch it, mark the right angle and name the hypotenuse before computing",
+   "new_element": "Modeling a context as a right triangle and justifying where the right angle comes from",
+   "cases": "Ladder against a wall (in feet); diagonal of a rectangle or a TV screen (sold by diagonal inches); walking north then east; height of an isosceles triangle with the altitude, its right-angle mark and the equal half-base labels supplied; diagonal of a square patio or quilt block with side 15 ft or 12 in (sqrt(450), sqrt(288)); all lengths in one unit and whole numbers; sums of squares stay at or below 625 so the practiced ranges hold. Calculator allowed for decimal answers. The baseball diamond (90-ft bases, sqrt(16200)) is not used here; it goes to secondary-t5-38 as a calculator item.",
+   "prior": [
+    {
+     "skill": "Identify legs and hypotenuse",
+     "topic": "subgoal:name-legs-hypotenuse",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Missing leg and hypotenuse procedures",
+     "topic": "subgoal:missing-leg",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Irrational answers exact and rounded",
+     "topic": "subgoal:irrational-exact-approx",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize right angles in rectangles and perpendicular directions",
+     "topic": "primary.geometry.angle-types",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.right-triangles-trig.pythagorean-without-right-angle",
+    "mc.right-triangles-trig.context-role-swap",
+    "mc.right-triangles-trig.whole-instead-of-half"
+   ],
+   "standards": [
+    "8.G.B.7",
+    "8.7C",
+    "7A.11F",
+    "MA.8.GR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "unit-consistency",
+   "stage": 3,
+   "order": 12,
+   "title": "Convert to one length unit before squaring and report the answer in a linear unit",
+   "new_element": "Unit consistency inside a Pythagorean calculation",
+   "cases": "All lengths in one unit first; then whole-number conversions into the smaller unit with the answer requested in that unit, keeping converted legs at most 25: 1 ft and 5 in -> 13 in; 2 ft and 7 in -> 25 in; 1 yd and 4 ft -> 5 ft; an ADA-style ramp rising 6 in over 2 ft -> about 24.7 in; answers in in or ft, not in^2 or ft^2; no conversion into a larger unit (18 in = 1.5 ft) and no converting the answer back (decimal conversions belong in secondary-t5-38, resolution 170-Q2). Calculator allowed for decimal answers.",
+   "prior": [
+    {
+     "skill": "Model the context as a right triangle",
+     "topic": "subgoal:model-context",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Convert whole-number lengths from a larger to a smaller unit (ft to in, yd to ft)",
+     "topic": "primary.measurement.convert-length-simple",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Irrational answers exact and rounded",
+     "topic": "subgoal:irrational-exact-approx",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.arithmetic-on-unconverted-unit-numerals",
+    "mc.measurement-units.wrong-unit-dimension"
+   ],
+   "standards": [
+    "8.G.B.7",
+    "8.7C",
+    "MA.8.GR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "substitution-check",
+   "stage": 3,
+   "order": 13,
+   "title": "Check an exact proposed side length by substituting it into the original equation",
+   "new_element": "Verifying a result against the original Pythagorean equation",
+   "cases": "Whole-number and exact square-root candidates; correct answers mixed with errors from adding instead of subtracting or forgetting the square root. No calculator.",
+   "prior": [
+    {
+     "skill": "Check a proposed equation solution by substitution (source stage 3; entry probe for the required level)",
+     "topic": "secondary-t5-10-one-step-equations-and-inequalities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Write the Pythagorean equation",
+     "topic": "subgoal:write-equation",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.accepts-answer-that-looks-right",
+    "mc.reasoning-language.check-by-repeating-same-steps"
+   ],
+   "standards": [
+    "8.G.B.7",
+    "MA.8.GR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "size-check",
+   "stage": 3,
+   "order": 14,
+   "title": "Use size conditions as reasonableness checks: the hypotenuse is the longest side and shorter than the sum of the legs",
+   "new_element": "Size conditions as necessary (not sufficient) checks of a computed side",
+   "cases": "Leg answers longer than the hypotenuse; c = a + b answers; wrong answers that still pass both size tests (legs 6 and 8, reported hypotenuse 12); off by a unit-conversion factor; a short reminder activity recalls why c < a + b (the triangle inequality) before use; checks use benchmark bounds, not formal rounding. No calculator.",
+   "prior": [
+    {
+     "skill": "Area relation for right triangles (the hypotenuse square is the largest, so the hypotenuse is the longest side)",
+     "topic": "subgoal:area-relation-right",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Triangle inequality: any two sides together are longer than the third",
+     "topic": "secondary-t5-20-scale-drawings-and-geometric-constructions",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Substitution check",
+     "topic": "subgoal:substitution-check",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Bracket a root between whole numbers",
+     "topic": "subgoal:side-from-area",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.trusts-calculator-display",
+    "mc.statistics.mean-check-by-bounds-only"
+   ],
+   "standards": [
+    "8.G.B.7",
+    "7.G.A.2",
+    "MA.8.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "rounding-aware-check",
+   "stage": 3,
+   "order": 15,
+   "title": "Check a rounded answer without demanding exact equality",
+   "new_element": "Rounding-aware verification (≈ instead of =)",
+   "cases": "Answers to the nearest tenth or hundredth; compare with whole-number root bounds and the unrounded calculator value. Calculator allowed.",
+   "prior": [
+    {
+     "skill": "Irrational answers exact and rounded",
+     "topic": "subgoal:irrational-exact-approx",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Substitution check",
+     "topic": "subgoal:substitution-check",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.rounding-gap-treated-as-error"
+   ],
+   "standards": [
+    "8.G.B.7",
+    "8.NS.A.2",
+    "MA.8.GR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "explain-proof",
+   "stage": 3,
+   "order": 16,
+   "title": "Explain a supplied rearrangement proof that a^2 + b^2 = c^2 for every right triangle",
+   "new_element": "A general equal-remainders argument (equal wholes minus equal parts leave equal areas)",
+   "cases": "Two equal outer squares of side a + b, each holding the same four congruent right triangles; one leaves a central figure of area c^2, the other leaves a^2 + b^2. The supplied walkthrough establishes that the central figure is a square of side c: its four sides are hypotenuses (length c), and each corner is 90 degrees because the two acute angles of a right triangle add to 90 degrees (angle sum 180 degrees) and the three angles along a side of the outer square form a straight angle (180 degrees); these angle facts are supplied in the walkthrough, not proved by the student. Students first say why the central area is c^2, then apply equal remainders. Physical or digital pieces; no algebraic expansion of (a + b)^2; similarity proof deferred to high school (G-SRT.B.4). No calculator.",
+   "prior": [
+    {
+     "skill": "Area relation for right triangles",
+     "topic": "subgoal:area-relation-right",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Tilted square area by decomposition",
+     "topic": "subgoal:tilted-square-area",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Area is conserved when non-overlapping pieces are rearranged",
+     "topic": "secondary-t5-12-area-of-polygons",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.work-without-stated-claim",
+    "mc.reasoning-language.examples-as-proof",
+    "mc.geometric-proof.diagram-appearance-as-given"
+   ],
+   "standards": [
+    "8.G.B.6",
+    "8.6C",
+    "7A.10G"
+   ],
+   "scope": "core"
+  }
+ ]
+}

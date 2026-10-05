@@ -1,0 +1,925 @@
+{
+ "id": "primary.data.make-line-graph",
+ "title": "Make a line graph",
+ "strand": "Data & Patterns",
+ "grade": "5",
+ "grade_note": "5",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Given a table of paired values where one quantity is ordered (usually time, e.g., temperature in °F each hour), put the ordered quantity on the horizontal axis and the other quantity, with its unit, on the vertical axis. Then plot and read each table row as one point on a unit-scale grid (4 of 5 tables with correct axis roles and units; 19 of 20 points exact)."
+  },
+  {
+   "stage": 2,
+   "text": "From a supplied table of 4-8 paired measurements (sorted first if needed; whole numbers within 100), draw a complete line graph. Space the horizontal axis by actual differences in time, choose a uniform value interval (1, 2, 5 or 10) that fits the grid, plot every point, join consecutive points in order, and add a title, axis labels and units. Placement is scored in two parts: first the intended position (a subdivision mark or a stated position such as '39 is 1 below 40'; deliberately rounding to a tick or midpoint is wrong), then drawing precision (exact on grid lines and drawn ticks, otherwise within one-fifth of an interval; provisional, to calibrate in pilot). Optional extension: a labeled nonzero axis minimum or a break symbol."
+  },
+  {
+   "stage": 3,
+   "text": "For a given context, explain four things: whether the horizontal variable gives a meaningful order, whether the quantity has a value between observations, whether those values can be fractional, and whether a straight segment's assumption of steady change is reasonable. Then choose a display (connect as an estimate, connect for sequence or trend only, separate points, or bars), tell recorded values apart from values read off a segment, plot halves, quarters and dollars-and-cents values, and collect your own measurement or money records (fractions with denominators 2, 3 and 4, decimals to hundredths) into a labeled table and a checked line graph. Optional extensions: missing observations, intervals of 25-100 for data up to 1,000, and clock times across noon."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "5.G.A.2",
+   "5.G.A.1",
+   "3.MD.B.3"
+  ],
+  "teks": [
+   "5.8C"
+  ],
+  "best": [
+   "MA.5.DP.1.1",
+   "MA.5.GR.4.2"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.data.line-graphs",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "segment-is-not-data",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.data.line-graphs",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "axis-roles",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.data.fill-table",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "axis-roles",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.data.fill-table",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "collect-and-display-rational-data",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.data.read-table-simple",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "axis-roles",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.geometry.coordinates-first-quadrant",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "point-as-observation",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.data.read-bar-graph",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "read-between-ticks",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.multiplication-facts-2-5-10-introduction",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "read-between-ticks",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.fractions.fractions-on-number-line",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "nonwhole-values",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.fractions.fractions-on-number-line",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "value-kind",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.numbers.decimals-place-value",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "nonwhole-values",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.measurement.telling-time-whole-hours",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "clock-time-axis",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.number-sense-to-1000",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "wide-range-scales",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.measurement.measure-length-ruler",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "collect-and-display-rational-data",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "axis-roles",
+   "stage": 1,
+   "order": 1,
+   "title": "Assign the ordered quantity (usually time) to the horizontal axis and the other quantity to the vertical axis, with names and units",
+   "new_element": "Contextual roles of the axes: the ordered quantity goes on the horizontal axis and the quantity that depends on it goes on the vertical axis",
+   "cases": "Time column on the left vs on the right of the table; time in minutes, days, years; a non-time ordered numerical variable (altitude in feet, week number); quantities in °F, inches, dollars; grid and scales supplied. Includes one contrast item: 'line plot = dots above one number line; line graph = points along an ordered variable joined by segments'.",
+   "prior": [
+    {
+     "skill": "Read a two-column table: headings, units, and which two values belong to one row",
+     "topic": "primary.data.read-table-simple",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Meaning of the horizontal and vertical axes of a first-quadrant grid",
+     "topic": "primary.geometry.coordinates-first-quadrant",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.vertical-axis-always-count",
+    "mc.data-displays.horizontal-variable-by-order-or-magnitude"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "5.8C",
+    "MA.5.DP.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "point-as-observation",
+   "stage": 1,
+   "order": 2,
+   "title": "Turn one table row into one point on a unit-scale grid, and read a point back as one paired observation with units",
+   "new_element": "Table row <-> point correspondence: a point is one paired observation (time, value), not a physical position",
+   "cases": "Unit-scale grids only (1 per interval on both axes); whole-number values on grid lines; both directions (row to point, point to row); a point on an axis (time 0).",
+   "prior": [
+    {
+     "skill": "Plot and read whole-number first-quadrant points, across first, then up",
+     "topic": "primary.geometry.coordinates-first-quadrant",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Axis roles and units",
+     "topic": "subgoal:axis-roles",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.point-not-two-quantities",
+    "mc.coordinate-geometry.reverses-coordinate-order",
+    "mc.data-displays.wrong-line-graph-marks"
+   ],
+   "standards": [
+    "5.G.A.1",
+    "5.G.A.2",
+    "5.8C",
+    "MA.5.GR.4.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "time-axis-spacing",
+   "stage": 2,
+   "order": 3,
+   "title": "Mark the horizontal (time) axis so that equal distances mean equal time differences, including unequal gaps between table rows",
+   "new_element": "Proportional time axis: equal spacing = equal time difference, regardless of how the table rows are spaced",
+   "cases": "Day numbers, elapsed minutes and years: equal steps (each day, every 5 minutes); unequal steps (days 1, 2, 3, 7, 14; minutes 0, 5, 10, 20; years 2015, 2018, 2019, 2020 treated as offsets); a missing measurement. Clock times across noon are deferred to the clock-time-axis extension.",
+   "prior": [
+    {
+     "skill": "Count on and compare whole numbers within 100 (days, minutes, years as offsets)",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Axis roles",
+     "topic": "subgoal:axis-roles",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.data-values-as-equal-ticks"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "MA.5.DP.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "order-records",
+   "stage": 2,
+   "order": 4,
+   "title": "Arrange paired observations in increasing order of the horizontal variable without breaking any pair",
+   "new_element": "Reordering records while preserving each (time, value) pairing",
+   "cases": "4-6 rows; tables already sorted, then shuffled rows; whole-number times 0-20 (minutes, days); one value per time; scratch work allowed.",
+   "prior": [
+    {
+     "skill": "Read paired table entries",
+     "topic": "primary.data.read-table-simple",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Order whole numbers within 100",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "A row is one paired observation",
+     "topic": "subgoal:point-as-observation",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.connection-order-by-list-or-height",
+    "mc.data-displays.sorts-paired-lists-independently"
+   ],
+   "standards": [
+    "5.G.A.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "read-between-ticks",
+   "stage": 2,
+   "order": 5,
+   "title": "Place and read whole-number values between labeled ticks by subdividing a scaled interval into equal parts",
+   "new_element": "Equal subdivision of a scaled interval to locate a value between labeled ticks",
+   "cases": "A single vertical value axis, or a grid where the horizontal position is supplied (one scale at a time); values within 100; intervals of 2, 5 and 10. First minor ticks are drawn in; then the student marks the subdivision (a 10-interval into halves or into 10 ones). Values on a labeled tick, at the midpoint, just off a tick (39, 34 on a 10-scale) and elsewhere (37 on a 10-scale; 30 on a 5-scale = 6 intervals).",
+   "prior": [
+    {
+     "skill": "Read values on a scaled axis whose interval is more than 1",
+     "topic": "primary.data.read-bar-graph",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multiples of 2, 5 and 10 (skip-count, interval count <-> value)",
+     "topic": "primary.numbers.multiplication-facts-2-5-10-introduction",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Whole numbers within 100: position and comparison",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Row-to-point correspondence",
+     "topic": "subgoal:point-as-observation",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.misjudges-interval-value",
+    "mc.data-displays.snaps-to-labeled-gridline"
+   ],
+   "standards": [
+    "3.MD.B.3",
+    "5.G.A.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "choose-value-interval",
+   "stage": 2,
+   "order": 6,
+   "title": "Choose a uniform value-axis interval (1, 2, 5 or 10) that fits all data on the available grid lines, and label equal steps",
+   "new_element": "Choosing an interval from the largest value and the number of available grid lines",
+   "cases": "Zero-based axis with about 10 grid lines; values within 100; intervals 1, 2, 5, 10; a dataset where interval 1 runs off the grid; datasets chosen so that one allowed interval also fills at least half the grid (used when efficient grid use is assessed). Intervals of 25, 50 and 100 and values to 1,000 are deferred to the wide-range-scales extension.",
+   "prior": [
+    {
+     "skill": "Multiples of 2, 5 and 10",
+     "topic": "primary.numbers.multiplication-facts-2-5-10-introduction",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Identify the largest value in a list within 100",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Placing values between ticks on a scaled axis",
+     "topic": "subgoal:read-between-ticks",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.scale-validity-and-task-fit-conflated",
+    "mc.data-displays.data-values-as-equal-ticks"
+   ],
+   "standards": [
+    "3.MD.B.3",
+    "5.G.A.2",
+    "MA.5.DP.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "independent-axis-scales",
+   "stage": 2,
+   "order": 7,
+   "title": "Use a different amount per interval on each of the two axes",
+   "new_element": "The two axes carry independent scales (one square does not mean the same amount on both)",
+   "cases": "Time 0-10 at 1 per interval and values 0-100 at 10 per interval; days at 2 per interval and values at 5 per interval; 10-by-10 grid; both axes labeled with quantity and unit.",
+   "prior": [
+    {
+     "skill": "Proportional time axis",
+     "topic": "subgoal:time-axis-spacing",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Choosing a value interval",
+     "topic": "subgoal:choose-value-interval",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.both-axes-same-scale"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "5.8C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "plot-on-own-axes",
+   "stage": 2,
+   "order": 8,
+   "title": "Plot every observation on the axes you built, applying both scales",
+   "new_element": "Applying two self-made numerical scales at once to locate each observation",
+   "cases": "4-8 points; whole-number values within 100 on and between grid lines, including values one unit from a tick; unequal time gaps; a zero coordinate; repeated values.",
+   "prior": [
+    {
+     "skill": "Records in time order",
+     "topic": "subgoal:order-records",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Placing values between ticks",
+     "topic": "subgoal:read-between-ticks",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Independent axis scales",
+     "topic": "subgoal:independent-axis-scales",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.misjudges-interval-value",
+    "mc.data-displays.data-values-as-equal-ticks"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "5.8C",
+    "MA.5.GR.4.2",
+    "MA.5.DP.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "connect-consecutive",
+   "stage": 2,
+   "order": 9,
+   "title": "Join consecutive points in order of the horizontal variable with straight segments, and only those",
+   "new_element": "The consecutive-segment convention of a line graph (no best-fit line, no segment to the origin, no joining in value order)",
+   "cases": "Rising, falling, mixed and flat (no change) data; a first observation not at time 0; contexts designated as suitable for a connected time graph.",
+   "prior": [
+    {
+     "skill": "Plotted points on own axes",
+     "topic": "subgoal:plot-on-own-axes",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Records in time order",
+     "topic": "subgoal:order-records",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.connection-order-by-list-or-height",
+    "mc.data-displays.smooth-curve-instead-of-consecutive-segments",
+    "mc.data-displays.extends-line-beyond-data"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "MA.5.DP.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "complete-graph",
+   "stage": 2,
+   "order": 10,
+   "title": "Build a complete whole-number line graph from a table and check it against the table",
+   "new_element": "Self-checking a finished graph row by row against its source table",
+   "cases": "4-8 whole-number observations within 100, supplied paired tables that may need sorting; zero-based value axis; checklist: title, axis names, units, uniform scales, points (placement rule), segments.",
+   "prior": [
+    {
+     "skill": "Axis roles and units",
+     "topic": "subgoal:axis-roles",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Proportional time axis",
+     "topic": "subgoal:time-axis-spacing",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Plotting on own axes",
+     "topic": "subgoal:plot-on-own-axes",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Connecting consecutive points",
+     "topic": "subgoal:connect-consecutive",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.accepts-work-because-whole-looks-right"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "MA.5.DP.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "value-axis-start",
+   "stage": 2,
+   "order": 11,
+   "title": "Choose where the value axis starts: at 0, at a clearly labeled nonzero minimum, or with a break symbol where a scale interval is omitted",
+   "new_element": "Displayed range of the value axis: a truncated range (labeled nonzero minimum, uniform scale) vs a scale discontinuity marked with a break symbol",
+   "cases": "After complete-graph; optional, not required for stage-2 mastery. Data near 0 (start at 0); 68-84 °F data shown two ways: a uniformly scaled axis that starts at a labeled 68, and a 0-labeled axis with a break symbol before 68. Compare numerical change with visual steepness on both versions.",
+   "prior": [
+    {
+     "skill": "Choosing a value interval",
+     "topic": "subgoal:choose-value-interval",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Complete line graph",
+     "topic": "subgoal:complete-graph",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.assumes-axis-starts-at-zero",
+    "mc.data-displays.visual-steepness-as-change-amount",
+    "mc.data-displays.axis-must-start-at-zero"
+   ],
+   "standards": [
+    "5.G.A.2"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "meaningful-order",
+   "stage": 3,
+   "order": 12,
+   "title": "Decide whether the observations form one coherent series along a meaningful ordered horizontal variable",
+   "new_element": "Coherent series (one subject, one quantity and unit) along a meaningful ordered numerical horizontal variable, usually time, as the condition for joining points in sequence",
+   "cases": "One place or object measured over time; temperature against altitude (a meaningful ordered numerical variable that is not time); towns listed alphabetically; different objects mixed; mixed quantities or units. Trial number orders the data but supports only a sequence connection, not interpolation.",
+   "prior": [
+    {
+     "skill": "A point is one paired observation",
+     "topic": "subgoal:point-as-observation",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Connecting consecutive points",
+     "topic": "subgoal:connect-consecutive",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.connects-unconnectable-data",
+    "mc.data-displays.line-graph-horizontal-axis-must-be-time"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "MA.5.DP.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "value-between-defined",
+   "stage": 3,
+   "order": 13,
+   "title": "Decide whether the quantity has a value at times between observations",
+   "new_element": "Domain meaning: whether the quantity is defined between the observed times (instant or running-total quantities vs per-interval totals and per-interval statistics)",
+   "cases": "States measured at an instant (temperature read each hour, plant height, account balance); running totals (tickets sold so far); per-interval totals (visitors per day, rainfall per week) and per-interval statistics (the daily high temperature, the highest reading over a whole day), where 'halfway through day 2' has no value of its own. Halves are said in words ('halfway between day 2 and day 3'), not in decimal notation.",
+   "prior": [
+    {
+     "skill": "Coherent series along an ordered variable",
+     "topic": "subgoal:meaningful-order",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "The time axis is a number line with times between the ticks",
+     "topic": "subgoal:time-axis-spacing",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.values-exist-only-at-observed-inputs",
+    "mc.data-displays.segment-points-always-contextually-possible"
+   ],
+   "standards": [
+    "5.G.A.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "value-kind",
+   "stage": 3,
+   "order": 14,
+   "title": "Decide whether the quantity can take fractional values or only whole numbers, separately from whether it exists between observations",
+   "new_element": "Possible values of the quantity: measurements can take fractional values, counts only whole numbers",
+   "cases": "Measurements written with familiar fractions (height 4 1/2 in, temperature 71 1/2 °F); counts, including running totals that exist between days but stay whole (tickets sold so far at noon); money balances in whole and half dollars. No decimal notation in the core items of this sub-goal.",
+   "prior": [
+    {
+     "skill": "Fractions are numbers between whole numbers on the number line",
+     "topic": "primary.fractions.fractions-on-number-line",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Whether a value exists between observations",
+     "topic": "subgoal:value-between-defined",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.segment-points-always-contextually-possible",
+    "mc.data-displays.values-exist-only-at-observed-inputs"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "MA.5.DP.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "nonwhole-values",
+   "stage": 3,
+   "order": 15,
+   "title": "Plot halves, quarters, and dollar-and-cent values on a scaled axis",
+   "new_element": "Transfer of nonwhole number-line positions to graph coordinates",
+   "cases": "Halves and quarters of an inch on a whole-inch scale (minor ticks marked, then unmarked); whole and half dollars, then dollars and cents (e.g. $2.99 on a whole-dollar scale); one number representation per practice set; values within 100.",
+   "prior": [
+    {
+     "skill": "Locate halves and quarters on a number line",
+     "topic": "primary.fractions.fractions-on-number-line",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Locate decimals (tenths, hundredths, money) on a number line",
+     "topic": "primary.numbers.decimals-place-value",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Whether values can be fractional",
+     "topic": "subgoal:value-kind",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Plotting on own axes",
+     "topic": "subgoal:plot-on-own-axes",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Complete line graph",
+     "topic": "subgoal:complete-graph",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.snaps-to-labeled-gridline",
+    "mc.decimals.reads-decimal-as-whole-number"
+   ],
+   "standards": [
+    "MA.5.DP.1.1",
+    "5.G.A.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "segment-is-not-data",
+   "stage": 3,
+   "order": 16,
+   "title": "Distinguish recorded values from values a connecting segment suggests, and say what the segment assumes",
+   "new_element": "A connecting segment assumes steady change, which existence or continuity alone does not establish; a trend connector need not assert intermediate values",
+   "cases": "Instantaneous measurement with a stated steady-change assumption (the segment is an estimate); step change (a balance that jumps on deposit day, where the segment wrongly shows gradual change); running-total count (segment values such as 27 1/2 are not possible); per-interval counts and statistics such as daily highs (the segment shows sequence or trend only and asserts no in-between value).",
+   "prior": [
+    {
+     "skill": "Read values at plotted points and the values a segment passes through between them",
+     "topic": "primary.data.line-graphs",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Whether a value exists between observations",
+     "topic": "subgoal:value-between-defined",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Whether values can be fractional",
+     "topic": "subgoal:value-kind",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.assumes-steady-change",
+    "mc.data-displays.overly-narrow-line-graph-rules"
+   ],
+   "standards": [
+    "5.G.A.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "choose-display",
+   "stage": 3,
+   "order": 17,
+   "title": "Justify the display: connected line as an estimate, line for sequence or trend only, separate points, or bars",
+   "new_element": "Purpose of the connecting line (estimate vs trend vs none) as a display choice",
+   "cases": "Core: instantaneous readings over a short period with an explicit steady-change assumption (estimate); per-interval counts and daily highs over several days (trend only); a step-changing balance. Extension item: unfamiliar non-time paired data (English vs math grade per student), where no connecting line fits.",
+   "prior": [
+    {
+     "skill": "Segment is not data",
+     "topic": "subgoal:segment-is-not-data",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "What a bar graph shows (categories or interval totals)",
+     "topic": "primary.data.read-bar-graph",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.assumes-steady-change",
+    "mc.data-displays.connects-unconnectable-data"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "MA.5.DP.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "collect-and-display-rational-data",
+   "stage": 3,
+   "order": 18,
+   "title": "Collect your own measurements or money records, organize them in a labeled table, and display them on a checked line graph",
+   "new_element": "Going from self-collected raw records (including fractions, mixed numbers and decimals) to a labeled table and a fitting display, with every displayed value checked against the records",
+   "cases": "A short series (5-8 records) of one's own measurements (plant height in inches to the nearest 1/2 or 1/4 in, temperature readings) or money records (savings, $ amounts to the cent); whole numbers, fractions and mixed numbers with denominators 2, 3 and 4, decimals to hundredths; one number form per dataset; values within 100. Student builds a labeled table, picks a suitable scale, estimates heights between gridlines with the two-part placement rule, and checks every point against the record. A line plot (dots above one number line) is accepted as the display only when the records have no meaningful order; line-plot construction itself is taught in v2.extension.fraction-dot-plots, not here.",
+   "prior": [
+    {
+     "skill": "Organize raw records in a labeled table without double counting",
+     "topic": "primary.data.fill-table",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Locate fractions and mixed numbers with denominators 2, 3 and 4 on a number line",
+     "topic": "primary.fractions.fractions-on-number-line",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Locate decimals to hundredths and money amounts on a number line",
+     "topic": "primary.numbers.decimals-place-value",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Measure length with a ruler to a marked unit",
+     "topic": "primary.measurement.measure-length-ruler",
+     "level": "accurate",
+     "role": "transfer"
+    },
+    {
+     "skill": "Plot nonwhole values on a scaled axis",
+     "topic": "subgoal:nonwhole-values",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Complete line graph with self-check",
+     "topic": "subgoal:complete-graph",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Choose the display (estimate, trend, separate points)",
+     "topic": "subgoal:choose-display",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.connection-order-by-list-or-height",
+    "mc.data-displays.snaps-to-labeled-gridline"
+   ],
+   "standards": [
+    "MA.5.DP.1.1",
+    "5.G.A.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "missing-observations",
+   "stage": 3,
+   "order": 19,
+   "title": "Treat a missing observation as a gap, not a zero, and qualify any connection across it",
+   "new_element": "Communicating uncertainty across missing observations",
+   "cases": "Optional, after segment-is-not-data. One missing observation; a conspicuously long gap; no extrapolation.",
+   "prior": [
+    {
+     "skill": "Plotting on own axes",
+     "topic": "subgoal:plot-on-own-axes",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Segment is not data",
+     "topic": "subgoal:segment-is-not-data",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.missing-data-as-zero",
+    "mc.data-displays.interpolated-as-recorded"
+   ],
+   "standards": [
+    "5.G.A.2"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "wide-range-scales",
+   "stage": 3,
+   "order": 20,
+   "title": "Choose and use intervals of 25, 50 or 100 for data up to 1,000",
+   "new_element": "Scale intervals of 25, 50 and 100 for multi-hundred data",
+   "cases": "Optional, after complete-graph and only after number knowledge to 1,000 is verified. Values in the hundreds; intervals of 25, 50 and 100 (50 as half of 100, 25 as half of 50); placing values between such ticks by subdivision, including values just off a tick (490 on a 100-scale).",
+   "prior": [
+    {
+     "skill": "Read, order and skip-count by 10s and 100s within 1,000",
+     "topic": "primary.numbers.number-sense-to-1000",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Choosing a value interval",
+     "topic": "subgoal:choose-value-interval",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Placing values between ticks by subdivision",
+     "topic": "subgoal:read-between-ticks",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.scale-validity-and-task-fit-conflated",
+    "mc.data-displays.counting-step-conflicts-with-axis-labels"
+   ],
+   "standards": [
+    "3.MD.B.3",
+    "5.G.A.2"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "clock-time-axis",
+   "stage": 3,
+   "order": 21,
+   "title": "Space whole-hour clock times across noon on the time axis",
+   "new_element": "Counting whole hours across noon (a.m. to p.m.) to space clock-time ticks",
+   "cases": "Optional, only for clock-time datasets. Hourly 9 a.m. to 3 p.m.; unequal 10 a.m., 11 a.m., 1 p.m., 4 p.m.; tick labels '11 a.m., 12 p.m., 1 p.m.'; whole hours only; no midnight crossings.",
+   "prior": [
+    {
+     "skill": "Name and read whole-hour times",
+     "topic": "primary.measurement.telling-time-whole-hours",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Proportional time axis",
+     "topic": "subgoal:time-axis-spacing",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Complete line graph",
+     "topic": "subgoal:complete-graph",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.data-values-as-equal-ticks",
+    "mc.time.hour-labels-as-number-line"
+   ],
+   "standards": [
+    "5.G.A.2"
+   ],
+   "scope": "extension"
+  }
+ ]
+}

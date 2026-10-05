@@ -1,0 +1,991 @@
+{
+ "id": "secondary-t5-31-systems-of-linear-equations",
+ "title": "Systems of linear equations",
+ "strand": "Algebra & Modeling",
+ "grade": "8",
+ "grade_note": "8",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Decide whether an ordered pair is a solution of a system of two linear equations in two variables by checking that it makes both equations true; explain, on supplied graphs, why the point where the two lines cross is the solution; and tell from supplied graphs or by inspecting the equations whether the system has one solution, no solution, or infinitely many solutions (provisional criterion, to calibrate in pilot: at least 9 of 10 pair checks and at least 4 of 5 classifications with a reason)."
+  },
+  {
+   "stage": 2,
+   "text": "Solve a system of two linear equations in two variables by substitution and by elimination (including scaling one or both equations and clearing fraction or decimal coefficients), choose an efficient method from the structure of the system, and state the solution as an ordered pair, 'no solution', or 'infinitely many solutions (all points on the line ...)' (provisional criterion, to calibrate in pilot: at least 9 of 10 routine systems correct, untimed, no calculator)."
+  },
+  {
+   "stage": 3,
+   "text": "Solve a system by graphing both lines, estimating when the intersection is not at a grid point; check a solution in both original equations and tell an exact solution apart from a graphical estimate; model real-world and mathematical problems (such as deciding whether the lines through two given pairs of points intersect) with a system of two linear equations, solve it, and interpret the solution in context with units, including whether it is viable (provisional criterion, to calibrate in pilot: at least 4 of 5 tasks per sub-goal fully correct)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "8.EE.C.8",
+   "8.EE.C.8.a",
+   "8.EE.C.8.b",
+   "8.EE.C.8.c",
+   "HSA-REI.C.6"
+  ],
+  "teks": [
+   "8.9",
+   "A.2I",
+   "A.3F",
+   "A.3G",
+   "A.5C"
+  ],
+  "best": [
+   "MA.8.AR.4.1",
+   "MA.8.AR.4.2",
+   "MA.8.AR.4.3",
+   "MA.912.AR.9.1",
+   "MA.912.AR.9.6",
+   "MA.912.FL.3.12"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t5-30-solving-linear-equations",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "solve-and-back-substitute",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-29-proportional-relationships-lines-and-linear-equations",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "intersection-as-solution",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t5-17-operations-with-rational-numbers",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "solve-and-back-substitute",
+   "kind": "recommended",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-33-linear-functions-and-slope-intercept-form",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "graph-solve-estimate",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "pair-on-one-line",
+   "stage": 1,
+   "order": 1,
+   "title": "Decide whether an ordered pair solves ONE two-variable linear equation and produce other solutions",
+   "new_element": "An ordered pair (x, y) as a solution of a two-variable equation, which has infinitely many solutions",
+   "cases": "Slope-intercept form and standard form; integer pairs including negatives; then one fractional coordinate; produce two more solutions of the same equation by choosing x and computing y (in standard form this means solving a simple one-variable equation); checking and generating are assessed as two separate parts",
+   "prior": [
+    {
+     "skill": "A solution is a value that makes the equation true, tested by substitution (6.EE.B.5)",
+     "topic": "secondary-t5-10-one-step-equations-and-inequalities",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Evaluate a linear expression at given values (6.EE.A.2c)",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Signed-number arithmetic with small integers",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Solve a simple equation of the form px + q = r (needed to generate a solution of a standard-form equation after choosing one coordinate) (7.EE.B.4a)",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.reverses-coordinate-order",
+    "mc.linear-equations.exactly-one-solution"
+   ],
+   "standards": [
+    "8.EE.C.8.a",
+    "MA.8.AR.4.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "pair-satisfies-both",
+   "stage": 1,
+   "order": 2,
+   "title": "Test a candidate pair against BOTH equations: the system's solution must satisfy both at once",
+   "new_element": "Simultaneity: the same ordered pair must make both equations true (conjunction of two conditions)",
+   "cases": "Candidates that satisfy neither equation, only equation 1, only equation 2, or both; integer coefficients and coordinates from -5 to 5; written check of each equation allowed",
+   "prior": [
+    {
+     "skill": "Check a pair against a single two-variable equation, with a written record",
+     "topic": "subgoal:pair-on-one-line",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Relational meaning of '=' and a variable keeping one value throughout a problem",
+     "topic": "secondary-t5-10-one-step-equations-and-inequalities",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.systems.one-condition-enough",
+    "mc.systems.variable-different-values"
+   ],
+   "standards": [
+    "8.EE.C.8.a",
+    "8.9",
+    "MA.8.AR.4.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "intersection-as-solution",
+   "stage": 1,
+   "order": 3,
+   "title": "Identify the system's solution as the point where two supplied graphed lines cross, and explain why",
+   "new_element": "Intersection point <-> common solution (it lies on both lines, so it satisfies both equations)",
+   "cases": "Supplied graphs (students do not draw the lines in stage 1) with intersections at lattice points in different quadrants; include one horizontal or vertical line; include a distractor at an axis intercept",
+   "prior": [
+    {
+     "skill": "A system's solution must satisfy both equations (simultaneity)",
+     "topic": "subgoal:pair-satisfies-both",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "A point lies on a line exactly when its coordinates satisfy the line's equation (8.EE.B.6)",
+     "topic": "secondary-t5-29-proportional-relationships-lines-and-linear-equations",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read ordered pairs, including negative coordinates, from the coordinate plane",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.systems.reports-unpaired-coordinate-values",
+    "mc.systems.one-graph-intercept-as-system-solution"
+   ],
+   "standards": [
+    "8.EE.C.8.a",
+    "8.9",
+    "MA.8.AR.4.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "no-solution-parallel",
+   "stage": 1,
+   "order": 4,
+   "title": "Recognize that a system can have no solution (distinct parallel lines; equal left sides with different constants)",
+   "new_element": "An empty common solution set",
+   "cases": "Parallel lines in y = mx + b form (y = 2x + 3 and y = 2x - 1), on supplied graphs and from the equations; inspection case 3x + 2y = 5 and 3x + 2y = 6; contrasted with intersecting systems",
+   "prior": [
+    {
+     "skill": "Intersection = common solution",
+     "topic": "subgoal:intersection-as-solution",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Slope as constant rate of change; lines with equal slope and different intercepts are parallel (8.EE.B.6)",
+     "topic": "secondary-t5-29-proportional-relationships-lines-and-linear-equations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.exactly-one-solution",
+    "mc.linear-functions.parallel-lines-meet-offscreen"
+   ],
+   "standards": [
+    "8.EE.C.8.b",
+    "MA.8.AR.4.2",
+    "A.3F"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "infinite-coincident",
+   "stage": 1,
+   "order": 5,
+   "title": "Recognize that equivalent equations (coincident lines) give infinitely many solutions, all on that one line",
+   "new_element": "An infinite common solution set that lies on one line (not every point in the plane)",
+   "cases": "Identical equations; one equation a nonzero multiple of the other written in a different form (y = 2x + 3 and 2y = 4x + 6; x + y = 4 and 2x + 2y = 8); a supplied graph showing one line for both equations; ask for one solution and one non-solution",
+   "prior": [
+    {
+     "skill": "Intersection = common solution",
+     "topic": "subgoal:intersection-as-solution",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Multiplying both sides of an equation by a nonzero number gives an equivalent equation",
+     "topic": "secondary-t5-30-solving-linear-equations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.systems.infinite-means-every-point",
+    "mc.functions-concept.unique-equation-for-graph"
+   ],
+   "standards": [
+    "8.EE.C.8.b",
+    "MA.8.AR.4.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "substitute-expression",
+   "stage": 2,
+   "order": 6,
+   "title": "Substitute an isolated variable's expression into the other equation, keeping parentheses",
+   "new_element": "Replacing a variable with an equal expression taken from the other equation",
+   "cases": "One equation already solved for x or y; both equations in y = form (set the expressions equal); substituted expression containing a subtraction or a negative coefficient; only the formed one-variable equation is assessed (no simplifying or solving)",
+   "prior": [
+    {
+     "skill": "Test a pair against both equations (both equations share the same x and y)",
+     "topic": "subgoal:pair-satisfies-both",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "A coefficient multiplies a whole parenthesized expression, so the parentheses must be written (6.EE.A.3, 7.EE.A.1)",
+     "topic": "secondary-t5-18-expressions-expand-and-factor",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.properties.ignores-grouping-symbols",
+    "mc.expressions.substitutes-only-first-term-of-replacement"
+   ],
+   "standards": [
+    "8.EE.C.8.b",
+    "HSA-REI.C.6",
+    "A.5C",
+    "MA.912.AR.9.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "solve-and-back-substitute",
+   "stage": 2,
+   "order": 7,
+   "title": "Solve the reduced equation, back-substitute, and report the complete ordered pair",
+   "new_element": "Recovering the second coordinate from the first and reporting (x, y)",
+   "cases": "Already-isolated substitution systems; integer coefficients up to 10 in absolute value; include negative and fractional solutions; entry probe on signed-number arithmetic (distributing a negative, subtracting negatives) before the first practice set",
+   "prior": [
+    {
+     "skill": "Form the one-variable equation by substitution",
+     "topic": "subgoal:substitute-expression",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solve one-variable linear equations with parentheses, variables on both sides and rational coefficients, including distributing and collecting like terms (8.EE.C.7b)",
+     "topic": "secondary-t5-30-solving-linear-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signed-number arithmetic with integers and simple fractions (7.NS.A.1c, 7.NS.A.2a), checked here by an entry probe",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Substitute a known value into a two-variable equation and compute the other coordinate (the separately assessed generating part of pair-on-one-line)",
+     "topic": "subgoal:pair-on-one-line",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.reverses-coordinate-order",
+    "mc.systems.stops-before-all-variables"
+   ],
+   "standards": [
+    "8.EE.C.8.b",
+    "HSA-REI.C.6",
+    "A.5C",
+    "MA.912.AR.9.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "isolate-then-substitute",
+   "stage": 2,
+   "order": 8,
+   "title": "Prepare for substitution by choosing a variable and isolating it",
+   "new_element": "Isolating one variable in a two-variable equation (a second letter stays in the result) as the first step of substitution",
+   "cases": "Neither equation isolated; first a variable with coefficient 1 or -1, then other integer coefficients (shows when fractions appear and elimination may be better)",
+   "prior": [
+    {
+     "skill": "Full substitution with back-substitution",
+     "topic": "subgoal:solve-and-back-substitute",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Transform numerical linear equations by inverse operations and by adding or subtracting a term on both sides (8.EE.C.7b); applying these with another letter left in the answer is taught here",
+     "topic": "secondary-t5-30-solving-linear-equations",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.moves-term-without-sign-change",
+    "mc.systems.substitution-needs-solved-form"
+   ],
+   "standards": [
+    "8.EE.C.8.b",
+    "HSA-REI.C.6",
+    "A.5C",
+    "MA.912.AR.9.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "eliminate-by-adding",
+   "stage": 2,
+   "order": 9,
+   "title": "Eliminate a variable by adding equations that have opposite coefficients",
+   "new_element": "Adding two whole equations (equals added to equals) to eliminate a variable",
+   "cases": "Equations aligned as ax + by = c; opposite coefficients only; no preliminary scaling; recover the other variable from an original equation",
+   "prior": [
+    {
+     "skill": "Back-substitute and report the ordered pair",
+     "topic": "subgoal:solve-and-back-substitute",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Equality is preserved when equal quantities are added to both sides",
+     "topic": "secondary-t5-30-solving-linear-equations",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Combine like terms in linear expressions (7.EE.A.1, used inside equations in 8.EE.C.7b)",
+     "topic": "secondary-t5-30-solving-linear-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add signed numbers",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.systems.deletes-opposite-terms-without-adding-remainders",
+    "mc.systems.keeps-only-combined-equation"
+   ],
+   "standards": [
+    "8.EE.C.8.b",
+    "HSA-REI.C.6",
+    "A.5C",
+    "MA.912.AR.9.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "eliminate-by-subtracting",
+   "stage": 2,
+   "order": 10,
+   "title": "Eliminate a variable by subtracting one entire equation from the other when coefficients are equal",
+   "new_element": "Whole-equation subtraction (every sign in the subtracted equation changes)",
+   "cases": "Equal (not opposite) coefficients; subtracted equation containing negative terms; integer coefficients up to 10",
+   "prior": [
+    {
+     "skill": "Elimination by adding",
+     "topic": "subgoal:eliminate-by-adding",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract a whole linear expression by distributing the minus sign (7.EE.A.1 from Expand and factor expressions, practiced to fluency in 8.EE.C.7b)",
+     "topic": "secondary-t5-30-solving-linear-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract negative numbers",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.integers.subtract-negative-as-positive",
+    "mc.systems.adds-when-coefficients-equal",
+    "mc.integers.distribute-negative-first-term-only"
+   ],
+   "standards": [
+    "8.EE.C.8.b",
+    "HSA-REI.C.6",
+    "A.5C",
+    "MA.912.AR.9.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "scale-one-equation",
+   "stage": 2,
+   "order": 11,
+   "title": "Multiply ONE whole equation by a constant (positive or negative) to make coefficients cancel",
+   "new_element": "Scaling an entire equation (every term, both sides) keeps its solutions and sets up elimination",
+   "cases": "One coefficient is an integer multiple of the other; positive multiplier, then a negative multiplier to create opposites; integer solutions",
+   "prior": [
+    {
+     "skill": "Elimination by subtracting",
+     "topic": "subgoal:eliminate-by-subtracting",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "One-digit multiplication facts recalled from memory (3.OA.C.7)",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Multiplying signed numbers",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.scales-only-some-terms"
+   ],
+   "standards": [
+    "8.EE.C.8.b",
+    "HSA-REI.C.6",
+    "A.5C",
+    "MA.912.AR.9.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "scale-both-equations",
+   "stage": 2,
+   "order": 12,
+   "title": "Choose and apply multipliers for BOTH equations using a common multiple of the coefficients",
+   "new_element": "Coordinating two equation multipliers so that one variable's coefficients match",
+   "cases": "Neither coefficient divides the other (2 and 3, 3 and 4); eliminate x or y; integer and simple non-integer solutions; any common multiple is valid, the least is efficient",
+   "prior": [
+    {
+     "skill": "Scale one equation for elimination",
+     "topic": "subgoal:scale-one-equation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Find a common multiple (ideally the least) of two small whole numbers",
+     "topic": "primary.fractions.create-common-denominators",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.systems.multipliers-dont-match"
+   ],
+   "standards": [
+    "8.EE.C.8.b",
+    "HSA-REI.C.6",
+    "A.5C",
+    "MA.912.AR.9.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "clear-rational-coefficients",
+   "stage": 2,
+   "order": 13,
+   "title": "Clear fraction or decimal coefficients to get an equivalent integer-coefficient system before solving",
+   "new_element": "Normalizing a rational-coefficient system before applying a known method",
+   "cases": "Fractions with denominators 2, 3, 4, 5, 10; decimals to hundredths in money contexts (0.25 and 0.10); fractions and decimals in separate first practice sets; exact non-integer answers",
+   "prior": [
+    {
+     "skill": "Elimination with scaling both equations",
+     "topic": "subgoal:scale-both-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solve one-variable equations with rational coefficients (8.EE.C.7b)",
+     "topic": "secondary-t5-30-solving-linear-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multi-digit decimal operations (6.NS.B.3)",
+     "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.intermediate-precision-always-invalid",
+    "mc.linear-equations.scales-only-some-terms"
+   ],
+   "standards": [
+    "8.EE.C.8.b",
+    "HSA-REI.C.6",
+    "A.5C",
+    "MA.912.AR.9.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "contradiction-no-solution",
+   "stage": 2,
+   "order": 14,
+   "title": "Interpret a false statement (such as 0 = 3) reached while solving as 'no solution' for the system",
+   "new_element": "Lifting a contradiction in the reduced equation to the system's empty solution set",
+   "cases": "Contradictions reached by substitution and by elimination, including after scaling; link back to parallel lines",
+   "prior": [
+    {
+     "skill": "No-solution systems as parallel lines",
+     "topic": "subgoal:no-solution-parallel",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Elimination with scaling one equation",
+     "topic": "subgoal:scale-one-equation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize a one-variable equation with no solution (8.EE.C.7a)",
+     "topic": "secondary-t5-30-solving-linear-equations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.systems.divides-by-zero-coefficient",
+    "mc.linear-equations.zero-vs-no-solution"
+   ],
+   "standards": [
+    "8.EE.C.8.b",
+    "HSA-REI.C.6",
+    "A.5C",
+    "MA.912.AR.9.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "identity-infinite",
+   "stage": 2,
+   "order": 15,
+   "title": "Interpret a true identity (0 = 0) as infinitely many solutions: every point on the remaining line",
+   "new_element": "Keeping the original line constraint after the reduced equation becomes an identity",
+   "cases": "Equivalent equations reached by substitution and by elimination; describe the solution set by keeping one equation, in words ('all points on the line 2x - y = 3'); formal parameter notation optional",
+   "prior": [
+    {
+     "skill": "Coincident lines have infinitely many solutions on one line",
+     "topic": "subgoal:infinite-coincident",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Elimination with scaling one equation",
+     "topic": "subgoal:scale-one-equation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize a one-variable identity (8.EE.C.7a)",
+     "topic": "secondary-t5-30-solving-linear-equations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.cancellation-outcome-misread",
+    "mc.linear-equations.zero-vs-no-solution",
+    "mc.systems.infinite-means-every-point"
+   ],
+   "standards": [
+    "8.EE.C.8.b",
+    "HSA-REI.C.6",
+    "A.5C",
+    "MA.912.AR.9.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "choose-method",
+   "stage": 2,
+   "order": 16,
+   "title": "Choose an efficient method (inspection, substitution, elimination) from the structure of the system and solve",
+   "new_element": "Strategic method selection based on equation structure",
+   "cases": "Mixed set: an isolated variable; opposite or equal coefficients; scaling one or both equations; rational coefficients; no-solution and infinitely-many cases; any valid method earns full credit for the solution, the reason for the choice is assessed separately",
+   "prior": [
+    {
+     "skill": "Substitution with isolation",
+     "topic": "subgoal:isolate-then-substitute",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Elimination with both equations scaled",
+     "topic": "subgoal:scale-both-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Rational-coefficient normalization",
+     "topic": "subgoal:clear-rational-coefficients",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Interpret 0 = c",
+     "topic": "subgoal:contradiction-no-solution",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Interpret 0 = 0",
+     "topic": "subgoal:identity-infinite",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.method-not-chosen-from-numbers",
+    "mc.systems.methods-give-different-answers"
+   ],
+   "standards": [
+    "8.EE.C.8.b",
+    "HSA-REI.C.6",
+    "A.5C",
+    "MA.912.AR.9.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "graph-solve-estimate",
+   "stage": 3,
+   "order": 17,
+   "title": "Solve a system by graphing both lines yourself: read or estimate the intersection and check the candidate in both equations",
+   "new_element": "Producing the solution, or an estimate of it, by constructing both graphs and reading their intersection",
+   "cases": "Both equations in y = mx + b first, graphed from intercept and slope on supplied scaled axes (the Texas/Florida Grade 8 form); then standard form graphed by plotting two solution pairs such as the intercepts (rewriting to y = mx + b is optional and comes from stage 2); lattice-point intersection confirmed by checking; non-lattice intersection reported as an estimate because the check fails slightly; parallel and coincident lines; a contextual two-plan comparison given as y = mx + b on supplied axes, reading the break-even point with units; technology graph (calculator item). Choosing one's own axis scale is not required here.",
+   "prior": [
+    {
+     "skill": "Intersection = common solution",
+     "topic": "subgoal:intersection-as-solution",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Check a candidate pair in both equations",
+     "topic": "subgoal:pair-satisfies-both",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "No-solution (distinct parallel lines) case",
+     "topic": "subgoal:no-solution-parallel",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Infinitely-many-solutions (coincident lines) case",
+     "topic": "subgoal:infinite-coincident",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Generate solution pairs of a standard-form equation (for example its intercepts) to plot the line",
+     "topic": "subgoal:pair-on-one-line",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Graph y = mx + b from its intercept and slope, with positive, negative, zero and fractional slopes, on axes with nonunit scales (8.EE.B.6, 8.F.A.3)",
+     "topic": "secondary-t5-29-proportional-relationships-lines-and-linear-equations",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.systems.decides-from-sketch",
+    "mc.quadratic-polynomial.approximation-as-exact"
+   ],
+   "standards": [
+    "8.EE.C.8.b",
+    "HSA-REI.C.6",
+    "8.9",
+    "A.3F",
+    "A.3G",
+    "MA.8.AR.4.2",
+    "MA.8.AR.4.3",
+    "MA.912.AR.9.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "write-one-constraint",
+   "stage": 3,
+   "order": 18,
+   "title": "Write ONE two-variable linear equation for a context: a count-and-value total or a rate plus a starting fee",
+   "new_element": "A single weighted two-variable constraint built from a context (each term = unit value times a count)",
+   "cases": "Count/value totals with whole dollars (12a + 7s = 1800), then cents (0.25q + 0.10d = 3.40); rate plus fee (c = 15m + 40); say what each term counts; check a supplied pair against the equation (generating viable combinations is left to later application work)",
+   "prior": [
+    {
+     "skill": "Write expressions such as 12a from verbal descriptions (6.EE.A.2a)",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Write an equation relating two quantities from a context (6.EE.C.9)",
+     "topic": "secondary-t5-11-dependent-and-independent-variables",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Use variables to represent quantities and construct simple equations from word problems (7.EE.B.4)",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Check whether a pair satisfies a two-variable equation (the checking part of pair-on-one-line)",
+     "topic": "subgoal:pair-on-one-line",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.expressions.reads-coefficient-as-addition",
+    "mc.linear-equations.count-and-value-mixed",
+    "mc.expressions.swaps-rates-between-variables"
+   ],
+   "standards": [
+    "8.EE.C.8.c",
+    "A.2I",
+    "MA.912.AR.9.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "model-two-constraints",
+   "stage": 3,
+   "order": 19,
+   "title": "Represent two contextual conditions as a system with consistently defined variables",
+   "new_element": "Translating two constraints on the same quantities into one system with shared variable meanings",
+   "cases": "Total count and total value (tickets, quarters and dimes); two pricing plans (rate plus starting fee); start with whole-dollar amounts, then cents; no tax or unit conversion at first; the system is then solved by graphing (Grade 8 pathway) or algebraically",
+   "prior": [
+    {
+     "skill": "Write one weighted two-variable constraint from a context",
+     "topic": "subgoal:write-one-constraint",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Both equations must hold for the same pair (simultaneity)",
+     "topic": "subgoal:pair-satisfies-both",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.expressions.reverses-multiplicative-comparison",
+    "mc.expressions.letter-as-object-label",
+    "mc.expressions.one-letter-for-two-quantities"
+   ],
+   "standards": [
+    "8.EE.C.8.c",
+    "A.2I",
+    "MA.8.AR.4.3",
+    "MA.912.AR.9.1",
+    "MA.912.AR.9.6",
+    "MA.912.FL.3.12"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "verify-in-originals",
+   "stage": 3,
+   "order": 20,
+   "title": "Verify a computed pair in BOTH ORIGINAL equations and locate and repair an error",
+   "new_element": "Independent verification against the original pair of equations (not a rewritten one)",
+   "cases": "Correct solutions; a pair that fits only the equation used for back-substitution; a pair that fits a transformed equation but not the originals; worked solutions with one faulty step; negative and fractional coordinates",
+   "prior": [
+    {
+     "skill": "Test a pair against both equations",
+     "topic": "subgoal:pair-satisfies-both",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solve systems by an appropriate method",
+     "topic": "subgoal:choose-method",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.derived-equation-check-proves-original",
+    "mc.systems.one-condition-enough"
+   ],
+   "standards": [
+    "8.EE.C.8.a",
+    "8.9",
+    "MA.8.AR.4.1",
+    "A.5C",
+    "MA.912.AR.9.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "graph-estimate-vs-exact",
+   "stage": 3,
+   "order": 21,
+   "title": "Compare a graphical estimate with the exact algebraic solution and explain the difference",
+   "new_element": "Exact vs approximate solution (a graph reading has limited precision; algebra gives the exact value)",
+   "cases": "Non-integer intersection (graph only approximates); lattice-point intersection (graph and algebra agree); parallel and coincident pairs (graph agrees with 0 = c or 0 = 0); technology readout with rounded coordinates (calculator item)",
+   "prior": [
+    {
+     "skill": "Solve or estimate by graphing",
+     "topic": "subgoal:graph-solve-estimate",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Verify in both original equations",
+     "topic": "subgoal:verify-in-originals",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solve systems exactly by an appropriate method",
+     "topic": "subgoal:choose-method",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.approximation-as-exact",
+    "mc.data-displays.rough-graph-overrides-exact-algebra"
+   ],
+   "standards": [
+    "8.EE.C.8.b",
+    "HSA-REI.C.6",
+    "A.3G"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "interpret-viability",
+   "stage": 3,
+   "order": 22,
+   "title": "Interpret the system's solution in context with units and judge whether it is viable",
+   "new_element": "Contextual feasibility of an algebraic solution",
+   "cases": "Counts must be whole and nonnegative; break-even points for two plans; a context with no solution (same rate, different start); an algebraically valid but impossible (fractional count) result",
+   "prior": [
+    {
+     "skill": "Model two constraints as a system",
+     "topic": "subgoal:model-two-constraints",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Verify in both original equations",
+     "topic": "subgoal:verify-in-originals",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Interpret slope and initial value in context with units (8.F.B.4)",
+     "topic": "secondary-t5-29-proportional-relationships-lines-and-linear-equations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.context-domain-all-reals",
+    "mc.linear-equations.rounds-non-integer-exact-solution",
+    "mc.systems.stops-before-all-variables"
+   ],
+   "standards": [
+    "8.EE.C.8.c",
+    "MA.8.AR.4.3",
+    "A.5C",
+    "MA.912.AR.9.6",
+    "MA.912.FL.3.12"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "systems-from-lines",
+   "stage": 3,
+   "order": 23,
+   "title": "Solve a mathematical problem that leads to a system: decide whether and where two lines given by point pairs intersect",
+   "new_element": "Forming a system from mathematical givens (two lines each fixed by two points) to answer an intersection question",
+   "cases": "Each line given by two points, by a short table of values, or drawn on a grid through marked lattice points; intersecting lines (find the point), parallel lines (equal slopes, different intercepts) and the same line given by different point pairs; integer and non-integer intersections",
+   "prior": [
+    {
+     "skill": "Write the equation of a line through two given points (slope, then intercept) (8.F.B.4)",
+     "topic": "secondary-t5-29-proportional-relationships-lines-and-linear-equations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Equal slopes with different intercepts mean no common point",
+     "topic": "subgoal:no-solution-parallel",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Solve a system by an appropriate method",
+     "topic": "subgoal:choose-method",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.rise-run-inverted",
+    "mc.linear-equations.exactly-one-solution",
+    "mc.estimation.coarse-estimate-overtrusted"
+   ],
+   "standards": [
+    "8.EE.C.8.c",
+    "A.2I",
+    "A.5C"
+   ],
+   "scope": "core"
+  }
+ ]
+}

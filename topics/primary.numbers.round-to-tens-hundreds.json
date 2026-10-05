@@ -1,0 +1,646 @@
+{
+ "id": "primary.numbers.round-to-tens-hundreds",
+ "title": "Round to the nearest ten and hundred",
+ "strand": "Numbers & Operations",
+ "grade": "3",
+ "grade_note": "3",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "On a number line with every one marked, place a whole number from 0 to 100 between its two neighboring tens, build the halfway number (5 from each ten), and explain which ten is nearer by comparing distances seen or counted on the line (for 95-99, choosing 100 only as a supplied, marked endpoint); place a whole number from 0 to 949 between its two neighboring hundreds and explain which hundred is nearer by which side of the halfway number (50 from each hundred) it lies on; explain why an exact multiple of 10 or 100 stays the same and why an exact halfway number needs our convention (choose the greater multiple). Success: at least 9 of 10 correct with a distance or halfway justification (provisional, to calibrate in pilot). Generating boundary-crossing results with the digit shortcut (97 -> 100, 396 -> 400, 961 -> 1,000) and rounding three-digit numbers to the nearest ten are introduced in stage 2, each with a brief number-line model."
+  },
+  {
+   "stage": 2,
+   "text": "Round any whole number from 0 to 1,000 to the nearest 10 or nearest 100 in one step from the original number, without drawing a number line, including exact multiples, halfway numbers, internal zeros, and results that cross into the next hundred or reach 1,000 (97 -> 100, 396 -> 400, 961 -> 1,000), with at least 95% accuracy on a mixed set and retention after one to two weeks (provisional, to calibrate in pilot; no time limit)."
+  },
+  {
+   "stage": 3,
+   "text": "Explain why a halfway number such as 350 is equally close to 300 and 400 and rounds to 400 by convention, judging both the answer and the reason in a classmate's explanation; compare rounding directly to the nearest hundred with rounding first to the nearest ten and then to the hundred, and explain from the original number's distances why the two can disagree (445 -> 450 -> 500 vs 400); and use a rounded value to write an 'about' report of a whole-number count in a familiar context, keeping exact and approximate values distinct. Success: at least 4 of 5 per task type, repeated after one week (provisional, to calibrate in pilot)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "3.NBT.A.1"
+  ],
+  "teks": [
+   "3.2C (partial: multiples of 10 and 100 only)",
+   "3.4B (rounding to the nearest 10 or 100 only; estimating solutions owned by Estimation: basic)"
+  ],
+  "best": [
+   "MA.3.NSO.1.4",
+   "MA.2.NSO.1.4 (Florida Grade 2 entry part, 0-100)"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.numbers.number-sense-to-1000",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "hundred-scale-model",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.number-sense-to-100",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "digit-rule-nearest-ten",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.number-sense-to-1000",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "digit-rule-nearest-hundred",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.number-sense-to-1000",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "bridge-next-hundred",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.subtraction-to-100",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "explain-two-route-failure",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.number-bonds",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "nearest-ten-by-distance",
+   "kind": "recommended",
+   "role": "component",
+   "level": "fluent"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "bracket-tens",
+   "stage": 1,
+   "order": 1,
+   "title": "Bracket a number between its two neighboring tens",
+   "new_element": "The two consecutive multiples of 10 that enclose a number are the only candidates for the rounded value",
+   "cases": "Whole numbers 1-99 that are not multiples of 10, including the interval 0-10 (7 is between 0 and 10) and the interval 90-100 (96 is between 90 and 100). Use open and pre-marked number lines. Florida Grade 2 entry part: range 0-100.",
+   "prior": [
+    {
+     "skill": "Skip-count by 10s from any decade and place two-digit numbers on a 0-100 number line",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Tens and ones in a two-digit number",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.shifts-both-ten-bounds-down",
+    "mc.estimation.reports-only-one-whole-span-bound",
+    "mc.place-value.reports-digit-instead-of-value"
+   ],
+   "standards": [
+    "3.NBT.A.1",
+    "3.2C",
+    "MA.3.NSO.1.4",
+    "MA.2.NSO.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "nearest-ten-by-distance",
+   "stage": 1,
+   "order": 2,
+   "title": "Choose the nearer ten by comparing distances",
+   "new_element": "'Nearest' means the endpoint with the smaller distance",
+   "cases": "Two-digit numbers with ones digit 1-4 or 6-9 (no ties yet), on both sides of the midpoint, including numbers below 10 (3 -> 0, 7 -> 10). Lines have every one marked between the two tens, so distances can be seen, counted as jumps, or stated from a known fact; 96-99 -> 100 appear only with 100 as a supplied, marked endpoint. No item requires a computed distance without a marked line; if a task design does, it uses only complements to 10, at the accurate level.",
+   "prior": [
+    {
+     "skill": "Bracket a number between neighboring tens",
+     "topic": "subgoal:bracket-tens",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Count a short distance (up to 9 unit jumps) between two marked points on a number line (57 to 60 is 3 jumps, 57 to 50 is 7 jumps)",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.always-rounds-up",
+    "mc.place-value.accepts-any-target-place-multiple-as-rounded",
+    "mc.place-value.truncates-instead-of-rounding"
+   ],
+   "standards": [
+    "3.NBT.A.1",
+    "3.2C",
+    "3.4B",
+    "MA.3.NSO.1.4",
+    "MA.2.NSO.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "exact-multiple-unchanged",
+   "stage": 1,
+   "order": 3,
+   "title": "Recognize that an exact multiple rounds to itself",
+   "new_element": "A number that is already a multiple of the target unit stays unchanged (distance 0)",
+   "cases": "Nearest ten for 0, 10, 40, 90 and 100; distance zero on the number line.",
+   "prior": [
+    {
+     "skill": "Choose the nearer ten by distance",
+     "topic": "subgoal:nearest-ten-by-distance",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.exact-multiple-must-change"
+   ],
+   "standards": [
+    "3.NBT.A.1",
+    "3.4B",
+    "MA.3.NSO.1.4",
+    "MA.2.NSO.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "halfway-point-boundary",
+   "stage": 1,
+   "order": 4,
+   "title": "Build the halfway number between two tens and use it as the decision line",
+   "new_element": "The halfway number, 5 above the lower ten and 5 below the upper ten, is the boundary: below it rounds down, above it rounds up",
+   "cases": "Two-digit numbers. Construct the halfway number explicitly: split the 10 between 70 and 80 into two equal parts of 5, so 75 is 5 above 70 and 5 below 80. Critical items lie next to the midpoint (74, 76; 54, 56).",
+   "prior": [
+    {
+     "skill": "Choose the nearer ten by distance",
+     "topic": "subgoal:nearest-ten-by-distance",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "10 as two equal parts of 5 (5 + 5 = 10, e.g., two rows of a ten-frame); supporting knowledge only, the midpoint itself is built in this sub-goal",
+     "topic": "primary.numbers.number-sense-to-10",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Skip-count by 5s (70, 75, 80) (2.NBT.A.2)",
+     "topic": "primary.numbers.number-sense-to-1000",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.skip-count-by-five-proves-midpoint",
+    "mc.place-value.half-unit-instead-of-half-benchmark-interval",
+    "mc.place-value.apparent-bigness-justifies-rounding-up"
+   ],
+   "standards": [
+    "3.NBT.A.1",
+    "3.2C",
+    "3.4B",
+    "MA.3.NSO.1.4",
+    "MA.2.NSO.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "tie-convention",
+   "stage": 1,
+   "order": 5,
+   "title": "Recognize an exact tie and apply the round-up convention",
+   "new_element": "At an exact tie the number is equally close to both tens, and a convention (choose the greater multiple) decides",
+   "cases": "Nearest ten for numbers ending in 5 (5, 65, 95, with 100 as a supplied, marked endpoint for 95). Contrast each with neighboring non-ties (64, 66).",
+   "prior": [
+    {
+     "skill": "Use the halfway number as the decision line",
+     "topic": "subgoal:halfway-point-boundary",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.halfway-rounds-down",
+    "mc.place-value.halfway-tie-confusion"
+   ],
+   "standards": [
+    "3.NBT.A.1",
+    "3.4B",
+    "MA.3.NSO.1.4",
+    "MA.2.NSO.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "hundred-scale-model",
+   "stage": 1,
+   "order": 6,
+   "title": "Round to the nearest hundred on a 0-1,000 number line",
+   "new_element": "The hundred as the benchmark unit, with its halfway number 50 above the lower hundred (two equal distances of 50)",
+   "cases": "Whole numbers 0-949 on lines with hundreds marked. Construct the halfway number as 50 above the lower hundred and 50 below the upper (250: 5 tens + 5 tens = 10 tens). Items: 249, 250, 251, exact hundreds, two-digit numbers to the nearest hundred (37 -> 0, 82 -> 100). Decisions are made by which side of the halfway number the point lies on; no computed hundred-distances required. No results of 1,000 yet (950-999 wait for bridge-next-hundred). Grade 3 content (not part of the Florida Grade 2 entry part).",
+   "prior": [
+    {
+     "skill": "Use the halfway number as the decision line",
+     "topic": "subgoal:halfway-point-boundary",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Tie convention",
+     "topic": "subgoal:tie-convention",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Read, compare and place whole numbers 0-1,000 on a linear number line",
+     "topic": "primary.numbers.number-sense-to-1000",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Skip-count by 100s and name the hundreds just below and above a three-digit number",
+     "topic": "primary.numbers.number-sense-to-1000",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.wrong-deciding-digit",
+    "mc.place-value.misplaces-halfway-point"
+   ],
+   "standards": [
+    "3.NBT.A.1",
+    "3.2C",
+    "3.4B",
+    "MA.3.NSO.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "digit-rule-nearest-ten",
+   "stage": 2,
+   "order": 7,
+   "title": "Round to the nearest ten from the ones digit without drawing",
+   "new_element": "The place-value shortcut for tens: look at the ones digit (0-4 down, 5-9 up) and set the ones to 0",
+   "cases": "Whole numbers 0-94, including exact tens and ties; no upward crossing into 100 (95-99 follow in round-up-to-100). First connect the rule to the number line (5 or more in the ones = at or past the halfway number), then fade the drawing.",
+   "prior": [
+    {
+     "skill": "Use the halfway number as the decision line",
+     "topic": "subgoal:halfway-point-boundary",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Tie convention",
+     "topic": "subgoal:tie-convention",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Identify the tens and ones digits of a two-digit number, compare the ones digit with 5, and name the next ten up within 100 (64 -> 70)",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.rounding-rule-without-meaning",
+    "mc.place-value.round-up-increments-ones",
+    "mc.place-value.reports-digit-instead-of-value"
+   ],
+   "standards": [
+    "3.NBT.A.1",
+    "3.4B",
+    "MA.3.NSO.1.4",
+    "MA.2.NSO.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "round-up-to-100",
+   "stage": 2,
+   "order": 8,
+   "title": "Round 95-99 up to 100 with the ones-digit rule",
+   "new_element": "When the rule says round up from 90, the next ten is 10 tens = 100, a three-digit numeral",
+   "cases": "95, 96, 97, 98, 99 to the nearest ten, interleaved with 90-94 and 100. Open with a brief modeled number line from 90 to 100 (9 tens + 1 ten = 10 tens = 100), then fade. Answers written as 100. Completes the Florida Grade 2 range 0-100.",
+   "prior": [
+    {
+     "skill": "Ones-digit rule for nearest ten",
+     "topic": "subgoal:digit-rule-nearest-ten",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Count by tens to 100 and know that the ten after 90 is 100 (10 tens)",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.rounding-refuses-carry-to-higher-place",
+    "mc.decimals.ten-or-more-in-one-place"
+   ],
+   "standards": [
+    "3.NBT.A.1",
+    "3.4B",
+    "MA.3.NSO.1.4",
+    "MA.2.NSO.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "digit-rule-nearest-hundred",
+   "stage": 2,
+   "order": 9,
+   "title": "Round to the nearest hundred from the tens digit",
+   "new_element": "The hundred-rounding shortcut: the tens digit (not the ones) chooses the lower or upper hundred, and the answer is written with 0 tens and 0 ones, so the result is a multiple of 100",
+   "cases": "Whole numbers 0-949 (no result of 1,000 yet): 438, 449, 451, 205, 249, 250, 295, 912, 949, exact hundreds, two-digit numbers. Connect to the hundred-scale line (tens digit 5 or more = at or past the halfway number), then fade.",
+   "prior": [
+    {
+     "skill": "Ones-digit rule for nearest ten",
+     "topic": "subgoal:digit-rule-nearest-ten",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Hundred-scale rounding model",
+     "topic": "subgoal:hundred-scale-model",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Identify the tens digit of a three-digit number, including internal zeros (205, 304)",
+     "topic": "primary.numbers.number-sense-to-1000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.wrong-deciding-digit",
+    "mc.place-value.keeps-lower-digits-after-rounding"
+   ],
+   "standards": [
+    "3.NBT.A.1",
+    "3.4B",
+    "MA.3.NSO.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "interior-place-tens",
+   "stage": 2,
+   "order": 10,
+   "title": "Round a three-digit number to the nearest ten, keeping the hundreds",
+   "new_element": "Rounding at an interior place: the higher place is copied unchanged",
+   "cases": "Three-digit numbers 100-994 except those ending in 95-99 (no hundred crossing yet), explicitly including tens digit 9 without crossing (190, 194, 994) and internal zeros: 478, 312, 364, 804, 305, 341, 190, 194, 994. Open with a brief modeled number line (364 between 360 and 370, halfway 365), then fade to the digit rule.",
+   "prior": [
+    {
+     "skill": "Ones-digit rule for nearest ten",
+     "topic": "subgoal:digit-rule-nearest-ten",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read three-digit numerals including internal zeros",
+     "topic": "primary.numbers.number-sense-to-1000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.drops-one-zero-from-computed-result",
+    "mc.place-value.drops-higher-digits-when-rounding",
+    "mc.place-value.rounds-to-wrong-place"
+   ],
+   "standards": [
+    "3.NBT.A.1",
+    "3.4B",
+    "MA.3.NSO.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "bridge-next-hundred",
+   "stage": 2,
+   "order": 11,
+   "title": "Round when the result crosses into the next hundred or into 1,000",
+   "new_element": "Composing a new hundred inside a three-digit number, or reaching 1,000, when rounding up from the last ten or hundred (39 tens + 1 ten = 40 tens = 400; 9 hundreds + 1 hundred = 1,000)",
+   "cases": "Start with a brief modeled number line (396 between 390 and 400; 995 between 990 and 1,000), then fade. Nearest ten: 195, 396, 398, 699, 995, 999. Nearest hundred: 950, 961, 999. Exact input 1,000 to either place (stays 1,000). Results 200, 400, 700, 1,000, written with a comma for 1,000.",
+   "prior": [
+    {
+     "skill": "Round 95-99 up to 100",
+     "topic": "subgoal:round-up-to-100",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Interior-place rounding to tens",
+     "topic": "subgoal:interior-place-tens",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Tens-digit rule for nearest hundred",
+     "topic": "subgoal:digit-rule-nearest-hundred",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Find the next ten or hundred across a boundary (390 -> 400, 990 -> 1,000) and write 1,000; 10 tens = 1 hundred, 10 hundreds = 1,000",
+     "topic": "primary.numbers.number-sense-to-1000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.rounding-keeps-digit-count",
+    "mc.place-value.rounding-refuses-carry-to-higher-place",
+    "mc.decimals.ten-or-more-in-one-place"
+   ],
+   "standards": [
+    "3.NBT.A.1",
+    "3.4B",
+    "MA.3.NSO.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "requested-place-mixed",
+   "stage": 2,
+   "order": 12,
+   "title": "Round the original number to the requested place in mixed practice",
+   "new_element": "Selecting the target place on demand, always from the original number",
+   "cases": "Interleaved tens and hundreds items 0-1,000 covering all earlier cases (about 25% bridging, including 95-99 and 1,000), and paired items on the same number where answers differ (451 -> 450 / 500) or coincide (402 -> 400 / 400).",
+   "prior": [
+    {
+     "skill": "Tens-digit rule for nearest hundred",
+     "topic": "subgoal:digit-rule-nearest-hundred",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Interior-place rounding to tens",
+     "topic": "subgoal:interior-place-tens",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Bridging into the next hundred or 1,000",
+     "topic": "subgoal:bridge-next-hundred",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.perseverates-on-previous-item",
+    "mc.place-value.rounding-result-independent-of-place",
+    "mc.place-value.double-rounding"
+   ],
+   "standards": [
+    "3.NBT.A.1",
+    "3.4B",
+    "MA.3.NSO.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "judge-halfway-explanation",
+   "stage": 3,
+   "order": 13,
+   "title": "Judge an explanation of a halfway case",
+   "new_element": "Separating whether a rounded answer is correct from whether its justification is valid (equal distance, so the convention decides, not nearness)",
+   "cases": "Ties to tens and hundreds (65, 485, 350, 950 -> 1,000) next to near-ties (345, 349, 351). Claims to evaluate pair a correct answer with a false reason.",
+   "prior": [
+    {
+     "skill": "Tie convention",
+     "topic": "subgoal:tie-convention",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Mixed rounding to the requested place",
+     "topic": "subgoal:requested-place-mixed",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.halfway-tie-confusion",
+    "mc.place-value.below-midpoint-treated-as-midpoint"
+   ],
+   "standards": [
+    "3.NBT.A.1",
+    "MA.3.NSO.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "compute-two-routes",
+   "stage": 3,
+   "order": 14,
+   "title": "Compare direct rounding with rounding in steps",
+   "new_element": "Carrying out a composed procedure (round to the ten, then round that result to the hundred) and comparing it with direct rounding",
+   "cases": "A two-route recording table. Start with counterexamples (145, 247, 349, 445, 846), then include numbers where the routes agree (144, 351, 462).",
+   "prior": [
+    {
+     "skill": "Mixed rounding to the requested place",
+     "topic": "subgoal:requested-place-mixed",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.double-rounding"
+   ],
+   "standards": [
+    "3.NBT.A.1",
+    "MA.3.NSO.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "explain-two-route-failure",
+   "stage": 3,
+   "order": 15,
+   "title": "Explain why rounding in steps can give the wrong nearest hundred",
+   "new_element": "Rounding is always measured from the original number; the first rounding can move it onto the midpoint and create a false tie",
+   "cases": "Original numbers 45-49 past a hundred (145-149, 445). Number line from the lower to the upper hundred. Also explain an agreement case without claiming that rounding in steps always fails.",
+   "prior": [
+    {
+     "skill": "Compare direct and stepwise routes",
+     "topic": "subgoal:compute-two-routes",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Judge a halfway explanation",
+     "topic": "subgoal:judge-halfway-explanation",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Distances and complements within 100 (149 is 49 from 100 and 51 from 200)",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.double-rounding",
+    "mc.reasoning-language.overgeneralizes-to-new-cases"
+   ],
+   "standards": [
+    "3.NBT.A.1",
+    "MA.3.NSO.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "report-approximate-count",
+   "stage": 3,
+   "order": 16,
+   "title": "Use a rounded value to report an approximate count in context",
+   "new_element": "A rounded value is an approximate report of a quantity, not its exact value",
+   "cases": "Whole-number counts 0-1,000 (cans collected, pages, stadium seats, whole-dollar prices) with the precision stated. Use 'about' language and keep the exact count distinct from the rounded one. No estimation of sums or differences here (owned by Estimation: basic).",
+   "prior": [
+    {
+     "skill": "Mixed rounding to the requested place",
+     "topic": "subgoal:requested-place-mixed",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.rounded-value-treated-as-exact",
+    "mc.estimation.about-allows-any-nearby-number"
+   ],
+   "standards": [
+    "3.NBT.A.1",
+    "MA.3.NSO.1.4"
+   ],
+   "scope": "core"
+  }
+ ]
+}

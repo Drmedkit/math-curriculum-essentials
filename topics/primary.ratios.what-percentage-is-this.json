@@ -1,0 +1,707 @@
+{
+ "id": "primary.ratios.what-percentage-is-this",
+ "title": "Find what percent a part is of a whole",
+ "strand": "Ratios & Percentages",
+ "grade": "6",
+ "grade_note": "6",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Identify which quantity is the whole (100%) in a situation and tell part:whole apart from part:part. Using a tape diagram, a 10x10 grid or benchmark percents (50%, 25%, 10%), decide which of two part-whole situations has the larger share, and explain that the share equals an equivalent number of parts per 100. Find the percent without division when the whole reaches 100 by whole-number scaling (a factor of 100, a multiple of 100 up to 1,000, or a divide-then-multiply route such as 40 or 80), with integer percents, at least 9 of 10 correct."
+  },
+  {
+   "stage": 2,
+   "text": "Given a whole and a part, calculate what percent the part is of the whole with (part / whole) x 100, using whole-number inputs up to 1,000 whose quotients terminate by the thousandths place, giving exact answers to a tenth of a percent, including answers below 1%. Rewrite dollar amounts to the cent as whole numbers of cents first. Round a supplied unrounded percent to a stated place and mark it approximate, check that a literal part of a whole lies within 0%-100%, and find what percent a comparison amount is of a smaller reference amount (over 100%). Check every answer against benchmark bounds."
+  },
+  {
+   "stage": 3,
+   "text": "Explain, with a computed example and a tape diagram, why the same positive part is a smaller percent of a larger positive whole, and why changing the whole does not change the percent when the part is scaled by the same factor or the part is zero. Use this to evaluate at least 4 of 5 claims that use different reference groups, naming each claim's whole. Extension: for two unequal positive quantities A and B, explain why A as a percent of B differs from B as a percent of A (40 is 80% of 50, but 50 is 125% of 40)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "6.RP.A.3.c",
+   "6.RP.A.3",
+   "6.RP.A.1"
+  ],
+  "teks": [
+   "6.5B",
+   "6.4E",
+   "6.4F",
+   "6.4G",
+   "6.5C"
+  ],
+  "best": [
+   "MA.6.AR.3.4"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.ratios.percentage-concept-introduction",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "percent-as-per-100",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.ratios.unit-price-amount-per-dollar",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "percent-as-per-100",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.ratios.convert-percentage-fraction-decimal",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "percent-by-division",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.fractions.compare-order",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "compare-shares",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.fractions.fractions-as-division",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "percent-by-division",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.numbers.decimal-division-simple",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "percent-by-division",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.round-decimals",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "round-percent",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "identify-whole",
+   "stage": 1,
+   "order": 1,
+   "title": "Identify the reference whole (the 100%) a question asks about, and separate part:whole from part:part",
+   "new_element": "Selecting the referent whole from the wording of the question",
+   "cases": "Whole stated directly (12 of the 30 students). Whole that must be built from two parts (12 boys and 18 girls). Whole named after 'of' (what percent of the budget). Nested groups with the same selected part (6 glasses-wearers among 12 sixth graders in a 20-student club). Whole is the smaller or later-mentioned number in the text. All items no calculator.",
+   "prior": [
+    {
+     "skill": "Fraction as part of a whole: denominator = size of the whole",
+     "topic": "primary.fractions.fraction-as-part-of-whole",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "'Out of' / 'of the' ratio language",
+     "topic": "primary.ratios.ratio-language-per-out-of-of",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.whole-chosen-by-size-or-order",
+    "mc.percent.first-mentioned-quantity-as-whole",
+    "mc.ratio-rate.confuses-whole-with-other-part"
+   ],
+   "standards": [
+    "6.RP.A.1",
+    "6.RP.A.3.c",
+    "6.5B",
+    "MA.6.AR.3.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "compare-shares",
+   "stage": 1,
+   "order": 2,
+   "title": "Compare two part-whole situations by relative share, not by part counts",
+   "new_element": "Relative (multiplicative) comparison of shares instead of absolute comparison of counts",
+   "cases": "Same part, different wholes (3 of 4 vs 3 of 10). Different parts, same whole. Different parts and wholes (6 of 10 vs 3 of 4). A larger count with a smaller share (9 of 30 vs 5 of 10; 8 of 20 vs 6 of 10). Shown with equal-length bars, benchmarks (1/2, 1/4, 1/10) or equivalent fractions. No calculator.",
+   "prior": [
+    {
+     "skill": "Identify the whole",
+     "topic": "subgoal:identify-whole",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Compare fractions by equivalence, benchmarks or common numerators",
+     "topic": "primary.fractions.compare-order",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Benchmark fraction-percent pairs (1/2 = 50%, 1/4 = 25%, 1/10 = 10%)",
+     "topic": "primary.ratios.convert-percentage-fraction-decimal",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.compares-by-one-quantity"
+   ],
+   "standards": [
+    "6.RP.A.3",
+    "6.RP.A.3.c",
+    "6.4F",
+    "MA.6.AR.3.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "percent-as-per-100",
+   "stage": 1,
+   "order": 3,
+   "title": "Express a share of a whole that is not 100 as the equivalent number per 100",
+   "new_element": "A share of any whole has a percent: the equivalent number of parts per 100",
+   "cases": "Start with a supplied equivalence (6:20 = 30:100), then 10x10 grid and tape diagram models with wholes of 10, 20, 25 and 50. Conceptual only; computing starts in scale-up-to-100. No calculator.",
+   "prior": [
+    {
+     "skill": "Percent as parts per hundred, 100% = the whole",
+     "topic": "primary.ratios.percentage-concept-introduction",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Equivalent fractions keep the same relative size",
+     "topic": "primary.fractions.equivalent-fractions",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Identify the whole",
+     "topic": "subgoal:identify-whole",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.one-hundred-percent-as-one-hundred-objects"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "6.4E",
+    "6.5C",
+    "MA.6.AR.3.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "scale-up-to-100",
+   "stage": 1,
+   "order": 4,
+   "title": "Find the percent when the whole is a factor of 100, by scaling part and whole up to 100",
+   "new_element": "Executing the scale-up-to-100 strategy on part and whole together",
+   "cases": "Wholes 2, 4, 5, 10, 20, 25, 50. Whole-number percent answers. Test-score and dollar contexts (7 of 20 points; $15 of $50). Some items are worded so the whole must first be selected from the text. No calculator. Entry probe (P04 annotation): multiplication products automatic and equivalent fractions by multiplying both terms fluent; targeted practice if the probe fails.",
+   "prior": [
+    {
+     "skill": "Percent as the equivalent number per 100",
+     "topic": "subgoal:percent-as-per-100",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Generate equivalent fractions by multiplying numerator and denominator by the same factor",
+     "topic": "primary.fractions.equivalent-fractions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Single-digit products (scaling factors x2, x4, x5)",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Identify the whole",
+     "topic": "subgoal:identify-whole",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.scale-only-one-term",
+    "mc.percent.percent-as-fixed-amount"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "6.RP.A.3",
+    "6.5B",
+    "MA.6.AR.3.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "scale-down-to-100",
+   "stage": 1,
+   "order": 5,
+   "title": "Find the percent when the whole is a multiple of 100 (200, 300, 400, 500, 1,000), by dividing part and whole by the same factor",
+   "new_element": "Dividing part and whole by the same factor to reach a whole of 100 (scaling down while preserving equivalence)",
+   "cases": "One division step to a whole of 100: 30 of 200 = 15 of 100 = 15%; 120 of 400 = 30 of 100 = 30%; 150 of 500 = 30%; 70 of 1,000 = 7%. Parts chosen so the scaled part is a whole number (integer intermediate values and integer percents only). Each item includes a check that the divided pair is equivalent (15/100 scaled back gives 30/200). US customary contexts (yards of a 200-yard course). Cases like 1 of 200 wait until noninteger-percent. No calculator. Entry probe (P04 annotation): division facts fluent and equivalent fractions by dividing both terms fluent.",
+   "prior": [
+    {
+     "skill": "Scale up to 100",
+     "topic": "subgoal:scale-up-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Equivalent fractions by dividing numerator and denominator by the same common factor",
+     "topic": "primary.fractions.equivalent-fractions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Division facts",
+     "topic": "primary.numbers.division-facts",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.scale-only-one-term",
+    "mc.percent.percent-as-fixed-amount"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "6.RP.A.3",
+    "6.5B",
+    "MA.6.AR.3.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "two-step-scale",
+   "stage": 1,
+   "order": 6,
+   "title": "Compose division and multiplication to reach 100 using integer intermediate values",
+   "new_element": "Composing a scale-down step and a scale-up step to reach a whole of 100",
+   "cases": "Wholes that are neither a factor nor a multiple of 100 but reach 100 by an integer route: 12 of 40 (divide by 4 to 3 of 10, multiply by 10 to 30 of 100 = 30%); 24 of 80 (= 3 of 10 = 30%); 48 of 160 (= 6 of 20 = 30 of 100). Two steps are the chosen integer-arithmetic strategy, not the only route. Integer intermediate values and integer percents only. Uses a double number line, ratio table, or 10% / 1% units. No calculator.",
+   "prior": [
+    {
+     "skill": "Scale down to 100",
+     "topic": "subgoal:scale-down-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Scale up to 100",
+     "topic": "subgoal:scale-up-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.scale-only-one-term",
+    "mc.ratio-rate.unequal-factors-on-both-terms"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "6.RP.A.3",
+    "6.5B",
+    "MA.6.AR.3.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "percent-by-division",
+   "stage": 2,
+   "order": 7,
+   "title": "Find the percent for any whole by part / whole, then x100 (integer-percent answers)",
+   "new_element": "The general quotient-to-percent method (part / whole x 100)",
+   "cases": "Wholes that do not scale easily to 100, with integer part and whole up to 1,000, part at most the whole, and part / whole reducing to a fraction whose denominator is a factor of 100, so the quotient ends by the hundredths place and the percent is a whole number: 18 of 60 = 0.3 = 30%; 12 of 15 = 0.8 = 80%; 27 of 36 = 0.75 = 75%; 51 of 85 = 60%. Some items are worded so the divisor (the whole) must be selected from the text. Assessed items no calculator; optional calculator-check items marked 'calculator'.",
+   "prior": [
+    {
+     "skill": "Fraction a/b means a divided by b",
+     "topic": "primary.fractions.fractions-as-division",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Divide a whole number by a larger whole number to a terminating decimal quotient",
+     "topic": "primary.numbers.decimal-division-simple",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Decimal/fraction to percent (0.3 = 30%, 0.75 = 75%)",
+     "topic": "primary.ratios.convert-percentage-fraction-decimal",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Identify the whole (which number is the divisor)",
+     "topic": "subgoal:identify-whole",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.appends-percent-sign-to-unscaled-value",
+    "mc.percent.divides-whole-by-part"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "6.5B",
+    "6.4G",
+    "MA.6.AR.3.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "noninteger-percent",
+   "stage": 2,
+   "order": 8,
+   "title": "Express exact non-integer percents to tenths of a percent, including percents below 1%",
+   "new_element": "Non-integer numerical percent values",
+   "cases": "Quotients that terminate by the thousandths place (part / whole reduces to a fraction whose denominator is a factor of 1,000), so the exact percent has at most one decimal place: 7 of 8 = 0.875 = 87.5%; 1 of 8 = 12.5%; 3 of 40 = 7.5%; 1 of 200 = 0.005 = 0.5% (also by scaling 1:200 down to 0.5:100); 3 of 1,000 = 0.3%. Excluded from hand-calculated assessment: quotients beyond the thousandths place (1 of 400 = 0.25%, 3 of 16 = 18.75%, 1 of 512). Equivalent forms accepted (87.5% or 87 1/2%). No calculator.",
+   "prior": [
+    {
+     "skill": "Percent by division",
+     "topic": "subgoal:percent-by-division",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Decimal to percent through thousandths (0.875 = 87.5%, 0.005 = 0.5%)",
+     "topic": "primary.ratios.convert-percentage-fraction-decimal",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Decimal place value: tenths, hundredths, thousandths",
+     "topic": "primary.numbers.decimals-place-value",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.percent-numerals-must-be-whole",
+    "mc.percent.percent-numeral-without-dividing-by-100"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "6.5B",
+    "6.4G",
+    "MA.6.AR.3.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "decimal-inputs",
+   "stage": 2,
+   "order": 9,
+   "title": "Find the percent when the part and whole are dollar amounts to the cent, by rewriting both as whole numbers of cents",
+   "new_element": "Rewriting decimal-valued part and whole as whole numbers by scaling both by 100 (dollars to cents)",
+   "cases": "Both amounts in dollars to the cent, whole at most $10.00 (at most 1,000 cents), part at most whole. Multiply both amounts by 100 ($1.50 of $7.50 becomes 150 of 750 cents = 20%; $4.50 of $9.00 = 50%; $0.75 of $6.00 = 75 of 600 = 12.5%), then use scaling or part / whole with whole numbers. Results terminate by tenths of a percent. No division by a decimal divisor. No calculator.",
+   "prior": [
+    {
+     "skill": "Non-integer percents",
+     "topic": "subgoal:noninteger-percent",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Percent by division with whole numbers",
+     "topic": "subgoal:percent-by-division",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a decimal to hundredths by 100 (as in decimal-to-percent conversion)",
+     "topic": "primary.ratios.convert-percentage-fraction-decimal",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Scaling both terms by the same factor keeps the ratio",
+     "topic": "primary.fractions.equivalent-fractions",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.dividend-shift-exceeds-or-lags-divisor-shift"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "6.4G",
+    "6.5B",
+    "MA.6.AR.3.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "round-percent",
+   "stage": 2,
+   "order": 10,
+   "title": "Round a supplied repeating percent to a stated precision and mark it as approximate",
+   "new_element": "Applying a precision requirement to the final percent",
+   "cases": "Wholes 3, 6, 7, 9, 12. The item supplies both the unrounded quotient and the unrounded percent (2 / 3 = 0.6666..., so 2 of 3 = 66.666...%), with an in-item note that '...' means the digits continue. The student rounds the percent only (about 66.7%; 5 of 12 = 41.666...%, about 41.7%) and marks it approximate. Independent long division to a repeating expansion is not required (7.NS.A.2.d is Grade 7; Progressions p.202 lets Grade 6 quotients stay as fractions), and no x100 conversion of long decimals is assessed. Nearest whole percent vs nearest tenth of a percent, stated in the item. No calculator.",
+   "prior": [
+    {
+     "skill": "Meaning of a percent found as part / whole x 100",
+     "topic": "subgoal:percent-by-division",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "A quotient and its percent name the same share (0.666... and 66.666...%)",
+     "topic": "primary.ratios.convert-percentage-fraction-decimal",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Round decimals to a given place",
+     "topic": "primary.numbers.round-decimals",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.rounded-value-treated-as-exact",
+    "mc.decimals.intermediate-precision-always-invalid",
+    "mc.decimals.truncates-instead-of-rounding"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "6.5B",
+    "MA.6.AR.3.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "range-check",
+   "stage": 2,
+   "order": 11,
+   "title": "Check a part-of-whole percent against the 0%-100% range, including the endpoints",
+   "new_element": "Domain and range check for a literal part-of-whole percent",
+   "cases": "0 of 25 = 0%. 25 of 25 = 100%. A reported 125% for 20 of 25 (reversed division). A whole of 0 is invalid. No calculator.",
+   "prior": [
+    {
+     "skill": "Percent by division",
+     "topic": "subgoal:percent-by-division",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Percent as per 100, 100% = whole",
+     "topic": "subgoal:percent-as-per-100",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Division by zero is undefined (fraction as division)",
+     "topic": "primary.fractions.fractions-as-division",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.misapplies-0-to-100-range-check",
+    "mc.percent.empty-whole-gives-zero-percent"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "6.5B",
+    "MA.6.AR.3.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "percent-above-100",
+   "stage": 2,
+   "order": 12,
+   "title": "Find what percent one quantity is of a smaller reference quantity (above 100%)",
+   "new_element": "Percents above 100% for comparison amount vs reference amount",
+   "cases": "Comparison amount larger than the reference amount: 60 compared with 40 = 150%; 50 compared with 40 = 125%. Contrasted with the range check: a literal subset cannot exceed 100%, but a comparison amount can. No percent-change language. No calculator.",
+   "prior": [
+    {
+     "skill": "Percent by division",
+     "topic": "subgoal:percent-by-division",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Range check for literal part-of-whole",
+     "topic": "subgoal:range-check",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.whole-chosen-by-size-or-order",
+    "mc.fractions-concept.fraction-must-be-less-than-one"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "6.RP.A.3",
+    "6.5B",
+    "MA.6.AR.3.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "fixed-part-inverse",
+   "stage": 3,
+   "order": 13,
+   "title": "Explain why the same positive part is a smaller percent of a larger whole",
+   "new_element": "Inverse relation between the size of the reference whole and the percent of a fixed part",
+   "cases": "Whole doubled or halved (6 of 12 = 50% vs 6 of 24 = 25%), then other friendly changes. Each whole is at least as large as the part. Shown with a computed example and a tape diagram. No calculator.",
+   "prior": [
+    {
+     "skill": "Percent by division and by scaling",
+     "topic": "subgoal:percent-by-division",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Same numerator, larger denominator gives a smaller fraction",
+     "topic": "primary.fractions.compare-order",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.fractions-concept.larger-denominator-larger-fraction",
+    "mc.fractions-concept.fraction-name-fixed-regardless-of-whole"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "6.RP.A.3",
+    "MA.6.AR.3.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "invariance-vs-change",
+   "stage": 3,
+   "order": 14,
+   "title": "Distinguish changing only the whole from scaling part and whole together",
+   "new_element": "Conditions under which the percent changes or stays the same",
+   "cases": "6/12 vs 6/24 (percent changes). 6/12 vs 12/24 (percent unchanged). 0/12 vs 0/24 (percent unchanged). No calculator.",
+   "prior": [
+    {
+     "skill": "Inverse whole-percent relation",
+     "topic": "subgoal:fixed-part-inverse",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Fraction equivalence by scaling both terms",
+     "topic": "primary.fractions.equivalent-fractions",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Range check including the zero part",
+     "topic": "subgoal:range-check",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.changed-whole-always-changes-percent"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "6.RP.A.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "evaluate-claims",
+   "stage": 3,
+   "order": 15,
+   "title": "Evaluate percent claims in context by making each claim's reference group explicit",
+   "new_element": "Judging claims that use different reference populations",
+   "cases": "One subgroup compared with its class, its grade and its school (12 students are 50% of a 24-student class and 10% of a 120-student grade). Girls with glasses as a percent of girls vs of all students. No percent change or percentage-point calculations. No calculator.",
+   "prior": [
+    {
+     "skill": "Identify the whole",
+     "topic": "subgoal:identify-whole",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Percent by division",
+     "topic": "subgoal:percent-by-division",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Inverse whole-percent relation",
+     "topic": "subgoal:fixed-part-inverse",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.different-percents-for-one-group-contradict"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "6.RP.A.3",
+    "6.5B",
+    "MA.6.AR.3.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "swap-reference",
+   "stage": 3,
+   "order": 16,
+   "title": "Extension: swap the reference for two unequal positive quantities (A as a percent of B vs B as a percent of A) and explain the asymmetry",
+   "new_element": "Switching which of two quantities is the 100%",
+   "cases": "Unequal positive quantities only: 40 vs 50 (80% vs 125%); prices $20 vs $25 (80% vs 125%). Students note that equal quantities give 100% both ways, so the asymmetry needs A and B to differ. No percent-change language or calculations (left to the percent-change sibling topic). No calculator. Optional; never required by core content.",
+   "prior": [
+    {
+     "skill": "Percents above 100%",
+     "topic": "subgoal:percent-above-100",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Inverse whole-percent relation",
+     "topic": "subgoal:fixed-part-inverse",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.assumes-swapped-percents-symmetric"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "MA.6.AR.3.4"
+   ],
+   "scope": "extension"
+  }
+ ]
+}

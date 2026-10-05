@@ -1,0 +1,961 @@
+{
+ "id": "secondary-t7-05-polynomial-division-long-and-synthetic",
+ "title": "Polynomial division (long and synthetic)",
+ "strand": "Algebra & Modeling",
+ "grade": "HS",
+ "grade_note": "HS Algebra 2",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Explain polynomial division as the identity dividend = divisor x quotient + remainder (P = DQ + R, D not the zero polynomial) by comparing it with whole-number division. State that a completed division has R = 0 or deg R < deg D. Write the result as P/D = Q + R/D with the restriction D(x) != 0, and explain that R = 0 means D is a factor of P. Measured on supplied decompositions: label the roles, classify candidate remainders, rewrite in Q + R/D form with the restriction, and judge factors (4 of 5 correct with explanation, provisional)."
+  },
+  {
+   "stage": 2,
+   "text": "Divide polynomials of degree at most 4 by linear divisors (monic and nonmonic) and by quadratic divisors using long division, including dividends with missing powers. Rewrite simple quotients by inspection. Use synthetic division for divisors of the form x - c and explain it as condensed long division. Choose a valid method from the divisor's form, and report Q and R with R = 0 or deg R < deg D, also as Q + R/D (at least 90% correct (Q, R) pairs on interleaved mixed sets a week apart, no calculator; times are diagnostic only; all thresholds provisional)."
+  },
+  {
+   "stage": 3,
+   "text": "Verify a division result by expanding DQ + R and checking that R = 0 or deg R < deg D, knowing that a numerical substitution can expose an error but does not prove the result. Explain why each long-division step keeps P = DQ + R true. Justify why the polynomial identity holds at inputs excluded from P/D = Q + R/D. Use division by a stated factor x - a to factor a cubic completely, including in a box-volume context. Measured by correct verdicts with the faulty coefficient located, written justifications, and complete factorizations with the remainder-0 check shown."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSA-APR.D.6",
+   "HSA-APR.A.1"
+  ],
+  "teks": [
+   "A.10C",
+   "2A.7C",
+   "2A.7D"
+  ],
+  "best": [
+   "MA.912.AR.1.5",
+   "MA.912.AR.1.6",
+   "MA.912.AR.1.7"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t7-02-polynomial-operations-and-identities",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "ld-residual-update",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t7-02-polynomial-operations-and-identities",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "pdqr-roles",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t5-27-integer-exponents-and-scientific-notation",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "ld-next-term",
+   "kind": "recommended",
+   "role": "component",
+   "level": "fluent"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "pdqr-roles",
+   "stage": 1,
+   "order": 1,
+   "title": "Read P = DQ + R and name dividend, divisor, quotient, remainder (integer analogy)",
+   "new_element": "Polynomial division as a product-plus-remainder decomposition, analogous to dividend = divisor x quotient + remainder for whole numbers",
+   "cases": "Integer warm-up 47 = 6*7 + 5. Supplied polynomial decompositions of degree 1-3 with integer coefficients |c| <= 10, including R = 0, before any computing.",
+   "prior": [
+    {
+     "skill": "Whole-number division written as dividend = divisor x quotient + remainder (not '8 R 4')",
+     "topic": "primary.numbers.long-division",
+     "level": "understood",
+     "role": "transfer"
+    },
+    {
+     "skill": "Polynomial sums and products as operations on whole expressions; equality as equivalence",
+     "topic": "secondary-t7-02-polynomial-operations-and-identities",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.remainder-misplaced",
+    "mc.quadratic-polynomial.adds-remainder-to-quotient"
+   ],
+   "standards": [
+    "HSA-APR.D.6",
+    "MA.912.AR.1.5",
+    "A.10C",
+    "2A.7C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "remainder-degree-bound",
+   "stage": 1,
+   "order": 2,
+   "title": "Explain the stopping condition: R = 0 or deg R < deg D",
+   "new_element": "The degree-based remainder bound (replacing the whole-number rule 0 <= r < divisor, which compares sizes)",
+   "cases": "Linear and quadratic divisors; negative constant remainders; a linear remainder for a quadratic divisor; deg P < deg D (Q = 0); a nonzero constant divisor. The zero polynomial is treated separately because it has no ordinary degree.",
+   "prior": [
+    {
+     "skill": "Identify terms, coefficients, leading term and degree of a polynomial",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "P, D, Q, R roles",
+     "topic": "subgoal:pdqr-roles",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.division-stops-early",
+    "mc.quadratic-polynomial.integer-remainder-criteria-for-polynomials"
+   ],
+   "standards": [
+    "HSA-APR.D.6",
+    "MA.912.AR.1.5",
+    "A.10C",
+    "2A.7C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "reverse-area-model",
+   "stage": 1,
+   "order": 3,
+   "title": "Interpret a scaffolded area (generic rectangle) diagram as a missing-factor problem, remainder 0",
+   "new_element": "Division as finding the missing factor: the quotient is the other side of the rectangle whose area is the dividend",
+   "cases": "Monic linear divisor (x + 3) with a quadratic dividend, then a cubic dividend; integer coefficients; exact division only. The diagram comes with the divisor along one side and the partial products already in the cells. Students read off the missing-factor terms and state Q. Any multiply-back comparison uses a supplied expansion. Building the diagram independently and multiplying back are left to stages 2-3, after polynomial multiplication is fluent.",
+   "prior": [
+    {
+     "skill": "Polynomial product as the area of a rectangle with polynomial side lengths (structural reading of an area diagram)",
+     "topic": "secondary-t7-02-polynomial-operations-and-identities",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "P, D, Q, R roles",
+     "topic": "subgoal:pdqr-roles",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.expressions.divides-sum-by-sum-term-by-term"
+   ],
+   "standards": [
+    "HSA-APR.D.6",
+    "A.10C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "rational-form-restriction",
+   "stage": 1,
+   "order": 4,
+   "title": "State that P/D is defined only where D(x) != 0, even when D is not the zero polynomial",
+   "new_element": "The input restriction D(x) != 0 on the rational expression P/D",
+   "cases": "Linear divisors (x - 3, x + 2, 2x - 1) with the excluded input found by inspection; a nonzero constant divisor (no exclusion); contrast between 'D is not the zero polynomial' and 'D(x) != 0 at a particular x'. Taught just before the first P/D rewrite, in the same lesson.",
+   "prior": [
+    {
+     "skill": "Division by zero is undefined",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Evaluate an algebraic expression for a given value",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "P, D, Q, R roles",
+     "topic": "subgoal:pdqr-roles",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.omits-nonzero-divisor-condition"
+   ],
+   "standards": [
+    "HSA-APR.D.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "q-plus-r-over-d",
+   "stage": 1,
+   "order": 5,
+   "title": "Rewrite a supplied division identity as P/D = Q + R/D for D(x) != 0",
+   "new_element": "The quotient-plus-rational-remainder form Q(x) + R(x)/D(x)",
+   "cases": "Supplied identities with zero, constant and linear remainders. The restriction D(x) != 0 is written for every rewrite, including exact division (P/D = Q for D(x) != 0). Compare 47/6 = 7 + 5/6. The integer 'R' notation is explicitly retired.",
+   "prior": [
+    {
+     "skill": "Fractions as division; mixed-number form 7 5/6",
+     "topic": "primary.fractions.fractions-as-division",
+     "level": "understood",
+     "role": "transfer"
+    },
+    {
+     "skill": "P, D, Q, R roles",
+     "topic": "subgoal:pdqr-roles",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Restriction D(x) != 0",
+     "topic": "subgoal:rational-form-restriction",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.adds-remainder-to-quotient",
+    "mc.quadratic-polynomial.divides-quotient-by-divisor-again",
+    "mc.mul-div.forces-whole-number-quotient"
+   ],
+   "standards": [
+    "HSA-APR.D.6",
+    "MA.912.AR.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "zero-remainder-factor",
+   "stage": 1,
+   "order": 6,
+   "title": "Interpret R = 0 as 'D is a factor of P'",
+   "new_element": "Remainder zero <-> the divisor is a factor",
+   "cases": "Exact and nonexact supplied identities, linked to factored quadratics students already know.",
+   "prior": [
+    {
+     "skill": "Factored form of a quadratic as a product of factors",
+     "topic": "secondary-t6-05-factoring-polynomials",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Degree-based remainder bound",
+     "topic": "subgoal:remainder-degree-bound",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.first-step-even-means-factor"
+   ],
+   "standards": [
+    "HSA-APR.D.6",
+    "2A.7D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "ld-layout",
+   "stage": 2,
+   "order": 7,
+   "title": "Set up the US long-division bracket layout with complete power columns",
+   "new_element": "A complete descending-power layout with zero-coefficient placeholders",
+   "cases": "Degrees 2-4; reordered terms; one or several missing powers; a missing constant; a negative leading coefficient. Zero placeholders inserted. US bracket notation, with the quotient above the dividend aligned by powers of x.",
+   "prior": [
+    {
+     "skill": "Identify degree and coefficients; reorder a polynomial in descending powers",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Bracket layout of whole-number long division",
+     "topic": "primary.numbers.long-division",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.placeholder-zero-omitted"
+   ],
+   "standards": [
+    "HSA-APR.D.6",
+    "MA.912.AR.1.5",
+    "A.10C",
+    "2A.7C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "ld-next-term",
+   "stage": 2,
+   "order": 8,
+   "title": "Choose the next quotient term by dividing leading terms",
+   "new_element": "Leading-term cancellation as the rule for choosing each quotient term",
+   "cases": "Monic linear divisors; degree-2 and degree-3 residuals; integer quotient coefficients; residual and divisor already arranged. A short entry probe on monomial division (quotient rule) comes first.",
+   "prior": [
+    {
+     "skill": "Divide monomials with the quotient rule for exponents (6x^4 / 2x = 3x^3), nonnegative result",
+     "topic": "secondary-t5-27-integer-exponents-and-scientific-notation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Complete layout",
+     "topic": "subgoal:ld-layout",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.quotient-term-wrong-divisor-part"
+   ],
+   "standards": [
+    "HSA-APR.D.6",
+    "MA.912.AR.1.5",
+    "A.10C",
+    "2A.7C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "ld-residual-update",
+   "stage": 2,
+   "order": 9,
+   "title": "Update the residual: subtract (quotient term) x (whole divisor)",
+   "new_element": "The residual update S <- S - tD",
+   "cases": "Supplied quotient terms first; monic linear divisors with positive and negative constants; all lower-degree terms kept. An entry probe on signed arithmetic and one-digit facts comes first.",
+   "prior": [
+    {
+     "skill": "Multiply a monomial by a polynomial and subtract polynomials, distributing the minus over every term",
+     "topic": "secondary-t7-02-polynomial-operations-and-identities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signed integer and simple fraction arithmetic",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "One-digit multiplication facts",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Complete layout",
+     "topic": "subgoal:ld-layout",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.integers.distribute-negative-first-term-only",
+    "mc.quadratic-polynomial.division-add-subtract-swapped"
+   ],
+   "standards": [
+    "HSA-APR.D.6",
+    "HSA-APR.A.1",
+    "MA.912.AR.1.5",
+    "A.10C",
+    "2A.7C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "ld-iterate-stop",
+   "stage": 2,
+   "order": 10,
+   "title": "Run successive long-division cycles with a monic linear divisor and stop at a valid remainder",
+   "new_element": "Repeating the divide-multiply-subtract-bring-down cycle until the residual is 0 or has lower degree than the divisor",
+   "cases": "Degree-1 dividends first (constant quotient, e.g. (2x + 7)/(x + 3), for TEKS A.10C), then degree 2-4 dividends; divisors x + a and x - a; exact and nonexact division; missing powers; zero quotient coefficients; negative remainders. The answer is given as Q and R and as Q + R/D with the restriction.",
+   "prior": [
+    {
+     "skill": "Next-term choice",
+     "topic": "subgoal:ld-next-term",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Residual update",
+     "topic": "subgoal:ld-residual-update",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Remainder-degree bound",
+     "topic": "subgoal:remainder-degree-bound",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Q + R/D form",
+     "topic": "subgoal:q-plus-r-over-d",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.division-requires-zero-remainder",
+    "mc.quadratic-polynomial.division-stops-after-first-cancellation"
+   ],
+   "standards": [
+    "HSA-APR.D.6",
+    "MA.912.AR.1.5",
+    "A.10C",
+    "2A.7C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "ld-nonmonic-linear",
+   "stage": 2,
+   "order": 11,
+   "title": "Long division by a nonmonic linear divisor ax + b",
+   "new_element": "A divisor whose leading coefficient is not 1 (fractional quotient coefficients)",
+   "cases": "Divisors such as 2x + 1 and 3x - 2. Integer quotients first, then fractional quotient coefficients and remainders. Degree 1-3 dividends; coefficients |c| <= 12. Equivalent forms of fractional coefficients are accepted (x/2 - 1/4 or (2x - 1)/4).",
+   "prior": [
+    {
+     "skill": "Monic linear long division",
+     "topic": "subgoal:ld-iterate-stop",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signed fraction arithmetic",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.quotient-ignores-divisor-leading-coefficient",
+    "mc.quadratic-polynomial.fraction-coefficients-rounded"
+   ],
+   "standards": [
+    "HSA-APR.D.6",
+    "MA.912.AR.1.5",
+    "A.10C",
+    "2A.7C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "ld-quadratic-divisor",
+   "stage": 2,
+   "order": 12,
+   "title": "Long division by a quadratic divisor with a linear or constant remainder",
+   "new_element": "A divisor of degree 2 (aligning several terms in each cycle; a polynomial remainder)",
+   "cases": "Degree-2 dividends by a quadratic divisor (constant quotient, for TEKS A.10C), then degree-3 and degree-4 dividends. Monic quadratic divisors first (x^2 + 1, x^2 - x + 2); nonmonic ones only after ld-nonmonic-linear is secure. Zero, constant and linear remainders.",
+   "prior": [
+    {
+     "skill": "Monic linear long division",
+     "topic": "subgoal:ld-iterate-stop",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Remainder-degree bound",
+     "topic": "subgoal:remainder-degree-bound",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.adds-remainder-to-quotient",
+    "mc.quadratic-polynomial.division-past-stop"
+   ],
+   "standards": [
+    "HSA-APR.D.6",
+    "MA.912.AR.1.5",
+    "A.10C",
+    "2A.7C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sd-scope",
+   "stage": 2,
+   "order": 13,
+   "title": "Recognize when ordinary synthetic division applies and identify c in x - c",
+   "new_element": "The synthetic-division parameter c for divisors of the form x - c",
+   "cases": "x - c, x + c and x (c = 0), contrasted with 2x - 3 and x^2 - 3. Adjusted or normalized synthetic algorithms are outside core scope.",
+   "prior": [
+    {
+     "skill": "Leading coefficient and degree of the divisor",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Additive inverses (x + 2 = x - (-2))",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.synthetic-for-any-divisor",
+    "mc.quadratic-polynomial.wrong-sign-zero-factor"
+   ],
+   "standards": [
+    "HSA-APR.D.6",
+    "MA.912.AR.1.5",
+    "2A.7C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sd-coefficient-row",
+   "stage": 2,
+   "order": 14,
+   "title": "Encode the dividend as a complete coefficient row",
+   "new_element": "Coefficient-only representation of the dividend",
+   "cases": "Degrees 2-4; descending order; leading coefficient other than 1; consecutive missing powers; zero constant term.",
+   "prior": [
+    {
+     "skill": "Complete layout with placeholders",
+     "topic": "subgoal:ld-layout",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.integers.minus-sign-detached-from-term",
+    "mc.quadratic-polynomial.placeholder-zero-omitted"
+   ],
+   "standards": [
+    "HSA-APR.D.6",
+    "MA.912.AR.1.5",
+    "2A.7C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sd-recurrence",
+   "stage": 2,
+   "order": 15,
+   "title": "Carry out the synthetic bring-down, multiply, add recurrence",
+   "new_element": "The synthetic bring-down / multiply / add recurrence",
+   "cases": "Supplied c and rows first; degrees 2-4; small signed integers; c positive, then negative and zero. An entry probe on signed arithmetic and one-digit facts comes first.",
+   "prior": [
+    {
+     "skill": "Identify c",
+     "topic": "subgoal:sd-scope",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Coefficient row",
+     "topic": "subgoal:sd-coefficient-row",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signed integer multiplication and addition",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "One-digit multiplication facts",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.synthetic-final-column-omitted",
+    "mc.quadratic-polynomial.synthetic-recurrence-slip",
+    "mc.quadratic-polynomial.synthetic-subtracts-product"
+   ],
+   "standards": [
+    "HSA-APR.D.6",
+    "MA.912.AR.1.5",
+    "2A.7C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sd-decode",
+   "stage": 2,
+   "order": 16,
+   "title": "Decode the synthetic output row into Q (degree n - 1) and R",
+   "new_element": "The meaning of the synthetic output row",
+   "cases": "A dividend of degree n gives a quotient of degree n - 1; zero interior quotient coefficients; zero and nonzero remainders; result also written as Q + R/(x - c).",
+   "prior": [
+    {
+     "skill": "Synthetic recurrence",
+     "topic": "subgoal:sd-recurrence",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "P, D, Q, R roles",
+     "topic": "subgoal:pdqr-roles",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.quotient-degree-wrong",
+    "mc.quadratic-polynomial.synthetic-remainder-as-quotient-coefficient"
+   ],
+   "standards": [
+    "HSA-APR.D.6",
+    "MA.912.AR.1.5",
+    "2A.7C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sd-link-long-division",
+   "stage": 2,
+   "order": 17,
+   "title": "Show that synthetic division is condensed long division by x - c",
+   "new_element": "The correspondence between synthetic entries and long-division coefficients (why the shortcut works and why it needs x - c)",
+   "cases": "One cubic divided by x - c, worked both ways side by side; each synthetic entry matched to a long-division coefficient. Synthetic division is presented as a shortcut for long division, never as the definition of the remainder or of p(c).",
+   "prior": [
+    {
+     "skill": "Monic linear long division",
+     "topic": "subgoal:ld-iterate-stop",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Synthetic decode",
+     "topic": "subgoal:sd-decode",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.synthetic-as-trick",
+    "mc.quadratic-polynomial.synthetic-unrelated-to-long-division"
+   ],
+   "standards": [
+    "HSA-APR.D.6",
+    "MA.912.AR.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "inspection-rewrite",
+   "stage": 2,
+   "order": 18,
+   "title": "Rewrite a simple quotient by inspection: build a multiple of D inside P",
+   "new_element": "Division by inspection (algebraic manipulation): rewriting P as D x (something) + leftover by adding and subtracting a constant or recognizing a known product",
+   "cases": "Degree-1 by degree-1 ((2x + 7)/(x + 3) = 2 + 1/(x + 3)); dividends that are a known product plus a constant ((x^2 + 1)/(x - 1) via x^2 - 1 + 2); exact cases from known factorizations (x^2 - 9)/(x - 3). The restriction is always stated, and the result is checked by expanding.",
+   "prior": [
+    {
+     "skill": "Q + R/D form with restriction",
+     "topic": "subgoal:q-plus-r-over-d",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Remainder-degree bound",
+     "topic": "subgoal:remainder-degree-bound",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Factor quadratics, including difference of squares",
+     "topic": "secondary-t6-05-factoring-polynomials",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Adding and subtracting the same quantity; distributive property",
+     "topic": "secondary-t5-18-expressions-expand-and-factor",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.numerator-rewrite-adds-uncompensated-constant",
+    "mc.rational-radical.cancels-terms-not-factors"
+   ],
+   "standards": [
+    "HSA-APR.D.6",
+    "MA.912.AR.1.5",
+    "A.10C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "method-select",
+   "stage": 2,
+   "order": 19,
+   "title": "Select and carry out a suitable division method from the divisor's form",
+   "new_element": "Method selection from the structure of the divisor",
+   "cases": "Mixed set: x - 5, x + 1/2, 2x - 1, x^2 - 3, x^2 + 1, plus items that are quickest by inspection; degrees <= 4. Long division is valid for every nonzero divisor; ordinary synthetic division only for x - c. All items are no calculator.",
+   "prior": [
+    {
+     "skill": "Long division by linear and quadratic divisors",
+     "topic": "subgoal:ld-quadratic-divisor",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Nonmonic linear long division",
+     "topic": "subgoal:ld-nonmonic-linear",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Synthetic division",
+     "topic": "subgoal:sd-decode",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Division by inspection",
+     "topic": "subgoal:inspection-rewrite",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.synthetic-for-any-divisor",
+    "mc.quadratic-polynomial.synthetic-required-because-shorter"
+   ],
+   "standards": [
+    "HSA-APR.D.6",
+    "MA.912.AR.1.5",
+    "2A.7C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "verify-expand",
+   "stage": 3,
+   "order": 20,
+   "title": "Verify a result by expanding DQ + R and comparing coefficients; locate the error",
+   "new_element": "Rebuilding the dividend symbolically as a check",
+   "cases": "Correct results and results with a planted sign error or a missing placeholder term, from any of the methods; linear and quadratic divisors; degree <= 4. One optional item (marked 'calculator') checks a supplied computer-algebra result for a more complicated division, as HSA-APR.D.6 allows.",
+   "prior": [
+    {
+     "skill": "Multiply a binomial or trinomial by a polynomial and collect like terms",
+     "topic": "secondary-t7-02-polynomial-operations-and-identities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "P, D, Q, R roles",
+     "topic": "subgoal:pdqr-roles",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Division by any method",
+     "topic": "subgoal:method-select",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.remainder-misplaced",
+    "mc.reasoning-language.accepts-answer-that-looks-right"
+   ],
+   "standards": [
+    "HSA-APR.D.6",
+    "HSA-APR.A.1",
+    "MA.912.AR.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "verify-remainder-bound",
+   "stage": 3,
+   "order": 21,
+   "title": "Reject true identities that are not completed divisions (check the remainder bound too)",
+   "new_element": "Completeness criterion: a valid result needs both the identity P = DQ + R and (R = 0 or deg R < deg D)",
+   "cases": "Unfinished decompositions that still satisfy P = DQ + R (e.g. Q = 0, R = P); zero remainder; deg P < deg D.",
+   "prior": [
+    {
+     "skill": "Remainder-degree bound",
+     "topic": "subgoal:remainder-degree-bound",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Expansion check",
+     "topic": "subgoal:verify-expand",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Long-division iteration (to repair)",
+     "topic": "subgoal:ld-iterate-stop",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.division-stops-early"
+   ],
+   "standards": [
+    "HSA-APR.D.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "numeric-spot-check",
+   "stage": 3,
+   "order": 22,
+   "title": "Use a substitution as a quick check, knowing it can expose an error but not prove a result",
+   "new_element": "A substitution check as evidence that is necessary but not sufficient for an identity",
+   "cases": "Checks at convenient values such as x = 0 and x = 1, with linear and quadratic divisors: a true identity, a false result caught at one value, and a false result that passes at one value but fails at another (counterexample logic taught in-topic). The relation R = P(a) is not taught here; it is HSA-APR.B.2 content (Remainder Theorem) in the Polynomial theorems topic.",
+   "prior": [
+    {
+     "skill": "Evaluate an algebraic expression for a given value",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Identity versus equation true at selected values",
+     "topic": "secondary-t7-02-polynomial-operations-and-identities",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Expansion check",
+     "topic": "subgoal:verify-expand",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "HSA-APR.D.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "update-invariant",
+   "stage": 3,
+   "order": 23,
+   "title": "Justify why each long-division update keeps P = DQ + S true and makes progress",
+   "new_element": "The invariant preserved by each division update",
+   "cases": "A worked division first, then symbols: if P = DQ + S and t is the next quotient term, then P = D(Q + t) + (S - Dt); leading-term cancellation lowers the residual's degree, so the process ends.",
+   "prior": [
+    {
+     "skill": "Next-term choice",
+     "topic": "subgoal:ld-next-term",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Residual update",
+     "topic": "subgoal:ld-residual-update",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Distributive property and adding/subtracting the same quantity",
+     "topic": "secondary-t5-18-expressions-expand-and-factor",
+     "level": "fluent",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.residual-not-compensated",
+    "mc.reasoning-language.memorized-rule-as-justification"
+   ],
+   "standards": [
+    "HSA-APR.D.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "domain-identity-contrast",
+   "stage": 3,
+   "order": 24,
+   "title": "Justify why P = DQ + R holds at excluded inputs while P/D = Q + R/D does not; correct domain errors",
+   "new_element": "The contrast between the unrestricted polynomial identity and the restricted rational-expression equality",
+   "cases": "Error analysis on rewrites that drop the restriction, especially exact divisions (R = 0); linear divisors with exclusions found by inspection; the unrestricted polynomial identity set against the restricted rational equality.",
+   "prior": [
+    {
+     "skill": "Q + R/D form with restriction",
+     "topic": "subgoal:q-plus-r-over-d",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Restriction D(x) != 0",
+     "topic": "subgoal:rational-form-restriction",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Expansion check",
+     "topic": "subgoal:verify-expand",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.rational-radical.drops-restriction-after-simplifying"
+   ],
+   "standards": [
+    "HSA-APR.D.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "apply-known-factor",
+   "stage": 3,
+   "order": 25,
+   "title": "Given a known factor x - a, divide it out and factor the quotient completely",
+   "new_element": "Using the division identity to factor a polynomial from a known factor",
+   "cases": "Cubics with a stated linear factor x - a and a factorable quadratic quotient. The factor is given as a factor, not as a zero; inferring a factor from a zero belongs to the Polynomial theorems topic (t8-13). Remainder 0 confirms the stated factor. One item is set in context: a box with volume x^3 + 6x^2 + 11x + 6 and height x + 1, find the other dimensions. Optional, not assessed here: 'find k so that x - a is a factor' (e.g. x^3 + kx - 4 by x - 2 gives R = 2k + 4, so k = -2); its owner is t8-13.",
+   "prior": [
+    {
+     "skill": "Synthetic or long division by x - a",
+     "topic": "subgoal:method-select",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Remainder 0 means factor",
+     "topic": "subgoal:zero-remainder-factor",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Factor quadratics",
+     "topic": "secondary-t6-05-factoring-polynomials",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.quotient-remainder-roles",
+    "mc.quadratic-polynomial.stops-before-complete"
+   ],
+   "standards": [
+    "HSA-APR.D.6",
+    "MA.912.AR.1.6",
+    "MA.912.AR.1.7",
+    "2A.7D"
+   ],
+   "scope": "core"
+  }
+ ]
+}

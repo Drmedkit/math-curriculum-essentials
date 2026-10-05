@@ -1,0 +1,789 @@
+{
+ "id": "primary.ratios.scale-area",
+ "title": "Scale factor and area: the area is multiplied by k^2",
+ "strand": "Ratios & Percentages",
+ "grade": "7",
+ "grade_note": "7",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Show with tiles or a grid that when both the length and the width of a rectangle are multiplied by the same whole-number scale factor k, the scaled copy is made of k x k copies of the original, and that triangles and parallelograms tile the same way. For a figure made of unit squares or blocks, show that each part becomes k x k parts, so the area of the scaled figure is k x k times the original even when whole copies do not fit. Contrast this with stretching only one dimension (area x k)."
+  },
+  {
+   "stage": 2,
+   "text": "Given a length scale factor k (whole number, fraction or decimal, enlargement or reduction), a ratio scale (2:3, 1:100) or a drawing legend (1 in : 8 ft), find the area scale factor k^2 and use it to compute the area of the scaled copy or the actual area from a scale drawing, with answers labeled in square units."
+  },
+  {
+   "stage": 3,
+   "text": "Explain, in words, a diagram or symbols, why multiplying all lengths by k multiplies the perimeter by k but the area by k^2, starting with why doubling both dimensions quadruples the area and extending to any positive k, and use this to solve real-world area, materials and cost problems."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "7.G.A.1",
+   "3.OA.B.5",
+   "3.OA.C.7",
+   "3.MD.C.7.a",
+   "3.MD.C.7.d",
+   "3.MD.D.8",
+   "4.NBT.B.5",
+   "5.NBT.B.7",
+   "5.NF.B.4.a",
+   "5.NF.B.4.b",
+   "5.NF.B.5.a",
+   "6.EE.A.1",
+   "6.G.A.1",
+   "8.EE.A.2"
+  ],
+  "teks": [
+   "8.10D",
+   "7.5C",
+   "7A.12D"
+  ],
+  "best": [
+   "MA.7.GR.1.5"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.measurement.area-rectangle-formula",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "stretch-one-dimension",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.geometry.enlarge-reduce-scale-factor",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "scale-both-dimensions",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.squares-powers",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "area-factor-whole",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.multiply-2-by-2-digits",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "area-of-copy",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.fractions.multiply-fraction-by-fraction",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "area-factor-fraction-decimal",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.decimal-multiplication-advanced",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "area-factor-fraction-decimal",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.ratios.scale-drawing-reality-calculations",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "legend-scale-to-area-scale",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.measurement.perimeter-rectangle",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "contrast-perimeter-area",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-09-algebraic-expressions",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "justify-general-k",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.numbers.square-roots-of-perfect-squares",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "recover-k-from-area-factor",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-12-area-of-polygons",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "triangle-formula-justification",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.measurement.convert-area-units",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "apply-area-factor-multistep",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "stretch-one-dimension",
+   "stage": 1,
+   "order": 1,
+   "title": "Stretch one dimension by k: the area is multiplied by k",
+   "new_element": "Multiplying one dimension by k multiplies the area by k (a multiplicative change, not an additive one)",
+   "cases": "Whole-number rectangles on grid paper (sides 1-6), k = 2 and 3. Stretch the length only, then the width only. Show the stretched rectangle as k copies of the original. No calculator.",
+   "prior": [
+    {
+     "skill": "Area of a rectangle as length x width / rows x columns",
+     "topic": "primary.measurement.area-rectangle-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "One-step multiplicative scaling ('k times as much')",
+     "topic": "primary.ratios.fill-ratio-table",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.adds-side-increase-directly-to-area"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "3.MD.C.7.a",
+    "8.10D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "scale-both-dimensions",
+   "stage": 1,
+   "order": 2,
+   "title": "Scale both dimensions by k: the rectangle copy holds k x k copies of the original",
+   "new_element": "Two simultaneous stretches by the same k (length and width) compose to an area factor of k x k",
+   "cases": "Non-square and square rectangles, whole-number k = 2, 3, 4. Students build or draw the scaled copy themselves by multiplying both the length and the width by k (the in-topic coordination of both dimensions), then tile it with copies of the original (k rows of k) and compare the areas in the same square unit. No calculator.",
+   "prior": [
+    {
+     "skill": "One-dimension stretch multiplies area by k",
+     "topic": "subgoal:stretch-one-dimension",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "A scaled copy multiplies every length by the same factor; make a scaled copy of a simple figure by a whole-number factor (untimed, reliable)",
+     "topic": "primary.geometry.enlarge-reduce-scale-factor",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Area of a rectangle as length x width",
+     "topic": "primary.measurement.area-rectangle-formula",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.additive-reasoning-for-area-growth",
+    "mc.area-perimeter.area-scales-by-length-factor"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "3.MD.C.7.a",
+    "8.10D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "uniform-scaling-check",
+   "stage": 1,
+   "order": 3,
+   "title": "Check that one common factor scales every length before squaring it",
+   "new_element": "The k x k rule needs uniform scaling: the area factor is the product of the two dimension multipliers, which equals k^2 only when both are k",
+   "cases": "Mixed examples and non-examples: only one dimension changed, both changed by the same factor, unequal multipliers (x2 and x3). Predict each area factor as the product of the two dimension multipliers and say whether the result is a scaled copy. No calculator.",
+   "prior": [
+    {
+     "skill": "One-dimension stretch",
+     "topic": "subgoal:stretch-one-dimension",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Both-dimension scaling gives k x k",
+     "topic": "subgoal:scale-both-dimensions",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.squares-factor-for-nonuniform-resize"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "8.10D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "non-rectangular-tiling",
+   "stage": 1,
+   "order": 4,
+   "title": "Triangles and parallelograms: the copy tiles into k x k whole copies",
+   "new_element": "The k x k area factor is not special to rectangles: for triangles and parallelograms scaled by a whole-number k, the copy tiles exactly into k x k whole copies of the original",
+   "cases": "Pattern-block triangle and rhombus (IM 7.1.6), a grid right triangle and a grid parallelogram, scaled by whole-number k = 2 and 3. Build or draw the copy from whole copies of the original and count them. No area formulas. Only shapes verified to tile this way are used. No calculator.",
+   "prior": [
+    {
+     "skill": "Both-dimension scaling gives k x k",
+     "topic": "subgoal:scale-both-dimensions",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Area as a count of non-overlapping covering units",
+     "topic": "primary.measurement.area-unit-squares",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.limits-k-squared-rule-to-special-figures"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "8.10D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "composite-figure-parts",
+   "stage": 1,
+   "order": 5,
+   "title": "Figures made of parts: every part gets the same area multiplier",
+   "new_element": "For a figure built from parts, each part's area is multiplied by the same k x k, so by adding the parts the whole area is multiplied by k x k, even when whole copies of the figure do not tile the copy",
+   "cases": "Rectilinear figures made of unit squares (L-shapes, T-shapes), the pattern-block trapezoid measured in triangle units, and composite pattern-block designs (IM 7.1.6 activity 2), whole-number k = 2 and 3. Each unit square or block of the original becomes a k-by-k group in the copy. Students say whether they are counting whole original figures or component units. Include one discussion case where whole copies of the figure cannot fill the copy (a circle) and the conclusion is stated only as an area relationship. No calculator.",
+   "prior": [
+    {
+     "skill": "Whole-copy tiling of triangles and parallelograms",
+     "topic": "subgoal:non-rectangular-tiling",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Both-dimension scaling gives k x k",
+     "topic": "subgoal:scale-both-dimensions",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Area is additive: the area of a figure is the sum of the areas of its non-overlapping parts",
+     "topic": "primary.measurement.area-unit-squares",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.counts-component-pieces-as-copies",
+    "mc.area-perimeter.requires-whole-copy-tiling-for-area-scaling"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "3.MD.C.7.d",
+    "8.10D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "area-factor-whole",
+   "stage": 2,
+   "order": 6,
+   "title": "Compute the area scale factor k^2 for a whole-number length factor",
+   "new_element": "A direct numerical rule: area scale factor = k^2 (read as k x k)",
+   "cases": "k = 1 to 10, including the identity case k = 1. Answer 'the area is multiplied by ___' without computing either figure's dimensions. Factors 11 and 12 are optional. No calculator.",
+   "prior": [
+    {
+     "skill": "Both-dimension scaling gives k x k",
+     "topic": "subgoal:scale-both-dimensions",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Uniform-scaling condition",
+     "topic": "subgoal:uniform-scaling-check",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate whole-number squares, reading b^2 as b x b",
+     "topic": "primary.numbers.squares-powers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Recall products of two one-digit numbers from memory, including 2 x 2 to 9 x 9 (3.OA.C.7)",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.reads-k-squared-as-making-a-square",
+    "mc.exponents-roots.power-as-base-times-exponent"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "6.EE.A.1",
+    "3.OA.C.7",
+    "8.10D",
+    "MA.7.GR.1.5",
+    "7A.12D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "area-of-copy",
+   "stage": 2,
+   "order": 7,
+   "title": "Use the area factor to find the area of the scaled copy",
+   "new_element": "Using k^2 as a multiplier of an existing area: A' = k^2 x A",
+   "cases": "Whole-number k (2-10). Original area either given (4-200 sq units) or computed from given dimensions. Answers labeled in square units (sq in, sq ft). Products with a two-digit area factor may be computed with the written algorithm. No calculator.",
+   "prior": [
+    {
+     "skill": "Area scale factor k^2",
+     "topic": "subgoal:area-factor-whole",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Area of a rectangle as length x width",
+     "topic": "primary.measurement.area-rectangle-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a multi-digit number by a one-digit number",
+     "topic": "primary.numbers.multiply-1-by-2-3-digits",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply by a two-digit number (area factors 16 to 100)",
+     "topic": "primary.numbers.multiply-2-by-2-digits",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.area-scales-by-length-factor",
+    "mc.area-perimeter.misapplies-area-factor-to-the-area",
+    "mc.area-perimeter.squares-original-area-when-scaling"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "4.NBT.B.5",
+    "8.10D",
+    "MA.7.GR.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "area-factor-fraction-decimal",
+   "stage": 2,
+   "order": 8,
+   "title": "Use fractional and decimal scale factors, including reductions (k < 1)",
+   "new_element": "The area-factor rule for non-integer factors and for k < 1, where squaring makes the factor smaller",
+   "cases": "Reductions k = 1/2, 1/3, 2/3, 3/4, 0.5. Non-integer enlargements k = 3/2, 1.5, 2.5. Give the area factor and the new area, and say whether each is a reduction or an enlargement. Exclude zero and negative factors. Decimals have one decimal place. Converting a decimal factor to a fraction (1.5 = 3/2) is an accepted alternative strategy. Equivalent answer forms are accepted (9/4, 2 1/4, 2.25). No calculator.",
+   "prior": [
+    {
+     "skill": "Area of the copy from the area factor",
+     "topic": "subgoal:area-of-copy",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply fractions by fractions, including a fraction by itself",
+     "topic": "primary.fractions.multiply-fraction-by-fraction",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply two decimals (0.5 x 0.5, 1.5 x 1.5, 2.5 x 2.5); a decimal times a whole number comes with it through decimal-multiplication-simple, an ancestor of this source",
+     "topic": "primary.numbers.decimal-multiplication-advanced",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.area-scales-by-length-factor",
+    "mc.decimals.omits-internal-fractional-digits",
+    "mc.exponents-roots.squaring-enlarges-rooting-shrinks",
+    "mc.exponents-roots.power-as-base-times-exponent"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "5.NF.B.4.a",
+    "5.NF.B.4.b",
+    "5.NF.B.5.a",
+    "5.NBT.B.7",
+    "8.10D",
+    "MA.7.GR.1.5",
+    "7A.12D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "ratio-scale-to-area-ratio",
+   "stage": 2,
+   "order": 9,
+   "title": "Turn a length ratio or drawing scale into an area ratio (a:b to a^2:b^2)",
+   "new_element": "Writing the square-factor relationship in ratio notation: a:b gives a^2:b^2",
+   "cases": "Same-unit new:original ratios 1:2, 2:3, 3:2, 2:1. Drawing scales 1:100 and 1:50 become 1:10,000 and 1:2,500. Keep the direction of the comparison explicit. No calculator.",
+   "prior": [
+    {
+     "skill": "Fractional and decimal area factors",
+     "topic": "subgoal:area-factor-fraction-decimal",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read and write an ordered ratio as a number pair",
+     "topic": "primary.ratios.write-ratio-pair",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Meaning of a drawing scale such as 1:100",
+     "topic": "primary.ratios.scale-introduction",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.power-as-base-times-exponent",
+    "mc.ratio-rate.reverses-scale-ratio-order",
+    "mc.area-perimeter.squares-only-one-term-of-area-ratio"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "8.10D",
+    "MA.7.GR.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "legend-scale-to-area-scale",
+   "stage": 2,
+   "order": 10,
+   "title": "Scale drawings with a unit legend: find actual areas from the drawing",
+   "new_element": "Reading a length legend with unlike units as a correspondence between square units (1 in : 8 ft gives 1 sq in : 64 sq ft) and using it from drawing to actual",
+   "cases": "Drawing to actual only. Floor plans with 1 in : 4 ft, 1 in : 8 ft and 1/4 in : 1 ft. Maps with 1 in : 50 mi. Metric second (1 cm : 2 m). No new unit-conversion algorithm: the legend pairs units, and no conversion between square units of one system (sq yd to sq ft) occurs here. Reverse tasks (actual area to drawing area by dividing by the area multiplier) are a non-required extension item. No calculator.",
+   "prior": [
+    {
+     "skill": "Area of the copy from the area factor",
+     "topic": "subgoal:area-of-copy",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Convert between drawing and real lengths with a unit scale, keeping units consistent",
+     "topic": "primary.ratios.scale-drawing-reality-calculations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply by a two-digit number (for example 12 x 64 or 24 x 32)",
+     "topic": "primary.numbers.multiply-2-by-2-digits",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.linear-factor-for-area",
+    "mc.measurement-units.wrong-unit-dimension"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "4.NBT.B.5",
+    "7.5C",
+    "MA.7.GR.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "recover-k-from-area-factor",
+   "stage": 2,
+   "order": 11,
+   "title": "Extension: find the length factor from a perfect-square area factor",
+   "new_element": "Reversing the rule: if the area is multiplied by a perfect square, the length factor is its square root (area x 9 gives k = 3)",
+   "cases": "Area factors 4, 9, 16, 25, 36, 49, 64, 81, 100 and simple fraction squares (1/4, 4/9). Also the reverse legend task (actual area to drawing area). Optional; never required by core sub-goals. No calculator.",
+   "prior": [
+    {
+     "skill": "Area scale factor k^2",
+     "topic": "subgoal:area-factor-whole",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Fractional area factors",
+     "topic": "subgoal:area-factor-fraction-decimal",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Square roots of perfect squares",
+     "topic": "primary.numbers.square-roots-of-perfect-squares",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.root-as-dividing-by-index"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "8.EE.A.2",
+    "8.10D"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "justify-doubling",
+   "stage": 3,
+   "order": 12,
+   "title": "Justify why doubling both dimensions quadruples the area (four-copy argument)",
+   "new_element": "Turning the 2-by-2 tiling into an explanation that holds for any rectangle",
+   "cases": "Non-square rectangles with sides 2-8 units, labeled and unlabeled. The explanation must be structural, not one numerical check. Include a non-example where only the length doubles. No calculator.",
+   "prior": [
+    {
+     "skill": "Both-dimension scaling gives k x k",
+     "topic": "subgoal:scale-both-dimensions",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Uniform-scaling condition",
+     "topic": "subgoal:uniform-scaling-check",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Area is additive over a partition",
+     "topic": "primary.measurement.area-unit-squares",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.memorized-rule-as-justification",
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "8.10D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "justify-general-k",
+   "stage": 3,
+   "order": 13,
+   "title": "Generalize the justification to any positive factor k: each dimension contributes one factor of k",
+   "new_element": "A general argument for any positive k that does not depend on whole copies: scaling the length multiplies the area by k, scaling the width multiplies it by k again, so the area is multiplied by k x k",
+   "cases": "A rectangle of any length and any width (words or a labeled diagram). Then k = 3, k = 3/2 and a reduction such as k = 1/2. Connect each factor of k to one dimension and to an area-model picture. A complete argument in words or a diagram is enough; the symbolic form (kL)(kW) = k^2(LW) is an accepted but optional route. No calculator.",
+   "prior": [
+    {
+     "skill": "Four-copy justification of doubling",
+     "topic": "subgoal:justify-doubling",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "One-dimension stretch multiplies area by k",
+     "topic": "subgoal:stretch-one-dimension",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Fractional and decimal area factors",
+     "topic": "subgoal:area-factor-fraction-decimal",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Area model of a fraction product: a rectangle with fractional side lengths has area equal to their product (5.NF.B.4.b)",
+     "topic": "primary.fractions.multiply-fraction-by-fraction",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Multiplying by one number and then by another equals multiplying by their product (associative property with numbers, 3.OA.B.5)",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.requires-whole-copy-tiling-for-area-scaling",
+    "mc.geometric-proof.proof-covers-only-drawn-case"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "5.NF.B.4.b",
+    "3.OA.B.5",
+    "8.10D",
+    "7A.12D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "triangle-formula-justification",
+   "stage": 3,
+   "order": 14,
+   "title": "Extension: justify k^2 for triangles with the area formula",
+   "new_element": "A formula-based argument for triangles: 1/2(kb)(kh) = k^2 x (1/2 bh)",
+   "cases": "Triangles with labeled base and height, k = 2, 3 and 1/2, then a general triangle. Optional; recommended after Area of polygons (secondary-t5-12). Never required by core sub-goals. No calculator.",
+   "prior": [
+    {
+     "skill": "General justification for any positive k",
+     "topic": "subgoal:justify-general-k",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Area of a triangle as 1/2 x base x height",
+     "topic": "secondary-t5-12-area-of-polygons",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.scales-only-some-sides",
+    "mc.area-perimeter.scales-formula-constant"
+   ],
+   "standards": [
+    "6.G.A.1",
+    "7.G.A.1",
+    "8.10D"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "contrast-perimeter-area",
+   "stage": 3,
+   "order": 15,
+   "title": "Decide which measures scale by k and which by k^2",
+   "new_element": "Deciding linear (x k: lengths, perimeter) or quadratic (x k^2: area) for a given measure",
+   "cases": "Mixed sets on the same scaled figure that ask for a side length, the perimeter or the area. Non-proportional word problems, such as fertilizing a square field compared with walking around it, with the needed rate assumptions stated or asked for. The non-linearity is shown with numbers in a ratio table (k = 1, 2, 3, 4 against perimeter and area factors); no proportional-relationship test is required. No calculator.",
+   "prior": [
+    {
+     "skill": "Fractional and decimal area factors",
+     "topic": "subgoal:area-factor-fraction-decimal",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Perimeter of a rectangle",
+     "topic": "primary.measurement.perimeter-rectangle",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Uniform-scaling condition",
+     "topic": "subgoal:uniform-scaling-check",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Ratio-table reasoning (scale a pair of quantities by a factor)",
+     "topic": "primary.ratios.fill-ratio-table",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.applies-area-factor-to-lengths",
+    "mc.area-perimeter.area-scales-by-length-factor"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "3.MD.D.8",
+    "8.10D",
+    "7A.12D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "apply-area-factor-multistep",
+   "stage": 3,
+   "order": 16,
+   "title": "Apply the area factor in multi-step real-world problems (materials, cost, map area)",
+   "new_element": "Chaining the area factor into a further quantity (cost or amount of material) within one problem",
+   "cases": "Carpet or sod for an enlarged room at a given $ per sq ft. Paint for a poster enlarged 3 times. Map areas in sq mi. Pizza value, 8-in vs 16-in, compared by area factor 4 against price factor (no pi needed). Items that also convert between square units (for example 1 sq yd = 9 sq ft) appear only here, as an optional item type linked to Convert area units. Reasonableness is checked with benchmark bounds, not formal rounding. Items whose focus is the model and that carry money arithmetic may be marked 'calculator'; all others 'no calculator'.",
+   "prior": [
+    {
+     "skill": "Linear vs quadratic scaling decision",
+     "topic": "subgoal:contrast-perimeter-area",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Legend scale to area scale",
+     "topic": "subgoal:legend-scale-to-area-scale",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Scale a given price or quantity by a factor (ratio table)",
+     "topic": "primary.ratios.fill-ratio-table",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Convert square units within the customary system (1 sq yd = 9 sq ft), only for the optional conversion items",
+     "topic": "primary.measurement.convert-area-units",
+     "level": "accurate",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.area-scales-by-length-factor"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "7.5C",
+    "MA.7.GR.1.5"
+   ],
+   "scope": "core"
+  }
+ ]
+}

@@ -1,0 +1,979 @@
+{
+ "id": "secondary-t8-08-vectors-2d",
+ "title": "Vectors in 2D: representation and operations",
+ "strand": "Geometry",
+ "grade": "HS",
+ "grade_note": "Precalculus (grades 11-12). CCSSM marks N-VM as (+); Texas Precalculus P.4I-K and Florida B.E.S.T. MA.912.NSO.3.1-3.3 and 3.6-3.9 require it, so it is built now. Course tag: Precalculus (Appendix A); integrated-pathway tag: Mathematics IV / fourth-year course.",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Represent a vector as a directed segment with magnitude and direction. Tell the vector apart from a point (a location) and from its length (its magnitude, a nonnegative number). Read its components <a, b> as signed horizontal and vertical moves on a grid. Explain why equal vectors can start at different points and why the zero vector has no direction. Success: at least 5 of 6 correct on each stage-1 item set, untimed."
+  },
+  {
+   "stage": 2,
+   "text": "Find a vector's components from two points and its magnitude from its components. Add and subtract vectors tip-to-tail and component-wise. Multiply a vector by positive, negative, fractional and zero scalars, drawing the result and describing its effect on magnitude and direction. Write vectors as ai + bj. Convert between magnitude-direction form (standard-position angles and navigation bearings) and component form, in both directions. Success: at least 9 of 10 correct per procedure, retained after 7-14 days."
+  },
+  {
+   "stage": 3,
+   "text": "Model displacement, velocity and force situations with vectors: decode 'from' and 'toward' directions, distinguish heading from course with ground velocity = air (or water) velocity + wind (or current) velocity, use scalar multiples such as elapsed time times a constant velocity, and find and interpret resultants with units. Explain why ||u + v|| is generally not ||u|| + ||v|| and when equality holds. Success: at least 4 of 5 applied problems correct with model, units and interpretation, including one unfamiliar setting."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSN-VM.A.1",
+   "HSN-VM.A.2",
+   "HSN-VM.A.3",
+   "HSN-VM.B.4.a",
+   "HSN-VM.B.4.b",
+   "HSN-VM.B.4.c",
+   "HSN-VM.B.5.a",
+   "HSN-VM.B.5.b"
+  ],
+  "teks": [
+   "P.4I",
+   "P.4J",
+   "P.4K"
+  ],
+  "best": [
+   "MA.912.NSO.3.1",
+   "MA.912.NSO.3.2",
+   "MA.912.NSO.3.3",
+   "MA.912.NSO.3.6",
+   "MA.912.NSO.3.7",
+   "MA.912.NSO.3.8",
+   "MA.912.NSO.3.9"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "directed-segment-vs-point",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-38-pythagorean-theorem",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "magnitude-compute",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-17-operations-with-rational-numbers",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "component-form-from-points",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "resolve-magnitude-direction",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-36-dilations-and-similarity",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "scalar-multiple-geometry",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.geometry.compass-directions-rose",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "bearing-conversion",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t5-31-systems-of-linear-equations",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "decompose-along-given-directions",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "scalar-vs-vector",
+   "stage": 1,
+   "order": 1,
+   "title": "Classify quantities as scalars (magnitude only) or vectors (magnitude and direction)",
+   "new_element": "A vector quantity has both magnitude and direction",
+   "cases": "Look-alike pairs: distance vs displacement, speed vs velocity, 55 mph vs 55 mph due north, a 12 lb push to the left; signed scalars such as -5 °F. No calculator.",
+   "prior": [
+    {
+     "skill": "Signed numbers as directed lengths on a number line; absolute value as distance",
+     "topic": "secondary-t5-07-negative-numbers-and-the-number-line",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.scalar-or-vector-classification",
+    "mc.advanced-algebra.unit-bearing-quantity-as-vector"
+   ],
+   "standards": [
+    "HSN-VM.A.1",
+    "P.4I",
+    "MA.912.NSO.3.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "directed-segment-vs-point",
+   "stage": 1,
+   "order": 2,
+   "title": "Represent a vector as a directed segment and tell it apart from a point (a location)",
+   "new_element": "A directed segment (initial point to terminal point) and its notation, distinct from a point",
+   "cases": "An arrow from an initial point P to a terminal point Q on a grid; notation v (bold) and PQ with an arrow, contrasted with the point Q; PQ vs QP; arrows starting at and away from the origin. Component notation <a, b> is NOT used yet; it is introduced with its meaning in components-as-displacements. No calculator.",
+   "prior": [
+    {
+     "skill": "Scalar vs vector quantities",
+     "topic": "subgoal:scalar-vs-vector",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read and plot signed ordered pairs in all four quadrants",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.vector-as-point"
+   ],
+   "standards": [
+    "HSN-VM.A.1",
+    "P.4I",
+    "MA.912.NSO.3.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "free-vector-equality",
+   "stage": 1,
+   "order": 3,
+   "title": "Recognize equal vectors (same magnitude and direction) wherever they are drawn; recognize opposite vectors",
+   "new_element": "Vector equality is independent of position (free vector)",
+   "cases": "Translated arrows with the same displacement; equal length but different direction; same direction but unequal length; opposite vectors. No calculator.",
+   "prior": [
+    {
+     "skill": "Directed segment and its notation",
+     "topic": "subgoal:directed-segment-vs-point",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.equal-length-means-equal-vector",
+    "mc.advanced-algebra.moving-arrow-changes-vector"
+   ],
+   "standards": [
+    "HSN-VM.A.1",
+    "MA.912.NSO.3.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "zero-vector",
+   "stage": 1,
+   "order": 4,
+   "title": "Interpret the zero vector: zero displacement, zero magnitude, no defined direction",
+   "new_element": "The zero-vector exception (magnitude 0, undefined direction)",
+   "cases": "Initial and terminal points coincide; contrast the zero vector with the origin as a point. No calculator.",
+   "prior": [
+    {
+     "skill": "Free-vector equality",
+     "topic": "subgoal:free-vector-equality",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.zero-has-a-direction",
+    "mc.advanced-algebra.zero-vector-fixed-at-origin"
+   ],
+   "standards": [
+    "HSN-VM.A.1",
+    "MA.912.NSO.3.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "components-as-displacements",
+   "stage": 1,
+   "order": 5,
+   "title": "Interpret components <a, b> as signed horizontal and vertical displacements (directed grid moves)",
+   "new_element": "Component representation: <a, b> = signed horizontal and vertical displacement (unsigned grid distance extended with a direction sign)",
+   "cases": "Read an arrow on a grid as 'a units right (+) or left (-), b units up (+) or down (-)' by counting directed moves, then write <a, b>; integer components from -10 to 10 including zero components; the same <a, b> drawn from different starting points; axis-aligned vectors; contrast with the unsigned horizontal and vertical distances of 6.NS.C.8, which drop the direction. No subtraction rule yet. No calculator.",
+   "prior": [
+    {
+     "skill": "Free-vector equality",
+     "topic": "subgoal:free-vector-equality",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read and plot signed ordered pairs in four quadrants",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Horizontal and vertical (unsigned) distances between points via absolute value, as the idea being extended to signed displacement",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Signed numbers as directed lengths",
+     "topic": "secondary-t5-07-negative-numbers-and-the-number-line",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.vector-as-point",
+    "mc.advanced-algebra.components-unsigned"
+   ],
+   "standards": [
+    "HSN-VM.A.2",
+    "MA.912.NSO.3.1",
+    "MA.912.NSO.3.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "magnitude-concept",
+   "stage": 1,
+   "order": 6,
+   "title": "Interpret the magnitude ||v|| as the nonnegative length of the arrow, a scalar distinct from the vector",
+   "new_element": "Magnitude as a nonnegative scalar attached to a vector (concept, not yet the formula)",
+   "cases": "Axis-aligned vectors whose length is read by counting; arrows with the same magnitude in different directions; magnitudes given in diagrams; the zero vector (magnitude 0); a diagonal arrow noted as 'longer than either leg, shorter than their sum' without calculating it. No calculator.",
+   "prior": [
+    {
+     "skill": "Components as signed displacements",
+     "topic": "subgoal:components-as-displacements",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Zero vector",
+     "topic": "subgoal:zero-vector",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Absolute value as a nonnegative distance",
+     "topic": "secondary-t5-07-negative-numbers-and-the-number-line",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.magnitude-can-be-negative",
+    "mc.advanced-algebra.vector-same-as-magnitude"
+   ],
+   "standards": [
+    "HSN-VM.A.1",
+    "P.4I",
+    "MA.912.NSO.3.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "component-form-from-points",
+   "stage": 2,
+   "order": 7,
+   "title": "Find component form from initial and terminal points (terminal minus initial)",
+   "new_element": "The terminal-minus-initial rule for components",
+   "cases": "Initial point at the origin; elsewhere; negative coordinates in all quadrants; PQ vs QP; coincident points; later halves and decimals. No calculator.",
+   "prior": [
+    {
+     "skill": "Components as signed displacements",
+     "topic": "subgoal:components-as-displacements",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Signed rational subtraction (subtracting a negative)",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.difference-direction-reversed",
+    "mc.advanced-algebra.components-unsigned"
+   ],
+   "standards": [
+    "HSN-VM.A.2",
+    "MA.912.NSO.3.1",
+    "MA.912.NSO.3.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "magnitude-compute",
+   "stage": 2,
+   "order": 8,
+   "title": "Compute the magnitude ||<a, b>|| = sqrt(a^2 + b^2)",
+   "new_element": "The magnitude formula from components",
+   "cases": "Pythagorean triples (3-4-5, 5-12-13), no calculator; non-square results left as exact radicals or rounded as the item states (calculator item); negative components; axis vectors; zero vector. Equivalent exact and decimal forms accepted unless the item names a form.",
+   "prior": [
+    {
+     "skill": "Magnitude as a nonnegative scalar",
+     "topic": "subgoal:magnitude-concept",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Components as signed displacements",
+     "topic": "subgoal:components-as-displacements",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Distance in the coordinate plane with the Pythagorean theorem (8.G.B.8)",
+     "topic": "secondary-t5-38-pythagorean-theorem",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Square roots of non-perfect squares (exact or approximated)",
+     "topic": "secondary-t5-28-square-roots-and-cube-roots",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.right-triangles-trig.adds-lengths-not-squares",
+    "mc.advanced-algebra.magnitude-can-be-negative"
+   ],
+   "standards": [
+    "HSN-VM.A.1",
+    "HSN-VM.B.4.b",
+    "MA.912.NSO.3.1",
+    "MA.912.NSO.3.7"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "graphical-addition",
+   "stage": 2,
+   "order": 9,
+   "title": "Add vectors graphically: tip-to-tail and the parallelogram rule",
+   "new_element": "Geometric vector addition (end-to-end / parallelogram)",
+   "cases": "Two non-parallel arrows on a grid; same direction; opposite directions; perpendicular; a chain of three vectors. No calculator.",
+   "prior": [
+    {
+     "skill": "Free-vector equality (moving an arrow without changing it)",
+     "topic": "subgoal:free-vector-equality",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Plot signed coordinates",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.vector-sum-tip-to-tip",
+    "mc.advanced-algebra.rotates-vector-during-tip-to-tail-translation"
+   ],
+   "standards": [
+    "HSN-VM.B.4.a",
+    "P.4J",
+    "MA.912.NSO.3.8"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "component-addition",
+   "stage": 2,
+   "order": 10,
+   "title": "Add vectors component-wise and connect the result to the tip-to-tail picture",
+   "new_element": "Component-wise addition rule",
+   "cases": "Integer components; fraction or decimal components; three vectors; a sum equal to the zero vector; mixed signs. No calculator.",
+   "prior": [
+    {
+     "skill": "Graphical addition",
+     "topic": "subgoal:graphical-addition",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Components as signed displacements",
+     "topic": "subgoal:components-as-displacements",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Signed rational addition",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.adds-magnitudes-of-sum",
+    "mc.advanced-algebra.vector-add-crossed-components"
+   ],
+   "standards": [
+    "HSN-VM.B.4.a",
+    "P.4J",
+    "P.4K",
+    "MA.912.NSO.3.8"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "opposite-and-subtraction",
+   "stage": 2,
+   "order": 11,
+   "title": "Subtract vectors as adding the opposite, v - w = v + (-w), graphically and component-wise",
+   "new_element": "Additive inverse of a vector (subtraction as adding the opposite)",
+   "cases": "Tail-to-tail drawing where v - w runs from the tip of w to the tip of v; component subtraction with negatives; u - u = 0; reversed order. No calculator.",
+   "prior": [
+    {
+     "skill": "Component-wise addition",
+     "topic": "subgoal:component-addition",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Graphical addition",
+     "topic": "subgoal:graphical-addition",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Subtraction as adding the opposite (7.NS.A.1.c)",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.difference-direction-reversed",
+    "mc.properties.subtraction-division-commutative"
+   ],
+   "standards": [
+    "HSN-VM.B.4.c",
+    "MA.912.NSO.3.8"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "scalar-multiple-components",
+   "stage": 2,
+   "order": 12,
+   "title": "Multiply a vector by a scalar component-wise: c<a, b> = <ca, cb>",
+   "new_element": "Component-wise scalar multiplication rule",
+   "cases": "Scalars 0, 1, -1, integers -3 to 3, simple fractions; components within ±10, then rational. No calculator.",
+   "prior": [
+    {
+     "skill": "Components as signed displacements",
+     "topic": "subgoal:components-as-displacements",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Signed rational multiplication (built on automatic one-digit facts)",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.adds-scalar-instead-of-multiplying",
+    "mc.advanced-algebra.operation-on-some-entries-only"
+   ],
+   "standards": [
+    "HSN-VM.B.5.a",
+    "P.4J",
+    "MA.912.NSO.3.6"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "scalar-multiple-geometry",
+   "stage": 2,
+   "order": 13,
+   "title": "Draw scalar multiples of a given arrow and explain the effect: stretch, shrink, reverse, and ||cv|| = |c| ||v||",
+   "new_element": "Geometric effect of a scalar multiple on magnitude and direction (graphical representation, N-VM.B.5.a/b)",
+   "cases": "Drawing from a supplied arrow (no components given): c > 1; a fractional shrink 0 < c < 1; c = -1; c < 0 with |c| ≠ 1; c = 0; the zero vector as input. Then the same cases with components; the direction of cv is the direction of v for c > 0 and the opposite direction (angle + 180°) for c < 0. No calculator.",
+   "prior": [
+    {
+     "skill": "Component-wise scalar multiplication",
+     "topic": "subgoal:scalar-multiple-components",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Magnitude formula",
+     "topic": "subgoal:magnitude-compute",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Zero vector",
+     "topic": "subgoal:zero-vector",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Multiplication as scaling; the sign of a factor vs its absolute value",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.scaling-rotates-vector",
+    "mc.advanced-algebra.magnitude-can-be-negative",
+    "mc.mul-div.multiplication-makes-bigger"
+   ],
+   "standards": [
+    "HSN-VM.B.5.a",
+    "HSN-VM.B.5.b",
+    "P.4J",
+    "MA.912.NSO.3.6",
+    "MA.912.NSO.3.7"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "axis-resolution-unit-vectors",
+   "stage": 2,
+   "order": 14,
+   "title": "Resolve a vector into horizontal and vertical component vectors and write it as ai + bj; evaluate combinations like 2u - 3v",
+   "new_element": "Standard unit vectors i, j (axis decomposition as a sum)",
+   "cases": "<a, b> = <a, 0> + <0, b>; converting between <a, b> and ai + bj (linear form); axis-aligned and zero vectors; two-scalar combinations. This Cartesian resolution is the core meaning of 'decompose' in this topic. No calculator.",
+   "prior": [
+    {
+     "skill": "Vector subtraction",
+     "topic": "subgoal:opposite-and-subtraction",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Component-wise scalar multiplication",
+     "topic": "subgoal:scalar-multiple-components",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.basis-symbols-as-scalars-or-point-labels",
+    "mc.advanced-algebra.components-unsigned"
+   ],
+   "standards": [
+    "HSN-VM.B.4.a",
+    "P.4K",
+    "MA.912.NSO.3.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "resolve-magnitude-direction",
+   "stage": 2,
+   "order": 15,
+   "title": "Resolve a vector given by magnitude and standard-position direction angle into components <||v|| cos θ, ||v|| sin θ>",
+   "new_element": "Magnitude-direction (trigonometric) form to component form",
+   "cases": "Standard-position angles only (counterclockwise from the positive x-axis, 0° ≤ θ < 360°): θ in Q1; θ in Q2-Q4 (signs); axis angles 0°, 90°, 180°, 270°; exact special angles 30°/45°/60° and their quadrant relatives (no calculator); general angles (calculator). Writing the result as ||v||(cos θ i + sin θ j). Bearings are handled later in bearing-conversion.",
+   "prior": [
+    {
+     "skill": "i, j form and axis resolution",
+     "topic": "subgoal:axis-resolution-unit-vectors",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Magnitude as a nonnegative scalar",
+     "topic": "subgoal:magnitude-concept",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Legs from hypotenuse and angle with sine and cosine (embedded step; guaranteed as an ancestor through unit-circle trigonometry, fluency checked here)",
+     "topic": "secondary-t6-23-right-triangle-trigonometry",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signs of sine and cosine by quadrant for angles in standard position",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Signed rational multiplication",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.components-unsigned",
+    "mc.trig-functions.swaps-sine-cosine-coordinates"
+   ],
+   "standards": [
+    "HSN-VM.B.4.b",
+    "P.4I",
+    "MA.912.NSO.3.2",
+    "MA.912.NSO.3.9"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "direction-angle",
+   "stage": 2,
+   "order": 16,
+   "title": "Find the direction angle (0° ≤ θ < 360°) of a nonzero vector from its components: acute reference angle α = arctan(|b/a|), then placement by quadrant",
+   "new_element": "Recovering direction from signed components with the reference angle and a quadrant check",
+   "cases": "For a ≠ 0 and b ≠ 0, find α = arctan(|b/a|) (acute), then θ = α (Q1), 180° - α (Q2), 180° + α (Q3), 360° - α (Q4), with a sketch to fix the quadrant. Axis directions are handled separately, without the tangent: <a, 0> gives 0° (a > 0) or 180° (a < 0); <0, b> gives 90° (b > 0) or 270° (b < 0), where b/a is undefined. The zero vector is rejected (no direction). Exact special-angle cases such as <-1, √3> → 120° (no calculator) and general cases (calculator). Direction of a scalar multiple cv found from the direction of v (same for c > 0, +180° mod 360° for c < 0).",
+   "prior": [
+    {
+     "skill": "Magnitude-direction to components",
+     "topic": "subgoal:resolve-magnitude-direction",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Zero vector has no direction",
+     "topic": "subgoal:zero-vector",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Find an acute angle from a positive ratio with inverse tangent (solving right triangles; ancestor through unit-circle trigonometry)",
+     "topic": "secondary-t6-23-right-triangle-trigonometry",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Standard-position angles 0°-360° and reference angles",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.wrong-reference-angle-formula",
+    "mc.trig-functions.arctan-without-quadrant-correction"
+   ],
+   "standards": [
+    "HSN-VM.B.4.b",
+    "P.4I",
+    "MA.912.NSO.3.1",
+    "MA.912.NSO.3.2",
+    "MA.912.NSO.3.7",
+    "MA.912.NSO.3.9"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "bearing-conversion",
+   "stage": 2,
+   "order": 17,
+   "title": "Convert between navigation bearings and standard-position angles",
+   "new_element": "Bearing conventions and their conversion to and from standard-position angles",
+   "cases": "Cardinal directions N, E, S, W reviewed on the first items; quadrant bearings (N 30° E, S 40° W) and three-digit bearings measured clockwise from north (090°, 300°) converted to standard-position angles; the reverse conversion for reporting a direction as a bearing; answers outside 0°-360° adjusted. No calculator.",
+   "prior": [
+    {
+     "skill": "Direction angle from components",
+     "topic": "subgoal:direction-angle",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Standard-position angles 0°-360°",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Cardinal compass directions N, E, S, W (reviewed inside this sub-goal; non-blocking recommendation)",
+     "topic": "primary.geometry.compass-directions-rose",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.angles.bearing-wrong-reference",
+    "mc.angles.quadrant-bearing-from-east-west"
+   ],
+   "standards": [
+    "HSN-VM.A.3",
+    "P.4I",
+    "MA.912.NSO.3.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "magnitude-not-additive",
+   "stage": 3,
+   "order": 18,
+   "title": "Explain why ||u + v|| is generally not ||u|| + ||v||, and when equality holds",
+   "new_element": "Magnitude is not additive (triangle-inequality reasoning)",
+   "cases": "Same direction (equality for nonzero vectors); either vector the zero vector (equality); opposite directions; perpendicular; general angle; ||u|| = 3, ||v|| = 4 with sums between 1 and 7. The bounds | ||u|| - ||v|| | ≤ ||u + v|| ≤ ||u|| + ||v|| are then used as a reasonableness check on resultants. No calculator.",
+   "prior": [
+    {
+     "skill": "Graphical addition",
+     "topic": "subgoal:graphical-addition",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Component-wise addition",
+     "topic": "subgoal:component-addition",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Magnitude formula",
+     "topic": "subgoal:magnitude-compute",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.adds-magnitudes-of-sum",
+    "mc.advanced-algebra.magnitude-addition-requires-identical-vectors"
+   ],
+   "standards": [
+    "HSN-VM.B.4.a",
+    "MA.912.NSO.3.9"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "navigation-conventions",
+   "stage": 3,
+   "order": 19,
+   "title": "Translate 'from' and 'toward' direction language into vectors (wind and current)",
+   "new_element": "The 'from' vs 'toward' direction convention for navigation vectors",
+   "cases": "Wind blowing from a bearing (the vector points the opposite way, bearing + 180°); current flowing toward a bearing; cardinal and intercardinal wording ('a northeast wind' blows from the northeast); writing each as a bearing, a standard-position angle and components. Heading vs course is NOT introduced here; it is the next sub-goal. Calculator for non-special angles.",
+   "prior": [
+    {
+     "skill": "Bearing conversion",
+     "topic": "subgoal:bearing-conversion",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Opposite vectors",
+     "topic": "subgoal:opposite-and-subtraction",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Magnitude-direction to components",
+     "topic": "subgoal:resolve-magnitude-direction",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.wind-from-direction"
+   ],
+   "standards": [
+    "HSN-VM.A.3",
+    "P.4I",
+    "MA.912.NSO.3.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "heading-course-relative-velocity",
+   "stage": 3,
+   "order": 20,
+   "title": "Distinguish heading from course: ground velocity = air (or water) velocity + wind (or current) velocity",
+   "new_element": "Velocity relative to different reference frames: v_ground = v_air + v_wind (heading = direction of v_air, course or track = direction of v_ground)",
+   "cases": "A plane: airspeed and heading give v_air, the wind gives v_wind, and their sum is v_ground (ground speed and course); a boat: speed and heading through the water give v_water, the current gives v_current, and the sum is the actual track; labelling which given direction belongs to which vector; a no-wind case where heading and course coincide; a tailwind and a headwind (same line). Only the forward problem (given heading, find course); finding the heading needed for a desired course is not required. Calculator for non-special angles.",
+   "prior": [
+    {
+     "skill": "'From' vs 'toward' directions",
+     "topic": "subgoal:navigation-conventions",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Component-wise addition",
+     "topic": "subgoal:component-addition",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Graphical addition",
+     "topic": "subgoal:graphical-addition",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Speed vs velocity (scalar vs vector)",
+     "topic": "subgoal:scalar-vs-vector",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.wind-vector-subtracted",
+    "mc.advanced-algebra.air-and-ground-velocity-same"
+   ],
+   "standards": [
+    "HSN-VM.A.3",
+    "HSN-VM.B.4.a",
+    "P.4I",
+    "P.4K",
+    "MA.912.NSO.3.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "resultant-in-context",
+   "stage": 3,
+   "order": 21,
+   "title": "Model a context with vectors, including scalar multiples, and find and interpret the resultant (decompose, scale, add, recombine)",
+   "new_element": "Choosing and interpreting a vector model in a context",
+   "cases": "Two successive displacements (ft, mi, km); displacement as elapsed time times a constant velocity vector (d = t·v); successive legs combined as t1·v1 + t2·v2; repeated or scaled forces (n equal forces, a force doubled or halved, a force reversed); two forces (lb, with the pound defined as a unit of force, or N); a plane's heading plus wind (ground speed and course); a boat crossing a current; three or more vectors. Each scalar, vector, resultant and unit is interpreted in words; units are checked in-topic and chosen to fit each context; new physical units are introduced separately from the vector procedure; the triangle-inequality bounds are used as a reasonableness check. Calculator items.",
+   "prior": [
+    {
+     "skill": "Component-wise addition",
+     "topic": "subgoal:component-addition",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Component-wise scalar multiplication",
+     "topic": "subgoal:scalar-multiple-components",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Geometric effect of a scalar multiple (incl. negative scalars)",
+     "topic": "subgoal:scalar-multiple-geometry",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Magnitude-direction to components",
+     "topic": "subgoal:resolve-magnitude-direction",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Direction angle from components",
+     "topic": "subgoal:direction-angle",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Magnitude formula",
+     "topic": "subgoal:magnitude-compute",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Bearing conversion",
+     "topic": "subgoal:bearing-conversion",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "'From' vs 'toward' directions",
+     "topic": "subgoal:navigation-conventions",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Heading vs course; v_ground = v_air + v_wind",
+     "topic": "subgoal:heading-course-relative-velocity",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Magnitude is not additive (bounds as reasonableness check)",
+     "topic": "subgoal:magnitude-not-additive",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.adds-magnitudes-of-sum",
+    "mc.advanced-algebra.averages-angles-for-resultant",
+    "mc.advanced-algebra.speed-times-time-loses-direction",
+    "mc.advanced-algebra.air-and-ground-velocity-same"
+   ],
+   "standards": [
+    "HSN-VM.A.3",
+    "HSN-VM.B.4.b",
+    "HSN-VM.B.5.a",
+    "P.4I",
+    "P.4K",
+    "MA.912.NSO.3.3",
+    "MA.912.NSO.3.9"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "decompose-along-given-directions",
+   "stage": 3,
+   "order": 22,
+   "title": "Optional extension: decompose a vector along two given non-parallel directions, w = s·u + t·v",
+   "new_element": "Linear combination along arbitrary non-parallel directions (solved as a 2x2 system)",
+   "cases": "w = <7, 4> along u = <1, 1> and v = <1, -1>; directions given as vectors or as angles; a force split along a ramp and perpendicular to it (perpendicular directions, compared with the trig method); parallel u and v (no unique decomposition, or none); interpreting s and t in context. Calculator allowed for non-integer systems.",
+   "prior": [
+    {
+     "skill": "Axis resolution and i, j form (the special case u = i, v = j)",
+     "topic": "subgoal:axis-resolution-unit-vectors",
+     "level": "fluent",
+     "role": "foundation"
+    },
+    {
+     "skill": "Component-wise scalar multiplication",
+     "topic": "subgoal:scalar-multiple-components",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solve a 2x2 linear system",
+     "topic": "secondary-t5-31-systems-of-linear-equations",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.any-two-directions-decompose",
+    "mc.advanced-algebra.decomposition-coefficients-as-components"
+   ],
+   "standards": [
+    "HSN-VM.B.4.a",
+    "HSN-VM.B.5.a"
+   ],
+   "scope": "extension"
+  }
+ ]
+}

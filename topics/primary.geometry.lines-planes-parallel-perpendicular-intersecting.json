@@ -1,0 +1,615 @@
+{
+ "id": "primary.geometry.lines-planes-parallel-perpendicular-intersecting",
+ "title": "Parallel, perpendicular, and intersecting lines in a plane",
+ "strand": "Geometry",
+ "grade": "4",
+ "grade_note": "4 (CCSSM 4.G.A.1 line/segment and parallel/perpendicular part, 4.G.A.2 property part including angles of a specified size; TEKS 4.6A, 4.6D). Florida B.E.S.T. introduces the same content in Grade 3 (MA.3.GR.1.1); recorded as a state grade tag, grade label stays at the CCSSM grade.",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "For two distinct lines in the same plane, explain and show with drawings what parallel, intersecting and perpendicular lines are: parallel lines never meet, even when extended; intersecting lines share one point; perpendicular lines are intersecting lines that form right angles. Explain why every perpendicular pair is also an intersecting pair, with a counterexample showing that not every intersecting pair is perpendicular (at least 4 of 5 explanation items correct; cutoff provisional)."
+  },
+  {
+   "stage": 2,
+   "text": "Classify specified pairs of distinct coplanar lines as parallel, perpendicular, or intersecting but not perpendicular (or give every true label), including lines shown by separated segments and labeled sides of 2D figures, reading and writing the marks and symbols for parallel and perpendicular. Draw a line perpendicular to a given line through a point on it or off it, and a line parallel to a given line through a point on grid paper. Find all parallel and perpendicular side pairs in labeled polygons. Sort whole 2D figures by whether they have parallel sides, perpendicular sides, or an angle of a given kind or size (right, acute, obtuse, or a labeled whole-degree measure), alone or crossed in a two-circle Venn diagram."
+  },
+  {
+   "stage": 3,
+   "text": "Decide whether lines or sides are parallel or perpendicular when the whole figure is turned to any position, and justify or refute a claim with evidence that does not depend on position: stated parallel or right-angle marks, a square-corner check, extending lines to show that they meet, or matching grid steps (measured distances count only as approximate evidence). Apply this in a simple turned diagram such as a street map or floor plan, answering and justifying at least 4 of 5 contextual cases (cutoff provisional)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "4.G.A.1",
+   "4.G.A.2"
+  ],
+  "teks": [
+   "4.6A",
+   "4.6D"
+  ],
+  "best": [
+   "MA.3.GR.1.1"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.geometry.angle-types",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "perpendicular-right-angle",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.geometry.angle-types",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "sort-figures-by-property",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.geometry.2d-shape-properties-sides-angles",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "line-vs-segment",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.numbers.number-sense-to-10",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "draw-parallel-grid",
+   "kind": "recommended",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.geometry.recognize-2d-shapes-basic",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "rotation-invariance",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "line-vs-segment",
+   "stage": 1,
+   "order": 1,
+   "title": "A line goes on forever; a drawn segment or polygon side lies on a line",
+   "new_element": "The convention that a line extends without end in both directions, and that a finite stroke represents part of a line",
+   "cases": "Line with arrowheads vs segment with endpoints; a side of a square treated as part of a line; short vs long strokes of the same line. Rays are not taught or assessed here: they belong to the angle and ray drawing part of 4.G.A.1 owned by the angle topic.",
+   "prior": [
+    {
+     "skill": "Sides of 2D shapes as straight segments",
+     "topic": "primary.geometry.2d-shape-properties-sides-angles",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.line-ends-where-drawing-ends"
+   ],
+   "standards": [
+    "4.G.A.1",
+    "4.6A",
+    "MA.3.GR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "intersect",
+   "stage": 1,
+   "order": 2,
+   "title": "Intersecting lines share a point",
+   "new_element": "Intersection as a shared point (point of intersection)",
+   "cases": "All items show lines drawn with arrowheads, and every question is about the lines, not the strokes: X-shaped crossing; T- and L-shaped meetings; slanted lines; a crossing near the edge of the page; two lines that run side by side in the same direction (no shared point). Pairs of separated segments are left to supporting-lines.",
+   "prior": [
+    {
+     "skill": "Line vs segment convention",
+     "topic": "subgoal:line-vs-segment",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.prototype-only-recognition"
+   ],
+   "standards": [
+    "4.G.A.1",
+    "MA.3.GR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "parallel-coplanar",
+   "stage": 1,
+   "order": 3,
+   "title": "Parallel lines: two distinct lines in one plane that never meet, staying the same distance apart",
+   "new_element": "Parallel as never meeting even when extended",
+   "cases": "Horizontal, vertical and slanted pairs; unequal drawn lengths; close vs far apart; offset segments; idealized rail tracks and notebook lines. The 'same distance apart' is the distance measured straight across, square to the lines, not along any slanted connector. Coincident lines and skew lines are excluded.",
+   "prior": [
+    {
+     "skill": "Line vs segment convention",
+     "topic": "subgoal:line-vs-segment",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Intersection as a shared point",
+     "topic": "subgoal:intersect",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.non-touching-segments-are-parallel",
+    "mc.shapes.parallel-means-equal-length",
+    "mc.shapes.line-relations-require-axis-alignment"
+   ],
+   "standards": [
+    "4.G.A.1",
+    "4.6A",
+    "MA.3.GR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "perpendicular-right-angle",
+   "stage": 1,
+   "order": 4,
+   "title": "Perpendicular lines meet at a right angle, checked with a square corner in any tilt",
+   "new_element": "Perpendicular as intersecting at a right angle",
+   "cases": "Upright + shape; T and L shapes; perpendicular pairs with neither line vertical; near-perpendicular distractors (80 and 100 degrees) that need a tool check; the right-angle box mark, introduced here together with the relation.",
+   "prior": [
+    {
+     "skill": "Intersection as a shared point",
+     "topic": "subgoal:intersect",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize a right angle (square corner) in any orientation and check it with an index-card corner (repointed L2)",
+     "topic": "primary.geometry.angle-types",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.every-crossing-is-perpendicular",
+    "mc.shapes.parallel-perpendicular-tied-to-horizontal-vertical"
+   ],
+   "standards": [
+    "4.G.A.1",
+    "4.6A",
+    "MA.3.GR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "perpendicular-subset-of-intersecting",
+   "stage": 1,
+   "order": 5,
+   "title": "Perpendicular lines are also intersecting lines (category inclusion)",
+   "new_element": "Inclusion: perpendicular is a special case of intersecting",
+   "cases": "A Venn diagram with circles 'intersecting' and 'perpendicular'; selecting every true label for a pair; the exclusive sort 'parallel / perpendicular / intersecting but not perpendicular'; producing a counterexample (intersecting but not perpendicular), taught in-topic.",
+   "prior": [
+    {
+     "skill": "Intersection",
+     "topic": "subgoal:intersect",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Perpendicularity",
+     "topic": "subgoal:perpendicular-right-angle",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.special-case-excluded-from-class"
+   ],
+   "standards": [
+    "4.G.A.1",
+    "MA.3.GR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "notation-marks",
+   "stage": 2,
+   "order": 6,
+   "title": "Read and write US notation and diagram marks for parallel and perpendicular",
+   "new_element": "The symbols ∥ and ⊥ and the conventional diagram marks",
+   "cases": "AB ∥ CD and AB ⊥ CD in text; the right-angle box mark; matching arrowhead marks on parallel lines; a figure drawn slightly off whose marks contradict its appearance (the marks decide). Taught before integrated classification, so later marked items use only marks students have learned.",
+   "prior": [
+    {
+     "skill": "Parallel lines",
+     "topic": "subgoal:parallel-coplanar",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Perpendicular lines and the right-angle box",
+     "topic": "subgoal:perpendicular-right-angle",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.right-angle-box-read-as-separate-square",
+    "mc.angles.trusts-diagram-appearance"
+   ],
+   "standards": [
+    "4.G.A.1",
+    "4.6A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "classify-line-pairs",
+   "stage": 2,
+   "order": 7,
+   "title": "Classify a pair of distinct coplanar lines with one consistent decision procedure",
+   "new_element": "An integrated decision procedure: do they meet? If so, is the angle right?",
+   "cases": "Mixed parallel, perpendicular, and intersecting-but-not-perpendicular pairs in varied orientations, including tilted perpendicular pairs. Each pair is either clearly drawn or carries the marks taught in notation-marks.",
+   "prior": [
+    {
+     "skill": "Parallel lines",
+     "topic": "subgoal:parallel-coplanar",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Perpendicular lines",
+     "topic": "subgoal:perpendicular-right-angle",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Category inclusion",
+     "topic": "subgoal:perpendicular-subset-of-intersecting",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Read diagram marks",
+     "topic": "subgoal:notation-marks",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.judges-parallel-perpendicular-by-eye"
+   ],
+   "standards": [
+    "4.G.A.1",
+    "4.6A",
+    "MA.3.GR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "supporting-lines",
+   "stage": 2,
+   "order": 8,
+   "title": "Judge the lines that non-touching segments lie on: parallel, or meeting when extended",
+   "new_element": "Reasoning about the supporting line beyond the finite drawing",
+   "cases": "Segments that clearly converge; segments that converge only slightly (extend with a straightedge or use a supplied extended view); marked parallel segments. Every item asks two labeled questions: 'Do the segments meet?' and 'Do the lines they lie on meet?' Segments on the same line are excluded, because they give one line, not a pair of distinct lines.",
+   "prior": [
+    {
+     "skill": "Line vs segment convention",
+     "topic": "subgoal:line-vs-segment",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Classify line pairs",
+     "topic": "subgoal:classify-line-pairs",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.non-touching-segments-are-parallel"
+   ],
+   "standards": [
+    "4.G.A.1",
+    "4.6A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "draw-perpendicular-on-line",
+   "stage": 2,
+   "order": 9,
+   "title": "Draw a line perpendicular to a given line through a point on that line",
+   "new_element": "A drawing procedure: set a square corner on the given line at the point and draw along its other edge",
+   "cases": "Given line horizontal, vertical and slanted; the point marked on the line; index-card or set-square corner plus a straightedge or card edge. Holding the straightedge steady and drawing along it is practiced here. It is a drawing skill, not length measurement.",
+   "prior": [
+    {
+     "skill": "Perpendicular check with a square corner",
+     "topic": "subgoal:perpendicular-right-angle",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Line vs segment convention",
+     "topic": "subgoal:line-vs-segment",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.parallel-perpendicular-tied-to-horizontal-vertical"
+   ],
+   "standards": [
+    "4.G.A.1",
+    "MA.3.GR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "draw-perpendicular-off-line",
+   "stage": 2,
+   "order": 10,
+   "title": "Draw a line perpendicular to a given line through a point not on it",
+   "new_element": "Sliding the square corner along the given line until its other edge reaches an off-line point",
+   "cases": "Points above, below and beside horizontal, vertical and slanted lines. The square corner keeps one edge on the given line and slides along it until the other edge passes through the point.",
+   "prior": [
+    {
+     "skill": "Draw a perpendicular through a point on the line",
+     "topic": "subgoal:draw-perpendicular-on-line",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.parallel-perpendicular-tied-to-horizontal-vertical",
+    "mc.shapes.judges-parallel-perpendicular-by-eye"
+   ],
+   "standards": [
+    "4.G.A.1",
+    "MA.3.GR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "draw-parallel-grid",
+   "stage": 2,
+   "order": 11,
+   "title": "Draw a line parallel to a given line through a given point on grid paper",
+   "new_element": "Copying the given line's grid step (over and up) from the new point",
+   "cases": "Given line along a grid line; on grid diagonals (1 over, 1 up; 2 over, 1 up); the point above, below or beside the line. Grid steps stay within 10 units. Off-grid parallel drawing (sliding a set square, or two successive perpendiculars) is enrichment and is not assessed.",
+   "prior": [
+    {
+     "skill": "Parallel lines never meet",
+     "topic": "subgoal:parallel-coplanar",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Count grid units within 10",
+     "topic": "primary.numbers.number-sense-to-10",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.parallel-drawn-without-same-direction",
+    "mc.shapes.nearby-similar-length-means-parallel"
+   ],
+   "standards": [
+    "4.G.A.1",
+    "MA.3.GR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "pairs-in-figures",
+   "stage": 2,
+   "order": 12,
+   "title": "Find all parallel and all perpendicular pairs of sides or segments in a labeled 2D figure",
+   "new_element": "Selecting and comparing pairs of sides inside an embedded figure",
+   "cases": "Figures with lettered vertices; names given where used. Rectangle and square: 2 parallel pairs and 4 perpendicular adjacent pairs. A non-rectangular parallelogram: 2 parallel pairs, no perpendicular sides, contrasted with rectangles and squares, which are parallelograms with perpendicular sides. Trapezoid under the inclusive convention (at least one pair of parallel sides), drawn with exactly one parallel pair. Right triangle; regular hexagon (3 parallel pairs); rectangle with a diagonal; simple street maps. Specified pairs first, then all pairs, found with a systematic checklist of side pairs.",
+   "prior": [
+    {
+     "skill": "Classify line pairs",
+     "topic": "subgoal:classify-line-pairs",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Judge supporting lines of non-touching sides",
+     "topic": "subgoal:supporting-lines",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read diagram marks",
+     "topic": "subgoal:notation-marks",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Identify labeled sides and vertices of 2D shapes",
+     "topic": "primary.geometry.2d-shape-properties-sides-angles",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.adjacent-sides-called-parallel",
+    "mc.shapes.special-case-excluded-from-class",
+    "mc.shapes.judges-parallel-perpendicular-by-eye"
+   ],
+   "standards": [
+    "4.G.A.1",
+    "4.G.A.2",
+    "4.6A",
+    "4.6D",
+    "MA.3.GR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sort-figures-by-property",
+   "stage": 2,
+   "order": 13,
+   "title": "Sort 2D figures by whether they have parallel sides, perpendicular sides, or an angle of a given kind or size",
+   "new_element": "Classifying whole figures by the presence or absence of a stated property (a line relation or an angle criterion), alone or crossed in a two-circle Venn diagram",
+   "cases": "Line-relation sorts: labeled figures sorted into 'at least one pair of parallel sides', 'at least one pair of perpendicular sides', both, or neither: triangles (never parallel sides), right triangle, kite, square, rectangle, non-rectangular parallelogram, trapezoid, general quadrilateral. Angle-criterion sorts (TEKS 4.6D, the angle-size part of 4.G.A.2): triangles, quadrilaterals and other polygons (pentagons, hexagons) sorted by the presence or absence of a right, acute or obtuse angle, or of a specified whole-degree angle shown by a labeled measure (for example 'has a 60° angle'; no measuring needed), using the angle classification from primary.geometry.angle-types. Single-criterion sorts, then two-circle Venn diagrams crossing an angle criterion with a parallel or perpendicular criterion (for example 'has an obtuse angle' x 'has parallel sides'). Every set includes figures that meet several conditions (a right trapezoid with a right and an obtuse angle and parallel sides) and figures that meet none, placed outside both circles. Teacher note: for a polygon, a right angle at a vertex means those two sides are perpendicular, so 'has a right angle' and 'has perpendicular adjacent sides' select the same figures.",
+   "prior": [
+    {
+     "skill": "Find all parallel and perpendicular pairs in figures",
+     "topic": "subgoal:pairs-in-figures",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Sides and angles of 2D shapes",
+     "topic": "primary.geometry.2d-shape-properties-sides-angles",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Classify an angle as acute, right or obtuse by comparison with a square corner or by a labeled measure",
+     "topic": "primary.geometry.angle-types",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.leaves-odd-items-unsorted",
+    "mc.shapes.ignores-stated-sorting-rule",
+    "mc.shapes.categories-drawn-or-sorted-as-disjoint"
+   ],
+   "standards": [
+    "4.G.A.2",
+    "4.6D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "rotation-invariance",
+   "stage": 3,
+   "order": 14,
+   "title": "Line relations stay the same when the whole flat figure is turned",
+   "new_element": "Invariance of parallel and perpendicular under a rigid turn of the whole figure",
+   "cases": "Rectangle turned 30 degrees; square turned 45 degrees ('diamond'); perpendicular pair with neither line vertical; parallel pair turned to steep diagonals; the same figure before and after a rigid turn on paper, with manipulatives or on screen; turning only one line as a contrast.",
+   "prior": [
+    {
+     "skill": "Classify line pairs",
+     "topic": "subgoal:classify-line-pairs",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Find pairs in figures",
+     "topic": "subgoal:pairs-in-figures",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Orientation is a non-defining attribute of shapes (K.G.A.2, 1.G.A.1)",
+     "topic": "primary.geometry.recognize-2d-shapes-basic",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.parallel-perpendicular-tied-to-horizontal-vertical"
+   ],
+   "standards": [
+    "4.G.A.1",
+    "4.G.A.2",
+    "4.6A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "justify-with-invariant-check",
+   "stage": 3,
+   "order": 15,
+   "title": "Justify or refute a parallel or perpendicular claim with evidence that does not depend on orientation",
+   "new_element": "Using defining evidence (marks, square-corner check, extension to a meeting point, matching grid step) as justification instead of appearance",
+   "cases": "Claims based on 'it looks like it' or 'both are slanted'. Tilted right angles checked with an index-card corner. Stated parallel and right-angle marks. A near-parallel pair refuted by extending both lines with a straightedge until they meet on the page, or by comparing grid steps. Supplied distances measured straight across at two marked places with a clear whole-unit difference (for example 2 cm vs 4 cm) are used only as approximate evidence against parallelism, never as proof that lines are exactly parallel. Counterexample reasoning is taught in-topic.",
+   "prior": [
+    {
+     "skill": "Invariance under a turn",
+     "topic": "subgoal:rotation-invariance",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read diagram marks",
+     "topic": "subgoal:notation-marks",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Extend segments to judge their supporting lines",
+     "topic": "subgoal:supporting-lines",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Grid step of a line",
+     "topic": "subgoal:draw-parallel-grid",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.judges-parallel-perpendicular-by-eye"
+   ],
+   "standards": [
+    "4.G.A.1",
+    "4.G.A.2",
+    "4.6D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "apply-in-context",
+   "stage": 3,
+   "order": 16,
+   "title": "Apply line relations in a turned contextual diagram",
+   "new_element": "Interpreting a real-world feature as a geometric line or segment",
+   "cases": "A rotated city street map (avenues and cross streets); floor plans; tile layouts; football-field yard lines; crosswalks; idealized diagrams with 3-6 straight features and explicit marks, not photographs. These contexts are optional examples. Any lengths shown are whole customary or metric units.",
+   "prior": [
+    {
+     "skill": "Find pairs in figures",
+     "topic": "subgoal:pairs-in-figures",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Property-based justification",
+     "topic": "subgoal:justify-with-invariant-check",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.real-world-name-decides-relation",
+    "mc.shapes.line-relations-require-axis-alignment"
+   ],
+   "standards": [
+    "4.G.A.1",
+    "4.6A",
+    "MA.3.GR.1.1"
+   ],
+   "scope": "core"
+  }
+ ]
+}

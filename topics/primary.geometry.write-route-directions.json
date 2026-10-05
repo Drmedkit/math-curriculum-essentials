@@ -1,0 +1,666 @@
+{
+ "id": "primary.geometry.write-route-directions",
+ "title": "Write route directions and read a direction sign (signpost)",
+ "strand": "Geometry",
+ "grade": "2",
+ "grade_note": "2",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Describe a route drawn on a map as an ordered list of steps: a start that names exactly one place, the direction to face first, and each move, turn or route choice with a stopping point (a unique landmark or a number of blocks), with left/right given from the traveler's heading (token, tracing or turning the paper allowed). Decide whether a set of directions fits exactly one path, more than one path or no path, and show the evidence: the single trace with every step uniquely determined, two different valid traces, or the step where a uniquely determined trace gets stuck. Read a signpost's destination label and arrow to choose the road to take. Mastery: 4 of 5 items per sub-goal (9 of 10 for single steps and traveler-frame turns), untimed; cutoffs provisional."
+  },
+  {
+   "stage": 2,
+   "text": "Write or record ordered directions for a marked route on a school, park or neighborhood map, first with 2-3 segments and 1-2 turns, then up to 4 segments and 3 turns. Give the start, the first facing direction and a stopping point for every move, so that a literal trace reproduces the intended path without the follower having to resolve any unspecified choice, and a classmate who follows the directions literally, without asking questions, reaches the destination. Record where any extra prompt or guess was needed. Mastery: 2 of 3 routes pass the literal trace; 3 of 3 peer trials recorded correctly (provisional)."
+  },
+  {
+   "stage": 3,
+   "text": "Given directions that lead along a single path to the wrong place, or that get stuck, trace them against the intended path, find the first wrong step and fix it by replacing, inserting or reordering steps. Given directions that allow more than one path (missing start, missing facing direction, or a landmark that occurs twice), show two valid traces and add the missing information. Justify each repair by classifying the original as wrong, ambiguous or stuck and showing a before-and-after trace in which exactly one path now fits and reaches the destination. Mastery: 4 of 5 located/fixed errors; 3 justified repairs (provisional)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "K.G.A.1"
+  ],
+  "teks": [],
+  "best": []
+ },
+ "requires": [
+  {
+   "topic": "primary.geometry.follow-route-directions",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "turn-changes-heading",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.geometry.compass-directions-rose",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "relative-vs-absolute",
+   "kind": "recommended",
+   "role": "component",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.numbers.number-sense-to-20",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "sign-distance-compare",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "turn-changes-heading",
+   "stage": 1,
+   "order": 1,
+   "title": "Execute single steps: a turn changes the direction you face",
+   "new_element": "A turn is a change of heading, not a sidestep",
+   "cases": "Body in the room vs an oriented token on a map; go straight to X, turn left, turn right, turn around; one step at a time; enacting, tracing and turning the token are allowed during instruction and assessment",
+   "prior": [
+    {
+     "skill": "Tell own left from right and use position words (entry check; targeted practice if it fails)",
+     "topic": "primary.geometry.spatial-words-basic",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Follow a short route from a given start and heading, step by step (tracing, oriented token and turning the paper allowed)",
+     "topic": "primary.geometry.follow-route-directions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.turn-as-sidestep"
+   ],
+   "standards": [
+    "K.G.A.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "unique-start-location",
+   "stage": 1,
+   "order": 2,
+   "title": "Name a start that picks out exactly one place",
+   "new_element": "A route needs a uniquely identifiable starting location",
+   "cases": "One named landmark first; then two similar landmarks (two doors, two gas stations) that need a distinguishing description; no distances. Brief entry check: find named landmarks on the supplied map using its legend",
+   "prior": [
+    {
+     "skill": "Recognize and locate landmarks and symbols in a top view, using the map legend (brief entry check on the supplied map)",
+     "topic": "primary.geometry.read-floor-plan-basic",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Position words to distinguish landmarks (next to, across from)",
+     "topic": "primary.geometry.spatial-words-basic",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.directions-omit-start-or-heading"
+   ],
+   "standards": [
+    "K.G.A.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "initial-heading",
+   "stage": 1,
+   "order": 3,
+   "title": "State which way the traveler faces at the start",
+   "new_element": "Starting orientation is separate from starting location",
+   "cases": "Same start with two possible orientations; heading given with a visible landmark ('face the window'); acted out in person before map pictures",
+   "prior": [
+    {
+     "skill": "Unique start",
+     "topic": "subgoal:unique-start-location",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Turn as change of heading",
+     "topic": "subgoal:turn-changes-heading",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.position-without-facing"
+   ],
+   "standards": [
+    "K.G.A.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "segment-at-decision-points",
+   "stage": 1,
+   "order": 4,
+   "title": "Cut a drawn route into segments at heading changes and route-choice points",
+   "new_element": "A segment ends where the traveler must change heading or choose between routes (including choosing to go straight)",
+   "cases": "Routes with 1, 2 and 3 heading changes. Routes that go straight through an intersection or fork: a straight-through choice that the directions must cover, either with its own instruction or with a block count. A path that bends where there is no other road: no choice point. Grid streets vs irregular paths. Brief entry check: point to streets, intersections and forks on the supplied map",
+   "prior": [
+    {
+     "skill": "Follow a route on a map step by step",
+     "topic": "primary.geometry.follow-route-directions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read a top-view map: locate streets, intersections, forks and landmarks (brief entry check on the supplied map and legend)",
+     "topic": "primary.geometry.read-floor-plan-basic",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Turn as change of heading",
+     "topic": "subgoal:turn-changes-heading",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.instruction-for-every-bend",
+    "mc.coordinate-geometry.skips-straight-through-choices"
+   ],
+   "standards": [
+    "K.G.A.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "stop-condition",
+   "stage": 1,
+   "order": 5,
+   "title": "Give each forward move a definite stopping point",
+   "new_element": "A movement instruction needs a stop condition (a unique landmark or a count of blocks)",
+   "cases": "Supplied single segments. Landmark first ('until the library', 'stop at the bakery'). 'Go past' always paired with an explicit endpoint ('go past the library and stop at the next corner'). Then a small count of blocks (up to 5, using the block convention), or mixed. Trap: a landmark that occurs twice",
+   "prior": [
+    {
+     "skill": "Position words such as past, at, after, across from",
+     "topic": "primary.geometry.spatial-words-basic",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Segments at decision points",
+     "topic": "subgoal:segment-at-decision-points",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.no-definite-stopping-point"
+   ],
+   "standards": [
+    "K.G.A.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "traveler-frame",
+   "stage": 1,
+   "order": 6,
+   "title": "Give left/right from the traveler's heading, not the page's",
+   "new_element": "The traveler's frame vs the map/page frame, updated after every turn",
+   "cases": "Traveler heading up the page (frames agree), heading right, heading left, heading down the page (left/right swapped); one turn, then two turns in a row; an oriented token, visible tracing and turning the paper are allowed during instruction and assessment, so the student can align own body with the traveler",
+   "prior": [
+    {
+     "skill": "Own left/right (accurate on own body, untimed)",
+     "topic": "primary.geometry.spatial-words-basic",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Turn as change of heading",
+     "topic": "subgoal:turn-changes-heading",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Initial heading",
+     "topic": "subgoal:initial-heading",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.fixed-frame-for-relative-directions"
+   ],
+   "standards": [
+    "K.G.A.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "order-matters",
+   "stage": 1,
+   "order": 7,
+   "title": "Put the steps in order and explain why order changes the route",
+   "new_element": "The order of steps determines the successive positions and headings",
+   "cases": "Open grid with a marked start square and heading. Fixed-distance cards ('move 2 squares', 'move 1 square', 'turn right', 'turn left'), 2 to 4 cards visible. Swap two cards and trace both orders. Later, the same on a street map with explicit stop conditions",
+   "prior": [
+    {
+     "skill": "Stop conditions",
+     "topic": "subgoal:stop-condition",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Traveler frame",
+     "topic": "subgoal:traveler-frame",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Follow a route on a map step by step",
+     "topic": "primary.geometry.follow-route-directions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.route-order-irrelevant"
+   ],
+   "standards": [
+    "K.G.A.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "unambiguity-check",
+   "stage": 1,
+   "order": 8,
+   "title": "Decide how many paths fit a set of directions: exactly one, more than one, or none",
+   "new_element": "Classify directions by the number of paths that fit them (one, several, none), with evidence for each class",
+   "cases": "More than one path: a step with two readings at a fork or five-way intersection, a landmark that occurs twice, a move with no stop condition, a missing heading (show two valid traces). No path: the start, heading and all earlier steps are uniquely determined, and the trace then reaches an instruction that cannot be carried out, e.g. 'turn left at the fountain' when the determined trace never reaches a fountain (show where the trace gets stuck); items never rely on a stuck reading when another permitted reading would work. Exactly one path: a single trace, plus a step-by-step check that the start, the heading and each following action leave the follower no choice; the trace may or may not be the route the writer meant (no intended path is given in this sub-goal)",
+   "prior": [
+    {
+     "skill": "Order matters",
+     "topic": "subgoal:order-matters",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Initial heading",
+     "topic": "subgoal:initial-heading",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Stop conditions",
+     "topic": "subgoal:stop-condition",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Follow a route on a map step by step (tracing allowed)",
+     "topic": "primary.geometry.follow-route-directions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.unintended-destination-labeled-ambiguous",
+    "mc.coordinate-geometry.directions-omit-start-or-heading",
+    "mc.reasoning-language.checked-candidates-prove-completeness"
+   ],
+   "standards": [
+    "K.G.A.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sign-arrow-destination",
+   "stage": 1,
+   "order": 9,
+   "title": "Read a signpost: the destination label plus its arrow gives the way to go",
+   "new_element": "A destination label and its paired arrow specify the road to take",
+   "cases": "One-arm vs multi-arm signpost; left, straight-ahead (up arrow) and right arrows; sign shown from the approaching traveler's view; two destinations in the same direction; US green guide signs and park/trail signposts; no distances needed",
+   "prior": [
+    {
+     "skill": "Turn as change of heading",
+     "topic": "subgoal:turn-changes-heading",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Traveler frame",
+     "topic": "subgoal:traveler-frame",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.follows-arrow-ignoring-label",
+    "mc.coordinate-geometry.misreads-signpost-arrow",
+    "mc.coordinate-geometry.route-up-arrow-as-skyward-motion"
+   ],
+   "standards": [
+    "K.G.A.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sign-distance-compare",
+   "stage": 1,
+   "order": 10,
+   "title": "Extension (optional, not required for mastery): use the distances on a signpost to choose the closer destination or the shorter road",
+   "new_element": "The number on a signpost arm is the distance along that road",
+   "cases": "Offered only after the signpost-arrow sub-goal is secure. Whole miles within 20, one unit per sign (no second km label); which town is closer; two arms to the same town with different distances; no >, =, < symbols",
+   "prior": [
+    {
+     "skill": "Compare two whole numbers within 20 (conditional prerequisite for this extension only)",
+     "topic": "primary.numbers.number-sense-to-20",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Signpost arrows",
+     "topic": "subgoal:sign-arrow-destination",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.ignores-distance-on-sign",
+    "mc.coordinate-geometry.distance-sign-as-house-number"
+   ],
+   "standards": [
+    "1.NBT.B.3"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "write-complete-directions",
+   "stage": 2,
+   "order": 11,
+   "title": "Write (or record) complete directions for a given route",
+   "new_element": "Independently encode a supplied route as a complete description that leaves the follower no choice",
+   "cases": "A supplied path from start to destination on a school, park or neighborhood map. Task size is set by route segments and turns, not by sentences: first 2-3 segments with 1-2 turns, then up to 4 segments with 3 turns after two successful routes. One action per instruction (a compound sentence is scored action by action). Directions must include the start, the initial heading and stop conditions. Word bank, oral recording, picture/arrow cards or a scribe allowed",
+   "prior": [
+    {
+     "skill": "One/several/no path check",
+     "topic": "subgoal:unambiguity-check",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Segments at decision points",
+     "topic": "subgoal:segment-at-decision-points",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Traveler frame",
+     "topic": "subgoal:traveler-frame",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Initial heading",
+     "topic": "subgoal:initial-heading",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.directions-omit-start-or-heading",
+    "mc.reasoning-language.vague-record-reproducible"
+   ],
+   "standards": [
+    "K.G.A.1",
+    "MP.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "literal-peer-test",
+   "stage": 2,
+   "order": 12,
+   "title": "Test directions by having a partner follow them literally",
+   "new_element": "Literal execution by another person as a test of completeness",
+   "cases": "Partner follows on a map vs walks it; partner does not know the intended path; writer gives no gestures or extra words; partner records any point where a choice or guess was needed; one case includes a signpost",
+   "prior": [
+    {
+     "skill": "Write complete directions",
+     "topic": "subgoal:write-complete-directions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Signpost arrows",
+     "topic": "subgoal:sign-arrow-destination",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.test-passed-by-guessing"
+   ],
+   "standards": [
+    "K.G.A.1",
+    "MP.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "locate-first-divergence",
+   "stage": 3,
+   "order": 13,
+   "title": "Trace wrong directions to the first wrong step",
+   "new_element": "Locate the earliest point where the single executed trace leaves the intended route",
+   "cases": "Unique-but-wrong directions (exactly one trace exists), with the intended path supplied and one error per set: left/right swapped (page frame used), wrong block count, wrong landmark, two steps out of order, an omitted step that sends the single trace elsewhere. Also non-executable directions with a uniquely determined prefix, where the step at which the trace gets stuck counts as the first failure. Ambiguous sets are handled separately (missing-heading-ambiguity)",
+   "prior": [
+    {
+     "skill": "Literal peer test",
+     "topic": "subgoal:literal-peer-test",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Traveler frame",
+     "topic": "subgoal:traveler-frame",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "One/several/no path check",
+     "topic": "subgoal:unambiguity-check",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.wrong-endpoint-means-last-step-wrong"
+   ],
+   "standards": [
+    "K.G.A.1",
+    "MP.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "targeted-correction",
+   "stage": 3,
+   "order": 14,
+   "title": "Fix the faulty step by replacing, inserting or reordering",
+   "new_element": "A targeted edit (replace, insert or reorder) that restores the intended route",
+   "cases": "Wrong turn, count or landmark: replace. Omitted step: insert. Two steps out of order: reorder. Non-executable step: replace or insert. 3-5 step routes; the intended path stays fixed",
+   "prior": [
+    {
+     "skill": "First divergence",
+     "topic": "subgoal:locate-first-divergence",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Write complete directions",
+     "topic": "subgoal:write-complete-directions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Order matters",
+     "topic": "subgoal:order-matters",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.repair-changes-correct-parts",
+    "mc.reasoning-language.changes-answer-without-locating-error"
+   ],
+   "standards": [
+    "K.G.A.1",
+    "MP.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "missing-heading-ambiguity",
+   "stage": 3,
+   "order": 15,
+   "title": "Show that directions missing a start, a heading or a unique landmark allow more than one route",
+   "new_element": "A counterexample (two valid traces, one of them the intended path) as proof that the directions are ambiguous rather than wrong",
+   "cases": "Fixed start with two possible facing directions and one or two following steps; a missing start landmark; a landmark that occurs twice. Contrast cases: a unique-but-wrong set (one trace, wrong place) and a non-executable set (the determined trace gets stuck). The intended path is given. Counterexample reasoning is taught here, in context",
+   "prior": [
+    {
+     "skill": "Initial heading",
+     "topic": "subgoal:initial-heading",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Traveler frame",
+     "topic": "subgoal:traveler-frame",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "First divergence (for the contrast cases)",
+     "topic": "subgoal:locate-first-divergence",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.ambiguous-confused-with-wrong",
+    "mc.coordinate-geometry.directions-omit-start-or-heading"
+   ],
+   "standards": [
+    "K.G.A.1",
+    "MP.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "repair-reference-frame",
+   "stage": 3,
+   "order": 16,
+   "title": "Repair ambiguous directions by adding the information that selects one reading",
+   "new_element": "Add the information (start, heading or distinguishing landmark) that selects the intended reading",
+   "cases": "Add a facing landmark ('face the library'); add a start landmark; add a distinguishing description to a landmark that occurs twice ('the tree by the gate'); landmarks before any cardinal direction",
+   "prior": [
+    {
+     "skill": "Missing-heading ambiguity",
+     "topic": "subgoal:missing-heading-ambiguity",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Write complete directions",
+     "topic": "subgoal:write-complete-directions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.directions-omit-start-or-heading"
+   ],
+   "standards": [
+    "K.G.A.1",
+    "MP.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "justify-repair-trace",
+   "stage": 3,
+   "order": 17,
+   "title": "Justify a repair with a before-and-after trace",
+   "new_element": "Connect a correction to evidence of its effect",
+   "cases": "One replaced, inserted or reordered step, or one added piece of start, heading or landmark information; 3-5 steps; explanation in the given setting only, no formal proof",
+   "prior": [
+    {
+     "skill": "Targeted correction",
+     "topic": "subgoal:targeted-correction",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Repair reference frame",
+     "topic": "subgoal:repair-reference-frame",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Literal peer test",
+     "topic": "subgoal:literal-peer-test",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.repair-claim-without-effect-trace"
+   ],
+   "standards": [
+    "K.G.A.1",
+    "MP.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "relative-vs-absolute",
+   "stage": 3,
+   "order": 18,
+   "title": "Extension (optional, not required for mastery): choose traveler-relative, compass or named-route directions and justify",
+   "new_element": "Choose among traveler-relative, cardinal and named-route references by what the reader knows",
+   "cases": "Offered only after compass-directions-rose is completed. The intended route is drawn on a map with a compass rose, and a usable orientation cue is given (a compass, or a trail sign marked N). The reader's facing direction is unknown. Routes run along signposted roads or named trails. Three kinds of reference: traveler-relative (left/right), cardinal bearings (north, east), and named road/destination ('follow the signs to Lake Trail'). Note that a signpost arrow seen on approach is itself relative to the traveler",
+   "prior": [
+    {
+     "skill": "Cardinal directions on a compass rose",
+     "topic": "primary.geometry.compass-directions-rose",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Repair reference frame",
+     "topic": "subgoal:repair-reference-frame",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.left-right-always-best",
+    "mc.coordinate-geometry.north-is-page-top"
+   ],
+   "standards": [
+    "K.G.A.1",
+    "MP.6"
+   ],
+   "scope": "extension"
+  }
+ ]
+}

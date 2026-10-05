@@ -1,0 +1,904 @@
+{
+ "id": "v2.extension.derivative-techniques",
+ "title": "Differentiation rules",
+ "strand": "Functions & Trigonometry",
+ "grade": "HS",
+ "grade_note": "11-12 (AP Calculus AB/BC Units 2-3 or college Calculus I; Florida B.E.S.T. Calculus MA.912.C.2). Beyond CCSSM: CCSSM codes listed are prerequisite/supporting only.",
+ "scope": "extension",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Derive d/dx x^n = n x^(n-1) for small positive integers n from the limit definition and state the power rule. Explain, with a rate or area model, why the derivative of a sum is the sum of the derivatives and how a constant multiplier scales it. Use counterexamples to show that (fg)' = f'g' and (f/g)' = f'/g' fail as general identities, then state the product and quotient rules with their hypotheses (f and g differentiable at x; g(x) != 0). Explain why the derivative of f(g(x)) is the outer rate evaluated at g(x) times the inner rate, and give a useful outer/inner decomposition of an algebraic composite. Success: correct explanation on at least 4 of 5 items per rule (provisional, to calibrate in pilot)."
+  },
+  {
+   "stage": 2,
+   "text": "Without a calculator, differentiate sums, constant multiples, products, quotients and (nested) composites of power, polynomial, rational, radical, exponential (including a^x), logarithmic (including log_b x) and trigonometric (sin, cos, tan, cot, sec, csc) functions, choosing an efficient rule order and accepting any correct equivalent form; factor the derivative when needed to find its zeros or sign, and state domain restrictions where they matter. Find second and higher-order derivatives with prime and Leibniz notation, and evaluate derivatives of combinations at a point from a table or a graph of f, g, f' and g'. Success: about 90% correct on mixed sets (provisional, to calibrate in pilot)."
+  },
+  {
+   "stage": 3,
+   "text": "Use symmetric difference quotients at several step sizes as diagnostic evidence about a proposed derivative, recognizing approximation error, and settle a suspected error by exact reasoning (a correct derivation or an exact counterexample). Prove the constant, sum/difference, constant-multiple, product and quotient rules from the limit definition with the limit laws, and give a valid proof of the chain rule that handles an inner difference equal to zero. Success: complete, correctly justified arguments on at least 4 of 5 items (provisional, to calibrate in pilot)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSF-BF.A.1.c",
+   "HSF-IF.B.6",
+   "HSA-SSE.A.2",
+   "HSA-SSE.B.3",
+   "HSF-TF.A.2"
+  ],
+  "teks": [],
+  "best": [
+   "MA.912.C.2.1",
+   "MA.912.C.2.2",
+   "MA.912.C.2.3",
+   "MA.912.C.2.4",
+   "MA.912.C.2.7",
+   "MA.912.C.2.9",
+   "MA.912.C.3.1",
+   "MA.912.C.3.10"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t8-16-introduction-to-derivatives-pre-calculus",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "sum-rule-meaning",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t7-10-function-operations-and-composition",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "chain-rule-meaning",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t7-08-exponential-and-logarithmic-functions",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "exp-log-derivatives",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "trig-derivatives",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-15-limits-intuitive-and-algebraic",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "rule-proofs",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "power-rule",
+   "stage": 1,
+   "order": 1,
+   "title": "Derive the derivatives of x^2, x^3 and x^4 from the limit definition, state the power rule d/dx x^n = n x^(n-1), and check it for n = -1 and n = 1/2 numerically",
+   "new_element": "The power rule as a pattern generalized from limit-definition derivatives",
+   "cases": "x^2 (review from the source topic), x^3 and x^4 by binomial expansion of (x+h)^n; the pattern n x^(n-1); constants and linear functions as n = 0 and n = 1; the rule stated for all real n and checked for x^(-1) and x^(1/2) with difference quotients at one input (proof for non-integer n deferred); simple polynomials needed for later counterexamples (x^5, x^2·x^3 simplified)",
+   "prior": [
+    {
+     "skill": "Derivative function from the limit definition (constant, linear, quadratic)",
+     "topic": "secondary-t8-16-introduction-to-derivatives-pre-calculus",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Expand (x+h)^3 and (x+h)^4",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Estimate f'(a) from nearby difference quotients",
+     "topic": "secondary-t8-16-introduction-to-derivatives-pre-calculus",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.power-rule-on-exponential",
+    "mc.calculus.power-rule-misexecuted",
+    "mc.calculus.power-rule-lowered-exponent-as-coefficient",
+    "mc.calculus.power-rule-coefficient-omitted"
+   ],
+   "standards": [
+    "MA.912.C.2.4",
+    "MA.912.C.2.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "sum-rule-meaning",
+   "stage": 1,
+   "order": 2,
+   "title": "Explain why instantaneous rates add for a sum or difference of functions",
+   "new_element": "Additivity of differentiation (rates of a sum add)",
+   "cases": "Two differentiable functions of one input; positive, negative and zero rates; subtraction case; tangent-slope and rate-of-change descriptions",
+   "prior": [
+    {
+     "skill": "Derivative as instantaneous rate of change and tangent slope",
+     "topic": "secondary-t8-16-introduction-to-derivatives-pre-calculus",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Signed-number arithmetic",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.slope-as-height",
+    "mc.calculus.difference-rule-adds"
+   ],
+   "standards": [
+    "MA.912.C.2.3",
+    "MA.912.C.2.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "constant-multiple-meaning",
+   "stage": 1,
+   "order": 3,
+   "title": "Explain how a constant multiplier scales a derivative",
+   "new_element": "Constant-multiple rule as scaling of the rate of change",
+   "cases": "Positive, negative, zero and fractional constants; constant multiplier vs varying factor; constants such as pi^2 have derivative 0",
+   "prior": [
+    {
+     "skill": "Derivative as instantaneous rate of change",
+     "topic": "secondary-t8-16-introduction-to-derivatives-pre-calculus",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Additivity of rates",
+     "topic": "subgoal:sum-rule-meaning",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.constant-term-given-nonzero-derivative",
+    "mc.calculus.constant-multiplier-differentiated-to-zero"
+   ],
+   "standards": [
+    "MA.912.C.2.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "product-rule-meaning",
+   "stage": 1,
+   "order": 4,
+   "title": "Disprove the proposed identity (fg)' = f'g' with a counterexample, and explain (fg)' = f'g + fg' (f, g differentiable at x) with a growing-rectangle area model",
+   "new_element": "Two first-order contributions to the change of a product (area model)",
+   "cases": "Counterexample x^2·x^3 vs 5x^4 (the proposed identity fails in general, though both sides can agree at particular inputs such as x = 0); area model with sides f and g growing by delta f and delta g; f·delta g + g·delta f as the first-order change, with delta f·delta g negligible; then signed values",
+   "prior": [
+    {
+     "skill": "Power-rule derivatives for the counterexample",
+     "topic": "subgoal:power-rule",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Average rate of change delta y / delta x",
+     "topic": "secondary-t7-21-function-notation-and-analysis-advanced",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Expand a binomial product (u + delta u)(v + delta v)",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Additivity of rates",
+     "topic": "subgoal:sum-rule-meaning",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.product-rule-as-product-of-derivatives"
+   ],
+   "standards": [
+    "MA.912.C.2.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "quotient-rule-meaning",
+   "stage": 1,
+   "order": 5,
+   "title": "Explain how changes in numerator and denominator set the rate of a quotient (v(x) != 0)",
+   "new_element": "Quotient-rule structure (numerator order, squared denominator, v != 0)",
+   "cases": "u/v with v != 0; positive values first; an increasing denominator lowers the quotient; why the denominator is squared; counterexample showing (u/v)' = u'/v' fails as an identity",
+   "prior": [
+    {
+     "skill": "Product-rule structure",
+     "topic": "subgoal:product-rule-meaning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Rational-expression manipulation with nonzero denominators",
+     "topic": "secondary-t7-06-rational-expressions-and-equations",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.growing-denominator-grows-quotient",
+    "mc.calculus.quotient-rule-as-quotient-of-derivatives"
+   ],
+   "standards": [
+    "MA.912.C.2.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "chain-rule-meaning",
+   "stage": 1,
+   "order": 6,
+   "title": "Explain the chain rule as rates multiplying through an intermediate variable, with the outer rate taken at the inner output",
+   "new_element": "Chain rule as a product of nested rates evaluated at the intermediate value",
+   "cases": "Gears (3 turns per turn × 2 turns per turn); weather balloon T(h(t)) in °F/ft × ft/min; linear inner function first, then a nonlinear inner function where the rate depends on u = g(x); Leibniz dy/du·du/dx alongside f'(g(x))g'(x)",
+   "prior": [
+    {
+     "skill": "Compose functions and evaluate f(g(a)) by tracking the intermediate input",
+     "topic": "secondary-t7-10-function-operations-and-composition",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Derivative as instantaneous rate",
+     "topic": "secondary-t8-16-introduction-to-derivatives-pre-calculus",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Unit rates and units of a rate",
+     "topic": "secondary-t5-02-unit-rates-and-ratio-tables",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.chain-rule-rates-added",
+    "mc.functions-concept.composite-outer-at-original-input"
+   ],
+   "standards": [
+    "MA.912.C.2.3",
+    "MA.912.C.3.10"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "identify-layers",
+   "stage": 1,
+   "order": 7,
+   "title": "Give a useful outer/inner decomposition of an algebraic expression to be differentiated, and recognize when the chain rule is unnecessary",
+   "new_element": "Layer identification aimed at differentiation",
+   "cases": "Algebraic functions only (power, polynomial, radical, rational): (2x+1)^5 vs 2x^5+1; sqrt(3x^2+1) vs sqrt(3)·x^2+1; 1/(x^2+1) as reciprocal of a polynomial; (x^2+1)^3 vs x^2·(x+1)^3 (composition vs product); 5x^3+1 (a valid composition, but linearity and the power rule are more efficient). Any valid useful decomposition is accepted. Trig and exp/log layer cases come in chain-rule-single.",
+   "prior": [
+    {
+     "skill": "Function composition notation and decomposition",
+     "topic": "secondary-t7-10-function-operations-and-composition",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Chain rule as nested rates",
+     "topic": "subgoal:chain-rule-meaning",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.composition-classified-by-rule-necessity",
+    "mc.exponents-roots.exponent-read-as-multiplicative-factor",
+    "mc.exponents-roots.distributes-root-over-sum",
+    "mc.functions-concept.product-as-composition"
+   ],
+   "standards": [
+    "MA.912.C.2.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "linearity-execution",
+   "stage": 2,
+   "order": 8,
+   "title": "Differentiate sums, differences and constant multiples of power terms, rewriting radicals and reciprocals as powers first",
+   "new_element": "Rewrite-then-differentiate execution of linearity on power terms",
+   "cases": "Polynomials; negative exponents (4/x^3); fractional exponents (5·sqrt(x), 2/cuberoot(x)); constants such as pi^2 and e^3; integer and small fractional coefficients",
+   "prior": [
+    {
+     "skill": "Power rule",
+     "topic": "subgoal:power-rule",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Rewrite radicals and reciprocals as rational/negative exponents",
+     "topic": "secondary-t6-03-radicals-and-rational-exponents",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Sum and constant-multiple meaning",
+     "topic": "subgoal:constant-multiple-meaning",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.constant-term-given-nonzero-derivative",
+    "mc.calculus.reciprocal-power-differentiated-in-denominator",
+    "mc.calculus.additive-constant-retained-in-derivative"
+   ],
+   "standards": [
+    "MA.912.C.2.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "exp-log-derivatives",
+   "stage": 2,
+   "order": 9,
+   "title": "Recall and use d/dx e^x = e^x and d/dx ln x = 1/x (x > 0)",
+   "new_element": "Derivatives of e^x and ln x",
+   "cases": "e^x, ln x, and sums and constant multiples with them; log laws to rewrite before differentiating (ln(x^3) = 3 ln x for x > 0); e^x > 0 for later zero-finding. General bases a^x and log_b x follow in derived-family-derivatives.",
+   "prior": [
+    {
+     "skill": "e^x and ln x as functions: domain, graph, inverse relation, exponent and log laws",
+     "topic": "secondary-t7-08-exponential-and-logarithmic-functions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Linearity execution",
+     "topic": "subgoal:linearity-execution",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.power-rule-on-exponential",
+    "mc.rational-radical.drops-restriction-after-simplifying"
+   ],
+   "standards": [
+    "MA.912.C.2.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "trig-derivatives",
+   "stage": 2,
+   "order": 10,
+   "title": "Recall and use d/dx sin x = cos x and d/dx cos x = -sin x in radian measure",
+   "new_element": "Derivatives of sin x and cos x (radians)",
+   "cases": "sin x and cos x in sums and constant multiples; why the rule needs radians; a sign check on a unit-circle graph; brief review of sin^2 x = (sin x)^2 as distinct from sin(x^2) before any item uses it. tan, cot, sec and csc follow in derived-family-derivatives, after the quotient rule.",
+   "prior": [
+    {
+     "skill": "Sine and cosine as functions of real numbers in radians, including sin^2 x notation",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Linearity execution",
+     "topic": "subgoal:linearity-execution",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.cofunction-derivative-sign-dropped",
+    "mc.trig-functions.wrong-calculator-angle-mode"
+   ],
+   "standards": [
+    "MA.912.C.2.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "product-rule-execution",
+   "stage": 2,
+   "order": 11,
+   "title": "Execute the product rule, and factor the result when needed to find zeros or signs",
+   "new_element": "Symbolic product-rule procedure",
+   "cases": "Polynomial × polynomial (check by expanding); polynomial × e^x, ln x or sin x; constant factor (no product rule needed: 3·x^2); any correct equivalent form accepted; factored form (x^2e^x + 2xe^x = xe^x(x+2)) required only when solving f'(x) = 0 or analyzing sign",
+   "prior": [
+    {
+     "skill": "Product-rule structure",
+     "topic": "subgoal:product-rule-meaning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Linearity execution",
+     "topic": "subgoal:linearity-execution",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Derivatives of e^x and ln x",
+     "topic": "subgoal:exp-log-derivatives",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Derivatives of sin x and cos x",
+     "topic": "subgoal:trig-derivatives",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Factor out a common factor (GCF), including e^x or a binomial power, to solve an equation",
+     "topic": "secondary-t6-05-factoring-polynomials",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.product-rule-as-product-of-derivatives",
+    "mc.calculus.xy-term-without-product-rule",
+    "mc.calculus.heavy-rule-where-simpler-works"
+   ],
+   "standards": [
+    "MA.912.C.2.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "quotient-rule-execution",
+   "stage": 2,
+   "order": 12,
+   "title": "Execute the quotient rule in the correct order, or rewrite when the denominator is a constant or a single power",
+   "new_element": "Symbolic quotient-rule procedure",
+   "cases": "x^2/(x+1); (x+1)/(x-1) with domain; (sin x)/x; constant denominator x^3/5 (no quotient rule); 5/x^2 rewritten as 5x^-2; any correct equivalent form accepted",
+   "prior": [
+    {
+     "skill": "Quotient-rule structure",
+     "topic": "subgoal:quotient-rule-meaning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Product-rule execution",
+     "topic": "subgoal:product-rule-execution",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Simplify rational expressions; state excluded values",
+     "topic": "secondary-t7-06-rational-expressions-and-equations",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.quotient-rule-as-quotient-of-derivatives",
+    "mc.calculus.quotient-rule-formula-slip",
+    "mc.calculus.quotient-rule-numerator-reversed",
+    "mc.rational-radical.drops-restriction-after-simplifying"
+   ],
+   "standards": [
+    "MA.912.C.2.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "chain-rule-single",
+   "stage": 2,
+   "order": 13,
+   "title": "Execute the chain rule for one composition: linear inner function first, then nonlinear inner",
+   "new_element": "Symbolic chain-rule procedure",
+   "cases": "Linear inner: e^(3x), (2x+1)^5, sin(4x). Nonlinear inner: (x^2+1)^5, sqrt(3x^2+1), e^(x^2), ln(x^2+1), ln(cos x) where cos x > 0. Layer look-alikes extended to the new families: sin(x^2) vs sin^2 x vs sin(2x), and e^(-2x) vs e^(-2)·x.",
+   "prior": [
+    {
+     "skill": "Chain rule as nested rates",
+     "topic": "subgoal:chain-rule-meaning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Layer identification",
+     "topic": "subgoal:identify-layers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Power derivatives with rewriting",
+     "topic": "subgoal:linearity-execution",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Derivatives of e^x and ln x",
+     "topic": "subgoal:exp-log-derivatives",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Derivatives of sin x and cos x",
+     "topic": "subgoal:trig-derivatives",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.inner-function-changed-in-outer",
+    "mc.calculus.chain-rule-inner-derivative-dropped",
+    "mc.trig-functions.sin-squared-as-sin-of-square"
+   ],
+   "standards": [
+    "MA.912.C.2.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "derived-family-derivatives",
+   "stage": 2,
+   "order": 14,
+   "title": "Derive and use the derivatives of tan x, cot x, sec x, csc x, a^x and log_b x by rewriting them in terms of known functions",
+   "new_element": "New derivative formulas obtained by rewriting a function into forms whose rules are known",
+   "cases": "tan x = sin x / cos x and cot x = cos x / sin x by the quotient rule; sec x = 1/cos x and csc x = 1/sin x (reciprocal definitions introduced here) by the quotient or chain rule; each with its domain (cos x != 0 or sin x != 0); a^x = e^(x ln a) (a > 0, a != 1) giving a^x ln a by the chain rule with a linear inner function; log_b x = ln x / ln b (change of base derived from b^(log_b x) = x) giving 1/(x ln b) for x > 0; the six results then recalled and used in sums and simple products",
+   "prior": [
+    {
+     "skill": "Quotient-rule execution",
+     "topic": "subgoal:quotient-rule-execution",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Single-layer chain rule",
+     "topic": "subgoal:chain-rule-single",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Derivatives of sin x, cos x, e^x and ln x",
+     "topic": "subgoal:trig-derivatives",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "tan as sin/cos and inverse identities b^(log_b x) = x",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Inverse identities of exponentials and logarithms",
+     "topic": "secondary-t7-08-exponential-and-logarithmic-functions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.power-rule-on-exponential",
+    "mc.calculus.missing-ln-b-factor",
+    "mc.calculus.cofunction-derivative-sign-dropped",
+    "mc.calculus.tan-derivative-wrong"
+   ],
+   "standards": [
+    "MA.912.C.2.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "chain-rule-nested",
+   "stage": 2,
+   "order": 15,
+   "title": "Iterate the chain rule over two or more nested layers",
+   "new_element": "Recursive application of the chain rule through nested compositions",
+   "cases": "sin^2(3x); sqrt(1+e^(2x)); cos^3(x^2); ((x^2+1)^3+2)^4; tan^2(3x); sec(x^2); 2^(x^2); log_2(x^2+1); a fourth layer only after three are reliable",
+   "prior": [
+    {
+     "skill": "Single-layer chain rule",
+     "topic": "subgoal:chain-rule-single",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Derivatives of tan, cot, sec, csc, a^x and log_b x",
+     "topic": "subgoal:derived-family-derivatives",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.chain-rule-inner-derivative-dropped"
+   ],
+   "standards": [
+    "MA.912.C.2.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "rule-selection",
+   "stage": 2,
+   "order": 16,
+   "title": "Choose and combine rules in an unlabelled expression by its outermost operation",
+   "new_element": "Rule selection by top-level expression structure",
+   "cases": "x^2·sqrt(1-x); (3x+1)^4/7 (constant denominator, no quotient rule); e^(2x)/(x^2+1); x·sin(x^2); x·tan x; 5^x/x; sum of products; slope of a curve at a given point",
+   "prior": [
+    {
+     "skill": "Product-rule execution",
+     "topic": "subgoal:product-rule-execution",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Quotient-rule execution",
+     "topic": "subgoal:quotient-rule-execution",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Nested chain-rule execution",
+     "topic": "subgoal:chain-rule-nested",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.rule-chosen-from-inner-symbol",
+    "mc.calculus.heavy-rule-where-simpler-works"
+   ],
+   "standards": [
+    "MA.912.C.2.4",
+    "MA.912.C.3.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "higher-order-derivatives",
+   "stage": 2,
+   "order": 17,
+   "title": "Find second, third and nth derivatives by repeated differentiation, and interpret f'' as the rate of change of f'",
+   "new_element": "Repeated differentiation and higher-order derivative notation",
+   "cases": "Polynomials (f^(n) = 0 beyond the degree); e^(kx) (k^n e^(kx)); the four-step cycle of sin x and cos x; 1/x and other rational functions (pattern with factorials); compositions and products such as x e^(2x) and sin(x^2); notations f'', f''', f^(n), y'' and d^2y/dx^2; evaluation at a given input; f'' as acceleration when f is position",
+   "prior": [
+    {
+     "skill": "Rule selection and execution",
+     "topic": "subgoal:rule-selection",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Derivative as a function",
+     "topic": "secondary-t8-16-introduction-to-derivatives-pre-calculus",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.changing-quantity-treated-as-constant",
+    "mc.calculus.second-pass-differentiation-rules-omitted",
+    "mc.calculus.second-derivative-as-square"
+   ],
+   "standards": [
+    "MA.912.C.2.7"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "table-evaluation",
+   "stage": 2,
+   "order": 18,
+   "title": "Evaluate derivatives of products, quotients and composites at a point from a table of f, g, f', g'",
+   "new_element": "Numerical (table) inputs to the derivative rules",
+   "cases": "Table values only (graph inputs follow in graph-evaluation); product and quotient at a point; h(x) = f(g(x)) where g(a) must be looked up before f'(g(a))",
+   "prior": [
+    {
+     "skill": "Rule selection and execution",
+     "topic": "subgoal:rule-selection",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate f(g(a)) from tables by tracking the intermediate input",
+     "topic": "secondary-t7-10-function-operations-and-composition",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read function values from tables",
+     "topic": "secondary-t7-21-function-notation-and-analysis-advanced",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.product-rule-as-product-of-derivatives",
+    "mc.functions-concept.composite-outer-at-original-input"
+   ],
+   "standards": [
+    "MA.912.C.2.4",
+    "MA.912.C.2.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "graph-evaluation",
+   "stage": 2,
+   "order": 19,
+   "title": "Read derivative values as slopes from a piecewise-linear graph and use them in the rules",
+   "new_element": "Graphical (slope) inputs to the derivative rules",
+   "cases": "g' read as the slope of a segment; g(a) read from the graph for f(g(a)); a corner where g' does not exist, so the rule cannot be applied there; mixed table-and-graph items",
+   "prior": [
+    {
+     "skill": "Table evaluation of derivative rules",
+     "topic": "subgoal:table-evaluation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Slope of a line segment from two points",
+     "topic": "secondary-t6-09-linear-functions-and-slope",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Derivative as tangent slope; no derivative at a corner",
+     "topic": "secondary-t8-16-introduction-to-derivatives-pre-calculus",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.slope-as-height",
+    "mc.calculus.continuous-implies-differentiable",
+    "mc.linear-functions.slope-across-pieces"
+   ],
+   "standards": [
+    "MA.912.C.2.4",
+    "MA.912.C.2.1",
+    "MA.912.C.2.9"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "derivative-check",
+   "stage": 3,
+   "order": 20,
+   "title": "Use difference quotients at several step sizes as diagnostic evidence about a symbolic derivative, and settle a suspected error by exact reasoning",
+   "new_element": "Numerical diagnosis of a symbolic derivative, with approximation error taken into account",
+   "cases": "Symmetric difference quotient [f(a+h) - f(a-h)]/(2h) for h = 0.1, 0.01, 0.001 at inputs inside the domain; values that settle toward the formula's value as h shrinks are evidence consistent with the formula, not proof; a discrepancy that persists and stays far larger than the change between successive step sizes flags a likely error; truncation error example: for f(x) = 10000x^3 at a = 0 and h = 0.01 the quotient is 1 although f'(0) = 0, so one mismatch at one step size proves nothing; rounding error at very small h; a suspected error is then established exactly (a correct derivation compared at that input, or an exact counterexample such as x^2·x^3 against the proposed rule f'g'); missing inner factor and f'g' product errors; calculator items",
+   "prior": [
+    {
+     "skill": "Rule selection and execution",
+     "topic": "subgoal:rule-selection",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Average rate of change over an interval",
+     "topic": "secondary-t7-21-function-notation-and-analysis-advanced",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Derivative as the limit of difference quotients; estimates reported as approximations",
+     "topic": "secondary-t8-16-introduction-to-derivatives-pre-calculus",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.single-step-size-as-proof",
+    "mc.estimation.rounding-gap-treated-as-error",
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "MA.912.C.2.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "rule-proofs",
+   "stage": 3,
+   "order": 21,
+   "title": "Prove the constant, sum/difference, constant-multiple, product and quotient rules from the limit definition with the limit laws",
+   "new_element": "Proof of a differentiation rule from the limit definition",
+   "cases": "Lemma first: differentiable at x implies continuous at x; constant rule; sum/difference and constant-multiple rules from the limit laws; product rule by adding and subtracting f(x+h)g(x) and using continuity of f at x; reciprocal and quotient rules with the condition g(x) != 0, including why g(x+h) != 0 for small h (continuity of g); each step named by the limit law or definition it uses",
+   "prior": [
+    {
+     "skill": "Limit laws (sum, difference, constant multiple, product, quotient) and continuity at a point",
+     "topic": "secondary-t8-15-limits-intuitive-and-algebraic",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Limit definition of the derivative",
+     "topic": "secondary-t8-16-introduction-to-derivatives-pre-calculus",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Product- and quotient-rule structure",
+     "topic": "subgoal:quotient-rule-meaning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Quotient-rule execution",
+     "topic": "subgoal:quotient-rule-execution",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.limit-laws-without-hypotheses",
+    "mc.calculus.continuity-assumed-in-proof",
+    "mc.linear-equations.omits-nonzero-divisor-condition"
+   ],
+   "standards": [
+    "MA.912.C.2.3",
+    "MA.912.C.2.9"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "chain-rule-proof",
+   "stage": 3,
+   "order": 22,
+   "title": "Prove the chain rule with an argument that stays valid when the inner difference g(x+h) - g(x) equals zero",
+   "new_element": "A valid chain-rule proof (repairing the divide-by-delta-u argument)",
+   "cases": "The common 'multiply and divide by g(x+h) - g(x)' argument and why it fails when that difference is 0 for small h (g constant, or g oscillating to 0); repair with an auxiliary difference-quotient function that is set to f'(g(x)) where the inner difference is 0 (or the equivalent linear-approximation form); continuity of g at x used",
+   "prior": [
+    {
+     "skill": "Proof of a rule from the limit definition",
+     "topic": "subgoal:rule-proofs",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Chain rule as nested rates",
+     "topic": "subgoal:chain-rule-meaning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Limits of compositions and continuity",
+     "topic": "secondary-t8-15-limits-intuitive-and-algebraic",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.omits-nonzero-divisor-condition",
+    "mc.calculus.leibniz-cancellation-as-proof"
+   ],
+   "standards": [
+    "MA.912.C.2.3"
+   ],
+   "scope": "state"
+  }
+ ]
+}

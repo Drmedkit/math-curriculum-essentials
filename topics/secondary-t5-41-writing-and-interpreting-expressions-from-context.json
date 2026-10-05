@@ -1,0 +1,822 @@
+{
+ "id": "secondary-t5-41-writing-and-interpreting-expressions-from-context",
+ "title": "Writing and interpreting expressions from context",
+ "strand": "Algebra & Modeling",
+ "grade": "6",
+ "grade_note": "6",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Given a word problem with one relationship, define the variable as 'the number of ...' with its unit and sensible values, decide whether the relationship is additive or multiplicative, and write the one-operation expression in standard notation (3n, n/4) with the operands in the right order, including 'less than', 'subtract from', 'shared among' and 'times as many' in both directions. Measured by at least 9 of 10 correct on a mixed set (cutoff provisional, to calibrate in pilot)."
+  },
+  {
+   "stage": 2,
+   "text": "For familiar contexts with one variable and up to two operations, write an expression with the correct operand order and grouping. For a given expression in context, say what each term, the coefficient, the constant and any grouped part means, with units: in 4 + 2m, the 2 is the dollars charged for each mile; in 3(n + 4), n + 4 is the number of beads in one bag; in 2.50n + 3, 2.50 is the dollars for each item. Write a short context that fits a given expression."
+  },
+  {
+   "stage": 3,
+   "text": "Show with a number that an expression does not fit a context (reversed subtraction or division operands, missing parentheses, or a reversed 'times as many'). Work out the story value, choose an allowed value that separates the candidate from a correct expression, and either compute the candidate's value or, when that value would be below zero or below 1, show by its size that it cannot fit. Explain why one mismatch is enough to reject an expression while one matching value is not enough to accept it."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "6.EE.A.2.a",
+   "6.EE.A.2.b",
+   "6.EE.B.6",
+   "6.EE.A.2.c",
+   "6.EE.A.4"
+  ],
+  "teks": [
+   "6.7B",
+   "6.7C"
+  ],
+  "best": [
+   "MA.6.AR.1.1",
+   "MA.6.AR.1.3"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t5-09-algebraic-expressions",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "define-variable",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-09-algebraic-expressions",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "refute-with-given-value",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.order-of-operations",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "two-op-no-grouping",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.addition-to-100",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "refute-with-given-value",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.subtraction-to-100",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "refute-with-given-value",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.multiplicative-comparison",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "times-as-many-direction",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.ratios.understand-rates",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "coefficient-meaning",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "define-variable",
+   "stage": 1,
+   "order": 1,
+   "title": "Define the variable as the number of a named quantity",
+   "new_element": "Binding a letter to a counted or measured quantity, with its unit and sensible values ('n = the number of tickets', not 'n = tickets')",
+   "cases": "Cases:\n- a single unknown quantity;\n- a quantity that varies (any number of tickets);\n- separating the given numbers ($8 per ticket) from the varying quantity;\n- sensible values: counts are whole numbers and 0 is allowed, but 2.5 tickets is not; measured quantities (pounds, miles) may take decimal values such as 2.5 miles.\nUse whole-number counts 0-20 first, then one or two measured quantities.",
+   "prior": [
+    {
+     "skill": "A letter stands for a number (unknown or varying), not an object",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Whole-number quantity sense for counts up to 100",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.expressions.letter-as-object-label"
+   ],
+   "standards": [
+    "6.EE.B.6",
+    "MA.6.AR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "additive-vs-multiplicative",
+   "stage": 1,
+   "order": 2,
+   "title": "Tell additive from multiplicative relationships in a sentence",
+   "new_element": "Classifying a relationship in a context as additive or multiplicative from the situation, not from a keyword",
+   "cases": "One relationship at a time: 'five more than', 'five times as many', combining two counts, equal groups or '$3 each'. Small whole numbers. Use a diagram or a verbal explanation before symbols.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal define-variable",
+     "topic": "subgoal:define-variable",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Meaning of addition (joining, comparing)",
+     "topic": "primary.numbers.addition-to-10",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Meaning of multiplication as equal groups",
+     "topic": "primary.numbers.multiplication-facts-2-5-10-introduction",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.times-as-many-read-as-more",
+    "mc.reasoning-language.keyword-operation-choice"
+   ],
+   "standards": [
+    "6.EE.A.2.a",
+    "6.EE.B.6",
+    "MA.6.AR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "standard-notation",
+   "stage": 1,
+   "order": 3,
+   "title": "Write products and quotients with a variable in standard notation",
+   "new_element": "Juxtaposition and the fraction bar as the standard way to record multiplying or dividing a variable (3 × n -> 3n, n ÷ 4 -> n/4)",
+   "cases": "Rewrite and read:\n- 3 × n and n × 3 as 3n (number first; n3 is not used);\n- 1 × n as n;\n- n ÷ 4 as n/4, and read n/4 as 'n divided by 4'; accept n ÷ 4 until the fraction bar is confirmed;\n- between two numbers keep × or use parentheses (3 × 4 or 3(4)): 34 does not mean 3 × 4.\nGrouped juxtaposition such as 4(n + 2) is not taught here; it waits until grouping-parentheses. Built as content now; it follows a notation readiness check placed before one-op-direct (whether a student who passes that check skips it is a routing decision).",
+   "prior": [
+    {
+     "skill": "A letter stands for a number; reading expressions written with × and ÷ (notation readiness check)",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Recording a calculation as a numerical expression with ×, ÷ and parentheses (5.OA.A.2)",
+     "topic": "primary.numbers.order-of-operations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal additive-vs-multiplicative",
+     "topic": "subgoal:additive-vs-multiplicative",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.expressions.reads-coefficient-as-addition",
+    "mc.expressions.reads-coefficient-as-concatenation",
+    "mc.expressions.writes-coefficient-after-variable",
+    "mc.expressions.juxtaposes-numerals-for-multiplication"
+   ],
+   "standards": [
+    "6.EE.A.2.a",
+    "MA.6.AR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "one-op-direct",
+   "stage": 1,
+   "order": 4,
+   "title": "Write one-operation expressions when word order matches symbol order",
+   "new_element": "Replacing a number in a recorded calculation with the defined letter",
+   "cases": "Addition in both orders ('n plus 5', '5 more than n', 'the total of n and 7'); multiplication as price times quantity ('$3 each for n items'); 'n increased by 2'; 'n divided by 4'. Whole numbers first.\n\nLate case (235-Q4): a decimal money amount given in the problem ('$2.50 per pound for p pounds' -> 2.50p or 2.5p). Write only; no decimal computation.\n\nNotation: 3n and n/4 from standard-notation. Accept n ÷ 4 until the fraction bar is confirmed. Grouped juxtaposition such as 4(n + 2) waits until grouping-parentheses. Distinguish an expression from an equation: the cost of n notebooks is 3n, not '3n = ...'.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal standard-notation",
+     "topic": "subgoal:standard-notation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal additive-vs-multiplicative",
+     "topic": "subgoal:additive-vs-multiplicative",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Recording a calculation as an unevaluated numerical expression (5.OA.A.2)",
+     "topic": "primary.numbers.order-of-operations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Operand positions and sum/difference/product/quotient vocabulary for expressions",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.expressions.expression-unfinished-until-answer",
+    "mc.expressions.reads-coefficient-as-addition",
+    "mc.expressions.writes-coefficient-after-variable"
+   ],
+   "standards": [
+    "6.EE.A.2.a",
+    "6.EE.B.6",
+    "6.7B",
+    "MA.6.AR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "subtraction-order",
+   "stage": 1,
+   "order": 5,
+   "title": "Put subtraction operands in the right order (reversed word order)",
+   "new_element": "Assigning context quantities to the ordered roles of a subtraction when the symbol order reverses the word order",
+   "cases": "Reversed: '5 less than n' and '4 fewer than n' give n - 5 and n - 4, and 'subtract n from 20' gives 20 - n. Direct: 'n minus 5', 'the difference of n and 5'. An amount left over.\n\nNumerical checks are teacher-supported and stay within differences within 10. First work out the story value. Then read whether the expression does the same operation to the same numbers. When an expression would take a larger number from a smaller one, say that it cannot give the story's amount. Do not compute a negative result.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal one-op-direct",
+     "topic": "subgoal:one-op-direct",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtraction as take-away and compare; order matters for subtraction",
+     "topic": "primary.numbers.subtraction-to-10",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Evaluating a one-operation expression at a given whole-number value (6.EE.A.2.c, part of the L1 gate)",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.expressions.reverses-less-than-subtraction"
+   ],
+   "standards": [
+    "6.EE.A.2.a",
+    "MA.6.AR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "division-order",
+   "stage": 1,
+   "order": 6,
+   "title": "Put division operands in the right order in sharing and grouping contexts",
+   "new_element": "Assigning context quantities to the dividend and divisor roles, including a variable divisor",
+   "cases": "Sharing and grouping:\n- n items shared among 4 (n/4) versus 24 items shared among n people (24/n);\n- 'divided by' (direct) versus 'divided into' or 'shared among' (decided by the context).\nUse positive divisors. Numerical checks use only exact quotients from division facts.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal one-op-direct",
+     "topic": "subgoal:one-op-direct",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Division as sharing and as grouping",
+     "topic": "primary.numbers.division-facts",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Exact quotients within the division facts (readiness check, no new link)",
+     "topic": "primary.numbers.division-facts",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.swaps-groups-and-group-size",
+    "mc.mul-div.reverses-roles-in-division-situation"
+   ],
+   "standards": [
+    "6.EE.A.2.a",
+    "MA.6.AR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "times-as-many-direction",
+   "stage": 1,
+   "order": 7,
+   "title": "Put the factor on the right quantity in 'times as many' statements, in both directions",
+   "new_element": "The direction of a multiplicative comparison with a variable: which quantity gets the factor",
+   "cases": "'4 times as many students as teachers', in both directions:\n- with t teachers, the students are 4t;\n- with s students, the teachers are s/4 (the division reading from division-order).\n\nThe numerical meaning of 'times as many' (4.OA.A.1-2) is retrieved from the Grade 4 multiplicative comparison topic, not re-taught; new instruction goes to the direction when one quantity is a letter.\n\n'Half as many' is written t/2, with even counts only. (1/2)t waits until fraction multiplication is established; that topic is not an ancestor.\n\nChecks use teacher counts 1-10 and student counts that are multiples of 4 up to 40, so products and quotients stay within the facts. They are teacher-supported.",
+   "prior": [
+    {
+     "skill": "Multiplicative comparison: interpret and solve 'times as many' with unknown product or unknown smaller quantity (4.OA.A.1-2)",
+     "topic": "primary.numbers.multiplicative-comparison",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal additive-vs-multiplicative",
+     "topic": "subgoal:additive-vs-multiplicative",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal one-op-direct",
+     "topic": "subgoal:one-op-direct",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal division-order (the smaller quantity as a quotient)",
+     "topic": "subgoal:division-order",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Products with factors 1-10 used in the check (readiness check, no new link)",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Exact quotients within the division facts used in the check",
+     "topic": "primary.numbers.division-facts",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.expressions.reverses-multiplicative-comparison",
+    "mc.expressions.letter-as-object-label"
+   ],
+   "standards": [
+    "6.EE.A.2.a",
+    "6.EE.B.6",
+    "MA.6.AR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "two-op-no-grouping",
+   "stage": 2,
+   "order": 8,
+   "title": "Write two-operation expressions that need no parentheses",
+   "new_element": "Combining two context relationships into one expression",
+   "cases": "Rate plus a fixed amount (3n + 4), amount left (20 - 2n), share plus extra (n/4 + 2). One variable, whole-number constants.\n\nNumerical checks in this stage only where the values stay within the facts and within 10 for sums and differences (for example 3n + 4 at n = 1 or 2). Amount-left expressions such as 20 - 2n are written and read here but not evaluated; their evaluation waits for stage 3, where subtraction within 100 is linked.\n\nLate case (235-Q4): a decimal money rate or fee given in the problem ('$1.50 per pack plus $4 shipping' -> 1.50n + 4). Write only; never evaluate with decimals.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal subtraction-order",
+     "topic": "subgoal:subtraction-order",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal division-order",
+     "topic": "subgoal:division-order",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Conventional order of operations (precedence without parentheses) for reading a written expression",
+     "topic": "primary.numbers.order-of-operations",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.expressions.applies-one-time-amount-to-each-item",
+    "mc.expressions.combines-unlike-terms"
+   ],
+   "standards": [
+    "6.EE.A.2.a",
+    "6.EE.B.6",
+    "MA.6.AR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "grouping-parentheses",
+   "stage": 2,
+   "order": 9,
+   "title": "Use parentheses when an operation acts on a whole quantity",
+   "new_element": "Grouping symbols that show the scope of an operation in a context",
+   "cases": "Contrasts, each with its own test value so that products stay in the facts and sums stay within 10:\n- 3(n + 4) with 3n + 4, test n = 2 (18 versus 10);\n- (n + 6)/3 with n + 6/3, test n = 3 (3 versus 5);\n- 2(n + 5) with 2n + 5, test n = 2 (14 versus 9), as a supported transfer example on a labeled rectangle n units long and 5 units wide with all four side lengths shown, so the boundary is n + 5 + n + 5.\n\nThe core items use bags-and-beads and sharing contexts; perimeter is never assumed knowledge. Use one variable, two operations and one level of grouping, with no exponents or nested groups. Grouped juxtaposition (3 × (n + 4) -> 3(n + 4)) is introduced here. Two-variable formulas such as 2(L + W) are a later, scaffolded extension. Check readiness for grouped numerical expressions (5.OA.A.1) before this sub-goal.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal two-op-no-grouping",
+     "topic": "subgoal:two-op-no-grouping",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal standard-notation (juxtaposition extended to a group)",
+     "topic": "subgoal:standard-notation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Parentheses in numerical expressions (5.OA.A.1); readiness check before this sub-goal",
+     "topic": "primary.numbers.order-of-operations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluating an expression at a given value (part of the L1 gate)",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.properties.spoken-order-without-grouping"
+   ],
+   "standards": [
+    "6.EE.A.2.a",
+    "6.EE.A.2.b",
+    "MA.6.AR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "terms-in-context",
+   "stage": 2,
+   "order": 10,
+   "title": "Identify the terms of a sum and say what each one means, with units",
+   "new_element": "Splitting a sum into its additive terms and linking each term to a quantity in the context",
+   "cases": "Sums first (an + b, as in 3n + 4): name the two additive terms and their meanings.\n\nThen differences, such as the amount left after w weeks, 40 - 3w. Name the starting amount (40), the amount subtracted (3w) and the subtraction relationship. Do not call 3w an additive term of 40 - 3w. Signed-term language (40 + (-3w)) waits for grade 7, when signed-number operations are available.\n\nConstant as a fixed or starting amount; variable term as a subtotal. No negative-number computation.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal two-op-no-grouping",
+     "topic": "subgoal:two-op-no-grouping",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal define-variable",
+     "topic": "subgoal:define-variable",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Vocabulary sum, difference, product, quotient for numerical expressions",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.expressions.counts-symbols-as-terms",
+    "mc.integers.minus-sign-detached-from-term",
+    "mc.expressions.keeps-constants-drops-variable-terms"
+   ],
+   "standards": [
+    "6.EE.A.2.b",
+    "MA.6.AR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "coefficient-meaning",
+   "stage": 2,
+   "order": 11,
+   "title": "Identify the coefficient and read it as the multiplier of the variable in context",
+   "new_element": "The coefficient as the number that multiplies the variable, read in context as an amount for each one, a number of groups, or a comparison factor",
+   "cases": "Whole-number coefficients 2-10, then an implied coefficient of 1. Three readings:\n- an amount for each one ($3 for each pack, $2 for each mile);\n- a number of equal groups (3 bags of n beads, 3n);\n- a comparison factor (4 in 4t, '4 times as many').\n\nLate case (235-Q4): a decimal money coefficient given in the problem (2.50 in 2.50n + 3 is $2.50 for each item; 2.5n and 2.50n are the same expression). Interpret only; no decimal computation.\n\nDistinguish the coefficient from the constant, and ask which part changes when the variable grows. Rate-unit wording ('dollars per mile', 'miles per hour') appears only in rate examples, after a readiness check of understanding rates. It does not gate the sub-goal.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal terms-in-context",
+     "topic": "subgoal:terms-in-context",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal times-as-many-direction (comparison factor)",
+     "topic": "subgoal:times-as-many-direction",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Product and factor vocabulary",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Rate language ('per', unit rate) for the rate examples only; readiness check, non-blocking recommendation",
+     "topic": "primary.ratios.understand-rates",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.expressions.misnames-coefficient",
+    "mc.expressions.reads-coefficient-as-addition",
+    "mc.expressions.letter-as-object-label"
+   ],
+   "standards": [
+    "6.EE.A.2.b",
+    "MA.6.AR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "group-as-entity",
+   "stage": 2,
+   "order": 12,
+   "title": "Read a grouped part as one quantity in the context",
+   "new_element": "Viewing an already-written group as one meaningful quantity (a factor or a dividend)",
+   "cases": "Core: a sum inside a product, 3(n + 4), where n + 4 is the beads in one bag; a sum inside a quotient, (n + 6)/3, where n + 6 is all the stickers before sharing. Explain the group first, then the whole expression, and name 3(n + 4) as a product of two factors, 3 and (n + 4).\n\nSupported transfer: 2(n + 5) on a labeled rectangle n units long and 5 units wide with all four sides shown, where n + 5 is one length plus one width (half the way around). Perimeter is shown on the diagram, not assumed.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal grouping-parentheses",
+     "topic": "subgoal:grouping-parentheses",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal terms-in-context (meaning of a sum's parts)",
+     "topic": "subgoal:terms-in-context",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Interpreting a numerical expression without evaluating it, e.g. 3 × (18932 + 921) is three times as large as 18932 + 921 (5.OA.A.2)",
+     "topic": "primary.numbers.order-of-operations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.expressions.misses-group-as-one-quantity",
+    "mc.properties.partial-distribution"
+   ],
+   "standards": [
+    "6.EE.A.2.b",
+    "MA.6.AR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "expression-to-story",
+   "stage": 2,
+   "order": 13,
+   "title": "Write a context that fits a given expression",
+   "new_element": "Generating a context from an expression (reverse translation)",
+   "cases": "One-operation expressions, and two-operation expressions with and without grouping (20 - 3n, 4(n + 2)). The story must describe an amount, not an equation with an answer. Whole-number and whole-dollar values; a given decimal money coefficient (1.50n) may appear as a late case.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal subtraction-order",
+     "topic": "subgoal:subtraction-order",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal group-as-entity",
+     "topic": "subgoal:group-as-entity",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal coefficient-meaning",
+     "topic": "subgoal:coefficient-meaning",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.expressions.expression-unfinished-until-answer",
+    "mc.properties.subtraction-division-commutative"
+   ],
+   "standards": [
+    "6.EE.A.2.a",
+    "6.EE.B.6",
+    "6.7B",
+    "MA.6.AR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "refute-with-given-value",
+   "stage": 3,
+   "order": 14,
+   "title": "Show that an expression does not fit, using a given value",
+   "new_element": "Comparing the result worked out from the story with the expression's value, and reading a mismatch as a counterexample",
+   "cases": "Candidates whose wrong value can be computed in whole numbers:\n- missing parentheses: 3n + 4 for three bags of n + 4, or n + 6/3 for (n + 6)/3;\n- a reversed 'times as many', with values that keep both results whole (t = 8: 4t = 32 versus t/4 = 2);\n- a correct candidate.\n\nSums and differences stay within 100, products come from facts 1-10 and quotients from division facts; all money values are whole dollars. Reversed subtraction or division, whose wrong value would be negative or less than 1, is handled in reject-by-size.",
+   "prior": [
+    {
+     "skill": "Substituting a value into every occurrence of the variable and evaluating one- and two-operation expressions (6.EE.A.2.c)",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Sums within 100",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Differences within 100",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Products with factors 1-10 (readiness check, no new link)",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Exact quotients within the division facts (readiness check, no new link)",
+     "topic": "primary.numbers.division-facts",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal grouping-parentheses",
+     "topic": "subgoal:grouping-parentheses",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal times-as-many-direction",
+     "topic": "subgoal:times-as-many-direction",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.expressions.evaluation-slip-misleads-context-check",
+    "mc.statistics.simulation-output-as-data"
+   ],
+   "standards": [
+    "6.EE.A.2.c",
+    "6.EE.A.4",
+    "6.7C",
+    "MA.6.AR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "reject-by-size",
+   "stage": 3,
+   "order": 15,
+   "title": "Reject a reversed candidate by its size, without computing it",
+   "new_element": "Judging a candidate's value impossible for the story (below zero, or below 1 when the share must exceed 1) from the relative sizes of its operands, without computing it",
+   "cases": "Reversed subtraction: with Jada's n = 12, 5 - n takes a larger amount from a smaller one. Its value would be below zero, so it cannot be Leo's positive amount. Do not compute the negative number.\n\nReversed division: first establish the size argument with a sharing model and check it orally before independent practice: 6 crackers shared among 24 children are not enough for each child to get a whole cracker, so each share is less than 1. Then, with 24 markers shared among n = 6 students, n/24 = 6/24 is less than 1 because 6 is less than 24, while the story's share, 24/6 = 4, is more than 1. No fraction computation.\n\nReversed comparison: a candidate that gives fewer students than teachers when the story says more. Teach this check explicitly and contrast it with cases where both values can be computed.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal refute-with-given-value",
+     "topic": "subgoal:refute-with-given-value",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal subtraction-order",
+     "topic": "subgoal:subtraction-order",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal division-order",
+     "topic": "subgoal:division-order",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Comparing two whole numbers (which is larger)",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Numbers below zero exist and are less than any positive amount (no signed computation)",
+     "topic": "primary.numbers.negative-numbers-introduction",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.judges-only-by-computing",
+    "mc.expressions.checks-expression-without-story",
+    "mc.integers.smaller-from-larger-subtraction"
+   ],
+   "standards": [
+    "6.EE.A.4",
+    "6.7C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "choose-separating-value",
+   "stage": 3,
+   "order": 16,
+   "title": "Choose an allowed value that separates the two expressions",
+   "new_element": "Selecting a test value within the context's domain that makes the wrong and the right expression differ",
+   "cases": "Coincidence values: n = 5 for n - 5 versus 5 - n; n = 2 for 2n versus n + 2; n = 1 for 7n versus 3n + 4.\n\nAny allowed value is a good test if it produces a mismatch, including 0 and 1. For example, n = 0 separates 3(n + 4) = 12 from 3n + 4 = 4, and n = 0 separates 2n from n + 2. Contrast real coincidence values with successful tests.\n\nAvoid values that are impossible in the context (2.5 tickets). When the separating value makes one candidate below zero, reject it by size instead of computing it.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal refute-with-given-value",
+     "topic": "subgoal:refute-with-given-value",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal reject-by-size",
+     "topic": "subgoal:reject-by-size",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal define-variable (sensible values)",
+     "topic": "subgoal:define-variable",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.expressions.excludes-zero-and-one-tests",
+    "mc.expressions.chooses-non-separating-test-value",
+    "mc.functions-concept.invalid-counterexample"
+   ],
+   "standards": [
+    "6.EE.A.4",
+    "6.EE.B.6",
+    "6.7C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "counterexample-asymmetry",
+   "stage": 3,
+   "order": 17,
+   "title": "Explain what a failing fit test proves and what a passing test does not",
+   "new_element": "Applying the counterexample asymmetry to claims that an expression fits a context (the story value is the reference)",
+   "cases": "Cases:\n- One mismatch with the story value rejects an expression.\n- Agreement at one or a few values does not prove that it fits.\n- Harmless reordering (3n + 4 versus 4 + 3n, n × 3 versus 3n) is not an error.\n- Critique a peer's claim (MP3).\n\nIf Algebraic expressions stage 3 (equivalent expressions with counterexamples) is done, retrieve the general counterexample logic and spend new instruction on applying it to claims that an expression fits a story. Otherwise, teach the general logic briefly here first (taught inline, no gate on a logic topic).",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal choose-separating-value",
+     "topic": "subgoal:choose-separating-value",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Equivalent expressions investigated with structure and counterexamples (stage 3 of the source; retrieval if completed)",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Order does not matter for addition (and multiplication) but does for subtraction",
+     "topic": "primary.numbers.addition-to-10",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Two expressions name the same number when they agree for the value used (meaning of equality)",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.properties.rewriting-changes-value",
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "6.EE.A.4",
+    "6.7C"
+   ],
+   "scope": "core"
+  }
+ ]
+}

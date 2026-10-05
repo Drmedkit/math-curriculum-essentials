@@ -1,0 +1,1003 @@
+{
+ "id": "secondary-t6-28-equations-of-circles",
+ "title": "Equations of circles",
+ "strand": "Geometry",
+ "grade": "HS",
+ "grade_note": "HS Geometry (grades 9-10; Math II in the integrated pathway)",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Explain that a circle is the set of all points in a plane at a fixed positive distance r from its center (the curve, not the disk), and decide whether given points lie on, inside, or outside a circle by comparing their distance from the center with r (or their squared distance with r^2), including in the coordinate plane."
+  },
+  {
+   "stage": 2,
+   "text": "Explain that the graph of an equation in x and y is the set of all its solution points, derive the equation (x - h)^2 + (y - k)^2 = r^2 from the Pythagorean theorem, and use it to write the standard-form equation of a circle given its center and radius (including zero or negative center coordinates and non-integer radii) or given its center and a point on the circle."
+  },
+  {
+   "stage": 3,
+   "text": "Rewrite an equation of the form A(x^2 + y^2) + Dx + Ey + F = 0 (A not zero) in standard form by completing the square in x and y, state the center and radius (or explain why the graph is a single point or has no points), graph the circle and state its domain and range, write the tangent line at a given point on the circle, justify why the rewriting does not change the set of points, and use the equation to decide and interpret whether a point lies on, inside, or outside the circle in a context."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSG-GPE.A.1",
+   "HSG-CO.A.1",
+   "HSG-GPE.B.4",
+   "HSA-SSE.A.2",
+   "HSA-REI.D.10"
+  ],
+  "teks": [
+   "G.12E"
+  ],
+  "best": [
+   "MA.912.GR.7.2",
+   "MA.912.GR.7.3",
+   "MA.912.GR.3.3"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t5-38-pythagorean-theorem",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "locus-on-grid",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "locus-on-grid",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-05-factoring-polynomials",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "complete-one-square",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-12-solving-quadratic-equations",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "complete-one-square",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-21-area-and-circumference-of-circles",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "locus-definition",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t6-26-circle-theorems",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "tangent-at-point",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t6-25-equations-of-lines-parallel-and-perpendicular",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "tangent-at-point",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-25-equations-of-lines-parallel-and-perpendicular",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "tangent-at-point",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-31-systems-of-linear-equations",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "tangency-point-from-line",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-09-linear-functions-and-slope",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "circle-domain-range",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-03-radicals-and-rational-exponents",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "read-radius",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "locus-definition",
+   "stage": 1,
+   "order": 1,
+   "title": "Define a circle as all points in a plane at a fixed distance from a center",
+   "new_element": "Circle as the exact-distance locus (the curve, not the disk)",
+   "cases": "Diagrams with no coordinates: different centers and radii. Points on, inside and outside the curve. Ask whether the center itself belongs to the circle.",
+   "prior": [
+    {
+     "skill": "Circle vocabulary: center, radius, diameter (7.G.B.4)",
+     "topic": "secondary-t5-21-area-and-circumference-of-circles",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.boundary-versus-inside"
+   ],
+   "standards": [
+    "HSG-CO.A.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "locus-on-grid",
+   "stage": 1,
+   "order": 2,
+   "title": "Find points at distance r from a center on a coordinate grid",
+   "new_element": "Testing locus membership by computing the center-to-point distance in coordinates",
+   "cases": "Center at the origin, then off the origin, then a center with negative coordinates. r = 5 or 10, so lattice points come from 3-4-5 and 6-8-10 triangles plus the four axis points.",
+   "prior": [
+    {
+     "skill": "Circle as the exact-distance locus",
+     "topic": "subgoal:locus-definition",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Distance between two points in the coordinate plane via the Pythagorean theorem, including negative coordinates (8.G.B.8)",
+     "topic": "secondary-t5-38-pythagorean-theorem",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Plot points in four quadrants; horizontal and vertical distances (6.NS.C.8)",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.circles.negative-coordinates-off-circle",
+    "mc.circles.only-axis-points-on-circle"
+   ],
+   "standards": [
+    "HSG-GPE.A.1",
+    "HSG-GPE.B.4",
+    "MA.912.GR.7.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "on-inside-outside",
+   "stage": 1,
+   "order": 3,
+   "title": "Classify a point as on, inside or outside a circle by comparing its distance with a supplied radius",
+   "new_element": "Three-way comparison d < r, d = r, d > r",
+   "cases": "Radius always supplied. Distances either given directly or computed with whole-number results (axis-aligned points, 3-4-5 and 5-12-13 triangles). Centers at the origin and off it. No irrational distances and no inferred radius yet.",
+   "prior": [
+    {
+     "skill": "Locus membership by coordinate distance",
+     "topic": "subgoal:locus-on-grid",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Coordinate distance via the Pythagorean theorem with whole-number results (8.G.B.8)",
+     "topic": "secondary-t5-38-pythagorean-theorem",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.circles.coordinate-compared-with-radius"
+   ],
+   "standards": [
+    "HSG-GPE.B.4",
+    "MA.912.GR.3.3",
+    "MA.912.GR.7.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "compare-squared-distances",
+   "stage": 1,
+   "order": 4,
+   "title": "Compare d^2 with r^2 to classify points whose distance is irrational",
+   "new_element": "Comparing d^2 with r^2 instead of d with r (order is preserved for nonnegative numbers)",
+   "cases": "First, why the comparison works: both distances are nonnegative, so d < r exactly when d^2 < r^2. Then points such as (4, 4) with radius 5 (32 vs 25) and (1, 2) with radius 3 (5 vs 9). Transfer cases come last: irrational coordinates (1, sqrt3), and a radius that must first be inferred from a boundary point (the HSG-GPE.B.4 example: the circle centered at the origin through (0, 2)).",
+   "prior": [
+    {
+     "skill": "Three-way distance comparison with r",
+     "topic": "subgoal:on-inside-outside",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Squares of whole numbers to 20 (entry check at the start of stage 1, before first use)",
+     "topic": "primary.numbers.squares-powers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "(sqrt a)^2 = a from the definition of square root as a solution of x^2 = p (8.EE.A.2), used for (sqrt3)^2 = 3 in the transfer cases",
+     "topic": "secondary-t5-28-square-roots-and-cube-roots",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.circles.radius-as-squared-distance-threshold",
+    "mc.exponents-roots.squaring-reverses-order"
+   ],
+   "standards": [
+    "HSG-GPE.B.4",
+    "MA.912.GR.3.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "graph-as-solution-set",
+   "stage": 2,
+   "order": 5,
+   "title": "Read the graph of a two-variable equation as exactly the set of its solution pairs",
+   "new_element": "The graph of an equation is all and only its solution pairs (HSA-REI.D.10), whether or not it defines a function",
+   "cases": "A linear equation (2x + y = 6): test points by substitution, plot the solutions, and check a point off the line. Then a nonlinear function (y = x^2 - 1). Then x = y^2, which is not a function (two y-values for one x), so that a graph is not mistaken for a function. Every case asks both questions: does every plotted point satisfy the equation, and is every solution plotted? Supporting bridge content for HSA-REI.D.10.",
+   "prior": [
+    {
+     "skill": "Substitute values for variables in an expression and evaluate (6.EE.A.2c)",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Plot points in all four quadrants (6.NS.C.8)",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.only-functions-have-graphs",
+    "mc.functions-concept.graph-is-only-plotted-points"
+   ],
+   "standards": [
+    "HSA-REI.D.10"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "derive-origin",
+   "stage": 2,
+   "order": 6,
+   "title": "Derive x^2 + y^2 = r^2 for an origin-centered circle from a right triangle to a variable point",
+   "new_element": "Using a variable point (x, y) in the Pythagorean relation",
+   "cases": "Numeric r with a specific point first, then a general point (x, y). Points in all four quadrants and on the axes (degenerate triangle).",
+   "prior": [
+    {
+     "skill": "Pythagorean theorem for a coordinate right triangle (8.G.B.8)",
+     "topic": "secondary-t5-38-pythagorean-theorem",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Graph of an equation as its solution set",
+     "topic": "subgoal:graph-as-solution-set",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Circle as the exact-distance locus",
+     "topic": "subgoal:locus-definition",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.circles.negative-coordinates-off-circle",
+    "mc.circles.radius-as-squared-distance-threshold",
+    "mc.right-triangles-trig.adds-lengths-not-squares"
+   ],
+   "standards": [
+    "HSG-GPE.A.1",
+    "G.12E",
+    "MA.912.GR.7.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "displacement-legs",
+   "stage": 2,
+   "order": 7,
+   "title": "Express the squared distance from a general center (h, k) as (x - h)^2 + (y - k)^2",
+   "new_element": "Horizontal and vertical legs as displacements x - h and y - k from a nonzero center",
+   "cases": "Centers in all quadrants and on either axis, integer coordinates from -10 to 10. Numeric centers first, then the letters h and k. Use |x - h| and |y - k| as lengths before squaring.",
+   "prior": [
+    {
+     "skill": "Origin-centered derivation x^2 + y^2 = r^2",
+     "topic": "subgoal:derive-origin",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Signed-number subtraction, x - (-2) = x + 2 (7.NS.A.1); ancestor, fluency entry check before stage 2",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Horizontal and vertical coordinate differences in four quadrants (6.NS.C.8)",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.circles.opposite-displacements-assigned-different-squares",
+    "mc.circles.center-coordinates-swapped-unconditionally",
+    "mc.circles.center-sign-flip"
+   ],
+   "standards": [
+    "HSG-GPE.A.1",
+    "G.12E",
+    "MA.912.GR.7.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "write-standard-form",
+   "stage": 2,
+   "order": 8,
+   "title": "Write the standard-form equation from a given center and radius",
+   "new_element": "Substituting numeric center and radius into the template while keeping x and y as variables",
+   "cases": "(a) center at the origin; (b) center with positive coordinates; (c) negative coordinates, giving (x + 2)^2; (d) center on an axis, giving x^2 + (y + 5)^2; (e) non-integer radius: 1/2, 2.5, sqrt7. Extension (scope extension, not assessed in core): compound radical radii such as 2sqrt3.",
+   "prior": [
+    {
+     "skill": "Squared displacement (x - h)^2 + (y - k)^2",
+     "topic": "subgoal:displacement-legs",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Squaring integers, fractions and decimals ((1/2)^2 = 1/4, 2.5^2 = 6.25) (7.NS.A.2); ancestor, entry check before stage 2",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "(sqrt a)^2 = a, e.g. (sqrt7)^2 = 7 (8.EE.A.2)",
+     "topic": "secondary-t5-28-square-roots-and-cube-roots",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Substitute values for parameters in an expression (6.EE.A.2c)",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.circles.center-point-role-swap",
+    "mc.circles.radius-as-squared-distance-threshold",
+    "mc.integers.subtract-negative-as-positive"
+   ],
+   "standards": [
+    "HSG-GPE.A.1",
+    "G.12E",
+    "MA.912.GR.7.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "write-from-center-and-point",
+   "stage": 2,
+   "order": 9,
+   "title": "Write the equation from the center and one point on the circle",
+   "new_element": "Computing r^2 directly from a center-to-point distance",
+   "cases": "Integer r; r^2 not a perfect square (leave r^2 = 13, no square root needed); center with negative coordinates.",
+   "prior": [
+    {
+     "skill": "Standard form from center and radius",
+     "topic": "subgoal:write-standard-form",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Coordinate distance via the Pythagorean theorem (8.G.B.8)",
+     "topic": "secondary-t5-38-pythagorean-theorem",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.circles.on-circle-point-used-as-center",
+    "mc.decimals.intermediate-precision-always-invalid"
+   ],
+   "standards": [
+    "HSG-GPE.A.1",
+    "G.12E",
+    "MA.912.GR.7.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "read-center",
+   "stage": 3,
+   "order": 10,
+   "title": "Identify the center from a standard-form equation",
+   "new_element": "Recovering center coordinates as the values that make each squared displacement zero",
+   "cases": "Plus and minus signs; a missing shift (x^2 + (y - 4)^2 = 9); terms in reversed order ((y - 4)^2 + (x + 2)^2); simple fractional shifts.",
+   "prior": [
+    {
+     "skill": "Standard form from center and radius",
+     "topic": "subgoal:write-standard-form",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signed constants; solve x + 3 = 0",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.circles.center-coordinate-variable-swap",
+    "mc.circles.center-sign-flip"
+   ],
+   "standards": [
+    "HSG-GPE.A.1",
+    "HSA-SSE.A.2",
+    "G.12E",
+    "MA.912.GR.7.2",
+    "MA.912.GR.7.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "read-radius",
+   "stage": 3,
+   "order": 11,
+   "title": "Recover the radius as the positive square root of the right-hand constant",
+   "new_element": "Interpreting the positive square root of r^2 as a geometric radius",
+   "cases": "Perfect squares to 100; fractions such as 9/4 (checked through (3/2)^2 = 9/4); non-squares such as 7 or 20 (exact sqrt20 and 2sqrt5 both accepted; simplifying is not required).",
+   "prior": [
+    {
+     "skill": "Standard form from center and radius",
+     "topic": "subgoal:write-standard-form",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Square roots of perfect squares to 100",
+     "topic": "primary.numbers.square-roots-of-perfect-squares",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Principal square root: sqrt q names the nonnegative root, unlike the two solutions of x^2 = q (source topic stage 3; principal-root entry check before read-radius)",
+     "topic": "secondary-t5-28-square-roots-and-cube-roots",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.circles.rejects-irrational-radius",
+    "mc.circles.r-squared-read-as-radius",
+    "mc.exponents-roots.principal-root-as-plus-minus"
+   ],
+   "standards": [
+    "HSG-GPE.A.1",
+    "G.12E",
+    "MA.912.GR.7.2",
+    "MA.912.GR.7.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "general-form-recognize",
+   "stage": 3,
+   "order": 12,
+   "title": "Recognize the general form x^2 + y^2 + Dx + Ey + F = 0 as an expanded standard form",
+   "new_element": "General (expanded) form of a circle equation",
+   "cases": "Expand a given standard form. Decide which of several equations can be circles (equal x^2 and y^2 coefficients, no xy term).",
+   "prior": [
+    {
+     "skill": "Expand (x - h)^2 and recognize perfect-square trinomials (HSA-APR.A.1)",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Center from standard form",
+     "topic": "subgoal:read-center",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.circles.general-form-center-minus-d-e",
+    "mc.circles.unequal-squared-coefficients-circle",
+    "mc.circles.general-form-signed-constant-as-radius-squared"
+   ],
+   "standards": [
+    "HSG-GPE.A.1",
+    "HSA-SSE.A.2",
+    "MA.912.GR.7.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "complete-one-square",
+   "stage": 3,
+   "order": 13,
+   "title": "Complete the square in one variable inside a circle equation, adding to both sides",
+   "new_element": "Completing the square as an equation step: adding (b/2)^2 to both sides",
+   "cases": "Only x needs completing (x^2 - 6x + y^2 = 7), then only y. Even linear coefficients.",
+   "prior": [
+    {
+     "skill": "Complete the square for x^2 + bx in an equation (HSA-REI.B.4.a), including recognizing and rewriting the resulting perfect-square trinomial (x^2 - 6x + 9 = (x - 3)^2)",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "General form of a circle equation",
+     "topic": "subgoal:general-form-recognize",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Center from standard form",
+     "topic": "subgoal:read-center",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Radius from standard form",
+     "topic": "subgoal:read-radius",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.cs-unbalanced",
+    "mc.quadratic-polynomial.cs-wrong-term"
+   ],
+   "standards": [
+    "HSG-GPE.A.1",
+    "HSA-SSE.A.2",
+    "MA.912.GR.7.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "complete-two-squares",
+   "stage": 3,
+   "order": 14,
+   "title": "Complete the square in both x and y within one equation",
+   "new_element": "Coordinating two completed squares (with regrouping) in one equivalent equation",
+   "cases": "Terms in mixed order (x^2 + 4x + y^2 - 10y - 7 = 0, or y-terms first). A constant on the left that must be moved. Even coefficients only.",
+   "prior": [
+    {
+     "skill": "One completed square in a circle equation",
+     "topic": "subgoal:complete-one-square",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Center from standard form",
+     "topic": "subgoal:read-center",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.circles.general-form-signed-constant-as-radius-squared",
+    "mc.quadratic-polynomial.compensates-only-one-of-two-squares",
+    "mc.quadratic-polynomial.cs-groups-mixed"
+   ],
+   "standards": [
+    "HSG-GPE.A.1",
+    "HSA-SSE.A.2",
+    "MA.912.GR.7.2",
+    "MA.912.GR.7.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "odd-coefficients",
+   "stage": 3,
+   "order": 15,
+   "title": "Handle odd linear coefficients (fractional center and r^2)",
+   "new_element": "Fractional completion constant (b/2)^2 inside the circle equation",
+   "cases": "x^2 + y^2 + 5x - 3y = 0. One odd and one even coefficient.",
+   "prior": [
+    {
+     "skill": "Two completed squares in one equation",
+     "topic": "subgoal:complete-two-squares",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Squaring and adding fractions ((5/2)^2 = 25/4)",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.squares-only-fraction-denominator",
+    "mc.quadratic-polynomial.fraction-coefficients-rounded"
+   ],
+   "standards": [
+    "HSG-GPE.A.1",
+    "MA.912.GR.7.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "normalize-leading-coefficient",
+   "stage": 3,
+   "order": 16,
+   "title": "Divide out an equal non-unit leading coefficient before completing the square",
+   "new_element": "Normalizing the x^2 and y^2 coefficients to 1",
+   "cases": "2x^2 + 2y^2 - 8x + 12y - 6 = 0; 3x^2 + 3y^2 = 27.",
+   "prior": [
+    {
+     "skill": "Two completed squares in one equation",
+     "topic": "subgoal:complete-two-squares",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Divide every term of an equation by a constant (HSA-REI.A.1)",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.cs-not-dividing-a"
+   ],
+   "standards": [
+    "HSG-GPE.A.1",
+    "MA.912.GR.7.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "degenerate-cases",
+   "stage": 3,
+   "order": 17,
+   "title": "Decide from the sign of r^2 whether the equation is a circle, a single point or empty",
+   "new_element": "The sign of the right-hand constant decides whether the graph exists",
+   "cases": "One case each of r^2 > 0, = 0 and < 0, both in standard form and after rewriting from general form.",
+   "prior": [
+    {
+     "skill": "Two completed squares in one equation",
+     "topic": "subgoal:complete-two-squares",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Circle as the exact-distance locus",
+     "topic": "subgoal:locus-definition",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "A real square is never negative",
+     "topic": "primary.numbers.squares-powers",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.conic-assumes-nondegenerate",
+    "mc.advanced-algebra.negative-radius-squared-sign-dropped"
+   ],
+   "standards": [
+    "HSG-GPE.A.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "graph-circle",
+   "stage": 3,
+   "order": 18,
+   "title": "Graph a circle from its standard or general form using the center and four extreme points",
+   "new_element": "Sketching the circle from the center and the four points (h ± r, k) and (h, k ± r)",
+   "cases": "Standard form with integer radius first, then general form that must be rewritten first (complete the square), then a non-integer radius (plot the extreme points at approximate positions, labelled exactly). Centers in all quadrants. Vocabulary note only: a circle is the conic with eccentricity 0 (not assessed beyond recall; eccentricity itself belongs to the conic-sections topic).",
+   "prior": [
+    {
+     "skill": "Center from standard form",
+     "topic": "subgoal:read-center",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Radius from standard form",
+     "topic": "subgoal:read-radius",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Rewrite general form by completing two squares",
+     "topic": "subgoal:complete-two-squares",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Plot points in all four quadrants (6.NS.C.8)",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.boundary-versus-inside",
+    "mc.circles.r-squared-read-as-radius",
+    "mc.functions-concept.straight-segments-for-curve"
+   ],
+   "standards": [
+    "MA.912.GR.7.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "circle-domain-range",
+   "stage": 3,
+   "order": 19,
+   "title": "State the domain and range of a circle as key features",
+   "new_element": "Domain h - r <= x <= h + r and range k - r <= y <= k + r as key features of a circle",
+   "cases": "Read from a graph, then from standard form, then from general form. Write each in inequality notation and in set-builder notation, e.g. {x | -2 <= x <= 8}. Interval notation ([-2, 8]) as an optional extension case until the function-notation owner teaches it. Contrast with a line or parabola whose domain is all real numbers; note that the circle is not a function even though it has a domain and range.",
+   "prior": [
+    {
+     "skill": "Graph from center and extreme points",
+     "topic": "subgoal:graph-circle",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Radius from standard form",
+     "topic": "subgoal:read-radius",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Domain as the set of allowed inputs; compound inequalities with included endpoints",
+     "topic": "secondary-t6-09-linear-functions-and-slope",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.circles.center-coordinates-swapped-unconditionally",
+    "mc.circles.r-squared-read-as-radius",
+    "mc.functions-concept.domain-ignores-excluded-inputs",
+    "mc.linear-equations.inclusive-excludes-boundary"
+   ],
+   "standards": [
+    "MA.912.GR.7.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "justify-locus-equivalence",
+   "stage": 3,
+   "order": 20,
+   "title": "Justify that the equation describes exactly the locus and that rewriting preserves it",
+   "new_element": "Two-direction argument that the geometric and algebraic point sets are equal",
+   "cases": "General center (h, k), r > 0. Argue in both directions (circle point satisfies the equation; a solution is at distance r). Explain that completing the square on both sides keeps the solution set.",
+   "prior": [
+    {
+     "skill": "Squared displacement (x - h)^2 + (y - k)^2",
+     "topic": "subgoal:displacement-legs",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Graph of an equation as its solution set",
+     "topic": "subgoal:graph-as-solution-set",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Two completed squares in one equation",
+     "topic": "subgoal:complete-two-squares",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Equivalent equations preserve solutions (HSA-REI.A.1)",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.iff-one-direction-only",
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "HSG-GPE.A.1",
+    "HSA-REI.D.10",
+    "G.12E"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "tangent-at-point",
+   "stage": 3,
+   "order": 21,
+   "title": "Write the equation of the line tangent to a circle at a given point on it",
+   "new_element": "The coordinate tangent line: slope opposite-reciprocal to the radius slope, through the point of tangency",
+   "cases": "First check that the point is on the circle. Then: radius slope from center to point, opposite reciprocal, point-slope form through the point of tangency. Circle in standard form first, then general form. Separate worked cases for a horizontal radius (vertical tangent x = a) and a vertical radius (horizontal tangent y = b). Real-world cases: an object released from a circular track or sling moves along the tangent; a straight road touching a circular roundabout.",
+   "prior": [
+    {
+     "skill": "Check membership by substitution or squared distance",
+     "topic": "subgoal:compare-squared-distances",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Center from standard form",
+     "topic": "subgoal:read-center",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Tangent is perpendicular to the radius at the point of tangency (HSG-C.A.2)",
+     "topic": "secondary-t6-26-circle-theorems",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Slope from two points (8.EE.B.6 / HSF-IF.B.6)",
+     "topic": "secondary-t6-09-linear-functions-and-slope",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Write the line through a given point perpendicular to a given line (HSG-GPE.B.5)",
+     "topic": "secondary-t6-25-equations-of-lines-parallel-and-perpendicular",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.circles.skips-on-circle-check",
+    "mc.linear-functions.perpendicular-one-operation-only",
+    "mc.coordinate-geometry.tangent-keeps-radius-slope",
+    "mc.coordinate-geometry.tangent-through-center"
+   ],
+   "standards": [
+    "MA.912.GR.3.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "tangency-point-from-line",
+   "stage": 3,
+   "order": 22,
+   "title": "Find the point of tangency from a tangent line and the center, and the parallel tangent on the other side",
+   "new_element": "Intersecting the tangent line with the perpendicular through the center to locate the point of tangency",
+   "cases": "Center at the origin first, then off the origin. Write the perpendicular through the center, solve the system with the tangent line, report the point and r. Then the opposite point (2h - x0, 2k - y0) and the parallel tangent through it. Include one horizontal or vertical tangent line.",
+   "prior": [
+    {
+     "skill": "Coordinate tangent line at a point",
+     "topic": "subgoal:tangent-at-point",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Solve a system of two linear equations by substitution or elimination (8.EE.C.8)",
+     "topic": "secondary-t5-31-systems-of-linear-equations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Write the line through a given point parallel or perpendicular to a given line (HSG-GPE.B.5)",
+     "topic": "secondary-t6-25-equations-of-lines-parallel-and-perpendicular",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.point-reflection-changes-one-coordinate",
+    "mc.coordinate-geometry.axis-line-instead-of-perpendicular",
+    "mc.coordinate-geometry.parallel-perpendicular-slope-swap"
+   ],
+   "standards": [
+    "MA.912.GR.3.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "apply-in-context",
+   "stage": 3,
+   "order": 23,
+   "title": "Use a circle equation to decide, justify and interpret a point's position and the circle's key features in a context",
+   "new_element": "Translating a context question into circle-equation reasoning",
+   "cases": "Map grids with equal scales in miles or feet (cell-tower coverage, sprinkler, circular fence or track). Write the circle from a context's key features (tower location and range). Exact boundary membership first, then inside/outside coverage. The circle given in standard form, then in general form. Interpret center, radius, domain and range in context, including physical restrictions (a sprinkler against a wall covers only part of its circle; only the part of a track above a given line is used).",
+   "prior": [
+    {
+     "skill": "Three-way distance comparison with r",
+     "topic": "subgoal:on-inside-outside",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Compare d^2 with r^2",
+     "topic": "subgoal:compare-squared-distances",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Two completed squares in one equation",
+     "topic": "subgoal:complete-two-squares",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Standard form from center and radius",
+     "topic": "subgoal:write-standard-form",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Domain and range of a circle",
+     "topic": "subgoal:circle-domain-range",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.circles.coordinate-compared-with-radius",
+    "mc.circles.boundary-inclusion-unstated",
+    "mc.circles.center-point-role-swap",
+    "mc.functions-concept.context-domain-all-reals"
+   ],
+   "standards": [
+    "HSG-GPE.B.4",
+    "MA.912.GR.7.2",
+    "MA.912.GR.7.3",
+    "MA.912.GR.3.3"
+   ],
+   "scope": "core"
+  }
+ ]
+}

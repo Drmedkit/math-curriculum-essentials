@@ -1,0 +1,959 @@
+{
+ "id": "secondary-t7-19-regression-models-non-linear",
+ "title": "Quadratic and exponential regression models",
+ "strand": "Statistics & Probability",
+ "grade": "HS",
+ "grade_note": "HS Algebra 2. This is an instructional placement for the full independent fit-compare-justify cycle, not a CCSS-mandated boundary: CCSS high-school standards are not assigned to courses. Integrated-pathway tag: Integrated Math II/III (to confirm against CCSSM Appendix A). Technology fitting (stage 2) and supported residual comparison (stage 1) can appear earlier, in Algebra 1 or Integrated Math I/II. TEKS A.8B and A.9E (Algebra 1) are served by stage 2. AP Precalculus 2.6 revisits model validation but sets no minimum placement.",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Given a data set and supplied linear, quadratic and exponential models, propose candidate families from the scatter-plot shape (and, for equally spaced low-noise tables, a provisional difference/ratio check), compute residuals, and use residual plots (pattern and size relative to units and use) to explain in writing which supplied model describes the trend better, in at least 4 of 5 data sets."
+  },
+  {
+   "stage": 2,
+   "text": "Use technology (TI-84 or Desmos) to fit quadratic and exponential regression models to data (in Texas, also square-root models), naming the tool's fitting convention and re-coding the input as elapsed time when needed. Record each equation with context-appropriate precision, interpret its parameters in context with units, compare self-fitted families by original-response residuals, and use a model to predict and to find the admissible input(s) for a target output."
+  },
+  {
+   "stage": 3,
+   "text": "State a qualified range of inputs over which a fitted model's predictions are reasonable, using the data range, context and the conditions under which the data were collected. Justify choosing a model, choosing none, or asking for more information, using residual evidence, a context mechanism and how competing models' predictions diverge outside the data, not R^2 alone (in Florida, also checking exponential fit with an (x, ln y) linearization)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSS-ID.B.6",
+   "HSS-ID.B.6.a",
+   "HSS-ID.B.6.b",
+   "HSF-IF.B.4",
+   "HSF-LE.A.1.a",
+   "HSF-LE.A.3",
+   "HSF-LE.B.5",
+   "HSF-IF.C.8.b",
+   "HSF-IF.B.5",
+   "HSN-Q.A.1",
+   "HSN-Q.A.3",
+   "HSS-ID.C.9",
+   "HSA-REI.D.11"
+  ],
+  "teks": [
+   "A.8B",
+   "A.9E",
+   "2A.4E",
+   "2A.8A",
+   "2A.8B",
+   "2A.8C",
+   "8A.8B",
+   "8A.9E"
+  ],
+  "best": [
+   "MA.912.DP.2.8",
+   "MA.912.DP.2.9"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t6-16-linear-regression-and-correlation",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "residuals-curved-model",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "family-from-shape",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-13-exponential-functions-and-growth-decay",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "family-from-shape",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-02-reasoning-with-units-and-quantities",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "quadratic-regression",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-25-sampling-and-comparative-inferences",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "context-domain",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "family-from-shape",
+   "stage": 1,
+   "order": 1,
+   "title": "Propose candidate model families from the shape of a scatter plot",
+   "new_element": "Mapping visual curvature features of noisy data (turning point, constant-ratio bending, flattening toward an asymptote) to provisional candidate families, which may stay ambiguous",
+   "cases": "Clear parabola with a visible vertex (opening up and opening down); only one branch of a parabola (looks exponential); exponential growth; exponential decay toward 0; linear baseline for contrast; a short ambiguous interval where a quadratic and an exponential both follow the data; 6-15 noisy points",
+   "prior": [
+    {
+     "skill": "Read scatter plots and describe association (8.SP.A.1)",
+     "topic": "secondary-t5-40-scatter-plots-and-bivariate-data",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize parabola shape, turning point and opening direction",
+     "topic": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize exponential growth/decay shape and asymptote (classify by b)",
+     "topic": "secondary-t6-13-exponential-functions-and-growth-decay",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.family-from-rough-shape",
+    "mc.statistics.shape-identifies-unique-family"
+   ],
+   "standards": [
+    "HSS-ID.B.6.a",
+    "2A.8A",
+    "MA.912.DP.2.8",
+    "MA.912.DP.2.9"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "table-difference-ratio-test",
+   "stage": 1,
+   "order": 2,
+   "title": "Check a table with second differences and successive ratios as provisional evidence",
+   "new_element": "Second-difference test: roughly constant second differences over equal x-steps suggest quadratic data. This is a provisional check that is valid only with equal spacing and low noise, and it can be inconclusive.",
+   "cases": "Introduce the patterns with exact or deliberately low-noise tables at equal x-spacing. Then noisy data, where the result is provisional: 'roughly constant', or 'inconclusive' when second differences or ratios scatter widely. Unequal x-spacing (test not valid without adjustment). Decay data with ratios < 1. Response values near 0, where ratios become unstable. Residuals and context, not the table check, settle noisy cases. Integer tables are no-calculator items.",
+   "prior": [
+    {
+     "skill": "Equal differences vs equal factors over equal intervals (F-LE.A.1.a)",
+     "topic": "secondary-t6-13-exponential-functions-and-growth-decay",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Constant first differences signal linear",
+     "topic": "secondary-t6-09-linear-functions-and-slope",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Candidate families from shape",
+     "topic": "subgoal:family-from-shape",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.family-tests-ignore-input-spacing",
+    "mc.functions-concept.increasing-first-differences-mean-exponential",
+    "mc.statistics.noisy-table-pattern-proves-model-family"
+   ],
+   "standards": [
+    "HSF-LE.A.1.a",
+    "HSS-ID.B.6.a",
+    "2A.8A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "residuals-curved-model",
+   "stage": 1,
+   "order": 3,
+   "title": "Compute residuals for a supplied quadratic or exponential model",
+   "new_element": "Fitted (predicted) values and residuals relative to a curved model rather than a line",
+   "cases": "Quadratic model given; exponential model given (non-integer b, e.g. 50(0.8)^x); positive, negative and zero residuals; a point lying exactly on the curve; residuals keep the response unit; calculator items",
+   "prior": [
+    {
+     "skill": "Residual = observed - predicted and its sign, for a linear fit",
+     "topic": "secondary-t6-16-linear-regression-and-correlation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate ax^2+bx+c with a calculator",
+     "topic": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate a supplied model a*b^x with a calculator",
+     "topic": "secondary-t6-13-exponential-functions-and-growth-decay",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signed decimal subtraction",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.residual-sign-errors",
+    "mc.statistics.expects-points-on-fitted-line",
+    "mc.statistics.one-small-residual-proves-model-quality"
+   ],
+   "standards": [
+    "HSS-ID.B.6.b"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "residual-pattern",
+   "stage": 1,
+   "order": 4,
+   "title": "Use residual-plot patterns to compare supplied models",
+   "new_element": "A systematic residual pattern as evidence that a curved candidate's form is wrong",
+   "cases": "Build the residual plot against the original x-values (including unequal spacing); one model patterned (U or arch) and the other random; both random; both patterned; a residual set that sums to zero but is U-shaped; a model with higher R^2 but curved residuals; linear vs nonlinear and quadratic vs exponential pairs",
+   "prior": [
+    {
+     "skill": "Residuals for a curved model",
+     "topic": "subgoal:residuals-curved-model",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Reading residual plots for linear fits",
+     "topic": "secondary-t6-16-linear-regression-and-correlation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Candidate families from shape",
+     "topic": "subgoal:family-from-shape",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.signed-residual-total-as-fit-objective",
+    "mc.statistics.high-r-settles-everything"
+   ],
+   "standards": [
+    "HSS-ID.B.6.b",
+    "2A.8A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "residual-size",
+   "stage": 1,
+   "order": 5,
+   "title": "Compare residual sizes against units and the intended use",
+   "new_element": "Judging residual size relative to the response unit and the decision the model must support",
+   "cases": "Two patternless models with residuals within about $2 vs about $20; a rescaled plot that makes larger errors look smaller; a decision tolerance stated in context; unit check of residuals taught in-topic (P14)",
+   "prior": [
+    {
+     "skill": "Residual-pattern comparison",
+     "topic": "subgoal:residual-pattern",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Read scaled axes and compare magnitudes",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.compares-across-different-scales",
+    "mc.statistics.patternless-residuals-always-useful"
+   ],
+   "standards": [
+    "HSS-ID.B.6.b",
+    "HSN-Q.A.3",
+    "2A.8C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "least-squares-criterion",
+   "stage": 2,
+   "order": 6,
+   "title": "Explain the least-squares criterion behind a regression curve",
+   "new_element": "Minimizing the sum of squared residuals (of the response as fitted) as what 'best fit' means",
+   "cases": "Compare 2 supplied candidate curves on the same 3-6 points by the sum of squared original-response residuals (small-integer residuals, no-calculator items); signed sums both zero; no derivation of normal equations. Teacher note: QuadReg and Desmos' default fitting minimize squared residuals of y itself; TI-84 ExpReg (and Desmos log mode) minimizes squared residuals of ln y instead, taught in log-response-scale and exponential-regression. Comparisons between models always use original-response residuals. Kept short: one lesson, no fluency target.",
+   "prior": [
+    {
+     "skill": "Residuals for a curved model",
+     "topic": "subgoal:residuals-curved-model",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Squares of numbers with a calculator",
+     "topic": "primary.numbers.decimal-multiplication-advanced",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.signed-residual-total-as-fit-objective"
+   ],
+   "standards": [
+    "HSS-ID.B.6.a",
+    "2A.8B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "quadratic-regression",
+   "stage": 2,
+   "order": 7,
+   "title": "Fit a quadratic regression with technology and record it with sensible precision",
+   "new_element": "The quadratic regression command (TI-84 QuadReg or Desmos y1 ~ a x1^2 + b x1 + c)",
+   "cases": "Data with a maximum (projectile in feet, h = -16t^2 + v0 t + h0 first, metric second; revenue vs price) and with a minimum; data showing only part of a parabola; at least 6 noisy points; full precision kept internally (TI-84 RegEQ to Y1 or Desmos' stored a, b, c); displayed precision chosen from scale and acceptable prediction error, with scientific notation for very small or large coefficients (unit and precision checks taught here, P14); check that the displayed equation reproduces the stored model's predictions across the intended input range; contrast with solving an exact quadratic through 3 chosen points",
+   "prior": [
+    {
+     "skill": "Technology regression workflow: enter lists, run LinReg, store equation",
+     "topic": "secondary-t6-16-linear-regression-and-correlation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Quadratic standard form ax^2+bx+c",
+     "topic": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Level of accuracy appropriate to the context (N-Q.A.3)",
+     "topic": "secondary-t6-02-reasoning-with-units-and-quantities",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Least-squares meaning of 'fit'",
+     "topic": "subgoal:least-squares-criterion",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.intermediate-precision-always-invalid",
+    "mc.statistics.curve-through-chosen-points",
+    "mc.statistics.swaps-x-y-lists"
+   ],
+   "standards": [
+    "HSS-ID.B.6.a",
+    "HSN-Q.A.3",
+    "A.8B",
+    "2A.8B",
+    "2A.4E",
+    "MA.912.DP.2.8",
+    "8A.8B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "log-response-scale",
+   "stage": 2,
+   "order": 8,
+   "title": "Read a response on the natural-log scale before fitting exponentials",
+   "new_element": "The natural-log response scale (ln y, computed by the calculator) as a transformed response: defined only for y > 0, turning equal factors in y into equal steps in ln y, so a residual on the ln scale measures relative rather than absolute error",
+   "cases": "Short scaffold before exponential command practice. Supplied or calculator-computed ln y columns (no logarithm rules required); a doubling table where ln y rises by about 0.693 each step; the calculator error for ln 0 and ln of a negative value; the same 10-unit miss at y = 100 and at y = 1,000 compared on the original scale (equal) and on the ln scale (about 0.095 vs 0.010); comparing models is still done with original-response residuals",
+   "prior": [
+    {
+     "skill": "Least-squares criterion",
+     "topic": "subgoal:least-squares-criterion",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Residuals for a curved model",
+     "topic": "subgoal:residuals-curved-model",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Equal differences vs equal factors over equal intervals (F-LE.A.1.a)",
+     "topic": "secondary-t6-13-exponential-functions-and-growth-decay",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponential-log.accepts-log-of-nonpositive",
+    "mc.exponential-log.log-residuals-interchangeable"
+   ],
+   "standards": [
+    "HSS-ID.B.6.a",
+    "HSF-LE.A.1.a",
+    "2A.8B",
+    "MA.912.DP.2.9"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "exponential-regression",
+   "stage": 2,
+   "order": 9,
+   "title": "Fit an exponential regression y = a*b^x with technology and know which fitting convention the tool uses",
+   "new_element": "The exponential regression command and its fitting convention. Log-response fitting (TI-84 ExpReg, Desmos log mode) minimizes squared residuals of ln y and so requires every response > 0; original-scale fitting (Desmos default) minimizes squared residuals of y.",
+   "cases": "Growth (b > 1) and decay (0 < b < 1); x starting at 0; nonconsecutive x-values; contexts with a true asymptote at 0 (drug concentration, car depreciation in $, radioactive decay), not cooling to room temperature. TI-84 ExpReg vs Desmos y1 ~ a b^x1 with and without log mode on the same data, giving slightly different curves; comparing them by original-response residuals, not reported R^2. A data set with a response <= 0: ExpReg and log mode cannot run, while an original-scale fit can still give a positive curve. The observation is not silently deleted; students check the measurement process and whether an exponential model suits the context.",
+   "prior": [
+    {
+     "skill": "Quadratic regression workflow",
+     "topic": "subgoal:quadratic-regression",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Exponential form a*b^x (a initial value, b factor)",
+     "topic": "secondary-t6-13-exponential-functions-and-growth-decay",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Least-squares criterion",
+     "topic": "subgoal:least-squares-criterion",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Natural-log response scale",
+     "topic": "subgoal:log-response-scale",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponential-log.zero-response-rules-out-exponential",
+    "mc.exponential-log.adds-exponential-base",
+    "mc.statistics.deletes-nonpositive-for-command",
+    "mc.statistics.all-tools-same-fit"
+   ],
+   "standards": [
+    "HSS-ID.B.6.a",
+    "A.9E",
+    "2A.8B",
+    "MA.912.DP.2.9",
+    "8A.9E"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "recode-input",
+   "stage": 2,
+   "order": 10,
+   "title": "Re-code calendar years as elapsed time to make fitted parameters interpretable",
+   "new_element": "Shifting the input origin (x = years since 20XX) so fitted parameters are interpretable and numerically well behaved; the family and its predictions stay the same",
+   "cases": "Raw calendar years (2010-2022, e.g. Census-style tables) re-coded as years since a start year; comparing a from the raw-year fit (value extrapolated to year 0) with a from the elapsed-time fit (value at the start year); predicting a calendar year with the coded model; months/hours with a stated origin; Desmos warning about unrepresentable parameters, fixed by re-centering; raw years are not presented as an error",
+   "prior": [
+    {
+     "skill": "Exponential regression workflow",
+     "topic": "subgoal:exponential-regression",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Units, scales and origins (N-Q.A.1)",
+     "topic": "secondary-t6-02-reasoning-with-units-and-quantities",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.intercept-always-meaningful",
+    "mc.functions-concept.calendar-vs-elapsed-time"
+   ],
+   "standards": [
+    "HSN-Q.A.1",
+    "HSS-ID.B.6.a",
+    "2A.8B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "interpret-parameters",
+   "stage": 2,
+   "order": 11,
+   "title": "Interpret fitted parameters in context",
+   "new_element": "Fitted parameters are estimates from data ('about', 'predicted'), not exact rules",
+   "cases": "b = 1.07 (about 7% growth); b = 0.85 (about 15% decay); b = 2 (doubling); quadratic vertex as estimated max/min and the sign of a; intercepts of a fitted quadratic; the constant c when x = 0 lies outside the data",
+   "prior": [
+    {
+     "skill": "a as initial value, b as factor, percent change b - 1 (F-LE.B.5, F-IF.C.8.b)",
+     "topic": "secondary-t6-13-exponential-functions-and-growth-decay",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Vertex as max/min, sign of a",
+     "topic": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Exponential regression output",
+     "topic": "subgoal:exponential-regression",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponential-log.reports-factor-number-as-percent-rate",
+    "mc.statistics.intercept-always-meaningful"
+   ],
+   "standards": [
+    "HSF-LE.B.5",
+    "HSF-IF.C.8.b",
+    "HSF-IF.B.4",
+    "HSS-ID.B.6.a",
+    "MA.912.DP.2.8",
+    "MA.912.DP.2.9"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "compare-own-fits",
+   "stage": 2,
+   "order": 12,
+   "title": "Fit competing families to the same data and check each with residuals",
+   "new_element": "The 'no candidate is adequate' verdict in a fit-check-revise cycle on self-fitted models",
+   "cases": "Linear, quadratic and exponential fitted to the same data set, with residuals compared on the same original response scale whatever the fitting convention; one clearly better; a data set (e.g. a repeating pattern) where no candidate is adequate",
+   "prior": [
+    {
+     "skill": "Quadratic regression",
+     "topic": "subgoal:quadratic-regression",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Exponential regression",
+     "topic": "subgoal:exponential-regression",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Residual-pattern comparison",
+     "topic": "subgoal:residual-pattern",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Residual size vs use",
+     "topic": "subgoal:residual-size",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.must-choose-a-model",
+    "mc.statistics.software-output-validates-model"
+   ],
+   "standards": [
+    "HSS-ID.B.6.a",
+    "HSS-ID.B.6.b",
+    "2A.8A",
+    "2A.8B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "solve-for-input",
+   "stage": 2,
+   "order": 13,
+   "title": "Use technology to find the input(s) where a fitted model reaches a target output",
+   "new_element": "Solving f(x) = target numerically as the intersection of the model's graph with a horizontal line, including recognizing 0, 1 or 2 intersections",
+   "cases": "Short scaffolded worked example for one chosen method (graph y = f(x) and y = target and find the intersection with TI-84 intersect or Desmos, with a table search as a check), then independent practice. Quadratic targets with two, one (tangent at the vertex) and zero solutions. Exponential growth and decay targets with one solution. Unattainable exponential targets (target <= 0, or beyond a stated asymptote in context). Coverage limited to the function families of this topic.",
+   "prior": [
+    {
+     "skill": "A horizontal line can meet a parabola up to twice (symmetry about the vertex)",
+     "topic": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Exponential graph is one-to-one with range y > 0",
+     "topic": "secondary-t6-13-exponential-functions-and-growth-decay",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Stored quadratic and exponential regression equations",
+     "topic": "subgoal:exponential-regression",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Input re-coding",
+     "topic": "subgoal:recode-input",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.exactly-one-solution",
+    "mc.linear-equations.no-solution-means-error"
+   ],
+   "standards": [
+    "HSA-REI.D.11",
+    "HSS-ID.B.6.a",
+    "A.8B",
+    "2A.8C",
+    "MA.912.DP.2.8",
+    "MA.912.DP.2.9",
+    "8A.8B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "report-in-context",
+   "stage": 2,
+   "order": 14,
+   "title": "Report predictions and solutions of a fitted model in context, keeping only admissible inputs",
+   "new_element": "Checking each numerical solution or prediction against the context and reporting only the admissible one(s), with units and estimate language",
+   "cases": "Predict within the data range with units and sensible rounding; a quadratic with two solutions where one lies outside the event (before t = 0 or after landing); the tangent case reported as one moment; a no-solution case reported as 'the model never reaches this value'; an exponential target the model cannot reach",
+   "prior": [
+    {
+     "skill": "Solve for the input with technology",
+     "topic": "subgoal:solve-for-input",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Interpret fitted parameters",
+     "topic": "subgoal:interpret-parameters",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Domain of a function in context (F-IF.B.5)",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.context-domain-all-reals",
+    "mc.reasoning-language.no-solution-not-interpreted",
+    "mc.reasoning-language.model-as-truth"
+   ],
+   "standards": [
+    "HSS-ID.B.6.a",
+    "HSF-IF.B.5",
+    "HSN-Q.A.3",
+    "A.8B",
+    "A.9E",
+    "2A.8C",
+    "MA.912.DP.2.8",
+    "MA.912.DP.2.9",
+    "8A.8B",
+    "8A.9E"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "square-root-regression",
+   "stage": 2,
+   "order": 15,
+   "title": "Fit a square-root model to a data table with technology and use it to solve for a target (Texas)",
+   "new_element": "Square-root regression: fitting y = a*sqrt(x - h) + k (Desmos y1 ~ a sqrt(x1 - h) + k) or a power regression y = a*x^b with b near 0.5 (TI-84 PwrReg), with the model's domain x >= h recorded",
+   "cases": "Brief in-topic review of the shape and domain of y = sqrt(x) (starts at a point, keeps increasing ever more slowly, no horizontal asymptote). Pendulum period vs length in feet; vehicle speed vs skid-mark length in feet; data starting at x = h; Desmos fit with h fixed at a known value (e.g. h = 0) or with starting guesses when the fit fails; TI-84 PwrReg requires all x > 0 and y > 0 and reports b (b near 0.5 read as square-root-like); displayed precision chosen from the use; residual check on the original scale; write and solve model = target with the intersection method and report the admissible input with units. Calculator items.",
+   "prior": [
+    {
+     "skill": "Quadratic regression workflow and precision recording",
+     "topic": "subgoal:quadratic-regression",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Residual-pattern comparison",
+     "topic": "subgoal:residual-pattern",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Solve for the input with technology",
+     "topic": "subgoal:solve-for-input",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Report solutions in context",
+     "topic": "subgoal:report-in-context",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Domain of a function in context (F-IF.B.5)",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.rational-radical.allows-negative-even-radicand",
+    "mc.exponential-log.log-graph-levels-off",
+    "mc.statistics.forces-theoretical-parameter",
+    "mc.statistics.rejects-near-theoretical-parameter"
+   ],
+   "standards": [
+    "2A.4E"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "interp-vs-extrap",
+   "stage": 3,
+   "order": 16,
+   "title": "Tell interpolation from extrapolation using the observed input range",
+   "new_element": "The observed input range as the boundary between interpolation and extrapolation for a curved model",
+   "cases": "Interior inputs, observed endpoints, just outside the range, far outside; time inputs with an explicitly defined origin",
+   "prior": [
+    {
+     "skill": "Caution about interpolation vs extrapolation with linear models (8.SP.A.3, S-ID.C.7)",
+     "topic": "secondary-t6-16-linear-regression-and-correlation",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Report predictions in context",
+     "topic": "subgoal:report-in-context",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.extrapolates-without-limit"
+   ],
+   "standards": [
+    "HSS-ID.B.6.a",
+    "A.9E",
+    "2A.8C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "context-domain",
+   "stage": 3,
+   "order": 17,
+   "title": "State a qualified input interval on which the model can reasonably be used, from data, context and conditions",
+   "new_element": "The defensible domain of use is set by context, physical limits and the conditions or population the data came from, not only by the data range; it is stated as a qualified interval, not an exact trust boundary",
+   "cases": "A quadratic that later predicts negative sales; an exponential predicting unbounded growth; capacity limits; a quadratic past its turning point; an input inside the data range but for a different population or operating condition; a case where the evidence supports only 'the data range, with caution just beyond'",
+   "prior": [
+    {
+     "skill": "Domain of a function in context (F-IF.B.5)",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Interpolation vs extrapolation",
+     "topic": "subgoal:interp-vs-extrap",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Limits of generalizing from data collected under one population or condition (selection bias, 7.SP.A.1)",
+     "topic": "secondary-t5-25-sampling-and-comparative-inferences",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.context-domain-all-reals",
+    "mc.statistics.extrapolates-without-limit",
+    "mc.statistics.interpolation-always-trustworthy"
+   ],
+   "standards": [
+    "HSF-IF.B.5",
+    "HSS-ID.B.6.a",
+    "2A.8C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "model-divergence",
+   "stage": 3,
+   "order": 18,
+   "title": "Show that models that fit the data equally well can diverge outside it",
+   "new_element": "Divergence of competing well-fitting models outside the data as an argument for limiting claims",
+   "cases": "Quadratic vs exponential fitted to the same early-growth data; both models evaluated in a table and on one graph at about +1, +5 and +15 steps beyond the data; the divergence is shown numerically (the general F-LE.A.3 result is not assumed and is not a gate)",
+   "prior": [
+    {
+     "skill": "Quadratic regression",
+     "topic": "subgoal:quadratic-regression",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Exponential regression",
+     "topic": "subgoal:exponential-regression",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate a supplied model a*b^x with a calculator",
+     "topic": "secondary-t6-13-exponential-functions-and-growth-decay",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Trusted domain from context",
+     "topic": "subgoal:context-domain",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.equal-fits-predict-alike"
+   ],
+   "standards": [
+    "HSF-LE.A.3",
+    "HSS-ID.B.6.a",
+    "2A.8C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "log-linearization",
+   "stage": 3,
+   "order": 19,
+   "title": "Linearize exponential data with (x, ln y) and recover y = a*b^x (Florida)",
+   "new_element": "Transforming the response to ln y so exponential data become linear: fit ln y = A + Bx, read A = ln a and B = ln b, and recover y = e^A (e^B)^x",
+   "cases": "Positive responses only; a spreadsheet, Desmos or TI-84 list computes the ln y column; transformed scatter plot and its residuals judged linear or still curved (include a quadratic data set whose ln plot still bends); fit ln y = A + Bx with linear regression; recover a = e^A and b = e^B, interpret b as the growth factor per unit of x and b - 1 as percent change; compare with ExpReg output (the same model, since ExpReg uses this convention); predict inside the data range and extrapolate outside it, with extrapolations labeled and qualified; e^x and ln used as inverse calculator keys, checked numerically (e^(ln 5) = 5), no logarithm rules required",
+   "prior": [
+    {
+     "skill": "Natural-log response scale",
+     "topic": "subgoal:log-response-scale",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Exponential regression and its convention",
+     "topic": "subgoal:exponential-regression",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Technology linear regression workflow and residual plot",
+     "topic": "secondary-t6-16-linear-regression-and-correlation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Interpret fitted parameters",
+     "topic": "subgoal:interpret-parameters",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Interpolation vs extrapolation",
+     "topic": "subgoal:interp-vs-extrap",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponential-log.log-fit-coefficients-not-exponentiated",
+    "mc.exponential-log.accepts-log-of-nonpositive",
+    "mc.statistics.extrapolates-without-limit"
+   ],
+   "standards": [
+    "MA.912.DP.2.9"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "model-choice-argument",
+   "stage": 3,
+   "order": 20,
+   "title": "Write a data-based justification for a model choice",
+   "new_element": "A claim-evidence-reasoning structure citing at least two evidence types (residual pattern, a context mechanism such as constant percent change vs a turning point, reasonableness of predictions) plus a stated limitation",
+   "cases": "Quadratic vs exponential; nonlinear vs linear; a case where context overrides a slightly higher R^2; a case where no model is recommended; a case where the honest answer is that more information is needed",
+   "prior": [
+    {
+     "skill": "Residual-pattern comparison",
+     "topic": "subgoal:residual-pattern",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Model divergence outside the data",
+     "topic": "subgoal:model-divergence",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Trusted domain from context",
+     "topic": "subgoal:context-domain",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Correlation vs causation; r is for linear fits only (S-ID.C.8, C.9)",
+     "topic": "secondary-t6-16-linear-regression-and-correlation",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.high-r-settles-everything",
+    "mc.statistics.correlation-implies-causation",
+    "mc.statistics.pearson-r-as-curved-model-fit-score"
+   ],
+   "standards": [
+    "HSS-ID.B.6.a",
+    "HSS-ID.B.6.b",
+    "HSS-ID.C.9",
+    "2A.8A",
+    "2A.8C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "no-guaranteed-bounds",
+   "stage": 3,
+   "order": 21,
+   "title": "Explain why observed residuals do not give guaranteed prediction bounds",
+   "new_element": "The observed residual range is not a guaranteed error bound for new observations",
+   "cases": "A prediction with residuals observed within ±4; a strong in-sample fit used far outside the data; qualitative uncertainty only, no formal intervals. Optional follow-on toward AP Statistics prediction intervals; never required by core content.",
+   "prior": [
+    {
+     "skill": "Residual size vs use",
+     "topic": "subgoal:residual-size",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Interpolation vs extrapolation",
+     "topic": "subgoal:interp-vs-extrap",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.extrapolates-without-limit",
+    "mc.statistics.observed-extremes-as-guaranteed-bounds"
+   ],
+   "standards": [
+    "HSS-ID.B.6.b"
+   ],
+   "scope": "extension"
+  }
+ ]
+}

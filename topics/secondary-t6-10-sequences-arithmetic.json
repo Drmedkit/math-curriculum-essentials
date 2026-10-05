@@ -1,0 +1,895 @@
+{
+ "id": "secondary-t6-10-sequences-arithmetic",
+ "title": "Arithmetic sequences",
+ "strand": "Functions & Trigonometry",
+ "grade": "HS",
+ "grade_note": "HS Algebra 1 (secondary tag: Integrated Math I); stage 3 relabeling is often revisited in Algebra 2",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Decide whether a list of terms is consistent with an arithmetic sequence by finding its common difference (including negative, zero and fractional differences); read a_n and f(n) as the value at index n; show the sequence as a table of (n, a_n) and as a graph of separate points on a line; explain that the common difference is the slope and that only integer indices in the stated domain belong to the sequence."
+  },
+  {
+   "stage": 2,
+   "text": "For an arithmetic sequence that starts at index 1 (given as a list, table, discrete graph or two terms, and stated to be arithmetic or checked for consistency): generate terms from a complete recursive definition and write one; derive, write and evaluate the explicit formula a_n = a_1 + (n - 1)d, including from two non-consecutive terms; find the position of a given value and decide whether it is a term within the stated domain; translate between the recursive and explicit forms, keeping the initial condition and domain. Relabeling to other starting indices is taught in stage 3."
+  },
+  {
+   "stage": 3,
+   "text": "Justify why the explicit and recursive definitions describe the same sequence and why its points lie on one line with slope d; rewrite a recurrence with a shifted rule range; show with a table and algebra how relabeling the same terms from index 1 to index 0 changes both formulas and their domains, distinguishing relabeling from backward extension and the first term a_1 from the value at n = 0; in a US context (e.g. $40 now plus $15 per week), choose the starting index, write both forms with their domain, and explain what the starting value and common difference mean."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSF-IF.A.3",
+   "HSF-BF.A.2",
+   "HSF-LE.A.2",
+   "HSF-LE.A.1.a",
+   "HSF-BF.A.1.a",
+   "HSF-IF.A.2",
+   "HSF-IF.B.5",
+   "HSF-LE.B.5"
+  ],
+  "teks": [
+   "A.12C",
+   "A.12D",
+   "A.12B",
+   "8A.12D",
+   "8A.12E"
+  ],
+  "best": [
+   "MA.912.AR.10.1",
+   "MA.912.AR.10.5",
+   "MA.912.AR.10.6",
+   "MA.912.F.1.2"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.patterns.number-sequence-addition-pattern",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "common-difference",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-09-algebraic-expressions",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "explicit-derive",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-33-linear-functions-and-slope-intercept-form",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "discrete-linear-graph",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t5-33-linear-functions-and-slope-intercept-form",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "explicit-from-two-terms",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-17-operations-with-rational-numbers",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "common-difference",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-18-expressions-expand-and-factor",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "explicit-expanded-form",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "solve-for-position",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "common-difference",
+   "stage": 1,
+   "order": 1,
+   "title": "Decide whether a list of terms is consistent with an arithmetic sequence and name the common difference d (later term minus earlier term)",
+   "new_element": "common difference as the defining invariant",
+   "cases": "d > 0, d < 0, d = 0, fractional/decimal d (0.75, -1/2); non-examples: geometric (2, 4, 8), quadratic (1, 4, 9), alternating; check all consecutive differences, not one; integers within +-100. Finite data: ask whether the displayed terms are consistent with an arithmetic sequence. To continue the list, explicitly adopt the constant-difference rule ('assume it keeps adding d'), because finitely many equal differences do not prove how an unspecified sequence continues. No calculator.",
+   "prior": [
+    {
+     "skill": "find and continue a constant-addition rule",
+     "topic": "primary.patterns.number-sequence-addition-pattern",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "add and subtract signed integers and simple rationals",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.examples-as-proof",
+    "mc.linear-functions.illusion-of-linearity",
+    "mc.functions-concept.initial-rows-only-model-check",
+    "mc.linear-functions.constant-change-must-increase",
+    "mc.advanced-algebra.difference-direction-reversed"
+   ],
+   "standards": [
+    "HSF-IF.A.3",
+    "HSF-LE.A.1.a",
+    "HSF-BF.A.2",
+    "MA.912.AR.10.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "function-notation",
+   "stage": 1,
+   "order": 2,
+   "title": "Read function notation: f(n) = v means the output at input n is v (not f times n)",
+   "new_element": "function notation f(input) as the name of an output",
+   "cases": "Read f(3) = 7 from a table and from a graph point; find f(2) in a table; find which n gives f(n) = 10 in a table; f(n) vs f times n; f(n + 1) as the output at the next input, not f(n) + 1. No evaluation of algebraic rules yet (that comes in stage 2). Bridge sub-goal: if the P14 function-notation owner topic is on the student's path, this becomes an entry probe plus targeted review in sequence context. No calculator.",
+   "prior": [
+    {
+     "skill": "function as one output per allowed input; input, output, domain (Grade 8 concept, no notation)",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.shifted-input-added-to-output",
+    "mc.functions-concept.misreads-input-in-notation",
+    "mc.functions-concept.f-of-x-as-multiplication"
+   ],
+   "standards": [
+    "HSF-IF.A.2",
+    "A.12B",
+    "MA.912.F.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "index-notation",
+   "stage": 1,
+   "order": 3,
+   "title": "Distinguish term number (index n) from term value; read and write a_n, a_(n-1) and f(n)",
+   "new_element": "sequence index (subscript) notation as function input",
+   "cases": "Index starting at 1 (US default) and, when the given table or statement says so, at 0. Recognize either stated convention without translating between them (translation is taught in stage 3). Values that look like positions; a_n vs a(n); a_(n-1) vs a_n - 1; non-integer index undefined. No calculator.",
+   "prior": [
+    {
+     "skill": "function as one output per allowed input; input, output, domain",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "read function notation f(3) = 7 as input/output",
+     "topic": "subgoal:function-notation",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.subscript-notation-misread",
+    "mc.sequences-series.position-value-confusion"
+   ],
+   "standards": [
+    "HSF-IF.A.3",
+    "HSF-IF.A.2",
+    "A.12B",
+    "MA.912.F.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "discrete-linear-graph",
+   "stage": 1,
+   "order": 4,
+   "title": "Represent an arithmetic sequence as a table (n, a_n) and as isolated points on a line with slope d",
+   "new_element": "restriction of a linear relationship to integer inputs (discrete graph)",
+   "cases": "Positive, negative and zero d; n on the horizontal axis; decreasing sequences reaching negative values; contrast with the continuous line y = dx + b; non-proportional cases. Any connecting line is labeled 'linear extension' or 'visual guide'. No calculator.",
+   "prior": [
+    {
+     "skill": "plot ordered pairs in all four quadrants (entry probe: guaranteed only as a completed stage through the t5-33 chain)",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "constant rate of change, slope and initial value of a linear function",
+     "topic": "secondary-t5-33-linear-functions-and-slope-intercept-form",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "index vs value",
+     "topic": "subgoal:index-notation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "common difference",
+     "topic": "subgoal:common-difference",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.reverses-coordinate-order",
+    "mc.functions-concept.discrete-quantity-allows-fractions",
+    "mc.linear-functions.drops-start-value"
+   ],
+   "standards": [
+    "HSF-IF.A.3",
+    "HSF-IF.B.5",
+    "HSF-LE.A.1.a",
+    "MA.912.AR.10.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "recursive-generate",
+   "stage": 2,
+   "order": 5,
+   "title": "Generate terms from a given recursive definition (initial term plus update rule)",
+   "new_element": "recursive dependence on the previous term",
+   "cases": "a_1 = 5, a_n = a_(n-1) + 4 for n >= 2; f(1) = 3, f(n) = f(n-1) - 2 for n >= 2; Now-Next form (teacher notes); d negative, zero, fractional. No calculator.",
+   "prior": [
+    {
+     "skill": "index vs value, a_(n-1) notation",
+     "topic": "subgoal:index-notation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "common difference",
+     "topic": "subgoal:common-difference",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "signed rational addition and subtraction",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.subscript-notation-misread",
+    "mc.sequences-series.current-index-replaces-previous-term"
+   ],
+   "standards": [
+    "HSF-IF.A.3",
+    "HSF-BF.A.2",
+    "A.12C",
+    "MA.912.AR.10.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "recursive-write",
+   "stage": 2,
+   "order": 6,
+   "title": "Write a complete recursive definition (initial condition, update rule, valid index range) from a list or table of an arithmetic sequence",
+   "new_element": "complete specification of a recursive sequence (seed + rule + range)",
+   "cases": "Start at index 1; positive, negative, zero d; finite sequences with an upper bound; table with consecutive indices; sequence stated to be arithmetic, or displayed terms checked for consistency and the constant-difference rule adopted explicitly. No calculator.",
+   "prior": [
+    {
+     "skill": "generate terms from a recursive definition",
+     "topic": "subgoal:recursive-generate",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "common difference",
+     "topic": "subgoal:common-difference",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.initial-condition-omitted",
+    "mc.sequences-series.recursive-rule-index-wrong"
+   ],
+   "standards": [
+    "HSF-BF.A.1.a",
+    "HSF-BF.A.2",
+    "HSF-IF.A.3",
+    "MA.912.AR.10.5",
+    "MA.912.AR.10.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "explicit-derive",
+   "stage": 2,
+   "order": 7,
+   "title": "Derive the explicit formula a_n = a_1 + (n-1)d by counting the n-1 jumps from term 1",
+   "new_element": "explicit rule built on n-1 increments",
+   "cases": "Index-1 start; n = 1 to 6 first, then general n; d negative and zero; always check the formula at n = 1. Assesses the derivation, not recall from a reference sheet. No calculator.",
+   "prior": [
+    {
+     "skill": "generate terms recursively",
+     "topic": "subgoal:recursive-generate",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "discrete linear graph (jumps of d per index step)",
+     "topic": "subgoal:discrete-linear-graph",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "multiplication as repeated equal increments",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "write a short algebraic expression in a variable",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.n-steps-for-nth-term"
+   ],
+   "standards": [
+    "HSF-BF.A.2",
+    "HSF-LE.A.2",
+    "A.12D",
+    "MA.912.AR.10.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "explicit-evaluate",
+   "stage": 2,
+   "order": 8,
+   "title": "Evaluate an explicit formula directly at a far index",
+   "new_element": "direct access to a term by its index (no stepping)",
+   "cases": "n up to 100; integer d up to magnitude 20, then halves, quarters, terminating decimals; dollar contexts; first-term check. No calculator for integer d; calculator allowed only for multi-step dollar contexts with decimals (each item marked).",
+   "prior": [
+    {
+     "skill": "explicit formula meaning (n-1 jumps)",
+     "topic": "subgoal:explicit-derive",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "substitute and evaluate with order of operations, e.g. 12 - 2(40 - 1)",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "multiply signed rationals by whole numbers",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.properties.partial-distribution",
+    "mc.sequences-series.recursive-listing-for-position-task"
+   ],
+   "standards": [
+    "HSF-IF.A.2",
+    "A.12B",
+    "MA.912.F.1.2",
+    "MA.912.AR.10.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "explicit-from-list",
+   "stage": 2,
+   "order": 9,
+   "title": "Write the explicit formula of an arithmetic sequence from consecutive terms given in a list, table or discrete graph",
+   "new_element": "extracting a_1 and d as explicit-form parameters from indexed data",
+   "cases": "Index-1 starts; sequence stated to be arithmetic (or displayed terms checked for consistency and the rule adopted explicitly); d positive, negative, zero, fractional; representation variant: read consecutive indexed points (n, a_n) from a discrete graph with scaled axes (HSF-LE.A.2 'given a graph'). Any equivalent correct form is accepted unless the item asks for a specific form. No calculator.",
+   "prior": [
+    {
+     "skill": "common difference",
+     "topic": "subgoal:common-difference",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "derive explicit formula",
+     "topic": "subgoal:explicit-derive",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "evaluate explicit formula",
+     "topic": "subgoal:explicit-evaluate",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "read points from a discrete graph of a sequence",
+     "topic": "subgoal:discrete-linear-graph",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.index-shifted-by-one",
+    "mc.sequences-series.first-term-as-index-coefficient"
+   ],
+   "standards": [
+    "HSF-LE.A.2",
+    "HSF-BF.A.1.a",
+    "A.12D",
+    "MA.912.AR.10.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "solve-for-position",
+   "stage": 2,
+   "order": 10,
+   "title": "Find the position of a given value (solve a_n = v for n) and decide whether v is a term within the stated domain",
+   "new_element": "domain check on the solution for n (integer, within the full stated index range)",
+   "cases": "Scaffold: from a_1 + d(n - 1) = v, subtract a_1 first to get d(n - 1) = v - a_1, a familiar p(x + q) = r form. v is a term (integer n in the domain); v is not a term (non-integer n); v lies before the start (n < 1); finite sequence where the integer solution exceeds the upper bound; constant sequence (d = 0), taught separately: v = a_1 is at every allowed index, otherwise at none, and dividing by d is invalid. No calculator.",
+   "prior": [
+    {
+     "skill": "explicit formula from a list",
+     "topic": "subgoal:explicit-from-list",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "solve two-step linear equations of the forms px + q = r and p(x + q) = r",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.discrete-quantity-allows-fractions",
+    "mc.sequences-series.constant-case-in-solving-n",
+    "mc.sequences-series.algebraic-rewrite-resets-index-domain"
+   ],
+   "standards": [
+    "HSF-IF.A.3",
+    "HSF-IF.B.5",
+    "MA.912.AR.10.1",
+    "MA.912.AR.10.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "explicit-from-two-terms",
+   "stage": 2,
+   "order": 11,
+   "title": "Given that a sequence is arithmetic, construct its explicit formula from two non-consecutive terms or two points on its graph",
+   "new_element": "d = change in term / change in index",
+   "cases": "Sequence stated to be arithmetic in every item; a_4 = 11 and a_10 = 29; decreasing; table with gaps (n = 2, 5, 9); two labeled points read from a discrete graph with scaled axes; contrast item: two terms with no statement that the sequence is arithmetic do not determine it. No calculator.",
+   "prior": [
+    {
+     "skill": "slope (rate of change) from two points",
+     "topic": "secondary-t5-33-linear-functions-and-slope-intercept-form",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "explicit formula from a list",
+     "topic": "subgoal:explicit-from-list",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.examples-as-proof",
+    "mc.sequences-series.n-steps-for-nth-term",
+    "mc.linear-functions.ignores-input-step"
+   ],
+   "standards": [
+    "HSF-LE.A.2",
+    "A.12D",
+    "MA.912.AR.10.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "recursive-to-explicit",
+   "stage": 2,
+   "order": 12,
+   "title": "Translate a complete recursive definition into an explicit formula",
+   "new_element": "reading a_1 and d off a recursive definition to build the explicit form",
+   "cases": "Index-1 initial condition; d positive, negative, zero, fractional; keep any finite upper bound; check both forms at n = 3. No calculator.",
+   "prior": [
+    {
+     "skill": "write a recursive definition",
+     "topic": "subgoal:recursive-write",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "explicit formula from a list",
+     "topic": "subgoal:explicit-from-list",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.term-to-term-rule-as-position-rule",
+    "mc.linear-functions.drops-start-value"
+   ],
+   "standards": [
+    "HSF-BF.A.2",
+    "MA.912.AR.10.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "explicit-expanded-form",
+   "stage": 2,
+   "order": 13,
+   "title": "Rewrite a_1 + (n-1)d as dn + (a_1 - d) and read d as the slope",
+   "new_element": "slope-intercept rewrite of the explicit form",
+   "cases": "Integer and fractional d; negative d (distributing a negative); compare with y = mx + b. Both forms are correct answers; the rewrite is assessed only when the item asks for the dn + c form. No calculator.",
+   "prior": [
+    {
+     "skill": "distribute and combine like terms",
+     "topic": "secondary-t5-18-expressions-expand-and-factor",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "explicit formula from a list",
+     "topic": "subgoal:explicit-from-list",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "slope-intercept form y = mx + b",
+     "topic": "secondary-t5-33-linear-functions-and-slope-intercept-form",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.integers.distribute-negative-first-term-only",
+    "mc.sequences-series.coefficient-not-recognized-as-difference"
+   ],
+   "standards": [
+    "HSF-BF.A.2",
+    "HSF-LE.B.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "explicit-to-recursive",
+   "stage": 2,
+   "order": 14,
+   "title": "Translate an explicit formula (including pn + q form) into a complete recursive definition",
+   "new_element": "recovering the seed by evaluating at the first index (not reading off q)",
+   "cases": "From a_1 + (n-1)d, then from expanded forms pn + q with domain n >= 1; preserve finite bounds. No calculator.",
+   "prior": [
+    {
+     "skill": "expanded explicit form",
+     "topic": "subgoal:explicit-expanded-form",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "write a recursive definition",
+     "topic": "subgoal:recursive-write",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "evaluate explicit formula",
+     "topic": "subgoal:explicit-evaluate",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.index-shifted-by-one"
+   ],
+   "standards": [
+    "HSF-BF.A.2",
+    "MA.912.AR.10.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "forms-equivalence",
+   "stage": 3,
+   "order": 15,
+   "title": "Justify in general that the explicit and recursive definitions describe the same sequence",
+   "new_element": "general seed-and-update equivalence argument",
+   "cases": "General a_1 and d with index-1 start; show A(1) = a_1 and A(n+1) - A(n) = d for all n >= 1; formal induction not required (the needed reasoning is taught in-topic)",
+   "prior": [
+    {
+     "skill": "recursive to explicit",
+     "topic": "subgoal:recursive-to-explicit",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "explicit to recursive",
+     "topic": "subgoal:explicit-to-recursive",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "substitute n + 1 and simplify linear expressions",
+     "topic": "secondary-t5-18-expressions-expand-and-factor",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "HSF-BF.A.2",
+    "HSF-IF.A.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "collinear-justification",
+   "stage": 3,
+   "order": 16,
+   "title": "Justify why the points of any arithmetic sequence lie on one line with slope d, and why the graph is not the whole line",
+   "new_element": "general justification of the discrete-linear structure",
+   "cases": "General argument with a_1 and d; contrast with a non-arithmetic sequence",
+   "prior": [
+    {
+     "skill": "discrete linear graph",
+     "topic": "subgoal:discrete-linear-graph",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "expanded explicit form dn + c",
+     "topic": "subgoal:explicit-expanded-form",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.examples-as-proof",
+    "mc.functions-concept.discrete-quantity-allows-fractions"
+   ],
+   "standards": [
+    "HSF-LE.A.1.a",
+    "HSF-IF.A.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "first-term-vs-intercept",
+   "stage": 3,
+   "order": 17,
+   "title": "Distinguish the first term a_1 from the intercept (value at n = 0) of the linear extension",
+   "new_element": "constant term = value at index 0, outside an index-1 domain",
+   "cases": "a_n = 7 + 3(n - 1) = 3n + 4 with n >= 1: first term 7, intercept 4 (not a term); d = 0 where the two coincide",
+   "prior": [
+    {
+     "skill": "expanded explicit form",
+     "topic": "subgoal:explicit-expanded-form",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "discrete linear graph",
+     "topic": "subgoal:discrete-linear-graph",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "b in y = mx + b as the output at input 0",
+     "topic": "secondary-t5-33-linear-functions-and-slope-intercept-form",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.algebraic-rewrite-resets-index-domain",
+    "mc.sequences-series.first-term-treated-as-index-zero-value"
+   ],
+   "standards": [
+    "HSF-LE.B.5",
+    "HSF-IF.B.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "recursive-notation-shift",
+   "stage": 3,
+   "order": 18,
+   "title": "Rewrite a recurrence from a_n = a_(n-1) + d (n >= 2) to a_(n+1) = a_n + d (n >= 1) without changing the sequence, its labels or its initial condition",
+   "new_element": "rewriting the recurrence step with a shifted rule range (labels unchanged)",
+   "cases": "f(1) = 6, f(n) = f(n-1) + 4 for n >= 2 rewritten as f(1) = 6, f(n+1) = f(n) + 4 for n >= 1; negative and fractional d; finite sequences (shift the rule's upper bound too); verify by listing f(1) to f(4) from both",
+   "prior": [
+    {
+     "skill": "write a recursive definition",
+     "topic": "subgoal:recursive-write",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "generate terms from a recursive definition",
+     "topic": "subgoal:recursive-generate",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "A(n+1) as the next term; substituting n + 1 for n",
+     "topic": "subgoal:forms-equivalence",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.keeps-old-parameter-interval",
+    "mc.sequences-series.requested-index-range-omitted",
+    "mc.functions-concept.unique-equation-for-graph"
+   ],
+   "standards": [
+    "HSF-IF.A.3",
+    "HSF-BF.A.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "reindex-explicit",
+   "stage": 3,
+   "order": 19,
+   "title": "Relabel the same terms from an index-1 start to an index-0 start in the explicit form and verify by table and algebra",
+   "new_element": "index shift (relabeling) in the explicit form",
+   "cases": "General: b_n = a_(n+1) = a_1 + nd for n >= 0, with b_0 = a_1. Worked pair: g(n) = 6 + 4(n - 1) for n >= 1 and f(n) = 6 + 4n for n >= 0 list the same terms 6, 10, 14, ...; verify f(n) = g(n + 1), not f(n) = g(n). Contrast: h(n) = 10 + 4(n - 1) for n >= 1 is algebraically equal to 6 + 4n but lists 10, 14, 18, ... (equal expressions on different domains give different sequences). Optional extension (not required, not assessed in core): fixed shift by k with the new domain",
+   "prior": [
+    {
+     "skill": "first term vs intercept",
+     "topic": "subgoal:first-term-vs-intercept",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "substitute n + 1 and simplify; recognize equivalent expressions by expanding",
+     "topic": "secondary-t5-18-expressions-expand-and-factor",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "evaluate explicit formula",
+     "topic": "subgoal:explicit-evaluate",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.relabel-confused-with-extend",
+    "mc.functions-concept.keeps-old-parameter-interval",
+    "mc.sequences-series.index-range-treated-as-optional",
+    "mc.functions-concept.unique-equation-for-graph"
+   ],
+   "standards": [
+    "HSF-IF.A.3",
+    "HSF-BF.A.2",
+    "MA.912.AR.10.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "reindex-recursive",
+   "stage": 3,
+   "order": 20,
+   "title": "Relabel a recursively defined sequence from index 1 to index 0 by defining g(n) = f(n+1), and distinguish this from backward extension",
+   "new_element": "relabeling (index shift) in the recursive form",
+   "cases": "f(1) = 6, f(n+1) = f(n) + 4 for n >= 1 becomes g(0) = 6, g(n+1) = g(n) + 4 for n >= 0, with g(n) = f(n+1); contrast with backward extension f(0) = 2 (a new term added, labels kept); finite sequences (upper bound shifts by one)",
+   "prior": [
+    {
+     "skill": "recurrence written with a_(n+1) and its rule range",
+     "topic": "subgoal:recursive-notation-shift",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "index shift in the explicit form",
+     "topic": "subgoal:reindex-explicit",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "domain of a function",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.relabel-confused-with-extend",
+    "mc.functions-concept.keeps-old-parameter-interval",
+    "mc.sequences-series.requested-index-range-omitted"
+   ],
+   "standards": [
+    "HSF-IF.A.3",
+    "HSF-BF.A.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "context-index-choice",
+   "stage": 3,
+   "order": 21,
+   "title": "Model a discrete constant-change context with both forms, choosing and justifying the starting index",
+   "new_element": "mapping a context to an indexed sequence model (index choice and interpretation)",
+   "cases": "$40 now plus $15 per week (week 0 = $40); first row of seats (row 1); temperature dropping 3 °F per hour; rental at $25 plus $0.30 per mile; finite horizons; no interest or percentages; deposit timing stated. Calculator allowed for decimal-money items (marked per item); the explicit formula may appear on a reference sheet in these application items.",
+   "prior": [
+    {
+     "skill": "index shift in the explicit form",
+     "topic": "subgoal:reindex-explicit",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "write a recursive definition",
+     "topic": "subgoal:recursive-write",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "evaluate explicit formula",
+     "topic": "subgoal:explicit-evaluate",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "interpret rate of change and initial value in context",
+     "topic": "secondary-t5-33-linear-functions-and-slope-intercept-form",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.index-shifted-by-one"
+   ],
+   "standards": [
+    "HSF-BF.A.1.a",
+    "HSF-BF.A.2",
+    "HSF-LE.A.2",
+    "HSF-LE.B.5",
+    "MA.912.AR.10.1",
+    "MA.912.AR.10.5",
+    "MA.912.AR.10.6"
+   ],
+   "scope": "core"
+  }
+ ]
+}

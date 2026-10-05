@@ -1,0 +1,920 @@
+{
+ "id": "primary.geometry.draw-shapes-with-coordinates",
+ "title": "Draw shapes with coordinates and read properties",
+ "strand": "Geometry",
+ "grade": "6",
+ "grade_note": "6",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Given the labeled vertices of a simple polygon, explain that the polygon is drawn by joining the vertices in list order and joining the last vertex back to the first. Decide whether two vertex lists describe the same polygon (another start vertex or the reverse order), and show that reordering the same points can give a different figure or one whose sides cross. Success: at least 4 of 5 correct with a side-based reason (provisional, to calibrate in pilot)."
+  },
+  {
+   "stage": 2,
+   "text": "Given first-quadrant vertex coordinates (whole numbers 0-20) in boundary order, plot, draw and close the polygon. In separately assessed tasks, use the coordinates to find the lengths of horizontal and vertical sides, identify parallel sides, identify right interior angles where a horizontal and a vertical side meet at a convex corner, name the quadrilateral with every name that applies (a square is a rectangle), and find a missing vertex that gives a required property."
+  },
+  {
+   "stage": 3,
+   "text": "Extend drawing and side-length work to polygons with integer vertices from -10 to 10 in all four quadrants. Given a vertex list, a stated intended figure, and a drawing or claim that does not match (wrong connection order, swapped or misplotted coordinates, or a claimed property that fails), decide whether there is an error, correct it within the stated constraints, and justify the correction with coordinates; accept equivalent orders and any valid repair. Explain which claims the shared-coordinate method can settle, and interpret coordinate-derived side lengths as real lengths with units in a plan or map."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "6.G.A.3",
+   "5.G.A.1",
+   "5.G.A.2",
+   "4.G.A.1",
+   "4.G.A.2",
+   "5.G.B.3",
+   "5.G.B.4",
+   "6.NS.C.6.c",
+   "6.NS.C.8"
+  ],
+  "teks": [
+   "6.11",
+   "5.8B",
+   "5.8C",
+   "5.5",
+   "4.6A",
+   "4.6C",
+   "4.6D",
+   "3.6B"
+  ],
+  "best": [
+   "MA.6.GR.1.1",
+   "MA.6.GR.1.2",
+   "MA.6.GR.1.3",
+   "MA.5.GR.4.1",
+   "MA.5.GR.4.2",
+   "MA.5.GR.1.1",
+   "MA.4.GR.1.1",
+   "MA.3.GR.1.1",
+   "MA.3.GR.1.2",
+   "MA.912.GR.3.4"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.geometry.coordinates-first-quadrant",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "s1-consecutive-sides",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.geometry.coordinates-first-quadrant",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "s2-plot-labeled-vertices",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.geometry.2d-shape-properties-sides-angles",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "s2-inclusive-square-rectangle",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.subtraction-across-ten",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "s2-side-length",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.geometry.lines-planes-parallel-perpendicular-intersecting",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "s2-horizontal-vertical",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.geometry.angle-types",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "s2-right-angles",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "s3-four-quadrant-lengths",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.measurement.length-units-in-ft-yd-cm-m",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "s3-context-lengths",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "us.geometry.classify-two-dimensional-figures-in-a-hierarchy",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "s2-inclusive-square-rectangle",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.measurement.perimeter-non-rectangular-shapes",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "x3-perimeter-from-coordinates",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.addition-to-100",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "x3-perimeter-from-coordinates",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "s1-consecutive-sides",
+   "stage": 1,
+   "order": 1,
+   "title": "Read consecutive entries of a vertex list as consecutive sides",
+   "new_element": "Adjacent entries in the vertex list are the endpoints of one side (list adjacency determines the boundary segments).",
+   "cases": "3 to 5 preplotted, labeled points with coordinates 0-10. Brief entry check first: point to a vertex and a side of a drawn polygon and say why an open path is not a polygon (vocabulary from the completed ancestor 2d-shape-properties; reteach on the spot if it fails). Then only name the connections, without drawing. Include a non-alphabetical list (A-C-B-D). Also check that the student can follow a short label sequence independent of alphabetical order.",
+   "prior": [
+    {
+     "skill": "Meaning of vertex, side, and a polygon as a closed figure of straight sides (completed ancestor; verified by the entry check)",
+     "topic": "primary.geometry.2d-shape-properties-sides-angles",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read the ordered pair of a labeled first-quadrant point",
+     "topic": "primary.geometry.coordinates-first-quadrant",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.connects-all-vertices",
+    "mc.coordinate-geometry.vertex-order-ignored"
+   ],
+   "standards": [
+    "6.G.A.3",
+    "MA.6.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-closure",
+   "stage": 1,
+   "order": 2,
+   "title": "Close the polygon: the last vertex joins back to the first",
+   "new_element": "The vertex sequence is cyclic: the final listed vertex connects back to the first.",
+   "cases": "Lists of 3-5 distinct vertices. Compare an open path with the closed figure. Include instructions written A-B-C-A, where the repeated A marks closure and is not a fourth vertex. Introduce the US naming convention: polygon ABCD means A to B to C to D and back to A.",
+   "prior": [
+    {
+     "skill": "Consecutive entries give consecutive sides",
+     "topic": "subgoal:s1-consecutive-sides",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "A polygon is a closed figure",
+     "topic": "primary.geometry.recognize-2d-shapes-basic",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.count.loses-start-in-loop",
+    "mc.coordinate-geometry.omits-closing-side"
+   ],
+   "standards": [
+    "6.G.A.3",
+    "MA.6.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-order-changes-figure",
+   "stage": 1,
+   "order": 3,
+   "title": "Same points, different order: a different figure or a self-crossing path",
+   "new_element": "Vertex locations alone do not fix the figure; the connection order does.",
+   "cases": "Four fixed rectangle corners joined as A-B-C-D (boundary) and A-C-B-D (bow-tie). After that is secure, a concave pentagon where reordering gives a different simple polygon.",
+   "prior": [
+    {
+     "skill": "Consecutive entries give consecutive sides",
+     "topic": "subgoal:s1-consecutive-sides",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Closing side",
+     "topic": "subgoal:s1-closure",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.vertex-order-ignored"
+   ],
+   "standards": [
+    "6.G.A.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-equivalent-traversals",
+   "stage": 1,
+   "order": 4,
+   "title": "Recognize equivalent orders: another start vertex or the reverse direction",
+   "new_element": "A closed boundary has several equivalent vertex sequences (cyclic shifts and reversals).",
+   "cases": "Triangles and simple quadrilaterals. ABCD vs BCDA (same), ABCD vs DCBA (same), ABCD vs ACBD (different or self-crossing).",
+   "prior": [
+    {
+     "skill": "Closing side",
+     "topic": "subgoal:s1-closure",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Order can change the figure",
+     "topic": "subgoal:s1-order-changes-figure",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.vertex-order-naming-only-one-way"
+   ],
+   "standards": [
+    "6.G.A.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-plot-labeled-vertices",
+   "stage": 2,
+   "order": 5,
+   "title": "Plot a labeled vertex list as labeled points",
+   "new_element": "Attaching the vertex letter to each plotted ordered pair.",
+   "cases": "First quadrant, whole-number coordinates 0-10, 3 to 6 points. Include a point on an axis such as (0,4), and a swapped pair (2,5) and (5,2).",
+   "prior": [
+    {
+     "skill": "Plot ordered pairs in the first quadrant reliably and efficiently, without swapping x and y (gated by the stage-2 link from coordinates-first-quadrant)",
+     "topic": "primary.geometry.coordinates-first-quadrant",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.grid-cells-instead-of-lines",
+    "mc.coordinate-geometry.reverses-coordinate-order"
+   ],
+   "standards": [
+    "5.G.A.1",
+    "5.G.A.2",
+    "6.G.A.3",
+    "5.8B",
+    "5.8C",
+    "MA.5.GR.4.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-draw-closed-polygon",
+   "stage": 2,
+   "order": 6,
+   "title": "Draw the closed polygon from an ordered coordinate list",
+   "new_element": "Coordinating plotting and boundary order into one construction routine.",
+   "cases": "Quick entry check first: join two plotted points with a straight segment using a straightedge or the digital segment tool; teach briefly if needed. Then 3-4 vertices, then 5-6 vertices, concave simple polygons (L-shapes), and vertices on the axes. Include a list whose spatial order differs from its list order. Separately, a bow-tie list as a nonexample: draw it and decide whether the closed path is a simple polygon.",
+   "prior": [
+    {
+     "skill": "Plot labeled vertices",
+     "topic": "subgoal:s2-plot-labeled-vertices",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Consecutive entries give sides",
+     "topic": "subgoal:s1-consecutive-sides",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Closing side",
+     "topic": "subgoal:s1-closure",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Join two given points with a straight segment (straightedge or digital tool); drawing shapes with straight sides, 1.G.A.1 (completed ancestor; verified by the entry check)",
+     "topic": "primary.geometry.recognize-2d-shapes-basic",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.vertex-order-ignored",
+    "mc.coordinate-geometry.plotted-vertices-as-complete-polygon"
+   ],
+   "standards": [
+    "6.G.A.3",
+    "MA.6.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-horizontal-vertical",
+   "stage": 2,
+   "order": 7,
+   "title": "Use a shared coordinate to identify a horizontal or vertical side",
+   "new_element": "Same y-coordinate means horizontal; same x-coordinate means vertical.",
+   "cases": "Endpoint pairs with equal y (horizontal), equal x (vertical), and neither (slanted). Include zero coordinates.",
+   "prior": [
+    {
+     "skill": "Plot and read labeled vertices",
+     "topic": "subgoal:s2-plot-labeled-vertices",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Meaning of horizontal and vertical lines, and of parallel and perpendicular lines",
+     "topic": "primary.geometry.lines-planes-parallel-perpendicular-intersecting",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.fixed-x-read-as-horizontal"
+   ],
+   "standards": [
+    "6.G.A.3",
+    "4.G.A.1",
+    "4.6A",
+    "MA.6.GR.1.2",
+    "MA.3.GR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-side-length",
+   "stage": 2,
+   "order": 8,
+   "title": "Find the length of a horizontal or vertical side by subtracting the changing coordinate",
+   "new_element": "Side length = difference of the coordinates that change (intervals, not grid points).",
+   "cases": "Core: horizontal and vertical sides with lengths 1-10, one endpoint at 0, and coordinates up to 20 where counting squares becomes slow. Optional, non-core: two-digit coordinates such as (12,30) to (12,75), only for students already fluent with subtraction within 100 (no ancestor guarantees that range).",
+   "prior": [
+    {
+     "skill": "Identify horizontal or vertical side from a shared coordinate",
+     "topic": "subgoal:s2-horizontal-vertical",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract within 20",
+     "topic": "primary.numbers.subtraction-across-ten",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.count.counts-points-not-intervals",
+    "mc.coordinate-geometry.subtracts-shared-coordinate",
+    "mc.coordinate-geometry.coordinate-as-length"
+   ],
+   "standards": [
+    "6.G.A.3",
+    "6.NS.C.8",
+    "MA.6.GR.1.2",
+    "MA.912.GR.3.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-parallel-sides",
+   "stage": 2,
+   "order": 9,
+   "title": "Identify parallel sides from horizontal or vertical orientation",
+   "new_element": "Two horizontal (or two vertical) sides are parallel, shown by coordinates.",
+   "cases": "Two horizontal sides on different rows and two vertical sides on different columns, with different lengths. Include a slanted-side distractor. Do not generalize to arbitrary slanted lines.",
+   "prior": [
+    {
+     "skill": "Identify horizontal or vertical side from a shared coordinate",
+     "topic": "subgoal:s2-horizontal-vertical",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize parallel lines and segments (4.G.A.1)",
+     "topic": "primary.geometry.lines-planes-parallel-perpendicular-intersecting",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.line-relations-require-axis-alignment",
+    "mc.shapes.parallel-means-equal-length"
+   ],
+   "standards": [
+    "6.G.A.3",
+    "4.G.A.1",
+    "4.G.A.2",
+    "4.6A",
+    "4.6D",
+    "MA.3.GR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-right-angles",
+   "stage": 2,
+   "order": 10,
+   "title": "Identify right interior angles where a horizontal and a vertical side meet",
+   "new_element": "A horizontal side meeting a vertical side gives perpendicular sides; the polygon's interior angle there is a right angle at a convex corner (and 270 degrees at a reentrant corner).",
+   "cases": "First convex vertices only: adjacent sides sharing a vertex, right angles opening in different directions, and a non-example where a slanted side meets a horizontal side. After convex corners are secure, the reentrant corner of an L-shape: the two sides are still perpendicular, but the polygon's interior angle there is 270 degrees (a reflex angle), not a right angle. Coordinate deductions stay limited to axis-parallel sides.",
+   "prior": [
+    {
+     "skill": "Identify horizontal or vertical side from a shared coordinate",
+     "topic": "subgoal:s2-horizontal-vertical",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize right angles in varied orientations",
+     "topic": "primary.geometry.angle-types",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Perpendicular lines (4.G.A.1)",
+     "topic": "primary.geometry.lines-planes-parallel-perpendicular-intersecting",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.prototype-only-recognition",
+    "mc.shapes.reflex-or-tilted-corner-misjudged-as-right",
+    "mc.angles.trusts-diagram-appearance"
+   ],
+   "standards": [
+    "6.G.A.3",
+    "4.G.A.1",
+    "4.G.A.2",
+    "4.6C",
+    "4.6D",
+    "MA.4.GR.1.1",
+    "MA.3.GR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-inclusive-square-rectangle",
+   "stage": 2,
+   "order": 11,
+   "title": "Apply the inclusive definition: a square is a special rectangle (review and apply)",
+   "new_element": "Inclusive classification applied to coordinate figures: a quadrilateral with four right angles is a rectangle, so every square is a rectangle (5.G.B.3). Taught here as review and extension; the Grade 5 hierarchy topic owns 5.G.B.3-4. Reteach in full if the entry probe shows the owner topic has not been completed.",
+   "cases": "Entry probe on the inclusive definition, then axis-aligned squares and non-square rectangles; a square drawn tilted on the grid (recognized from the given property list, not proved from coordinates). Trapezoid is left out of assessment in this topic.",
+   "prior": [
+    {
+     "skill": "Classify quadrilaterals in a hierarchy, giving every name that applies (owner of 5.G.B.3-4 / TEKS 5.5; new Grade 5 topic from the coverage additions, id to be assigned; checked by entry probe)",
+     "topic": "us.geometry.classify-two-dimensional-figures-in-a-hierarchy",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize right angles",
+     "topic": "primary.geometry.angle-types",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Describe shapes by number of sides and angles",
+     "topic": "primary.geometry.2d-shape-properties-sides-angles",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.special-case-excluded-from-class",
+    "mc.shapes.prototype-only-recognition"
+   ],
+   "standards": [
+    "5.G.B.3",
+    "5.G.B.4",
+    "5.5",
+    "3.6B",
+    "MA.5.GR.1.1",
+    "MA.3.GR.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-classify",
+   "stage": 2,
+   "order": 12,
+   "title": "Name the drawn quadrilateral from coordinate-derived properties",
+   "new_element": "Combining coordinate-derived properties (lengths, parallel sides, right angles) into a sufficient classification.",
+   "cases": "Axis-aligned rectangles and squares, and quadrilateral near-misses (opposite sides of unequal length, one slanted side). Give every applicable name. Triangle categories (right triangle, isosceles triangle) are not assessed here; right angles in triangles are identified as angles in s2-right-angles. No slanted-side lengths or slopes.",
+   "prior": [
+    {
+     "skill": "Side length from coordinates",
+     "topic": "subgoal:s2-side-length",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Parallel sides from coordinates",
+     "topic": "subgoal:s2-parallel-sides",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Right angles from coordinates",
+     "topic": "subgoal:s2-right-angles",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Inclusive square/rectangle definition",
+     "topic": "subgoal:s2-inclusive-square-rectangle",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Describe shapes by sides and angles",
+     "topic": "primary.geometry.2d-shape-properties-sides-angles",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.necessary-property-as-sufficient-test",
+    "mc.shapes.visual-resemblance-proves-shape-class"
+   ],
+   "standards": [
+    "6.G.A.3",
+    "5.G.B.3",
+    "4.G.A.2",
+    "5.5",
+    "4.6D",
+    "MA.5.GR.1.1",
+    "MA.3.GR.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-missing-vertex",
+   "stage": 2,
+   "order": 13,
+   "title": "Find a missing vertex from a required property",
+   "new_element": "Reverse direction: from required properties to coordinates.",
+   "cases": "Missing fourth vertex of an axis-aligned rectangle; a square with a given side; a triangle required to have a right angle at a named vertex, with several valid answers. The new vertex must also fit the given list order. First quadrant only.",
+   "prior": [
+    {
+     "skill": "Classify from coordinate-derived properties",
+     "topic": "subgoal:s2-classify",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Side length from coordinates",
+     "topic": "subgoal:s2-side-length",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Equivalent and non-equivalent vertex orders",
+     "topic": "subgoal:s1-equivalent-traversals",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.crossing-boundary-accepted-in-completion",
+    "mc.shapes.skips-right-angle-check"
+   ],
+   "standards": [
+    "6.G.A.3",
+    "MA.6.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-four-quadrant-lengths",
+   "stage": 3,
+   "order": 14,
+   "title": "Draw polygons across all four quadrants and find their axis-parallel side lengths",
+   "new_element": "Applying known signed-coordinate plotting and distance skills to polygon construction and side properties when vertices lie in several quadrants.",
+   "cases": "Integer coordinates -10 to 10: polygons with vertices in several quadrants, sides with both endpoints negative, one endpoint at zero, and a side crossing an axis such as (-3,2) to (4,2), length 3 + 4 = 7. Signed plotting and distances between points with a shared coordinate are already fluent from secondary-t5-08; here they are applied to polygon construction, side lengths and classification. Placed first in stage 3 (moved from stage 2) so that the first-quadrant work of stage 2 is not gated on the four-quadrant topic.",
+   "prior": [
+    {
+     "skill": "Draw the closed polygon from a list",
+     "topic": "subgoal:s2-draw-closed-polygon",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Side length from coordinates (first quadrant)",
+     "topic": "subgoal:s2-side-length",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Classify from coordinate-derived properties",
+     "topic": "subgoal:s2-classify",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Plot points in all four quadrants; distance between points with the same first or second coordinate, including across zero (6.NS.C.6.c, 6.NS.C.8)",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.integers.distance-reported-negative",
+    "mc.integers.gap-across-zero-subtracts-magnitudes"
+   ],
+   "standards": [
+    "6.G.A.3",
+    "6.NS.C.6.c",
+    "6.NS.C.8",
+    "6.11",
+    "MA.6.GR.1.1",
+    "MA.6.GR.1.2",
+    "MA.912.GR.3.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-placement-audit",
+   "stage": 3,
+   "order": 15,
+   "title": "Find and correct a vertex-placement error by comparing the drawing with the list",
+   "new_element": "Using the coordinate list as a check on plotted positions.",
+   "cases": "One error per item: swapped coordinates, off-by-one plot, omitted zero, and a sign error in a four-quadrant figure. All other vertices and connections correct. Include one correctly drawn control.",
+   "prior": [
+    {
+     "skill": "Plot labeled vertices",
+     "topic": "subgoal:s2-plot-labeled-vertices",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Draw the closed polygon from a list",
+     "topic": "subgoal:s2-draw-closed-polygon",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Four-quadrant polygon drawing (for sign-error items)",
+     "topic": "subgoal:s3-four-quadrant-lengths",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.accepts-work-because-whole-looks-right"
+   ],
+   "standards": [
+    "6.G.A.3",
+    "5.G.A.1",
+    "6.NS.C.6.c",
+    "5.8B",
+    "MA.5.GR.4.1",
+    "MA.6.GR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-order-repair",
+   "stage": 3,
+   "order": 16,
+   "title": "Diagnose and repair a connection-order error without moving points",
+   "new_element": "Diagnosing the connection order (not the positions) as the source of an error.",
+   "cases": "The intended figure is always stated. Correctly plotted rectangle corners joined into a bow-tie; a list that omits one plotted vertex, so a stated pentagon is drawn as a quadrilateral; a missing closing side; two different simple boundaries through the same points, only one of which matches the stated figure. Include equivalent shifted or reversed orders as no-error controls.",
+   "prior": [
+    {
+     "skill": "Order can change the figure",
+     "topic": "subgoal:s1-order-changes-figure",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Equivalent vertex orders",
+     "topic": "subgoal:s1-equivalent-traversals",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Draw the closed polygon from a list",
+     "topic": "subgoal:s2-draw-closed-polygon",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.moves-correct-vertices-to-fix-connections",
+    "mc.shapes.vertex-order-naming-only-one-way"
+   ],
+   "standards": [
+    "6.G.A.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-property-repair",
+   "stage": 3,
+   "order": 17,
+   "title": "Use a failed property to detect and repair a misplaced vertex",
+   "new_element": "A coordinate check showing that a claimed property fails is evidence of an error; with the order and other vertices trusted, the error is located at the named movable vertex.",
+   "cases": "A claimed axis-aligned rectangle, or a triangle claimed to have a right angle at a named vertex, where one vertex breaks the property. The connection order and all other vertices are stated as trusted, and the one vertex that may move is named. Any repair that satisfies every stated property is accepted; the triangle case has several valid repairs.",
+   "prior": [
+    {
+     "skill": "Classify from coordinate-derived properties",
+     "topic": "subgoal:s2-classify",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Side length from coordinates",
+     "topic": "subgoal:s2-side-length",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Find a missing vertex from a required property",
+     "topic": "subgoal:s2-missing-vertex",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Placement audit",
+     "topic": "subgoal:s3-placement-audit",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.drawing-repair-changes-trusted-parts",
+    "mc.shapes.accepts-work-because-whole-looks-right"
+   ],
+   "standards": [
+    "6.G.A.3",
+    "5.G.B.3",
+    "MA.5.GR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-coordinate-evidence-limits",
+   "stage": 3,
+   "order": 18,
+   "title": "Judge which claims the shared-coordinate method can settle",
+   "new_element": "Distinguishing claims that the shared-coordinate subtraction method settles from claims about slanted sides that need a different argument.",
+   "cases": "A tilted square (1,1), (4,2), (3,5), (0,4) against an axis-aligned square and a near-square. Students decide which claims subtraction of shared coordinates settles (horizontal and vertical lengths, axis-parallel sides, right angles between such sides) and which claims about slanted sides it cannot settle. Mastery rests on that decision and its reason. Producing an alternative argument for equal slanted sides is optional: lessons may show matching 3-by-1 grid triangles or a cut-and-overlay demonstration as enrichment, and an independently supplied valid argument is credited, but it is never required for mastery. An exact numerical length of a slanted side is later work (8.G.B.8, Pythagorean theorem). 'Cannot be proved' is not keyed as the required answer.",
+   "prior": [
+    {
+     "skill": "Right angles from coordinates",
+     "topic": "subgoal:s2-right-angles",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Side length from coordinates",
+     "topic": "subgoal:s2-side-length",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Defining vs non-defining attributes: orientation does not change the shape (1.G.A.1)",
+     "topic": "primary.geometry.recognize-2d-shapes-basic",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.axis-parallel-method-on-slants",
+    "mc.shapes.visual-resemblance-proves-shape-class"
+   ],
+   "standards": [
+    "6.G.A.3",
+    "MA.6.GR.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-context-lengths",
+   "stage": 3,
+   "order": 19,
+   "title": "Interpret coordinate side lengths in a real-world plan",
+   "new_element": "Interpreting a coordinate-derived length as a real length with units.",
+   "cases": "A rectangular playground or garden on a grid, 1 unit = 1 ft (US customary first, metric second), coordinates 0-10. No scale-factor or unit conversion. Includes a correct control claim.",
+   "prior": [
+    {
+     "skill": "Side length from coordinates",
+     "topic": "subgoal:s2-side-length",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Placement audit",
+     "topic": "subgoal:s3-placement-audit",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Meaning of a length in feet (gated by the link from length-units)",
+     "topic": "primary.measurement.length-units-in-ft-yd-cm-m",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.coordinate-as-length"
+   ],
+   "standards": [
+    "6.G.A.3",
+    "6.NS.C.8",
+    "5.8C",
+    "MA.6.GR.1.2",
+    "MA.6.GR.1.3",
+    "MA.5.GR.4.2",
+    "MA.912.GR.3.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "x3-perimeter-from-coordinates",
+   "stage": 3,
+   "order": 20,
+   "title": "Optional: perimeter of rectangles and rectilinear shapes drawn from coordinates",
+   "new_element": "Summing coordinate-derived side lengths once around the closed boundary to get the perimeter.",
+   "cases": "Optional extension, never required by core content. First axis-aligned rectangles, then rectilinear L-shapes whose every side is horizontal or vertical, first quadrant, coordinates 0-20, 1 unit = 1 ft. Every side length is found by subtraction; no side is skipped or counted twice. No slanted sides.",
+   "prior": [
+    {
+     "skill": "Side length from coordinates",
+     "topic": "subgoal:s2-side-length",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Draw the closed polygon from a list (closing side included)",
+     "topic": "subgoal:s2-draw-closed-polygon",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Perimeter of non-rectangular (including concave rectilinear) shapes",
+     "topic": "primary.measurement.perimeter-non-rectangular-shapes",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Add within 100",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.perimeter-is-only-some-sides",
+    "mc.area-perimeter.loses-track-around-the-boundary",
+    "mc.add-sub.confuses-position-with-jump-length"
+   ],
+   "standards": [
+    "6.G.A.3",
+    "MA.6.GR.1.3",
+    "MA.912.GR.3.4"
+   ],
+   "scope": "extension"
+  }
+ ]
+}

@@ -1,0 +1,966 @@
+{
+ "id": "primary.geometry.rotational-symmetry-order-angle",
+ "title": "Rotational symmetry: order and angle of rotation",
+ "strand": "Geometry",
+ "grade": "4-5",
+ "grade_note": "Grades 4-5 enrichment placement (kept in place; K-8 CCSSM does not require it). Partial alignment to HS Geometry HSG-CO.A.3, TEKS G.3D and B.E.S.T. MA.912.GR.2.4. Supporting prerequisite standards (not coverage): 4.MD.C.5.a-b, 4.MD.C.6-7, 4.G.A.3, 3.NBT.A.3, 4.NBT.B.6, 8.G.A.1.a (informal, experimental).",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Using a traced copy turned about a given point, decide whether the whole figure coincides exactly with its original position after a turn smaller than one full turn, and explain why matching after a full turn does not count. For figures that do match, locate the center of rotation, and sort figures by line symmetry versus rotational symmetry (either, both or neither) on at least 9 of 10 items."
+  },
+  {
+   "stage": 2,
+   "text": "For figures of finite order, turned about their center of rotation (or a supplied center for order-1 figures): (a) determine the order of rotational symmetry as the number of matching positions in one full turn, counting the start once (order 1 = no rotational symmetry); (b) for the core orders 1, 2, 3, 4, 5, 6, 8, 9, 10 and 12, find the smallest angle of rotation as 360° ÷ order without a calculator; (c) for the same core orders, list every angle with 0° < angle ≤ 360° that maps the figure onto itself, and work back from a smallest angle to the order. For orders 7 and 11 the angle is written only as the expression 360° ÷ 7 or 360° ÷ 11."
+  },
+  {
+   "stage": 3,
+   "text": "Given a figure and a proposed rotation (center and angle), carry out the rotation with a pinned tracing and justify or refute that it maps the whole figure, including markings declared part of the design, exactly onto itself, by tracking where every vertex or feature goes and why. Explain why a claimed smallest angle is the smallest. Apply this by designing a figure (quilt block, hubcap, pinwheel) with a required order n and justifying that the completed design has order exactly n: the turn of 360° ÷ n works and no smaller positive turn does."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSG-CO.A.3",
+   "4.MD.C.5.a",
+   "4.MD.C.5.b",
+   "4.MD.C.6",
+   "4.MD.C.7",
+   "4.G.A.3",
+   "3.NBT.A.3",
+   "4.NBT.B.6",
+   "8.G.A.1.a"
+  ],
+  "teks": [
+   "G.3D"
+  ],
+  "best": [
+   "MA.912.GR.2.4"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.geometry.rotate-quarter-half-turns",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "s1-exact-coincidence",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.geometry.recognize-symmetry-lines",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "s1-line-vs-rotational",
+   "kind": "required",
+   "role": "transfer",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.geometry.rotate-in-degrees",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "s2-least-matching-angle",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.division-facts",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "s2-360-scale-tens",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.mental-math-with-zeros",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "s2-360-scale-tens",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.mental-addition-to-1000",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "s2-360-double-halve",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.geometry.measuring-angles",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "s3-rotate-any-angle",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "s1-exact-coincidence",
+   "stage": 1,
+   "order": 1,
+   "title": "Recognize exact rotational self-mapping with a traced copy",
+   "new_element": "Rotational self-mapping means the whole turned figure coincides exactly with the original outline, not just that it is still the same kind of shape",
+   "cases": "Turn a traced copy about a supplied center, using unmarked outlines first. Figures: square, non-square rectangle, regular hexagon, idealized block letters S, Z, N, H printed on the sheet, and a pinwheel. Shape names and 'regular = all sides and all angles equal' are supplied when the shape is first shown. Non-examples: heart, block letter A, arrow, scalene triangle, and a 2-by-4 rectangle turned a quarter turn. Use tracing paper or a pinned cut-out before mental imagery.",
+   "prior": [
+    {
+     "skill": "Carry out a quarter or half turn about a fixed point with a physical model",
+     "topic": "primary.geometry.rotate-quarter-half-turns",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize a shape whatever its orientation (no 'diamond' prototype error)",
+     "topic": "primary.geometry.recognize-2d-shapes-basic",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.symmetry-from-selected-motif",
+    "mc.transformations.same-shape-category-means-coincidence"
+   ],
+   "standards": [
+    "HSG-CO.A.3",
+    "G.3D",
+    "MA.912.GR.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-nontrivial-turn",
+   "stage": 1,
+   "order": 2,
+   "title": "Exclude the full-turn return",
+   "new_element": "Rotational symmetry requires a match after a turn smaller than one full turn; every figure matches after a full turn about any point, so that does not count",
+   "cases": "Figures that match after a turn strictly between 0 and one full turn, compared with asymmetric figures (heart, scalene triangle, block letter F) turned about a supplied point, which match only after a full turn.",
+   "prior": [
+    {
+     "skill": "Exact coincidence check",
+     "topic": "subgoal:s1-exact-coincidence",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "A full turn returns the figure to its starting position",
+     "topic": "primary.geometry.rotate-quarter-half-turns",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.full-turn-proves-nontrivial-symmetry"
+   ],
+   "standards": [
+    "HSG-CO.A.3",
+    "MA.912.GR.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-center-of-rotation",
+   "stage": 1,
+   "order": 3,
+   "title": "Locate the center of rotation of a symmetric figure",
+   "new_element": "For a figure with rotational symmetry of order 2 or more, the center of rotation is the one fixed point the figure must turn about so that a turn smaller than a full turn lands it on itself",
+   "cases": "Only figures with rotational symmetry of order 2 or more: the center of a regular polygon; the intersection of the diagonals of a parallelogram or rectangle; the center of block letters S and Z. Wrong pins: a vertex, the midpoint of one side, an arbitrary point. No symmetry center is sought for order-1 figures (a full turn about any pin returns them); when an order-1 figure has to be turned, the center is supplied.",
+   "prior": [
+    {
+     "skill": "Exact coincidence check",
+     "topic": "subgoal:s1-exact-coincidence",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Exclude the full-turn return",
+     "topic": "subgoal:s1-nontrivial-turn",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Turn a figure about a pinned point",
+     "topic": "primary.geometry.rotate-quarter-half-turns",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.rotates-about-wrong-center",
+    "mc.transformations.every-figure-has-rotation-symmetry-center"
+   ],
+   "standards": [
+    "HSG-CO.A.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-line-vs-rotational",
+   "stage": 1,
+   "order": 4,
+   "title": "Tell rotational symmetry apart from line symmetry",
+   "new_element": "Contrast criterion: folding a figure onto itself (line symmetry) versus turning it onto itself (rotational symmetry); a figure can have either, both, or neither",
+   "cases": "All letters are idealized block glyphs printed on the sheet. Rotational only: S, Z, N; a parallelogram that is neither a rectangle nor a rhombus; a three-blade pinwheel with hooked blades. Line only: heart; an isosceles triangle that is not equilateral; A; a kite that is not a rhombus. Both: square, non-square rectangle, H, regular hexagon. Neither: scalene triangle, F.",
+   "prior": [
+    {
+     "skill": "Identify line-symmetric figures and draw lines of symmetry",
+     "topic": "primary.geometry.recognize-symmetry-lines",
+     "level": "accurate",
+     "role": "transfer"
+    },
+    {
+     "skill": "Recognize rotational symmetry that is not just the full-turn return",
+     "topic": "subgoal:s1-nontrivial-turn",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.examples-as-proof",
+    "mc.transformations.line-and-rotational-symmetry-linked",
+    "mc.transformations.rotational-order-from-side-or-mirror-count"
+   ],
+   "standards": [
+    "G.3D",
+    "MA.912.GR.2.4",
+    "HSG-CO.A.3",
+    "4.G.A.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-order",
+   "stage": 2,
+   "order": 5,
+   "title": "Determine the order by counting matching positions",
+   "new_element": "Order = the number of distinct matching positions in one full turn, with the identity counted once (order 1 = no rotational symmetry, never order 0)",
+   "cases": "Orders 1 to 12 counted with a tracing, including 7 and 11, since counting needs no division. Figures: regular polygons, named and defined when shown. Non-regular figures of order 2: non-square rectangle, non-square rhombus, oblique parallelogram, block S, block H. Asymmetric figures of order 1, turned about a supplied center. Count matches for turns greater than 0° and up to 360°, so that the start/end position is counted exactly once. Use a tracing and a match log first, then no tracing.",
+   "prior": [
+    {
+     "skill": "Exact coincidence check",
+     "topic": "subgoal:s1-exact-coincidence",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Exclude the full-turn return",
+     "topic": "subgoal:s1-nontrivial-turn",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Locate the center of a symmetric figure",
+     "topic": "subgoal:s1-center-of-rotation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Count small collections",
+     "topic": "primary.numbers.number-sense-to-20",
+     "level": "automatic",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.rotational-order-excludes-identity",
+    "mc.transformations.full-turn-miscounted-in-order",
+    "mc.transformations.rotational-order-from-side-or-mirror-count"
+   ],
+   "standards": [
+    "HSG-CO.A.3",
+    "G.3D",
+    "MA.912.GR.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-least-matching-angle",
+   "stage": 2,
+   "order": 6,
+   "title": "Pick the smallest positive matching angle",
+   "new_element": "The angle asked for is the least positive matching turn, not just any matching angle and never 0°",
+   "cases": "Labeled match sets for figures of finite order, each with several matching angles listed in increasing order; 0° excluded; an order-1 figure whose only positive return is 360°.",
+   "prior": [
+    {
+     "skill": "Determine the order",
+     "topic": "subgoal:s2-order",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Full turn = 360°; benchmark rotations 90°, 180°, 270°",
+     "topic": "primary.geometry.rotate-in-degrees",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.zero-as-smallest-positive-symmetry-angle",
+    "mc.transformations.any-matching-angle-as-smallest"
+   ],
+   "standards": [
+    "HSG-CO.A.3",
+    "G.3D",
+    "MA.912.GR.2.4",
+    "4.MD.C.5.a"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-360-scale-tens",
+   "stage": 2,
+   "order": 7,
+   "title": "Anchor quotients: 360 ÷ 4, 6, 9 and 10",
+   "new_element": "The four anchor quotients 360 ÷ 4, 6, 9, 10 = 90, 60, 40, 36, obtained by reading 360 as 36 tens and scaling the basic fact",
+   "cases": "Only cases where 36 ÷ n is a basic one-digit fact: 360 ÷ 4 = 90 (36 ÷ 4 = 9), 360 ÷ 6 = 60 (36 ÷ 6 = 6), 360 ÷ 9 = 40 (36 ÷ 9 = 4), plus 360 ÷ 10 = 36. Read 360 as 36 tens and divide the tens. Check with the related one-digit-times-multiple-of-ten product (4 × 90, 6 × 60, 9 × 40). No calculator. The other core orders come later in this stage.",
+   "prior": [
+    {
+     "skill": "Division facts 36 ÷ 4, 36 ÷ 6, 36 ÷ 9 and their missing-factor forms",
+     "topic": "primary.numbers.division-facts",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Divide and multiply a multiple of ten using a basic fact (360 ÷ 4 from 36 ÷ 4; 4 × 90)",
+     "topic": "primary.numbers.mental-math-with-zeros",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.miscounts-zeros-in-quotient",
+    "mc.mul-div.treats-related-facts-as-unrelated"
+   ],
+   "standards": [
+    "4.NBT.B.6",
+    "3.NBT.A.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-halves-of-tens",
+   "stage": 2,
+   "order": 8,
+   "title": "Halve a multiple of ten, including an odd number of tens (90 ÷ 2 = 45)",
+   "new_element": "Halving a multiple of ten: an even number of tens halves to whole tens (60 ÷ 2 = 3 tens = 30); an odd number of tens is split into an even number of tens plus one ten (90 = 80 + 10, so half of 90 = 40 + 5 = 45)",
+   "cases": "Even tens: half of 60, 80, 40 (30, 40, 20). Odd tens: half of 90, 70, 50, 30 (45, 35, 25, 15), each by splitting off one ten. Check every half by doubling it with addition (45 + 45 = 90). The halves needed later are 90 → 45 and 60 → 30. After this step a verified doubles/halves reference card (36 ↔ 72, 60 ↔ 120, 90 ↔ 180, 45 ↔ 90, 30 ↔ 60) is kept available during s2-360-double-halve. No calculator.",
+   "prior": [
+    {
+     "skill": "Halves of even numbers to 10 as division facts (8 ÷ 2 = 4, 6 ÷ 2 = 3, 10 ÷ 2 = 5)",
+     "topic": "primary.numbers.division-facts",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Divide a multiple of ten by a one-digit number using a basic fact (6 tens ÷ 2 = 3 tens)",
+     "topic": "primary.numbers.mental-math-with-zeros",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Add two equal two-digit numbers to check a half (45 + 45 = 90)",
+     "topic": "primary.numbers.mental-addition-to-1000",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.divides-digit-by-digit-dropping-leftovers",
+    "mc.mul-div.rejects-halving-odd-tens",
+    "mc.geometric-proof.step-without-reason"
+   ],
+   "standards": [
+    "4.NBT.B.6",
+    "3.NBT.A.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-360-double-halve",
+   "stage": 2,
+   "order": 9,
+   "title": "Derive the other core quotients by doubling or halving",
+   "new_element": "Relating quotients of 360: doubling the divisor halves the quotient, and halving the divisor doubles it",
+   "cases": "Start from the anchors and the halves from s2-halves-of-tens (reference card available). Doubling the divisor halves the quotient: 360 ÷ 8 = 90 ÷ 2 = 45, and 360 ÷ 12 = 60 ÷ 2 = 30 (the ÷12 case is derived explicitly, not taken as a fact). Halving the divisor doubles the quotient: 360 ÷ 2 = 2 × 90 = 180, 360 ÷ 3 = 2 × 60 = 120, and 360 ÷ 5 = 2 × 36 = 72. Order 1 gives 360. Check each quotient by repeated addition: 72 + 72 + 72 + 72 + 72 = 360. Orders 7 and 11 are excluded because their quotients are not whole numbers. No calculator.",
+   "prior": [
+    {
+     "skill": "Anchor quotients 360 ÷ 4, 6, 9, 10",
+     "topic": "subgoal:s2-360-scale-tens",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Halves of multiples of ten (90 ÷ 2 = 45, 60 ÷ 2 = 30)",
+     "topic": "subgoal:s2-halves-of-tens",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Double two-digit numbers mentally by addition (36 + 36, 60 + 60, 90 + 90) and add a two-digit angle repeatedly up to 360 (doubling and repeated sums only; halving is not claimed from this source)",
+     "topic": "primary.numbers.mental-addition-to-1000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.rounding-up-always-overestimates",
+    "mc.mul-div.treats-related-facts-as-unrelated"
+   ],
+   "standards": [
+    "4.NBT.B.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-angle-formula",
+   "stage": 2,
+   "order": 10,
+   "title": "Compute the smallest angle as 360° ÷ order",
+   "new_element": "For order n, the smallest angle of rotation = 360° ÷ n (the full turn split into n equal turns)",
+   "cases": "Core orders only: 2 → 180°, 3 → 120°, 4 → 90°, 5 → 72°, 6 → 60°, 8 → 45°, 9 → 40°, 10 → 36°, 12 → 30°, and order 1 → 360°. Represent one revolution split into n equal matching turns, and check by adding n equal turns. For orders 7 and 11, the angle is written only as the expression 360° ÷ 7 or 360° ÷ 11; computing these fractional angles is outside this topic. No calculator; answers in whole degrees with the degree unit.",
+   "prior": [
+    {
+     "skill": "Determine the order",
+     "topic": "subgoal:s2-order",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Least positive matching angle",
+     "topic": "subgoal:s2-least-matching-angle",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Anchor quotients",
+     "topic": "subgoal:s2-360-scale-tens",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Derived core quotients",
+     "topic": "subgoal:s2-360-double-halve",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Full turn = 360°",
+     "topic": "primary.geometry.rotate-in-degrees",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add n equal angles to check that they make 360",
+     "topic": "primary.numbers.mental-addition-to-1000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.rotational-order-reported-as-angle",
+    "mc.transformations.interior-angle-as-rotation-angle",
+    "mc.transformations.order-angle-relation-inverted"
+   ],
+   "standards": [
+    "HSG-CO.A.3",
+    "MA.912.GR.2.4",
+    "4.MD.C.5.a",
+    "4.MD.C.5.b",
+    "4.MD.C.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-regular-vs-side-count",
+   "stage": 2,
+   "order": 11,
+   "title": "Use regularity, not side count, to find the order",
+   "new_element": "The shortcut 'order = number of sides' holds only for regular polygons (all sides and all angles equal)",
+   "cases": "Regular triangle, square, pentagon, hexagon and octagon (order = number of sides), compared with a non-square rectangle, non-square rhombus, oblique parallelogram, non-rhombic kite and asymmetric quadrilateral. Names and the definition of 'regular' are supplied on the item, with equal-side and equal-angle markings.",
+   "prior": [
+    {
+     "skill": "Determine the order",
+     "topic": "subgoal:s2-order",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Smallest angle = 360° ÷ order",
+     "topic": "subgoal:s2-angle-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read equal sides and equal angles from markings",
+     "topic": "primary.geometry.2d-shape-properties-sides-angles",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.order-from-sides-or-mirror-lines"
+   ],
+   "standards": [
+    "HSG-CO.A.3",
+    "MA.912.GR.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-all-angles-multiples",
+   "stage": 2,
+   "order": 12,
+   "title": "List all symmetry angles as multiples of the smallest",
+   "new_element": "Every angle with 0° < angle ≤ 360° that maps the figure onto itself is a whole-number multiple of the smallest angle",
+   "cases": "Core orders only. Build the list by adding the smallest angle repeatedly up to 360°. Round cases: hexagon 60°, 120°, ..., 360°; square 90°, 180°, 270°, 360°. Non-round cases: pentagon 72°, 144°, 216°, 288°, 360°; octagon 45°, 90°, 135°, ..., 360°; order 9 with 40° steps. Decide whether a given angle works: 150° or 240° for a hexagon, 216° for a pentagon, 135° for an octagon, 90° for an equilateral triangle. No calculator.",
+   "prior": [
+    {
+     "skill": "Smallest angle = 360° ÷ order",
+     "topic": "subgoal:s2-angle-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add a two-digit angle repeatedly up to 360 (72 + 72 = 144, 144 + 72 = 216)",
+     "topic": "primary.numbers.mental-addition-to-1000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.any-divisor-of-360-works",
+    "mc.transformations.misses-valid-symmetry-turns"
+   ],
+   "standards": [
+    "HSG-CO.A.3",
+    "MA.912.GR.2.4",
+    "G.3D",
+    "4.MD.C.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-angle-to-order",
+   "stage": 2,
+   "order": 13,
+   "title": "Work backward from the smallest angle to the order",
+   "new_element": "Inverse relation: order = 360° ÷ smallest angle",
+   "cases": "Smallest angle 40° → order 9; 45° → 8; 72° → 5; 30° → 12, all within the core quotients. Include a non-divisor angle (50°: adding 50s gives 350, then 400, which skips 360) as impossible. No calculator.",
+   "prior": [
+    {
+     "skill": "Smallest angle = 360° ÷ order",
+     "topic": "subgoal:s2-angle-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Core quotients of 360, read in reverse",
+     "topic": "subgoal:s2-360-double-halve",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Repeated addition of an angle up to 360",
+     "topic": "subgoal:s2-all-angles-multiples",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.order-angle-relation-inverted",
+    "mc.transformations.any-angle-can-be-smallest-symmetry-turn"
+   ],
+   "standards": [
+    "MA.912.GR.2.4",
+    "4.MD.C.5.b"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-circle-exception",
+   "stage": 2,
+   "order": 14,
+   "title": "Optional: recognize the circle as a boundary case",
+   "new_element": "A circle (or a ring centered on the center of rotation) matches itself after every turn, so it has no finite order and no smallest positive angle",
+   "cases": "An unmarked ideal circle about its center, and a centered ring inside a design. Optional enrichment; the core is limited to figures of finite order.",
+   "prior": [
+    {
+     "skill": "Least positive matching angle",
+     "topic": "subgoal:s2-least-matching-angle",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Smallest angle = 360° ÷ order",
+     "topic": "subgoal:s2-angle-formula",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.zero-as-smallest-positive-symmetry-angle",
+    "mc.transformations.circle-rotations-restricted-to-whole-degrees"
+   ],
+   "standards": [
+    "HSG-CO.A.3",
+    "MA.912.GR.2.4"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "s3-rotate-any-angle",
+   "stage": 3,
+   "order": 15,
+   "title": "Rotate a figure by any given angle about a given center",
+   "new_element": "A rotation by any angle is carried out by turning a tracing pinned at the center until a reference ray from the center has swept that angle; every point keeps its distance from the center",
+   "cases": "Turns of 45°, 60°, 72°, 120° and 150°, about the figure's center and about a vertex. Pin a tracing at the center, mark a ray from the center through one reference point, and turn the tracing until that ray has swept the given angle, measured with a protractor. Observe that every traced point keeps its distance from the pin. Exact ideal diagrams; dynamic geometry software allowed as an alternative tool.",
+   "prior": [
+    {
+     "skill": "Measure and draw a given angle with a protractor",
+     "topic": "primary.geometry.measuring-angles",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Turn a figure about a pinned point",
+     "topic": "primary.geometry.rotate-quarter-half-turns",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Carry out 90°, 180°, 270° rotations",
+     "topic": "primary.geometry.rotate-in-degrees",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Locate the center of a symmetric figure",
+     "topic": "subgoal:s1-center-of-rotation",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.reverses-rotation-direction",
+    "mc.transformations.rotation-angle-measured-at-vertex",
+    "mc.transformations.rotates-about-wrong-center"
+   ],
+   "standards": [
+    "4.MD.C.6",
+    "8.G.A.1.a"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-refute-with-mismatch",
+   "stage": 3,
+   "order": 16,
+   "title": "Refute a proposed self-mapping with one unmatched feature",
+   "new_element": "One vertex or feature that does not land on a matching one is enough to show the rotation does not map the figure onto itself",
+   "cases": "A proposed rotation with a wrong angle (150° on a hexagon), a wrong center (90° about a vertex of a square), or a near-miss figure (a pinwheel with one longer blade, or a 'regular-looking' hexagon with one unequal side). Vary one source of failure at a time. The counterexample logic is taught here, in-topic.",
+   "prior": [
+    {
+     "skill": "Exact coincidence check",
+     "topic": "subgoal:s1-exact-coincidence",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Locate the center of a symmetric figure",
+     "topic": "subgoal:s1-center-of-rotation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "All symmetry angles are multiples of the smallest",
+     "topic": "subgoal:s2-all-angles-multiples",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Carry out 90°, 180°, 270° rotations",
+     "topic": "primary.geometry.rotate-in-degrees",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Rotate by any given angle with a pinned tracing",
+     "topic": "subgoal:s3-rotate-any-angle",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.one-point-checked-for-whole-figure",
+    "mc.transformations.symmetry-angle-works-about-any-center",
+    "mc.transformations.symmetry-judged-by-overall-look"
+   ],
+   "standards": [
+    "HSG-CO.A.3",
+    "G.3D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-marked-designs",
+   "stage": 3,
+   "order": 17,
+   "title": "Treat colors and markings as part of the figure",
+   "new_element": "A self-mapping must also carry every marking that is declared part of the design onto a matching marking",
+   "cases": "A square with one dot near a corner (order 1); a square with red dots at opposite vertices and blue at the other two (order 2); a logo-free emblem whose outline has order 3 but whose coloring has order 1. Each item states whether vertex letters are names only or part of the design.",
+   "prior": [
+    {
+     "skill": "Refute with an unmatched feature",
+     "topic": "subgoal:s3-refute-with-mismatch",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Determine the order",
+     "topic": "subgoal:s2-order",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Smallest angle = 360° ÷ order",
+     "topic": "subgoal:s2-angle-formula",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.symmetry-of-outline-or-motif-only"
+   ],
+   "standards": [
+    "HSG-CO.A.3",
+    "MA.912.GR.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-segments-to-segments",
+   "stage": 3,
+   "order": 18,
+   "title": "Verify experimentally that a rotation carries a segment to the segment joining the image endpoints",
+   "new_element": "Under a rotation, the image of a side is exactly the segment joining the images of its two endpoints, with the same length",
+   "cases": "Rotate single segments and polygon sides by 60°, 72°, 90° and 120° about several centers with a pinned tracing. Compare the traced image of each side with the segment drawn between the images of its endpoints: it is the same segment and has the same length. Informal, experimental work (the idea of 8.G.A.1.a), not a proof.",
+   "prior": [
+    {
+     "skill": "Rotate by any given angle with a pinned tracing",
+     "topic": "subgoal:s3-rotate-any-angle",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Sides and vertices of polygons",
+     "topic": "primary.geometry.2d-shape-properties-sides-angles",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.segment-image-may-bend",
+    "mc.transformations.segment-image-needs-every-point"
+   ],
+   "standards": [
+    "8.G.A.1.a"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-full-correspondence",
+   "stage": 3,
+   "order": 19,
+   "title": "Justify a successful self-mapping by full correspondence",
+   "new_element": "A claim that a rotation works needs a complete, reasoned correspondence: each vertex is sent to a vertex because of a stated distance-and-angle fact, and then each side goes to the side joining the image vertices; one point, equal area or 'looks the same' is not enough",
+   "cases": "Simple polygons with exact properties supplied as given facts. Rectangle ABCD under 180° about the intersection of its diagonals, with the fact 'the diagonals of a rectangle bisect each other' given: A and C are on opposite sides of the center at equal distance, so the half turn sends A to C and B to D. Regular hexagon under 120°, with the fact 'the vertices of a regular hexagon are equally spaced around its center, 60° apart and at equal distance' given. State where every vertex goes and why, then use the segment property for every side.",
+   "prior": [
+    {
+     "skill": "Refute with an unmatched feature",
+     "topic": "subgoal:s3-refute-with-mismatch",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "A rotation carries a segment to the segment joining the image endpoints",
+     "topic": "subgoal:s3-segments-to-segments",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Rotate by any given angle with a pinned tracing",
+     "topic": "subgoal:s3-rotate-any-angle",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Sides and angles of polygons",
+     "topic": "primary.geometry.2d-shape-properties-sides-angles",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Carry out 90°, 180°, 270° rotations",
+     "topic": "primary.geometry.rotate-in-degrees",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.whole-figure-coincidence-asserted",
+    "mc.geometric-proof.step-without-reason"
+   ],
+   "standards": [
+    "HSG-CO.A.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-minimality",
+   "stage": 3,
+   "order": 20,
+   "title": "Justify that an angle is the smallest",
+   "new_element": "Showing an angle is the smallest means ruling out every smaller positive turn, not only showing that this one works",
+   "cases": "Regular polygons, with the fact supplied that consecutive vertices are equally spaced around the center (72° apart for a pentagon). Show that 144° works for a pentagon but that 72° is the smallest, because a vertex can land only on a vertex and the nearest other vertex is 72° away. Exclude photographs and proof by measurement only.",
+   "prior": [
+    {
+     "skill": "All symmetry angles are multiples of the smallest",
+     "topic": "subgoal:s2-all-angles-multiples",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Full-correspondence justification",
+     "topic": "subgoal:s3-full-correspondence",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.any-matching-angle-as-smallest"
+   ],
+   "standards": [
+    "HSG-CO.A.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-design-rotation-invariant",
+   "stage": 3,
+   "order": 21,
+   "title": "Construct a design that a given turn maps onto itself",
+   "new_element": "Copying one motif at every multiple of 360° ÷ n about a center makes the turn of 360° ÷ n map the design onto itself; if the completed design has finite order, that order is a multiple of n (not necessarily n)",
+   "cases": "Designs of finite order only (no centered rings or circles as motifs; see the optional circle boundary case). Complete a half-drawn pinwheel so that a 90° turn maps it onto itself. Copy a motif every 120° about a center. Complete a pattern on isometric dot paper so that a 60° turn works. US-familiar, brand-free contexts: quilt blocks, hubcaps, snowflakes. Check with a pinned tracing. State explicitly that this guarantees only that the turn works, not the exact order.",
+   "prior": [
+    {
+     "skill": "Smallest angle = 360° ÷ order",
+     "topic": "subgoal:s2-angle-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "All symmetry angles are multiples of the smallest",
+     "topic": "subgoal:s2-all-angles-multiples",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Rotate by any given angle with a pinned tracing",
+     "topic": "subgoal:s3-rotate-any-angle",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Full-correspondence justification",
+     "topic": "subgoal:s3-full-correspondence",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.n-copies-means-order-n",
+    "mc.transformations.motifs-at-unequal-angles"
+   ],
+   "standards": [
+    "HSG-CO.A.3",
+    "MA.912.GR.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-design-exact-order",
+   "stage": 3,
+   "order": 22,
+   "title": "Make the order of a design exactly n and justify it",
+   "new_element": "The order of the completed design is exactly n only when no positive turn smaller than 360° ÷ n maps the completed design onto itself; this is shown by tracking one of exactly n identifiable tips equally spaced around the center, which can land only on another tip, the nearest being 360° ÷ n away",
+   "cases": "Scaffold: build the design so it has exactly n identifiable tips (for example the n points farthest from the center, or n flags of one kind), equally spaced around the center. A turn about the center keeps distances to the center, so a tip can land only on a tip; the nearest other tip is 360° ÷ n away, so no smaller turn works. Near-misses, each drawn explicitly: (1) a diameter (a segment through the center with equal lengths on both sides of the center) copied every 120° gives six equal spokes 60° apart, order 6, not 3; (2) two equal spokes from the center at 0° and 60°, copied every 120°, also give six equal spokes 60° apart, order 6, not 3, although this motif has no rotational symmetry of its own; (3) two identical dots at equal distance from the center, 90° apart, copied every 180°, give four dots 90° apart, order 4, not 2. Repair each by changing the design so the completed figure has exactly n equally spaced tips (for example one hooked blade with one tip per copy), then give the minimality argument. Finite-order designs only.",
+   "prior": [
+    {
+     "skill": "Construct a design invariant under a turn of 360° ÷ n",
+     "topic": "subgoal:s3-design-rotation-invariant",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Justify that an angle is the smallest",
+     "topic": "subgoal:s3-minimality",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Determine the order",
+     "topic": "subgoal:s2-order",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.any-matching-angle-as-smallest",
+    "mc.transformations.n-copies-means-order-n"
+   ],
+   "standards": [
+    "HSG-CO.A.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-design-no-reflection",
+   "stage": 3,
+   "order": 23,
+   "title": "Optional extension: required order with no lines of symmetry",
+   "new_element": "To remove all line symmetry while keeping the rotational symmetry, give the design a 'handedness' (hooks that all point the same way around the center), so that no fold can match it",
+   "cases": "Designs of order 3 or 4 with hooked or flagged blades that all point the same way around the center, compared with designs whose straight blades also have fold lines. Fold the tracing along candidate lines through the center to see that a hook would point the wrong way. Optional extension, not core.",
+   "prior": [
+    {
+     "skill": "Line versus rotational symmetry",
+     "topic": "subgoal:s1-line-vs-rotational",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Make the order exactly n",
+     "topic": "subgoal:s3-design-exact-order",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.line-and-rotational-symmetry-linked",
+    "mc.transformations.mirror-symmetric-motif-arrangement-claimed-chiral"
+   ],
+   "standards": [
+    "G.3D",
+    "HSG-CO.A.3"
+   ],
+   "scope": "extension"
+  }
+ ]
+}

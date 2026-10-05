@@ -1,0 +1,1096 @@
+{
+ "id": "secondary-t8-19-expected-value-and-probability-distributions",
+ "title": "Discrete probability distributions and expected value",
+ "strand": "Statistics & Probability",
+ "grade": "HS",
+ "grade_note": "HS grades 11-12. CCSSM (+) content (Algebra 2 honors / Integrated Math III probability unit, Precalculus or Statistics elective); AP Statistics Unit 4 (random variables, binomial and geometric distributions); Florida B.E.S.T. MA.912.DP.6 (Probability and Statistics courses). Chain level 22 is structural metadata only, not grade evidence.",
+ "scope": "extension",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Define a random variable for a finite chance process by assigning a number to each outcome, and represent its discrete probability distribution as a table and a bar graph whose probabilities are between 0 and 1 and sum to 1 (e.g., X = number of heads in 3 coin flips)."
+  },
+  {
+   "stage": 2,
+   "text": "Build a discrete probability distribution from a theoretical model (including multi-step outcomes with unequal probabilities) or from observed frequencies, find probabilities of events such as P(X >= 2), and calculate the expected value E(X) = sum of x * P(x), including the expected net payoff of a game of chance."
+  },
+  {
+   "stage": 3,
+   "text": "Interpret E(X) as the long-run average per trial over independent repetitions of the same distribution: explain why E(X) need not be a possible single outcome and is not generally guaranteed (with the constant-variable exception), calculate an expected total n * E(X) and distinguish it from a guaranteed observed total, and refute 'due' (compensation) reasoning. For binomial, geometric and Poisson settings, check the model's assumptions, compute probabilities and expected values (np, 1/p, lambda) with formulas or technology to solve real-world problems, and judge when a normal model with mean np and SD sqrt(np(1-p)) is a reasonable approximation for a binomial count."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSS-MD.A.1",
+   "HSS-MD.A.2",
+   "HSS-MD.A.3",
+   "HSS-MD.A.4",
+   "HSS-MD.B.5.a"
+  ],
+  "teks": [],
+  "best": [
+   "MA.912.DP.6.1",
+   "MA.912.DP.6.2",
+   "MA.912.DP.6.3",
+   "MA.912.DP.6.4",
+   "MA.912.DP.6.5",
+   "MA.912.DP.6.6",
+   "MA.912.DP.6.7",
+   "MA.912.DP.2.2",
+   "MA.912.FL.1.3"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t5-24-probability-concepts",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "build-equally-likely",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.data.calculate-mean",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "frequency-table-mean",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t7-16-probability-counting-permutations-and-combinations",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "multi-path-distribution",
+   "kind": "recommended",
+   "role": "component",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.numbers.decimal-arithmetic",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "validity-check",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.fractions.unlike-fractions",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "validity-check",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.fractions.multiply-fraction-by-fraction",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "path-probability",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.decimal-multiplication-simple",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "path-probability",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-17-operations-with-rational-numbers",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "net-payoff-ev",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t7-17-probability-conditional-and-independent-events",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "path-probability",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-24-probability-concepts",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "long-run-average",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.data.make-bar-graph",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "graph-distribution",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t7-16-probability-counting-permutations-and-combinations",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "binomial-distribution",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t7-08-exponential-and-logarithmic-functions",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "poisson-distribution",
+   "kind": "recommended",
+   "role": "component",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t7-18-statistical-inference-normal-distribution",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "binomial-normal-connection",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "rv-assign",
+   "stage": 1,
+   "order": 1,
+   "title": "Define a random variable by assigning a number to each outcome",
+   "new_element": "Random variable as a rule outcome -> number",
+   "cases": "Small finite sample spaces (4-36 outcomes, listed or supplied). Counting variable (number of heads in 2-3 flips, number correct), sum variable (two number cubes), payoff variable (dollars won). Several outcomes may share one value. No calculator.",
+   "prior": [
+    {
+     "skill": "List the sample space of a simple or compound chance process (organized list, table, tree)",
+     "topic": "secondary-t5-24-probability-concepts",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.random-variable-must-be-one-to-one",
+    "mc.probability.random-variable-as-fixed-unknown",
+    "mc.probability.random-variable-parts-confused"
+   ],
+   "standards": [
+    "HSS-MD.A.1",
+    "MA.912.DP.6.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "event-x-equals-k",
+   "stage": 1,
+   "order": 2,
+   "title": "Identify the event {X = k} as the set of outcomes that give the value k",
+   "new_element": "Event {X = k} as a group of outcomes",
+   "cases": "Values produced by one outcome (X = 0: TT) vs. by several outcomes (X = 1: HT, TH); sums of two number cubes (2-12); list all possible values of X. No calculator.",
+   "prior": [
+    {
+     "skill": "Define X as outcome -> number",
+     "topic": "subgoal:rv-assign",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "An event as a subset of outcomes of a sample space",
+     "topic": "secondary-t5-24-probability-concepts",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.equiprobability-bias"
+   ],
+   "standards": [
+    "HSS-MD.A.1",
+    "MA.912.DP.6.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "distribution-concept",
+   "stage": 1,
+   "order": 3,
+   "title": "Tell a random variable, one of its values, and its probability distribution apart",
+   "new_element": "Probability distribution as the complete set of value-probability pairs of X",
+   "cases": "Supplied tables with 2-5 values; uniform and non-uniform probabilities; notation X, x and P(X = x). No calculator.",
+   "prior": [
+    {
+     "skill": "Event {X = k}",
+     "topic": "subgoal:event-x-equals-k",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Meaning of a probability between 0 and 1",
+     "topic": "secondary-t5-24-probability-concepts",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read paired entries in a two-column table",
+     "topic": "primary.data.read-table-simple",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.random-variable-as-distribution-table",
+    "mc.probability.probability-as-random-variable-value"
+   ],
+   "standards": [
+    "HSS-MD.A.1",
+    "MA.912.DP.6.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "validity-check",
+   "stage": 1,
+   "order": 4,
+   "title": "Decide whether a table is a valid distribution and find a missing probability",
+   "new_element": "Validity conditions: each P(X = x) in [0, 1] and the probabilities total 1",
+   "cases": "Valid tables; tables that sum to 0.9 or 1.1; a negative entry in a table that sums to 1; a zero-probability entry; one missing entry (1 - sum). Familiar fractions (halves, quarters, eighths, sixths, 36ths) and terminating decimals. Arithmetic uses only nonnegative addition and subtraction. No calculator.",
+   "prior": [
+    {
+     "skill": "Distribution as value-probability pairs",
+     "topic": "subgoal:distribution-concept",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Add and subtract terminating decimals, including 1 - p",
+     "topic": "primary.numbers.decimal-arithmetic",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add and subtract fractions with familiar unlike denominators, including 1 - p",
+     "topic": "primary.fractions.unlike-fractions",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.probability-outside-zero-one",
+    "mc.probability.probabilities-not-summing-to-one"
+   ],
+   "standards": [
+    "HSS-MD.A.1",
+    "MA.912.DP.6.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "build-equally-likely",
+   "stage": 1,
+   "order": 5,
+   "title": "Build a distribution table from equally likely outcomes",
+   "new_element": "Aggregating equally likely outcomes into P(X = k) = (outcomes in {X = k}) / (total outcomes)",
+   "cases": "2-3 coins, two number cubes (sum, larger number), spinners with equal sectors. Organized lists, outcome tables and trees are the intended method. Fractions first, then decimals; any equivalent form is accepted. Uses the sum = 1 check every time. No calculator.",
+   "prior": [
+    {
+     "skill": "Event {X = k}",
+     "topic": "subgoal:event-x-equals-k",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Validity check (sum = 1)",
+     "topic": "subgoal:validity-check",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Simple theoretical probability as favorable / total",
+     "topic": "secondary-t5-24-probability-concepts",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.random-variable-parts-confused",
+    "mc.probability.count-reported-as-probability"
+   ],
+   "standards": [
+    "HSS-MD.A.1",
+    "HSS-MD.A.3",
+    "MA.912.DP.6.1",
+    "MA.912.DP.6.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "graph-distribution",
+   "stage": 1,
+   "order": 6,
+   "title": "Graph a probability distribution with probability as bar height, and read it back",
+   "new_element": "Probability (not count, not value) as the bar height in a familiar bar graph",
+   "cases": "Sequence: (1) supplied axes with the x-values already marked; (2) equally spaced values (heads in 2-3 flips, one die, number correct when guessing); (3) after a quick check that the student places values at proportional positions on a number scale, unequally spaced values (0, 2, 5). Equal-width bars, probability on the vertical axis. Symmetric, skewed and uniform shapes; 2-6 values. No calculator.",
+   "prior": [
+    {
+     "skill": "Distribution as value-probability pairs",
+     "topic": "subgoal:distribution-concept",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Make a labeled bar graph from a table",
+     "topic": "primary.data.make-bar-graph",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Place whole numbers at proportional positions on a number line / number scale",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.data-value-as-frequency-or-probability",
+    "mc.data-displays.distribution-axis-as-trial-order",
+    "mc.probability.count-reported-as-probability",
+    "mc.data-displays.data-values-as-equal-ticks"
+   ],
+   "standards": [
+    "HSS-MD.A.1",
+    "MA.912.DP.6.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "event-probabilities",
+   "stage": 2,
+   "order": 7,
+   "title": "Find probabilities of events stated in terms of X from a distribution",
+   "new_element": "Translating a condition on X into the table entries to add",
+   "cases": "Supplied valid tables with 2-6 values: exact value, then 'at most' / 'at least' with both words and symbols (<=, >=, introduced here as '< or =', '> or ='), strict inequalities, intervals, complements ('at least one' = 1 - P(X = 0)). No calculator.",
+   "prior": [
+    {
+     "skill": "Distribution as value-probability pairs",
+     "topic": "subgoal:distribution-concept",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Read numerical comparisons with <, >, = (1.NBT.B.3)",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Add probabilities and use 1 - p",
+     "topic": "subgoal:validity-check",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.strict-includes-boundary",
+    "mc.probability.at-least-read-as-exactly"
+   ],
+   "standards": [
+    "HSS-MD.A.3",
+    "MA.912.DP.6.2",
+    "MA.912.DP.6.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "path-probability",
+   "stage": 2,
+   "order": 8,
+   "title": "Find the probability of one path of independent trials with unequal probabilities",
+   "new_element": "Multiplying probabilities along a tree path",
+   "cases": "Bridge case first: two 4-choice guesses, listing the 16 equally likely answer sequences and checking that the count-based P(right, wrong) = 3/16 equals (1/4)(3/4). Then guessing on 4-choice items (p = 1/4, q = 3/4) by the product rule; unequal spinner (fractions, then simple decimals such as 0.3 and 0.7), where equally likely enumeration is not available; 2-3 trials; tree diagram. No calculator.",
+   "prior": [
+    {
+     "skill": "Multiplication rule for independent events P(A and B) = P(A)P(B) (only this part of the source topic; conditional probability is not needed)",
+     "topic": "secondary-t7-17-probability-conditional-and-independent-events",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Aggregate equally likely outcomes (for the enumeration bridge case)",
+     "topic": "subgoal:build-equally-likely",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Multiply a fraction by a fraction",
+     "topic": "primary.fractions.multiply-fraction-by-fraction",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply simple decimals (tenths and hundredths)",
+     "topic": "primary.numbers.decimal-multiplication-simple",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.adds-stage-counts",
+    "mc.probability.equiprobability-bias"
+   ],
+   "standards": [
+    "HSS-MD.A.3",
+    "MA.912.DP.6.2",
+    "MA.912.DP.6.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "multi-path-distribution",
+   "stage": 2,
+   "order": 9,
+   "title": "Build a theoretical distribution where one X-value comes from several paths",
+   "new_element": "Summing the probabilities of several paths into P(X = k)",
+   "cases": "Number correct out of 2-3 guessed questions (HSS-MD.A.3 example, small n); number of girls in 3 births; X = 1 arising from 2 or 3 orders. Trees or organized lists of paths. Sum = 1 check every time. No calculator.",
+   "prior": [
+    {
+     "skill": "Single-path probability",
+     "topic": "subgoal:path-probability",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Aggregate outcomes into P(X = k)",
+     "topic": "subgoal:build-equally-likely",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Validity check (sum = 1)",
+     "topic": "subgoal:validity-check",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Ordered vs. unordered outcomes (HT and TH are distinct paths)",
+     "topic": "secondary-t7-16-probability-counting-permutations-and-combinations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.equiprobability-bias",
+    "mc.probability.omits-order-factor-in-binomial"
+   ],
+   "standards": [
+    "HSS-MD.A.3",
+    "MA.912.DP.6.2",
+    "MA.912.DP.6.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "empirical-distribution",
+   "stage": 2,
+   "order": 10,
+   "title": "Build an empirical distribution from a frequency table",
+   "new_element": "Observed relative frequencies used as an estimated probability model",
+   "cases": "Current US survey data (household size, people or devices or pets per household, children per family; e.g., US Census Bureau); totals of 20-1000; rounding relative frequencies; probabilities labeled as estimates for future cases. Calculator allowed for totals that do not divide evenly.",
+   "prior": [
+    {
+     "skill": "Experimental probability as count / total",
+     "topic": "secondary-t5-24-probability-concepts",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Validity check (sum = 1, allowing rounding)",
+     "topic": "subgoal:validity-check",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.count-reported-as-probability",
+    "mc.statistics.weighted-sum-over-category-count",
+    "mc.statistics.sample-statistic-as-exact-parameter"
+   ],
+   "standards": [
+    "HSS-MD.A.4",
+    "MA.912.DP.6.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "frequency-table-mean",
+   "stage": 2,
+   "order": 11,
+   "title": "Compute a mean from a frequency table by expanding repeated values",
+   "new_element": "Frequency-table mean: sum of value * count divided by the total count, as a shortcut for the expanded list (retrieval and re-derivation of the Grade 6 skill; the Grade 6 interpret-mean topic owns it per P33)",
+   "cases": "Start from a short list with repeated values (0, 0, 0, 4; 1, 1, 2, 2, 2, 3) and its ordinary mean. Regroup the same data as a value-count table and show that sum of (value * count) / total count gives the same mean. Then frequency tables with totals of 10, 20 and 100 (pets or people per household), with small values (0-5). No calculator; spreadsheet allowed for the weighted-average extension items (MA.912.FL.1.3).",
+   "prior": [
+    {
+     "skill": "Mean of a list of values as total / count",
+     "topic": "primary.data.calculate-mean",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multiplication facts for value * count",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.unweighted-average",
+    "mc.statistics.weighted-sum-over-category-count"
+   ],
+   "standards": [
+    "HSS-MD.A.2",
+    "MA.912.DP.6.3",
+    "MA.912.FL.1.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "ev-weighted-mean",
+   "stage": 2,
+   "order": 12,
+   "title": "Explain expected value as the probability-weighted mean of the distribution",
+   "new_element": "E(X) as the mean of the distribution (each value weighted by its probability)",
+   "cases": "Nonnegative values. Rewrite a frequency-table mean as sum of value * (count / total), then replace the relative frequencies with probabilities. A hypothetical 100 (or 1000) trials in the given proportions. E(X) differs from the unweighted average of the values and from the most likely value. Introduce E(X) together with mu_X and 'mean of a random variable'. No calculator.",
+   "prior": [
+    {
+     "skill": "Frequency-table mean",
+     "topic": "subgoal:frequency-table-mean",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Distribution as value-probability pairs",
+     "topic": "subgoal:distribution-concept",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Find a fraction of a quantity (1/4 of 100)",
+     "topic": "primary.fractions.fraction-of-quantity",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a simple decimal by a whole number (0.25 * 100)",
+     "topic": "primary.numbers.decimal-multiplication-simple",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.ev-as-most-likely-value",
+    "mc.statistics.unweighted-average"
+   ],
+   "standards": [
+    "HSS-MD.A.2",
+    "MA.912.DP.6.2",
+    "MA.912.DP.6.3",
+    "MA.912.FL.1.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "compute-ev",
+   "stage": 2,
+   "order": 13,
+   "title": "Calculate E(X) = sum of x * P(x) for a given distribution",
+   "new_element": "The procedure E(X) = sum of value-probability products",
+   "cases": "2-6 nonnegative values; uniform (one die: 3.5) and non-uniform (0 with 0.9, 10 with 0.1); probabilities as fractions and decimals; non-integer results; product column before optional sigma notation. Friendly numbers: no calculator; messy decimals: calculator.",
+   "prior": [
+    {
+     "skill": "E(X) as weighted mean",
+     "topic": "subgoal:ev-weighted-mean",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Multiply a whole number by a simple decimal or fraction",
+     "topic": "primary.numbers.decimal-multiplication-simple",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply fractions",
+     "topic": "primary.fractions.multiply-fraction-by-fraction",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add a short column of decimals or fractions",
+     "topic": "primary.numbers.decimal-arithmetic",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.sums-probability-column-as-ev",
+    "mc.statistics.rounds-expectation-to-possible-count",
+    "mc.statistics.unweighted-average",
+    "mc.statistics.weighted-sum-over-category-count"
+   ],
+   "standards": [
+    "HSS-MD.A.2",
+    "HSS-MD.A.3",
+    "HSS-MD.A.4",
+    "MA.912.DP.6.2",
+    "MA.912.DP.6.3",
+    "MA.912.DP.6.7",
+    "MA.912.FL.1.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "net-payoff-ev",
+   "stage": 2,
+   "order": 14,
+   "title": "Compute the expected net payoff of a game of chance in dollars, with negative values",
+   "new_element": "Net payoff as a signed random variable",
+   "cases": "School raffle or carnival game with one prize, then two prize tiers, then a state-lottery table (HSS-MD.B.5.a); net value = prize - cost for every outcome including wins; losses negative; answers to the nearest cent. Expected payoff only: no fair-price finding, no deciding whether to play and no comparing options (owned by secondary-t8-20). No casino games; no sales tax. Calculator allowed.",
+   "prior": [
+    {
+     "skill": "Compute E(X)",
+     "topic": "subgoal:compute-ev",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add, subtract and multiply signed decimals (dollar amounts); rational division not needed",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.revenue-treated-as-profit",
+    "mc.finance.cost-subtracted-twice"
+   ],
+   "standards": [
+    "HSS-MD.B.5.a",
+    "MA.912.DP.6.7"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "ev-single-outcome",
+   "stage": 3,
+   "order": 15,
+   "title": "Decide whether E(X) is impossible, possible or certain as a single outcome",
+   "new_element": "Separating the mean of a distribution from the status of any single outcome",
+   "cases": "Non-integer E(X) for an integer variable (die: 3.5); E(X) possible but not certain; a constant random variable (E(X) is guaranteed); E(X) differs from the mode in a skewed distribution. No calculator.",
+   "prior": [
+    {
+     "skill": "E(X) as weighted mean",
+     "topic": "subgoal:ev-weighted-mean",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Compute E(X)",
+     "topic": "subgoal:compute-ev",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Probability 0 and probability 1 (impossible and certain events)",
+     "topic": "secondary-t5-24-probability-concepts",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.denies-ev-can-be-certain",
+    "mc.probability.ev-as-guaranteed-outcome"
+   ],
+   "standards": [
+    "HSS-MD.A.2",
+    "MA.912.DP.6.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "long-run-average",
+   "stage": 3,
+   "order": 16,
+   "title": "Interpret E(X) as the long-run average per trial over independent repetitions of the same distribution",
+   "new_element": "Running mean stabilizing near E(X) (informal law of large numbers)",
+   "cases": "Supplied simulation summaries or running-mean plots for 5, 50, 500 and 5000 plays of one unchanged game; a negative-EV game in which a player is ahead after a short run; running means can drift away temporarily and no fixed n guarantees closeness; a contrast case where the rules change between plays, so the unchanged-distribution interpretation cannot be applied without analyzing how the rules change.",
+   "prior": [
+    {
+     "skill": "Probability as long-run relative frequency; short runs vary",
+     "topic": "secondary-t5-24-probability-concepts",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "E(X) as weighted mean",
+     "topic": "subgoal:ev-weighted-mean",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Expected net payoff",
+     "topic": "subgoal:net-payoff-ev",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Independence of repeated trials",
+     "topic": "secondary-t7-17-probability-conditional-and-independent-events",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.single-outcome-judges-probability",
+    "mc.probability.long-run-convergence-misread",
+    "mc.probability.ev-as-guaranteed-outcome"
+   ],
+   "standards": [
+    "HSS-MD.A.2",
+    "MA.912.DP.6.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "no-compensation",
+   "stage": 3,
+   "order": 17,
+   "title": "Reject the claim that later outcomes must make up for earlier deviations",
+   "new_element": "Long-run stabilization without a compensating mechanism (gambler's fallacy)",
+   "cases": "Independent trials with unchanged probabilities; streaks of losses or wins; distribution and E(X) supplied.",
+   "prior": [
+    {
+     "skill": "Long-run average interpretation",
+     "topic": "subgoal:long-run-average",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Independence of repeated trials",
+     "topic": "secondary-t7-17-probability-conditional-and-independent-events",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.gamblers-fallacy"
+   ],
+   "standards": [
+    "HSS-MD.A.2"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "expected-total",
+   "stage": 3,
+   "order": 18,
+   "title": "Calculate an expected total and distinguish it from a guaranteed observed total",
+   "new_element": "Scaling a per-trial expectation to an expected total over n trials",
+   "cases": "Supplied distributions only: household size (HSS-MD.A.4, 100 households), 1,000 raffle tickets (organizer's expected profit), 52 weekly plays of one game. E(total) = n * E(X) whenever each of the n trials has expectation E(X); computing it does not need independence. Possibility questions explicitly assume independent draws from the supplied model; the minimum and maximum totals give bounds (a total outside them is impossible), and a total inside the bounds is shown possible by exhibiting a feasible combination (bounds alone are not a complete test: if X takes only 0 and 2, odd totals are impossible). For independent repetitions of the same distribution it is the average per trial that settles near E(X); the total itself can stray further from n * E(X) in absolute terms as n grows. A rare-large-prize raffle in which most observed totals are far from n * E(X). Calculator allowed.",
+   "prior": [
+    {
+     "skill": "Compute E(X)",
+     "topic": "subgoal:compute-ev",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Long-run average interpretation",
+     "topic": "subgoal:long-run-average",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Multiply a decimal by a whole number",
+     "topic": "primary.numbers.decimal-multiplication-simple",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.every-intermediate-total-possible",
+    "mc.probability.ev-as-guaranteed-outcome",
+    "mc.probability.total-error-must-shrink-with-repetition",
+    "mc.statistics.rounds-expectation-to-possible-count"
+   ],
+   "standards": [
+    "HSS-MD.A.4",
+    "MA.912.DP.6.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "same-mean-different-distributions",
+   "stage": 3,
+   "order": 19,
+   "title": "Explain why E(X) alone does not determine the distribution",
+   "new_element": "Different distributions can share one expected value",
+   "cases": "Two or three small supplied distributions with the same mean (constant vs. spread out); no variance formulas or inverse algebra (standard deviation of payoffs and strategy comparison are in secondary-t8-20). No calculator.",
+   "prior": [
+    {
+     "skill": "Compute E(X)",
+     "topic": "subgoal:compute-ev",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Status of E(X) as a single outcome",
+     "topic": "subgoal:ev-single-outcome",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.equal-means-equal-distributions"
+   ],
+   "standards": [
+    "HSS-MD.A.2",
+    "MA.912.DP.6.7"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "binomial-distribution",
+   "stage": 3,
+   "order": 20,
+   "title": "Recognize a binomial setting and compute binomial probabilities",
+   "new_element": "Binomial model: P(X = k) = C(n,k) p^k (1-p)^(n-k), with C(n,k) counting the equally probable paths that give k successes",
+   "cases": "Setting check first: fixed n, independent trials, two outcomes, constant p, X counts successes; non-examples (stop at the first success, p changes between trials, drawing without replacement from a small group). n = 3-4 by tree, checking that C(n,k) counts the paths built in multi-path-distribution; then n up to 10 by formula; then n = 20-100 with technology (binompdf/binomcdf). Exact, 'at most', 'at least' (by complement), 'between'. Contexts: coin tossing, guessing on multiple-choice items, a one-question yes/no survey of n randomly chosen people with p the population proportion saying yes (sample under 10% of the population). Formula supplied on the reference sheet in application items. Calculator.",
+   "prior": [
+    {
+     "skill": "Build a distribution where one X-value comes from several paths",
+     "topic": "subgoal:multi-path-distribution",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Single-path probability (product rule for independent trials)",
+     "topic": "subgoal:path-probability",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Events in terms of X, including 'at least' by complement",
+     "topic": "subgoal:event-probabilities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate C(n,r) = n!/(r!(n-r)!)",
+     "topic": "secondary-t7-16-probability-counting-permutations-and-combinations",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.model-applied-without-conditions",
+    "mc.probability.inequality-endpoint-off-by-one",
+    "mc.probability.omits-order-factor-in-binomial"
+   ],
+   "standards": [
+    "MA.912.DP.6.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "binomial-expected-value",
+   "stage": 3,
+   "order": 21,
+   "title": "Calculate and interpret the expected value E(X) = np of a binomial distribution",
+   "new_element": "E(X) = np as a shortcut for the mean of a binomial count",
+   "cases": "Verify np against sum of x * P(x) for n = 2-3 tables built earlier (2 guessed questions: 0.5); then use np for large n; interpret as the long-run average number of successes over many repetitions of the n trials, not a guaranteed or necessarily possible count (5 guesses at p = 0.25: 1.25). Real-world problems: expected yes answers among 200 respondents at p = 0.6, expected defective items in a shipment, after checking the binomial assumptions. Calculator allowed.",
+   "prior": [
+    {
+     "skill": "Binomial probabilities",
+     "topic": "subgoal:binomial-distribution",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Compute E(X)",
+     "topic": "subgoal:compute-ev",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Long-run average interpretation",
+     "topic": "subgoal:long-run-average",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Status of E(X) as a single outcome",
+     "topic": "subgoal:ev-single-outcome",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.ev-as-guaranteed-outcome",
+    "mc.statistics.rounds-expectation-to-possible-count"
+   ],
+   "standards": [
+    "MA.912.DP.6.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "geometric-distribution",
+   "stage": 3,
+   "order": 22,
+   "title": "Recognize a geometric setting and solve waiting-time problems",
+   "new_element": "Waiting-time variable X = trial of the first success, with P(X = k) = (1-p)^(k-1) p",
+   "cases": "Convention stated in every item: X counts the trial on which the first success occurs (X = 1, 2, 3, ...; no upper limit, so this is an infinite discrete distribution); a few items show the 'failures before the first success' convention used by some tools and convert. Tree path of k - 1 failures then a success; P(X > k) = (1-p)^k as 'the first k trials all fail'; P(X <= k) by complement; geometpdf/geometcdf for cumulative questions. E(X) = 1/p supplied and interpreted as the mean waiting time, not a guaranteed deadline. Contexts: tossing a coin until the first heads, rolling until a 6, free throws until the first make, calling until someone answers. Contrast with binomial (fixed n). Calculator.",
+   "prior": [
+    {
+     "skill": "Single-path probability (product rule for independent trials)",
+     "topic": "subgoal:path-probability",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Events in terms of X, including complements",
+     "topic": "subgoal:event-probabilities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Binomial setting conditions (for contrast)",
+     "topic": "subgoal:binomial-distribution",
+     "level": "understood",
+     "role": "transfer"
+    },
+    {
+     "skill": "Long-run average interpretation",
+     "topic": "subgoal:long-run-average",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.mean-wait-as-guaranteed-deadline",
+    "mc.probability.geometric-failures-off-by-one",
+    "mc.probability.model-applied-without-conditions"
+   ],
+   "standards": [
+    "MA.912.DP.6.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "poisson-distribution",
+   "stage": 3,
+   "order": 23,
+   "title": "Recognize a Poisson setting and solve rate-in-an-interval problems",
+   "new_element": "Count of independent events in a fixed interval at constant mean rate lambda, with P(X = k) = e^(-lambda) lambda^k / k!",
+   "cases": "Setting check: independent events, constant mean rate, count in a fixed interval of time or space, no fixed upper limit; non-example: a rate that changes over the interval (rush hour). Rescale lambda to the interval (3 calls per hour gives 1.5 per half hour; 0.2 flaws per square meter gives 2 per 10 square meters). Exact probabilities with the e^x key; cumulative and tail probabilities with poissonpdf/poissoncdf and complements. E(X) = lambda interpreted. Connection to binomial: many trials with a tiny success probability (n = 1000, p = 0.002, lambda = np = 2), comparing binomial and Poisson values with technology (a coin with tiny P(heads) tossed many times; accidents among a large population). Formula supplied on the reference sheet in application items. Calculator.",
+   "prior": [
+    {
+     "skill": "Binomial probabilities",
+     "topic": "subgoal:binomial-distribution",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "E(X) = np",
+     "topic": "subgoal:binomial-expected-value",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Events in terms of X, including complements",
+     "topic": "subgoal:event-probabilities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Factorial notation, including 0! = 1",
+     "topic": "secondary-t7-16-probability-counting-permutations-and-combinations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "e as a fixed constant (about 2.718) evaluated with technology",
+     "topic": "secondary-t7-08-exponential-and-logarithmic-functions",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.at-least-read-as-exactly",
+    "mc.probability.poisson-mean-as-hard-count-limit",
+    "mc.measurement-units.combine-mismatched-units"
+   ],
+   "standards": [
+    "MA.912.DP.6.6"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "binomial-normal-connection",
+   "stage": 3,
+   "order": 24,
+   "title": "Approximate a binomial count with a normal model and judge when that is reasonable",
+   "new_element": "Normal curve with mean np and SD sqrt(np(1-p)) as an approximate model for a binomial count or proportion",
+   "cases": "A simulated or exact binomial histogram of survey counts (yes/no question, n = 50-1000 respondents) overlaid with the normal curve N(np, sqrt(np(1-p))); proportions with mean p and SD sqrt(p(1-p)/n). Estimate percents of possible survey results with the empirical rule and technology (normalcdf), and compare with exact binomcdf values. Reasonableness: roughly symmetric histogram with enough expected successes and failures (convention: np >= 10 and n(1-p) >= 10); reject the approximation for small n or p near 0 or 1 (skewed histogram). Continuity correction not required. Calculator.",
+   "prior": [
+    {
+     "skill": "Binomial probabilities with technology",
+     "topic": "subgoal:binomial-distribution",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "E(X) = np",
+     "topic": "subgoal:binomial-expected-value",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Graph a probability distribution",
+     "topic": "subgoal:graph-distribution",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Normal model areas (empirical rule, technology areas) and judging normal fit",
+     "topic": "secondary-t7-18-statistical-inference-normal-distribution",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.binomial-always-normal",
+    "mc.statistics.variance-for-sd"
+   ],
+   "standards": [
+    "MA.912.DP.2.2",
+    "MA.912.DP.6.4"
+   ],
+   "scope": "state"
+  }
+ ]
+}

@@ -1,0 +1,1168 @@
+{
+ "id": "secondary-t8-05-solving-trigonometric-equations",
+ "title": "Solving trigonometric equations",
+ "strand": "Functions & Trigonometry",
+ "grade": "HS",
+ "grade_note": "Precalculus (grades 11-12). Beyond the CCSSM college- and career-ready core because F-TF.A.3 and F-TF.B.6-7 are (+) standards, but required by TEKS P.5N and B.E.S.T. MA.912.T.1.8. Aligns with the equation-solving part of AP Precalculus Topic 3.10 (trig inequalities are not included). Integrated-pathway tag: fourth-year integrated course.",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Using the graph of y = sin x, cos x or tan x with the line y = c and the unit circle, explain why an equation such as sin x = c has no solution when c lies outside the function's range and otherwise has infinitely many: 1 or 2 in each half-open period such as 0 <= x < 2π for sine and cosine, and exactly 1 in each half-open period of length π for tangent. Distinguish solutions that repeat by a full period from the second solution produced by symmetry. Predict how many solutions lie in an interval written with inequalities, including whether an included or excluded endpoint is itself a solution (at least 4 of 5 graph and counting tasks correct)."
+  },
+  {
+   "stage": 2,
+   "text": "Find every solution in a given interval (exact for special values without a calculator, otherwise to 3 decimal places with a calculator; in radians or degrees) of sin x = c, cos x = c and tan x = c: take the inverse-function value, add its symmetry partner for sine and cosine (tangent needs none), and generate every period repeat that lies in the interval, written as a general solution with integer k. Then extend to a*f(bx + h) + d = e with a, b ≠ 0 (period 2π/|b| for sine and cosine, π/|b| for tangent), with isolation, scaling and shifting assessed separately (at least 85-90% of items complete and correct)."
+  },
+  {
+   "stage": 3,
+   "text": "Justify that a solution set is complete and correct: explain from symmetry, periodicity and the bounds on k why no solution is missing, and check every value by substituting it into the original equation. Solve a target-value problem from a supplied periodic model (for example a Ferris wheel seat's height in feet) and interpret every solution within the domain the context allows. Solve equations that reduce to basic ones: factored and quadratic-type equations in one trig function (rejecting values outside [-1, 1]), equations that need a Pythagorean or supplied double-angle substitution, and equations that were squared, rejecting extraneous roots; give all solutions on [0, 2π) and in general form."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSF-TF.B.7",
+   "HSF-TF.A.4",
+   "HSF-TF.A.3",
+   "HSA-REI.D.11"
+  ],
+  "teks": [
+   "P.5N"
+  ],
+  "best": [
+   "MA.912.T.1.8",
+   "MA.912.T.3.3"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t8-03-inverse-trigonometric-functions",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "principal-value",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t8-04-trigonometric-identities",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "none (recommended before stage 2)",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t8-04-trigonometric-identities",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "pythagorean-reduction",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-04-trigonometric-identities",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "factor-split-union",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-02-graphing-trigonometric-functions",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "level-set-graph",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "principal-value",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "filter-interval",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t7-21-function-notation-and-analysis-advanced",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "interval-notation",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-12-solving-quadratic-equations",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "factor-split-union",
+   "kind": "required",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-12-solving-quadratic-equations",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "quadratic-in-trig",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t7-07-radical-equations-and-functions",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "squaring-extraneous",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "level-set-graph",
+   "stage": 1,
+   "order": 1,
+   "title": "Read a trig equation as all inputs where the graph meets y = c",
+   "new_element": "Solutions of f(x) = c are all inputs where the periodic graph meets the horizontal line y = c",
+   "cases": "sin x = c and cos x = c with a supplied graph or unit circle; c = 0, ±1/2, 0.4; then tan x = c on a supplied tangent graph with its asymptotes marked; intervals written as inequalities (0 <= x <= 2π, 0 <= x <= 4π, -2π <= x <= 2π); no algebra, no calculator. Entry readiness check (per 299-Q1) before this sub-goal: read period, range, zeros and tangent asymptotes from the three supplied graphs, with a short bridge on reading those graphs if the check fails.",
+   "prior": [
+    {
+     "skill": "Read inputs and outputs from a function graph; f(x) = c asks for inputs with a given output",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read period, range, zeros and tangent asymptotes on supplied graphs of y = sin x, cos x, tan x (entry readiness check with bridge, not a blocking gate)",
+     "topic": "secondary-t8-02-graphing-trigonometric-functions",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Unit-circle sine and cosine as coordinates",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.function-means-one-to-one",
+    "mc.trig-functions.principal-value-is-whole-solution-set"
+   ],
+   "standards": [
+    "HSF-TF.A.4",
+    "HSA-REI.D.11",
+    "HSF-TF.B.7",
+    "P.5N",
+    "MA.912.T.1.8"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "period-repeat",
+   "stage": 1,
+   "order": 2,
+   "title": "Explain why a solution repeats after every period",
+   "new_element": "Function periodicity carried over to equation solutions: adding a whole period to a solution gives another solution",
+   "cases": "Sine and cosine repeat every 2π (360°), tangent every π (180°). Start with one positive shift, then negative and multiple shifts. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal level-set-graph",
+     "topic": "subgoal:level-set-graph",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Periods of sin, cos (2π) and tan (π); angles beyond one revolution and negative angles",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.every-trig-period-2pi",
+    "mc.trig-functions.coterminal-angles-same-number"
+   ],
+   "standards": [
+    "HSF-TF.A.4",
+    "HSF-TF.B.7",
+    "P.5N",
+    "MA.912.T.1.8"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "symmetry-branch-concept",
+   "stage": 1,
+   "order": 3,
+   "title": "Distinguish the symmetry partner from period repeats",
+   "new_element": "Within one period, sine and cosine have a second solution from unit-circle symmetry that period shifts never reach",
+   "cases": "Sine and cosine with -1 < c < 1, positive and negative c. Use the unit circle and the graph to tell the within-period symmetry solution apart from between-period repetition. Connect to the US reference-angle and quadrant-sign (ASTC) view. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal period-repeat",
+     "topic": "subgoal:period-repeat",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Unit-circle symmetry: points with equal y-coordinate (x, π - x) and equal x-coordinate (x, -x)",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.omits-symmetric-solution-branch"
+   ],
+   "standards": [
+    "HSF-TF.A.4",
+    "HSF-TF.A.3",
+    "HSF-TF.B.7",
+    "P.5N",
+    "MA.912.T.1.8"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "endpoint-inclusion",
+   "stage": 1,
+   "order": 4,
+   "title": "Decide whether a solution at an interval endpoint counts",
+   "new_element": "Included versus excluded endpoints of an input interval: <= (closed dot) includes the endpoint and < (open dot) excludes it, so a solution at an endpoint counts only when that endpoint is included",
+   "cases": "Supplied graphs with closed and open endpoint dots; 0 <= x < 2π versus 0 <= x <= 2π; -π < x <= π; sin x = 0 and cos x = 1, which have solutions exactly at the endpoints; inequality notation only (bracket notation comes later in interval-notation); no calculator",
+   "prior": [
+    {
+     "skill": "subgoal level-set-graph",
+     "topic": "subgoal:level-set-graph",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Read and graph inequalities with strict and non-strict endpoints (open and closed dots)",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.endpoint-brackets-interchangeable",
+    "mc.trig-functions.coterminal-angles-same-number"
+   ],
+   "standards": [
+    "HSF-TF.B.7",
+    "P.5N",
+    "MA.912.T.1.8"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "range-count",
+   "stage": 1,
+   "order": 5,
+   "title": "Predict the number of solutions per period from c",
+   "new_element": "Where c sits relative to the function's range determines whether there is no solution at all or 1 or 2 solutions in each half-open period",
+   "cases": "For sin and cos: |c| < 1 gives 2 per half-open period (e.g. 0 <= x < 2π), c = ±1 gives 1, |c| > 1 gives no solution at all. For tan: exactly 1 per half-open period of length π for every real c. Count in 0 <= x < 2π first, then in longer intervals. Closed intervals use endpoint-inclusion (sin x = 0 has 3 solutions for 0 <= x <= 2π). No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal symmetry-branch-concept",
+     "topic": "subgoal:symmetry-branch-concept",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal endpoint-inclusion",
+     "topic": "subgoal:endpoint-inclusion",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Ranges: sin and cos have range [-1, 1], tan has all reals",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.tangent-bounded-like-sine",
+    "mc.quadratic-polynomial.trig-two-solutions-at-extrema",
+    "mc.trig-functions.calculator-error-means-user-mistake"
+   ],
+   "standards": [
+    "HSF-TF.A.4",
+    "HSF-TF.B.7",
+    "P.5N",
+    "MA.912.T.1.8"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "pi-arithmetic",
+   "stage": 2,
+   "order": 6,
+   "title": "Add, subtract and compare rational multiples of π",
+   "new_element": "Treating π as a unit, so multiples of π are combined and compared like fractions",
+   "cases": "-π/6 + 2π, π - π/3, π/4 - 2π, (π/3 + 2kπ)/2; ordering 7π/6 vs 5π/4; degree equivalents (180° - 40°); no calculator",
+   "prior": [
+    {
+     "skill": "Add and subtract fractions with unlike denominators",
+     "topic": "primary.fractions.unlike-fractions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Operations with signed rational numbers",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Radian measure",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.drops-minus-sign-of-angle",
+    "mc.trig-functions.pi-factor-dropped-in-sums"
+   ],
+   "standards": [
+    "HSF-TF.B.7",
+    "P.5N",
+    "MA.912.T.1.8"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "interval-notation",
+   "stage": 2,
+   "order": 7,
+   "title": "Apply interval notation to angle intervals with π endpoints",
+   "new_element": "Reading bracket/parenthesis intervals whose endpoints are multiples of π (or degrees) as inequalities and deciding whether candidate angles belong to them",
+   "cases": "[0, 2π), [-π, π], (0, 4π], 0° <= θ < 360°; candidates equal to an included or excluded endpoint; candidates just outside; general interval-notation conventions are owned by Function notation and analysis (advanced) and only reviewed here; no calculator",
+   "prior": [
+    {
+     "skill": "Interval notation for sets of real numbers (parentheses and brackets)",
+     "topic": "secondary-t7-21-function-notation-and-analysis-advanced",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Solve and graph linear inequalities",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal endpoint-inclusion",
+     "topic": "subgoal:endpoint-inclusion",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal pi-arithmetic",
+     "topic": "subgoal:pi-arithmetic",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.endpoint-brackets-interchangeable",
+    "mc.trig-functions.coterminal-angles-same-number"
+   ],
+   "standards": [
+    "HSF-TF.B.7",
+    "P.5N",
+    "MA.912.T.1.8"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "principal-value",
+   "stage": 2,
+   "order": 8,
+   "title": "Get a seed solution from the inverse function",
+   "new_element": "The inverse-function value used as one seed solution in a restricted range, not as the whole answer",
+   "cases": "Positive and negative c; exact values (1/2, √2/2, √3/2, √3) as no-calculator items and non-special values (0.3, -0.4) as calculator items; radian mode and degree mode; arcsin range [-π/2, π/2], arccos range [0, π], arctan range (-π/2, π/2); sin^-1 and arcsin notation side by side",
+   "prior": [
+    {
+     "skill": "Evaluate arcsin, arccos, arctan exactly and by calculator; their restricted output ranges",
+     "topic": "secondary-t8-03-inverse-trigonometric-functions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Exact values of sin, cos, tan at multiples of π/6 and π/4 (entry probe at the point of use)",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal range-count",
+     "topic": "subgoal:range-count",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.inverse-as-reciprocal",
+    "mc.trig-functions.inverse-output-outside-principal-range",
+    "mc.trig-functions.wrong-calculator-angle-mode"
+   ],
+   "standards": [
+    "HSF-TF.B.7",
+    "HSF-TF.A.3",
+    "P.5N",
+    "MA.912.T.1.8"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sine-branch",
+   "stage": 2,
+   "order": 9,
+   "title": "Generate the second sine solution with π - α",
+   "new_element": "The sine-specific partner rule π - α",
+   "cases": "-1 < c < 1, α = arcsin(c) positive, zero or negative; radians and degrees (180° - α); the representatives need not lie in the interval yet; special values without calculator, decimals with calculator",
+   "prior": [
+    {
+     "skill": "subgoal principal-value",
+     "topic": "subgoal:principal-value",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal symmetry-branch-concept",
+     "topic": "subgoal:symmetry-branch-concept",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal pi-arithmetic",
+     "topic": "subgoal:pi-arithmetic",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.drops-minus-sign-of-angle",
+    "mc.trig-functions.swaps-sine-cosine-symmetry-rule"
+   ],
+   "standards": [
+    "HSF-TF.A.3",
+    "HSF-TF.B.7",
+    "P.5N",
+    "MA.912.T.1.8"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "cosine-branch",
+   "stage": 2,
+   "order": 10,
+   "title": "Generate the second cosine solution with -α",
+   "new_element": "The cosine-specific partner rule -α (equivalently 2π - α)",
+   "cases": "-1 < c < 1, α = arccos(c); include c = 0 and negative c; -α equivalent to 2π - α (both accepted); degrees (360° - α)",
+   "prior": [
+    {
+     "skill": "subgoal principal-value",
+     "topic": "subgoal:principal-value",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal symmetry-branch-concept",
+     "topic": "subgoal:symmetry-branch-concept",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal pi-arithmetic",
+     "topic": "subgoal:pi-arithmetic",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.swaps-sine-cosine-symmetry-rule"
+   ],
+   "standards": [
+    "HSF-TF.A.3",
+    "HSF-TF.B.7",
+    "P.5N",
+    "MA.912.T.1.8"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "tangent-branch",
+   "stage": 2,
+   "order": 11,
+   "title": "Use one tangent representative per period",
+   "new_element": "Tangent has a single solution per period (the 'partner' α + π is just the next period)",
+   "cases": "Any real c; α = arctan(c) in (-π/2, π/2), positive, negative and zero; odd multiples of π/2 excluded",
+   "prior": [
+    {
+     "skill": "subgoal principal-value",
+     "topic": "subgoal:principal-value",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal period-repeat",
+     "topic": "subgoal:period-repeat",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.adds-reflected-tangent-solution-family",
+    "mc.trig-functions.asymptote-input-as-solution"
+   ],
+   "standards": [
+    "HSF-TF.A.3",
+    "HSF-TF.B.7",
+    "P.5N",
+    "MA.912.T.1.8"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "shift-into-interval",
+   "stage": 2,
+   "order": 12,
+   "title": "Solve basic equations completely on [0, 2π)",
+   "new_element": "Generating every period repeat of each representative that lies in [0, 2π), including repeats of representatives already inside it (two per representative for tangent)",
+   "cases": "Seed already in the interval (cos x = 1/2; tan x = 1, which also needs its repeat 5π/4); negative seed (sin x = -1/2; tan x = -1, which needs two repeats, 3π/4 and 7π/4); calculator seeds; degree version 0° <= θ < 360°",
+   "prior": [
+    {
+     "skill": "subgoal sine-branch",
+     "topic": "subgoal:sine-branch",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal cosine-branch",
+     "topic": "subgoal:cosine-branch",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal tangent-branch",
+     "topic": "subgoal:tangent-branch",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal interval-notation",
+     "topic": "subgoal:interval-notation",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.leaves-angle-outside-range",
+    "mc.trig-functions.omits-symmetric-solution-branch",
+    "mc.trig-functions.stops-listing-solutions-early"
+   ],
+   "standards": [
+    "HSF-TF.B.7",
+    "P.5N",
+    "MA.912.T.1.8"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "extrema-coalescence",
+   "stage": 2,
+   "order": 13,
+   "title": "Merge coinciding solutions at c = ±1",
+   "new_element": "At c = ±1 the two partner families coincide modulo the period, so after normalizing into one half-open period they give a single solution",
+   "cases": "sin x = ±1 and cos x = ±1. The partner formulas may give the same number (sin x = 1: π/2 and π/2) or numbers one period apart (sin x = -1: -π/2 and 3π/2; cos x = -1: π and -π) that belong to the same family. Tell these apart from distinct endpoints that are genuinely separate solutions in a closed interval (cos x = 1 on [0, 2π] has 0 and 2π).",
+   "prior": [
+    {
+     "skill": "subgoal shift-into-interval",
+     "topic": "subgoal:shift-into-interval",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal range-count",
+     "topic": "subgoal:range-count",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.trig-two-solutions-at-extrema",
+    "mc.trig-functions.coterminal-angles-same-number"
+   ],
+   "standards": [
+    "HSF-TF.B.7",
+    "P.5N",
+    "MA.912.T.1.8"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "general-solution-k",
+   "stage": 2,
+   "order": 14,
+   "title": "Write the general solution with an integer k",
+   "new_element": "An integer parameter k describing the infinite family of solutions",
+   "cases": "Sine: α + 2kπ and (π - α) + 2kπ. Cosine: ±α + 2kπ. Tangent: α + kπ, with k an integer. Degree equivalents and extremal (single-family) cases. Equivalent family descriptions are accepted.",
+   "prior": [
+    {
+     "skill": "subgoal extrema-coalescence",
+     "topic": "subgoal:extrema-coalescence",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal period-repeat",
+     "topic": "subgoal:period-repeat",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.k-any-real",
+    "mc.trig-functions.k-nonnegative-only",
+    "mc.trig-functions.every-trig-period-2pi"
+   ],
+   "standards": [
+    "HSF-TF.B.7",
+    "P.5N",
+    "MA.912.T.1.8"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "filter-interval",
+   "stage": 2,
+   "order": 15,
+   "title": "Choose the values of k that give every solution in a given interval",
+   "new_element": "Constructing bounds on the integer k from interval membership and selecting the admissible integers, to list every solution in a non-standard interval",
+   "cases": "Construct the bounds from the general solution (0 <= π/3 + kπ <= 4π) and select the admissible integers k; intervals [0, 4π], [-π, π], [-2π, 3π], 0° to 720°, and calculator cases such as cos x = -0.65 on [π/2, 7π/2]; open and half-open endpoints ((0, 2π), (-π, π]) where an endpoint value must be excluded; intervals shorter than one period; empty sets; endpoints equal to a solution",
+   "prior": [
+    {
+     "skill": "subgoal general-solution-k",
+     "topic": "subgoal:general-solution-k",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Ordinary two-step linear inequality operations (including dividing by a positive or negative number) and comparing rational numbers; confirmed with a short readiness probe before this sub-goal",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal interval-notation",
+     "topic": "subgoal:interval-notation",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.endpoint-brackets-interchangeable",
+    "mc.trig-functions.stops-listing-solutions-early"
+   ],
+   "standards": [
+    "HSF-TF.B.7",
+    "P.5N",
+    "MA.912.T.1.8"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "isolate-trig",
+   "stage": 2,
+   "order": 16,
+   "title": "Isolate the trig function first in a*f(x) + d = e (a ≠ 0)",
+   "new_element": "Treating sin x (or cos x, tan x) as the unknown quantity in a linear equation",
+   "cases": "Exact results (2cos x + √3 = 0, no calculator); calculator results (3sin x + 2 = 0); isolated value outside [-1, 1] (2sin x - 5 = 0, no solution); tan versions",
+   "prior": [
+    {
+     "skill": "Solve linear equations in one variable",
+     "topic": "secondary-t5-30-solving-linear-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal filter-interval",
+     "topic": "subgoal:filter-interval",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal range-count",
+     "topic": "subgoal:range-count",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.inverse-passes-through-outside-coefficient",
+    "mc.functions-concept.f-of-x-as-multiplication"
+   ],
+   "standards": [
+    "HSF-TF.B.7",
+    "P.5N",
+    "MA.912.T.1.8"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "scaled-argument",
+   "stage": 2,
+   "order": 17,
+   "title": "Solve equations with a scaled argument f(bx) = c (b ≠ 0)",
+   "new_element": "Carrying the solution family through u = bx, so the period term is divided by b as well",
+   "cases": "b = 2, 3, 1/2, then one negative case (b = -2); radian and degree intervals; solve for u = bx, divide the whole family (including the period term) by b, then filter. The new period is 2π/|b| for sine and cosine and π/|b| for tangent; with b < 0 the family keeps its form because k runs over all integers.",
+   "prior": [
+    {
+     "skill": "subgoal filter-interval",
+     "topic": "subgoal:filter-interval",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal general-solution-k",
+     "topic": "subgoal:general-solution-k",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Divide every term of a linear expression by a nonzero coefficient",
+     "topic": "secondary-t5-30-solving-linear-equations",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.signed-coefficients-as-amplitude-or-period",
+    "mc.trig-functions.scaled-solutions-keep-old-period",
+    "mc.functions-concept.keeps-old-parameter-interval"
+   ],
+   "standards": [
+    "HSF-TF.B.7",
+    "P.5N",
+    "MA.912.T.1.8"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "shifted-argument",
+   "stage": 2,
+   "order": 18,
+   "title": "Solve equations with a shifted argument f(bx + h) = c (b ≠ 0)",
+   "new_element": "Carrying the solution family through an argument shift u = bx + h (subtract h, then divide by b)",
+   "cases": "Phase shift alone, then scaling and shift together, then combined with outer isolation a*f(bx + h) + d = e with a, b ≠ 0; mostly b > 0, one negative-b item; exact multiples of π (no calculator) before decimal shifts (calculator)",
+   "prior": [
+    {
+     "skill": "subgoal scaled-argument",
+     "topic": "subgoal:scaled-argument",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal isolate-trig",
+     "topic": "subgoal:isolate-trig",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solve u = bx + h for x",
+     "topic": "secondary-t5-30-solving-linear-equations",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.keeps-old-parameter-interval",
+    "mc.trig-functions.transforms-only-one-solution-family",
+    "mc.quadratic-polynomial.wrong-sign-zero-factor"
+   ],
+   "standards": [
+    "HSF-TF.B.7",
+    "P.5N",
+    "MA.912.T.1.8"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "verify-original",
+   "stage": 3,
+   "order": 19,
+   "title": "Check each candidate in the original equation and interval",
+   "new_element": "Auditing candidates against the original equation and the stated interval",
+   "cases": "Exact substitution (no calculator) and calculator checks with a stated tolerance; undefined tangent values; out-of-interval candidates; rounding only in the reported answer",
+   "prior": [
+    {
+     "skill": "Evaluate sin, cos, tan at known angles, including undefined values",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal filter-interval",
+     "topic": "subgoal:filter-interval",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal shifted-argument",
+     "topic": "subgoal:shifted-argument",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.near-miss-accepted-as-match",
+    "mc.linear-equations.derived-equation-check-proves-original"
+   ],
+   "standards": [
+    "HSF-TF.B.7",
+    "P.5N",
+    "MA.912.T.1.8"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "completeness-justification",
+   "stage": 3,
+   "order": 20,
+   "title": "Justify that a solution set is complete",
+   "new_element": "Arguing that no solution is missing (branches in one period, repetition by period, bounds on k) rather than only that the listed ones work",
+   "cases": "A correct list; a list missing a symmetry partner; a list missing a period repeat (including a second tangent repeat in [0, 2π)); tangent; an extremal case; a graph or technology cross-check",
+   "prior": [
+    {
+     "skill": "subgoal symmetry-branch-concept",
+     "topic": "subgoal:symmetry-branch-concept",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal range-count",
+     "topic": "subgoal:range-count",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal filter-interval",
+     "topic": "subgoal:filter-interval",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal verify-original",
+     "topic": "subgoal:verify-original",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.checked-candidates-prove-completeness",
+    "mc.data-displays.graph-window-assumed-complete"
+   ],
+   "standards": [
+    "HSF-TF.B.7",
+    "P.5N",
+    "MA.912.T.1.8"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "model-to-equation",
+   "stage": 3,
+   "order": 21,
+   "title": "Turn a question about a supplied periodic model into an equation",
+   "new_element": "Translating a contextual target value into a trig equation in a given model",
+   "cases": "Supplied height, tide-depth or daylight models with units given (feet, hours); a single target output and a stated time window; building a model from scratch is out of scope (owned by Graphing trigonometric functions)",
+   "prior": [
+    {
+     "skill": "Substitute a given output into a function rule and identify input, output, units and domain",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal isolate-trig",
+     "topic": "subgoal:isolate-trig",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal level-set-graph",
+     "topic": "subgoal:level-set-graph",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.evaluates-instead-of-solving",
+    "mc.trig-functions.elapsed-time-as-angle"
+   ],
+   "standards": [
+    "HSF-TF.B.7",
+    "P.5N",
+    "MA.912.T.1.8",
+    "MA.912.T.3.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "interpret-context",
+   "stage": 3,
+   "order": 22,
+   "title": "Solve and interpret all solutions within the context's domain",
+   "new_element": "Selecting and interpreting solutions under the domain and meaning set by the context",
+   "cases": "Repeated events, an impossible target, 'first time after t = 5 s', exact (no calculator) and calculator answers; radian-mode models; feet, seconds, minutes or hours; 12-hour clock times only for real clock-time contexts",
+   "prior": [
+    {
+     "skill": "subgoal model-to-equation",
+     "topic": "subgoal:model-to-equation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal shifted-argument",
+     "topic": "subgoal:shifted-argument",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal verify-original",
+     "topic": "subgoal:verify-original",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.context-domain-all-reals",
+    "mc.trig-functions.principal-value-as-context-answer",
+    "mc.trig-functions.wrong-calculator-angle-mode"
+   ],
+   "standards": [
+    "HSF-TF.B.7",
+    "P.5N",
+    "MA.912.T.1.8",
+    "MA.912.T.3.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "factor-split-union",
+   "stage": 3,
+   "order": 23,
+   "title": "Solve a factored trig equation as a union of basic equations",
+   "new_element": "A trig equation written as a product equal to 0 splits into several basic equations; its solution set is the union of their solution sets, with values shared by two factors listed once",
+   "cases": "sin x(2cos x - 1) = 0; tan x(tan x - 1) = 0; sin x tan x = 0 (shared values 0 and π listed once); 2sin x cos x = sin x after factoring instead of dividing by sin x (the factoring step is owned by Trigonometric identities and reviewed here); answers on [0, 2π) and as general-solution families; no calculator",
+   "prior": [
+    {
+     "skill": "Factor instead of dividing by sin x or cos x when an equation has a common trig factor",
+     "topic": "secondary-t8-04-trigonometric-identities",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Zero product property; solve an equation written as a product of factors equal to 0",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal shift-into-interval",
+     "topic": "subgoal:shift-into-interval",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal general-solution-k",
+     "topic": "subgoal:general-solution-k",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.zero-product-one-branch-only",
+    "mc.linear-equations.omits-nonzero-divisor-condition",
+    "mc.trig-functions.lists-shared-solution-twice"
+   ],
+   "standards": [
+    "P.5N"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "quadratic-in-trig",
+   "stage": 3,
+   "order": 24,
+   "title": "Solve equations that are quadratic in one trig function",
+   "new_element": "Substituting u = sin x (cos x or tan x) to expose a quadratic, solving it, and rejecting values of u outside the function's range before solving the remaining basic equations",
+   "cases": "Factorable: 2sin²x - sin x - 1 = 0; 2cos²x + 3cos x - 2 = 0 (u = -2 rejected); tan²x = 3 (u = ±√3, tangent never rejects); quadratic formula with calculator: sin²x - 3sin x + 1 = 0 (u = (3 - √5)/2 ≈ 0.382 kept, (3 + √5)/2 rejected); answers on [0, 2π) and in general form",
+   "prior": [
+    {
+     "skill": "Solve quadratic equations by factoring and by the quadratic formula",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal factor-split-union",
+     "topic": "subgoal:factor-split-union",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal range-count",
+     "topic": "subgoal:range-count",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal isolate-trig",
+     "topic": "subgoal:isolate-trig",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.temp-variable-not-replaced",
+    "mc.trig-functions.keeps-out-of-range-value"
+   ],
+   "standards": [
+    "P.5N"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "pythagorean-reduction",
+   "stage": 3,
+   "order": 25,
+   "title": "Use a Pythagorean identity to reach one trig function",
+   "new_element": "Rewriting a mixed-function equation in a single trig function with sin²x + cos²x = 1 (or 1 + tan²x = sec²x) before solving",
+   "cases": "2cos²x + sin x = 1 (becomes 2sin²x - sin x - 1 = 0); sin²x = cos x + 1; sec²x - tan x = 1 (becomes tan x(tan x - 1) = 0, with odd multiples of π/2 excluded); answers on [0, 2π) and in general form; no calculator",
+   "prior": [
+    {
+     "skill": "Recognize and substitute the rearranged Pythagorean forms (cos²x = 1 - sin²x, sec²x = 1 + tan²x)",
+     "topic": "secondary-t8-04-trigonometric-identities",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal quadratic-in-trig",
+     "topic": "subgoal:quadratic-in-trig",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.drops-squares-in-pythagorean-substitution",
+    "mc.trig-functions.substitution-leaves-two-functions"
+   ],
+   "standards": [
+    "P.5N"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "double-angle-reduction",
+   "stage": 3,
+   "order": 26,
+   "title": "Use a supplied double-angle identity to reach one argument",
+   "new_element": "Replacing sin 2x or cos 2x with a supplied double-angle form so that every term has the same argument x, then solving by factoring or as a quadratic",
+   "cases": "sin 2x = cos x (becomes cos x(2sin x - 1) = 0); cos 2x = sin x (becomes 2sin²x + sin x - 1 = 0); cos 2x + cos x = 0 (using 2cos²x - 1); the identities sin 2x = 2sin x cos x and cos 2x = 1 - 2sin²x = 2cos²x - 1 are printed on the item (reference-sheet style); contrast with sin 2x = c, which is solved by scaled-argument without any identity; no calculator",
+   "prior": [
+    {
+     "skill": "subgoal pythagorean-reduction",
+     "topic": "subgoal:pythagorean-reduction",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal factor-split-union",
+     "topic": "subgoal:factor-split-union",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal scaled-argument",
+     "topic": "subgoal:scaled-argument",
+     "level": "fluent",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.chooses-unhelpful-identity",
+    "mc.trig-functions.pulls-coefficient-out-of-argument"
+   ],
+   "standards": [
+    "P.5N"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "squaring-extraneous",
+   "stage": 3,
+   "order": 27,
+   "title": "Reject extraneous roots after squaring a trig equation",
+   "new_element": "Squaring both sides can add solutions, so every candidate from a squared equation must be checked in the original equation",
+   "cases": "sin x + cos x = 1 (square, then sin x cos x = 0; candidates 0, π/2, π, 3π/2; only 0 and π/2 survive); sin x = cos x + 1 or similar; contrast with steps that do not add roots (factoring, Pythagorean substitution); answers on [0, 2π); no calculator",
+   "prior": [
+    {
+     "skill": "subgoal verify-original",
+     "topic": "subgoal:verify-original",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal factor-split-union",
+     "topic": "subgoal:factor-split-union",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal pythagorean-reduction",
+     "topic": "subgoal:pythagorean-reduction",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Extraneous solutions created by squaring in radical equations",
+     "topic": "secondary-t7-07-radical-equations-and-functions",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.derived-equation-check-proves-original",
+    "mc.linear-equations.any-same-operation-preserves"
+   ],
+   "standards": [
+    "P.5N"
+   ],
+   "scope": "state"
+  }
+ ]
+}

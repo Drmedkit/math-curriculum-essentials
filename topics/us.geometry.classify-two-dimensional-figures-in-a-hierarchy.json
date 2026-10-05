@@ -1,0 +1,711 @@
+{
+ "id": "us.geometry.classify-two-dimensional-figures-in-a-hierarchy",
+ "title": "Classify two-dimensional figures in a hierarchy",
+ "strand": "Geometry",
+ "grade": "5",
+ "grade_note": "5",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Understand: using the topic's definition card, decide whether a marked figure belongs to a category by checking every defining attribute. Explain why one category lies inside another: every square is a rectangle and a rhombus, every rectangle and rhombus is a parallelogram, every parallelogram is a trapezoid (inclusive definition), and every equilateral triangle is isosceles. State that every attribute of a category belongs to all of its subcategories and not the other way around. Target: correct on at least 5 of 6 membership and inclusion items with a definition-based reason (provisional cutoff, to calibrate in pilot)."
+  },
+  {
+   "stage": 2,
+   "text": "Perform: classify marked triangles twice, by sides (scalene, isosceles, equilateral) and by angles (acute, right, obtuse), and classify marked quadrilaterals. Place 8-12 figures correctly in a nested Venn diagram, a tree (hierarchy) diagram and a yes/no flow chart, giving every name that applies and the most specific one. When information is incomplete, classify only as far as the given facts allow. Target: at least 90% of placements and name lists correct, untimed, no calculator (provisional cutoff, to calibrate in pilot)."
+  },
+  {
+   "stage": 3,
+   "text": "Justify and apply: judge all/some/no statements about figure categories, refuting false ones with a correctly marked counterexample. Explain in writing why attributes pass down the hierarchy and not up, and correct a reversed argument. Explain why some combinations cannot exist (a triangle with two right angles, an equilateral right triangle). Draw figures that meet a stated set of attributes, and design and justify a graphic organizer for a real-world set of figures. Target: at least 4 of 5 justification tasks fully correct (provisional cutoff, to calibrate in pilot)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "5.G.B.3",
+   "5.G.B.4",
+   "4.G.A.2"
+  ],
+  "teks": [
+   "5.5",
+   "5.1D",
+   "5.1F",
+   "5.1G"
+  ],
+  "best": [
+   "MA.5.GR.1.1"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.geometry.recognize-more-2d-shapes",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "definitions-membership",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.geometry.recognize-more-2d-shapes",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "definitions-membership",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.geometry.recognize-more-2d-shapes",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "read-equal-side-marks",
+   "kind": "required",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.geometry.recognize-more-2d-shapes",
+   "from_stage": 3,
+   "to_stage": 1,
+   "to_subgoal": "subcategory-inclusion",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.geometry.lines-planes-parallel-perpendicular-intersecting",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "definitions-membership",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.geometry.lines-planes-parallel-perpendicular-intersecting",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "read-equal-side-marks",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.geometry.lines-planes-parallel-perpendicular-intersecting",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "subcategory-inclusion",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.geometry.lines-planes-parallel-perpendicular-intersecting",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "nested-venn",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.geometry.lines-planes-parallel-perpendicular-intersecting",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "impossible-combinations",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.geometry.lines-planes-parallel-perpendicular-intersecting",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "design-to-spec-and-organize",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.geometry.angle-types",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "triangle-two-way",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.geometry.angle-types",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "impossible-combinations",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.geometry.measuring-angles",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "triangle-two-way",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "read-equal-side-marks",
+   "stage": 1,
+   "order": 1,
+   "title": "Read tick marks and stated lengths as the evidence for equal sides",
+   "new_element": "Matching tick marks (single, double, triple) and stated lengths as the only evidence that sides are equal. Together with the parallel arrowheads and right-angle boxes already known, the marks decide the classification, never the look of the drawing.",
+   "cases": "Triangles and quadrilaterals with single, double and triple tick marks, and figures with stated whole-number side lengths (up to 20 units). Marks are combined with parallel arrowheads and right-angle boxes. Include figures drawn 'almost square' whose marks give only one pair of equal sides, a figure with no marks (no equal-side claim can be made), and dot-paper figures whose horizontal and vertical sides are counted in units. Diagrams are not to scale unless stated. No calculator.",
+   "prior": [
+    {
+     "skill": "Read parallel arrowheads, the right-angle box and the symbols for parallel and perpendicular; the marks decide over appearance (stage 2, notation-marks)",
+     "topic": "primary.geometry.lines-planes-parallel-perpendicular-intersecting",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Check whether sides of a quadrilateral are equal in length by strip comparison or grid units (stage 1, equal-length-check)",
+     "topic": "primary.geometry.recognize-more-2d-shapes",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.judges-lengths-by-eye",
+    "mc.shapes.misreads-tick-and-right-angle-marks"
+   ],
+   "standards": [
+    "5.G.B.4",
+    "5.5",
+    "MA.5.GR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "definitions-membership",
+   "stage": 1,
+   "order": 2,
+   "title": "Test membership in a category by checking every attribute on the definition card",
+   "new_element": "A category is fixed by a short list of defining attributes. A figure belongs to it exactly when the figure has every attribute on the list, whatever its size, proportions or orientation.",
+   "cases": "Use the topic's definition card (P25 conventions): polygon; quadrilateral (polygon with four sides); trapezoid (quadrilateral with at least one pair of parallel sides); parallelogram (two pairs of parallel sides); rectangle (four right angles); rhombus (four equal sides); square (four right angles and four equal sides). Show examples in non-prototypical orientations and proportions: a long thin rectangle standing on its short side, a rhombus resting on a side, a right trapezoid with vertical parallel sides. Add near-miss non-examples that each lack exactly one attribute: a kite, a quadrilateral with one right angle, a pair of sides marked as not parallel. Test one category at a time against the card.",
+   "prior": [
+    {
+     "skill": "Quadrilateral category, rhombus by four equal sides, trapezoid by the stated inclusive parallel-side definition (stage 1)",
+     "topic": "primary.geometry.recognize-more-2d-shapes",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Parallelogram as two pairs of parallel sides and rectangle/square by square corners (stage 2 sub-goal added for MA.3.GR.1.2 / TEKS 3.6B)",
+     "topic": "primary.geometry.recognize-more-2d-shapes",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Parallel lines and perpendicular lines (right angle) in any orientation (stage 1)",
+     "topic": "primary.geometry.lines-planes-parallel-perpendicular-intersecting",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read equal-side marks as evidence",
+     "topic": "subgoal:read-equal-side-marks",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.definition-as-prototype-picture",
+    "mc.shapes.prototype-description-as-definition"
+   ],
+   "standards": [
+    "5.G.B.4",
+    "5.5",
+    "MA.5.GR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "subcategory-inclusion",
+   "stage": 1,
+   "order": 3,
+   "title": "Decide that one category lies inside another because its definition guarantees the larger category's attributes",
+   "new_element": "The subcategory relation: category B lies inside category A when every member of B must have all of A's defining attributes.",
+   "cases": "Inclusion pairs: square/rectangle, square/rhombus, rectangle/parallelogram (two opposite sides both perpendicular to the same side are parallel), rhombus/parallelogram (a supplied fact, checked on varied examples and proved in high school), parallelogram/trapezoid (inclusive definition), and every category inside quadrilateral and polygon. Non-inclusion pairs: rectangle and rhombus only overlap (in the squares); not every trapezoid is a parallelogram. Students write sentences of the form 'Every __ is a __ because ...' and 'Not every __ is a __: here is one that is not.'",
+   "prior": [
+    {
+     "skill": "Membership test against the definition card",
+     "topic": "subgoal:definitions-membership",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Every square is a rhombus; not every rhombus is a square (stage 3)",
+     "topic": "primary.geometry.recognize-more-2d-shapes",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Category inclusion for line pairs: perpendicular lines are also intersecting lines (stage 1)",
+     "topic": "primary.geometry.lines-planes-parallel-perpendicular-intersecting",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.converse-assumed-true",
+    "mc.shapes.special-case-excluded-from-class"
+   ],
+   "standards": [
+    "5.G.B.3",
+    "5.G.B.4",
+    "5.5",
+    "MA.5.GR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "triangle-side-classes",
+   "stage": 1,
+   "order": 4,
+   "title": "Classify triangles by their sides: scalene, isosceles, equilateral, with equilateral inside isosceles",
+   "new_element": "The side classes of triangles under the stated definitions: scalene (no two sides equal), isosceles (at least two sides equal) and equilateral (all three sides equal). Every equilateral triangle is therefore isosceles.",
+   "cases": "Marked triangles, and triangles with stated whole-number side lengths (5, 5, 8; 6, 6, 6; 4, 7, 9), in any orientation. Include isosceles triangles resting on a vertex or with the unequal side not at the bottom, thin and wide isosceles triangles, a right isosceles triangle and an obtuse isosceles triangle. Use dot-paper triangles with counted horizontal and vertical sides. Near miss: lengths 7, 8, 9 drawn to look isosceles.",
+   "prior": [
+    {
+     "skill": "Read equal-side marks and stated lengths",
+     "topic": "subgoal:read-equal-side-marks",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Polygon criterion and side-length equality check (stage 1)",
+     "topic": "primary.geometry.recognize-more-2d-shapes",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Membership test against a definition",
+     "topic": "subgoal:definitions-membership",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.at-least-read-as-exactly",
+    "mc.geometric-proof.definition-as-prototype-picture"
+   ],
+   "standards": [
+    "5.G.B.4",
+    "5.5",
+    "MA.5.GR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "inheritance-down",
+   "stage": 1,
+   "order": 5,
+   "title": "Carry the attributes of a category down to all its subcategories, and not up",
+   "new_element": "Inheritance (5.G.B.3): an attribute or property that every member of a category has also belongs to every member of each of its subcategories. An extra attribute of a subcategory does not pass up to the larger category.",
+   "cases": "Defining attributes passed down: all rectangles have four right angles and squares are rectangles, so all squares have four right angles (the 5.G.B.3 example). Supplied properties from the property card, found by measuring several examples: parallelograms have opposite sides of equal length and opposite angles of equal size, so rectangles, rhombuses and squares do too. Triangles: every isosceles triangle has at least two equal sides, and equilateral triangles inherit this. Up-direction traps: squares have four equal sides, so does every rectangle? Rectangles have four right angles, so does every parallelogram?",
+   "prior": [
+    {
+     "skill": "Subcategory relation between categories",
+     "topic": "subgoal:subcategory-inclusion",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Equilateral inside isosceles",
+     "topic": "subgoal:triangle-side-classes",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.passes-property-up-the-hierarchy",
+    "mc.shapes.fails-to-inherit-category-properties"
+   ],
+   "standards": [
+    "5.G.B.3",
+    "5.5",
+    "MA.5.GR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "triangle-two-way",
+   "stage": 2,
+   "order": 6,
+   "title": "Classify every triangle twice, by sides and by angles, in a two-way table",
+   "new_element": "Cross-classification: the side scheme and the angle scheme are independent, so each triangle gets one name from each (right isosceles, obtuse scalene, acute equilateral). The names are recorded in a 3-by-3 table or a two-circle Venn diagram.",
+   "cases": "9-12 triangles, marked or with stated side lengths and whole-degree angle measures, in any orientation. Fill the table with given figures, then draw examples on dot paper for chosen cells (a right isosceles triangle on the grid, an acute scalene triangle). Notice the cells that stay empty (equilateral right, equilateral obtuse) without explaining them yet; the explanation is in stage 3. Check angles with the right-angle benchmark or from the stated degrees.",
+   "prior": [
+    {
+     "skill": "Classify a triangle as acute, right or obtuse from its angles (stage 2 sub-goal added for TEKS 4.6C; mixed-classification)",
+     "topic": "primary.geometry.angle-types",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Side classes of triangles",
+     "topic": "subgoal:triangle-side-classes",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Degree benchmarks 90 and 180, only for items that state angle measures in degrees (stage 1)",
+     "topic": "primary.geometry.measuring-angles",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.triangle-angle-class-from-top-angle",
+    "mc.shapes.figure-gets-only-one-name"
+   ],
+   "standards": [
+    "4.G.A.2",
+    "5.G.B.4",
+    "5.5",
+    "MA.5.GR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "all-names-most-specific",
+   "stage": 2,
+   "order": 7,
+   "title": "Give every name that applies to a figure, and the most specific one",
+   "new_element": "Listing the full chain of category names that a figure belongs to, and choosing as the most specific name the one with the most required attributes.",
+   "cases": "Marked quadrilaterals: a square (polygon, quadrilateral, trapezoid, parallelogram, rectangle, rhombus, square), a non-square rhombus, a non-square rectangle, a parallelogram, a trapezoid with one parallel pair, and a kite or irregular quadrilateral (quadrilateral only). Triangles: a scalene right triangle, an isosceles acute triangle, and an equilateral triangle (equilateral, isosceles, acute). Use select-all-that-apply items and written lists, including figures given only as attribute lists, with no picture.",
+   "prior": [
+    {
+     "skill": "Subcategory relation",
+     "topic": "subgoal:subcategory-inclusion",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Membership test",
+     "topic": "subgoal:definitions-membership",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Two names for every triangle",
+     "topic": "subgoal:triangle-two-way",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.figure-gets-only-one-name",
+    "mc.shapes.special-case-excluded-from-class"
+   ],
+   "standards": [
+    "5.G.B.4",
+    "5.5",
+    "MA.5.GR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "nested-venn",
+   "stage": 2,
+   "order": 8,
+   "title": "Place figures in nested and overlapping Venn diagrams of categories",
+   "new_element": "Venn diagram regions as sets: a circle drawn inside another shows a subcategory, overlapping circles hold the figures that have both attributes, and a region that must stay empty is labeled as empty.",
+   "cases": "Fill a supplied nested diagram: quadrilaterals, then trapezoids, then parallelograms, then rectangles and rhombuses overlapping in the squares. Use two-circle attribute Venns ('has a right angle' / 'has two pairs of parallel sides'; 'isosceles' / 'right'). Place 8-12 marked figures, including quadrilaterals outside every subcategory circle. At the polygon level, triangles and quadrilaterals are separate circles inside polygons. Decide which region holds exactly the squares and which region is empty.",
+   "prior": [
+    {
+     "skill": "Every name that applies to a figure",
+     "topic": "subgoal:all-names-most-specific",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Sort figures in a two-circle Venn diagram by parallel, perpendicular or angle criteria (stage 2, sort-figures-by-property, widened for TEKS 4.6D)",
+     "topic": "primary.geometry.lines-planes-parallel-perpendicular-intersecting",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.categories-drawn-or-sorted-as-disjoint"
+   ],
+   "standards": [
+    "5.G.B.4",
+    "5.5",
+    "5.1D",
+    "MA.5.GR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "tree-diagram",
+   "stage": 2,
+   "order": 9,
+   "title": "Build and read a tree (hierarchy) diagram of 2D figure categories",
+   "new_element": "The hierarchy (tree) diagram: each category branches into its subcategories, and every name on the path upward from a figure's category applies to the figure.",
+   "cases": "Complete a partly filled diagram. Polygons branch into triangles, quadrilaterals, pentagons and hexagons. Quadrilaterals lead to trapezoids, then parallelograms, then rectangles and rhombuses, then squares (squares are reached from both rectangle and rhombus). Triangles by sides: isosceles leads to equilateral, and scalene is a separate branch. Read the diagram ('list everything a rhombus is'; 'name a category with two subcategories'), and match a tree to the Venn diagram of the same categories.",
+   "prior": [
+    {
+     "skill": "Nested and overlapping Venn diagrams",
+     "topic": "subgoal:nested-venn",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Every name that applies to a figure",
+     "topic": "subgoal:all-names-most-specific",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.reads-inclusion-backwards",
+    "mc.shapes.categories-drawn-or-sorted-as-disjoint"
+   ],
+   "standards": [
+    "5.G.B.4",
+    "5.5",
+    "5.1D",
+    "MA.5.GR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "flow-chart",
+   "stage": 2,
+   "order": 10,
+   "title": "Classify with a yes/no flow chart of attribute questions",
+   "new_element": "A flow chart of yes/no attribute questions asked in sequence. The exit a figure reaches is its most specific category, and the questions answered 'yes' on the way give its other names.",
+   "cases": "Use supplied flow charts. Quadrilaterals: How many sides? Any pair of parallel sides? Two pairs? Four right angles? Four equal sides? Triangles: Any right angle? Any obtuse angle? How many equal sides? Run 8-10 marked figures through a chart. Find the error when a figure exits at the wrong place, and complete a chart with a missing question. See that the order of questions can change while the result stays the same (asking about four equal sides before four right angles).",
+   "prior": [
+    {
+     "skill": "Tree diagram of categories",
+     "topic": "subgoal:tree-diagram",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Membership test against the definition card",
+     "topic": "subgoal:definitions-membership",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.figure-gets-only-one-name",
+    "mc.angles.trusts-diagram-appearance"
+   ],
+   "standards": [
+    "5.G.B.4",
+    "5.5",
+    "5.1D",
+    "MA.5.GR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "evidence-limited",
+   "stage": 2,
+   "order": 11,
+   "title": "Classify only as specifically as the given information allows",
+   "new_element": "With incomplete information, the most specific certain name is the lowest category whose defining attributes are all given. A more specific name is only 'possible', and a category whose required attribute is ruled out is 'impossible'.",
+   "cases": "Attribute lists without pictures, and partly marked sketches. 'A quadrilateral with four equal sides': must be a rhombus, could be a square. 'A triangle with two equal sides': must be isosceles, could be equilateral. 'A quadrilateral with exactly one right angle': cannot be a rectangle. 'One pair of sides marked parallel, nothing else marked': must be a trapezoid, could be a parallelogram. Sort statements into must be / could be / cannot be.",
+   "prior": [
+    {
+     "skill": "Every name that applies, and the most specific one",
+     "topic": "subgoal:all-names-most-specific",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Marks as the only evidence",
+     "topic": "subgoal:read-equal-side-marks",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.angles.trusts-diagram-appearance"
+   ],
+   "standards": [
+    "5.G.B.4",
+    "5.5",
+    "5.1F",
+    "MA.5.GR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "all-some-no",
+   "stage": 3,
+   "order": 12,
+   "title": "Judge all / some / no statements about categories, and refute false ones with a counterexample",
+   "new_element": "The truth of quantified category statements. 'All A are B' is true when A lies inside B and is false if one counterexample exists. 'Some A are B' needs one example in the overlap. 'No A are B' is false if one figure belongs to both.",
+   "cases": "Statements: 'All squares are rectangles' (true); 'All rhombuses are squares' (false, give a counterexample); 'Some isosceles triangles are equilateral' (true); 'No trapezoid is a parallelogram' (false under the stated inclusive definition); 'No right triangle is obtuse' (true); 'Some rectangles are rhombuses' (true: the squares). The student draws or names the counterexample figure with marks that prove it, and may use a Venn diagram as evidence.",
+   "prior": [
+    {
+     "skill": "Nested and overlapping Venn diagrams",
+     "topic": "subgoal:nested-venn",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Subcategory relation",
+     "topic": "subgoal:subcategory-inclusion",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Two names for every triangle",
+     "topic": "subgoal:triangle-two-way",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.counterexample-violates-premise",
+    "mc.geometric-proof.misreads-all-and-some",
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "5.G.B.3",
+    "5.G.B.4",
+    "5.5",
+    "5.1G",
+    "MA.5.GR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "explain-inheritance-errors",
+   "stage": 3,
+   "order": 13,
+   "title": "Explain why attributes pass down and not up, and correct reasoning errors",
+   "new_element": "A written two-step argument: 'every B is an A' and 'every A has P' lead to 'every B has P'. The reversed (upward) chain is diagnosed as the error.",
+   "cases": "Error analysis of student claims: 'A square isn't a rectangle because rectangles have two long sides.' 'Squares have 4 equal sides and squares are rectangles, so rectangles have 4 equal sides.' 'An equilateral triangle is not isosceles.' Write the two-step argument for the 5.G.B.3 example. Explain with a Venn or tree diagram.",
+   "prior": [
+    {
+     "skill": "Inheritance down the hierarchy",
+     "topic": "subgoal:inheritance-down",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "All / some / no statements and counterexamples",
+     "topic": "subgoal:all-some-no",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.converse-assumed-true",
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "5.G.B.3",
+    "5.5",
+    "5.1G",
+    "MA.5.GR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "impossible-combinations",
+   "stage": 3,
+   "order": 14,
+   "title": "Explain why some combinations of attributes cannot exist",
+   "new_element": "Showing that a category or diagram region is empty with an argument from definitions and known facts, not only by failing to find an example.",
+   "cases": "No triangle has two right angles: two sides perpendicular to the same side are parallel and never meet (informal, using parallel lines). No triangle has two obtuse angles: the sides spread apart even more; show drawing attempts. No equilateral triangle is right or obtuse: use the supplied fact, checked by measuring, that its three angles are equal; the angle-sum argument is Grade 8. Students separate 'I could not draw one' from 'it cannot exist'.",
+   "prior": [
+    {
+     "skill": "Two-way triangle table with its empty cells",
+     "topic": "subgoal:triangle-two-way",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Parallel lines never meet, even when extended (stage 1)",
+     "topic": "primary.geometry.lines-planes-parallel-perpendicular-intersecting",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Obtuse angle as larger than a right angle (stage 2)",
+     "topic": "primary.geometry.angle-types",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.assumes-case-possible-without-example",
+    "mc.reasoning-language.one-failed-attempt-impossible"
+   ],
+   "standards": [
+    "4.G.A.2",
+    "5.G.B.4",
+    "5.5",
+    "5.1G",
+    "MA.5.GR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "design-to-spec-and-organize",
+   "stage": 3,
+   "order": 15,
+   "title": "Draw a figure for a stated set of attributes, and design a graphic organizer for figures in a context",
+   "new_element": "Reverse classification: produce a figure that meets a stated set of attributes, including 'not' conditions, or show that none exists. Then choose the attributes that make a graphic organizer sort a real-world set.",
+   "cases": "On dot paper, with marks: a trapezoid that is not a parallelogram; a parallelogram with no right angles that is not a rhombus; an obtuse isosceles triangle; a quadrilateral in none of the subcategories. Real-world sets (floor tiles, road signs, kite and banner designs, quilt pieces): build a Venn diagram, tree or flow chart and justify each placement. Explain a design requirement: a tile that must be a rhombus with a right angle has to be a square. No calculator.",
+   "prior": [
+    {
+     "skill": "Flow chart classification",
+     "topic": "subgoal:flow-chart",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Must be / could be / cannot be classification",
+     "topic": "subgoal:evidence-limited",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Draw a line parallel or perpendicular to a given line (stage 2)",
+     "topic": "primary.geometry.lines-planes-parallel-perpendicular-intersecting",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Build a rhombus and draw a trapezoid that keep their defining attributes (stage 2)",
+     "topic": "primary.geometry.recognize-more-2d-shapes",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.draws-only-the-prototype",
+    "mc.data-displays.switches-sort-attribute"
+   ],
+   "standards": [
+    "5.G.B.4",
+    "5.5",
+    "5.1A",
+    "5.1D",
+    "MA.5.GR.1.1"
+   ],
+   "scope": "core"
+  }
+ ]
+}

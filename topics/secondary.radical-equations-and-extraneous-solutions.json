@@ -1,0 +1,675 @@
+{
+ "id": "secondary.radical-equations-and-extraneous-solutions",
+ "title": "Radical equations and extraneous solutions",
+ "strand": "Functions & Trigonometry",
+ "grade": "HS",
+ "grade_note": "HS Algebra 2",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Explain with a numerical counterexample why squaring both sides of an equation is a one-way step that can add solutions (u = v implies u^2 = v^2, not the reverse), and decide before any algebra whether an isolated square root can equal a given value, using the fact that the principal square root is never negative. Measured: correct counterexample and 5 of 5 feasibility decisions with reasons."
+  },
+  {
+   "stage": 2,
+   "text": "Solve equations that contain one isolated square root or cube root, or that set two square roots equal (isolate the radical, square or cube, solve the resulting linear or quadratic equation with rational candidates), and verify every candidate against the original equation unprompted, classifying each as a solution or extraneous. Measured: at least 9 of 10 linear-reducing items and 4 of 5 quadratic-reducing items fully correct with checks, and a check on 100% of squaring-based items in a mixed set."
+  },
+  {
+   "stage": 3,
+   "text": "Explain why squaring both sides can introduce extraneous solutions while cubing both sides of a real cube-root equation cannot, identify the step that introduces one in a worked solution, construct an equation with an extraneous solution, solve a supplied radical model in context and tell extraneous values apart from values that are inadmissible in the context, and (TEKS) solve equations with rational exponents a(x + h)^(m/n) + k = c with all candidates checked. Graphical interpretation of extraneous candidates is optional enrichment and is not assessed. Measured: rubric 2/2 explanations on 4 of 5 worked examples, two verified constructed examples, and 3 of 4 context problems correct with units and classifications."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSA-REI.A.1",
+   "HSA-REI.A.2"
+  ],
+  "teks": [
+   "2A.4F",
+   "2A.4G",
+   "2A.6B",
+   "2A.7H",
+   "P.2N"
+  ],
+  "best": [
+   "MA.912.AR.7.1",
+   "MA.912.AR.7.3",
+   "MA.912.AR.7.4"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t5-28-square-roots-and-cube-roots",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "root-feasibility",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-12-solving-quadratic-equations",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "sqrt-eq-quadratic",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-03-radicals-and-rational-exponents",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "sqrt-eq-irrational-candidates",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-03-radicals-and-rational-exponents",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "rational-exponent-equations",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-08-solving-systems-of-equations-algebra-i",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "graphical-extraneous",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "squaring-one-way",
+   "stage": 1,
+   "order": 1,
+   "title": "Explain that squaring both sides is a one-way step: u = v implies u^2 = v^2, but not the reverse",
+   "new_element": "Squaring can enlarge the solution set (non-equivalent step)",
+   "cases": "Numerical equalities first: (-3)^2 = 3^2 but -3 != 3. u^2 = v^2 means u = v OR u = -v. Contrast with the reversible steps already known (adding, multiplying by a non-zero number) and with cubing (reversible over the reals). No calculator.",
+   "prior": [
+    {
+     "skill": "Solving as reasoning: reversible operations preserve the solution set (A-REI.A.1)",
+     "topic": "secondary-t6-07-solving-linear-equations-and-inequalities-algebra-i",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Squaring signed numbers",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "x^2 = k has the two solutions +/-sqrt(k) for k > 0",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.any-same-operation-preserves"
+   ],
+   "standards": [
+    "HSA-REI.A.1",
+    "HSA-REI.A.2",
+    "2A.4G",
+    "MA.912.AR.7.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "root-feasibility",
+   "stage": 1,
+   "order": 2,
+   "title": "Use the principal-root sign to spot impossible square-root equations before solving",
+   "new_element": "An isolated square root constrains the other side to be >= 0",
+   "cases": "sqrt(ax+b) = c with c positive, zero or negative (sqrt(x+5) = -2 has no solution). For sqrt(ax+b) = cx+d, state the sign condition cx+d >= 0 without solving yet. No calculator.",
+   "prior": [
+    {
+     "skill": "Square-root domain (sqrt-domain)",
+     "topic": "secondary-t5-28-square-roots-and-cube-roots",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Principal root as output restriction (principal-root-range)",
+     "topic": "secondary-t5-28-square-roots-and-cube-roots",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.rational-radical.domain-check-replaces-original-check"
+   ],
+   "standards": [
+    "HSA-REI.A.2",
+    "2A.4G",
+    "MA.912.AR.7.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sqrt-eq-constant",
+   "stage": 2,
+   "order": 3,
+   "title": "Solve an isolated square-root equation with a constant right side by squaring, and check the candidate in the original equation",
+   "new_element": "Removing a square root by squaring both sides",
+   "cases": "sqrt(ax+b) = c with c >= 0, including c = 0. Integer coefficients first, then simple rational solutions. Example: sqrt(2x+3) = 5 gives x = 11. The original-equation check is taught from this first equation family on. No calculator.",
+   "prior": [
+    {
+     "skill": "Squaring is one-way",
+     "topic": "subgoal:squaring-one-way",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Feasibility from the root's sign",
+     "topic": "subgoal:root-feasibility",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Solve multi-step linear equations",
+     "topic": "secondary-t6-07-solving-linear-equations-and-inequalities-algebra-i",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "A solution makes the original equation true; check by substitution",
+     "topic": "secondary-t6-07-solving-linear-equations-and-inequalities-algebra-i",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.principal-root-as-plus-minus",
+    "mc.rational-radical.transformed-candidates-without-original-check"
+   ],
+   "standards": [
+    "HSA-REI.A.2",
+    "2A.4F",
+    "MA.912.AR.7.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "isolate-then-square",
+   "stage": 2,
+   "order": 4,
+   "title": "Isolate the radical before squaring",
+   "new_element": "Treat the whole radical expression as the quantity to isolate",
+   "cases": "sqrt(x) + 3 = 7; 2*sqrt(x-1) = 8; p*sqrt(ax+b) + q = r with positive and negative p. After isolation, reject cases where the root would have to be negative (e.g. sqrt(x-2) + 5 = 2). No calculator.",
+   "prior": [
+    {
+     "skill": "Solve isolated square-root equations",
+     "topic": "subgoal:sqrt-eq-constant",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Isolate an expression with inverse operations",
+     "topic": "secondary-t6-07-solving-linear-equations-and-inequalities-algebra-i",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.function-distributes-over-sum",
+    "mc.rational-radical.drops-outside-coefficient-when-isolating",
+    "mc.quadratic-polynomial.squares-compound-chunk-termwise"
+   ],
+   "standards": [
+    "HSA-REI.A.2",
+    "2A.4F",
+    "MA.912.AR.7.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sqrt-eq-quadratic",
+   "stage": 2,
+   "order": 5,
+   "title": "Solve a square-root equation that becomes quadratic after squaring, and classify each candidate",
+   "new_element": "A quadratic candidate equation arising from squaring a binomial side (two candidates)",
+   "cases": "Core, rational candidates only (factorable quadratics): sqrt(x+2) = x (candidates -1, 2; -1 extraneous); sqrt(3x+4) = x (4, -1; -1 extraneous); sqrt(x+2) = x - 4 (7, 2; 2 extraneous); sqrt(5x-6) = x (2 and 3, both valid). Cases with zero, one and two valid solutions. Entry probe on squaring a binomial ((x-4)^2 = x^2 - 8x + 16) with targeted practice for students who make the (a+b)^2 = a^2 + b^2 error. Irrational candidates are a separate extension sub-goal. No calculator.",
+   "prior": [
+    {
+     "skill": "Isolate then square",
+     "topic": "subgoal:isolate-then-square",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Sign condition on the non-radical side",
+     "topic": "subgoal:root-feasibility",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Square a binomial correctly: (x-4)^2 = x^2 - 8x + 16 (entry probe)",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solve quadratics by factoring or the quadratic formula",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.function-distributes-over-sum",
+    "mc.linear-equations.derived-equation-check-proves-original"
+   ],
+   "standards": [
+    "HSA-REI.A.2",
+    "2A.4F",
+    "2A.4G",
+    "MA.912.AR.7.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "two-radical-equal",
+   "stage": 2,
+   "order": 6,
+   "title": "Solve an equation that sets two square roots equal",
+   "new_element": "Common-domain restriction when both sides are square roots",
+   "cases": "sqrt(x-1) = sqrt(2x-3) gives x = 2 (valid). sqrt(x-5) = sqrt(2x-3) gives x = -2, which lies outside both domains, so there is no solution. Repeated squaring of sums of radicals is out of scope. No calculator.",
+   "prior": [
+    {
+     "skill": "Square-root domain (sqrt-domain)",
+     "topic": "secondary-t5-28-square-roots-and-cube-roots",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solve isolated square-root equations",
+     "topic": "subgoal:sqrt-eq-constant",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Linear equations with variables on both sides",
+     "topic": "secondary-t6-07-solving-linear-equations-and-inequalities-algebra-i",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.rational-radical.equal-radicands-guarantee-real-roots"
+   ],
+   "standards": [
+    "HSA-REI.A.2",
+    "2A.4F",
+    "MA.912.AR.7.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "cbrt-equations",
+   "stage": 2,
+   "order": 7,
+   "title": "Solve cube-root equations by cubing both sides",
+   "new_element": "Cubing as the reversible inverse of the cube root",
+   "cases": "cbrt(2x-1) = -3 gives x = -13; cbrt(x) + 2 = 0; p*cbrt(ax+b) + q = r with positive, zero and negative isolated right sides. Contrast with sqrt(x) = -3 (no solution). No variable right sides (these would give general cubics). No calculator.",
+   "prior": [
+    {
+     "skill": "Cube-root domain is all reals (cbrt-domain)",
+     "topic": "secondary-t5-28-square-roots-and-cube-roots",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Isolate then raise to a power",
+     "topic": "subgoal:isolate-then-square",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signed cubes",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.odd-root-of-negative-undefined",
+    "mc.exponents-roots.cubing-loses-sign",
+    "mc.exponents-roots.ignores-root-index"
+   ],
+   "standards": [
+    "HSA-REI.A.2",
+    "2A.6B",
+    "MA.912.AR.7.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "check-original-habit",
+   "stage": 2,
+   "order": 8,
+   "title": "Consolidation: verify every candidate against the original (pre-squaring) equation, unprompted, across mixed equation families, knowing that a domain check alone is not enough",
+   "new_element": "Validity is decided by the original equation's conditions (substitution, or the equivalent sign condition g(x) >= 0), not by the domain alone, applied as an unprompted habit in mixed sets",
+   "cases": "Mixed review of the families already taught: candidate outside the domain (x = -2 in sqrt(x-5) = sqrt(2x-3)); candidate inside the domain but extraneous (x = 2 in sqrt(x+2) = x - 4 gives 2 = -2); all candidates valid; linear-reducing square-root items; cube-root items, where cubing is reversible and the check confirms rather than filters. Verification by substitution is the default. An explicit equivalent argument is also accepted: for sqrt(f(x)) = g(x), an exact candidate of f(x) = g(x)^2 is valid exactly when g(x) >= 0. No calculator.",
+   "prior": [
+    {
+     "skill": "Square-root equations that become quadratic",
+     "topic": "subgoal:sqrt-eq-quadratic",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Equations with two square roots (outside-domain candidates)",
+     "topic": "subgoal:two-radical-equal",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Cube-root equations",
+     "topic": "subgoal:cbrt-equations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Sign condition on the non-radical side",
+     "topic": "subgoal:root-feasibility",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Check by substitution into an equation",
+     "topic": "secondary-t6-07-solving-linear-equations-and-inequalities-algebra-i",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.rational-radical.extraneous-from-arithmetic-error",
+    "mc.linear-equations.derived-equation-check-proves-original",
+    "mc.rational-radical.domain-check-replaces-original-check"
+   ],
+   "standards": [
+    "HSA-REI.A.2",
+    "2A.4G",
+    "MA.912.AR.7.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sqrt-eq-irrational-candidates",
+   "stage": 2,
+   "order": 9,
+   "title": "(Extension) Solve square-root equations whose squared equation has irrational candidates, and classify them exactly",
+   "new_element": "Classifying irrational candidates with exact radical computation or the sign condition g(x) >= 0",
+   "cases": "sqrt(x+3) = x - 1 gives x^2 - 3x - 2 = 0, x = (3 +/- sqrt(17))/2; the sign condition x - 1 >= 0 keeps (3 + sqrt(17))/2 and rejects (3 - sqrt(17))/2. sqrt(2x+1) = x - 2 and similar. Offered only after a readiness check on the exact radical computations the check needs (squaring and sign-testing expressions like (1 + sqrt(17))/2). Exact answers required; a calculator may be used only to confirm signs.",
+   "prior": [
+    {
+     "skill": "Consolidated original-equation check",
+     "topic": "subgoal:check-original-habit",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Square-root equations that become quadratic",
+     "topic": "subgoal:sqrt-eq-quadratic",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Compute with radical expressions (simplify, square and compare exact radicals)",
+     "topic": "secondary-t6-03-radicals-and-rational-exponents",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Quadratic formula",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.derived-equation-check-proves-original",
+    "mc.rational-radical.domain-check-replaces-original-check"
+   ],
+   "standards": [
+    "HSA-REI.A.2",
+    "2A.4F",
+    "MA.912.AR.7.1"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "explain-extraneous-origin",
+   "stage": 3,
+   "order": 10,
+   "title": "Explain where and why a candidate became extraneous: the negative-branch equation for sqrt(f(x)) = g(x), and dropped domain conditions for two-root equations",
+   "new_element": "Tracing an extraneous candidate to the non-reversible step that admitted it",
+   "cases": "Audit worked solutions that involve one squaring. Tell a non-equivalent step apart from an arithmetic error. Family 1, sqrt(f(x)) = g(x) with g real-defined at the candidate: the squared equation f(x) = g(x)^2 also solves sqrt(f(x)) = -g(x), so an extraneous candidate is one that solves the negative-branch equation (includes candidates inside the domain that fail the original). The core argument uses u^2 = v^2 <=> u = v or u = -v. Family 2, two-root equations sqrt(f(x)) = sqrt(h(x)): setting f(x) = h(x) drops the common-domain conditions f(x) >= 0 and h(x) >= 0, so an extraneous candidate is one where the original radicals are undefined (x = -2 in sqrt(x-5) = sqrt(2x-3) solves neither signed radical equation). Optional: restate family 1 as sqrt(a^2) = |a|, only after a brief in-class derivation from the principal-root convention and a diagnostic item, because no ancestor guarantees that identity. No calculator.",
+   "prior": [
+    {
+     "skill": "Squaring is one-way; u^2 = v^2 means u = v or u = -v",
+     "topic": "subgoal:squaring-one-way",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Square-root equations that become quadratic",
+     "topic": "subgoal:sqrt-eq-quadratic",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Equations with two square roots (common domain)",
+     "topic": "subgoal:two-radical-equal",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Verify against the original equation",
+     "topic": "subgoal:check-original-habit",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Principal root is non-negative (principal-root-range)",
+     "topic": "secondary-t5-28-square-roots-and-cube-roots",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.rational-radical.extraneous-from-arithmetic-error",
+    "mc.linear-equations.any-same-operation-preserves",
+    "mc.rational-radical.extraneous-always-negative-branch"
+   ],
+   "standards": [
+    "HSA-REI.A.2",
+    "2A.4G",
+    "MA.912.AR.7.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "construct-extraneous-example",
+   "stage": 3,
+   "order": 11,
+   "title": "Construct a radical equation with an extraneous solution, and contrast it with cubing",
+   "new_element": "Constructing an example of solution-set enlargement (A-REI.A.2 'give examples')",
+   "cases": "Start with sqrt(x+b) = -c, c > 0 (no real solution, but the squared equation has one). Then build an equation with one accepted and one rejected candidate. Explain why cubing both sides of a real cube-root equation does not introduce extraneous candidates (u^3 = v^3 forces u = v over the reals); other non-equivalent steps, such as multiplying by an expression that may be zero, could still do so. The counterexample logic is taught inline. No calculator.",
+   "prior": [
+    {
+     "skill": "Explain the origin of extraneous candidates",
+     "topic": "subgoal:explain-extraneous-origin",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Feasibility from the root's sign",
+     "topic": "subgoal:root-feasibility",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Cube-root equations",
+     "topic": "subgoal:cbrt-equations",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.rational-radical.extraneous-always-created",
+    "mc.reasoning-language.counterexample-claim-holds"
+   ],
+   "standards": [
+    "HSA-REI.A.2",
+    "2A.4G"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "context-restrictions",
+   "stage": 3,
+   "order": 12,
+   "title": "Solve a supplied square-root or cube-root model in context and tell algebraic rejection apart from contextual rejection",
+   "new_element": "Classifying a rejected value as extraneous (fails the original equation) or inadmissible (solves the equation but violates the model's stated bounds)",
+   "cases": "Supplied models with numbers substituted before solving: skid-mark speed s = sqrt(30*d*f) (45 mph with f = 0.75 gives d = 90 ft), pendulum period, horizon distance, and a cube-root model such as side length s = cbrt(V) of a cube-shaped tank (s = 3 ft gives V = 27 cubic feet, checked against a stated capacity). A model with a stated valid input interval (h(t) = sqrt(t+1), 0 <= t <= 8). Bounds are stated in the task; no transformed graphs are needed. No derivation of the model and no literal rearranging of formulas. Answers with units. Calculator allowed for decimal arithmetic after the equation is set up.",
+   "prior": [
+    {
+     "skill": "Solve radical equations with isolation",
+     "topic": "subgoal:isolate-then-square",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Cube-root equations",
+     "topic": "subgoal:cbrt-equations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Verify against the original equation",
+     "topic": "subgoal:check-original-habit",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Square-root domain (sqrt-domain)",
+     "topic": "secondary-t5-28-square-roots-and-cube-roots",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Interval membership with inequalities",
+     "topic": "secondary-t6-07-solving-linear-equations-and-inequalities-algebra-i",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.context-domain-all-reals",
+    "mc.rational-radical.context-rejection-blamed-on-squaring",
+    "mc.exponential-log.operates-on-part-of-side"
+   ],
+   "standards": [
+    "HSA-REI.A.2",
+    "MA.912.AR.7.1",
+    "MA.912.AR.7.3",
+    "MA.912.AR.7.4",
+    "P.2N"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "rational-exponent-equations",
+   "stage": 3,
+   "order": 13,
+   "title": "Solve a(x + h)^(m/n) + k = c by isolating the power and raising both sides to the n/m power (or rewriting in radical form), with real-domain checks",
+   "new_element": "Undoing an isolated rational power with the reciprocal power n/m, using +/- when m is even",
+   "cases": "x^(3/2) = 8 gives x = 4 (n even: base must be >= 0; check). (x - 1)^(2/3) = 4 gives x - 1 = +/-8, x = 9 or x = -7 (m even: +/-; both valid because cube roots of negatives are real). 2(x + 3)^(3/4) - 5 = 11 gives (x + 3)^(3/4) = 8, x + 3 = 16, x = 13. Negative exponent: x^(-1/2) = 3 gives x = 1/9. No-solution cases: x^(3/2) = -8 and (x + 2)^(2/3) = -4. Exponents in lowest terms. Radical-form route accepted: (cbrt(x - 1))^2 = 4. Check every candidate in the original equation when n is even. No calculator.",
+   "prior": [
+    {
+     "skill": "Isolate then raise to a power",
+     "topic": "subgoal:isolate-then-square",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Cube-root equations (odd-index roots of negatives)",
+     "topic": "subgoal:cbrt-equations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Squaring is one-way; even powers need +/-",
+     "topic": "subgoal:squaring-one-way",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Verify against the original equation",
+     "topic": "subgoal:check-original-habit",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "x^(m/n) = (x^(1/n))^m, (x^(m/n))^(n/m) = x, and negative exponents as reciprocals",
+     "topic": "secondary-t6-03-radicals-and-rational-exponents",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.undoes-rational-power-with-same-exponent",
+    "mc.exponents-roots.drops-negative-root-of-even-power",
+    "mc.exponents-roots.negative-exponent-makes-negative",
+    "mc.rational-radical.transformed-candidates-without-original-check"
+   ],
+   "standards": [
+    "2A.7H"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "graphical-extraneous",
+   "stage": 3,
+   "order": 14,
+   "title": "(Optional enrichment, not assessed) Interpret solutions and extraneous candidates on supplied graphs",
+   "new_element": "Graphical meaning of an extraneous candidate (intersection with the reflected branch)",
+   "cases": "Supplied (pre-drawn or Desmos-prepared) graphs of y = sqrt(x+2), y = -sqrt(x+2) and y = x - 4, so no transformation or systems skill is required to produce them. One intersection of y = sqrt(x+2) with y = x - 4 (x = 7). The extraneous x = 2 is where y = -sqrt(x+2) meets y = x - 4. A short explanation of why an intersection's x-coordinate solves f(x) = g(x) accompanies the task. Offered only to students who have completed Solving systems of equations stage 1 or pass an intersection-as-solution entry probe. Calculator (prepared graphs).",
+   "prior": [
+    {
+     "skill": "Explain the origin of extraneous candidates",
+     "topic": "subgoal:explain-extraneous-origin",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read coordinates of points on a supplied graph",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solutions of f(x) = g(x) are the x-coordinates of the intersections",
+     "topic": "secondary-t6-08-solving-systems-of-equations-algebra-i",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.derived-equation-check-proves-original"
+   ],
+   "standards": [],
+   "scope": "extension"
+  }
+ ]
+}

@@ -1,0 +1,893 @@
+{
+ "id": "primary.patterns.table-to-graph",
+ "title": "Turn a table into a graph",
+ "strand": "Data & Patterns",
+ "grade": "5",
+ "grade_note": "5",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Given a two-column or two-row table, a stated axis assignment and labeled first-quadrant axes, match each set of corresponding entries to one ordered pair and explain what both coordinates mean, naming the quantity and unit of each (for example, (3, 45) means 3 hours and 45 miles), on at least 4 of 5 unfamiliar items."
+  },
+  {
+   "stage": 2,
+   "text": "Graph the pairs from a table of 4-6 rows in the first quadrant: build the table from a rule y = ax or y = x + a when one is given, assign the quantities to the axes (designated input horizontal), label both axes with quantity and unit, choose an equal-interval scale for each axis so that every value falls on a tick or a midpoint, plot every pair (including halves between labeled ticks), check the graph row by row against the table, describe how a constant change in the table shows as equal rises or falls between points, and tell an additive pattern (same y - x) from a multiplicative one (same y / x) in a table or graph."
+  },
+  {
+   "stage": 3,
+   "text": "For a table of numerical pairs and a stated purpose, choose separate points or points joined by segments, represent discrete paired data from cases as an unconnected scatterplot, and justify the choice in writing from the kind of input (counted, measured, ordered time period, paired cases) and the purpose. Say what a value read between points means: an estimate if change between readings is assumed steady, a value implied by a stated rule such as a constant rate, or no observation at all (for example a trend line across days). Bars for unordered categories are reviewed from primary.data.choose-graph-type, not taught here."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "5.G.A.2",
+   "5.OA.B.3",
+   "5.G.A.1",
+   "3.MD.B.3"
+  ],
+  "teks": [
+   "5.8C",
+   "5.4C",
+   "5.4D",
+   "5.9B"
+  ],
+  "best": [
+   "MA.5.GR.4.2",
+   "MA.5.GR.4.1",
+   "MA.5.AR.3.2",
+   "MA.5.AR.3.1",
+   "MA.5.DP.1.1"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.geometry.coordinates-first-quadrant",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "row-to-ordered-pair",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.data.read-table-simple",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "row-to-ordered-pair",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.data.line-graphs",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "in-between-values-make-sense",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.numbers.multiplication-facts-1-10",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "plot-one-nonunit-axis",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.fractions.fractions-on-number-line",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "plot-between-gridlines",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.decimals-place-value",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "plot-decimal-halves",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.subtraction-to-100",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "describe-pattern-from-graph",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.data.read-bar-graph",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "plot-one-nonunit-axis",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.number-sense-to-100",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "choose-equal-interval-scale",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.multiplicative-comparison",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "additive-vs-multiplicative",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.numbers.multiplicative-comparison",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "two-rules-corresponding-terms",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.data.choose-graph-type",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "choose-and-defend-display",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "row-to-ordered-pair",
+   "stage": 1,
+   "order": 1,
+   "title": "Read corresponding table entries as one ordered pair under a given axis assignment",
+   "new_element": "One set of corresponding entries (a row in a vertical table, a column in a horizontal table) is exactly one ordered pair, ordered by the stated axis assignment and not by position in the table",
+   "cases": "Vertical (two-column) tables, where a row gives the pair, and horizontal (two-row) tables, where a column gives the pair, contrasted explicitly; whole numbers 0-10, then up to 100; axis assignment always stated (x = ..., y = ...); include a table whose order differs from the stated assignment (cost listed first, x = notebooks). No calculator.",
+   "prior": [
+    {
+     "skill": "Read table headings and retrieve corresponding entries",
+     "topic": "primary.data.read-table-simple",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Ordered-pair notation and reading first-quadrant coordinates (x along the horizontal axis first)",
+     "topic": "primary.geometry.coordinates-first-quadrant",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.breaks-data-pairs",
+    "mc.coordinate-geometry.reverses-coordinate-order",
+    "mc.data-displays.horizontal-variable-by-order-or-magnitude"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "5.OA.B.3",
+    "5.8C",
+    "MA.5.GR.4.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "point-meaning-with-units",
+   "stage": 1,
+   "order": 2,
+   "title": "Explain a plotted point as two quantities with their units",
+   "new_element": "The axis label and its unit give each coordinate its meaning as a quantity",
+   "cases": "Points on gridlines of an already drawn, labeled graph; whole-number counts, elapsed minutes, inches, centimeters, dollars; include zero coordinates; include a point that is not in the table ('is this pair in the table?'); brief check that the familiar units used are known; no unit conversions; one unit per axis. No calculator.",
+   "prior": [
+    {
+     "skill": "Corresponding entries to ordered pair",
+     "topic": "subgoal:row-to-ordered-pair",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read the coordinates of a plotted first-quadrant point",
+     "topic": "primary.geometry.coordinates-first-quadrant",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read a supplied heading as a quantity with its unit",
+     "topic": "primary.data.read-table-simple",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.ignores-axis-labels-and-units",
+    "mc.coordinate-geometry.axis-quantity-labels-swapped",
+    "mc.coordinate-geometry.contextual-dot-as-y-value-only"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "MA.5.GR.4.2",
+    "5.8C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "axis-assignment-labels",
+   "stage": 2,
+   "order": 3,
+   "title": "Assign the quantities to the axes and label both axes with quantity and unit",
+   "new_element": "The convention of placing the designated input (the quantity chosen or set, or elapsed time) on the horizontal axis",
+   "cases": "Tasks that name the input (number of items, elapsed time), scored against the convention; open tasks with no stated input, where either assignment is accepted if labels, units and ordered pairs stay consistent; familiar customary and metric contexts, one clearly specified unit per axis. No calculator.",
+   "prior": [
+    {
+     "skill": "Contextual meaning of a coordinate pair",
+     "topic": "subgoal:point-meaning-with-units",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Coordinate-plane axes convention",
+     "topic": "primary.geometry.coordinates-first-quadrant",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.layout-change-changes-data",
+    "mc.data-displays.horizontal-variable-by-order-or-magnitude",
+    "mc.data-displays.omits-display-labels"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "MA.5.GR.4.2",
+    "5.8C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "plot-all-rows-unit-grid",
+   "stage": 2,
+   "order": 4,
+   "title": "Plot every row of a table on a prepared unit grid, keeping row-to-point correspondence",
+   "new_element": "Keeping row-to-point correspondence across a whole table (every row plotted once, none added)",
+   "cases": "4-6 distinct pairs; coordinates 0-10; rows in order and shuffled; origin and points on an axis; isolated points, no connecting segments. No calculator.",
+   "prior": [
+    {
+     "skill": "Corresponding entries to ordered pair",
+     "topic": "subgoal:row-to-ordered-pair",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Plot whole-number first-quadrant points",
+     "topic": "primary.geometry.coordinates-first-quadrant",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.zero-coordinate-ignored",
+    "mc.coordinate-geometry.row-number-as-x",
+    "mc.data-displays.sorts-paired-lists-independently"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "5.G.A.1",
+    "5.8C",
+    "MA.5.GR.4.1",
+    "MA.5.GR.4.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "rule-to-table-to-graph",
+   "stage": 2,
+   "order": 5,
+   "title": "Generate a numerical pattern from a rule written as y = ax or y = x + a and graph it",
+   "new_element": "Reading x as the input and y as the output of a rule and identifying the fixed number a, then substituting inputs into the rule to build the input-output table",
+   "cases": "Rules y = ax (a = 2, 3, 4, 5) and y = x + a (a = 1-6); inputs x = 0, 1, 2, ... or given (nonconsecutive) inputs; core outputs kept within 0-10 so the pairs go on a prepared unit grid; record inputs and outputs in a two-column table, plot the pairs in the first quadrant as separate points, and match a rule to its table and graph (two rules, two tables, two graphs); y = 2x versus y = x + 2 as a deliberate contrast. Larger outputs only after the scaled-axis sub-goals. No calculator.",
+   "prior": [
+    {
+     "skill": "Whole-table plotting on a unit grid",
+     "topic": "subgoal:plot-all-rows-unit-grid",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Products of 2, 3, 4 and 5 within the 1-10 table",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Add a fixed number to whole numbers within 100",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.expressions.reads-coefficient-as-addition",
+    "mc.expressions.reads-coefficient-as-concatenation",
+    "mc.expressions.applies-rule-once-then-follows-output-pattern",
+    "mc.functions-concept.default-table-start-at-one"
+   ],
+   "standards": [
+    "5.4C",
+    "5.8C",
+    "MA.5.AR.3.2",
+    "5.OA.B.3",
+    "5.G.A.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "plot-one-nonunit-axis",
+   "stage": 2,
+   "order": 6,
+   "title": "Plot table pairs when one axis counts by 2, 5 or 10",
+   "new_element": "Applying a non-unit scale when placing a coordinate",
+   "cases": "One axis by 1, the other by 2, 5 or 10; values on labeled ticks; introductory grids keep the interval count within 10 (by 2 up to 20, by 5 up to 50, by 10 up to 100); larger interval counts (70 on a by-5 axis = 14 intervals, 90 on a by-2 axis = 45 intervals) only after a local check of an efficient strategy (70 = 50 + 20, so 10 + 4 fives; or read labeled ticks instead of counting intervals); vary which axis is scaled. No calculator.",
+   "prior": [
+    {
+     "skill": "Whole-table plotting on a unit grid",
+     "topic": "subgoal:plot-all-rows-unit-grid",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read a scaled count axis (each interval stands for more than one)",
+     "topic": "primary.data.read-bar-graph",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Products and quotients for 2, 5 and 10 within the 1-10 table (value <-> number of intervals)",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.misjudges-interval-value"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "3.MD.B.3",
+    "5.8C",
+    "MA.5.GR.4.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "different-scales-two-axes",
+   "stage": 2,
+   "order": 7,
+   "title": "Plot points when the two axes have different scales",
+   "new_element": "Scaling the two axes independently",
+   "cases": "x and y each independently by 1, 2, 5 or 10; values on ticks; interval counts within 10 at first, then the full 0-100 range with the strategy checked in plot-one-nonunit-axis. No calculator.",
+   "prior": [
+    {
+     "skill": "Plot with one non-unit axis",
+     "topic": "subgoal:plot-one-nonunit-axis",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Contextual meaning of a coordinate pair",
+     "topic": "subgoal:point-meaning-with-units",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.both-axes-same-scale"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "5.8C",
+    "MA.5.GR.4.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "choose-equal-interval-scale",
+   "stage": 2,
+   "order": 8,
+   "title": "Choose an equal-interval scale for each axis that fits the table",
+   "new_element": "Choosing a uniform scale under range and equal-interval constraints, so that every table value lands on a tick or exactly halfway between two ticks",
+   "cases": "(a) both axes by 1; (b) y by 5 or 10; (c) unevenly spaced x-values (0, 2, 8 or 1, 2, 5, 10), which force a true number line; (d) values up to 100 by 10 (scales by 25 or 100 only as an extension); axes start at 0. Core tables are built so that at least one scale by 1, 2, 5 or 10 puts every value on a tick or a midpoint; the student must reject a scale that would put a value elsewhere (7 on a by-5 axis). No calculator.",
+   "prior": [
+    {
+     "skill": "Plotting on independently scaled axes",
+     "topic": "subgoal:different-scales-two-axes",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Order whole numbers within 100 and find the largest value",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiples of 2, 5 and 10",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.unequal-scale-steps",
+    "mc.data-displays.scale-validity-and-task-fit-conflated",
+    "mc.data-displays.data-values-as-equal-ticks"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "3.MD.B.3",
+    "5.8C",
+    "MA.5.GR.4.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "plot-between-gridlines",
+   "stage": 2,
+   "order": 9,
+   "title": "Plot whole-number and fraction-half values that fall halfway between labeled ticks",
+   "new_element": "Placing a value at the midpoint between two labeled ticks",
+   "cases": "Two layouts kept apart: (a) labeled ticks with no gridline between them (35 on a by-10 axis, 7 on a by-2 axis: place at the midpoint); (b) labeled ticks with unlabeled minor gridlines (name the minor gridline's value first, then plot on it). Every core value lies on a tick, a minor gridline or a midpoint; no other fractional interval positions (7 on a by-5 axis is excluded). After the whole-number cases, halves written as fractions or familiar mixed numbers (1 1/2 hours, 3/2 cups); no decimal notation yet; 4-8 rows. No calculator.",
+   "prior": [
+    {
+     "skill": "Equal-interval scales",
+     "topic": "subgoal:choose-equal-interval-scale",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Plotting on scaled axes",
+     "topic": "subgoal:different-scales-two-axes",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Locate halves between whole numbers on a number line (fractions and mixed-number halves)",
+     "topic": "primary.fractions.fractions-on-number-line",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.snaps-to-labeled-gridline"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "MA.5.GR.4.2",
+    "MA.5.DP.1.1",
+    "5.8C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "plot-decimal-halves",
+   "stage": 2,
+   "order": 10,
+   "title": "Plot values written as decimal halves (1.5 hours, $2.50)",
+   "new_element": "Reading decimal notation for a half (n.5, $n.50) as the midpoint between whole numbers on an axis",
+   "cases": "First a short check that 1.5 means one and five tenths, which is 1 1/2, and that $2.50 means 2 dollars and 50 cents, which is 2 1/2 dollars, located on a number line; then plotting tenths-halves (0.5, 1.5, 2.5) on by-1 axes and money halves on by-1-dollar axes; whole-dollar money stays the default in earlier sub-goals. Equivalent forms (1.5, 1 1/2, 3/2) all accepted. No calculator.",
+   "prior": [
+    {
+     "skill": "Placing a value at the midpoint between labeled ticks",
+     "topic": "subgoal:plot-between-gridlines",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Decimal notation for tenths and hundredths as fractions and as number-line locations, including dollars-and-cents notation",
+     "topic": "primary.numbers.decimals-place-value",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.misjudges-interval-value",
+    "mc.data-displays.snaps-to-labeled-gridline",
+    "mc.decimals.reads-decimal-as-whole-number"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "MA.5.DP.1.1",
+    "MA.5.GR.4.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "build-complete-graph",
+   "stage": 2,
+   "order": 11,
+   "title": "Build and check a complete labeled graph from a table",
+   "new_element": "Checking the finished graph row by row against the table (completeness and label check)",
+   "cases": "4-6 rows with headings that state quantity and unit; whole numbers 0-100 (fraction or decimal halves optional, once their sub-goals are mastered); tables built so that a scale by 1, 2, 5 or 10 puts every value on a tick or a midpoint; student chooses the axes, labels and scales; isolated points. No calculator.",
+   "prior": [
+    {
+     "skill": "Axis assignment and labels",
+     "topic": "subgoal:axis-assignment-labels",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Scale choice",
+     "topic": "subgoal:choose-equal-interval-scale",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Plotting on scaled axes",
+     "topic": "subgoal:different-scales-two-axes",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Placing values at midpoints between ticks",
+     "topic": "subgoal:plot-between-gridlines",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.accepts-work-because-whole-looks-right"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "5.8C",
+    "MA.5.GR.4.2",
+    "MA.5.DP.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "describe-pattern-from-graph",
+   "stage": 2,
+   "order": 12,
+   "title": "Match a constant change in the table to equal rises or falls between successive points",
+   "new_element": "Reading a constant change in the table as equal rises (or falls) between successive points",
+   "cases": "Supplied tables and already plotted points with equal x-steps; a constant increase, a constant decrease, or no change; values 0-100; a 'missing row' task only asks for a point that is already plotted (read it back into the table), with no inference between observations; core stays at constant additive change between successive outputs; multiplicative relationships between x and y are handled in additive-vs-multiplicative and the optional extension. No calculator.",
+   "prior": [
+    {
+     "skill": "Complete labeled graph",
+     "topic": "subgoal:build-complete-graph",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Successive differences within 100",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.graph-as-picture",
+    "mc.functions-concept.every-graph-goes-up"
+   ],
+   "standards": [
+    "5.OA.B.3",
+    "5.G.A.2",
+    "MA.5.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "additive-vs-multiplicative",
+   "stage": 2,
+   "order": 13,
+   "title": "Tell an additive input-output pattern from a multiplicative one in a table or graph",
+   "new_element": "Testing every pair for the same difference y - x (additive, y = x + a) or the same factor y / x (multiplicative, y = ax), and the graph signature of each (a multiplicative pattern passes through (0, 0); an additive one starts at (0, a) and rises one for one)",
+   "cases": "Input-output tables and first-quadrant graphs; outputs within 0-50; include nonconsecutive inputs (x = 1, 3, 4, 8); graphs compared for 'rises one for one' use the same scale on both axes; keep the relationship between x and y separate from rules between successive outputs (y = 2x rises by 2 each step, yet is multiplicative); mixed sets to classify; each choice justified with two pairs; write the rule as y = x + a or y = ax. No calculator.",
+   "prior": [
+    {
+     "skill": "Constant change between successive points",
+     "topic": "subgoal:describe-pattern-from-graph",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Rule to table to graph for y = ax and y = x + a",
+     "topic": "subgoal:rule-to-table-to-graph",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Quotients within the 1-10 multiplication table (y / x)",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Differences within 100 (y - x)",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Meaning of 'times as many' (multiplicative comparison)",
+     "topic": "primary.numbers.multiplicative-comparison",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.constant-output-step-means-additive-rule",
+    "mc.linear-functions.ignores-input-step",
+    "mc.reasoning-language.checks-only-some-given-cases"
+   ],
+   "standards": [
+    "5.4D",
+    "MA.5.AR.3.1",
+    "5.OA.B.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "two-rules-corresponding-terms",
+   "stage": 2,
+   "order": 14,
+   "title": "Generate two patterns from two rules and state the multiplicative relationship between corresponding terms",
+   "new_element": "Comparing corresponding terms of two generated patterns multiplicatively ('each y is 2 times the matching x')",
+   "cases": "Two given rules starting at 0 (add 3 / add 6; add 2 / add 8; add 5 / add 10), 4-6 terms each; form ordered pairs (first-pattern term, second-pattern term), graph them, and state the relationship in words and as y = ax; only factors whose facts are in the multiplication table; the multiplicative-comparison wording is taught explicitly. No calculator.",
+   "prior": [
+    {
+     "skill": "Additive versus multiplicative input-output patterns",
+     "topic": "subgoal:additive-vs-multiplicative",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multiplication facts for the factors used",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multiplicative comparison statements ('a is n times as many as b')",
+     "topic": "primary.numbers.multiplicative-comparison",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Build and check a complete graph",
+     "topic": "subgoal:build-complete-graph",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.factor-reported-as-difference",
+    "mc.mul-div.reverses-comparison-direction",
+    "mc.sequences-series.compares-successive-not-corresponding"
+   ],
+   "standards": [
+    "5.OA.B.3"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "in-between-values-make-sense",
+   "stage": 3,
+   "order": 15,
+   "title": "Decide whether in-between input values make sense in the context",
+   "new_element": "Admissible in-between inputs (counted versus measured quantity)",
+   "cases": "Counted whole objects (tickets, sealed boxes, people) versus measured quantities (time, distance, ribbon length, water); tricky cases: money (whole items versus price per pound); discussed in words with familiar halves (2 1/2), no plotting needed. No calculator.",
+   "prior": [
+    {
+     "skill": "Contextual meaning of a coordinate pair",
+     "topic": "subgoal:point-meaning-with-units",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Time and measured values vary between readings; line segments stand for in-between values",
+     "topic": "primary.data.line-graphs",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.segment-points-always-contextually-possible",
+    "mc.data-displays.values-exist-only-at-observed-inputs"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "MA.5.GR.4.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "justify-isolated-points",
+   "stage": 3,
+   "order": 16,
+   "title": "Justify separate points when only whole-number inputs are possible",
+   "new_element": "Allowed inputs as the reason to leave collinear points unconnected",
+   "cases": "Whole-item purchases and numbered pattern steps; collinear points; distinguish an exact relationship graph from a trend display. No calculator.",
+   "prior": [
+    {
+     "skill": "In-between values judgment",
+     "topic": "subgoal:in-between-values-make-sense",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Complete labeled graph",
+     "topic": "subgoal:build-complete-graph",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.segment-points-always-contextually-possible"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "MA.5.GR.4.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "scatterplot-paired-data",
+   "stage": 3,
+   "order": 17,
+   "title": "Represent discrete paired data from cases on a scatterplot",
+   "new_element": "Each case (a person or object) keeps its two numerical values together as one (x, y) point; points stay unconnected, two cases may share an x-value, and the data need not follow an exact rule",
+   "cases": "8-12 cases (students' hours of reading vs books read; whole-number values 0-20); student chooses and labels the first-quadrant axes and scales (every value on a tick or midpoint); two cases with the same x-value; a repeated identical pair marked as two cases; contrast with an exact-rule graph from the same context; no trend lines. No calculator.",
+   "prior": [
+    {
+     "skill": "Justify separate points",
+     "topic": "subgoal:justify-isolated-points",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Axis assignment and labels",
+     "topic": "subgoal:axis-assignment-labels",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Scale choice",
+     "topic": "subgoal:choose-equal-interval-scale",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.paired-values-collapsed-to-sum",
+    "mc.data-displays.connection-order-by-list-or-height",
+    "mc.data-displays.drops-same-x-cases"
+   ],
+   "standards": [
+    "5.9B"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "connecting-segment-meaning",
+   "stage": 3,
+   "order": 18,
+   "title": "Explain what joining successive points shows, and join them in input order",
+   "new_element": "A connecting segment stands for change between successive observations ordered by input",
+   "cases": "Elapsed time and changing measurements (water depth, plant height, distance at steady speed); x-values 0-10; scrambled table rows; connected segments versus one line through all points; a contrast case where a few separate measured readings are left as points because the purpose is only to compare the readings. No calculator.",
+   "prior": [
+    {
+     "skill": "In-between values judgment",
+     "topic": "subgoal:in-between-values-make-sense",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Order whole-number time values",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.connection-order-by-list-or-height",
+    "mc.data-displays.continues-final-segment-past-recorded-endpoint",
+    "mc.data-displays.connects-unconnectable-data"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "MA.5.DP.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "observed-vs-line-values",
+   "stage": 3,
+   "order": 19,
+   "title": "Tell recorded points from values read off a connecting line",
+   "new_element": "A value read off a segment between readings is an estimate under a steady-change assumption, and model-implied only when a stated rule (such as a constant rate of change of the graphed quantity) warrants it",
+   "cases": "Positive temperature or depth readings; an unspecified process versus a stated constant rate of the graphed quantity itself; answer 'how far after 2.5 hours?' from a line and say whether it was measured, estimated or implied by the stated rule. No calculator.",
+   "prior": [
+    {
+     "skill": "Meaning of connecting segments",
+     "topic": "subgoal:connecting-segment-meaning",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Values between gridlines, including decimal halves",
+     "topic": "subgoal:plot-decimal-halves",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.interpolated-as-recorded"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "MA.5.DP.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "choose-and-defend-display",
+   "stage": 3,
+   "order": 20,
+   "title": "Choose separate points or a connecting line for a stated purpose and defend the choice in writing",
+   "new_element": "Written argument linking the choice between points and a connecting line to the kind of input and the communication purpose",
+   "cases": "Mixed set with a stated purpose (compare readings, show change over time, show an exact rule, show paired cases): whole-item purchases, measurements over time, paired-case data (scatterplot), and dated counts (books read Monday-Friday, births per year), where separate points and a trend line are compared and the student explains that segments show the change from one period to the next, not observations between periods; justify your own graph and critique another student's graph (points for steady motion, a line through a scatterplot, a line through whole-ticket purchases); more than one justified choice accepted. An unordered-category table may appear as a review case, answered with the bar reasoning from primary.data.choose-graph-type; it is not a new element here. No calculator.",
+   "prior": [
+    {
+     "skill": "Justify isolated points",
+     "topic": "subgoal:justify-isolated-points",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Recorded versus line values",
+     "topic": "subgoal:observed-vs-line-values",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Scatterplot of paired cases",
+     "topic": "subgoal:scatterplot-paired-data",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Choose bars, line or circle graph by data type and purpose (bars for unordered categories)",
+     "topic": "primary.data.choose-graph-type",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.interpolated-as-recorded",
+    "mc.data-displays.one-correct-display",
+    "mc.shapes.accepts-work-because-whole-looks-right"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "MA.5.DP.1.1",
+    "5.9B"
+   ],
+   "scope": "core"
+  }
+ ]
+}

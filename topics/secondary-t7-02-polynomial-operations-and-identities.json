@@ -1,0 +1,686 @@
+{
+ "id": "secondary-t7-02-polynomial-operations-and-identities",
+ "title": "Polynomial operations and identities",
+ "strand": "Algebra & Modeling",
+ "grade": "HS",
+ "grade_note": "HS Algebra 2",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Explain that a polynomial identity is an equation that is true for every real value of its variables, and classify equations as true for every value, for some values or for no values. Collect two-variable terms, derive (a+b)^2, (a-b)^2 and (a+b)(a-b) for arbitrary a and b by expansion, model (a+b)^2 with an area diagram for positive lengths, and explain where each term of each identity comes from (at least 4 of 5 classification items and 3 of 3 derivations correct)."
+  },
+  {
+   "stage": 2,
+   "text": "Multiply three or more polynomial factors, and factors of degree above 2 or with more than three terms, and write the product in standard form. In mixed sets, choose the matching special product ((a+b)^2, (a-b)^2, (a+b)(a-b)) and apply it in one step. Use the special products forward and in reverse (factoring) when a or b is a monomial or a multi-term expression such as 3x, x^2 or x+1, and reject near-matches (at least 9 of 10 per mixed set; provisional, to calibrate in pilot)."
+  },
+  {
+   "stage": 3,
+   "text": "Prove a polynomial identity by rewriting each side separately to the same standard form and stating the for-all conclusion. Disprove a false identity with one counterexample. Find, name and correct the first invalid step in a worked expansion or proof, and accept a fully correct one. Explain why sums, differences and products of polynomials of any degree and in several variables are polynomials while quotients need not be. Use an identity to explain a numerical relationship (for example 51 x 49 = 50^2 - 1)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSA-APR.C.4",
+   "HSA-SSE.A.2",
+   "HSA-APR.A.1"
+  ],
+  "teks": [
+   "2A.7B",
+   "2A.7E",
+   "A.10F",
+   "2A.1G"
+  ],
+  "best": [
+   "MA.912.AR.1.3",
+   "MA.912.AR.1.7",
+   "MA.912.AR.1.1",
+   "MA.K12.MTR.4.1",
+   "MA.K12.MTR.5.1"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "two-variable-terms",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-05-factoring-polynomials",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "reverse-special-products",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "identity-meaning",
+   "stage": 1,
+   "order": 1,
+   "title": "Classify equations as true for every value (identities), for some values, or for no values",
+   "new_element": "Universal quantification: an identity is an equation that holds for every value of its variables, unlike equations that hold for only some values or for none",
+   "cases": "Classify equations: 2(x+5) = 2x+10 (identity: true for every value), x^2 = 4x (true only for x = 0 and x = 4), x+3 = x+4 (true for no value), (x+1)^2 = x^2+2x+1 (identity). Start with linear examples, linking to the one-solution / infinitely-many / no-solution classification of linear equations (8.EE.C.7.a), then quadratic ones. A polynomial identity is an equation that is true for every real assignment to its variables. Explain 'every real value', including negatives, zero and fractions. No calculator.",
+   "prior": [
+    {
+     "skill": "Equivalent expressions name the same number for every substitution (6.EE.A.4)",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Equivalent forms produced by expanding and factoring linear expressions",
+     "topic": "secondary-t5-18-expressions-expand-and-factor",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Evaluate an expression at a given value with order of operations",
+     "topic": "primary.numbers.order-of-operations",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.examples-as-proof",
+    "mc.trig-functions.identity-vs-conditional-equation"
+   ],
+   "standards": [
+    "HSA-APR.C.4",
+    "2A.1G"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "two-variable-terms",
+   "stage": 1,
+   "order": 2,
+   "title": "Multiply and collect two-variable monomial terms (ab = ba, 3x times 2y = 6xy, x^2y versus xy^2)",
+   "new_element": "Like terms in two variables: terms are like only when each variable has the same exponent, with ab and ba the same term",
+   "cases": "Short entry probe first; students who completed the optional multivariable sub-goals of secondary-t6-04 and pass go straight on. Cases: ab + ba = 2ab; 3x times 2y = 6xy; (3x)(-2y) = -6xy; (2xy)^2 = 4x^2y^2; x^2y versus xy^2 (unlike); 5ab - 2ba + a^2 (collect to 3ab + a^2). Signed integer coefficients only. This sub-goal exists because the core identity work (a and b, x and y) needs two-variable terms while secondary-t6-04 treats them as an optional extension, which core content may not require (P12). No calculator.",
+   "prior": [
+    {
+     "skill": "Multiply two monomials with product of powers (secondary-t6-04 multiply-monomials, A-APR.1)",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Classify like and unlike one-variable terms (secondary-t6-04 like-terms-powers)",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Signed-number multiplication (7.NS.A.2)",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.expressions.equal-total-degree-means-like-terms",
+    "mc.expressions.treats-xy-and-yx-as-unlike"
+   ],
+   "standards": [
+    "HSA-APR.A.1",
+    "2A.7B",
+    "MA.912.AR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "square-of-sum-structure",
+   "stage": 1,
+   "order": 3,
+   "title": "Derive the general identity (a+b)^2 = a^2 + 2ab + b^2 by expansion and with an area diagram",
+   "new_element": "The cross term 2ab as two equal partial products in the square of a sum of arbitrary a and b",
+   "cases": "Open with a short entry probe on the (x+a)^2 expansions taught in secondary-t6-04 (square-of-binomial). Numerical first: (20+3)^2 = 23^2, using the area of a square split into 4 parts. Then letters a and b, collecting ab + ba = 2ab. Show the cross term as two congruent ab rectangles. Contrast with a^2 + b^2. The area picture covers positive lengths only; the algebraic expansion proves the identity for all real values. No calculator.",
+   "prior": [
+    {
+     "skill": "Identity as a for-all claim",
+     "topic": "subgoal:identity-meaning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Two-variable like terms (ab = ba)",
+     "topic": "subgoal:two-variable-terms",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply two binomials and collect like terms, with exponent rules inside products (A-APR.1; secondary-t6-04 binomial-times-binomial)",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Square of a binomial with a numerical second term, e.g. (x+3)^2 (secondary-t6-04 square-of-binomial)",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Products of one-digit numbers from memory (3.OA.C.7)",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.function-distributes-over-sum"
+   ],
+   "standards": [
+    "HSA-APR.C.4",
+    "HSA-SSE.A.2",
+    "HSA-APR.A.1",
+    "2A.7B",
+    "MA.912.AR.1.3",
+    "MA.K12.MTR.5.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "square-of-difference-structure",
+   "stage": 1,
+   "order": 4,
+   "title": "Derive (a-b)^2 = a^2 - 2ab + b^2 algebraically and contrast it with a^2 - b^2",
+   "new_element": "Sign pattern of the square of a difference (-2ab, +b^2)",
+   "cases": "Derive by expansion (algebraic only, valid for all real a and b). Include (b-a)^2 = (a-b)^2. Contrast with -(a-b)^2 and with a^2 - b^2. Explain why the last term is +b^2. No area model is required here: one would need a > b > 0 and an extra construction. No calculator.",
+   "prior": [
+    {
+     "skill": "Square-of-sum structure",
+     "topic": "subgoal:square-of-sum-structure",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Signed-number multiplication (7.NS.A.2)",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.minus-sign-spreads",
+    "mc.functions-concept.function-distributes-over-sum"
+   ],
+   "standards": [
+    "HSA-APR.C.4",
+    "HSA-SSE.A.2",
+    "2A.7B",
+    "MA.912.AR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sum-times-difference-structure",
+   "stage": 1,
+   "order": 5,
+   "title": "Derive (a+b)(a-b) = a^2 - b^2 algebraically and explain why the cross terms cancel",
+   "new_element": "Cancellation of the opposite cross terms (+ab and -ab) in conjugate binomials",
+   "cases": "Derive by expansion (algebraic only), reviewing the (x+a)(x-a) expansions from secondary-t6-04 (sum-times-difference) in general a, b form. Use the reversed factor order (a-b)(a+b). Use numerical instances such as 21 x 19 = 20^2 - 1. Contrast with (a-b)^2. An optional area rearrangement (cut-and-move, a > b > 0) may illustrate it but is not required. No calculator.",
+   "prior": [
+    {
+     "skill": "Square-of-sum structure",
+     "topic": "subgoal:square-of-sum-structure",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Additive inverses and signed products (7.NS.A.1-2)",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply two binomials and collect like terms; sum times difference with numerical terms (secondary-t6-04 binomial-times-binomial, sum-times-difference)",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.conjugate-product-as-square",
+    "mc.quadratic-polynomial.conjugate-product-cross-term-retained"
+   ],
+   "standards": [
+    "HSA-APR.C.4",
+    "HSA-SSE.A.2",
+    "2A.7B",
+    "MA.912.AR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "extended-multiplication",
+   "stage": 2,
+   "order": 6,
+   "title": "Multiply three or more polynomial factors, and factors of degree above 2 or with more than three terms",
+   "new_element": "Sequential multiplication: forming an intermediate product and multiplying it by the next factor, with every partial product organized when a factor has more than three terms",
+   "cases": "One review item of binomial x trinomial (owned by secondary-t6-04 multi-term-products). Then (x+1)^3 as (x+1)(x+1)(x+1); (x+1)(x-2)(x+3); (2x-1)^3; (x-1)(x^2+x+1) = x^3 - 1 (cancelling terms); (x^3 - 2x + 1)(x^2 + x - 1) in a grid with placeholders for missing powers; two-variable (x+y)(x^2 - xy + y^2). Signed integer coefficients. Result in standard form (descending degree). Show explicitly that FOIL does not apply. Products of degree up to 5. No calculator.",
+   "prior": [
+    {
+     "skill": "Multiply binomial x trinomial and trinomial x trinomial, organizing all partial products (A-APR.1; secondary-t6-04 multi-term-products)",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Two-variable like terms",
+     "topic": "subgoal:two-variable-terms",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Signed-number arithmetic",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.properties.partial-distribution",
+    "mc.quadratic-polynomial.foil-as-general-rule"
+   ],
+   "standards": [
+    "HSA-APR.A.1",
+    "2A.7B",
+    "MA.912.AR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "special-products-direct",
+   "stage": 2,
+   "order": 7,
+   "title": "Choose the matching special product in a mixed set and expand in one step",
+   "new_element": "Selecting which of the three templates (if any) fits a product before applying it in one step",
+   "cases": "Mixed sets: (x+b)^2, (ax+b)^2, (ax-b)^2, (b-ax)^2, (ax+b)(ax-b) with small integer coefficients; two-variable terms such as (3x-2y)^2 and (x^2+3)^2; then familiar fractions such as (2x + 1/2)^2. Each set also includes products that match no template, e.g. (x+3)(x-4), which need full distribution. The student names the pattern (or 'none') before expanding. Equivalent forms are accepted unless the item asks for standard form. No calculator.",
+   "prior": [
+    {
+     "skill": "Square-of-sum structure",
+     "topic": "subgoal:square-of-sum-structure",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Square-of-difference structure",
+     "topic": "subgoal:square-of-difference-structure",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Sum-times-difference structure",
+     "topic": "subgoal:sum-times-difference-structure",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Monomial products and squares, e.g. (3x)^2 = 9x^2 (8.EE.A.1 inside A-APR.1)",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Two-variable like terms",
+     "topic": "subgoal:two-variable-terms",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "One-digit products from memory",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.powers-only-one-product-factor",
+    "mc.quadratic-polynomial.middle-term-2a-plus-b",
+    "mc.quadratic-polynomial.special-product-template-forced",
+    "mc.functions-concept.function-distributes-over-sum"
+   ],
+   "standards": [
+    "HSA-SSE.A.2",
+    "HSA-APR.A.1",
+    "2A.7B",
+    "MA.912.AR.1.3",
+    "MA.K12.MTR.5.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "composite-inputs",
+   "stage": 2,
+   "order": 8,
+   "title": "Apply a special product (forward) when a or b is a multi-term expression (chunking)",
+   "new_element": "Treating a compound expression as the single input a or b of an identity",
+   "cases": "Forward expansions only. Start with ((x+1)+3)((x+1)-3), writing a = x+1 and b = 3 explicitly before expanding. Then (x+y+2)^2 as ((x+y)+2)^2, (x+y-3)(x+y+3), (2x+(y-1))^2 and (x^2+5)(x^2-5). Introduce one kind of compound input at a time. A brief recognition task may ask students to write x^4 and y^4 as squares of x^2 and y^2; factoring is the next sub-goal. No calculator.",
+   "prior": [
+    {
+     "skill": "Direct use of the three special products",
+     "topic": "subgoal:special-products-direct",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Parentheses group a single quantity (6.EE.A.2b)",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Power of a monomial, e.g. (x^2)^2 = x^4",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply and collect like terms of polynomials (to expand a^2 when a is a binomial)",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.chunk-not-a-unit",
+    "mc.quadratic-polynomial.squares-compound-chunk-termwise"
+   ],
+   "standards": [
+    "HSA-SSE.A.2",
+    "HSA-APR.A.1",
+    "2A.7B",
+    "MA.912.AR.1.1",
+    "MA.K12.MTR.5.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "reverse-special-products",
+   "stage": 2,
+   "order": 9,
+   "title": "Factor with special products when a or b is a multi-term expression (reverse chunking), and reject near-matches",
+   "new_element": "Reading a sum as a special product whose a or b is a compound expression (sum-to-product direction with chunked inputs)",
+   "cases": "Entry check on the monomial-input cases owned by secondary-t6-05 (x^2 - 49, 9x^2 - 25y^2, x^2 + 10x + 25, 4x^2 - 12x + 9), with recognition of squares of 1-10 and monomial squares such as 25y^2 = (5y)^2; targeted review where needed. Then a scaffolded reverse-chunking example: (x+1)^2 - 9 = ((x+1)-3)((x+1)+3) = (x-2)(x+4), writing a = x+1 and b = 3 first. Then independent items: (x+y)^2 - 16; x^2 - (y-2)^2; (2x-1)^2 - x^2; (x+3)^2 + 2(x+3) + 1 = ((x+3)+1)^2 = (x+4)^2; x^4 - y^4 with a = x^2, b = y^2, then x^2 - y^2 again. Near-matches to reject: (x+1)^2 + 9, x^2 + 10x + 16, 4x^2 - 6x + 9, (x+1)^2 - 8. Numerical coefficients stay among the squares of 1-10 and monomial squares (275-Q5). General trinomial factoring (secondary-t6-05) and general factoring of degree-3 and degree-4 polynomials (secondary-t7-03) are out of scope. No calculator.",
+   "prior": [
+    {
+     "skill": "Special products with composite inputs",
+     "topic": "subgoal:composite-inputs",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Recognise squares of 1-10 as products of equal factors, e.g. 49 = 7 x 7 (reverse of a known fact)",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Recognise a monomial square, e.g. 9x^2 = (3x)^2, x^4 = (x^2)^2 (exponent rules inside A-APR.1)",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Factoring rewrites a sum as an equivalent product (6.EE.A.3)",
+     "topic": "secondary-t5-18-expressions-expand-and-factor",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Factor a difference of squares and a perfect-square trinomial with monomial inputs (secondary-t6-05 difference-of-squares, perfect-square-trinomial); non-blocking, reviewed at the entry check",
+     "topic": "secondary-t6-05-factoring-polynomials",
+     "level": "accurate",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.perfect-square-unchecked",
+    "mc.quadratic-polynomial.sum-of-squares-factored",
+    "mc.quadratic-polynomial.chunk-partially-substituted"
+   ],
+   "standards": [
+    "HSA-SSE.A.2",
+    "A.10F",
+    "2A.7E",
+    "MA.912.AR.1.7",
+    "MA.912.AR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "closure",
+   "stage": 3,
+   "order": 10,
+   "title": "Extend the closure argument to polynomials of any degree and in several variables",
+   "new_element": "A general closure argument for polynomials of any degree and in several variables: products of terms with nonnegative integer exponents again have nonnegative integer exponents, and the degree of a product is the sum of the degrees",
+   "cases": "Review the one-variable closure argument and the integer analogy owned by secondary-t6-04 (closure). Then argue in general: terms with real coefficients and nonnegative integer exponents; exponents add under multiplication, so a product of polynomials is a polynomial whose degree is deg p + deg q (predict the degree of (x^3 - 2x + 1)(x^2 + x - 1) before expanding); sums and differences of polynomials in x and y. Polynomials form a system analogous to the integers (closed under +, - and x). Counterexample for division: 1/x or (x^2+1)/x. Cancellation to a constant or to zero still gives a polynomial.",
+   "prior": [
+    {
+     "skill": "Multiplication of three or more factors and of larger factors",
+     "topic": "subgoal:extended-multiplication",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Closure of one-variable polynomials under +, - and x, with the integer analogy (secondary-t6-04 closure)",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Definition of a polynomial and of its degree",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Integers are closed under +, - and x but not under division",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.quotient-always-polynomial",
+    "mc.quadratic-polynomial.degree-of-product-multiplied",
+    "mc.quadratic-polynomial.closure-means-same-degree"
+   ],
+   "standards": [
+    "HSA-APR.A.1",
+    "2A.1G",
+    "MA.912.AR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "prove-by-expansion",
+   "stage": 3,
+   "order": 11,
+   "title": "Prove an identity with a justified chain of equalities, starting by rewriting each side separately to the same standard form",
+   "new_element": "Proof format: a noncircular chain of equivalent expressions ending in a for-all conclusion",
+   "cases": "One side expands to the other: (x+1)^3 = x^3 + 3x^2 + 3x + 1. Both sides need rewriting: (x+1)^2 - (x-1)^2 = 4x; (a+b)^2 - (a-b)^2 = 4ab; (x^2+y^2)^2 = (x^2-y^2)^2 + (2xy)^2. The introductory method is to rewrite each side separately to the same standard form, then state 'for every real x' (or every real x and y). The real logical error is to assume the identity, derive a true statement from it (such as 0 = 0), and stop: the converse has not been shown. A chain of equivalences, each reversible and justified for all real values, is also a valid proof; it is discussed as an alternative once the separate-sides method is secure. Proof logic is taught here, not gated on a logic topic (P23). No calculator.",
+   "prior": [
+    {
+     "skill": "Identity as a for-all claim",
+     "topic": "subgoal:identity-meaning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Multiplication of three or more factors",
+     "topic": "subgoal:extended-multiplication",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Direct special products",
+     "topic": "subgoal:special-products-direct",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract polynomials, distributing the minus over every term",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.works-both-sides-to-true-statement",
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "HSA-APR.C.4",
+    "2A.1G"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "counterexample-refute",
+   "stage": 3,
+   "order": 12,
+   "title": "Disprove a proposed identity in one or two variables with one well-chosen counterexample",
+   "new_element": "The logical force of a single counterexample against a for-all claim, including choosing a pair of values that separates two-variable forms",
+   "cases": "Review the one-variable substitution check from secondary-t6-04 (counterexample-test), e.g. (x+3)^2 = x^2 + 9, which holds at x = 0. Then for-all claims that hold at special values: (2x)^2 = 2x^2 (holds at x = 0); (a+b)^2 = a^2 + b^2 (holds whenever a = 0 or b = 0, so both values must be nonzero); (a+b)^3 = a^3 + b^3; (a-b)^2 = a^2 - b^2 (holds when b = 0 or a = b). Use integers first, then negatives and fractions. State the asymmetry: one counterexample disproves a for-all claim, but examples never prove one. Logic taught in-topic (P23). No calculator.",
+   "prior": [
+    {
+     "skill": "Identity as a for-all claim",
+     "topic": "subgoal:identity-meaning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Use substitution to seek a counterexample to a one-variable rewrite (secondary-t6-04 counterexample-test)",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Evaluate expressions with signs, powers and parentheses",
+     "topic": "primary.numbers.order-of-operations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signed and rational-number arithmetic",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.expressions.chooses-non-separating-test-value",
+    "mc.reasoning-language.examples-as-proof",
+    "mc.reasoning-language.counterexample-as-exception"
+   ],
+   "standards": [
+    "HSA-APR.C.4",
+    "2A.1G"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "error-locate-repair",
+   "stage": 3,
+   "order": 13,
+   "title": "Audit a multi-line expansion or identity proof: locate the first invalid step, name the rule or logic broken, and correct it",
+   "new_element": "Step-by-step auditing of another person's identity argument, checking both each algebraic step and the proof's overall logic",
+   "cases": "Builds on the 2-4 line rewrite audits of secondary-t6-04 (locate-invalid-step, explain-and-repair) and extends them to three- to five-line expansions and identity proofs. Algebraic errors: a missing middle term, a minus sign not distributed over a subtraction, exponents multiplied instead of added, unlike two-variable terms combined, the wrong template ((a-b)^2 treated as a^2 - b^2), or only part of a chunk squared. Logical errors: a 'proof' that assumes the identity and ends at 0 = 0, or one that checks two values and concludes. Each assessment set shows every line of every argument and includes at least one fully correct argument that must be accepted. Correct results appear only in the answer key.",
+   "prior": [
+    {
+     "skill": "Direct special products",
+     "topic": "subgoal:special-products-direct",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Counterexample logic",
+     "topic": "subgoal:counterexample-refute",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Proof as a chain of equivalent expressions",
+     "topic": "subgoal:prove-by-expansion",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Locate and repair the first invalid step in a short polynomial rewrite (secondary-t6-04 locate-invalid-step, explain-and-repair)",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Polynomial arithmetic rules (like terms, product of powers, subtraction)",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.circular-reasoning",
+    "mc.fraction-ops.recomputes-without-locating-invalid-renaming",
+    "mc.reasoning-language.judges-work-by-final-answer"
+   ],
+   "standards": [
+    "HSA-APR.C.4",
+    "HSA-APR.A.1",
+    "2A.1G",
+    "MA.K12.MTR.4.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "numerical-relationships",
+   "stage": 3,
+   "order": 14,
+   "title": "Use a proved identity to explain a numerical relationship",
+   "new_element": "Reading the letters of an identity as arbitrary integers to state a numerical generalisation",
+   "cases": "(n+1)(n-1) = n^2 - 1 explains 51 x 49 = 50^2 - 1; (n+1)^2 - n^2 = 2n + 1 (consecutive squares differ by an odd number); 99^2 = (100-1)^2 and 103 x 97 = 100^2 - 9 for mental math (no calculator). Optional case: (x^2+y^2)^2 = (x^2-y^2)^2 + (2xy)^2 generates Pythagorean triples (the A-APR.4 example), for students who already know the Pythagorean theorem; not required and not gated.",
+   "prior": [
+    {
+     "skill": "Proof by expansion",
+     "topic": "subgoal:prove-by-expansion",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Sum-times-difference and square-of-sum structures",
+     "topic": "subgoal:sum-times-difference-structure",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Represent integers algebraically: n, n+1, 2n+1",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Products of one-digit numbers from memory",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.all-limited-to-checked-examples"
+   ],
+   "standards": [
+    "HSA-APR.C.4",
+    "2A.1G"
+   ],
+   "scope": "core"
+  }
+ ]
+}

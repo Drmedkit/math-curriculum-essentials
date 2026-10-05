@@ -1,0 +1,1093 @@
+{
+ "id": "secondary.ellipse-and-hyperbola-locus-standard-form-features-and-deriv",
+ "title": "(+) Ellipse and hyperbola: locus, standard form, features and derivation",
+ "strand": "Geometry",
+ "grade": "HS",
+ "grade_note": "Precalculus (grades 11-12). CCSSM (+) standard HSG-GPE.A.3; required by TEKS Precalculus P.3F-P.3I and B.E.S.T. MA.912.GR.7.1 and 7.6-7.9. AP Precalculus Unit 4 includes conics, but that unit is not assessed on the AP exam.",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "State the constant-sum (ellipse) and constant-absolute-difference (hyperbola) locus definitions and use distance calculations to decide whether a given point lies on the curve, accepting points on both hyperbola branches, with at least 4 of 5 decisions correct. Describe how a plane cutting a double-napped cone, positioned relative to the axis and a generator, produces a circle, ellipse, parabola or hyperbola, and which planes through the vertex give the degenerate cases."
+  },
+  {
+   "stage": 2,
+   "text": "For ellipses and hyperbolas whose axes are parallel to the coordinate axes (no xy term): read and translate their features (center, vertices, co-vertices, foci, asymptotes, directrices) and compute the eccentricity, and graph them in either orientation. Rewrite general form in standard form, first multiplying by -1 when both squared coefficients are negative. Provisionally classify any conic equation from its coefficients and confirm the class by checking for degenerate or empty cases. Write the standard-form equation from given features (vertices and foci, vertices and an asymptote)."
+  },
+  {
+   "stage": 3,
+   "text": "Derive the ellipse and hyperbola equations from their locus definitions in both directions. Justify c^2 = a^2 - b^2 for the ellipse from the constant-sum definition, and show in the hyperbola derivation why b^2 = c^2 - a^2 is the natural definition of b. Explain whether given data determine a unique ellipse or hyperbola. Model a context (semi-elliptical arch, whispering gallery, orbit with the Sun at a focus, cooling tower) with an equation, its restrictions, domain and range, eccentricity, and US customary units."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSG-GPE.A.3",
+   "HSG-GMD.B.4"
+  ],
+  "teks": [
+   "P.3F",
+   "P.3G",
+   "P.3H",
+   "P.3I"
+  ],
+  "best": [
+   "MA.912.GR.7.1",
+   "MA.912.GR.7.6",
+   "MA.912.GR.7.7",
+   "MA.912.GR.7.8",
+   "MA.912.GR.7.9",
+   "MA.912.GR.4.1"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t8-11-conic-sections",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "ellipse-locus",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-11-conic-sections",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "translate-ellipse-hyperbola",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t8-11-conic-sections",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "derive-ellipse",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-09-linear-functions-and-slope",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "hyperbola-asymptotes",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t7-07-radical-equations-and-functions",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "derive-ellipse",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-12-solving-quadratic-equations",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "ellipse-general-to-standard",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t7-21-function-notation-and-analysis-advanced",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "conic-domain-range-plus",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-23-cross-sections-and-composite-area-volume",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "double-napped-cone",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "ellipse-locus",
+   "stage": 1,
+   "order": 1,
+   "title": "(+) Decide point membership on an ellipse as a constant sum of focal distances",
+   "new_element": "The constant sum of distances to two foci",
+   "cases": "Foci on the x-axis, then on the y-axis. Test vertices and co-vertices, and points with unequal focal distances. String-and-pins model. Contrast a sum greater than the focal distance (ellipse) with a sum equal to it (a segment).",
+   "prior": [
+    {
+     "skill": "Circle-locus membership test with numerical distances (part A sub-goal circle-locus)",
+     "topic": "secondary-t8-11-conic-sections",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Add non-negative lengths, including radicals approximated or kept exact",
+     "topic": "secondary-t6-03-radicals-and-rational-exponents",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.ellipse-points-equidistant-from-foci",
+    "mc.advanced-algebra.foci-on-the-curve"
+   ],
+   "standards": [
+    "HSG-GPE.A.3",
+    "P.3G",
+    "MA.912.GR.7.6"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "hyperbola-locus",
+   "stage": 1,
+   "order": 2,
+   "title": "(+) Decide point membership on a hyperbola as a constant absolute difference of focal distances",
+   "new_element": "The absolute-difference condition, which gives two branches",
+   "cases": "Points on both branches, where the signed difference has opposite signs. 0 < 2a < 2c. Contrast with the ellipse's sum. Mention the boundary case where the difference equals the focal distance (rays).",
+   "prior": [
+    {
+     "skill": "subgoal ellipse-locus",
+     "topic": "subgoal:ellipse-locus",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Absolute value of a difference",
+     "topic": "secondary-t5-07-negative-numbers-and-the-number-line",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.hyperbola-as-two-parabolas",
+    "mc.advanced-algebra.hyperbola-signed-focal-difference"
+   ],
+   "standards": [
+    "HSG-GPE.A.3",
+    "P.3G",
+    "MA.912.GR.7.8"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "double-napped-cone",
+   "stage": 1,
+   "order": 3,
+   "title": "(+) Describe a double-napped cone: vertex, axis, generators and two nappes",
+   "new_element": "The double-napped cone as the surface swept by a line (generator) turning about an axis through a fixed vertex, with two nappes meeting at the vertex",
+   "cases": "Physical or dynamic model (two cones tip to tip; a line spun about an axis). Name the vertex, axis, generator lines and the upper and lower nappes, and the angle between a generator and the axis. Contrast a single solid cone with a base with the unbounded double surface. Short entry check on plane cross-sections of solids; taught inline where it fails, so the sub-goal does not depend on a cross-sections ancestor.",
+   "prior": [
+    {
+     "skill": "A cross-section is the figure where a plane cuts a solid; its shape depends on the plane's orientation (transfer only)",
+     "topic": "secondary-t5-23-cross-sections-and-composite-area-volume",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.cone-without-two-nappes"
+   ],
+   "standards": [
+    "MA.912.GR.7.1",
+    "P.3F",
+    "MA.912.GR.4.1",
+    "HSG-GMD.B.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "cone-slices",
+   "stage": 1,
+   "order": 4,
+   "title": "(+) Describe the slicing plane that produces each conic from a double-napped cone",
+   "new_element": "The plane's position relative to the axis and a generator determines which conic is cut",
+   "cases": "Given a conic, describe the plane: perpendicular to the axis gives a circle; tilted but less steep than a generator, cutting one nappe, gives an ellipse; parallel to a generator gives a parabola; steeper than a generator, cutting both nappes, gives a hyperbola. Planes through the vertex give the degenerate cases (a point, a single line along a generator, two crossing lines). Required sub-goal (no longer an optional view).",
+   "prior": [
+    {
+     "skill": "subgoal double-napped-cone",
+     "topic": "subgoal:double-napped-cone",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoals ellipse-locus and hyperbola-locus (names and shapes, including two branches)",
+     "topic": "subgoal:hyperbola-locus",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Circle and parabola as loci (part A sub-goals circle-locus and parabola-locus)",
+     "topic": "secondary-t8-11-conic-sections",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.hyperbola-slice-one-nappe",
+    "mc.advanced-algebra.conic-slice-angle"
+   ],
+   "standards": [
+    "MA.912.GR.7.1",
+    "P.3F"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "ellipse-semiaxes",
+   "stage": 2,
+   "order": 5,
+   "title": "(+) Read semiaxes, vertices and co-vertices of an origin-centered horizontal ellipse",
+   "new_element": "Denominators as squared semiaxis lengths",
+   "cases": "x^2/a^2 + y^2/b^2 = 1 with a > b > 0. Perfect-square and non-square denominators. Distinguish semiaxis length from full axis length.",
+   "prior": [
+    {
+     "skill": "subgoal ellipse-locus",
+     "topic": "subgoal:ellipse-locus",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Positive square roots, kept exact as simple radicals",
+     "topic": "secondary-t6-03-radicals-and-rational-exponents",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.circles.ellipse-full-axis-denominators",
+    "mc.circles.radius-or-semiaxis-as-full-width"
+   ],
+   "standards": [
+    "HSG-GPE.A.3",
+    "P.3H",
+    "MA.912.GR.7.7"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "ellipse-foci",
+   "stage": 2,
+   "order": 6,
+   "title": "(+) Locate the ellipse foci with c^2 = a^2 - b^2",
+   "new_element": "The ellipse focal relation c^2 = a^2 - b^2",
+   "cases": "Integer c (3-4-5, 5-12-13), then irrational c. The student checks that c < a. The relation is used here as given; it is justified in justify-ellipse-focal-relation.",
+   "prior": [
+    {
+     "skill": "subgoal ellipse-semiaxes",
+     "topic": "subgoal:ellipse-semiaxes",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Simplify square roots",
+     "topic": "secondary-t6-03-radicals-and-rational-exponents",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.conic-focal-relation-swapped"
+   ],
+   "standards": [
+    "HSG-GPE.A.3",
+    "P.3H",
+    "MA.912.GR.7.6",
+    "MA.912.GR.7.7"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "hyperbola-vertices",
+   "stage": 2,
+   "order": 7,
+   "title": "(+) Read the vertices and transverse axis of an origin-centered hyperbola from the positive term",
+   "new_element": "The sign of the squared term (not the size of its denominator) decides the transverse axis",
+   "cases": "x^2/a^2 - y^2/b^2 = 1 and y^2/a^2 - x^2/b^2 = 1, including a < b, so the size of a denominator cannot decide the axis.",
+   "prior": [
+    {
+     "skill": "subgoal hyperbola-locus",
+     "topic": "subgoal:hyperbola-locus",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal ellipse-semiaxes",
+     "topic": "subgoal:ellipse-semiaxes",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.hyperbola-larger-denominator-transverse"
+   ],
+   "standards": [
+    "HSG-GPE.A.3",
+    "P.3I",
+    "MA.912.GR.7.9"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "hyperbola-foci",
+   "stage": 2,
+   "order": 8,
+   "title": "(+) Locate the hyperbola foci with c^2 = a^2 + b^2 (interleaved with ellipse items)",
+   "new_element": "The hyperbola focal relation c^2 = a^2 + b^2",
+   "cases": "Integer and radical c. Mixed ellipse and hyperbola sets, so the two c-rules have to be told apart. The relation is used here as given; it is established in derive-hyperbola.",
+   "prior": [
+    {
+     "skill": "subgoal hyperbola-vertices",
+     "topic": "subgoal:hyperbola-vertices",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal ellipse-foci",
+     "topic": "subgoal:ellipse-foci",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.conic-focal-relation-swapped"
+   ],
+   "standards": [
+    "HSG-GPE.A.3",
+    "P.3I",
+    "MA.912.GR.7.8",
+    "MA.912.GR.7.9"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "hyperbola-asymptotes",
+   "stage": 2,
+   "order": 9,
+   "title": "(+) Write the asymptotes of an origin-centered hyperbola from the fundamental rectangle",
+   "new_element": "Asymptote lines through the center with slopes +/- (rise over run of the fundamental rectangle)",
+   "cases": "Horizontal transverse axis y = +/-(b/a)x; rational slopes first; a = b (rectangular hyperbola). Asymptotes are guide lines, not part of the curve.",
+   "prior": [
+    {
+     "skill": "subgoal hyperbola-vertices",
+     "topic": "subgoal:hyperbola-vertices",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Write a line from a point and a slope (new link)",
+     "topic": "secondary-t6-09-linear-functions-and-slope",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.hyperbola-guide-lines-as-curve",
+    "mc.advanced-algebra.conic-assumes-horizontal-axis"
+   ],
+   "standards": [
+    "HSG-GPE.A.3",
+    "P.3I",
+    "MA.912.GR.7.9"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "translate-ellipse-hyperbola",
+   "stage": 2,
+   "order": 10,
+   "title": "(+) Shift every feature of an ellipse or hyperbola centered at (h, k): vertices, co-vertices, foci, asymptotes",
+   "new_element": "Applying the (h, k) translation to the two-focus features and to the asymptote lines",
+   "cases": "Replace x, y by x - h, y - k in the origin-centered forms. Integer h, k within -10 to 10, then halves. Asymptotes written as y - k = +/-m(x - h). Translation of all features is taught here in-topic (305-Q2).",
+   "prior": [
+    {
+     "skill": "subgoal hyperbola-asymptotes (and the earlier ellipse and hyperbola feature sub-goals)",
+     "topic": "subgoal:hyperbola-asymptotes",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Whole-feature translation of a parabola (part A sub-goal parabola-translate)",
+     "topic": "secondary-t8-11-conic-sections",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.landmarks-not-tracked"
+   ],
+   "standards": [
+    "HSG-GPE.A.3",
+    "P.3H",
+    "P.3I",
+    "MA.912.GR.7.7",
+    "MA.912.GR.7.9"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "orientation-ellipse-hyperbola",
+   "stage": 2,
+   "order": 11,
+   "title": "(+) Handle vertical ellipses and hyperbolas",
+   "new_element": "Exchanging the coordinate roles in the ellipse and hyperbola forms",
+   "cases": "Ellipse with the larger denominator under y^2; hyperbola with a positive y^2 term (asymptotes y = +/-(a/b)x). Origin-centered first, then translated. Axis exchange only, with no xy term.",
+   "prior": [
+    {
+     "skill": "subgoal translate-ellipse-hyperbola",
+     "topic": "subgoal:translate-ellipse-hyperbola",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Coordinate-role exchange for parabolas (part A sub-goal parabola-orientation)",
+     "topic": "secondary-t8-11-conic-sections",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.conic-assumes-horizontal-axis"
+   ],
+   "standards": [
+    "HSG-GPE.A.3",
+    "P.3H",
+    "P.3I",
+    "MA.912.GR.7.7",
+    "MA.912.GR.7.9"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "ellipse-graph",
+   "stage": 2,
+   "order": 12,
+   "title": "(+) Graph an ellipse in either orientation from its center, vertices, co-vertices and foci",
+   "new_element": "Sketching an ellipse through its four extreme points (vertices and co-vertices), with the foci marked on the major axis inside the curve",
+   "cases": "Origin then translated; horizontal and vertical major axes; label the major and minor axes with lengths 2a and 2b; non-square denominators plotted from decimal approximations (calculator allowed for plotting only). Intercepts as an optional extra point check.",
+   "prior": [
+    {
+     "skill": "subgoal orientation-ellipse-hyperbola",
+     "topic": "subgoal:orientation-ellipse-hyperbola",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal ellipse-foci",
+     "topic": "subgoal:ellipse-foci",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.foci-on-the-curve",
+    "mc.advanced-algebra.ellipse-foci-on-minor-axis",
+    "mc.circles.diameter-for-radius"
+   ],
+   "standards": [
+    "MA.912.GR.7.7",
+    "P.3H"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "hyperbola-graph",
+   "stage": 2,
+   "order": 13,
+   "title": "(+) Graph a hyperbola in either orientation from its vertices, fundamental rectangle and asymptotes, labeling the transverse and conjugate axes",
+   "new_element": "The conjugate axis (length 2b) as the second side of the fundamental rectangle, used with the asymptotes to sketch both branches",
+   "cases": "Origin then translated; both orientations. Draw the 2a-by-2b rectangle centered at (h, k), extend its diagonals as the asymptotes, draw both branches through the vertices approaching the asymptotes; label the transverse axis (2a) and conjugate axis (2b); mark the foci beyond the vertices.",
+   "prior": [
+    {
+     "skill": "subgoal orientation-ellipse-hyperbola",
+     "topic": "subgoal:orientation-ellipse-hyperbola",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal hyperbola-asymptotes",
+     "topic": "subgoal:hyperbola-asymptotes",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.hyperbola-branches-may-cross-asymptotes",
+    "mc.advanced-algebra.hyperbola-guide-lines-as-curve"
+   ],
+   "standards": [
+    "MA.912.GR.7.9",
+    "P.3I"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "eccentricity",
+   "stage": 2,
+   "order": 14,
+   "title": "(+) Compute and compare eccentricity: e = c/a for ellipses and hyperbolas, e = 0 for a circle, e = 1 for a parabola",
+   "new_element": "Eccentricity as the ratio c/a that measures how far a conic departs from a circle",
+   "cases": "Ellipses: 0 < e < 1; compare x^2/25 + y^2/24 = 1 (e = 0.2, nearly circular) with x^2/25 + y^2/9 = 1 (e = 0.8, flatter). Hyperbolas: e > 1, larger e gives wider-opening branches. Circle: c = 0, so e = 0. Parabola: e = 1 (equal distances to focus and directrix, from part A). Orbit data as a reading context (Earth's orbit, e about 0.017); exact and decimal values both accepted.",
+   "prior": [
+    {
+     "skill": "subgoal ellipse-foci",
+     "topic": "subgoal:ellipse-foci",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal hyperbola-foci",
+     "topic": "subgoal:hyperbola-foci",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Focus-directrix definition of the parabola (part A sub-goal parabola-locus)",
+     "topic": "secondary-t8-11-conic-sections",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.eccentricity-measures-size",
+    "mc.advanced-algebra.ellipse-eccentricity-wrong-ratio"
+   ],
+   "standards": [
+    "MA.912.GR.7.5",
+    "MA.912.GR.7.7",
+    "MA.912.GR.7.9"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "hyperbola-directrices",
+   "stage": 2,
+   "order": 15,
+   "title": "(+) Find the directrices of a hyperbola: x = h +/- a^2/c or y = k +/- a^2/c",
+   "new_element": "The hyperbola's two directrices, perpendicular to the transverse axis at distance a^2/c = a/e from the center",
+   "cases": "Horizontal then vertical transverse axis, origin then translated center. Check that a^2/c < a, so each directrix lies between the center and a vertex and does not meet the curve. Do not confuse directrices with asymptotes. Optional check with one point: distance to a focus divided by distance to the matching directrix equals e.",
+   "prior": [
+    {
+     "skill": "subgoal eccentricity",
+     "topic": "subgoal:eccentricity",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal hyperbola-graph",
+     "topic": "subgoal:hyperbola-graph",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.hyperbola-asymptotes-as-directrices",
+    "mc.advanced-algebra.hyperbola-directrix-confusions"
+   ],
+   "standards": [
+    "MA.912.GR.7.9"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "ellipse-general-to-standard",
+   "stage": 2,
+   "order": 16,
+   "title": "(+) Rewrite Ax^2 + Cy^2 + Dx + Ey + F = 0 with A and C of the same sign and A not equal to C in ellipse standard form",
+   "new_element": "Compensating by coefficient times square after factoring out a leading coefficient, then normalizing to 1",
+   "cases": "Normalize signs first: if both A and C are negative, multiply the whole equation by -1 so both squared coefficients are positive (for example -4x^2 - 9y^2 = -36 becomes 4x^2 + 9y^2 = 36, an ellipse). Then factor each coefficient out of its partial expression, complete the square, compensate with coefficient times square, check that the resulting constant is positive, and divide to make the right side 1. Non-degenerate results first; zero or negative constants go to degeneracy-two-square. No calculator.",
+   "prior": [
+    {
+     "skill": "Two-variable completing the square for circles (part A sub-goal circle-general-to-standard)",
+     "topic": "secondary-t8-11-conic-sections",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Complete the square with a leading coefficient other than 1 (narrowed L2)",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal orientation-ellipse-hyperbola",
+     "topic": "subgoal:orientation-ellipse-hyperbola",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.negative-conic-rhs-implies-empty",
+    "mc.advanced-algebra.conic-reads-before-normalizing",
+    "mc.quadratic-polynomial.cs-compensation-without-a"
+   ],
+   "standards": [
+    "HSG-GPE.A.3",
+    "P.3H",
+    "MA.912.GR.7.7"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "hyperbola-general-to-standard",
+   "stage": 2,
+   "order": 17,
+   "title": "(+) Rewrite a general equation with opposite-sign squared coefficients in hyperbola standard form",
+   "new_element": "Completing the square under a negative factor and its sign-correct compensation",
+   "cases": "Negative weight factored out (-9(y^2 + 2y) compensates with -9); check that the constant is nonzero before dividing; multiply the whole equation by -1 when needed so the right side is +1; both orientations; decide orientation only after the right side is +1. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal ellipse-general-to-standard",
+     "topic": "subgoal:ellipse-general-to-standard",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Distribute signed factors and expand binomial squares",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.hyperbola-orientation-before-unit-rhs",
+    "mc.quadratic-polynomial.cs-negative-compensation-made-positive"
+   ],
+   "standards": [
+    "HSG-GPE.A.3",
+    "P.3I",
+    "MA.912.GR.7.9"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "classify-by-coefficients",
+   "stage": 2,
+   "order": 18,
+   "title": "(+) Provisionally classify Ax^2 + Cy^2 + Dx + Ey + F = 0 (no xy term) from its coefficients",
+   "new_element": "Provisional classification by the squared-term coefficients plus the linear-term condition for parabola-type equations",
+   "cases": "Require (A, C) not equal to (0, 0). A = C, nonzero: circle-type. AC > 0, A not equal to C (both positive or both negative): ellipse-type. AC < 0 (including A = -C): hyperbola-type. Exactly one of A, C zero: parabola-type only if the other variable's linear coefficient is nonzero (A not 0, C = 0 needs E not 0; A = 0, C not 0 needs D not 0); otherwise single-square degeneracy (part A). Every label is provisional until the completed-square constant is checked.",
+   "prior": [
+    {
+     "skill": "subgoals ellipse-general-to-standard and hyperbola-general-to-standard",
+     "topic": "subgoal:hyperbola-general-to-standard",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Circle and parabola rewrites and single-square degeneracy (part A sub-goals circle-general-to-standard, parabola-general-to-p-form, single-square-degeneracy)",
+     "topic": "secondary-t8-11-conic-sections",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.one-square-means-parabola",
+    "mc.advanced-algebra.conic-type-from-lower-degree-terms",
+    "mc.circles.unequal-squared-coefficients-circle"
+   ],
+   "standards": [
+    "HSG-GPE.A.3",
+    "MA.912.GR.7.7",
+    "MA.912.GR.7.9"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "degeneracy-two-square",
+   "stage": 2,
+   "order": 19,
+   "title": "(+) Check whether an ellipse- or hyperbola-type equation is a non-degenerate real conic",
+   "new_element": "Degenerate and empty outcomes when both squared terms are present",
+   "cases": "Normalize first: if both squared coefficients are negative, multiply the whole equation by -1. Only after both squared coefficients are positive, complete the square and test the constant before dividing: positive (ellipse), zero (a single point), negative (empty set). Hyperbola-type: constant zero gives two crossing lines (difference of squares); a nonzero constant of either sign gives a hyperbola whose orientation the sign decides. Include at least one negative-coefficient example. Rotated conics are excluded.",
+   "prior": [
+    {
+     "skill": "subgoal classify-by-coefficients",
+     "topic": "subgoal:classify-by-coefficients",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Point and empty outcomes of circle-type equations (part A sub-goal circle-degeneracy)",
+     "topic": "secondary-t8-11-conic-sections",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Factor a difference of squares",
+     "topic": "secondary-t6-05-factoring-polynomials",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.conic-assumes-nondegenerate",
+    "mc.advanced-algebra.negative-conic-rhs-implies-empty"
+   ],
+   "standards": [
+    "HSG-GPE.A.3",
+    "MA.912.GR.7.7",
+    "MA.912.GR.7.9"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "write-ellipse-from-features",
+   "stage": 2,
+   "order": 20,
+   "title": "(+) Write an ellipse equation from its center (or opposite vertices), a vertex and a focus",
+   "new_element": "Recovering b^2 from focal data with b^2 = a^2 - c^2",
+   "cases": "Center given, then center recovered as the midpoint of opposite vertices or of the foci; both orientations; translated. a from the vertex, c from the focus, then b^2 = a^2 - c^2.",
+   "prior": [
+    {
+     "skill": "subgoal orientation-ellipse-hyperbola",
+     "topic": "subgoal:orientation-ellipse-hyperbola",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal ellipse-foci",
+     "topic": "subgoal:ellipse-foci",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Midpoint by averaging coordinates (part A sub-goal write-circle-from-features)",
+     "topic": "secondary-t8-11-conic-sections",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.circles.ellipse-feature-length-used-directly-as-denominator"
+   ],
+   "standards": [
+    "HSG-GPE.A.3",
+    "P.3H",
+    "MA.912.GR.7.6"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "write-hyperbola-from-foci",
+   "stage": 2,
+   "order": 21,
+   "title": "(+) Write a hyperbola equation from its vertices and foci",
+   "new_element": "Recovering b^2 from hyperbola focal data with b^2 = c^2 - a^2",
+   "cases": "Center as the midpoint of the vertices; both orientations; translated. a from a vertex, c from a focus, then b^2 = c^2 - a^2. Interleave with ellipse items so the two b-recoveries are told apart.",
+   "prior": [
+    {
+     "skill": "subgoal write-ellipse-from-features",
+     "topic": "subgoal:write-ellipse-from-features",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal hyperbola-foci",
+     "topic": "subgoal:hyperbola-foci",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.hyperbola-minus-sign-placement",
+    "mc.advanced-algebra.conic-focal-relation-swapped"
+   ],
+   "standards": [
+    "HSG-GPE.A.3",
+    "P.3I",
+    "MA.912.GR.7.8"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "write-hyperbola-from-asymptote",
+   "stage": 2,
+   "order": 22,
+   "title": "(+) Write a hyperbola equation from its vertices and an asymptote",
+   "new_element": "Recovering b from an asymptote slope, with the slope ratio depending on orientation",
+   "cases": "Horizontal transverse axis: slope b/a gives b = a times the slope magnitude; vertical: slope a/b gives b = a divided by the slope magnitude. Translated centers. Mixed reconstruction sets (all conics, all data types) only after the separate methods are secure.",
+   "prior": [
+    {
+     "skill": "subgoal write-hyperbola-from-foci",
+     "topic": "subgoal:write-hyperbola-from-foci",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal hyperbola-asymptotes",
+     "topic": "subgoal:hyperbola-asymptotes",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.conic-assumes-horizontal-axis"
+   ],
+   "standards": [
+    "HSG-GPE.A.3",
+    "P.3I",
+    "MA.912.GR.7.8"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "justify-ellipse-focal-relation",
+   "stage": 3,
+   "order": 23,
+   "title": "(+) Justify c^2 = a^2 - b^2 for an ellipse from the constant-sum definition",
+   "new_element": "Geometric justification of the ellipse focal relation from the locus definition",
+   "cases": "A co-vertex lies on the perpendicular bisector of the foci, so its two focal distances are equal; the constant sum 2a makes each equal to a; the right triangle center-focus-co-vertex has legs c and b and hypotenuse a. Numerical case first (sum 10, foci (+/-3, 0)), then symbolic.",
+   "prior": [
+    {
+     "skill": "Pythagorean theorem in right triangles",
+     "topic": "secondary-t5-38-pythagorean-theorem",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal ellipse-locus",
+     "topic": "subgoal:ellipse-locus",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal ellipse-foci",
+     "topic": "subgoal:ellipse-foci",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.ellipse-covertex-distance",
+    "mc.reasoning-language.memorized-unconnected"
+   ],
+   "standards": [
+    "HSG-GPE.A.3",
+    "P.3G",
+    "MA.912.GR.7.6"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "derive-ellipse",
+   "stage": 3,
+   "order": 24,
+   "title": "(+) Derive x^2/a^2 + y^2/b^2 = 1 from a constant focal-distance sum, in both directions",
+   "new_element": "Eliminating two radicals by repeated isolate-and-square, then recovering the original condition",
+   "cases": "A numerical case first (foci (+/-3, 0), sum 10), then symbolic (foci (+/-c, 0), sum 2a, a > c > 0). Introduce b^2 = a^2 - c^2 (matching justify-ellipse-focal-relation). Reverse direction: for a solution of the equation, show the focal distances simplify to a + (c/a)x and a - (c/a)x, both non-negative because |x| is at most a, so their sum is 2a. No calculator.",
+   "prior": [
+    {
+     "skill": "Solve radical equations by isolating and squaring (new link)",
+     "topic": "secondary-t7-07-radical-equations-and-functions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Circle derivation with both directions (part A sub-goal derive-circle)",
+     "topic": "secondary-t8-11-conic-sections",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal justify-ellipse-focal-relation",
+     "topic": "subgoal:justify-ellipse-focal-relation",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.expressions.multiplies-sums-part-by-part",
+    "mc.linear-equations.any-same-operation-preserves"
+   ],
+   "standards": [
+    "HSG-GPE.A.3",
+    "P.3G",
+    "MA.912.GR.7.6"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "derive-hyperbola",
+   "stage": 3,
+   "order": 25,
+   "title": "(+) Derive the hyperbola equation from a constant absolute focal-distance difference, in both directions, and establish b^2 = c^2 - a^2",
+   "new_element": "Handling the +/- (absolute value) in the derivation so that both branches are represented",
+   "cases": "Foci (+/-c, 0), |d1 - d2| = 2a, 0 < a < c. Show how +/-2a covers both branches; because c > a, define b^2 = c^2 - a^2 to reach the standard form, and only then read c as the half-diagonal of the fundamental rectangle with half-sides a and b (a consequence, not a proof). Reverse direction: for a solution, the focal distances are |(c/a)x + a| and |(c/a)x - a|; since |x| is at least a, their difference is +/-2a. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal derive-ellipse",
+     "topic": "subgoal:derive-ellipse",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal hyperbola-locus",
+     "topic": "subgoal:hyperbola-locus",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal hyperbola-asymptotes (fundamental rectangle)",
+     "topic": "subgoal:hyperbola-asymptotes",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.hyperbola-signed-focal-difference",
+    "mc.geometric-proof.step-without-reason",
+    "mc.geometric-proof.circular-reasoning"
+   ],
+   "standards": [
+    "HSG-GPE.A.3",
+    "P.3G",
+    "MA.912.GR.7.8"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "data-sufficiency-plus",
+   "stage": 3,
+   "order": 26,
+   "title": "(+) Judge whether given data determine a unique ellipse or hyperbola, and justify the form chosen",
+   "new_element": "Sufficiency of focal and axis constraints for fixing an ellipse or hyperbola equation",
+   "cases": "Two foci alone; two foci plus the constant sum or difference; center alone; vertices alone; vertices plus a focus; vertices plus an asymptote; center and eccentricity alone.",
+   "prior": [
+    {
+     "skill": "subgoal write-hyperbola-from-asymptote",
+     "topic": "subgoal:write-hyperbola-from-asymptote",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal derive-hyperbola (role of each parameter)",
+     "topic": "subgoal:derive-hyperbola",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Data sufficiency for circles and parabolas (part A sub-goal data-sufficiency-core)",
+     "topic": "secondary-t8-11-conic-sections",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.conic-partial-data-unique"
+   ],
+   "standards": [
+    "HSG-GPE.A.3",
+    "MA.912.GR.7.6",
+    "MA.912.GR.7.8"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "conic-domain-range-plus",
+   "stage": 3,
+   "order": 27,
+   "title": "(+) State the domain and range of an ellipse or hyperbola in inequality, set-builder and interval notation",
+   "new_element": "Domain and range of a closed conic (bounded intervals) versus a two-branch conic (a union of two rays)",
+   "cases": "Ellipse with horizontal major axis: domain [h - a, h + a], range [k - b, k + b]; vertical: roles swapped. Horizontal hyperbola: domain x <= h - a or x >= h + a, that is (-infinity, h - a] U [h + a, infinity), range all real numbers; vertical: roles swapped. Each in inequality, set-builder and interval notation; interpret restrictions in context.",
+   "prior": [
+    {
+     "skill": "Write sets of real numbers in interval notation",
+     "topic": "secondary-t7-21-function-notation-and-analysis-advanced",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal ellipse-graph",
+     "topic": "subgoal:ellipse-graph",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal hyperbola-graph",
+     "topic": "subgoal:hyperbola-graph",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Domain and range of a parabola in three notations (part A sub-goal parabola-domain-range)",
+     "topic": "secondary-t8-11-conic-sections",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.hyperbola-domain-between-vertices",
+    "mc.advanced-algebra.ellipse-extent-uses-minor-semiaxis"
+   ],
+   "standards": [
+    "MA.912.GR.7.7",
+    "MA.912.GR.7.9"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "apply-context-plus",
+   "stage": 3,
+   "order": 28,
+   "title": "(+) Model a context with an ellipse or hyperbola: place the coordinates, write the equation with restrictions, use the foci, axes or eccentricity",
+   "new_element": "Using the two-focus geometry and semiaxes of an ellipse or hyperbola to answer a context question",
+   "cases": "Semi-elliptical arch or bridge (ft); whispering gallery such as Statuary Hall in the US Capitol (foci); orbit with the Sun at a focus (miles, eccentricity interpreted); hyperbolic cooling-tower outline. Distinguish the physical portion from the whole curve and state it as a domain/range restriction. Items marked calculator when answers need decimal approximations.",
+   "prior": [
+    {
+     "skill": "subgoal write-ellipse-from-features",
+     "topic": "subgoal:write-ellipse-from-features",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal data-sufficiency-plus",
+     "topic": "subgoal:data-sufficiency-plus",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal eccentricity",
+     "topic": "subgoal:eccentricity",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal conic-domain-range-plus",
+     "topic": "subgoal:conic-domain-range-plus",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Coordinate placement and restrictions in context (part A sub-goal apply-context-core)",
+     "topic": "secondary-t8-11-conic-sections",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.reflector-source-not-at-focus",
+    "mc.circles.diameter-for-radius"
+   ],
+   "standards": [
+    "HSG-GPE.A.3",
+    "HSG-MG.A.1",
+    "P.3H",
+    "P.3I",
+    "MA.912.GR.7.6",
+    "MA.912.GR.7.7",
+    "MA.912.GR.7.8",
+    "MA.912.GR.7.9"
+   ],
+   "scope": "state"
+  }
+ ]
+}

@@ -1,0 +1,664 @@
+{
+ "id": "primary.fractions.fraction-percentage-simple",
+ "title": "Convert fractions and percents: simple cases",
+ "strand": "Fractions",
+ "grade": "6",
+ "grade_note": "6",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Use a model of one specified whole (a 10x10 grid, a strip, or a dollar as 100 cents; a double number line is optional) to show that n% means n/100 of that whole, including 0%, 1% and 100% = 1, and find the percent for a whole cut into 2, 4, 5, 10 or 20 equal parts by re-partitioning it into hundredths (at least 4 of 5 re-partitioned models explained correctly, naming the unchanged whole; provisional criterion)."
+  },
+  {
+   "stage": 2,
+   "text": "Convert in both directions between percents and the benchmark fraction-percent pairs 0, 1, 1/100, 1/20, 1/2, 1/4, 3/4, proper fifths and proper tenths, using an equivalent fraction with denominator 100 (scaling up, or dividing numerator and denominator by a common factor 5, 10, 20, 25 or 50), and give a benchmark fraction when the item asks for one. Provisional criterion, to calibrate in pilot: at least 18 of 20 mixed items correct, about 5 seconds each, without drawing or a calculator; efficient derivation is acceptable."
+  },
+  {
+   "stage": 3,
+   "text": "Use one model of an unchanged whole to justify that a benchmark fraction and its percent name the same amount, find and fix the first false equal sign in a conversion chain, compare and order values written in mixed fraction and percent notation, and describe a part of a collection (such as 15 of 20) as both a fraction and a percent, explaining why equal percents of different wholes can be different amounts (at least 4 of 5 contexts solved and justified; provisional criterion)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "6.RP.A.3.c",
+   "4.NF.A.1",
+   "4.NF.C.5"
+  ],
+  "teks": [
+   "6.4E",
+   "6.4F",
+   "6.4G",
+   "6.5C",
+   "6.2D",
+   "4.3C"
+  ],
+  "best": [
+   "MA.6.NSO.3.5",
+   "MA.6.NSO.1.1",
+   "MA.4.FR.1.3"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.fractions.fraction-as-part-of-whole",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "percent-means-per-hundred",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.ratios.percentage-concept-introduction",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "percent-means-per-hundred",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.fractions.equivalent-fractions",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "whole-not-100-parts",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.fractions.equivalent-fractions",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "fraction-to-percent-by-scaling",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.multiplication-facts-1-10",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "derived-products-for-benchmarks",
+   "kind": "required",
+   "role": "component",
+   "level": "automatic"
+  },
+  {
+   "topic": "primary.numbers.division-facts",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "derived-products-for-benchmarks",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.fractions.fraction-as-part-of-set",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "apply-part-of-collection",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.decimals-place-value",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "percent-means-per-hundred",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "percent-means-per-hundred",
+   "stage": 1,
+   "order": 1,
+   "title": "Read n% as n/100 of one whole on a 10x10 grid",
+   "new_element": "The percent sign means 'per hundred': n% = n/100 of the specified whole",
+   "cases": "One pre-partitioned 10x10 grid = one whole. Single-digit percents (1%, 3%, 5%), multiples of 10 (40%), 25%, 50%, 75%, arbitrary values (37%). Grid to percent to fraction and back. Money anchor: a dollar = 100 cents, 1 cent = 1% of a dollar, a dime = 10%, a quarter = 25%. No decimal notation.",
+   "prior": [
+    {
+     "skill": "Name a fractional part of an equal-partitioned whole and write it as a/b (here with 100 parts)",
+     "topic": "primary.fractions.fraction-as-part-of-whole",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "An agreed-upon whole is 100 percent",
+     "topic": "primary.ratios.percentage-concept-introduction",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.single-digit-percent-as-tenths",
+    "mc.percent.percent-as-fixed-amount"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "6.4E",
+    "6.4F",
+    "6.4G",
+    "MA.6.NSO.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "hundred-percent-is-whole",
+   "stage": 1,
+   "order": 2,
+   "title": "100% is the whole and the number 1; 0% is none",
+   "new_element": "100% = 100/100 = 1: the percent for the whole is the number 1, whatever the size of the whole",
+   "cases": "A brief consolidation of the first sub-goal. Wholes of different sizes, each pre-partitioned into 100 equal cells (a 10x10 grid, a long and a short 100-cell strip, a dollar as 100 cents). Contrast 1% (one cell) with 100% (the whole); 0% is nothing shaded. Write 100% = 100/100 = 1. No halves or other partitions yet; 50% = 1/2 comes in the next sub-goal. A double number line (0 to 1 against 0% to 100%) may be shown as an optional display but is not assessed.",
+   "prior": [
+    {
+     "skill": "subgoal:percent-means-per-hundred",
+     "topic": "subgoal:percent-means-per-hundred",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "A whole as a fraction equal to 1 (n/n = 1)",
+     "topic": "primary.fractions.fraction-as-part-of-whole",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.whole-one-confused-with-1-percent",
+    "mc.fractions-concept.fraction-must-be-less-than-one",
+    "mc.percent.full-whole-percent-increases-with-size"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "6.4E",
+    "6.4F",
+    "MA.6.NSO.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "whole-not-100-parts",
+   "stage": 1,
+   "order": 3,
+   "title": "A whole cut into fewer than 100 parts still has percents",
+   "new_element": "Re-partitioning a non-100 fraction model into hundredths of the same whole",
+   "cases": "Start with halves: one half of a strip re-partitioned into 100 cells is 50 cells, so 1/2 = 50/100 = 50%. Then strips (strip diagrams) or grids cut into 4, 5, 10 or 20 equal parts with some shaded, each part subdivided into hundredths (a fourth into 25 cells, a fifth into 20, a tenth into 10). Tenths to hundredths (3/10 = 30/100) as in 4.NF.C.5. Only after 1/2 = 50/100 is established, identify 50% on a 20-part whole (10 of 20). Values strictly between 0 and 1. No eighths.",
+   "prior": [
+    {
+     "skill": "subgoal:hundred-percent-is-whole",
+     "topic": "subgoal:hundred-percent-is-whole",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Equivalent fractions name the same share of an unchanged whole (visual model)",
+     "topic": "primary.fractions.equivalent-fractions",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.requires-exactly-one-hundred-actual-parts",
+    "mc.percent.percent-as-fixed-amount"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "4.NF.C.5",
+    "6.4E",
+    "6.4F",
+    "6.5C",
+    "MA.6.NSO.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "derived-products-for-benchmarks",
+   "stage": 2,
+   "order": 4,
+   "title": "Derived products and quotients with 5, 10, 20, 25 and 50 within 100",
+   "new_element": "Deriving products and quotients involving 20, 25 and 50 (and the quotients by 5 and 10 that the conversions use) from basic facts and tens",
+   "cases": "Entry probe on the single-digit multiplication and division facts the conversions use (P04 annotation). Then build the multiples of 25 in this sub-goal with support: 25, 50, 75, 100 as 1, 2, 3, 4 quarters of a dollar (counting on with coins allowed at first, then derived: 3 x 25 = 50 + 25). Products the conversions use: n x 10 (n up to 10), n x 20 (n up to 5), n x 25 (n up to 4), n x 50 (n up to 2), 20 x 5. Inverse quotients: 100 / 4, 100 / 5, 100 / 10, 100 / 20, 100 / 25, 100 / 50, 75 / 25, 50 / 25, 40 / 20, 60 / 20, 80 / 20, 30 / 10, 5 / 5. Efficient decomposition is allowed (3 x 20 = 3 x 2 tens = 6 tens; 3 quarters = 75 cents). Not general multi-digit multiplication or division. No calculator.",
+   "prior": [
+    {
+     "skill": "Single-digit multiplication facts from memory",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Division facts and inverse relationships within 100",
+     "topic": "primary.numbers.division-facts",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Tens and ones within 100; count by 10s",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.fractions-concept.quarters-fifths-confused",
+    "mc.mul-div.counts-instead-of-using-facts"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "3.OA.C.7",
+    "3.NBT.A.3",
+    "6.4F",
+    "MA.6.NSO.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "scale-factor-to-100",
+   "stage": 2,
+   "order": 5,
+   "title": "Find the factor that turns a benchmark denominator into 100",
+   "new_element": "Factor pairs of 100 used as the scale factor for a denominator",
+   "cases": "Denominators 2, 4, 5, 10, 20, 25, 50 and 100 (x50, x25, x20, x10, x5, x4, x2, x1). The 'divides 100' test is applied to the fraction in lowest terms: contrast the unit fractions 1/3 and 1/8, which have no whole-number factor (flagged as 'not a simple case', not solved), with 2/8, which reduces to 1/4. Taught in-topic; no factors-and-primes gate.",
+   "prior": [
+    {
+     "skill": "subgoal:derived-products-for-benchmarks",
+     "topic": "subgoal:derived-products-for-benchmarks",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.additive-keep-difference",
+    "mc.fractions-concept.guesses-scale-factor"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "6.4F",
+    "MA.6.NSO.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "fraction-to-percent-by-scaling",
+   "stage": 2,
+   "order": 6,
+   "title": "Unit fraction to percent: scale to denominator 100, then read the percent",
+   "new_element": "Symbolic fraction-to-percent conversion via an equivalent fraction over 100",
+   "cases": "Start with fractions already over 100, then the unit fractions 1/2, 1/4, 1/5, 1/10, 1/20 and 1/100, plus 0. Show the factor on both numerator and denominator. Non-unit fractions come in the next sub-goal. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:percent-means-per-hundred",
+     "topic": "subgoal:percent-means-per-hundred",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal:scale-factor-to-100",
+     "topic": "subgoal:scale-factor-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Generate equivalent fractions by multiplying numerator and denominator by the same number",
+     "topic": "primary.fractions.equivalent-fractions",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.scale-only-one-term",
+    "mc.percent.fraction-digits-as-percent-numeral"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "4.NF.A.1",
+    "6.4G",
+    "6.5C",
+    "4.3C",
+    "MA.6.NSO.3.5",
+    "MA.4.FR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "non-unit-fraction-to-percent",
+   "stage": 2,
+   "order": 7,
+   "title": "Non-unit fractions to percent: scale a numerator greater than 1",
+   "new_element": "Scaling a numerator greater than 1 by the same factor (equivalently, numerator x the unit-fraction percent)",
+   "cases": "Tenths 2/10 to 9/10, fifths 2/5 to 4/5, 3/4, and the wholes 4/4, 5/5 and 10/10 = 100%. Main method: the same scaling (3/4 = 75/100). Optional strategy, as another reading of the same operation: numerator x the unit-fraction percent (3 x 25% = 75%; 3 quarters = 75 cents). Optional transfer, not assessed: 3/20 = 15%.",
+   "prior": [
+    {
+     "skill": "subgoal:fraction-to-percent-by-scaling",
+     "topic": "subgoal:fraction-to-percent-by-scaling",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:derived-products-for-benchmarks",
+     "topic": "subgoal:derived-products-for-benchmarks",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Single-digit multiplication facts from memory",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.scale-only-one-term",
+    "mc.percent.fraction-digits-as-percent-numeral"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "4.NF.A.1",
+    "6.4F",
+    "6.4G",
+    "4.3C",
+    "MA.6.NSO.3.5",
+    "MA.4.FR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "divide-by-common-factor",
+   "stage": 2,
+   "order": 8,
+   "title": "Divide numerator and denominator of p/100 by the same common factor",
+   "new_element": "The dividing direction of equivalence: dividing numerator and denominator by the same common factor groups the hundredths into fewer, larger parts of the same whole",
+   "cases": "Local bridge (resolution 55-Q2). Only fractions over 100 and only the common factors 5, 10, 20, 25 and 50 (plus 100 for 100/100 = 1): 5/100 = 1/20 (divide both by 5, using 5 / 5 and 100 / 5), 10/100 and 30/100 (by 10), 20/100, 40/100, 60/100, 80/100 (by 20), 25/100 and 75/100 (by 25), 50/100 (by 50). On a 10x10 grid, show the grouping (5 cells per group gives 20 groups, so 5/100 = 1/20). Present it as undoing the scaling of the previous sub-goals. If equivalent-fractions stage 2 already teaches the dividing direction, this sub-goal runs as a short review with an entry probe.",
+   "prior": [
+    {
+     "skill": "subgoal:fraction-to-percent-by-scaling",
+     "topic": "subgoal:fraction-to-percent-by-scaling",
+     "level": "fluent",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal:derived-products-for-benchmarks",
+     "topic": "subgoal:derived-products-for-benchmarks",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Equivalent fractions name the same share of an unchanged whole; generate equivalent fractions by multiplying numerator and denominator by the same number",
+     "topic": "primary.fractions.equivalent-fractions",
+     "level": "fluent",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.scale-only-one-term",
+    "mc.ratio-rate.additive-keep-difference"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "4.NF.A.1",
+    "4.3C",
+    "MA.4.FR.1.3",
+    "MA.6.NSO.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "percent-to-simplest-fraction",
+   "stage": 2,
+   "order": 9,
+   "title": "Percent to fraction: write p/100, then a benchmark fraction",
+   "new_element": "Reverse conversion: from p% write p/100, then choose the common factor that reaches a benchmark fraction",
+   "cases": "Benchmark items (assessed): 1% = 1/100, 5% = 1/20 (common factor 5), 10% to 90% (common factor 10 or 20) giving tenths and fifths, 25%, 50%, 75% (common factor 25 or 50), 100% = 1. Percent-meaning practice (not part of the benchmark score): arbitrary p/100 such as 7% and 37%, written as p/100 only. Answer key: p/100 and every other equivalent fraction is correct; only items that explicitly ask for 'simplest form' or 'a fraction with the smallest denominator' require the benchmark fraction.",
+   "prior": [
+    {
+     "skill": "subgoal:percent-means-per-hundred",
+     "topic": "subgoal:percent-means-per-hundred",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal:scale-factor-to-100",
+     "topic": "subgoal:scale-factor-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:derived-products-for-benchmarks",
+     "topic": "subgoal:derived-products-for-benchmarks",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:divide-by-common-factor",
+     "topic": "subgoal:divide-by-common-factor",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.scale-only-one-term",
+    "mc.fractions-concept.rejects-correct-unfinished-form",
+    "mc.percent.reads-p-percent-as-one-pth"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "4.NF.A.1",
+    "6.4F",
+    "6.4G",
+    "MA.6.NSO.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "mixed-direction-benchmarks",
+   "stage": 2,
+   "order": 10,
+   "title": "Mixed set: pick the direction and give the benchmark pair",
+   "new_element": "Choosing the conversion direction and recalling the pair in a mixed set",
+   "cases": "The full core set interleaved in both directions, including 0, 1, 1%, 5% and 100%, and the 1/5 vs 1/4 (20% vs 25%) contrast. No 3/20 or other optional cases. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:non-unit-fraction-to-percent",
+     "topic": "subgoal:non-unit-fraction-to-percent",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:percent-to-simplest-fraction",
+     "topic": "subgoal:percent-to-simplest-fraction",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.fractions-concept.quarters-fifths-confused",
+    "mc.percent.same-conversion-direction-for-all-items"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "6.4F",
+    "6.4G",
+    "MA.6.NSO.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "justify-shared-model",
+   "stage": 3,
+   "order": 11,
+   "title": "Justify that a fraction and its percent name the same amount",
+   "new_element": "An explanation across two notations on one shared, unchanged whole",
+   "cases": "1/4 vs 25% on a 10x10 grid against a 4-part strip of the same whole; 3/5 vs 60%; a non-example 1/4 vs 4%. Connect the drawing to the chain 3/4 = 75/100 = 75%. Grids, strip diagrams, or a dollar as the whole.",
+   "prior": [
+    {
+     "skill": "subgoal:whole-not-100-parts",
+     "topic": "subgoal:whole-not-100-parts",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal:non-unit-fraction-to-percent",
+     "topic": "subgoal:non-unit-fraction-to-percent",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Explain fraction equivalence with a visual model; read '=' as 'same value' in a chain of fractions",
+     "topic": "primary.fractions.equivalent-fractions",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.fractions-concept.procedure-as-reason-for-equivalence",
+    "mc.percent.compares-digits-across-forms"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "4.NF.A.1",
+    "6.5C",
+    "6.4E",
+    "MA.6.NSO.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "diagnose-false-chain",
+   "stage": 3,
+   "order": 12,
+   "title": "Find and repair an error in a fraction-percent chain",
+   "new_element": "Evaluating someone else's conversion argument step by step",
+   "cases": "Only the denominator changed (3/4 = 3/100 = 3%), only the numerator changed, only one part divided (40% = 4/100), percent sign misread, 1/5 = 5%. Stay within the core benchmark set.",
+   "prior": [
+    {
+     "skill": "subgoal:mixed-direction-benchmarks",
+     "topic": "subgoal:mixed-direction-benchmarks",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:justify-shared-model",
+     "topic": "subgoal:justify-shared-model",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.accepts-answer-that-looks-right"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "4.NF.A.1",
+    "6.5C",
+    "MA.6.NSO.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "compare-mixed-notation",
+   "stage": 3,
+   "order": 13,
+   "title": "Compare and order values given as fractions and percents",
+   "new_element": "Converting to one common notation in order to compare",
+   "cases": "Fraction vs percent pairs; sets of 3 or 4 values (3/5, 55%, 1/2, 65%); pairs that are equal in different notation (3/4 and 75%). All values between 0 and 1 inclusive, from the core set or whole-number percents.",
+   "prior": [
+    {
+     "skill": "subgoal:mixed-direction-benchmarks",
+     "topic": "subgoal:mixed-direction-benchmarks",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Compare and order whole numbers within 100",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.compares-digits-across-forms"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "6.2D",
+    "MA.6.NSO.1.1",
+    "MA.6.NSO.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "apply-part-of-collection",
+   "stage": 3,
+   "order": 14,
+   "title": "Describe a part of a collection as a fraction and a percent",
+   "new_element": "Using the conversion on contextual part-and-total data where the total is not 100",
+   "cases": "Totals of 4, 5, 10, 20, 25, 50 or 100 objects where part/total equals a core benchmark (15 of 20 students, 4 of 5 votes, 3 of 4 quarters in a dollar). Ask for the share, not an unknown part or whole; percent of a quantity belongs to primary.ratios.calculate-benchmark-percents.",
+   "prior": [
+    {
+     "skill": "Write the selected objects of a collection as a fraction of the total",
+     "topic": "primary.fractions.fraction-as-part-of-set",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:mixed-direction-benchmarks",
+     "topic": "subgoal:mixed-direction-benchmarks",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:justify-shared-model",
+     "topic": "subgoal:justify-shared-model",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.confuses-whole-with-other-part",
+    "mc.percent.percent-as-fixed-amount"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "6.4G",
+    "6.5C",
+    "MA.6.NSO.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "same-share-different-amount",
+   "stage": 3,
+   "order": 15,
+   "title": "Same percent, different wholes, different amounts",
+   "new_element": "Distinguishing an equal share from an equal amount when the wholes differ",
+   "cases": "Pairs of collections with equal benchmark shares but different totals (5 of 10 vs 10 of 20); counts supplied, no percent-of-quantity computation.",
+   "prior": [
+    {
+     "skill": "subgoal:apply-part-of-collection",
+     "topic": "subgoal:apply-part-of-collection",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Compare whole-number counts within 100",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.fractions-concept.different-wholes-treated-as-same"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "6.5C"
+   ],
+   "scope": "core"
+  }
+ ]
+}

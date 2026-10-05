@@ -1,0 +1,1393 @@
+{
+ "id": "secondary-t6-24-coordinate-geometry-distance-midpoint-and-slope-proofs",
+ "title": "Coordinate geometry: distance, midpoint, slope, and coordinate proofs",
+ "strand": "Geometry",
+ "grade": "HS",
+ "grade_note": "HS Geometry (grades 9-10, after Algebra 1)",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Explain the distance formula as the Pythagorean theorem on a coordinate right triangle and the midpoint as the average of the endpoint coordinates (and recover a missing endpoint from it); distinguish zero slope from undefined slope; and state which coordinate test establishes each basic relationship: equal squared distances for congruent segments, a shared midpoint for segments that bisect each other, equal slopes for distinct parallel lines, and a slope product of -1 (or one horizontal and one vertical line) for perpendicular lines, with correct explanations on at least 4 of 5 varied items per relationship (provisional threshold)."
+  },
+  {
+   "stage": 2,
+   "text": "Given the vertices of a figure, compute exact distances and midpoints, locate the point a given fraction of the way along a directed segment (or partitioning it in a ratio m:n), find the perimeter and area of a polygon, and prove or disprove a stated claim about a triangle, a quadrilateral, or a point and a circle (for example 'ABCD is a rectangle') by choosing a sufficient set of distance, midpoint and slope checks, computing them exactly, and writing a conclusion that cites every required condition or the one that fails."
+  },
+  {
+   "stage": 3,
+   "text": "Distinguish an exact proof about one specified figure from confirming examples offered for a universal claim; disprove a universal claim with one verified counterexample; complete a short general coordinate proof (for example, the triangle midsegment theorem) using a placement with variable coordinates that loses no generality, justified by the fact that translations and rotations preserve the relations being proved; and prove the slope criteria for parallel and perpendicular nonvertical lines."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSG-GPE.B.4",
+   "HSG-GPE.B.5",
+   "HSG-GPE.B.6",
+   "HSG-GPE.B.7",
+   "HSG-CO.C.10 (partial: midsegment theorem by coordinates)",
+   "HSG-CO.C.11 (partial: parallelogram diagonals bisect each other; rectangle diagonals congruent)",
+   "MP3"
+  ],
+  "teks": [
+   "G.2A",
+   "G.2B"
+  ],
+  "best": [
+   "MA.912.GR.3.1",
+   "MA.912.GR.3.2",
+   "MA.912.GR.3.3",
+   "MA.912.GR.3.4"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t6-09-linear-functions-and-slope",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "zero-undefined-slope",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-38-pythagorean-theorem",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "distance-as-pythagoras",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-17-operations-with-rational-numbers",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "distance-as-pythagoras",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-17-foundations-of-geometry-definitions-postulates-and-reasoning",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "single-property-claim",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-21-parallelogram-and-quadrilateral-properties",
+   "from_stage": 3,
+   "to_stage": 2,
+   "to_subgoal": "sufficient-check-set",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-17-foundations-of-geometry-definitions-postulates-and-reasoning",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "proof-scope",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t5-34-transformations-translations-reflections-rotations",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "placement-invariance",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t5-18-expressions-expand-and-factor",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "general-coordinate-proof",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "distance-as-pythagoras",
+   "stage": 1,
+   "order": 1,
+   "title": "Explain the distance formula as the Pythagorean theorem on a coordinate right triangle",
+   "new_element": "Distance formula as a compressed Pythagorean computation on the horizontal and vertical coordinate differences",
+   "cases": "(a) horizontal or vertical segment (absolute value of one difference); (b) oblique segment with a Pythagorean triple; (c) oblique segment whose squared distance is not a perfect square, left as sqrt(n); (d) negative coordinates in one or both points",
+   "prior": [
+    {
+     "skill": "Plot points and read horizontal and vertical differences in all four quadrants",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract and square signed numbers",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Apply the forward Pythagorean theorem and identify the hypotenuse (converse not required at entry)",
+     "topic": "secondary-t5-38-pythagorean-theorem",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate squares and principal square roots",
+     "topic": "secondary-t5-28-square-roots-and-cube-roots",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Recall one-digit addition and subtraction facts within 20 from memory (2.OA.B.2), checked by a short entry probe with targeted practice if recall is not reliable",
+     "topic": "primary.numbers.addition-across-ten",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Recall one-digit multiplication facts, including the squares 1-10, from memory (3.OA.C.7), checked by the same entry probe",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.right-triangles-trig.adds-lengths-not-squares",
+    "mc.coordinate-geometry.negative-distance",
+    "mc.exponents-roots.distributes-root-over-sum"
+   ],
+   "standards": [
+    "HSG-GPE.B.4",
+    "HSG-GPE.B.7",
+    "G.2B",
+    "MA.912.GR.3.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "segment-vocabulary",
+   "stage": 1,
+   "order": 2,
+   "title": "State the length-based meanings of congruent segments, midpoint and segment bisection before any coordinate test",
+   "new_element": "Segment relations defined by length alone: congruent = equal length, midpoint = the point on the segment that makes two congruent parts, bisect = pass through the midpoint",
+   "cases": "(a) two segments of equal length named congruent; (b) a point on the segment that splits it into two congruent parts (midpoint) versus a point equidistant from both endpoints but off the segment; (c) a segment or line through the midpoint bisects the segment; two segments bisect each other only when each passes through the other's midpoint",
+   "prior": [
+    {
+     "skill": "Compare side lengths of 2D shapes and recognize equal sides",
+     "topic": "primary.geometry.2d-shape-properties-sides-angles",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Recognize a definition as a precise statement that can be cited as a reason",
+     "topic": "secondary-t6-17-foundations-of-geometry-definitions-postulates-and-reasoning",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.loose-meaning-of-bisect-and-midpoint",
+    "mc.shapes.any-on-segment-point-is-midpoint",
+    "mc.geometric-proof.segment-bisection-is-reciprocal"
+   ],
+   "standards": [
+    "HSG-GPE.B.4",
+    "G.2B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "exact-length-comparison",
+   "stage": 1,
+   "order": 3,
+   "title": "Decide segment congruence exactly by comparing squared distances",
+   "new_element": "Equal squared (nonnegative) lengths as an exact test for congruent segments, without decimal approximation",
+   "cases": "(a) equal perfect-square lengths; (b) equal non-square lengths such as sqrt(20) and sqrt(20); (c) a rounding trap where decimal approximations agree but squared lengths differ",
+   "prior": [
+    {
+     "skill": "subgoal:distance-as-pythagoras",
+     "topic": "subgoal:distance-as-pythagoras",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:segment-vocabulary",
+     "topic": "subgoal:segment-vocabulary",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.equal-after-rounding-means-equal",
+    "mc.rational-radical.decimals-required-to-compare-radicals"
+   ],
+   "standards": [
+    "HSG-GPE.B.4",
+    "G.2B",
+    "MA.912.GR.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "midpoint-as-average",
+   "stage": 1,
+   "order": 4,
+   "title": "Explain the midpoint as the average of the endpoint coordinates",
+   "new_element": "Coordinatewise averaging locates the midpoint ('halfway in x, halfway in y')",
+   "cases": "(a) horizontal or vertical segment with an integer midpoint; (b) oblique segment; (c) negative coordinates; (d) non-integer midpoint such as (1.5, -0.5); (e) a point equidistant from both endpoints but off the segment",
+   "prior": [
+    {
+     "skill": "Add signed numbers and halve the sum",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:segment-vocabulary",
+     "topic": "subgoal:segment-vocabulary",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read ordered pairs in four quadrants",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.loose-meaning-of-bisect-and-midpoint",
+    "mc.coordinate-geometry.midpoint-as-half-difference"
+   ],
+   "standards": [
+    "HSG-GPE.B.6",
+    "G.2A",
+    "G.2B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "missing-endpoint",
+   "stage": 1,
+   "order": 5,
+   "title": "Recover a missing endpoint from the midpoint and the other endpoint",
+   "new_element": "Inverting the average coordinatewise: each coordinate of the missing endpoint is twice the midpoint coordinate minus the known endpoint coordinate (B = 2M - A)",
+   "cases": "(a) integer coordinates; (b) negative coordinates and a midpoint in a different quadrant from the known endpoint; (c) half-integer midpoint; (d) checking the answer by averaging forward",
+   "prior": [
+    {
+     "skill": "subgoal:midpoint-as-average",
+     "topic": "subgoal:midpoint-as-average",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Double and subtract signed rational numbers",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.missing-endpoint-by-averaging",
+    "mc.coordinate-geometry.halves-to-undo-midpoint-average"
+   ],
+   "standards": [
+    "HSG-GPE.B.6",
+    "G.2A",
+    "G.2B",
+    "MA.912.GR.3.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "common-midpoint-bisection",
+   "stage": 1,
+   "order": 6,
+   "title": "Interpret a shared midpoint as two segments bisecting each other",
+   "new_element": "A common midpoint is the coordinate test for two segments bisecting each other (distinct from equal length)",
+   "cases": "(a) two labeled segments (for example the drawn diagonals of a quadrilateral) with the same midpoint and equal lengths; (b) same midpoint but unequal lengths; (c) equal lengths but different midpoints; (d) fractional midpoint coordinates",
+   "prior": [
+    {
+     "skill": "subgoal:midpoint-as-average",
+     "topic": "subgoal:midpoint-as-average",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:segment-vocabulary",
+     "topic": "subgoal:segment-vocabulary",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.confuses-diagonal-property-words"
+   ],
+   "standards": [
+    "HSG-GPE.B.4",
+    "HSG-CO.C.11",
+    "G.2B",
+    "MA.912.GR.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "zero-undefined-slope",
+   "stage": 1,
+   "order": 7,
+   "title": "Distinguish zero slope (horizontal line) from undefined slope (vertical line)",
+   "new_element": "A vertical line has undefined slope because its run is 0 (division by zero), while a horizontal line has slope 0 because its rise is 0; taught locally because the slope source covers nonvertical lines only",
+   "cases": "(a) two points with the same y-coordinate; (b) two points with the same x-coordinate; (c) lines given as y = b and x = a; (d) entry probe: one zero-slope and one vertical pair, with this short preparation step skipped by students who answer both correctly",
+   "prior": [
+    {
+     "skill": "Compute slope from two points on a nonvertical line with consistent subtraction order",
+     "topic": "secondary-t6-09-linear-functions-and-slope",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Division by zero is undefined",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.zero-over-k-vs-k-over-zero",
+    "mc.calculus.infinity-as-a-number",
+    "mc.mul-div.division-by-zero-produces-number"
+   ],
+   "standards": [
+    "HSG-GPE.B.5",
+    "G.2B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "parallel-slope-criterion",
+   "stage": 1,
+   "order": 8,
+   "title": "Interpret equal slopes as the test for distinct parallel lines",
+   "new_element": "The parallel-line criterion, including the distinctness check and the vertical-line case",
+   "cases": "(a) positive, negative and zero equal slopes; (b) two distinct vertical lines (both undefined); (c) equal slopes but the same line (coincident) as a required contrast",
+   "prior": [
+    {
+     "skill": "Slope from two points with consistent subtraction order (nonvertical lines)",
+     "topic": "secondary-t6-09-linear-functions-and-slope",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:zero-undefined-slope",
+     "topic": "subgoal:zero-undefined-slope",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Parallel lines as lines in a plane that never meet (geometric meaning, not slope), confirmed by a one-item vocabulary check",
+     "topic": "primary.geometry.lines-planes-parallel-perpendicular-intersecting",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.zero-over-k-vs-k-over-zero",
+    "mc.linear-functions.equal-slopes-always-distinct"
+   ],
+   "standards": [
+    "HSG-GPE.B.5",
+    "G.2B",
+    "MA.912.GR.3.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "perpendicular-slope-criterion",
+   "stage": 1,
+   "order": 9,
+   "title": "Interpret the slope product of -1 as the test for perpendicular lines (finite, nonzero slopes)",
+   "new_element": "Opposite-reciprocal slopes (product -1) characterize perpendicular lines when both slopes are finite and nonzero",
+   "cases": "(a) integer and fractional slopes; (b) positive and negative slopes; (c) distractors with the opposite slope only and the reciprocal only",
+   "prior": [
+    {
+     "skill": "Multiply signed fractions and form a reciprocal",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Perpendicular lines as lines meeting at a right angle (geometric meaning, not slope), confirmed by a one-item vocabulary check",
+     "topic": "primary.geometry.lines-planes-parallel-perpendicular-intersecting",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal:parallel-slope-criterion",
+     "topic": "subgoal:parallel-slope-criterion",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.perp-opposite-only",
+    "mc.linear-functions.perp-reciprocal-only"
+   ],
+   "standards": [
+    "HSG-GPE.B.5",
+    "G.2B",
+    "MA.912.GR.3.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "horizontal-vertical-case",
+   "stage": 1,
+   "order": 10,
+   "title": "Handle horizontal-vertical perpendicularity outside the slope-product rule",
+   "new_element": "A horizontal line and a vertical line are perpendicular even though the slope product is not defined",
+   "cases": "(a) x = a with y = b (perpendicular); (b) two horizontal lines; (c) two vertical lines; (d) lines given by two points that share an x- or y-coordinate",
+   "prior": [
+    {
+     "skill": "subgoal:perpendicular-slope-criterion",
+     "topic": "subgoal:perpendicular-slope-criterion",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal:zero-undefined-slope",
+     "topic": "subgoal:zero-undefined-slope",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.zero-over-k-vs-k-over-zero",
+    "mc.linear-functions.slope-product-rule-on-axis-lines",
+    "mc.calculus.infinity-as-a-number"
+   ],
+   "standards": [
+    "HSG-GPE.B.5",
+    "G.2B",
+    "MA.912.GR.3.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "distance-fluent",
+   "stage": 2,
+   "order": 11,
+   "title": "Compute exact distances and squared distances efficiently",
+   "new_element": "Efficient execution of the distance procedure without redrawing the triangle",
+   "cases": "(a) all quadrants; (b) horizontal, vertical and oblique segments; (c) integer and half-integer coordinates within -10 to 10; (d) answers left in exact radical or squared form (any equivalent exact form accepted)",
+   "prior": [
+    {
+     "skill": "subgoal:distance-as-pythagoras",
+     "topic": "subgoal:distance-as-pythagoras",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Signed arithmetic, parentheses around negatives, squaring",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate squares and principal square roots of perfect squares",
+     "topic": "secondary-t5-28-square-roots-and-cube-roots",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.difference-of-squares-for-squared-difference",
+    "mc.decimals.intermediate-precision-always-invalid",
+    "mc.integers.even-power-of-negative-negative"
+   ],
+   "standards": [
+    "HSG-GPE.B.4",
+    "HSG-GPE.B.7",
+    "G.2B",
+    "MA.912.GR.3.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "midpoint-fluent",
+   "stage": 2,
+   "order": 12,
+   "title": "Compute midpoints and missing endpoints efficiently",
+   "new_element": "Efficient execution of coordinatewise averaging and its inverse, choosing the right direction from the question",
+   "cases": "(a) negative and zero coordinates; (b) opposite-sign coordinates; (c) half- and quarter-integer answers; (d) forward items (midpoint) and inverse items (missing endpoint) mixed in random order",
+   "prior": [
+    {
+     "skill": "subgoal:midpoint-as-average",
+     "topic": "subgoal:midpoint-as-average",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:missing-endpoint",
+     "topic": "subgoal:missing-endpoint",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Signed rational addition, doubling and division by two",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.missing-endpoint-by-averaging",
+    "mc.coordinate-geometry.averages-coordinates-of-one-point",
+    "mc.coordinate-geometry.midpoint-halves-one-addend"
+   ],
+   "standards": [
+    "HSG-GPE.B.6",
+    "G.2A",
+    "MA.912.GR.3.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "fractional-partition",
+   "stage": 2,
+   "order": 13,
+   "title": "Find the point a given fraction of the way along a directed segment, on a number line and in the plane",
+   "new_element": "The point P that is a fraction t (0 < t < 1) of the way from A to B is P = A + t(B - A), applied first on a number line and then to each coordinate; partitioning directed segment AB in the ratio m:n is the case t = m/(m + n)",
+   "cases": "(a) number line with integer endpoints and t = 1/4, 3/4; (b) plane with t = 2/5, 3/4, measured from the stated starting endpoint, including measuring from B toward A; (c) negative coordinates and fractional results; (d) the same point stated as a ratio m:n (2:3 means t = 2/5); (e) checks: t = 1/2 gives the midpoint, and P lies between A and B (each coordinate between the endpoint coordinates)",
+   "prior": [
+    {
+     "skill": "subgoal:midpoint-fluent",
+     "topic": "subgoal:midpoint-fluent",
+     "level": "fluent",
+     "role": "foundation"
+    },
+    {
+     "skill": "Multiply signed numbers by fractions and add signed rationals",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read a part-to-part ratio m:n and relate it to the fraction m/(m+n) of the whole",
+     "topic": "unresolved:ratios-and-ratio-language (6.RP.A.1; owner id to confirm)",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.partition-adds-t-times-endpoint",
+    "mc.coordinate-geometry.partition-from-wrong-endpoint",
+    "mc.coordinate-geometry.partition-ratio-m-over-n"
+   ],
+   "standards": [
+    "HSG-GPE.B.6",
+    "G.2A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "weighted-average-points",
+   "stage": 2,
+   "order": 14,
+   "title": "Find the weighted average of two or more points and use it to partition segments and locate a centroid",
+   "new_element": "The weighted average of points, P = (w1 x1 + w2 x2 + ...)/(w1 + w2 + ...) with nonnegative weights and a positive total, applied componentwise in the plane",
+   "cases": "(a) two points on a number line with unequal weights; (b) predicting and explaining how increasing one weight moves the average toward that point; (c) three or more points; (d) componentwise in the plane; (e) partitioning directed segment AB in the ratio m:n with weights n on A and m on B (as in the Florida 2:3 example), with the midpoint as the equal-weight case; (f) three equal weights giving a triangle's centroid as the average of its vertices, with a median defined as the segment from a vertex to the midpoint of the opposite side",
+   "prior": [
+    {
+     "skill": "subgoal:fractional-partition",
+     "topic": "subgoal:fractional-partition",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:midpoint-fluent",
+     "topic": "subgoal:midpoint-fluent",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply, add and divide signed rational numbers",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.partition-from-wrong-endpoint",
+    "mc.statistics.weighted-sum-over-category-count",
+    "mc.statistics.larger-weight-pushes-away"
+   ],
+   "standards": [
+    "MA.912.GR.3.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "line-relationship-select",
+   "stage": 2,
+   "order": 15,
+   "title": "Classify two lines as parallel, perpendicular, coincident or neither",
+   "new_element": "Selecting and executing the right line-relationship test quickly for any pair",
+   "cases": "(a) distinct parallel; (b) perpendicular with fractional slopes; (c) coincident; (d) neither; (e) horizontal/vertical pairs; lines given by two points or by simple equations",
+   "prior": [
+    {
+     "skill": "subgoal:parallel-slope-criterion",
+     "topic": "subgoal:parallel-slope-criterion",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:perpendicular-slope-criterion",
+     "topic": "subgoal:perpendicular-slope-criterion",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:horizontal-vertical-case",
+     "topic": "subgoal:horizontal-vertical-case",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Compute slope from two points",
+     "topic": "secondary-t6-09-linear-functions-and-slope",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.one-test-for-all-line-pairs",
+    "mc.linear-functions.equal-slopes-always-distinct"
+   ],
+   "standards": [
+    "HSG-GPE.B.5",
+    "G.2B",
+    "MA.912.GR.3.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "side-diagonal-identification",
+   "stage": 2,
+   "order": 16,
+   "title": "Identify sides and diagonals from the vertex order of a polygon",
+   "new_element": "Reading the vertex order of a named polygon to select endpoint pairs: consecutive vertices (including last-to-first) form sides, non-consecutive vertices form diagonals; the definitions of vertex, side and diagonal are taught here",
+   "cases": "(a) quadrilateral named in boundary order (ABCD); (b) figure with vertices listed in a different order; (c) triangle sides versus a segment to a midpoint; (d) pentagon: counting its five diagonals",
+   "prior": [
+    {
+     "skill": "Sides and vertices of 2D shapes (informal)",
+     "topic": "primary.geometry.2d-shape-properties-sides-angles",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Plot points in four quadrants",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.omits-closing-side",
+    "mc.shapes.diagonals-confused-with-sides-from-vertex-order"
+   ],
+   "standards": [
+    "HSG-GPE.B.4",
+    "MA.912.GR.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "single-property-claim",
+   "stage": 2,
+   "order": 17,
+   "title": "Establish one geometric property of a specified figure with a stated conclusion",
+   "new_element": "An explicit inference from exact computations to a named geometric conclusion",
+   "cases": "(a) two congruent sides (isosceles triangle); (b) diagonals bisect each other; (c) a right angle by slopes; (d) a property that fails, with the failing computation cited",
+   "prior": [
+    {
+     "skill": "subgoal:exact-length-comparison",
+     "topic": "subgoal:exact-length-comparison",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:distance-fluent",
+     "topic": "subgoal:distance-fluent",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:midpoint-fluent",
+     "topic": "subgoal:midpoint-fluent",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:line-relationship-select",
+     "topic": "subgoal:line-relationship-select",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:side-diagonal-identification",
+     "topic": "subgoal:side-diagonal-identification",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Build a short argument with explicit reasons",
+     "topic": "secondary-t6-17-foundations-of-geometry-definitions-postulates-and-reasoning",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.work-without-stated-claim",
+    "mc.geometric-proof.diagram-appearance-as-given"
+   ],
+   "standards": [
+    "HSG-GPE.B.4",
+    "G.2B",
+    "MA.912.GR.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "coordinate-perimeter",
+   "stage": 2,
+   "order": 18,
+   "title": "Find the perimeter of a polygon from its vertex coordinates",
+   "new_element": "Perimeter of a polygon with non-axis-parallel sides as the sum of distance-formula lengths between consecutive vertices, including the closing side",
+   "cases": "(a) triangle with one oblique side; (b) quadrilateral with several oblique sides; (c) concave polygon; (d) answer exact (sum of radicals, like radicals combined only when they match) and rounded to a stated place; (e) negative coordinates; (f) real-world plot or floor plan with a coordinate scale in feet or yards, one unit on both axes",
+   "prior": [
+    {
+     "skill": "subgoal:distance-fluent",
+     "topic": "subgoal:distance-fluent",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:side-diagonal-identification",
+     "topic": "subgoal:side-diagonal-identification",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Perimeter as the total length of the boundary",
+     "topic": "primary.geometry.2d-shape-properties-sides-angles",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.right-triangles-trig.adds-lengths-not-squares",
+    "mc.coordinate-geometry.vertex-order-ignored",
+    "mc.coordinate-geometry.omits-closing-side",
+    "mc.exponents-roots.adds-radicands"
+   ],
+   "standards": [
+    "HSG-GPE.B.7",
+    "MA.912.GR.3.4",
+    "MA.912.GR.3.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "coordinate-area",
+   "stage": 2,
+   "order": 19,
+   "title": "Find the area of a polygon given only by its vertex coordinates",
+   "new_element": "Combining the distance formula and slope checks with area formulas for figures with non-axis-parallel sides: a tilted rectangle as the product of two adjacent side lengths after slopes show they are perpendicular, a triangle with an axis-parallel base and a height read from coordinates, and a general polygon by enclosing it in an axis-parallel rectangle and subtracting right triangles, or by decomposition",
+   "cases": "(a) triangle with a horizontal or vertical base; (b) tilted rectangle or square, perpendicularity shown by slopes first; (c) general triangle by enclose-and-subtract; (d) concave or irregular polygon by decomposition; (e) negative coordinates; (f) real-world plot or floor plan with a coordinate scale and square units (square feet, square yards); (g) the same area found two ways as a check",
+   "prior": [
+    {
+     "skill": "subgoal:distance-fluent",
+     "topic": "subgoal:distance-fluent",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:line-relationship-select",
+     "topic": "subgoal:line-relationship-select",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:single-property-claim",
+     "topic": "subgoal:single-property-claim",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Area formulas for rectangles and triangles, recalled (K-8 formulas taught by derivation), and area by composing and decomposing",
+     "topic": "unresolved:area-of-triangles-and-polygons (6.G.A.1; owner id to confirm)",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.subtracts-only-some-excess-pieces",
+    "mc.area-perimeter.uses-slant-side-as-height",
+    "mc.measurement-units.wrong-unit-dimension"
+   ],
+   "standards": [
+    "HSG-GPE.B.7",
+    "MA.912.GR.3.4",
+    "MA.912.GR.3.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sufficient-check-set",
+   "stage": 2,
+   "order": 20,
+   "title": "Choose a sufficient set of coordinate checks for a polygon claim (the coordinate dictionary)",
+   "new_element": "Distinguishing a sufficient set of conditions from a single necessary condition when planning the checks",
+   "cases": "(a) parallelogram: both pairs of opposite sides parallel, or diagonals share a midpoint; (b) rectangle: parallelogram plus one right angle, or parallelogram with congruent diagonals; (c) rhombus: four congruent sides; (d) square: rhombus plus a right angle; (e) choosing the most efficient of several valid sets",
+   "prior": [
+    {
+     "skill": "subgoal:single-property-claim",
+     "topic": "subgoal:single-property-claim",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Definitions, hierarchy and sufficient conditions of parallelogram, rectangle, rhombus, square",
+     "topic": "secondary-t6-21-parallelogram-and-quadrilateral-properties",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.necessary-property-as-sufficient-test",
+    "mc.shapes.skips-right-angle-check"
+   ],
+   "standards": [
+    "HSG-GPE.B.4",
+    "HSG-CO.C.11",
+    "MA.912.GR.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "prove-disprove-specific-figure",
+   "stage": 2,
+   "order": 21,
+   "title": "Prove or disprove a polygon claim about a figure given by its vertices",
+   "new_element": "Integrating the planned checks into a complete verdict that cites every required condition or the one that fails",
+   "cases": "(a) claim true (rectangle, parallelogram); (b) claim false because one condition fails (disproof citing it); (c) figure is a more special case than claimed (a square called a rectangle is still true); (d) a figure that looks like the claim but is not (near-square rhombus)",
+   "prior": [
+    {
+     "skill": "subgoal:sufficient-check-set",
+     "topic": "subgoal:sufficient-check-set",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:distance-fluent",
+     "topic": "subgoal:distance-fluent",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:line-relationship-select",
+     "topic": "subgoal:line-relationship-select",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.stops-after-some-conditions",
+    "mc.geometric-proof.diagram-appearance-as-given",
+    "mc.shapes.special-case-excluded-from-class"
+   ],
+   "standards": [
+    "HSG-GPE.B.4",
+    "G.2B",
+    "MA.912.GR.3.2",
+    "MA.912.GR.3.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "right-angle-by-converse",
+   "stage": 2,
+   "order": 22,
+   "title": "Show a right angle with the converse of the Pythagorean theorem as an alternative to slopes",
+   "new_element": "Squared side lengths satisfying a^2 + b^2 = c^2 (with c the longest side) as a right-angle test",
+   "cases": "(a) right triangle with non-square side lengths; (b) isosceles right triangle; (c) obtuse triangle where a^2 + b^2 is less than c^2; (d) comparing the converse method with the slope-product method on the same triangle",
+   "prior": [
+    {
+     "skill": "Converse of the Pythagorean theorem",
+     "topic": "secondary-t5-38-pythagorean-theorem",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:distance-fluent",
+     "topic": "subgoal:distance-fluent",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:single-property-claim",
+     "topic": "subgoal:single-property-claim",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.intermediate-precision-always-invalid",
+    "mc.right-triangles-trig.converse-does-not-require-longest-side"
+   ],
+   "standards": [
+    "HSG-GPE.B.4",
+    "G.2B",
+    "MA.912.GR.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "point-on-circle",
+   "stage": 2,
+   "order": 23,
+   "title": "Decide whether a point lies on a circle by comparing its distance to the radius",
+   "new_element": "A circle is the set of points at one fixed distance (the radius) from the center, so a point lies on it exactly when its distance to the center equals the radius",
+   "cases": "(a) point exactly on the circle with an irrational coordinate, such as (1, sqrt 3); (b) a point just off the circle; (c) radius given only by a point on the circle",
+   "prior": [
+    {
+     "skill": "Recognize a circle and its center (informal shape knowledge; the locus definition is taught in this sub-goal)",
+     "topic": "primary.geometry.recognize-2d-shapes-basic",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal:distance-fluent",
+     "topic": "subgoal:distance-fluent",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:exact-length-comparison",
+     "topic": "subgoal:exact-length-comparison",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.equal-after-rounding-means-equal",
+    "mc.geometric-proof.diagram-appearance-as-given"
+   ],
+   "standards": [
+    "HSG-GPE.B.4",
+    "MA.912.GR.3.2",
+    "MA.912.GR.3.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "vary-examples-investigation",
+   "stage": 2,
+   "order": 24,
+   "title": "Organize a coordinate investigation with deliberately varied examples",
+   "new_element": "Deliberate variation of examples within the stated family before stating a conjecture",
+   "cases": "(a) three to five numerical instances of one figure family; (b) varying shape as well as position and size; (c) exact records in an evidence table",
+   "prior": [
+    {
+     "skill": "subgoal:prove-disprove-specific-figure",
+     "topic": "subgoal:prove-disprove-specific-figure",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize valid parallelograms and other quadrilaterals",
+     "topic": "secondary-t6-21-parallelogram-and-quadrilateral-properties",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.passes-property-up-the-hierarchy"
+   ],
+   "standards": [
+    "HSG-GPE.B.4",
+    "MP3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "proof-scope",
+   "stage": 3,
+   "order": 25,
+   "title": "Match the scope of an argument to the claim: one specified figure versus every figure",
+   "new_element": "The scope of a proof must match the quantification of the claim",
+   "cases": "(a) exact computation for a specified figure (a complete proof of that claim); (b) several confirming examples for a universal claim (not a proof); (c) approximate measurements; (d) an argument with arbitrary coordinates",
+   "prior": [
+    {
+     "skill": "A drawing or example illustrates; a deductive argument covers all cases",
+     "topic": "secondary-t6-17-foundations-of-geometry-definitions-postulates-and-reasoning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal:prove-disprove-specific-figure",
+     "topic": "subgoal:prove-disprove-specific-figure",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:vary-examples-investigation",
+     "topic": "subgoal:vary-examples-investigation",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.rejects-valid-proof-surface-features",
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "HSG-GPE.B.4",
+    "MP3",
+    "MA.912.GR.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "counterexample",
+   "stage": 3,
+   "order": 26,
+   "title": "Disprove a universal claim with one verified coordinate counterexample",
+   "new_element": "One example that satisfies the hypothesis and fails the conclusion refutes a universal statement",
+   "cases": "(a) a valid counterexample satisfying every hypothesis; (b) a proposed 'counterexample' that fails the hypothesis; (c) a 'counterexample' that comes from an arithmetic error",
+   "prior": [
+    {
+     "skill": "subgoal:proof-scope",
+     "topic": "subgoal:proof-scope",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal:distance-fluent",
+     "topic": "subgoal:distance-fluent",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:line-relationship-select",
+     "topic": "subgoal:line-relationship-select",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Hypothesis and conclusion of an if-then statement",
+     "topic": "secondary-t6-17-foundations-of-geometry-definitions-postulates-and-reasoning",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.counterexample-violates-premise",
+    "mc.reasoning-language.counterexample-as-exception"
+   ],
+   "standards": [
+    "HSG-GPE.B.4",
+    "MP3",
+    "MA.912.GR.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "parameter-scope",
+   "stage": 3,
+   "order": 27,
+   "title": "Read which family of figures a set of symbolic coordinates represents",
+   "new_element": "A parameterization has a specific geometric scope fixed by its constraints",
+   "cases": "(a) unrestricted vertices; (b) coordinates that build in a right angle, equal sides or collinearity; (c) required nondegeneracy conditions such as c not equal to 0",
+   "prior": [
+    {
+     "skill": "subgoal:proof-scope",
+     "topic": "subgoal:proof-scope",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Variable as an arbitrary number in a stated domain",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.letters-guarantee-generality"
+   ],
+   "standards": [
+    "HSG-GPE.B.4",
+    "MA.912.GR.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "placement-invariance",
+   "stage": 3,
+   "order": 28,
+   "title": "Explain why a figure may be moved to a convenient position before a coordinate proof",
+   "new_element": "Because translations and rotations preserve every geometric relation in the claim (distance, angle measure and therefore midpoints, parallelism and perpendicularity), proving the claim for the moved copy proves it for the original figure",
+   "cases": "(a) translating a vertex to the origin; (b) rotating a side onto the positive x-axis; (c) sorting what is preserved (lengths, angle measures, midpoints, parallelism, perpendicularity, betweenness) from what is not (coordinates, slopes under rotation, the equations of lines); (d) why the claim proved for the moved copy holds for the original",
+   "prior": [
+    {
+     "skill": "Rigid motions preserve distances and angle measures (checked on examples)",
+     "topic": "secondary-t5-34-transformations-translations-reflections-rotations",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal:proof-scope",
+     "topic": "subgoal:proof-scope",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal:segment-vocabulary",
+     "topic": "subgoal:segment-vocabulary",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.proof-covers-only-drawn-case",
+    "mc.transformations.misjudges-which-properties-are-kept"
+   ],
+   "standards": [
+    "HSG-GPE.B.4",
+    "MA.912.GR.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "general-placement",
+   "stage": 3,
+   "order": 29,
+   "title": "Place a general figure on axes with variable coordinates without loss of generality",
+   "new_element": "Choosing variable coordinates for the moved figure that impose no property beyond the claimed family",
+   "cases": "(a) triangle with one vertex at the origin and one side on the positive x-axis; (b) parallelogram as (0,0), (a,0), (a+b,c), (b,c); (c) rectangle or rhombus; (d) using 2a, 2b, 2c to avoid fractions in midpoints",
+   "prior": [
+    {
+     "skill": "subgoal:parameter-scope",
+     "topic": "subgoal:parameter-scope",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:placement-invariance",
+     "topic": "subgoal:placement-invariance",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Properties of quadrilaterals",
+     "topic": "secondary-t6-21-parallelogram-and-quadrilateral-properties",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.general-figure-as-special-case"
+   ],
+   "standards": [
+    "HSG-GPE.B.4",
+    "MA.912.GR.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "general-coordinate-proof",
+   "stage": 3,
+   "order": 30,
+   "title": "Carry out a short general coordinate proof with variable coordinates",
+   "new_element": "Applying the midpoint, slope and distance formulas to literal coordinates and simplifying to the theorem's conclusion",
+   "cases": "(a) the diagonals of a parallelogram bisect each other (midpoint); (b) the triangle midsegment is parallel to the third side and half as long (midpoint, slope, distance); (c) a rectangle has congruent diagonals (distance)",
+   "prior": [
+    {
+     "skill": "subgoal:general-placement",
+     "topic": "subgoal:general-placement",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:midpoint-fluent",
+     "topic": "subgoal:midpoint-fluent",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:distance-fluent",
+     "topic": "subgoal:distance-fluent",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:line-relationship-select",
+     "topic": "subgoal:line-relationship-select",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Simplify linear expressions with parameters (combine like terms, distribute, halve)",
+     "topic": "secondary-t5-18-expressions-expand-and-factor",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.rational-radical.cancels-terms-not-factors",
+    "mc.equal-sign.equal-means-same-look",
+    "mc.geometric-proof.numbers-inside-general-proof"
+   ],
+   "standards": [
+    "HSG-GPE.B.4",
+    "HSG-CO.C.10",
+    "HSG-CO.C.11",
+    "MA.912.GR.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "prove-slope-criteria",
+   "stage": 3,
+   "order": 31,
+   "title": "Prove the slope criteria for parallel and perpendicular nonvertical lines",
+   "new_element": "Algebraic proof of the slope criteria: distinct nonvertical lines are parallel exactly when their slopes are equal, and perpendicular exactly when the product of their slopes is -1",
+   "cases": "(a) parallel: y = mx + b1 and y = mx + b2 with b1 not equal to b2 share no point; lines with m1 not equal to m2 meet at x = (b2 - b1)/(m1 - m2); (b) perpendicular: translate the intersection to the origin (translation preserves slope), take P(1, m1) and Q(1, m2), and use the Pythagorean theorem and its converse to show angle POQ is right exactly when m1 m2 = -1; (c) the excluded horizontal/vertical cases handled separately; (d) both directions of each 'exactly when' proved",
+   "prior": [
+    {
+     "skill": "subgoal:general-coordinate-proof",
+     "topic": "subgoal:general-coordinate-proof",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:right-angle-by-converse",
+     "topic": "subgoal:right-angle-by-converse",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:placement-invariance",
+     "topic": "subgoal:placement-invariance",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal:horizontal-vertical-case",
+     "topic": "subgoal:horizontal-vertical-case",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Write and use the slope-intercept equation y = mx + b of a nonvertical line",
+     "topic": "secondary-t6-09-linear-functions-and-slope",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.iff-one-direction-only",
+    "mc.reasoning-language.examples-as-proof",
+    "mc.linear-functions.equal-slopes-always-distinct"
+   ],
+   "standards": [
+    "HSG-GPE.B.5",
+    "G.2B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "critique-argument",
+   "stage": 3,
+   "order": 32,
+   "title": "Critique a coordinate argument for hidden special cases in its placement",
+   "new_element": "Evaluating whether a given argument's placement and steps cover the whole claimed family",
+   "cases": "(a) a numerical example presented as a proof; (b) a 'general' proof whose placement assumes a right angle; (c) a correct general proof; (d) a correct disproof by counterexample",
+   "prior": [
+    {
+     "skill": "subgoal:proof-scope",
+     "topic": "subgoal:proof-scope",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal:general-placement",
+     "topic": "subgoal:general-placement",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:general-coordinate-proof",
+     "topic": "subgoal:general-coordinate-proof",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.letters-guarantee-generality"
+   ],
+   "standards": [
+    "HSG-GPE.B.4",
+    "MP3",
+    "MA.912.GR.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "audit-omitted-cases",
+   "stage": 3,
+   "order": 33,
+   "title": "Audit an argument for operations that exclude admissible cases",
+   "new_element": "Checking that every operation in an argument is valid on the claim's full domain",
+   "cases": "(a) dividing by a coordinate difference that can be zero (vertical segments or sides); (b) slope arguments that skip horizontal or vertical sides; (c) explicitly excluded degenerate figures",
+   "prior": [
+    {
+     "skill": "subgoal:horizontal-vertical-case",
+     "topic": "subgoal:horizontal-vertical-case",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal:parameter-scope",
+     "topic": "subgoal:parameter-scope",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal:general-coordinate-proof",
+     "topic": "subgoal:general-coordinate-proof",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.omits-nonzero-divisor-condition"
+   ],
+   "standards": [
+    "HSG-GPE.B.4",
+    "MP3"
+   ],
+   "scope": "core"
+  }
+ ]
+}

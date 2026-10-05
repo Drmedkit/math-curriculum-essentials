@@ -1,0 +1,909 @@
+{
+ "id": "primary.geometry.reflect-2d-shapes",
+ "title": "Reflect shapes and points across a line",
+ "strand": "Geometry",
+ "grade": "8",
+ "grade_note": "8",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Using a fold, tracing paper or a marked diagram, explain that a point P not on the line of reflection and its image P' lie on the same perpendicular to the line, on opposite sides, at equal distances from it, and that a point on the line of reflection is its own image; correct on at least 4 of 5 explain-and-choose items, untimed."
+  },
+  {
+   "stage": 2,
+   "text": "Draw and label (A', B', C') the image of a point, triangle or quadrilateral reflected across a vertical, horizontal or 45-degree diagonal line on a grid (including perpendicular feet at cell centers), and across an oblique line on plain paper using a ruler, a right-angle tool and direct length transfer, including figures that touch or cross the line and lines drawn only in part; at least 80-90% of image vertices correct on mixed items, untimed."
+  },
+  {
+   "stage": 3,
+   "text": "Decide whether a proposed polygon image is the reflection of a figure in a given line by checking every corresponding vertex pair (joining segment perpendicular to the line and bisected by it; vertices on the line fixed) and the edge connections, using vertex order only as a quick rejection test; name the failed condition when rejecting, diagnose errors in worked reflections, locate the line of reflection from a figure and its image (checked with a second pair), and distinguish measured evidence from exact given information."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "8.G.A.1",
+   "HSG-CO.A.4",
+   "HSG-CO.A.5"
+  ],
+  "teks": [
+   "8.10A"
+  ],
+  "best": [
+   "MA.8.GR.2.1"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.geometry.recognize-symmetry-lines",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "flip-not-slide",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.geometry.lines-planes-parallel-perpendicular-intersecting",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "common-perpendicular",
+   "kind": "required",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.measurement.measure-length-ruler",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "equal-distance-opposite-side",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.measurement.measure-length-ruler",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "transfer-distance",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.geometry.angle-types",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "common-perpendicular",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.geometry.2d-shape-properties-sides-angles",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "polygon-vertex-by-vertex",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.number-sense-to-10",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "grid-point-reflect",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.geometry.recognize-2d-shapes-basic",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "flip-not-slide",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "flip-not-slide",
+   "stage": 1,
+   "order": 1,
+   "title": "Recognize a reflection image as a flipped (orientation-reversed) copy, not a slide or turn",
+   "new_element": "Orientation reversal (the flip) as the visible signature of a reflection",
+   "cases": "Asymmetric figures (flag, letter F, L-shape). Vertical line of reflection first, then horizontal. Choose the image from 3-4 options: a slide, a turn, and the true mirror image. No coordinates.",
+   "prior": [
+    {
+     "skill": "Line of symmetry as a fold line between matching halves",
+     "topic": "primary.geometry.recognize-symmetry-lines",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Same shape regardless of position or orientation",
+     "topic": "primary.geometry.recognize-2d-shapes-basic",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.reflection-as-slide"
+   ],
+   "standards": [
+    "8.G.A.1",
+    "8.10A",
+    "MA.8.GR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "fold-correspondence",
+   "stage": 1,
+   "order": 2,
+   "title": "Find the image P' of a point by folding or tracing, and read the prime label",
+   "new_element": "Point-to-image correspondence (P to P') under a fold",
+   "cases": "One labeled point, then several labeled points. Vertical and horizontal fold lines. Tracing paper or patty paper. Introduce P' as 'P prime'. No coordinates.",
+   "prior": [
+    {
+     "skill": "Recognize a reflection image as a flipped copy",
+     "topic": "subgoal:flip-not-slide",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Fold line between matching halves",
+     "topic": "primary.geometry.recognize-symmetry-lines",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.reflection-has-no-unique-point-partners"
+   ],
+   "standards": [
+    "8.G.A.1",
+    "HSG-CO.A.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "common-perpendicular",
+   "stage": 1,
+   "order": 3,
+   "title": "Explain that the segment PP' is perpendicular to the line of reflection, in any orientation",
+   "new_element": "PP' meets the line of reflection at a right angle (the common-perpendicular condition)",
+   "cases": "Point-image pairs given with their joining segments. Vertical and horizontal lines first, then 45-degree lines, then other slanted lines on plain paper. No length work yet: tasks ask only whether a candidate lies on the perpendicular through P.",
+   "prior": [
+    {
+     "skill": "Point-to-image correspondence",
+     "topic": "subgoal:fold-correspondence",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize perpendicular lines (meeting at a right angle) when neither line is horizontal or vertical",
+     "topic": "primary.geometry.lines-planes-parallel-perpendicular-intersecting",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Recognize a right angle",
+     "topic": "primary.geometry.angle-types",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.reflects-not-perpendicular-to-line"
+   ],
+   "standards": [
+    "8.G.A.1",
+    "HSG-CO.A.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "equal-distance-opposite-side",
+   "stage": 1,
+   "order": 4,
+   "title": "Explain that P' is on the opposite side, the same distance from the line as P (the line passes through the midpoint of PP')",
+   "new_element": "Equal distance from the foot of the perpendicular, on the opposite side (the line bisects PP')",
+   "cases": "The perpendicular is given. Distances shown as grid counts (1-6 squares), as written whole-number lengths, or by folding (P lands on P'). No ruler measuring in this sub-goal. Distractors: a same-side candidate, an unequal distance, and an equal distance but shifted along the line. One point near the line and one far from it.",
+   "prior": [
+    {
+     "skill": "Common-perpendicular condition",
+     "topic": "subgoal:common-perpendicular",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Equal length means equal regardless of position or orientation (length comparison)",
+     "topic": "primary.measurement.measure-length-ruler",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.distance-along-slanted-segment",
+    "mc.transformations.reflection-one-condition-only"
+   ],
+   "standards": [
+    "8.G.A.1",
+    "HSG-CO.A.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "fixed-points",
+   "stage": 1,
+   "order": 5,
+   "title": "Explain why a point on the line of reflection is its own image",
+   "new_element": "Points on the line of reflection stay fixed (distance 0)",
+   "cases": "Points on vertical, horizontal and slanted lines. A figure with one vertex on the line. A fixed point mixed in among moving points.",
+   "prior": [
+    {
+     "skill": "Equal distance on opposite sides",
+     "topic": "subgoal:equal-distance-opposite-side",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.reflection-jumps-whole-figure"
+   ],
+   "standards": [
+    "8.G.A.1",
+    "HSG-CO.A.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "read-diagram-marks",
+   "stage": 1,
+   "order": 6,
+   "title": "Read right-angle marks and matching equal-length tick marks as given facts on a diagram",
+   "new_element": "Diagram marks (right-angle box, matching tick marks) as stated information, independent of how the drawing looks",
+   "cases": "Introduce the small square for a right angle and matching tick marks for equal lengths on diagrams of P, P' and the line. Not-to-scale diagrams. One pair of single ticks, then single and double ticks together, then a diagram whose marks contradict its appearance.",
+   "prior": [
+    {
+     "skill": "Common-perpendicular condition",
+     "topic": "subgoal:common-perpendicular",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Equal distance on opposite sides",
+     "topic": "subgoal:equal-distance-opposite-side",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize a right angle",
+     "topic": "primary.geometry.angle-types",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.misreads-tick-and-right-angle-marks",
+    "mc.angles.trusts-diagram-appearance"
+   ],
+   "standards": [
+    "HSG-CO.A.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "grid-point-reflect",
+   "stage": 2,
+   "order": 7,
+   "title": "Reflect a single point across a vertical or horizontal grid line by counting from the line",
+   "new_element": "Procedure: count the squares from the point to the line, then the same number beyond the line",
+   "cases": "Line of reflection on a grid line, distances 1-10 squares, point on either side, vertical and horizontal lines. Count from the line, not from the point. Counting marks or guide lines are allowed. Plotted, labeled points without ordered pairs.",
+   "prior": [
+    {
+     "skill": "Equal distance on opposite sides",
+     "topic": "subgoal:equal-distance-opposite-side",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Fixed-point case",
+     "topic": "subgoal:fixed-points",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Count to 10 reliably (grid steps)",
+     "topic": "primary.numbers.number-sense-to-10",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.count.counts-points-not-intervals",
+    "mc.transformations.reflection-distance-from-point-not-line"
+   ],
+   "standards": [
+    "8.G.A.1",
+    "HSG-CO.A.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "construct-perpendicular",
+   "stage": 2,
+   "order": 8,
+   "title": "Draw the line through a given point perpendicular to a given line with a ruler and a right-angle tool",
+   "new_element": "Constructing the perpendicular from a point to a line with a right-angle tool (one edge on the line, sliding until the other edge passes through the point)",
+   "cases": "Plain paper. Lines parallel to the paper edges first (horizontal and vertical), point on either side, near and far from the line, with the foot both inside and away from the figure area. Right-angle tool: square corner of an index card or a set square. Check the right angle after drawing. Label the foot M.",
+   "prior": [
+    {
+     "skill": "Common-perpendicular condition",
+     "topic": "subgoal:common-perpendicular",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize perpendicular lines in any orientation",
+     "topic": "primary.geometry.lines-planes-parallel-perpendicular-intersecting",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Recognize a right angle",
+     "topic": "primary.geometry.angle-types",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.parallel-perpendicular-tied-to-horizontal-vertical",
+    "mc.shapes.perpendicular-construction-omits-incidence"
+   ],
+   "standards": [
+    "HSG-CO.A.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "transfer-distance",
+   "stage": 2,
+   "order": 9,
+   "title": "Reflect a point across a horizontal or vertical line on plain paper: draw the perpendicular, then transfer PM beyond the line",
+   "new_element": "Transferring the length PM from the foot M to the other side along the perpendicular",
+   "cases": "Plain or unnumbered grid paper. Horizontal and vertical lines, point on either side. Transfer the length PM directly (mark it on a paper strip or the ruler edge and lay it off from M), or measure from M when the distance is chosen as whole centimeters or whole or half inches (never quarter-inch rounding). PM and MP' labeled.",
+   "prior": [
+    {
+     "skill": "Grid point reflection",
+     "topic": "subgoal:grid-point-reflect",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Construct the perpendicular from a point to a line",
+     "topic": "subgoal:construct-perpendicular",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read a length on a ruler from a shifted starting point (from M)",
+     "topic": "primary.measurement.measure-length-ruler",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.reflection-distance-from-point-not-line",
+    "mc.transformations.reflects-not-perpendicular-to-line"
+   ],
+   "standards": [
+    "8.G.A.1",
+    "HSG-CO.A.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "polygon-vertex-by-vertex",
+   "stage": 2,
+   "order": 10,
+   "title": "Reflect a polygon across a vertical or horizontal line vertex by vertex and reconnect in order",
+   "new_element": "Assembling the image polygon from vertex images, keeping vertex correspondence and boundary order",
+   "cases": "Asymmetric triangles and quadrilaterals entirely on one side of the line, 3-4 vertices first. Label A to A', B to B', C to C'. Grid first, then plain paper. Guides allowed.",
+   "prior": [
+    {
+     "skill": "Grid point reflection",
+     "topic": "subgoal:grid-point-reflect",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Point reflection on plain paper (perpendicular plus length transfer)",
+     "topic": "subgoal:transfer-distance",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Identify the vertices and sides of a polygon",
+     "topic": "primary.geometry.2d-shape-properties-sides-angles",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.vertex-order-ignored",
+    "mc.transformations.reflection-as-slide"
+   ],
+   "standards": [
+    "8.G.A.1",
+    "HSG-CO.A.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "polygon-touching-crossing",
+   "stage": 2,
+   "order": 11,
+   "title": "Reflect a polygon that touches or crosses the line of reflection",
+   "new_element": "Pointwise reflection of a figure that meets the line, where the image may overlap the original",
+   "cases": "One vertex on the line; vertices on both sides; image overlapping the original. Vertical and horizontal lines.",
+   "prior": [
+    {
+     "skill": "Vertex-by-vertex polygon reflection",
+     "topic": "subgoal:polygon-vertex-by-vertex",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Fixed-point case",
+     "topic": "subgoal:fixed-points",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.reflection-images-cannot-overlap",
+    "mc.transformations.reflection-jumps-whole-figure",
+    "mc.transformations.reflected-figure-must-be-wholly-across-line"
+   ],
+   "standards": [
+    "8.G.A.1",
+    "HSG-CO.A.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "diagonal-grid-reflect",
+   "stage": 2,
+   "order": 12,
+   "title": "Reflect points and small polygons across a 45-degree diagonal grid line by whole diagonal steps (foot on a grid corner)",
+   "new_element": "The perpendicular direction to a 45-degree grid line is the other diagonal (step diagonally, corner to corner)",
+   "cases": "Line through grid corners at 45 degrees, both orientations (bottom-left to top-right and top-left to bottom-right), points on both sides. Only points whose perpendicular foot is a grid corner (an even number of squares horizontally from the line): 1-4 whole diagonal steps to the line, then the same number beyond. Then triangles whose vertices are all of this kind. Check with tracing paper. No slopes or line equations.",
+   "prior": [
+    {
+     "skill": "Vertex-by-vertex polygon reflection",
+     "topic": "subgoal:polygon-vertex-by-vertex",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Common-perpendicular condition for slanted lines",
+     "topic": "subgoal:common-perpendicular",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.reflects-not-perpendicular-to-line"
+   ],
+   "standards": [
+    "8.G.A.1",
+    "HSG-CO.A.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "diagonal-half-steps",
+   "stage": 2,
+   "order": 13,
+   "title": "Reflect points across a 45-degree grid line when the perpendicular foot is a cell center (counting small corner-to-center steps)",
+   "new_element": "Perpendicular foot at a cell center: counting in small diagonal steps (grid corner to cell center, or cell center to grid corner) with whole-number counts",
+   "cases": "Points an odd number of squares horizontally from the line, so the diagonal path meets the line at the center of a grid cell. Count small steps (each from a grid corner to a cell center or from a cell center to the next grid corner) as whole numbers: e.g. 3 small steps to the line, then 3 small steps beyond. No decimal or fraction notation for the step count. Both diagonal orientations, both sides of the line, mixed with whole-step points (where 1 whole diagonal step = 2 small steps). Tracing-paper or fold check for every item.",
+   "prior": [
+    {
+     "skill": "Diagonal grid reflection with whole diagonal steps",
+     "topic": "subgoal:diagonal-grid-reflect",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Find an image by folding or tracing (check)",
+     "topic": "subgoal:fold-correspondence",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.transforms-only-grid-points",
+    "mc.transformations.diagonal-mirror-grid-crossings"
+   ],
+   "standards": [
+    "8.G.A.1",
+    "HSG-CO.A.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "oblique-line-tools",
+   "stage": 2,
+   "order": 14,
+   "title": "Reflect points and polygons across an oblique line on plain paper with ruler and right-angle tool",
+   "new_element": "Applying the perpendicular construction to a line that is not parallel to the paper edges",
+   "cases": "Lines at angles other than 45 degrees, drawn well inside the paper. Place the right-angle tool along the slanted line (not along the paper edges), drop the perpendicular from each vertex, and transfer the length directly with a paper strip or ruler mark (or measure whole centimeters when distances are chosen that way). Check with tracing paper or a MIRA.",
+   "prior": [
+    {
+     "skill": "Point reflection on plain paper (perpendicular plus length transfer)",
+     "topic": "subgoal:transfer-distance",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Construct the perpendicular from a point to a line",
+     "topic": "subgoal:construct-perpendicular",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Vertex-by-vertex polygon reflection",
+     "topic": "subgoal:polygon-vertex-by-vertex",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Common-perpendicular condition for slanted lines",
+     "topic": "subgoal:common-perpendicular",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.judges-parallel-perpendicular-by-eye",
+    "mc.shapes.distance-along-slanted-segment",
+    "mc.transformations.reflects-not-perpendicular-to-line"
+   ],
+   "standards": [
+    "8.G.A.1",
+    "HSG-CO.A.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "extend-mirror-line",
+   "stage": 2,
+   "order": 15,
+   "title": "Treat the line of reflection as a full line: extend the drawn part when a perpendicular's foot falls beyond it",
+   "new_element": "The line of reflection is infinite, not limited to the part that is drawn",
+   "cases": "Only part of line m is drawn, shorter than the figure, with arrowheads showing that it continues. A vertex whose perpendicular meets the line beyond the drawn part. Oblique and vertical cases.",
+   "prior": [
+    {
+     "skill": "Oblique-line reflection with tools",
+     "topic": "subgoal:oblique-line-tools",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Lines extend without end",
+     "topic": "primary.geometry.lines-planes-parallel-perpendicular-intersecting",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.line-ends-where-drawing-ends"
+   ],
+   "standards": [
+    "8.G.A.1",
+    "HSG-CO.A.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "verify-point-pair",
+   "stage": 3,
+   "order": 16,
+   "title": "Accept or reject a proposed point image using the full criterion",
+   "new_element": "Using the full criterion (PP' perpendicular to the line and bisected by it; points on the line fixed) as a test",
+   "cases": "Correct pairs; equal distances but different perpendicular feet (shifted); unequal distances; same-side candidates; fixed points. Marked diagrams first, then drawings where the student checks the right angle at M (where PP' crosses the line) with the right-angle tool and compares PM and MP' directly by measuring or by a paper strip, without halving PP'.",
+   "prior": [
+    {
+     "skill": "Common-perpendicular condition",
+     "topic": "subgoal:common-perpendicular",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Equal distance on opposite sides",
+     "topic": "subgoal:equal-distance-opposite-side",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Fixed-point case",
+     "topic": "subgoal:fixed-points",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Read right-angle and equal-length marks",
+     "topic": "subgoal:read-diagram-marks",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Measure or directly compare two lengths (PM and MP')",
+     "topic": "primary.measurement.measure-length-ruler",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Check a right angle",
+     "topic": "primary.geometry.angle-types",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.reflection-one-condition-only"
+   ],
+   "standards": [
+    "8.G.A.1",
+    "HSG-CO.A.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "audit-polygon",
+   "stage": 3,
+   "order": 17,
+   "title": "Audit every corresponding vertex and the connections of a proposed polygon image",
+   "new_element": "Extending the point test to every corresponding vertex pair and to the edge connections of a polygon",
+   "cases": "One wrong vertex among correct ones; wrong labels or connections; touching and crossing figures; an image reflected across a different parallel line.",
+   "prior": [
+    {
+     "skill": "Point-pair verification",
+     "topic": "subgoal:verify-point-pair",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Polygon reflection including touching/crossing cases",
+     "topic": "subgoal:polygon-touching-crossing",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.accepts-work-because-whole-looks-right",
+    "mc.transformations.one-point-checked-for-whole-figure"
+   ],
+   "standards": [
+    "8.G.A.1",
+    "HSG-CO.A.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "same-shape-not-enough",
+   "stage": 3,
+   "order": 18,
+   "title": "Explain why matching size and shape do not make a figure the reflection in the given line",
+   "new_element": "Distinguishing a congruent flipped copy from the reflection in the specified line",
+   "cases": "A correct reflection shifted along the line (glide); a copy reflected in a different parallel line; a slid copy. Asymmetric polygons.",
+   "prior": [
+    {
+     "skill": "Polygon audit",
+     "topic": "subgoal:audit-polygon",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.reflection-equals-any-congruent-copy"
+   ],
+   "standards": [
+    "8.G.A.1",
+    "MA.8.GR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "orientation-test",
+   "stage": 3,
+   "order": 19,
+   "title": "Use reversed vertex order as a quick rejection test, knowing it cannot confirm a reflection",
+   "new_element": "Orientation (vertex order) as a necessary but not sufficient condition: same order rules a reflection out, reversed order settles nothing",
+   "cases": "Labeled, nondegenerate triangles and quadrilaterals. A slid copy and a rotated copy (same vertex order: reject at once). A true reflection, a glide reflection (reflected, then shifted along the line) and a stretched flipped copy (all reversed: orientation cannot decide, so apply the vertex-pair test).",
+   "prior": [
+    {
+     "skill": "Orientation reversal as the visible flip",
+     "topic": "subgoal:flip-not-slide",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Polygon audit (vertex-pair test)",
+     "topic": "subgoal:audit-polygon",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Same shape is not enough",
+     "topic": "subgoal:same-shape-not-enough",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.necessary-property-as-sufficient-test",
+    "mc.transformations.reflection-equals-any-congruent-copy"
+   ],
+   "standards": [
+    "8.G.A.1",
+    "8.10A",
+    "MA.8.GR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "fold-perpendicular-bisector",
+   "stage": 3,
+   "order": 20,
+   "title": "Fold point A onto point A' to find the line through the midpoint of AA' perpendicular to it",
+   "new_element": "The perpendicular bisector of a segment, obtained as the fold that carries one endpoint onto the other",
+   "cases": "Two points on patty or tracing paper in various orientations: fold so A lands exactly on A', then check that the crease crosses AA' at a right angle and that the two parts of AA' are equal. On a grid, pairs an even number of squares apart along a grid line or diagonal: count equal steps in from both ends to find the midpoint, then draw the perpendicular with the right-angle tool. Compass-and-straightedge construction is not required here.",
+   "prior": [
+    {
+     "skill": "Point-to-image correspondence under a fold",
+     "topic": "subgoal:fold-correspondence",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Point-pair verification (right angle and equal parts)",
+     "topic": "subgoal:verify-point-pair",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Construct the perpendicular through a point",
+     "topic": "subgoal:construct-perpendicular",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.opposite-sides-suffice-for-reflection",
+    "mc.transformations.mirror-line-not-perpendicular-bisector"
+   ],
+   "standards": [
+    "HSG-CO.A.4",
+    "HSG-CO.A.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "locate-mirror-line",
+   "stage": 3,
+   "order": 21,
+   "title": "Given a figure and its image, locate the line of reflection and check it with a second pair",
+   "new_element": "Inverse problem: building the line of reflection as the perpendicular bisector of a corresponding pair",
+   "cases": "Plotted, labeled points without ordered pairs. A vertical or horizontal line on a grid, then a 45-degree grid line, then an oblique line on plain paper. Choose a corresponding pair with A different from A'. Method is the student's choice: folding/tracing (always allowed, including pairs an odd number of squares apart) or grid step counting where the spacing allows. A vertex that is its own image lies on the line but cannot determine it alone; a second, moving pair is still needed.",
+   "prior": [
+    {
+     "skill": "Point-pair verification",
+     "topic": "subgoal:verify-point-pair",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Perpendicular bisector by folding or counting",
+     "topic": "subgoal:fold-perpendicular-bisector",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Fixed-point case",
+     "topic": "subgoal:fixed-points",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Perpendicular direction to a 45-degree grid line (only when the grid-counting method is chosen)",
+     "topic": "subgoal:diagonal-grid-reflect",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.one-point-checked-for-whole-figure",
+    "mc.transformations.line-symmetry-only-vertical-lines",
+    "mc.geometric-proof.straightedge-misaligned"
+   ],
+   "standards": [
+    "8.G.A.1",
+    "HSG-CO.A.4",
+    "HSG-CO.A.5",
+    "MA.8.GR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "diagnose-error",
+   "stage": 3,
+   "order": 22,
+   "title": "Find and explain the error in a worked (incorrect) reflection",
+   "new_element": "Naming the procedural cause of a wrong image (not only that it is wrong)",
+   "cases": "Student work showing a translation error, a diagonal treated as vertical, an off-by-one count, a cell-center crossing treated as a grid corner, and a distance copied from P instead of from the line.",
+   "prior": [
+    {
+     "skill": "Polygon audit",
+     "topic": "subgoal:audit-polygon",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Grid point reflection",
+     "topic": "subgoal:grid-point-reflect",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Diagonal grid reflection, including small steps to a cell center",
+     "topic": "subgoal:diagonal-half-steps",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.reason-not-linked-to-task"
+   ],
+   "standards": [
+    "8.G.A.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "exact-vs-measured",
+   "stage": 3,
+   "order": 23,
+   "title": "Distinguish a measurement-based check from a justification based on given exact information",
+   "new_element": "Approximate measured evidence versus exact given relationships",
+   "cases": "One drawing whose measured distances are given as nearly equal, and one not-to-scale diagram with equal-length and right-angle marks. Point or triangle cases.",
+   "prior": [
+    {
+     "skill": "Point-pair verification",
+     "topic": "subgoal:verify-point-pair",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read right-angle and equal-length marks as given facts",
+     "topic": "subgoal:read-diagram-marks",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.measurement-treated-as-exact",
+    "mc.angles.trusts-diagram-appearance"
+   ],
+   "standards": [
+    "8.G.A.1",
+    "HSG-CO.A.4"
+   ],
+   "scope": "core"
+  }
+ ]
+}

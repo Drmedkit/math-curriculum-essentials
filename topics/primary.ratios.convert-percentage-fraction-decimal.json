@@ -1,0 +1,998 @@
+{
+ "id": "primary.ratios.convert-percentage-fraction-decimal",
+ "title": "Convert between percents, fractions, and decimals",
+ "strand": "Ratios & Percentages",
+ "grade": "6",
+ "grade_note": "6",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Using a hundred grid, a double number line or concrete models (two-color counters, base-ten pieces) with the whole labeled 1 = 100%, show and explain why a fraction, a decimal and a percent name the same amount of that whole (e.g., 1/4, 0.25, 25%; 5/4, 1.25, 125%), state which whole the amount refers to, and tell a part-to-whole share apart from a part-to-part ratio."
+  },
+  {
+   "stage": 2,
+   "text": "Convert in all six directions among fractions (including mixed numbers), decimals and percents without changing the value, for values from 0 through 3 whose exact decimal has at most three places (0% through 300% in steps of 0.1 percentage point, such as 37.5%, 0.5% and 162.5%) and whose fraction has a lowest-terms denominator dividing 100 or 1000; keep exact equality (no rounded value written with '='), accept any equivalent fraction unless a form is asked, and choose an efficient route, with at least 11 of 12 correct on an unprompted mixed set (provisional)."
+  },
+  {
+   "stage": 3,
+   "text": "Decide whether a converted value is 100 times too large or too small, correct it, and use a labeled hundred grid, percent strip or double number line to explain why the corrected value is the same amount of the stated whole, in bare-number items and simple context reports (route, tank, survey, cents of a dollar)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "6.RP.A.3.c",
+   "4.NF.A.1",
+   "4.NF.C.5",
+   "4.NF.C.6",
+   "4.NF.B.3.b",
+   "4.NBT.B.5",
+   "4.OA.B.4",
+   "5.NBT.A.2",
+   "5.NBT.A.3.a",
+   "5.NBT.A.3.b",
+   "6.RP.A.1",
+   "7.EE.B.3"
+  ],
+  "teks": [
+   "6.4E",
+   "6.4F",
+   "6.4G",
+   "6.5C",
+   "6A.2C",
+   "6A.2D",
+   "6A.2E",
+   "6A.5C"
+  ],
+  "best": [
+   "MA.6.NSO.3.5",
+   "MA.6.NSO.1.1"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.fractions.fraction-decimal-simple",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "hundredths-three-names",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.ratios.percentage-concept-introduction",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "hundredths-three-names",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.divide-by-10-100-1000",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "pct-to-dec",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.multiply-by-10-100-1000",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "dec-to-pct",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.fractions.mixed-numbers-improper-fractions-understand",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "above-one",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.fractions.fractions-on-number-line",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "double-number-line",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.multiply-1-by-2-3-digits",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "factor-pairs-100-1000",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.fractions.mixed-numbers-improper-fractions-understand",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "split-whole-part",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.multiply-2-by-2-digits",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "thousandths-target",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.ratios.ratio-language-per-out-of-of",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "reference-whole",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.fractions.fraction-percentage-simple",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "rename-via-hundredths",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "hundredths-three-names",
+   "stage": 1,
+   "order": 1,
+   "title": "Name a hundredths amount as a fraction, a decimal and a percent",
+   "new_element": "% as a third name for the same hundredths of a labeled whole",
+   "cases": "10x10 grid with the whole labeled 1 = 100%. Whole-number hundredths from 0 to 100, including 0/100 = 0 = 0%, 7/100 = 0.07 = 7%, 40/100 = 0.4 = 40% and 100/100 = 1 = 100%.",
+   "prior": [
+    {
+     "skill": "Model a percent as parts per hundred on a grid",
+     "topic": "primary.ratios.percentage-concept-introduction",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "L1 slice only: read and write tenths and hundredths in both notations (0.37 = 37/100, 0.4 = 0.40 = 40/100, 0.07 = 7/100) and familiar equivalents (1/2 = 0.5, 1/4 = 0.25, 3/4 = 0.75)",
+     "topic": "primary.fractions.fraction-decimal-simple",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Decimal place value for tenths and hundredths",
+     "topic": "primary.numbers.decimals-place-value",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.appends-percent-sign-to-unscaled-value",
+    "mc.percent.compares-digits-across-forms",
+    "mc.fractions-concept.different-forms-different-numbers"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "4.NF.C.6",
+    "6.4E",
+    "6.4G",
+    "6.5C",
+    "6A.2D",
+    "6A.2E",
+    "6A.5C",
+    "MA.6.NSO.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "rename-via-hundredths",
+   "stage": 1,
+   "order": 2,
+   "title": "Rename a non-hundredths fraction by re-partitioning the whole into 100 parts",
+   "new_element": "re-partitioning the same whole into 100 equal parts to rename a fraction",
+   "cases": "Denominators 2, 4, 5, 10, 20, 25, 50 (1/4 = 25 squares = 0.25 = 25%; 2/5 = 40 squares; 3/10 = 30 squares). Grid and percent strip. Students derive the benchmark pairs here; they do not need to know them beforehand. Students who already know the benchmark pairs from Convert fractions and percents: simple cases may use them as a shortcut (non-blocking recommendation).",
+   "prior": [
+    {
+     "skill": "subgoal:hundredths-three-names",
+     "topic": "subgoal:hundredths-three-names",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Equivalent fractions with an area model",
+     "topic": "primary.fractions.equivalent-fractions",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.fraction-digits-after-decimal-point",
+    "mc.percent.fraction-digits-as-percent-numeral"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "4.NF.A.1",
+    "4.NF.C.5",
+    "6.4G",
+    "6.4F",
+    "6A.2D",
+    "MA.6.NSO.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "reference-whole",
+   "stage": 1,
+   "order": 3,
+   "title": "Identify the whole that a fraction or percent refers to",
+   "new_element": "explicit choice of the reference whole before naming a fraction or percent",
+   "cases": "Strips or areas split into two colored parts (3 red, 2 blue). Contrast a part-to-whole statement (red is 3/5 = 60% of the strip, the same amount of the specified whole) with a part-to-part ratio (3 red to 2 blue). No percent-of-quantity computation. 'Ratio' is used only for the part-to-part versus part-to-whole contrast.",
+   "prior": [
+    {
+     "skill": "subgoal:rename-via-hundredths",
+     "topic": "subgoal:rename-via-hundredths",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Fraction as part of a whole",
+     "topic": "primary.fractions.fraction-as-part-of-whole",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read 'out of', 'of the' and 'for every A there are B' / 'the ratio of A to B' as part-of-whole versus ordered comparison",
+     "topic": "primary.ratios.ratio-language-per-out-of-of",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.confuses-whole-with-other-part"
+   ],
+   "standards": [
+    "6.RP.A.1",
+    "6.RP.A.3.c",
+    "6.5C",
+    "6A.2E"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "concrete-ratio-percent-models",
+   "stage": 1,
+   "order": 4,
+   "title": "Build ratios and percents with concrete models and record the part-to-whole share as a fraction, a decimal and a percent",
+   "new_element": "physical models linked to ratio, fraction, decimal and percent notation",
+   "cases": "Two-color counters or linked cubes with totals 2, 4, 5, 10, 20, 25 and 50 (3 red and 2 blue: 3 to 2 (3:2) part-to-part, 3 to 5 (3:5) part-to-whole; 3/5 = 0.6 = 60% of the identified whole). Base-ten pieces (flats, rods, units) on a hundred mat for percents (a rod = 10% = 0.1 of the flat). Colon notation is read aloud as '3 to 2' and is supplied on the card; students record the part-to-whole share in all three forms and say in a sentence why the part-to-part ratio 3:2 is not 150% or 3/2 of the whole.",
+   "prior": [
+    {
+     "skill": "subgoal:reference-whole",
+     "topic": "subgoal:reference-whole",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal:rename-via-hundredths",
+     "topic": "subgoal:rename-via-hundredths",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read 'for every A there are B' / 'the ratio of A to B' as an ordered comparison",
+     "topic": "primary.ratios.ratio-language-per-out-of-of",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.confuses-whole-with-other-part"
+   ],
+   "standards": [
+    "6.4E",
+    "6A.5C",
+    "6.5C"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "double-number-line",
+   "stage": 1,
+   "order": 5,
+   "title": "Place a fraction, a decimal and a percent at one point on a double number line",
+   "new_element": "double number line aligning the 0-1 scale with the 0%-100% scale",
+   "cases": "Values from 0 to 1. A line marked 0-1 above and 0%-100% below. Items such as 3/5, 0.6, 60% and 1/4, 0.25, 25%.",
+   "prior": [
+    {
+     "skill": "subgoal:rename-via-hundredths",
+     "topic": "subgoal:rename-via-hundredths",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Locate fractions on a number line",
+     "topic": "primary.fractions.fractions-on-number-line",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.fractions-concept.different-forms-different-numbers"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "6.4F",
+    "6.5C",
+    "6A.2C",
+    "6A.2E",
+    "MA.6.NSO.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "above-one",
+   "stage": 1,
+   "order": 6,
+   "title": "Extend the same-amount idea past one whole (percents above 100%)",
+   "new_element": "percents greater than 100% as more than one whole",
+   "cases": "Values from 1 to 3: 5/4 = 1.25 = 125%, 3/2 = 1.5 = 150%, 2 = 200%, 3 = 300%. Use an extended double number line or repeated equal grids.",
+   "prior": [
+    {
+     "skill": "subgoal:double-number-line",
+     "topic": "subgoal:double-number-line",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Improper fractions as amounts greater than one whole",
+     "topic": "primary.fractions.mixed-numbers-improper-fractions-understand",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.fraction-numerator-copied-after-point",
+    "mc.fractions-concept.fraction-must-be-less-than-one"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "6.4F",
+    "6A.2C",
+    "MA.6.NSO.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "pct-to-dec",
+   "stage": 2,
+   "order": 7,
+   "title": "Convert a whole-number percent to a decimal by dividing by 100",
+   "new_element": "choosing division by 100 when removing the % sign",
+   "cases": "Whole-number percents from 0% to 300%: 0% -> 0, 8% -> 0.08, 45% -> 0.45, 40% -> 0.4, 100% -> 1, 250% -> 2.5. Include leading and placeholder zeros.",
+   "prior": [
+    {
+     "skill": "subgoal:hundredths-three-names",
+     "topic": "subgoal:hundredths-three-names",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Divide by 100 using place value",
+     "topic": "primary.numbers.divide-by-10-100-1000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.fraction-numerator-copied-after-point",
+    "mc.percent.percent-numeral-without-dividing-by-100",
+    "mc.decimals.dollars-cents-point-misplaced"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "5.NBT.A.2",
+    "6.4G",
+    "6A.2D",
+    "MA.6.NSO.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "dec-to-pct",
+   "stage": 2,
+   "order": 8,
+   "title": "Convert a decimal to a percent by multiplying by 100",
+   "new_element": "choosing multiplication by 100 when writing a value in percent notation",
+   "cases": "0 -> 0%, 0.37 -> 37%, 0.5 -> 50% (append a zero), 0.07 -> 7%, 1 -> 100%, 1.2 -> 120%. Decimals to hundredths only; decimals that give a decimal-valued percent come in decimal-percents.",
+   "prior": [
+    {
+     "skill": "subgoal:hundredths-three-names",
+     "topic": "subgoal:hundredths-three-names",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Multiply a decimal by 100 using place value",
+     "topic": "primary.numbers.multiply-by-10-100-1000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.appends-percent-sign-to-unscaled-value",
+    "mc.percent.compares-digits-across-forms"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "5.NBT.A.2",
+    "6.4G",
+    "6A.2D",
+    "MA.6.NSO.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "factor-pairs-100-1000",
+   "stage": 2,
+   "order": 9,
+   "title": "Find the missing factor that makes 100 or 1000",
+   "new_element": "the factor pairs of 100 and 1000 as missing-factor facts",
+   "cases": "Bare-number missing-factor items with no fractions: 2 x _ = 100, 4 x _ = 100, 5 x _ = 100, 20 x _ = 100, 25 x _ = 100, 50 x _ = 100; 8 x _ = 1000, 40 x _ = 1000, 125 x _ = 1000, 200 x _ = 1000, 250 x _ = 1000, 500 x _ = 1000. Students derive pairs with strategies (doubling: 2 x 125 = 250, 4 x 125 = 500, 8 x 125 = 1000; place value: 4 x 25 = 100 so 40 x 25 = 1000; quarters of a dollar). Memorized recall is not required.",
+   "prior": [
+    {
+     "skill": "Basic multiplication facts (entry check on an ancestor)",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Related division facts (entry check on an ancestor)",
+     "topic": "primary.numbers.division-facts",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply by 10 and 100 using place value",
+     "topic": "primary.numbers.multiply-by-10-100-1000",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a two- or three-digit number by a one-digit number (2 x 125, 4 x 25, 8 x 125, 4 x 250)",
+     "topic": "primary.numbers.multiply-1-by-2-3-digits",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.factor-pairs-100-1000",
+    "mc.mul-div.missing-factor-by-subtraction"
+   ],
+   "standards": [
+    "4.NBT.B.5",
+    "4.OA.B.4",
+    "6.RP.A.3.c"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "split-whole-part",
+   "stage": 2,
+   "order": 10,
+   "title": "Split a fraction greater than 1 into whole ones and a fraction less than 1 before converting",
+   "new_element": "decomposing an amount above 1 into whole ones (each = 1 = 100%) plus a proper fraction as a conversion step",
+   "cases": "Improper fractions and mixed numbers from 1 to 3 whose lowest-terms denominator divides 1000: 11/4 = 8/4 + 3/4 = 2 + 3/4; 13/8 = 8/8 + 5/8 = 1 + 5/8; 119/40 = 80/40 + 39/40 = 2 + 39/40; 1499/500 = 2 + 499/500; 1 5/8 is already split. Subtract one whole (b/b) at a time, at most twice. Each whole is recorded as 1 = 100%, so 2 + 3/4 = 200% + 75% = 275% and 2 + 1/4 = 2.25 = 225% (only benchmark fractional parts inside this sub-goal). Purpose: the split keeps every later numerator product inside the multiplication components (one-digit x up to three-digit; two-digit x 25), whereas direct scaling would need 11 x 25, 13 x 125, 119 x 25 or 1499 x 2. Direct products are accepted from students who compute them correctly.",
+   "prior": [
+    {
+     "skill": "subgoal:above-one",
+     "topic": "subgoal:above-one",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Record a fraction greater than 1 as a decomposition into wholes and a fraction (11/4 = 4/4 + 4/4 + 3/4 = 2 3/4)",
+     "topic": "primary.fractions.mixed-numbers-improper-fractions-understand",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:rename-via-hundredths",
+     "topic": "subgoal:rename-via-hundredths",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.misreads-mixed-number-percents",
+    "mc.percent.whole-one-confused-with-1-percent",
+    "mc.fractions-concept.mixed-number-whole-part-mishandled"
+   ],
+   "standards": [
+    "4.NF.B.3.b",
+    "6.RP.A.3.c",
+    "MA.6.NSO.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "frac-to-pct-scale",
+   "stage": 2,
+   "order": 11,
+   "title": "Convert a fraction to a decimal and a percent by scaling to hundredths",
+   "new_element": "applying the missing factor to numerator and denominator to reach denominator 100, then reading the decimal and percent",
+   "cases": "Proper and improper fractions and mixed numbers with lowest-terms denominators 2, 4, 5, 10, 20, 25, 50, up to 3: 3/20 = 15/100 = 0.15 = 15%; 11/20 = 55/100 = 55%; 49/50 = 98/100 = 98%; 5/4 = 1 + 1/4 = 125%; 11/4 = 2 + 3/4 = 275%. For denominators 2, 4 and 5, fractions above 1 are split first (split-whole-part) so the numerator product stays one-digit x two-digit; for 10, 20, 25 and 50 the direct product (59/20 = 295/100) is already a two-digit x one-digit product. Unreduced inputs such as 6/24 may appear; renaming them with equivalent fractions (6/24 = 1/4) is enough, with no simplify-fractions gate. Optional, non-gating alternative for students who already divide decimals: numerator ÷ denominator (3 ÷ 4 = 0.75).",
+   "prior": [
+    {
+     "skill": "subgoal:rename-via-hundredths",
+     "topic": "subgoal:rename-via-hundredths",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal:factor-pairs-100-1000",
+     "topic": "subgoal:factor-pairs-100-1000",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:split-whole-part",
+     "topic": "subgoal:split-whole-part",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Generate equivalent fractions by multiplying numerator and denominator by the same factor (entry check on an ancestor)",
+     "topic": "primary.fractions.equivalent-fractions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Basic multiplication facts (entry check on an ancestor)",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply the numerator by the factor, one-digit x two-digit or two-digit x one-digit (7 x 25, 3 x 20, 19 x 5, 49 x 2)",
+     "topic": "primary.numbers.multiply-1-by-2-3-digits",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.additive-keep-difference",
+    "mc.ratio-rate.scale-only-one-term"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "4.NF.A.1",
+    "4.NBT.B.5",
+    "6.4G",
+    "6A.2D",
+    "MA.6.NSO.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "pct-to-frac",
+   "stage": 2,
+   "order": 12,
+   "title": "Convert a percent to a fraction by writing it over 100",
+   "new_element": "a percent numeral written as a fraction over 100",
+   "cases": "Whole-number percents from 0% to 300%: 35% = 35/100 (= 7/20 when simplest form is asked), 120% = 120/100 = 6/5 (or 1 1/5), 0% = 0/100 = 0. Any equivalent fraction or mixed number is accepted unless a form is explicitly asked; when it is, reduction stays within scaling down by a common factor (equivalent-fractions component).",
+   "prior": [
+    {
+     "skill": "subgoal:hundredths-three-names",
+     "topic": "subgoal:hundredths-three-names",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Generate equivalent fractions by scaling down by a common factor (entry check on an ancestor)",
+     "topic": "primary.fractions.equivalent-fractions",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.fractions-concept.rejects-correct-unfinished-form",
+    "mc.fractions-concept.swaps-numerator-and-denominator"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "4.NF.A.1",
+    "6.4G",
+    "6A.2D",
+    "MA.6.NSO.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "thousandths-target",
+   "stage": 2,
+   "order": 13,
+   "title": "Convert between fractions and decimals using thousandths (lowest-terms denominators that divide 1000)",
+   "new_element": "1000 as the scaling target (thousandths)",
+   "cases": "Fraction <-> decimal only, no percents. Lowest-terms denominators 8, 40, 125, 200, 250, 500: 3/8 = 375/1000 = 0.375; 13/8 = 1 + 5/8 = 1 + 625/1000 = 1.625; 27/40 = 675/1000 = 0.675; 1/200 = 5/1000 = 0.005; 1499/500 = 2 + 499/500 = 2.998. Fractions above 1 are split first (split-whole-part) when the denominator is 8, 40 or 500. Denominator 40: two-digit numerator x 25 by partial products (27 x 25 = 20 x 25 + 7 x 25), or by scaling twice (27/40 = 135/200 = 675/1000). Decimals to three places with internal or trailing zeros: 0.040 = 40/1000 = 1/25; 0.375 = 375/1000. Any equivalent fraction is accepted unless simplest form is asked. Unreduced inputs such as 6/16 may appear and are renamed with equivalent fractions (6/16 = 3/8); no simplify-fractions gate. Optional, non-gating alternative: 3 ÷ 8 = 0.375 by decimal division for students who already have it.",
+   "prior": [
+    {
+     "skill": "subgoal:frac-to-pct-scale",
+     "topic": "subgoal:frac-to-pct-scale",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:split-whole-part",
+     "topic": "subgoal:split-whole-part",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:factor-pairs-100-1000",
+     "topic": "subgoal:factor-pairs-100-1000",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read and write decimals to thousandths, including internal and trailing zeros (entry check on an ancestor)",
+     "topic": "primary.numbers.decimals-place-value",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a numerator of up to three digits by a one-digit factor (3 x 125, 5 x 125, 499 x 2, 137 x 8)",
+     "topic": "primary.numbers.multiply-1-by-2-3-digits",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a two-digit number by a two-digit number with partial products (27 x 25 = 20 x 25 + 7 x 25)",
+     "topic": "primary.numbers.multiply-2-by-2-digits",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.fractions-concept.renaming-changes-amount",
+    "mc.estimation.rounded-value-treated-as-exact",
+    "mc.decimals.every-decimal-over-one-hundred"
+   ],
+   "standards": [
+    "5.NBT.A.3.a",
+    "4.NF.A.1",
+    "4.NBT.B.5",
+    "6.4G",
+    "MA.6.NSO.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "decimal-percents",
+   "stage": 2,
+   "order": 14,
+   "title": "Convert between a decimal and a percent whose numeral is itself a decimal (including percents below 1%)",
+   "new_element": "a percent numeral that is itself a decimal",
+   "cases": "Decimal <-> percent only, both directions, decimals to three places: 0.375 <-> 37.5%, 0.125 <-> 12.5%, 0.005 <-> 0.5%, 0.001 <-> 0.1%, 1.625 <-> 162.5%, 0.065 <-> 6.5% (a sales-tax-style rate inside the three-place scope). Rates that need four or more places (7.25% = 0.0725) are outside the core.",
+   "prior": [
+    {
+     "skill": "subgoal:pct-to-dec",
+     "topic": "subgoal:pct-to-dec",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:dec-to-pct",
+     "topic": "subgoal:dec-to-pct",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read and write decimals to thousandths (entry check on an ancestor)",
+     "topic": "primary.numbers.decimals-place-value",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.appends-percent-sign-to-unscaled-value",
+    "mc.percent.percent-numerals-must-be-whole",
+    "mc.percent.percent-numeral-without-dividing-by-100",
+    "mc.decimals.dollars-cents-point-misplaced"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "5.NBT.A.2",
+    "5.NBT.A.3.a",
+    "6.4G",
+    "MA.6.NSO.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "compose-via-decimal",
+   "stage": 2,
+   "order": 15,
+   "title": "Convert between a fraction and a decimal-valued percent by passing through the decimal",
+   "new_element": "chaining two learned conversions through a decimal intermediate",
+   "cases": "3/8 -> 0.375 -> 37.5%; 1/8 -> 12.5%; 13/8 -> 1.625 -> 162.5%; 1/200 -> 0.005 -> 0.5%; 12.5% -> 0.125 -> 125/1000 (= 1/8 when simplest form is asked); 62.5% -> 5/8. Any equivalent fraction is accepted unless simplest form is asked.",
+   "prior": [
+    {
+     "skill": "subgoal:thousandths-target",
+     "topic": "subgoal:thousandths-target",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:decimal-percents",
+     "topic": "subgoal:decimal-percents",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.rounded-value-treated-as-exact",
+    "mc.percent.appends-percent-sign-to-unscaled-value",
+    "mc.decimals.reads-decimal-as-whole-number"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "6.4G",
+    "MA.6.NSO.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "benchmark-recall",
+   "stage": 2,
+   "order": 16,
+   "title": "Retain the benchmark equivalences for quick use",
+   "new_element": "a retained benchmark set used without re-deriving each conversion",
+   "cases": "About 20 equivalences in all three directions: halves, fourths, fifths, tenths, 1/100 (core set), and eighths (1/8 = 0.125 = 12.5%). Thirds stay out because their decimals repeat (extended topic). Quick derivation from a known benchmark is accepted (3/4 from 1/4; 1/8 by halving 1/4). Automatic recall of the core set is a practice goal, not a gate.",
+   "prior": [
+    {
+     "skill": "subgoal:frac-to-pct-scale",
+     "topic": "subgoal:frac-to-pct-scale",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:compose-via-decimal",
+     "topic": "subgoal:compose-via-decimal",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.fraction-digits-as-percent-numeral"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "6.4F",
+    "6.4G",
+    "MA.6.NSO.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "route-selection",
+   "stage": 2,
+   "order": 17,
+   "title": "Choose an efficient conversion route in a mixed set, with no direction prompt",
+   "new_element": "selecting a conversion route when the direction is not prompted",
+   "cases": "All six directions, with values from 0 to 3 whose exact decimal has at most three places. Include 0, 1, benchmarks, internal zeros, decimal-valued percents, values above 100%, and fraction <-> decimal-valued percent items.",
+   "prior": [
+    {
+     "skill": "subgoal:pct-to-dec",
+     "topic": "subgoal:pct-to-dec",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:dec-to-pct",
+     "topic": "subgoal:dec-to-pct",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:frac-to-pct-scale",
+     "topic": "subgoal:frac-to-pct-scale",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:pct-to-frac",
+     "topic": "subgoal:pct-to-frac",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:thousandths-target",
+     "topic": "subgoal:thousandths-target",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:decimal-percents",
+     "topic": "subgoal:decimal-percents",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:compose-via-decimal",
+     "topic": "subgoal:compose-via-decimal",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:benchmark-recall",
+     "topic": "subgoal:benchmark-recall",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.rounded-value-treated-as-exact",
+    "mc.reasoning-language.last-practiced-method-for-everything"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "7.EE.B.3",
+    "6.4G",
+    "6A.2D",
+    "MA.6.NSO.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "size-check",
+   "stage": 3,
+   "order": 18,
+   "title": "Check whether a converted value is the right size using the benchmarks 0%, 1%, 50%, 100%",
+   "new_element": "a benchmark magnitude check used as an error detector",
+   "cases": "Pairs that differ by a factor of 100 (0.4 vs 0.4% vs 40%). Ordering mixed forms (0.4, 4%, 1/40, 40%, 0.4%), all within three decimal places. Values above 1.",
+   "prior": [
+    {
+     "skill": "subgoal:benchmark-recall",
+     "topic": "subgoal:benchmark-recall",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:route-selection",
+     "topic": "subgoal:route-selection",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Compare decimals by place value (5.NBT.A.3.b)",
+     "topic": "primary.numbers.decimals-place-value",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.more-fractional-positions-means-greater",
+    "mc.percent.compares-digits-across-forms"
+   ],
+   "standards": [
+    "5.NBT.A.3.b",
+    "6.RP.A.3.c",
+    "MA.6.NSO.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "error-direction",
+   "stage": 3,
+   "order": 19,
+   "title": "Name the size and direction of a factor-of-100 error and correct it",
+   "new_element": "naming the factor and direction of a claimed conversion's discrepancy",
+   "cases": "Factor-of-100 errors only, in both directions. 100 times too small: decimal read as a percent (0.6 = 0.6%), fraction converted twice (3/4 = 0.75%). 100 times too large: percent read as a whole number (8% = 8), decimal multiplied by 100 twice (0.05 = 500%). Familiar numbers first, then decimal-valued percents (0.375 = 0.375%; 12.5% = 12.5). Factor-of-10 slips (8% = 0.8) are not scored here; they are handled in pct-to-dec practice.",
+   "prior": [
+    {
+     "skill": "subgoal:size-check",
+     "topic": "subgoal:size-check",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:route-selection",
+     "topic": "subgoal:route-selection",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.factor-of-100-repair-wrong-direction",
+    "mc.reasoning-language.changes-answer-without-locating-error"
+   ],
+   "standards": [
+    "5.NBT.A.2",
+    "6.RP.A.3.c",
+    "MA.6.NSO.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "model-justify",
+   "stage": 3,
+   "order": 20,
+   "title": "Use a labeled model to justify the corrected equivalence",
+   "new_element": "using the model as evidence that links the error to its correction",
+   "cases": "A familiar hundred grid, percent strip or double number line with the whole labeled 1 = 100%. Errors such as 0.6 = 0.6%, 40% = 40, 3/4 = 0.75%. No new diagram format.",
+   "prior": [
+    {
+     "skill": "subgoal:error-direction",
+     "topic": "subgoal:error-direction",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:double-number-line",
+     "topic": "subgoal:double-number-line",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Model a percent as parts per hundred on a grid",
+     "topic": "primary.ratios.percentage-concept-introduction",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.reason-not-linked-to-task"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "6.5C",
+    "6A.2E"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "context-report",
+   "stage": 3,
+   "order": 21,
+   "title": "Correct a factor-of-100 error in a simple context report",
+   "new_element": "transferring the model-based correction to a context while keeping its reference whole",
+   "cases": "Portion of a route completed, a tank filled, a survey share, or cents as part of a dollar, with the reference whole stated. No tax, discount, percent change or unknown-whole calculation (those belong to percent-of-quantity and later topics).",
+   "prior": [
+    {
+     "skill": "subgoal:model-justify",
+     "topic": "subgoal:model-justify",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:reference-whole",
+     "topic": "subgoal:reference-whole",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.reference-whole-discarded-in-context"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "6.4G",
+    "6A.2D",
+    "7.EE.B.3"
+   ],
+   "scope": "core"
+  }
+ ]
+}

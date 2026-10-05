@@ -1,0 +1,549 @@
+{
+ "id": "primary.numbers.square-roots-of-perfect-squares",
+ "title": "Square roots of perfect squares",
+ "strand": "Numbers & Operations",
+ "grade": "8",
+ "grade_note": "8",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Explain with an area model that √A denotes the nonnegative number whose square is A, the side length of a square with area A (√49 = 7 because a 7-by-7 square has area 49); write and read the radical sign; and use √0 = 0 to show that the value of √A can be 0 and is never negative. Measured by 10 of 10 correct translations between a square diagram, k x k = A and √A = k (provisional, to calibrate in pilot)."
+  },
+  {
+   "stage": 2,
+   "text": "Without a calculator, find the square root of any perfect square from 0 to 225 and check it by squaring; tell whether a whole number up to 225 is a perfect square; and place the square root of a non-perfect square between two consecutive whole numbers, shown as an interval on a number line (7 < √50 < 8 because 49 < 50 < 64). Measured by at least 19 of 20 mixed items correct (provisional, to calibrate in pilot)."
+  },
+  {
+   "stage": 3,
+   "text": "Explain with a squaring check and a counterexample why taking a square root is not dividing by 2, including why agreement at 0 and 4 does not make the operations the same; and find and justify the side length of a square from its area in context, with correct linear units and an area check (144 sq ft gives 12 ft). Measured by a 3-point rubric on unfamiliar items and 4 of 5 context problems correct (provisional, to calibrate in pilot)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "8.EE.A.2",
+   "8.NS.A.2"
+  ],
+  "teks": [
+   "8.2B"
+  ],
+  "best": [
+   "MA.8.NSO.1.7",
+   "MA.8.NSO.1.1"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.numbers.squares-powers",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "perfect-square-as-area",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.measurement.area-rectangle-formula",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "perfect-square-as-area",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.measurement.area-rectangle-formula",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "apply-side-from-area",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.division-facts",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "sqrt-vs-halving",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.numbers.division-facts",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "sqrt-vs-halving",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.squares-powers",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "evaluate-roots-to-100",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.multiplication-facts-1-10",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "evaluate-roots-to-100",
+   "kind": "required",
+   "role": "component",
+   "level": "automatic"
+  },
+  {
+   "topic": "primary.numbers.multiply-2-by-2-digits",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "evaluate-roots-to-225",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "perfect-square-as-area",
+   "stage": 1,
+   "order": 1,
+   "title": "Perfect squares as areas of whole-number squares",
+   "new_element": "A perfect square is the area of a square with a whole-number side (the square of a whole number).",
+   "cases": "Square arrays or tiles with sides 1-10 give areas 1, 4, 9, ..., 100, written n^2. Include 1 x 1 = 1. Non-examples are rectangles such as 2 x 8 = 16 and 3 x 8 = 24: 16 is still a perfect square because 4 x 4 also works, and 24 is not. No calculator.",
+   "prior": [
+    {
+     "skill": "Area as rows x columns of unit squares; square area = side x side (recalled formula)",
+     "topic": "primary.measurement.area-rectangle-formula",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "n^2 means n x n (not 2n); evaluate squares of bases 0-10",
+     "topic": "primary.numbers.squares-powers",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.power-as-base-times-exponent",
+    "mc.exponents-roots.perfect-square-depends-on-arrangement"
+   ],
+   "standards": [
+    "8.EE.A.2",
+    "MA.8.NSO.1.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "side-from-area",
+   "stage": 1,
+   "order": 2,
+   "title": "Find the side length of a square from its area",
+   "new_element": "The inverse question: an unknown side from a known square area, found by reversing known squares (the equal-factor missing factor).",
+   "cases": "Perfect-square areas 1-100 square units. Start with a tiled square, then a diagram with only the area labeled. Include area 1 and area 100. The side is found by reversing known squares (which k gives k x k = A?) and each answer is checked with side x side. No calculator.",
+   "prior": [
+    {
+     "skill": "Perfect square as the area of a whole-number square",
+     "topic": "subgoal:perfect-square-as-area",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Evaluate n^2 (bases 0-10) to find and check a candidate side",
+     "topic": "primary.numbers.squares-powers",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.wrong-unit-dimension",
+    "mc.exponents-roots.root-as-dividing-by-index",
+    "mc.area-perimeter.confuses-area-with-perimeter"
+   ],
+   "standards": [
+    "8.EE.A.2",
+    "MA.8.NSO.1.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "radical-notation",
+   "stage": 1,
+   "order": 3,
+   "title": "Read and write the radical sign",
+   "new_element": "The radical sign: √A denotes the nonnegative number whose square is A, which is the side length of a square with area A.",
+   "cases": "√1 to √100 for perfect squares only. Translate in every direction between a square diagram, k x k = A and √A = k. Read √ aloud as 'the square root of'. Name the radicand (the area) and the value (the side). Single radicals only: no sums, differences or other operations on radical expressions, and no non-perfect-square radicands. No calculator.",
+   "prior": [
+    {
+     "skill": "Find the side from the area",
+     "topic": "subgoal:side-from-area",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.root-as-dividing-by-index",
+    "mc.exponents-roots.ignores-square-root-symbol",
+    "mc.exponents-roots.misreads-radical-sign",
+    "mc.exponents-roots.swaps-radicand-and-root-value"
+   ],
+   "standards": [
+    "8.EE.A.2",
+    "MA.8.NSO.1.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "zero-and-nonnegative",
+   "stage": 1,
+   "order": 4,
+   "title": "√0 = 0, and the value of √A is never negative",
+   "new_element": "The boundary case √0 = 0, which shows that the value of √A can be 0 and is never negative.",
+   "cases": "√0 = 0 (since 0 x 0 = 0) contrasted with √1 = 1. Because √A names a side length, its value is 0 or positive; 0 is included. That -7 is also a square root of 49, and the ± solutions of x^2 = p, are not treated here (taught in secondary-t5-28-square-roots-and-cube-roots). No calculator.",
+   "prior": [
+    {
+     "skill": "Radical notation: √A is the nonnegative number whose square is A",
+     "topic": "subgoal:radical-notation",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Multiplication by zero",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.square-root-of-zero-undefined"
+   ],
+   "standards": [
+    "8.EE.A.2",
+    "MA.8.NSO.1.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "evaluate-roots-to-100",
+   "stage": 2,
+   "order": 5,
+   "title": "Evaluate square roots of perfect squares 0-100",
+   "new_element": "Exact-root evaluation by recalling the matching equal-factor product.",
+   "cases": "Radicands 0, 1, 4, 9, ..., 100 in mixed order, no calculator, each checked by squaring. Entry probe on the prior component: the eleven products 0 x 0 to 10 x 10 from memory, with targeted practice for any missed fact.",
+   "prior": [
+    {
+     "skill": "Radical notation",
+     "topic": "subgoal:radical-notation",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "√0 = 0, nonnegative value of √A",
+     "topic": "subgoal:zero-and-nonnegative",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read n^2 and evaluate squares of bases 0-10 without counting, to check each root",
+     "topic": "primary.numbers.squares-powers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Retrieve the equal-factor products 0 x 0 to 10 x 10 from memory (not derived)",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.root-guessed-without-squaring-check",
+    "mc.exponents-roots.principal-root-as-plus-minus",
+    "mc.exponents-roots.root-as-dividing-by-index"
+   ],
+   "standards": [
+    "8.EE.A.2",
+    "MA.8.NSO.1.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "evaluate-roots-to-225",
+   "stage": 2,
+   "order": 6,
+   "title": "Extend exact roots to perfect squares up to 225",
+   "new_element": "Squares of bases 11-15 (121-225), generated by multiplication and added to the recalled benchmark list.",
+   "cases": "First generate 11^2 to 15^2 (121, 144, 169, 196, 225) by multiplication and verify them; then mix them with the 0-100 set. Optional tens patterns: 400 and 900. Pick a candidate, then check it by squaring. No calculator. The range up to 225 matches the B.E.S.T. MA.8.NSO.1.7 clarification (square roots of perfect squares up to 225); CCSS 8.EE.A.2 says only 'small perfect squares'.",
+   "prior": [
+    {
+     "skill": "Evaluate roots 0-100",
+     "topic": "subgoal:evaluate-roots-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply two two-digit numbers to generate and check 11^2-15^2",
+     "topic": "primary.numbers.multiply-2-by-2-digits",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.root-guessed-without-squaring-check",
+    "mc.exponents-roots.multiple-of-eleven-implies-perfect-square"
+   ],
+   "standards": [
+    "8.EE.A.2",
+    "MA.8.NSO.1.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "perfect-square-test",
+   "stage": 2,
+   "order": 7,
+   "title": "Decide whether a whole number is a perfect square",
+   "new_element": "Classifying a whole number as a perfect square or not.",
+   "cases": "Whole numbers up to 225, such as 64 yes, 72 no, 90 no, 121 yes, 150 no. Both even and odd numbers. Near-miss numbers just above or below a square. No calculator.",
+   "prior": [
+    {
+     "skill": "Exact roots up to 225",
+     "topic": "subgoal:evaluate-roots-to-225",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.perfect-square-wrong-criterion",
+    "mc.exponents-roots.evenness-implies-perfect-square"
+   ],
+   "standards": [
+    "8.EE.A.2",
+    "MA.8.NSO.1.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "consecutive-squares-around-n",
+   "stage": 2,
+   "order": 8,
+   "title": "Find the consecutive perfect squares around a number",
+   "new_element": "Placing a number in the interval between two consecutive perfect squares.",
+   "cases": "Whole numbers 2-224 that are not perfect squares, including numbers just above or just below a square (50, 63, 99, 120). Write 49 < 50 < 64. No calculator.",
+   "prior": [
+    {
+     "skill": "Perfect-square test",
+     "topic": "subgoal:perfect-square-test",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Compare and order whole numbers to 1,000 with < and >",
+     "topic": "primary.numbers.number-sense-to-1000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.nonconsecutive-square-bounds-for-consecutive-request",
+    "mc.exponents-roots.wrong-neighboring-squares"
+   ],
+   "standards": [
+    "8.NS.A.2",
+    "8.2B",
+    "MA.8.NSO.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "bound-root-between-integers",
+   "stage": 2,
+   "order": 9,
+   "title": "Place the root of a non-perfect square between two consecutive whole numbers",
+   "new_element": "Turning bounds on the area into bounds on the side length (root).",
+   "cases": "Radicands 2-224 that are not perfect squares. Write integer bounds such as 7 < √50 < 8 and shade or bracket that interval on a number line from 0 to 15. No point placement inside the interval; stop before decimal refinement (taught in secondary-t5-28). No calculator.",
+   "prior": [
+    {
+     "skill": "Consecutive squares around n",
+     "topic": "subgoal:consecutive-squares-around-n",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Square root as the side of a square with area n",
+     "topic": "subgoal:side-from-area",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.root-by-linear-interpolation",
+    "mc.exponents-roots.squares-as-root-bounds",
+    "mc.exponents-roots.root-as-dividing-by-index"
+   ],
+   "standards": [
+    "8.NS.A.2",
+    "8.2B",
+    "MA.8.NSO.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "nearer-integer",
+   "stage": 2,
+   "order": 10,
+   "title": "Optional: tell which whole number a square root is nearer to",
+   "new_element": "Judging the nearer integer bound by comparing the radicand's distances to the two consecutive squares.",
+   "cases": "Whole-number radicands 2-224 that are not perfect squares. Compare n - k^2 with (k+1)^2 - n: the root is nearer the integer whose square is closer (√50: 50 - 49 = 1, 64 - 50 = 14, so nearer 7). For whole-number radicands this comparison always gives the correct nearer integer and never ties, because it is equivalent to comparing n with k^2 + k + 1/2. Rule stated for whole-number radicands only. No decimals, no calculator.",
+   "prior": [
+    {
+     "skill": "Integer bounds for a root",
+     "topic": "subgoal:bound-root-between-integers",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.nearer-integer-by-wrong-criterion",
+    "mc.exponents-roots.rounds-root-from-radicand-tens-digit",
+    "mc.estimation.rounded-value-treated-as-exact"
+   ],
+   "standards": [
+    "8.NS.A.2",
+    "8.2B",
+    "MA.8.NSO.1.1"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "sqrt-vs-halving",
+   "stage": 3,
+   "order": 11,
+   "title": "Explain why taking a square root is not dividing by two",
+   "new_element": "Contrasting the inverse of squaring with the inverse of doubling.",
+   "cases": "Even perfect squares 16, 36, 64 and 100. Entry probe on the halving component with short targeted practice: halve 36, 64 and 100 by place value (64 = 60 + 4, half is 30 + 2) and check each half by doubling (2 x 32 = 64). In the contrast items the halved value is also shown in the critiqued claim, so the task load is the comparison, not the division. Compare √N with N ÷ 2 using checks such as 6 x 6 versus 2 x 18. Include the reverse error 'squaring is doubling'. Critique a worked student answer. No calculator.",
+   "prior": [
+    {
+     "skill": "Evaluate roots 0-100",
+     "topic": "subgoal:evaluate-roots-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Halve even numbers within the division-fact range (16 ÷ 2 = 8)",
+     "topic": "primary.numbers.division-facts",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Division by 2 as finding the number that doubles to the original (unknown-factor meaning)",
+     "topic": "primary.numbers.division-facts",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Double a two-digit number to check a proposed half (2 x 18 = 36, 2 x 50 = 100); halves of 36, 64 and 100 found by place value, with entry probe and targeted practice in this sub-goal",
+     "topic": "primary.numbers.multiply-2-by-2-digits",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Square root as the inverse of squaring (side from area)",
+     "topic": "subgoal:side-from-area",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.root-as-dividing-by-index"
+   ],
+   "standards": [
+    "8.EE.A.2",
+    "MA.8.NSO.1.7",
+    "MP.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "coincidence-counterexample",
+   "stage": 3,
+   "order": 12,
+   "title": "Refute the halving rule despite the coinciding cases 0 and 4",
+   "new_element": "A counterexample refutes an 'always' rule; outputs that sometimes agree do not make two operations the same.",
+   "cases": "N = 0 and N = 4, where √N = N ÷ 2, set against counterexamples N = 16, 36 and 100. Transfer case: the always-claim √(A + B) = √A + √B, which also holds when A or B is 0 but fails for √(9 + 16) = 5 versus √9 + √16 = 7. The counterexample logic is taught here, in-topic. No algebraic solving of √N = N/2 and no claim that 0 and 4 are the only coinciding inputs. No calculator.",
+   "prior": [
+    {
+     "skill": "Square root versus halving explained with checks",
+     "topic": "subgoal:sqrt-vs-halving",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "√0 = 0 boundary case",
+     "topic": "subgoal:zero-and-nonnegative",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Evaluate roots 0-100",
+     "topic": "subgoal:evaluate-roots-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.expressions.multiplies-sums-part-by-part",
+    "mc.reasoning-language.different-rules-differ-everywhere",
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "8.EE.A.2",
+    "MA.8.NSO.1.7",
+    "MP.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "apply-side-from-area",
+   "stage": 3,
+   "order": 13,
+   "title": "Find and justify a side length from a square area in context",
+   "new_element": "Choosing the square-root model on your own from a verbal context, with units.",
+   "cases": "Square rooms, patios, quilts and tiles with perfect-square areas up to 225 sq ft, sq yd or sq in first, then cm^2 and m^2. One-step side-length problems with the answer in linear units and an area check. No unit conversion, no perimeter or cost second step, no Pythagorean theorem. No calculator.",
+   "prior": [
+    {
+     "skill": "Exact roots up to 225",
+     "topic": "subgoal:evaluate-roots-to-225",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Square root is not halving",
+     "topic": "subgoal:sqrt-vs-halving",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Area in context with square versus linear units",
+     "topic": "primary.measurement.area-rectangle-formula",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.wrong-unit-dimension",
+    "mc.exponents-roots.root-as-dividing-by-index",
+    "mc.area-perimeter.confuses-area-with-perimeter"
+   ],
+   "standards": [
+    "8.EE.A.2",
+    "MA.8.NSO.1.7"
+   ],
+   "scope": "core"
+  }
+ ]
+}

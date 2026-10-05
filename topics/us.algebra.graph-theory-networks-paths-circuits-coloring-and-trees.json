@@ -1,0 +1,1285 @@
+{
+ "id": "us.algebra.graph-theory-networks-paths-circuits-coloring-and-trees",
+ "title": "Graph theory: networks, paths, circuits, coloring and trees",
+ "strand": "Algebra & Modeling",
+ "grade": "HS",
+ "grade_note": "HS Discrete Mathematics (grades 11-12; for example FL Discrete Mathematics Honors or a liberal-arts mathematics course). No CCSSM content standard requires graph theory. The topic covers Florida B.E.S.T. MA.912.LT.2.1, 2.2, 2.4 and 2.5. Topic scope is extension: no core topic depends on it. Its B.E.S.T. sub-goals have scope 'state' and are built now (P15).",
+ "scope": "extension",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Model a situation with up to 8 objects as a graph and use the graph-theory vocabulary correctly (vertex, edge, directed and undirected edges and graphs, weights, degree, path, circuit, connectedness, complete graph, tree, bipartite graph, planar graph, Euler and Hamilton paths and circuits, proper coloring, chromatic number) on 4 of 5 varied graphs."
+  },
+  {
+   "stage": 2,
+   "text": "Carry out the graph procedures by hand on graphs with up to 8 vertices, and with technology for larger search spaces: degree-sum edge counts; the Euler test, Fleury's algorithm and eulerizing at minimum added length; Hamilton search, counting (n-1)!/2 circuits, nearest-neighbor and sorted-edges routes; Dijkstra shortest paths; redrawing to test planarity and v - e + f = 2; Welsh-Powell and map coloring; Kruskal and Prim minimum spanning trees; rooted, binary and decision trees. Each result must be a valid route, coloring or tree with its total in context units."
+  },
+  {
+   "stage": 3,
+   "text": "Prove the handshake theorem. Justify the existence or impossibility of Euler routes from degrees. Prove a coloring optimal with a clique or odd-circuit bound. Explain why a tree on n vertices has n - 1 edges and unique paths. Show with a counterexample when a heuristic is not optimal. Roll back decision trees. Choose, solve and interpret the right graph model for routing, network-design and assignment problems in unsignaled mixed sets."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSN-VM.C.6"
+  ],
+  "teks": [],
+  "best": [
+   "MA.912.LT.2.1",
+   "MA.912.LT.2.2",
+   "MA.912.LT.2.4",
+   "MA.912.LT.2.5"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t7-16-probability-counting-permutations-and-combinations",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "count-candidate-routes",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t7-16-probability-counting-permutations-and-combinations",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "decision-tree",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t7-16-probability-counting-permutations-and-combinations",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "handshake-proof",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t8-09-matrices-operations-and-applications",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "graph-model",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t8-09-matrices-operations-and-applications",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "adjacency-matrix-graphs",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-20-using-probability-for-decisions",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "decision-tree",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t8-20-using-probability-for-decisions",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "ev-decision-tree",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "graph-model",
+   "stage": 1,
+   "order": 1,
+   "title": "Model a situation as a graph: objects become vertices, connections become edges",
+   "new_element": "A graph is a set of vertices plus edges that join pairs of vertices. Only which pairs are joined matters, not where the vertices sit or how the edges are drawn.",
+   "cases": "(a) Handshakes or friendships among 4-6 people. (b) Cities and direct flights. (c) Land masses and bridges (Konigsberg), where two edges join the same pair (multiple edges). (d) Convert an edge list to a drawing and back. (e) Two different drawings: decide whether they show the same graph by comparing vertex and edge lists. Up to 8 vertices.",
+   "prior": [
+    {
+     "skill": "Encode a small network as an adjacency matrix (303 network-matrix); a second representation, non-blocking",
+     "topic": "secondary-t8-09-matrices-operations-and-applications",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.graph-identity-depends-on-drawing-geometry",
+    "mc.advanced-algebra.unmarked-crossing-as-vertex"
+   ],
+   "standards": [
+    "MA.912.LT.2.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "vertex-degree",
+   "stage": 1,
+   "order": 2,
+   "title": "Find the degree of every vertex, including loops, multiple edges and isolated vertices",
+   "new_element": "Degree of a vertex = number of edge-ends at it. A loop adds 2. Classify each vertex as even or odd.",
+   "cases": "(a) Simple graphs. (b) Multiple edges (Konigsberg: 5, 3, 3, 3). (c) A loop. (d) An isolated vertex (degree 0). (e) Write the degree list in decreasing order. Up to 8 vertices.",
+   "prior": [
+    {
+     "skill": "Graph as vertices and edges",
+     "topic": "subgoal:graph-model",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.degree-counts-edge-ends",
+    "mc.advanced-algebra.degree-counts-distinct-neighbors"
+   ],
+   "standards": [
+    "MA.912.LT.2.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "directed-graph",
+   "stage": 1,
+   "order": 3,
+   "title": "Read and draw directed graphs: arcs, in-degree and out-degree, and routes that follow the arrows",
+   "new_element": "Directed edge (arc) from u to v. In-degree and out-degree. A route may only follow an arc in its direction.",
+   "cases": "(a) One-way streets. (b) Who-beat-whom in a round-robin tournament. (c) Course prerequisites. (d) Food web. (e) A pair joined by arcs in both directions. Decide whether you can get from X to Y.",
+   "prior": [
+    {
+     "skill": "Vertex degree",
+     "topic": "subgoal:vertex-degree",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Graph as vertices and edges",
+     "topic": "subgoal:graph-model",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.arc-direction-ignored",
+    "mc.advanced-algebra.directed-routes-reverse-arcs"
+   ],
+   "standards": [
+    "MA.912.LT.2.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "weighted-graph",
+   "stage": 1,
+   "order": 4,
+   "title": "Read weighted graphs and find the total weight of a route",
+   "new_element": "A weight on each edge (distance, time, cost). The length of a route is the sum of its edge weights, not the drawn length.",
+   "cases": "(a) Road distances in miles. (b) Travel times in minutes. (c) Costs in dollars and cents. (d) A drawing where a long-looking edge has a small weight. Compare two given routes. Weights are whole numbers or money amounts.",
+   "prior": [
+    {
+     "skill": "Graph as vertices and edges",
+     "topic": "subgoal:graph-model",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.weighted-route-uses-picture-or-edge-count"
+   ],
+   "standards": [
+    "MA.912.LT.2.1",
+    "MA.912.LT.2.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "complete-graph",
+   "stage": 1,
+   "order": 5,
+   "title": "Recognize and draw the complete graph K_n and count its edges for small n by listing",
+   "new_element": "Complete graph K_n: every pair of the n vertices is joined by exactly one edge.",
+   "cases": "(a) Draw K_3, K_4 and K_5. (b) List the edges of K_4 (6 edges) and K_5 (10 edges). (c) Decide whether a given graph is complete. (d) Context: every pair of cities has a direct flight. The general formula n(n-1)/2 comes later, in handshake-count.",
+   "prior": [
+    {
+     "skill": "Vertex degree",
+     "topic": "subgoal:vertex-degree",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.counts-orders-as-different"
+   ],
+   "standards": [
+    "MA.912.LT.2.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "paths-circuits",
+   "stage": 1,
+   "order": 6,
+   "title": "Recognize paths, simple paths, circuits and simple circuits, written as vertex sequences",
+   "new_element": "Path: a route along edges that never reuses an edge. Simple path: also never revisits a vertex. Circuit: a path that ends where it starts. Simple circuit: revisits no vertex except the start/end.",
+   "cases": "(a) Check whether a vertex sequence is a valid route (consecutive vertices adjacent). (b) Classify given routes as path, simple path, circuit or simple circuit. (c) Find a simple path between two named vertices. (d) Length of a route = number of edges (unweighted) or total weight. (e) A directed case.",
+   "prior": [
+    {
+     "skill": "Graph as vertices and edges",
+     "topic": "subgoal:graph-model",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Directed graphs",
+     "topic": "subgoal:directed-graph",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.path-uses-non-edges",
+    "mc.advanced-algebra.circuit-requires-all-vertices"
+   ],
+   "standards": [
+    "MA.912.LT.2.1",
+    "MA.912.LT.2.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "connectedness",
+   "stage": 1,
+   "order": 7,
+   "title": "Decide whether a graph is connected, name its components, and tell whether removing an edge disconnects it",
+   "new_element": "Connected graph: there is a path between every pair of vertices. Components. An edge whose removal disconnects the graph is a bridge.",
+   "cases": "(a) Connected graph. (b) Two components drawn so that they look intertwined. (c) An isolated vertex. (d) Remove one named edge: is the graph still connected? (that edge is or is not a bridge). (e) Network-failure context. For directed graphs this topic asks only 'can you get from X to Y?'.",
+   "prior": [
+    {
+     "skill": "Paths and simple paths",
+     "topic": "subgoal:paths-circuits",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.unmarked-crossing-as-vertex"
+   ],
+   "standards": [
+    "MA.912.LT.2.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "euler-vs-hamilton",
+   "stage": 1,
+   "order": 8,
+   "title": "Classify a route as an Euler path or circuit (every edge exactly once) or a Hamilton path or circuit (every vertex exactly once)",
+   "new_element": "The Euler (every edge once) versus Hamilton (every vertex once) distinction, for both paths and circuits.",
+   "cases": "(a) Check a given route against both definitions. (b) A route that is both, one, or neither. (c) An Euler circuit that revisits vertices. (d) Contexts: snowplow along every street (Euler) and visiting every city (Hamilton).",
+   "prior": [
+    {
+     "skill": "Paths and circuits",
+     "topic": "subgoal:paths-circuits",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.circuit-vertex-rules-imported"
+   ],
+   "standards": [
+    "MA.912.LT.2.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "tree-definition",
+   "stage": 1,
+   "order": 9,
+   "title": "Recognize a tree: a connected graph with no simple circuits",
+   "new_element": "Tree = connected and no simple circuit. Forest = no simple circuit, possibly disconnected.",
+   "cases": "(a) Trees drawn with no root (path graph, star). (b) Non-examples: one circuit; disconnected (a forest). (c) Count vertices and edges in several trees and notice the edge count is n - 1 (a pattern only; justified in tree-properties).",
+   "prior": [
+    {
+     "skill": "Simple circuits",
+     "topic": "subgoal:paths-circuits",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Connectedness",
+     "topic": "subgoal:connectedness",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.tree-drawn-top-down"
+   ],
+   "standards": [
+    "MA.912.LT.2.1",
+    "MA.912.LT.2.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "proper-coloring",
+   "stage": 1,
+   "order": 10,
+   "title": "Check a proper vertex coloring of a conflict graph and read the chromatic number",
+   "new_element": "Proper coloring: adjacent vertices get different colors. Chromatic number = the fewest colors in any proper coloring. In a conflict graph an edge means 'cannot share a color (time slot, room)'.",
+   "cases": "(a) Check a given coloring and name any conflict. (b) Build a conflict graph from a committee-membership table (an edge when two committees share a member). (c) A coloring that uses more colors than needed. (d) Read colors as meeting times. Colors are recorded as 1, 2, 3, ...",
+   "prior": [
+    {
+     "skill": "Graph as vertices and edges",
+     "topic": "subgoal:graph-model",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.valid-color-count-as-chromatic-number",
+    "mc.advanced-algebra.nonadjacent-need-different-colors"
+   ],
+   "standards": [
+    "MA.912.LT.2.1",
+    "MA.912.LT.2.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "bipartite-graph",
+   "stage": 1,
+   "order": 11,
+   "title": "Decide whether a graph is bipartite by trying to 2-color it",
+   "new_element": "Bipartite graph: the vertices split into two groups and every edge joins the two groups, which is the same as a proper 2-coloring.",
+   "cases": "(a) Workers-and-jobs or students-and-clubs graphs. (b) Complete bipartite K_m,n. (c) A bipartite graph that is not drawn in two columns. (d) A non-example with a triangle or a 5-cycle: 2-coloring from a start vertex hits a conflict. (e) A disconnected case: test each component.",
+   "prior": [
+    {
+     "skill": "Proper coloring",
+     "topic": "subgoal:proper-coloring",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Simple circuits",
+     "topic": "subgoal:paths-circuits",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.triangle-free-means-bipartite",
+    "mc.advanced-algebra.bipartite-requires-two-column-drawing"
+   ],
+   "standards": [
+    "MA.912.LT.2.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "planar-graph",
+   "stage": 1,
+   "order": 12,
+   "title": "Decide whether a small graph is planar by redrawing it without crossings, and count its faces",
+   "new_element": "Planar graph: it can be drawn with no crossing edges. Faces of a planar drawing, including the outer face.",
+   "cases": "(a) K_4 drawn with a crossing, redrawn without one. (b) Cube graph. (c) Graphs with up to 6 vertices. (d) Count the faces of a crossing-free drawing. Nonplanarity is only claimed here when it is given (K_5, K_3,3 utilities puzzle). Proof of nonplanarity is the extension sub-goal nonplanarity-proof.",
+   "prior": [
+    {
+     "skill": "Graph drawings with the same edge list",
+     "topic": "subgoal:graph-model",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.outer-face-forgotten",
+    "mc.advanced-algebra.graph-judged-by-drawing"
+   ],
+   "standards": [
+    "MA.912.LT.2.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "handshake-count",
+   "stage": 2,
+   "order": 13,
+   "title": "Use sum of degrees = 2 x (number of edges) to count edges and reject impossible degree lists",
+   "new_element": "The degree-sum relation used as a counting tool (proved in handshake-proof).",
+   "cases": "(a) Number of edges from a degree list. (b) Is a degree list possible? (an odd sum is impossible). (c) K_n has n(n-1)/2 edges (each of n vertices has degree n - 1). (d) Handshake and network contexts.",
+   "prior": [
+    {
+     "skill": "Vertex degree",
+     "topic": "subgoal:vertex-degree",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Complete graph K_n",
+     "topic": "subgoal:complete-graph",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.edges-equal-degree-sum"
+   ],
+   "standards": [
+    "MA.912.LT.2.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "euler-degree-test",
+   "stage": 2,
+   "order": 14,
+   "title": "Decide from degrees and connectedness whether an Euler circuit, an Euler path or neither exists, and where a path must start",
+   "new_element": "Euler's conditions: a connected graph with 0 odd vertices has an Euler circuit; with exactly 2 odd vertices it has an Euler path (not a circuit) that starts at one odd vertex and ends at the other; with more than 2 it has neither.",
+   "cases": "(a) All even. (b) Exactly two odd. (c) Four odd (Konigsberg). (d) Even degrees but disconnected, with edges in two components: neither. (e) Multiple edges and loops. (f) Street-map context. Isolated vertices are ignored.",
+   "prior": [
+    {
+     "skill": "Vertex degree",
+     "topic": "subgoal:vertex-degree",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Connectedness",
+     "topic": "subgoal:connectedness",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Euler versus Hamilton",
+     "topic": "subgoal:euler-vs-hamilton",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.euler-odd-vertex-rules",
+    "mc.advanced-algebra.euler-test-ignores-connectedness",
+    "mc.advanced-algebra.open-euler-trail-even-start"
+   ],
+   "standards": [
+    "MA.912.LT.2.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "fleury-construct",
+   "stage": 2,
+   "order": 15,
+   "title": "Construct an Euler path or circuit with Fleury's algorithm",
+   "new_element": "Fleury's rule: never cross an edge that is a bridge of the remaining graph unless there is no other choice. Erase each edge after using it.",
+   "cases": "(a) A circuit from a given start. (b) A path started at an odd vertex. (c) A multigraph. (d) A mail-route or museum-hallway context. Any valid route is accepted; keys check validity, not one fixed sequence.",
+   "prior": [
+    {
+     "skill": "Euler degree test",
+     "topic": "subgoal:euler-degree-test",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Recognizing a bridge (edge whose removal disconnects)",
+     "topic": "subgoal:connectedness",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.fleury-bridge-too-early"
+   ],
+   "standards": [
+    "MA.912.LT.2.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "eulerize",
+   "stage": 2,
+   "order": 16,
+   "title": "Eulerize or semi-eulerize a graph by duplicating existing edges at minimum added length",
+   "new_element": "Make all degrees even (or leave exactly two odd for a path) by duplicating existing edges only, and pair the odd vertices to minimize the total added weight (route inspection).",
+   "cases": "(a) Unweighted: fewest duplicated edges. (b) Weighted: compare the pairings of 4 odd vertices. (c) Semi-eulerize when the start and end differ. (d) Snowplow, street-sweeping and mail-carrier contexts, reporting total route length = graph total + duplicated edges.",
+   "prior": [
+    {
+     "skill": "Euler degree test",
+     "topic": "subgoal:euler-degree-test",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Weighted route totals",
+     "topic": "subgoal:weighted-graph",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Fleury construction",
+     "topic": "subgoal:fleury-construct",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.eulerize-adds-new-edge",
+    "mc.advanced-algebra.odd-vertex-pairing-not-compared"
+   ],
+   "standards": [
+    "MA.912.LT.2.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "hamilton-search",
+   "stage": 2,
+   "order": 17,
+   "title": "Find a Hamilton path or circuit by systematic search, or show by exhaustion that a small graph has none",
+   "new_element": "Systematic (backtracking) search for a Hamilton path or circuit. There is no degree shortcut.",
+   "cases": "(a) A graph with a Hamilton circuit. (b) A graph with a Hamilton path but no circuit (it has a degree-1 vertex). (c) A small graph with none, shown by an organized search. (d) Visiting every location in a delivery context.",
+   "prior": [
+    {
+     "skill": "Euler versus Hamilton",
+     "topic": "subgoal:euler-vs-hamilton",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Simple paths and circuits",
+     "topic": "subgoal:paths-circuits",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.euler-hamilton-confused"
+   ],
+   "standards": [
+    "MA.912.LT.2.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "count-candidate-routes",
+   "stage": 2,
+   "order": 18,
+   "title": "Count the Hamilton circuits of K_n as (n-1)!/2, decide whether brute force is feasible, and generate all routes with technology when it is",
+   "new_element": "Size of the search space, (n-1)!/2 (fix the start, then divide by 2 for reversal), used to decide whether exhaustive search is feasible.",
+   "cases": "(a) K_4: 3 circuits; K_5: 12, listed by hand. (b) n = 6 to 12 by calculator. (c) Directed or round-trip contexts where reversal differs, giving (n-1)!. (d) Generate all circuits with a spreadsheet or program for n <= 8 and pick the cheapest (brute-force TSP). (e) Decide when generating every circuit stops being feasible. Calculator items.",
+   "prior": [
+    {
+     "skill": "Factorial, ordered arrangements, and dividing out equivalent orders (289 stage 2)",
+     "topic": "secondary-t7-16-probability-counting-permutations-and-combinations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Complete graph K_n",
+     "topic": "subgoal:complete-graph",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Hamilton search",
+     "topic": "subgoal:hamilton-search",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.counts-equivalent-circuit-traversals"
+   ],
+   "standards": [
+    "MA.912.LT.2.2",
+    "MA.912.LT.2.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "tsp-heuristics",
+   "stage": 2,
+   "order": 19,
+   "title": "Approximate a cheapest Hamilton circuit with the nearest-neighbor and sorted-edges heuristics",
+   "new_element": "Greedy heuristics for the traveling-salesperson problem: nearest neighbor from a given start, and sorted edges (cheapest link).",
+   "cases": "(a) Nearest neighbor from a stated start, including the return edge. (b) Repeated nearest neighbor from every start (optional). (c) Sorted edges: take the cheapest edge unless it gives a vertex degree 3 or closes a circuit too early. (d) Compare with a brute-force answer for n <= 5. Weight tables in miles or dollars; up to 7 vertices.",
+   "prior": [
+    {
+     "skill": "Weighted route totals",
+     "topic": "subgoal:weighted-graph",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Hamilton search",
+     "topic": "subgoal:hamilton-search",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Counting candidate circuits",
+     "topic": "subgoal:count-candidate-routes",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.sorted-edges-degree-limit-ignored",
+    "mc.advanced-algebra.tour-return-edge-forgotten"
+   ],
+   "standards": [
+    "MA.912.LT.2.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "dijkstra-shortest-path",
+   "stage": 2,
+   "order": 20,
+   "title": "Find a shortest path from one vertex with Dijkstra's algorithm and recover the route",
+   "new_element": "Dijkstra's algorithm: keep tentative distances, finalize the smallest unvisited one, update its neighbors, and record each vertex's predecessor.",
+   "cases": "(a) Undirected weighted graph with up to 8 vertices. (b) An update that replaces a tentative distance with a shorter one. (c) A directed case. (d) Recover the route from the predecessors. Nonnegative weights only. Ties broken alphabetically.",
+   "prior": [
+    {
+     "skill": "Weighted route totals",
+     "topic": "subgoal:weighted-graph",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Paths",
+     "topic": "subgoal:paths-circuits",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Directed graphs",
+     "topic": "subgoal:directed-graph",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.dijkstra-never-updates",
+    "mc.advanced-algebra.dijkstra-next-vertex-by-edge-weight"
+   ],
+   "standards": [
+    "MA.912.LT.2.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "eulers-formula",
+   "stage": 2,
+   "order": 21,
+   "title": "Verify and use Euler's formula v - e + f = 2 for connected planar drawings",
+   "new_element": "Euler's formula v - e + f = 2 for a connected planar drawing.",
+   "cases": "(a) Check it on drawings already made crossing-free. (b) Find a missing count (faces from v and e). (c) Polyhedra skeletons (cube: 8 - 12 + 6 = 2). (d) Disconnected drawings: the formula changes (stated, not required).",
+   "prior": [
+    {
+     "skill": "Planar drawings and faces",
+     "topic": "subgoal:planar-graph",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Edge counting",
+     "topic": "subgoal:handshake-count",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.outer-face-forgotten"
+   ],
+   "standards": [
+    "MA.912.LT.2.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "greedy-coloring",
+   "stage": 2,
+   "order": 22,
+   "title": "Color a conflict graph with the Welsh-Powell greedy algorithm and read the colors as a schedule",
+   "new_element": "Welsh-Powell: list the vertices by decreasing degree. Give color 1 to the first vertex and to every later vertex not adjacent to one already colored 1. Repeat with the next color.",
+   "cases": "(a) Exam scheduling. (b) Committee meetings. (c) Radio frequencies. (d) Chemicals that cannot be stored together. (e) Tie order alphabetical. Report time slots and the number used. Up to 8 vertices.",
+   "prior": [
+    {
+     "skill": "Proper coloring and conflict graphs",
+     "topic": "subgoal:proper-coloring",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Vertex degree",
+     "topic": "subgoal:vertex-degree",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.color-checks-only-first-class-member"
+   ],
+   "standards": [
+    "MA.912.LT.2.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "map-coloring-dual",
+   "stage": 2,
+   "order": 23,
+   "title": "Turn a map into a graph (regions to vertices, shared borders to edges) and color it",
+   "new_element": "The map-to-graph translation: an edge only for regions that share a border segment, not a single point.",
+   "cases": "(a) County or state maps. (b) Regions meeting at a single point (no edge). (c) An enclave. (d) Color with as few colors as possible. The Four Color Theorem is stated without proof. The outside region is left uncolored unless stated.",
+   "prior": [
+    {
+     "skill": "Proper coloring",
+     "topic": "subgoal:proper-coloring",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Greedy coloring",
+     "topic": "subgoal:greedy-coloring",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Planar graphs",
+     "topic": "subgoal:planar-graph",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.map-corner-touch-as-border"
+   ],
+   "standards": [
+    "MA.912.LT.2.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "spanning-tree",
+   "stage": 2,
+   "order": 24,
+   "title": "Find a spanning tree of a connected graph",
+   "new_element": "Spanning tree: a tree that uses every vertex of the graph. Find one by removing an edge from each circuit or by growing a tree without circuits.",
+   "cases": "(a) Remove circuit edges one at a time. (b) Grow from a vertex. (c) Several different spanning trees of the same graph. (d) Check: every vertex included, connected, n - 1 edges. (e) Use technology to list all spanning trees of a small graph when feasible (count-and-generate clarification).",
+   "prior": [
+    {
+     "skill": "Tree definition",
+     "topic": "subgoal:tree-definition",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Bridges and connectedness",
+     "topic": "subgoal:connectedness",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.acyclic-subgraph-suffices-for-spanning-tree"
+   ],
+   "standards": [
+    "MA.912.LT.2.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "kruskal-mst",
+   "stage": 2,
+   "order": 25,
+   "title": "Build a minimum spanning tree with Kruskal's algorithm",
+   "new_element": "Kruskal: sort the edges by weight, add the cheapest edge that does not close a circuit, and stop at n - 1 edges.",
+   "cases": "(a) Cable, road or pipeline network design. (b) Tied weights (any valid tree; total checked). (c) An edge that must be skipped because it closes a circuit. (d) Report the total cost. Up to 8 vertices.",
+   "prior": [
+    {
+     "skill": "Spanning tree",
+     "topic": "subgoal:spanning-tree",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Weighted totals",
+     "topic": "subgoal:weighted-graph",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.greedy-edge-rule-violated",
+    "mc.advanced-algebra.graph-optimization-models-interchangeable",
+    "mc.advanced-algebra.spanning-tree-construction-stops-incomplete"
+   ],
+   "standards": [
+    "MA.912.LT.2.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "prim-mst",
+   "stage": 2,
+   "order": 26,
+   "title": "Build a minimum spanning tree with Prim's algorithm from a start vertex",
+   "new_element": "Prim: grow one tree, each time adding the cheapest edge that joins a tree vertex to a vertex not yet in the tree.",
+   "cases": "(a) Start from different vertices and get the same total. (b) Weight-table (matrix) input. (c) Compare with Kruskal's tree. (d) Network-design context.",
+   "prior": [
+    {
+     "skill": "Kruskal minimum spanning tree",
+     "topic": "subgoal:kruskal-mst",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.greedy-from-latest-vertex"
+   ],
+   "standards": [
+    "MA.912.LT.2.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "rooted-tree",
+   "stage": 2,
+   "order": 27,
+   "title": "Use rooted-tree vocabulary to read hierarchies: root, parent, child, leaf, level and height",
+   "new_element": "Rooted tree: one vertex is chosen as root. Parent, child, sibling, ancestor, descendant, leaf, internal vertex, level (root = level 0) and height.",
+   "cases": "(a) Organization charts. (b) Computer folders. (c) Tournament brackets. (d) Re-root an unrooted tree at a named vertex. (e) Count leaves and internal vertices.",
+   "prior": [
+    {
+     "skill": "Tree definition",
+     "topic": "subgoal:tree-definition",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.tree-levels-from-one",
+    "mc.advanced-algebra.rooted-tree-uses-highest-drawn-vertex"
+   ],
+   "standards": [
+    "MA.912.LT.2.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "binary-tree",
+   "stage": 2,
+   "order": 28,
+   "title": "Build and use binary trees: binary search trees and expression trees",
+   "new_element": "Binary tree: each vertex has at most a left and a right child. Two uses: binary search trees (insert and search) and expression trees (evaluate).",
+   "cases": "(a) Insert numbers or names into a binary search tree in a given order. (b) Count comparisons in a search. (c) Build the expression tree for (3 + 4) x (5 - 2) and evaluate it from the leaves up. (d) Same values inserted in a different order give a different tree.",
+   "prior": [
+    {
+     "skill": "Rooted-tree vocabulary",
+     "topic": "subgoal:rooted-tree",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.bst-compare-root-only",
+    "mc.advanced-algebra.expression-tree-top-down"
+   ],
+   "standards": [
+    "MA.912.LT.2.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "decision-tree",
+   "stage": 2,
+   "order": 29,
+   "title": "Use decision trees to identify or classify outcomes, and bound the number of questions needed",
+   "new_element": "Decision tree: a rooted tree whose internal vertices are questions or tests, whose branches are answers, and whose leaves are outcomes. A tree of height h with b answers per question has at most b^h leaves.",
+   "cases": "(a) Identify one of 8 items with yes/no questions (height 3). (b) Find the fake coin with a balance (3 outcomes per weighing). (c) Classification flowcharts. (d) Find the least h with 2^h >= n by listing powers (no logarithms). (e) Contrast with a tree diagram that lists every outcome.",
+   "prior": [
+    {
+     "skill": "Binary trees",
+     "topic": "subgoal:binary-tree",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Tree diagrams that list compound outcomes (289 enumerate-compound-outcomes)",
+     "topic": "secondary-t7-16-probability-counting-permutations-and-combinations",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Separating choices from chance outcomes in a decision layout (314 s1-decision-structure)",
+     "topic": "secondary-t8-20-using-probability-for-decisions",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.decision-tree-route-confused",
+    "mc.advanced-algebra.questions-needed-n-minus-one"
+   ],
+   "standards": [
+    "MA.912.LT.2.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "handshake-proof",
+   "stage": 3,
+   "order": 30,
+   "title": "Prove the handshake theorem and its corollary that every graph has an even number of odd vertices",
+   "new_element": "A general proof by double counting: each edge contributes exactly 2 to the degree sum (a loop included), so the sum is 2e. Corollary: the number of odd-degree vertices is even.",
+   "cases": "(a) Write the proof in words. (b) Explain why checking examples is not a proof. (c) Use the corollary to refute a claim (a party where exactly 3 people shook an odd number of hands). (d) Directed version: sum of in-degrees = sum of out-degrees = number of arcs.",
+   "prior": [
+    {
+     "skill": "Degree-sum counting",
+     "topic": "subgoal:handshake-count",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Counting each object exactly once; auditing double counting (289 stage 3)",
+     "topic": "secondary-t7-16-probability-counting-permutations-and-combinations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.examples-as-proof",
+    "mc.advanced-algebra.every-vertex-degree-is-even"
+   ],
+   "standards": [
+    "MA.912.LT.2.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "euler-justify",
+   "stage": 3,
+   "order": 31,
+   "title": "Justify existence or impossibility of Euler paths and circuits from the degree conditions",
+   "new_element": "The degree argument: every pass through a vertex uses one edge in and one out, so in an Euler circuit every degree is even, and an Euler path can have odd degree only at its two ends.",
+   "cases": "(a) Prove Konigsberg impossible. (b) Explain why a path must start at an odd vertex. (c) Critique a claim based on failed attempts ('I tried 10 times, so it is impossible'). (d) Justify that an eulerized graph now has a circuit, citing the theorem.",
+   "prior": [
+    {
+     "skill": "Euler degree test",
+     "topic": "subgoal:euler-degree-test",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Fleury construction",
+     "topic": "subgoal:fleury-construct",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Handshake proof",
+     "topic": "subgoal:handshake-proof",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.one-failed-attempt-impossible",
+    "mc.reasoning-language.unverified-walk-proves-euler-trail"
+   ],
+   "standards": [
+    "MA.912.LT.2.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "clique-bound",
+   "stage": 3,
+   "order": 32,
+   "title": "Prove a coloring is optimal with a lower bound: a clique of k vertices, or an odd circuit",
+   "new_element": "Lower-bound reasoning: a k-clique forces at least k colors and an odd simple circuit forces at least 3, so a coloring that matches the bound is optimal.",
+   "cases": "(a) A coloring using k colors plus a k-clique proves the chromatic number is k. (b) A 5-cycle: clique size 2 but chromatic number 3 (odd-circuit bound). (c) A case where the greedy coloring uses more colors than needed. (d) Scheduling context: 'can we use fewer time slots?'",
+   "prior": [
+    {
+     "skill": "Greedy coloring",
+     "topic": "subgoal:greedy-coloring",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Complete graph K_n",
+     "topic": "subgoal:complete-graph",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Bipartite and odd circuits",
+     "topic": "subgoal:bipartite-graph",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.clique-always-equals-chromatic",
+    "mc.advanced-algebra.valid-color-count-as-chromatic-number"
+   ],
+   "standards": [
+    "MA.912.LT.2.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "tree-properties",
+   "stage": 3,
+   "order": 33,
+   "title": "Explain why a tree on n vertices has n - 1 edges and a unique path between any two vertices",
+   "new_element": "Justification of tree properties: grow or prune one leaf and one edge at a time; two different paths between the same vertices would create a circuit; removing any edge disconnects; adding any edge creates exactly one circuit.",
+   "cases": "(a) Leaf-removal argument for n - 1 edges. (b) Unique-path argument. (c) Use n - 1 to check a claimed spanning tree or minimum spanning tree. (d) Explain why a network with fewer than n - 1 links cannot connect n sites. The logic is taught in this topic; induction is not required.",
+   "prior": [
+    {
+     "skill": "Tree definition",
+     "topic": "subgoal:tree-definition",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Spanning trees",
+     "topic": "subgoal:spanning-tree",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Kruskal minimum spanning tree",
+     "topic": "subgoal:kruskal-mst",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.tree-edge-count",
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "MA.912.LT.2.1",
+    "MA.912.LT.2.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "heuristic-vs-optimal",
+   "stage": 3,
+   "order": 34,
+   "title": "Explain which graph algorithms guarantee an optimal answer and show with an example when a heuristic does not",
+   "new_element": "The distinction between optimal algorithms (Dijkstra, Kruskal, Prim, brute force) and heuristics (nearest neighbor, sorted edges, Welsh-Powell), with a counterexample and relative error.",
+   "cases": "(a) A weight table where nearest neighbor misses the cheapest circuit (compare with brute force; relative error). (b) A vertex order where greedy coloring uses an extra color. (c) Why brute force is not practical for large n (link to (n-1)!/2). (d) Choose a method under a stated time or accuracy need.",
+   "prior": [
+    {
+     "skill": "TSP heuristics",
+     "topic": "subgoal:tsp-heuristics",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Counting candidate circuits",
+     "topic": "subgoal:count-candidate-routes",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Clique bound",
+     "topic": "subgoal:clique-bound",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Dijkstra",
+     "topic": "subgoal:dijkstra-shortest-path",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Kruskal",
+     "topic": "subgoal:kruskal-mst",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.heuristic-always-optimal",
+    "mc.advanced-algebra.greedy-results-never-optimal"
+   ],
+   "standards": [
+    "MA.912.LT.2.2",
+    "MA.912.LT.2.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "ev-decision-tree",
+   "stage": 3,
+   "order": 35,
+   "title": "Roll back a decision tree with decision and chance nodes to choose a strategy",
+   "new_element": "Rollback: work from the leaves to the root, taking the expected value at chance nodes and the best branch at decision nodes, and cut the branches you reject.",
+   "cases": "(a) A two-stage decision: test-market first or launch directly. (b) A chance node followed by a decision. (c) Report the optimal strategy as a path of decisions. (d) Review only: building the payoff distributions and the EV rule is owned by 314.",
+   "prior": [
+    {
+     "skill": "Decision trees as rooted trees",
+     "topic": "subgoal:decision-tree",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Expected net payoff and decision rule (314 stage 2)",
+     "topic": "secondary-t8-20-using-probability-for-decisions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.decision-and-chance-nodes-confused",
+    "mc.advanced-algebra.expression-tree-top-down"
+   ],
+   "standards": [
+    "MA.912.LT.2.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "model-choice-apply",
+   "stage": 3,
+   "order": 36,
+   "title": "Choose the right graph model and algorithm for a routing, network-design or assignment problem, solve it and interpret the result",
+   "new_element": "Problem-type recognition: every edge (Euler or eulerize), every vertex (Hamilton/TSP), A to B (shortest path), connect all cheaply (minimum spanning tree), conflicts (coloring), sequential questions (decision tree).",
+   "cases": "Interleaved, unsignaled problem sets: (a) snowplow route; (b) delivery tour; (c) fastest route to the hospital; (d) fiber network; (e) club meeting schedule; (f) troubleshooting flowchart. State assumptions, check the answer against the constraints, and report it in context units.",
+   "prior": [
+    {
+     "skill": "Eulerize",
+     "topic": "subgoal:eulerize",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "TSP heuristics",
+     "topic": "subgoal:tsp-heuristics",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Dijkstra",
+     "topic": "subgoal:dijkstra-shortest-path",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Minimum spanning trees",
+     "topic": "subgoal:prim-mst",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Greedy coloring",
+     "topic": "subgoal:greedy-coloring",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Decision trees",
+     "topic": "subgoal:decision-tree",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.graph-optimization-models-interchangeable"
+   ],
+   "standards": [
+    "MA.912.LT.2.1",
+    "MA.912.LT.2.2",
+    "MA.912.LT.2.4",
+    "MA.912.LT.2.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "nonplanarity-proof",
+   "stage": 3,
+   "order": 37,
+   "title": "Optional: prove K_5 and K_3,3 are nonplanar with Euler's formula and edge-face counting",
+   "new_element": "The inequality e <= 3v - 6 (e <= 2v - 4 when there are no triangles) for connected simple planar graphs with v >= 3, derived by double counting face boundaries, and used to prove nonplanarity.",
+   "cases": "(a) Derive e <= 3v - 6. (b) K_5: 10 > 9, so nonplanar. (c) K_3,3: 9 > 8 with the triangle-free bound. (d) A graph that satisfies the bound yet is nonplanar: the bound is necessary, not sufficient. Kuratowski's theorem stated only.",
+   "prior": [
+    {
+     "skill": "Euler's formula",
+     "topic": "subgoal:eulers-formula",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Double-counting proof",
+     "topic": "subgoal:handshake-proof",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Planar graphs",
+     "topic": "subgoal:planar-graph",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.necessary-property-as-sufficient-test"
+   ],
+   "standards": [
+    "MA.912.LT.2.1"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "adjacency-matrix-graphs",
+   "stage": 3,
+   "order": 38,
+   "title": "Optional: represent a graph by its adjacency matrix, read degrees as row sums, and use A^2 to count two-step walks",
+   "new_element": "Adjacency matrix as a graph representation in this topic: degree = row sum, and entries of A^2 count walks of length 2 (reviews 303, which owns matrix encoding and products).",
+   "cases": "(a) Undirected graph: symmetric matrix, row sums = degrees. (b) Digraph: row sum = out-degree, column sum = in-degree. (c) A^2 entries as two-step routes (airline connections). (d) Reachability within 2 steps. Calculator allowed for A^2.",
+   "prior": [
+    {
+     "skill": "Encode a network as an adjacency matrix; matrix product; A^2 counts two-step walks (303 network-matrix, adjacency-square)",
+     "topic": "secondary-t8-09-matrices-operations-and-applications",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Directed graphs",
+     "topic": "subgoal:directed-graph",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Vertex degree",
+     "topic": "subgoal:vertex-degree",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.adjacency-power-misread"
+   ],
+   "standards": [
+    "MA.912.LT.2.1",
+    "HSN-VM.C.6"
+   ],
+   "scope": "extension"
+  }
+ ]
+}

@@ -1,0 +1,387 @@
+{
+ "id": "v2.extension.testing-a-claim-and-comparing-treatments-by-simulation",
+ "title": "Testing a claim and comparing treatments by simulation",
+ "strand": "Statistics & Probability",
+ "grade": "HS",
+ "grade_note": "HS Algebra 2 / Integrated Math III (CCSSM S-IC, simulation-based inference)",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Before seeing data, express a testable claim about a population as a null hypothesis H0 and an alternative Ha about a named parameter, with the correct null value and direction in at least 4 of 5 contexts."
+  },
+  {
+   "stage": 2,
+   "text": "After checking that the null model matches how the data were produced, simulate a reference distribution under H0, estimate a one- or two-sided p-value as a tail proportion, decide at a significance level chosen in advance, and state an evidential conclusion in context ('convincing evidence' / 'not convincing evidence')."
+  },
+  {
+   "stage": 3,
+   "text": "Compare two treatments in a randomized experiment with a re-randomization test whose shuffle matches the actual assignment, and compare two populations from two independent random samples by simulation, stating a conclusion whose scope (causal claim vs. population difference) matches the design."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSS-IC.A.2",
+   "HSS-IC.B.5",
+   "HSS-IC.B.6"
+  ],
+  "teks": [],
+  "best": [
+   "MA.912.DP.5.5",
+   "MA.912.DP.5.8",
+   "MA.912.DP.5.9",
+   "MA.912.DP.5.10"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "v2.extension.statistical-investigation",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "s2-hypotheses",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "v2.extension.statistical-investigation",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "s2-null-simulation",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-25-sampling-and-comparative-inferences",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "s2-rerandomization",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t7-17-probability-conditional-and-independent-events",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "s2-p-value-one-sided",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "s2-hypotheses",
+   "stage": 1,
+   "order": 1,
+   "title": "Express a testable claim about a population as a null model (H0) and an alternative (Ha) about the parameter",
+   "new_element": "Null-alternative formulation",
+   "cases": "One population proportion; null values 0.1-0.9; one-sided alternatives first, then two-sided; stated before seeing data",
+   "prior": [
+    {
+     "skill": "Statistic vs. parameter (s1-statistic-parameter)",
+     "topic": "v2.extension.statistical-investigation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Sample description vs. inferential claim (s1-claim-scope)",
+     "topic": "v2.extension.statistical-investigation",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.alternative-direction-chosen-after-data",
+    "mc.statistics.hypotheses-about-statistic"
+   ],
+   "standards": [
+    "HSS-IC.A.2",
+    "MA.912.DP.5.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-null-simulation",
+   "stage": 2,
+   "order": 2,
+   "title": "Simulate a reference distribution under the null model, after checking that the model matches the design, and judge whether the observed result is consistent with it (S-IC.A.2)",
+   "new_element": "Simulation conditional on the null hypothesis",
+   "cases": "One-proportion claims (coin, spinner, 'half of customers prefer brand A'); fixed n equal to the actual sample size; simulation probability set to the null value",
+   "prior": [
+    {
+     "skill": "Write H0 and Ha",
+     "topic": "subgoal:s2-hypotheses",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Design-model compatibility check (s2-design-check)",
+     "topic": "v2.extension.statistical-investigation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Run repeated simulations in the tool (s2-simulation-tool)",
+     "topic": "v2.extension.statistical-investigation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Sampling distribution (s2-sampling-distribution)",
+     "topic": "v2.extension.statistical-investigation",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.simulate-at-observed-statistic"
+   ],
+   "standards": [
+    "HSS-IC.A.2",
+    "MA.912.DP.5.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-p-value-one-sided",
+   "stage": 2,
+   "order": 3,
+   "title": "Estimate a one-sided p-value as the proportion of null-simulated results at least as extreme as the observed one, and read it as a probability of the data given H0, not of H0 given the data",
+   "new_element": "p-value as a tail proportion under the null model",
+   "cases": "Greater-than, then less-than alternatives; 1,000-10,000 repetitions; paired statements contrasting 'if H0 were true, results this extreme occur x% of the time' with 'there is an x% chance H0 is true'",
+   "prior": [
+    {
+     "skill": "Null reference distribution",
+     "topic": "subgoal:s2-null-simulation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Express a part as a proportion of a whole",
+     "topic": "primary.ratios.what-percentage-is-this",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.p-value-counts-exact-result-only",
+    "mc.statistics.p-value-misread"
+   ],
+   "standards": [
+    "HSS-IC.A.2",
+    "HSS-IC.B.5",
+    "MA.912.DP.5.10"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-p-value-two-sided",
+   "stage": 2,
+   "order": 4,
+   "title": "Estimate a two-sided p-value by counting results at least as far from the null value in either direction",
+   "new_element": "Two-sided extremeness (absolute distance from the null value)",
+   "cases": "Symmetric null distributions first; extremeness defined as absolute distance from the null value; no automatic doubling",
+   "prior": [
+    {
+     "skill": "One-sided p-value",
+     "topic": "subgoal:s2-p-value-one-sided",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Absolute value of a difference as distance (7.NS.A.1c; guaranteed through topic A's link)",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.two-sided-p-value-errors",
+    "mc.probability.doubles-one-tail"
+   ],
+   "standards": [
+    "HSS-IC.A.2",
+    "HSS-IC.B.5",
+    "MA.912.DP.5.10"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-alpha-decision",
+   "stage": 2,
+   "order": 5,
+   "title": "Make a reject / fail-to-reject decision by comparing the p-value with a significance level chosen in advance",
+   "new_element": "Significance level as a prespecified decision threshold",
+   "cases": "alpha = 0.05, then 0.01 and 0.10; p-values just above and just below alpha; simulated p-values treated as approximate near the boundary",
+   "prior": [
+    {
+     "skill": "Estimate a p-value",
+     "topic": "subgoal:s2-p-value-one-sided",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Compare decimals",
+     "topic": "primary.numbers.decimals-place-value",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.smaller-p-value-means-larger-effect",
+    "mc.statistics.post-p-value-alpha-treated-as-valid"
+   ],
+   "standards": [
+    "HSS-IC.B.5",
+    "MA.912.DP.5.10"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-test-conclusion",
+   "stage": 2,
+   "order": 6,
+   "title": "State the test result in context as qualified evidence about the population claim",
+   "new_element": "Evidential wording of a test conclusion ('convincing evidence that...' / 'not convincing evidence that...')",
+   "cases": "Reject and fail-to-reject outcomes; one- and two-sided; named target population",
+   "prior": [
+    {
+     "skill": "Test decision",
+     "topic": "subgoal:s2-alpha-decision",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Sample description vs. population claim (s1-claim-scope)",
+     "topic": "v2.extension.statistical-investigation",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.no-significance-means-no-effect",
+    "mc.statistics.rejection-proves-alternative"
+   ],
+   "standards": [
+    "HSS-IC.B.5",
+    "HSS-IC.B.6",
+    "MA.912.DP.5.9"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-rerandomization",
+   "stage": 3,
+   "order": 7,
+   "title": "Compare two treatments in a randomized experiment with a re-randomization test of the difference in means or proportions (S-IC.B.5)",
+   "new_element": "Re-randomization distribution of a difference (shuffle treatment labels under 'no effect')",
+   "cases": "Two independently assigned groups of about 10-20, fixed group sizes, difference of means, then difference of proportions; small groups allowed (the test stays valid when the shuffle matches the assignment, but may have low power); matched pairs excluded",
+   "prior": [
+    {
+     "skill": "Null reference distribution",
+     "topic": "subgoal:s2-null-simulation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Estimate a p-value from a reference distribution",
+     "topic": "subgoal:s2-p-value-one-sided",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Evidential test conclusion",
+     "topic": "subgoal:s2-test-conclusion",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Design-model compatibility check: shuffle matches the actual assignment and group sizes (s2-design-check)",
+     "topic": "v2.extension.statistical-investigation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Random assignment vs. random selection (s1-selection-vs-assignment)",
+     "topic": "v2.extension.statistical-investigation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Compare two groups with sample statistics (difference of centers relative to variability, 7.SP.B.3-4)",
+     "topic": "secondary-t5-25-sampling-and-comparative-inferences",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Run repeated simulations in the tool (s2-simulation-tool)",
+     "topic": "v2.extension.statistical-investigation",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.shuffles-within-groups",
+    "mc.statistics.any-sample-difference-is-real"
+   ],
+   "standards": [
+    "HSS-IC.B.5",
+    "MA.912.DP.5.9",
+    "MA.912.DP.5.10"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-two-sample-comparison",
+   "stage": 3,
+   "order": 8,
+   "title": "Compare two populations using two independent random samples: compute the difference in sample means or proportions, simulate its sampling variability, and state a conclusion about the populations, not about causes",
+   "new_element": "Inference about a difference between two populations from two independent random samples",
+   "cases": "Two independent random samples (juniors vs. seniors at a large school, two cities' commute times); difference of proportions, then difference of means; simulate by pooled resampling under 'no difference' or by resampling each sample separately; judge whether the observed difference is larger than sampling variability; contrast with a randomized experiment (population conclusion here, causal conclusion there)",
+   "prior": [
+    {
+     "skill": "Re-randomization logic for a difference",
+     "topic": "subgoal:s2-rerandomization",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Evidential test conclusion",
+     "topic": "subgoal:s2-test-conclusion",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Resampling observed data as a stand-in population (s2-unknown-mean-model)",
+     "topic": "v2.extension.statistical-investigation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Scope of inference: random selection licenses population claims, not causal claims (s1-scope-of-inference)",
+     "topic": "v2.extension.statistical-investigation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Compare two groups with sample statistics (7.SP.B.3-4)",
+     "topic": "secondary-t5-25-sampling-and-comparative-inferences",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.any-sample-difference-is-real",
+    "mc.statistics.correlation-implies-causation"
+   ],
+   "standards": [
+    "MA.912.DP.5.8",
+    "MA.912.DP.5.10"
+   ],
+   "scope": "state"
+  }
+ ]
+}

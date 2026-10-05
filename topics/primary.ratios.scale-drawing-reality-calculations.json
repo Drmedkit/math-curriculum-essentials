@@ -1,0 +1,871 @@
+{
+ "id": "primary.ratios.scale-drawing-reality-calculations",
+ "title": "Scale calculations: drawing lengths and actual lengths",
+ "strand": "Ratios & Percentages",
+ "grade": "7",
+ "grade_note": "7",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Explain what a scale such as 1 in : 8 ft, 1:50 or 5:1 means (drawing length : actual length, in that order) and show with a ratio table or arrow diagram that one factor links every drawing length to its actual length: at a reduction 1:k (or 1 in : k ft) drawing-to-actual multiplies by k and actual-to-drawing divides by k; at an enlargement k:1 drawing-to-actual divides by k and actual-to-drawing multiplies by k. Before computing, predict for a scale with units whether the number of drawing units will be greater or less than the number of actual units, and for a same-unit scale (1:10, 5:1) whether the drawing is physically smaller or larger than the object. Correct on at least 4 of 5 mixed items (provisional cutoff, to calibrate in pilot)."
+  },
+  {
+   "stage": 2,
+   "text": "Given a scale for a plan or model (1:5 to 1:200), calculate a drawing length from an actual length and an actual length from a drawing length, using scales with units (1 in : 8 ft, 1/4 in = 1 ft) and same-unit scales (1:50, 1:100, 5:1). Make the units fit the scale by converting the given length before scaling or the result after scaling (with a unitless scale either order is valid), label every intermediate result with its unit, give the answer in the requested or a sensible unit (ft, yd, m), and find the scale from one pair of corresponding lengths. At least 90% correct on a mixed no-calculator set (provisional cutoff, to calibrate in pilot)."
+  },
+  {
+   "stage": 3,
+   "text": "Evaluate a scale-length solution: decide whether it is reasonable from its units, the expected direction and a given benchmark size, find and explain any reversed factor or forgotten or mislabeled unit conversion (including by what factor it is off), correct it, and verify by reversing the calculation. Include correct solutions (also ones that convert in a different valid order) and a real decision, such as whether a piece of furniture fits along a wall on a floor plan. Correct audits on at least 4 of 5 solutions (provisional cutoff, to calibrate in pilot)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "7.G.A.1",
+   "7.RP.A.2.b",
+   "6.RP.A.3.d",
+   "6.RP.A.1",
+   "6.RP.A.3.a",
+   "7.RP.A.1"
+  ],
+  "teks": [
+   "7.5C",
+   "6.4C",
+   "6.5A",
+   "6.4H",
+   "7.4C",
+   "7.4D",
+   "6.4B"
+  ],
+  "best": [
+   "MA.7.GR.1.5",
+   "MA.6.AR.3.1",
+   "MA.6.AR.3.5",
+   "MA.7.AR.4.2",
+   "MA.7.AR.4.5"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.ratios.scale-introduction",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "scale-as-ordered-ratio",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.ratios.fill-ratio-table",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "scale-as-ordered-ratio",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.measurement.convert-length-simple",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "scale-with-units-to-unitless",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.geometry.enlarge-reduce-scale-factor",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "unitless-scale-meaning",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.numbers.multiply-1-by-2-3-digits",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "compute-actual-whole",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.mental-math-with-zeros",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "compute-actual-whole",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.decimal-multiplication-simple",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "compute-actual-nonwhole",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.fractions.multiply-whole-number-by-fraction",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "compute-actual-nonwhole",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.decimal-division-simple",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "compute-drawing-from-actual",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.fractions.fraction-decimal-simple",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "decimal-to-ruler-mark",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.measurement.convert-length-decimals",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "convert-input-unit",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.measurement.estimate-with-benchmarks",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "magnitude-direction-check",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "scale-as-ordered-ratio",
+   "stage": 1,
+   "order": 1,
+   "title": "Read a scale with units as an ordered drawing:actual relationship and extend it in a ratio table",
+   "new_element": "Scale as a fixed multiplicative relationship between drawing length and actual length, read in a fixed order",
+   "cases": "Whole-number scales with units: 1 in : 8 ft, 1 cm : 5 m, 1 in : 10 ft. Drawing lengths 1-10 units, so every product is a basic fact or a x10 fact. Shown in a two-column ratio table or on a double number line. Include one item where the scale is stated in reverse word order ('8 feet are shown as 1 inch'). Coordinated repeated addition down both columns (8, 16, 24) is accepted as a valid early strategy. No calculator.",
+   "prior": [
+    {
+     "skill": "Read and write scales such as 1:100 and 1 in = 10 ft (stage 2)",
+     "topic": "primary.ratios.scale-introduction",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multiplying (or dividing) both entries of a ratio table by the same factor keeps the relationship (stage 1)",
+     "topic": "primary.ratios.fill-ratio-table",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Find missing values in a ratio table with one factor (stage 2)",
+     "topic": "primary.ratios.fill-ratio-table",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multiplication facts used in the factor (x8, x5, x10)",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.reverses-scale-ratio-order",
+    "mc.ratio-rate.additive-keep-difference"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "6.RP.A.1",
+    "6.RP.A.3.a",
+    "7.5C",
+    "6.5A",
+    "MA.7.GR.1.5",
+    "MA.6.AR.3.1",
+    "MA.6.AR.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "unitless-scale-meaning",
+   "stage": 1,
+   "order": 2,
+   "title": "Interpret a unitless scale (1:10, 1:50, 1:100, 5:1) as the same unit on both sides",
+   "new_element": "A unitless ratio scale means the same unit for drawing and actual length",
+   "cases": "Reduction plans and models at 1:5, 1:8, 1:10, 1:100 in one unit (cm or in), with actual-length computations limited to basic facts and x10/x100 of one-digit numbers. Scales such as 1:24 and 1:50 are interpreted only (what the numbers mean, which is bigger), not computed, in this sub-goal. Enlargement scales 3:1, 5:1 and 10:1 (insect or detail drawings) appear as a contrast and are interpreted only: which is larger, what each number stands for; no enlargement lengths are computed until reverse-direction. No unit conversion yet.",
+   "prior": [
+    {
+     "skill": "Scale as an ordered drawing:actual ratio",
+     "topic": "subgoal:scale-as-ordered-ratio",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Ratio language: per, out of, of the",
+     "topic": "primary.ratios.ratio-language-per-out-of-of",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "A scale factor multiplies every length; a factor greater than 1 enlarges (stage 1)",
+     "topic": "primary.geometry.enlarge-reduce-scale-factor",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Multiplication facts (x5, x8, x10)",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.assigns-mixed-units-to-unitless-scale",
+    "mc.ratio-rate.reverses-scale-ratio-order"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "6.RP.A.1",
+    "7.5C",
+    "6.4C",
+    "MA.7.GR.1.5",
+    "MA.6.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "reverse-direction",
+   "stage": 1,
+   "order": 3,
+   "title": "Use one scale in both directions: the opposite direction undoes the step with the same factor, and numerical direction is not physical size",
+   "new_element": "The inverse direction of one scale relationship: the step back uses the inverse operation with the same factor (÷k undoes xk, and xk undoes ÷k)",
+   "cases": "Arrow diagrams with x8 forward and ÷8 back; actual lengths that are exact fact multiples (24 ft -> 3 in). Reductions 1:k: drawing -> actual multiplies by k, actual -> drawing divides by k. Enlargement 5:1 in both directions with exact facts: drawing -> actual divides by 5 (35 mm drawn -> 7 mm actual), actual -> drawing multiplies by 5 (6 mm actual -> 30 mm drawn). For scales with units (1 in : 8 ft) the prediction is about the numbers only: the number of plan inches is the number of feet ÷ 8. Physical larger/smaller predictions only on same-unit scales: reductions (1:5, 1:10), a 1:1 case, and the 5:1 enlargement. Predict before computing. All arithmetic within multiplication and division facts. Reciprocal notation (x 1/8) is not used.",
+   "prior": [
+    {
+     "skill": "Scale as an ordered drawing:actual ratio",
+     "topic": "subgoal:scale-as-ordered-ratio",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Unitless scale meaning, including enlargement scales",
+     "topic": "subgoal:unitless-scale-meaning",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Division facts as the inverse of multiplication facts",
+     "topic": "primary.numbers.division-facts",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "A factor greater than 1 enlarges, less than 1 reduces (stage 1)",
+     "topic": "primary.geometry.enlarge-reduce-scale-factor",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.same-factor-both-scale-directions",
+    "mc.ratio-rate.scale-factor-wrong-operation"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "7.RP.A.2.b",
+    "6.RP.A.3.a",
+    "7.5C",
+    "6.5A",
+    "MA.7.GR.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "compute-actual-whole",
+   "stage": 2,
+   "order": 4,
+   "title": "Compute an actual length from a whole-number drawing length when the units already match the scale",
+   "new_element": "Carrying out the drawing-to-actual calculation as a procedure (x k at 1:k, ÷ k at k:1)",
+   "cases": "Scales with units (1 in : 8 ft, 1 in : 12 ft, 1 cm : 5 m) and same-unit scales (1:24, 1:48, 1:50, 1:64, 1:100, 1:200), then enlargement scales (5:1, 10:1: actual = drawing ÷ factor). Multiplication scope: one factor is a single digit after removing trailing zeros (7 x 48, 4 x 12, 14 x 50 = 14 x 5 x 10, 6 x 200); no two-digit by two-digit products such as 19 x 48. Enlargement division scope: drawing lengths are exact multiples of the factor, so quotients come from division facts or round-number division (35 mm ÷ 5, 60 mm ÷ 10, 450 mm ÷ 10); no decimal quotients (7 mm at 5:1) before compute-drawing-from-actual. Answers keep the actual unit. No calculator.",
+   "prior": [
+    {
+     "skill": "Scale as an ordered drawing:actual ratio",
+     "topic": "subgoal:scale-as-ordered-ratio",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Reverse direction of a scale (for enlargements)",
+     "topic": "subgoal:reverse-direction",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a multi-digit number by a one-digit number (e.g. 7 x 48) (stage 2)",
+     "topic": "primary.numbers.multiply-1-by-2-3-digits",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply and divide with round numbers (6 x 200, 1,200 ÷ 200) (stage 2)",
+     "topic": "primary.numbers.mental-math-with-zeros",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.wrong-unit-on-scale-result",
+    "mc.ratio-rate.scale-factor-wrong-operation"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "7.RP.A.2.b",
+    "7.5C",
+    "7.4D",
+    "MA.7.GR.1.5",
+    "MA.7.AR.4.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "compute-actual-nonwhole",
+   "stage": 2,
+   "order": 5,
+   "title": "Compute an actual length from a given non-whole drawing length (decimals and fractional inches)",
+   "new_element": "Applying the scale to a non-whole drawing length",
+   "cases": "Drawing lengths are given as numbers, not measured: decimal centimeters (3.4 cm x 5 = 17 m), then half and quarter inches (2 1/2 in x 8 = 20 ft; 3 3/4 in x 12 = 45 ft). Reduction scales and scales with units only (the calculation multiplies); non-whole drawing lengths at enlargement scales, which would need decimal or fraction division, are excluded here. Same arithmetic scope as compute-actual-whole for the whole-number part. No calculator.",
+   "prior": [
+    {
+     "skill": "Compute actual from drawing with whole numbers",
+     "topic": "subgoal:compute-actual-whole",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a decimal by a whole number (stage 2)",
+     "topic": "primary.numbers.decimal-multiplication-simple",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a whole number by a fraction or mixed number (stage 2)",
+     "topic": "primary.fractions.multiply-whole-number-by-fraction",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.fraction-ops.mixed-numbers-multiplied-part-by-part",
+    "mc.measurement-units.omits-unit"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "7.RP.A.2.b",
+    "7.5C",
+    "MA.7.GR.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "compute-drawing-from-actual",
+   "stage": 2,
+   "order": 6,
+   "title": "Compute a drawing length from an actual length when the units already match the scale, including decimal quotients",
+   "new_element": "Carrying out the actual-to-drawing calculation as a procedure (÷ k at 1:k, x k at k:1), with exact decimal quotients when it divides",
+   "cases": "Exact quotients first (40 ft ÷ 8 = 5 in), then terminating decimal quotients given as decimals (20 ft ÷ 8 = 2.5 in; 14 ft ÷ 8 = 1.75 in). Divisors are one-digit, round numbers (50, 100, 200), or 12 with quotients from the 12-times table. Include enlargements in this direction (actual 6 mm at 5:1 -> 30 mm). Once decimal quotients are secure, the mixed set also adds enlargement drawing-to-actual items with decimal quotients (7 mm drawn at 5:1 -> 1.4 mm), which need the same division. Answers as exact decimals; no ruler work and no rounding in this sub-goal. No calculator.",
+   "prior": [
+    {
+     "skill": "Reverse direction of a scale",
+     "topic": "subgoal:reverse-direction",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Compute actual from non-whole drawing lengths",
+     "topic": "subgoal:compute-actual-nonwhole",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Divide a whole number by a whole number with a decimal quotient (20 ÷ 8 = 2.5) (stage 2)",
+     "topic": "primary.numbers.decimal-division-simple",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Divide with round numbers (1,200 ÷ 200) (stage 2)",
+     "topic": "primary.numbers.mental-math-with-zeros",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.forces-whole-number-quotient",
+    "mc.ratio-rate.scale-factor-wrong-operation"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "7.RP.A.2.b",
+    "7.5C",
+    "7.4D",
+    "MA.7.GR.1.5",
+    "MA.7.AR.4.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "decimal-to-ruler-mark",
+   "stage": 2,
+   "order": 7,
+   "title": "Link a decimal drawing length to its fraction-inch form and to a half-inch ruler mark (draw it, or measure a line and use it)",
+   "new_element": "Converting between a decimal inch length and its fraction-inch ruler mark inside a scale task",
+   "cases": "Entry check first: reads 1/2-inch marks on labeled ruler pictures (4 of 4) before this sub-goal starts, with a short targeted review if missed. Ruler work uses exact half-inch marks only, on labeled ruler pictures (2.5 in = 2 1/2 in; 1.5 in = 1 1/2 in; 0.5 in = 1/2 in): mark a computed decimal length, or read a drawn line that ends on a half-inch mark and feed it into a scale calculation. Quarter-inch lengths (1.75 in = 1 3/4 in; 2.25 in = 2 1/4 in) are written in both forms as numbers, without ruler reading. Quarter-inch and unlabeled-mark ruler items are added only once measure-length-ruler covers halves and fourths of an inch (3.MD.B.4); eighths are not used. No rounding to a ruler increment. Digital items give a fixed-size ruler picture.",
+   "prior": [
+    {
+     "skill": "Compute drawing from actual with decimal quotients",
+     "topic": "subgoal:compute-drawing-from-actual",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Simple fraction-decimal equivalences (0.5 = 1/2, 0.25 = 1/4, 0.75 = 3/4) (stage 2)",
+     "topic": "primary.fractions.fraction-decimal-simple",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read whole-unit lengths on a ruler that also shows fractional-inch marks; half-inch reading entry-checked (3.MD.B.4 halves not yet in the ruler topic)",
+     "topic": "primary.measurement.measure-length-ruler",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.fraction-conversion-keeps-only-tenths",
+    "mc.measurement-units.decimal-length-unplaceable-on-fraction-ruler",
+    "mc.measurement-units.misjudges-interval-value"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "3.MD.B.4",
+    "7.5C",
+    "MA.7.GR.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "normalize-nonunit-scale",
+   "stage": 2,
+   "order": 8,
+   "title": "Normalize a scale whose drawing reference is not one unit (1/4 in = 1 ft, 2 cm : 5 m) and use it in both directions with whole-number divisors",
+   "new_element": "Normalizing a non-unit scale reference to an amount per one drawing unit",
+   "cases": "Architect scale 1/4 in represents 1 ft (-> 1 in represents 4 ft), 1/2 in : 1 ft (-> 1 in : 2 ft), 2 cm : 5 m (-> 1 cm : 2.5 m). Normalize by scaling the ratio table (x4, ÷2), not by fraction division. Drawing -> actual uses the normalized rate (3 cm x 2.5 = 7.5 m). Actual -> drawing uses the ratio table with a whole-number divisor instead of dividing by 2.5: 15 m = 3 groups of 5 m -> 3 x 2 cm = 6 cm; 10 ft at 1/4 in = 1 ft -> 10 x 1/4 = 2 1/2 in. Actual lengths in reverse items are whole multiples of the actual reference. Denominators 2 and 4. No calculator.",
+   "prior": [
+    {
+     "skill": "Compute drawing from actual and actual from drawing",
+     "topic": "subgoal:compute-drawing-from-actual",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Scale given as an amount per one drawing unit (1 in -> 8 ft)",
+     "topic": "subgoal:scale-as-ordered-ratio",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Scale both entries of a ratio table by one factor (stage 2)",
+     "topic": "primary.ratios.fill-ratio-table",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a decimal by a whole number (stage 2)",
+     "topic": "primary.numbers.decimal-multiplication-simple",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a whole number by a fraction (stage 2)",
+     "topic": "primary.fractions.multiply-whole-number-by-fraction",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.nonunit-scale-reference-treated-as-one"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "7.RP.A.1",
+    "7.RP.A.2.b",
+    "6.RP.A.3.a",
+    "7.5C",
+    "6.5A",
+    "MA.7.GR.1.5",
+    "MA.7.AR.4.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "scale-with-units-to-unitless",
+   "stage": 2,
+   "order": 9,
+   "title": "Rewrite a scale with units as an equivalent unitless ratio (1 in : 4 ft = 1:48; 1 cm : 2 m = 1:200)",
+   "new_element": "Equivalence between a scale with units and a same-unit ratio scale",
+   "cases": "First sub-goal of stage 2 that converts units. Inches/feet first (1 in : 4 ft -> 1:48; 1 in : 8 ft -> 1:96), then centimeters/meters (1 cm : 2 m -> 1:200). Keep drawing:actual order. Unit equivalences supplied in a reference box at first, then expected for 12 in = 1 ft, 3 ft = 1 yd, 100 cm = 1 m. Products stay one-digit x 12 or one-digit x 100. No calculator.",
+   "prior": [
+    {
+     "skill": "Unitless scale meaning",
+     "topic": "subgoal:unitless-scale-meaning",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Normalized scales with units",
+     "topic": "subgoal:normalize-nonunit-scale",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Whole-number length conversion within a system (in/ft/yd; mm/cm/m) (stage 2)",
+     "topic": "primary.measurement.convert-length-simple",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.mixed-unit-scale-not-converted"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "6.RP.A.3.d",
+    "7.5C",
+    "6.4H",
+    "MA.7.GR.1.5",
+    "MA.6.AR.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "convert-input-unit",
+   "stage": 2,
+   "order": 10,
+   "title": "Handle an actual length given in a different unit from the scale, labeling every intermediate result",
+   "new_element": "Input-side unit conversion inside a scale calculation, with each intermediate result labeled",
+   "cases": "One input conversion only. Scale with units: the given length must be put in the scale's actual unit (2 yd -> 6 ft at 1 in : 4 ft -> 1.5 in). Unitless scale: either order is valid and both are accepted (3.5 m -> 350 cm, ÷ 50 = 7 cm; or 3.5 m ÷ 50 = 0.07 m = 7 cm). 12 m at 1:200 -> 1,200 cm ÷ 200 = 6 cm. The suggested route (convert first) is a scaffold, not a rule. No calculator.",
+   "prior": [
+    {
+     "skill": "Compute drawing from actual with matching units",
+     "topic": "subgoal:compute-drawing-from-actual",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Scale with units vs unitless ratio",
+     "topic": "subgoal:scale-with-units-to-unitless",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Whole-number length conversion (stage 2)",
+     "topic": "primary.measurement.convert-length-simple",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Length conversion with decimals (3.5 m = 350 cm; 0.07 m = 7 cm) (stage 2)",
+     "topic": "primary.measurement.convert-length-decimals",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.arithmetic-on-unconverted-unit-numerals",
+    "mc.measurement-units.wrong-direction-for-quantity",
+    "mc.measurement-units.relabels-without-converting"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "6.RP.A.3.d",
+    "7.5C",
+    "6.4H",
+    "MA.7.GR.1.5",
+    "MA.6.AR.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "convert-output-unit",
+   "stage": 2,
+   "order": 11,
+   "title": "Re-express a computed scale length in the requested or a sensible unit",
+   "new_element": "Output-side unit conversion of a computed scale length",
+   "cases": "Unitless customary scales (1:48, 3 in -> 144 in -> 12 ft; 1:24 model 5 in -> 120 in -> 10 ft, or rewrite 1:24 as 1 in : 2 ft first), then metric (1:100, 6 cm -> 600 cm -> 6 m). Inch-to-foot divisions stay at multiples of 12 up to 144; other inch results (1:64 or 1:87 models) are left in inches. Any correctly labeled route is accepted (convert the scale, the input, or the result). Later mix input-only, output-only and both conversions in one set. No calculator.",
+   "prior": [
+    {
+     "skill": "Compute actual from drawing",
+     "topic": "subgoal:compute-actual-nonwhole",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Scale with units vs unitless ratio",
+     "topic": "subgoal:scale-with-units-to-unitless",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Input-side conversion with labeled intermediates",
+     "topic": "subgoal:convert-input-unit",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Length conversion with decimals and non-decimal factors (12, 3) (stage 2)",
+     "topic": "primary.measurement.convert-length-decimals",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.relabels-without-converting",
+    "mc.measurement-units.customary-as-base-ten"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "6.RP.A.3.d",
+    "7.5C",
+    "6.4H",
+    "MA.7.GR.1.5",
+    "MA.6.AR.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "find-scale-from-pair",
+   "stage": 2,
+   "order": 12,
+   "title": "Form the scale from a contextual pair of corresponding lengths and write it with units and as a unitless ratio",
+   "new_element": "Extracting and ordering the corresponding drawing and actual measurements from a context to form the scale",
+   "cases": "Word problems and labeled drawings where the student must pick out which number is the drawing length and which the actual length: drawing 3 in, actual 24 ft -> 1 in : 8 ft -> 1:96; drawing 4 cm, actual 2 m -> 200 cm ÷ 4 -> 1:50; a 6-ft sofa drawn 1.5 in -> double both (3 in : 12 ft), then ÷3 -> 1 in : 4 ft. Divisors stay whole: a non-whole drawing length is first scaled to a whole number. Includes one distractor measurement in the context. Integrates normalize-nonunit-scale and scale-with-units-to-unitless. No calculator.",
+   "prior": [
+    {
+     "skill": "Normalize a scale to per 1 unit",
+     "topic": "subgoal:normalize-nonunit-scale",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Scale with units vs unitless ratio",
+     "topic": "subgoal:scale-with-units-to-unitless",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Write a scale (stage 2)",
+     "topic": "primary.ratios.scale-introduction",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.mixed-unit-scale-not-converted",
+    "mc.ratio-rate.forms-ratios-from-noncorresponding-lengths",
+    "mc.ratio-rate.reverses-scale-ratio-order"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "7.RP.A.2.b",
+    "6.RP.A.1",
+    "7.5C",
+    "7.4C",
+    "6.5A",
+    "MA.7.GR.1.5",
+    "MA.7.AR.4.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "magnitude-direction-check",
+   "stage": 3,
+   "order": 13,
+   "title": "Judge whether a scale answer is reasonable from its unit, the expected direction and a supplied benchmark size",
+   "new_element": "Checking an answer's magnitude against a supplied benchmark size and the expected direction",
+   "cases": "Answers off by k squared (reversed factor), by 10, 100 or 1,000 (missing metric conversion), or by 12 (missing customary conversion), plus plausible answers. Contexts: rooms, doors, cars, gardens. Each item supplies the benchmark it needs (a door is about 7 ft tall; a bedroom is usually 10-15 ft long) or can be judged from direction and units alone; independently recalled benchmarks are not assessed. Unit, direction, benchmark-bound and inverse checks (redo the calculation backward) are all accepted as reasons.",
+   "prior": [
+    {
+     "skill": "All stage 2 scale calculations including unit re-expression",
+     "topic": "subgoal:convert-output-unit",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Larger/smaller prediction",
+     "topic": "subgoal:reverse-direction",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Size of in, ft, yd, cm, m (benchmark sense of each unit)",
+     "topic": "primary.measurement.length-units-in-ft-yd-cm-m",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.ignores-context-benchmark"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "7.5C",
+    "6.4B",
+    "MA.7.GR.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "diagnose-reversed-factor",
+   "stage": 3,
+   "order": 14,
+   "title": "Diagnose, explain and correct a reversed factor in a worked solution",
+   "new_element": "Diagnosing an operation-direction error in someone else's solution",
+   "cases": "Multiplied instead of divided, divided instead of multiplied, scale read as actual:drawing. Units already aligned. Reductions and enlargements, both directions.",
+   "prior": [
+    {
+     "skill": "Reverse direction of a scale",
+     "topic": "subgoal:reverse-direction",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Compute in both directions",
+     "topic": "subgoal:compute-drawing-from-actual",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Magnitude and direction check",
+     "topic": "subgoal:magnitude-direction-check",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.arithmetic-only-error-repair",
+    "mc.reasoning-language.memorized-rule-as-justification"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "7.RP.A.2.b",
+    "7.5C",
+    "MA.7.GR.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "diagnose-missing-conversion",
+   "stage": 3,
+   "order": 15,
+   "title": "Diagnose, explain and correct a forgotten, mislabeled or wrong unit conversion by its discrepancy factor",
+   "new_element": "Linking the size of an error to the missing conversion factor",
+   "cases": "Missing cm -> m (factor 100), missing in -> ft (factor 12), missing yd -> ft (factor 3), a number relabeled in another unit without converting, a conversion applied in the wrong direction. Also correct solutions that convert after scaling instead of before, which must be accepted. Scale direction otherwise correct.",
+   "prior": [
+    {
+     "skill": "Input and output conversion inside scale calculations",
+     "topic": "subgoal:convert-output-unit",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Scale with units vs unitless ratio",
+     "topic": "subgoal:scale-with-units-to-unitless",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Magnitude check",
+     "topic": "subgoal:magnitude-direction-check",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.customary-as-base-ten",
+    "mc.measurement-units.cannot-size-conversion-error",
+    "mc.measurement-units.double-conversion",
+    "mc.measurement-units.one-valid-order-convert-scale"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "6.RP.A.3.d",
+    "7.5C",
+    "6.4H",
+    "MA.7.GR.1.5",
+    "MA.6.AR.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "audit-scale-solution",
+   "stage": 3,
+   "order": 16,
+   "title": "Audit a contextual scale solution without being told whether or which error is present",
+   "new_element": "Independently choosing and coordinating the error checks",
+   "cases": "Floor plans and models with given lengths. Mix correct solutions (including ones using a different valid conversion order), reversed-factor errors, missing or mislabeled conversions and both errors. Either direction; fractional lengths given as numbers (halves and quarters of an inch). Includes an application decision (does a 6-ft couch fit along a wall drawn 2 1/4 in long at 1 in : 4 ft?). No calculator.",
+   "prior": [
+    {
+     "skill": "Diagnose a reversed factor",
+     "topic": "subgoal:diagnose-reversed-factor",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Diagnose a missing conversion",
+     "topic": "subgoal:diagnose-missing-conversion",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Stage 2 scale calculations",
+     "topic": "subgoal:convert-output-unit",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.stops-audit-after-first-repair",
+    "mc.reasoning-language.assumes-every-example-has-error"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "6.RP.A.3.d",
+    "7.RP.A.2.b",
+    "7.5C",
+    "7.4D",
+    "MA.7.GR.1.5",
+    "MA.7.AR.4.5"
+   ],
+   "scope": "core"
+  }
+ ]
+}

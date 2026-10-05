@@ -1,0 +1,866 @@
+{
+ "id": "v2.extension.volume-foundation",
+ "title": "Volume and cubic units",
+ "strand": "Measurement",
+ "grade": "5",
+ "grade_note": "5",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Use unit cubes to explain that the volume of a solid (or of a container's interior) is the number of unit cubes (cubic units) that pack it with no gaps or overlaps, name standard cubic units (cm³, in³, ft³), and describe a rectangular prism as equal layers whose cubes are counted as rows × columns."
+  },
+  {
+   "stage": 2,
+   "text": "Find the volume of cubes and rectangular prisms with whole-number edge lengths from 1 to 9 (or a base area up to 99 square units with a height from 1 to 9) by counting unit cubes, including hidden ones, and by multiplying length × width × height or base area × height (V = l × w × h, V = B × h); regroup the three factors and choose any base with its perpendicular height; label the answer in cubic units."
+  },
+  {
+   "stage": 3,
+   "text": "Solve and justify volume problems in filling and packing contexts: with two-digit whole-number edges (computed with multi-digit multiplication and tied to the layer model), with solids made of two non-overlapping rectangular prisms (add the volumes), and with one unknown whole-number edge (write an equation with a letter, find the edge as a missing factor, check by substitution); find the surface area of small prisms by counting exposed unit squares; use concrete prism pairs to show that equal volume does not mean equal surface area (and the reverse); and justify whether a filling or a covering situation needs volume or surface area."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "5.MD.C.3",
+   "5.MD.C.3.a",
+   "5.MD.C.3.b",
+   "5.MD.C.4",
+   "5.MD.C.5",
+   "5.MD.C.5.a",
+   "5.MD.C.5.b",
+   "5.MD.C.5.c"
+  ],
+  "teks": [
+   "5.4B",
+   "5.4G",
+   "5.4H",
+   "5.6A",
+   "5.6B"
+  ],
+  "best": [
+   "MA.5.GR.3.1",
+   "MA.5.GR.3.2",
+   "MA.5.GR.3.3"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.measurement.area-rectangle-formula",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "lwh-formula",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.geometry.3d-shape-properties-faces-edges-vertices",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "surface-area-exposed-faces",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.measurement.area-unit-squares",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "complete-packing",
+   "kind": "required",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.measurement.area-rectangle-formula",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "layers",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.numbers.multiply-1-by-2-3-digits",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "layers-times-count",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.measurement.length-units-in-ft-yd-cm-m",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "standard-cubic-units",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.numbers.multiply-2-by-2-digits",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "multidigit-edge-volume",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.multiply-by-10-100-1000",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "multidigit-edge-volume",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.division-facts",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "unknown-edge-equation",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "volume-attribute",
+   "stage": 1,
+   "order": 1,
+   "title": "Volume as an amount of 3D space: the space a solid takes up, or the space inside a container",
+   "new_element": "Volume as an attribute: the amount of three-dimensional space a solid occupies, or a container encloses",
+   "cases": "First compare solids built from congruent cubes by the space they take up. Then compare open boxes by how many congruent cubes pack their interior (interior spaces specified). Include a tall thin box vs a short wide box where the tall one holds fewer cubes, and the same solid turned to a different orientation (conservation). Rice is an optional bridge only: pour it from one box into the other and say explicitly that the rice, like the cubes, measures the space inside the box. No liquid units.",
+   "prior": [
+    {
+     "skill": "Recognize cubes and rectangular prisms",
+     "topic": "primary.geometry.recognize-3d-shapes-basic",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.volume.interior-space-equals-wall-material-volume",
+    "mc.measurement-units.capacity-ranked-by-height"
+   ],
+   "standards": [
+    "5.MD.C.3",
+    "5.6A",
+    "MA.5.GR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "unit-cube",
+   "stage": 1,
+   "order": 2,
+   "title": "A unit cube (edges 1 unit long) is one cubic unit",
+   "new_element": "A three-dimensional unit of measure (the unit cube)",
+   "cases": "Physical cubes with 1-unit edges, in both a 1-inch and a 1-centimeter version (the order is a teaching choice); contrast with a unit square and with a cube whose edges are 2 units.",
+   "prior": [
+    {
+     "skill": "Volume as an attribute of solids and container interiors",
+     "topic": "subgoal:volume-attribute",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Unit square as the unit of area (side length 1 unit)",
+     "topic": "primary.measurement.area-unit-squares",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.bundle-counted-as-one"
+   ],
+   "standards": [
+    "5.MD.C.3.a",
+    "5.6A",
+    "MA.5.GR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "complete-packing",
+   "stage": 1,
+   "order": 3,
+   "title": "Volume = number of unit cubes that pack a solid with no gaps or overlaps",
+   "new_element": "Complete packing without gaps or overlaps as the rule for measuring volume",
+   "cases": "Solids of 2-30 snap cubes, including L-shapes and steps; complete packing vs gaps, overlaps or mixed cube sizes; the same 12 cubes rebuilt into a different shape.",
+   "prior": [
+    {
+     "skill": "Unit cube as one cubic unit",
+     "topic": "subgoal:unit-cube",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Area as covering with unit squares without gaps or overlaps",
+     "topic": "primary.measurement.area-unit-squares",
+     "level": "understood",
+     "role": "transfer"
+    },
+    {
+     "skill": "Counting organized collections up to about 30",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.counts-only-drawn-squares-of-partial-tiling",
+    "mc.volume.arrangement-or-partition-changes-volume"
+   ],
+   "standards": [
+    "5.MD.C.3.b",
+    "5.MD.C.4",
+    "5.6A",
+    "MA.5.GR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "standard-cubic-units",
+   "stage": 1,
+   "order": 4,
+   "title": "Standard cubic units and their notation (cm³, in³, ft³)",
+   "new_element": "Standard cubic units and their names and notation",
+   "cases": "Cubic centimeter, cubic inch and cubic foot, mixed across items (cubic yard optional for sand or mulch); defined improvised cubes; choosing a sensible unit (sugar cube vs moving box); no unit conversion.",
+   "prior": [
+    {
+     "skill": "Unit cube as one cubic unit",
+     "topic": "subgoal:unit-cube",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Inch, foot and centimeter as length units",
+     "topic": "primary.measurement.length-units-in-ft-yd-cm-m",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.power-as-base-times-exponent",
+    "mc.measurement-units.labels-length-with-cubic-units"
+   ],
+   "standards": [
+    "5.MD.C.4",
+    "5.6A",
+    "MA.5.GR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "layers",
+   "stage": 1,
+   "order": 5,
+   "title": "A rectangular prism as identical one-cube-thick layers, each layer a rows × columns array",
+   "new_element": "The layer as a composite unit (unit of units)",
+   "cases": "Removable physical layers; open box with one row and one column drawn on the bottom; horizontal and vertical layers; 2-4 rows, 2-4 columns, 1-3 layers (at most 30 cubes).",
+   "prior": [
+    {
+     "skill": "Volume as complete packing",
+     "topic": "subgoal:complete-packing",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Rows-and-columns structure of a tiled rectangle (tiling shows the count is rows × columns, 3.MD.C.7.a)",
+     "topic": "primary.measurement.area-rectangle-formula",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Multiplication as equal groups (rows × columns)",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.counts-array-one-by-one",
+    "mc.volume.layer-as-visible-row-or-surface"
+   ],
+   "standards": [
+    "5.MD.C.3.b",
+    "5.MD.C.5.a",
+    "5.4G",
+    "5.6B",
+    "MA.5.GR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "hidden-cubes",
+   "stage": 2,
+   "order": 6,
+   "title": "Count all cubes in a drawing of a filled prism, including hidden cubes",
+   "new_element": "Inferring hidden cubes from a 2D drawing of a 3D array",
+   "cases": "From transparent or removable models to opaque isometric drawings (conventional three-face view: top, front and one side) stated to be completely filled; prisms of 8-36 cubes; a picture with some cubes removed.",
+   "prior": [
+    {
+     "skill": "Layer structure of a prism",
+     "topic": "subgoal:layers",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.confuses-surface-area-with-volume",
+    "mc.shapes.counts-only-visible-cubes",
+    "mc.shapes.counts-visible-faces-as-cubes"
+   ],
+   "standards": [
+    "5.MD.C.4",
+    "5.6A",
+    "MA.5.GR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "layers-times-count",
+   "stage": 2,
+   "order": 7,
+   "title": "Volume = cubes in one layer × number of layers",
+   "new_element": "Multiplying the cubes in one layer by the number of layers",
+   "cases": "1-9 layers of 1-50 cubes each, including one-layer prisms; the count in one layer given or visibly established. Every product is a fact or a 2-digit × 1-digit product.",
+   "prior": [
+    {
+     "skill": "Counting hidden cubes by layers",
+     "topic": "subgoal:hidden-cubes",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Cubic-unit labels",
+     "topic": "subgoal:standard-cubic-units",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Single-digit multiplication facts",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a two-digit number by a one-digit number (up to 99 × 9)",
+     "topic": "primary.numbers.multiply-1-by-2-3-digits",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.adds-groups-and-group-size",
+    "mc.volume.layer-count-as-volume"
+   ],
+   "standards": [
+    "5.MD.C.5.a",
+    "5.4G",
+    "5.6B",
+    "MA.5.GR.3.1",
+    "MA.5.GR.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "regroup-three-factors",
+   "stage": 2,
+   "order": 8,
+   "title": "Group three factors either way, (a × b) × c = a × (b × c), shown by slicing a prism into differently oriented layers",
+   "new_element": "The associative property for three-factor products, applied to counting a prism by differently oriented layers",
+   "cases": "Cube models counted by horizontal layers and then by vertical slabs, e.g. (3 × 4) × 2 and 3 × (4 × 2). Then numeric products with factors 1-9 and parentheses showing the grouping (5 × 7 × 2 = 7 × (5 × 2)), choosing a grouping that keeps every step a fact or a 2-digit × 1-digit product. Commutativity (turnaround facts) is reviewed briefly as known, not taught as new. The associative property is assessed explicitly here (named, written with parentheses, matched to the model) so later topics can rely on it.",
+   "prior": [
+    {
+     "skill": "Layer count × number of layers",
+     "topic": "subgoal:layers-times-count",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Commutativity of multiplication (turnaround facts, 3.OA.B.5)",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Single-digit multiplication facts",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a two-digit number by a one-digit number (up to 99 × 9)",
+     "topic": "primary.numbers.multiply-1-by-2-3-digits",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.properties.order-or-grouping-changes-product",
+    "mc.volume.arrangement-or-partition-changes-volume"
+   ],
+   "standards": [
+    "5.MD.C.5.a",
+    "5.4G"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "lwh-formula",
+   "stage": 2,
+   "order": 9,
+   "title": "V = l × w × h for rectangular prisms (s × s × s for cubes) as a compressed layer count",
+   "new_element": "The three-edge product l × w × h (l × w counts one layer, h counts the layers)",
+   "cases": "Whole-number edges 1-9 (products up to 729, so every step is a fact or a 2-digit × 1-digit product); a dimension of 1; cubes with edges 1-9; order of factors changed; labeled drawings with one extra irrelevant measure; no exponent notation. Two-digit edges are taught later in multidigit-edge-volume (stage 3), not here.",
+   "prior": [
+    {
+     "skill": "Layer count × number of layers",
+     "topic": "subgoal:layers-times-count",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Regrouping three factors",
+     "topic": "subgoal:regroup-three-factors",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Area of a rectangle as length × width",
+     "topic": "primary.measurement.area-rectangle-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Single-digit multiplication facts",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a two-digit number by a one-digit number (up to 99 × 9)",
+     "topic": "primary.numbers.multiply-1-by-2-3-digits",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.power-as-base-times-exponent",
+    "mc.area-perimeter.adds-dimensions-for-area",
+    "mc.volume.multiplies-only-two-dimensions"
+   ],
+   "standards": [
+    "5.MD.C.5.a",
+    "5.MD.C.5.b",
+    "5.4G",
+    "5.6B",
+    "MA.5.GR.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "base-area-formula",
+   "stage": 2,
+   "order": 10,
+   "title": "V = B × h, where B is the area of the base in square units",
+   "new_element": "Base area B as the measure of one layer (a composite quantity)",
+   "cases": "Base given as a drawn rectangle, then as a number only (B = 1-99 square units); heights 1-9 perpendicular to the base; connect B to l × w first. Two-digit heights are taught later in multidigit-edge-volume (stage 3).",
+   "prior": [
+    {
+     "skill": "V = l × w × h",
+     "topic": "subgoal:lwh-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Rectangle area as length × width",
+     "topic": "primary.measurement.area-rectangle-formula",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Multiply a two-digit number by a one-digit number (up to 99 × 9)",
+     "topic": "primary.numbers.multiply-1-by-2-3-digits",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.volume.multiplies-base-area-by-edges-again",
+    "mc.volume.base-edge-as-base-area"
+   ],
+   "standards": [
+    "5.MD.C.5.a",
+    "5.MD.C.5.b",
+    "5.4G",
+    "5.6B",
+    "MA.5.GR.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "orientation-invariance",
+   "stage": 2,
+   "order": 11,
+   "title": "Any face can be the base: match each base to its perpendicular height, and the volume stays the same",
+   "new_element": "Pairing any chosen base with its perpendicular height in V = B × h (the volume does not depend on the choice)",
+   "cases": "Physical or drawn prisms with edges 2-6; choose a different base and its matching perpendicular height; compare 6 × 4 with 12 × 2 for a 2 × 3 × 4 prism.",
+   "prior": [
+    {
+     "skill": "V = B × h",
+     "topic": "subgoal:base-area-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Regrouping three factors",
+     "topic": "subgoal:regroup-three-factors",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.volume.uses-nonperpendicular-edge-as-height",
+    "mc.volume.arrangement-or-partition-changes-volume"
+   ],
+   "standards": [
+    "5.MD.C.5.a",
+    "5.4G",
+    "MA.5.GR.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "multidigit-edge-volume",
+   "stage": 3,
+   "order": 12,
+   "title": "Volume with two-digit whole-number edges, computed with multi-digit multiplication and read in the layer model",
+   "new_element": "Extending V = l × w × h and V = B × h to two-digit edges and heights, with the multi-digit product read as (cubes per layer) × (number of layers)",
+   "cases": "Edges and heights of 10-25 with at least one two-digit edge, e.g. a 12 cm × 15 cm × 20 cm box and B = 48 sq in with h = 25 in. Items are built so every step is a 2-digit × 2-digit product (standard algorithm), a 2-digit × 1-digit product, or a multiplication by 10 or 100 of a known product; students choose a grouping (12 × (15 × 20) = 12 × 300 = 3,600) rather than a 3-digit × 2-digit step. Each answer is tied to the layer model (48 cubes in each layer, 25 layers) and given in cubic units; products under 10,000. No calculator.",
+   "prior": [
+    {
+     "skill": "V = l × w × h",
+     "topic": "subgoal:lwh-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "V = B × h",
+     "topic": "subgoal:base-area-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Regrouping three factors to keep every step in range",
+     "topic": "subgoal:regroup-three-factors",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply two-digit by two-digit numbers with the standard algorithm",
+     "topic": "primary.numbers.multiply-2-by-2-digits",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply whole numbers by 10 and 100",
+     "topic": "primary.numbers.multiply-by-10-100-1000",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.appends-zero-for-each-factor",
+    "mc.mul-div.miscounts-zeros-in-product",
+    "mc.mul-div.partial-product-columns-not-preserved",
+    "mc.volume.multiplies-only-two-dimensions",
+    "mc.measurement-units.labels-length-with-cubic-units"
+   ],
+   "standards": [
+    "MA.5.GR.3.2",
+    "5.MD.C.5.b",
+    "5.NBT.B.5",
+    "5.6B",
+    "5.4H"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "volume-in-context",
+   "stage": 3,
+   "order": 13,
+   "title": "Solve and justify volume problems in filling and packing contexts",
+   "new_element": "Mapping a real filling or packing situation onto l, w and h",
+   "cases": "Boxes, sandboxes, aquariums, storage bins with whole-number interior dimensions of 1-9 units (two-digit dimensions only after multidigit-edge-volume, in mixed review); customary and metric units mixed; dimensions given in words; one dimension given as 'the same as' another; no wall thickness, partial filling or conversions.",
+   "prior": [
+    {
+     "skill": "V = l × w × h",
+     "topic": "subgoal:lwh-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Cubic-unit labels",
+     "topic": "subgoal:standard-cubic-units",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Choice of base does not change volume",
+     "topic": "subgoal:orientation-invariance",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.bare-number-without-meaning",
+    "mc.measurement-units.labels-length-with-cubic-units"
+   ],
+   "standards": [
+    "5.MD.C.5.b",
+    "5.6B",
+    "5.4H",
+    "MA.5.GR.3.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "composite-volume",
+   "stage": 3,
+   "order": 14,
+   "title": "Volume is additive: decompose a solid into two non-overlapping rectangular prisms and add their volumes",
+   "new_element": "Additivity of volume (the volume of a solid made of two non-overlapping parts is the sum of their volumes)",
+   "cases": "Snap-cube L-shapes and steps first. Then labeled drawings with both parts' dimensions given. Then L-shaped solids where the student chooses the split, and two different splits give the same total. Real-world shapes such as an L-shaped planter or a two-level storage unit. Each part has edges 1-9 and the total stays within 1,000. No overlapping parts and no subtraction method.",
+   "prior": [
+    {
+     "skill": "Volume as complete packing (no gaps or overlaps)",
+     "topic": "subgoal:complete-packing",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "V = l × w × h",
+     "topic": "subgoal:lwh-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Volume in filling and packing contexts",
+     "topic": "subgoal:volume-in-context",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Add two 2- or 3-digit numbers (totals within 1,000)",
+     "topic": "primary.numbers.column-addition",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.adds-overlapping-or-gapped-pieces",
+    "mc.volume.transfers-a-dimension-between-unrelated-parts",
+    "mc.volume.uses-bounding-box-for-composite-solid"
+   ],
+   "standards": [
+    "5.MD.C.5.c",
+    "5.4H",
+    "MA.5.GR.3.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "unknown-edge-equation",
+   "stage": 3,
+   "order": 15,
+   "title": "Find an unknown edge length: write a volume equation with a letter for the unknown and solve it as a missing factor",
+   "new_element": "Treating one edge (or the height) as an unknown in V = l × w × h or V = B × h, written with a letter",
+   "cases": "Real-world problems with the volume and all but one dimension given: 2 × 3 × d = 12 (a 12 cubic-foot planter, 2 ft by 3 ft, how deep?); B × h = V with h unknown (B = 24 sq in, V = 96 in³). The letter is defined in words first (d = depth in feet). The unknown edge is a whole number 1-9 and the known part (l × w, or B) is at most 99, so the edge is found by a division fact or as a missing factor (24 × ? = 96, try 24 × 4), never by dividing by a two-digit divisor. Check by substituting the edge back into the equation and by describing the layer model (4 layers of 24 cubes). One unknown per item, one-step after the known factors are multiplied; letters other than x (d, h, n, w).",
+   "prior": [
+    {
+     "skill": "Volume in filling and packing contexts",
+     "topic": "subgoal:volume-in-context",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "V = B × h and the layer model",
+     "topic": "subgoal:base-area-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Find a missing factor; a box or symbol stands for one unknown number; division facts",
+     "topic": "primary.numbers.division-facts",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a two-digit number by a one-digit number (up to 99 × 9) to test and check a missing factor",
+     "topic": "primary.numbers.multiply-1-by-2-3-digits",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.expressions.defines-variable-incompletely",
+    "mc.measurement-units.labels-length-with-cubic-units",
+    "mc.area-perimeter.wrong-operation-for-side-from-area"
+   ],
+   "standards": [
+    "MA.5.GR.3.3",
+    "5.4B",
+    "5.4H",
+    "5.MD.C.5.b"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "surface-area-exposed-faces",
+   "stage": 3,
+   "order": 16,
+   "title": "Surface area of a small prism as the total number of exposed unit squares",
+   "new_element": "Surface area as the total area of all outside faces",
+   "cases": "Closed prisms of 2-24 snap cubes; count face by face, including the bottom; opposite faces are equal; exclude faces where cubes touch; gridded faces before ungridded; no nets, no surface-area formula. This is an anticipatory bridge to 6.G.A.4, not coverage of it.",
+   "prior": [
+    {
+     "skill": "Identify all faces of a cube and a rectangular prism",
+     "topic": "primary.geometry.3d-shape-properties-faces-edges-vertices",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Area by counting unit squares",
+     "topic": "primary.measurement.area-unit-squares",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Area of a rectangular face as length × width",
+     "topic": "primary.measurement.area-rectangle-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add several small face areas (totals within 100); inherited through the multiplication prerequisite chain (addition-to-100 → mental-addition-to-1000 → column-addition → multiply-1-by-2-3-digits)",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.confuses-surface-area-with-volume",
+    "mc.area-perimeter.counts-hidden-contact-faces",
+    "mc.shapes.counts-only-visible-parts-of-solid"
+   ],
+   "standards": [
+    "6.G.A.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "equal-volume-different-sa",
+   "stage": 3,
+   "order": 17,
+   "title": "Equal volume does not mean equal surface area (counterexample)",
+   "new_element": "A counterexample showing equal volumes can have different surface areas",
+   "cases": "The same 8 or 12 cubes as 2 × 2 × 2 (SA 24) vs 1 × 2 × 4 (SA 28), or 1 × 2 × 6 (SA 40) vs 2 × 2 × 3 (SA 32); all edges 1-9; dimensions supplied so finding factor triples is not an extra demand.",
+   "prior": [
+    {
+     "skill": "Surface area by exposed unit squares",
+     "topic": "subgoal:surface-area-exposed-faces",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "V = l × w × h",
+     "topic": "subgoal:lwh-formula",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.area-and-perimeter-change-together"
+   ],
+   "standards": [
+    "6.G.A.4",
+    "5.MD.C.5.b"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "equal-sa-different-volume",
+   "stage": 3,
+   "order": 18,
+   "title": "Equal surface area does not mean equal volume (the converse)",
+   "new_element": "Testing the reverse implication separately",
+   "cases": "1 × 1 × 5 (SA 22, V 5) vs 1 × 2 × 3 (SA 22, V 6); also congruent rotated prisms where both measures are equal; classify pairs as equal in V, SA, both or neither.",
+   "prior": [
+    {
+     "skill": "Equal-volume counterexample",
+     "topic": "subgoal:equal-volume-different-sa",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Surface area by exposed unit squares",
+     "topic": "subgoal:surface-area-exposed-faces",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.area-and-perimeter-change-together"
+   ],
+   "standards": [
+    "6.G.A.4",
+    "5.MD.C.5.b"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "choose-attribute",
+   "stage": 3,
+   "order": 19,
+   "title": "Choose and justify volume or surface area from the purpose of a context",
+   "new_element": "Choosing which attribute a context needs",
+   "cases": "Filling or packing (sand, packing peanuts, fish-tank water) vs wrapping, painting, cardboard for a box; closed idealized boxes, overlap and waste ignored; customary (in/in²/in³) and metric (cm/cm²/cm³) items mixed.",
+   "prior": [
+    {
+     "skill": "Volume in filling contexts",
+     "topic": "subgoal:volume-in-context",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Equal surface area need not mean equal volume",
+     "topic": "subgoal:equal-sa-different-volume",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Cubic-unit labels",
+     "topic": "subgoal:standard-cubic-units",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.confuses-surface-area-with-volume"
+   ],
+   "standards": [
+    "5.MD.C.3",
+    "5.4H",
+    "MA.5.GR.3.3",
+    "6.G.A.4"
+   ],
+   "scope": "core"
+  }
+ ]
+}

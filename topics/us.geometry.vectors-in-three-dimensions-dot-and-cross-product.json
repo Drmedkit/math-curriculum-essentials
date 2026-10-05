@@ -1,0 +1,822 @@
+{
+ "id": "us.geometry.vectors-in-three-dimensions-dot-and-cross-product",
+ "title": "Vectors in three dimensions: dot and cross product",
+ "strand": "Geometry",
+ "grade": "HS",
+ "grade_note": "Precalculus (grades 11-12). Beyond CCSSM: no N-VM standard covers 3D vectors or the cross product. Required by Florida B.E.S.T. MA.912.NSO.3.5. Elsewhere it is enrichment, and the content comes back in multivariable calculus and in AP Physics C (torque). Builds on 302 (2D vectors; Topic B owns the 2D dot product) and 303 (matrices: 2x2 determinant, 3x3 systems).",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Understand: plot points and read vectors in a right-handed xyz-system. Write a 3D vector as <a, b, c> = ai + bj + ck, a displacement with a magnitude and a direction. Describe u x v as a vector perpendicular to both u and v, with length ||u|| ||v|| sin(theta) and direction given by the right-hand rule, and contrast it with the dot product, a scalar that measures how closely two directions line up. Measured by plotting, notation and direction-and-length items (at least 9 of 10 and 5 of 6 correct)."
+  },
+  {
+   "stage": 2,
+   "text": "Perform: compute magnitudes, distances, sums, scalar multiples and unit vectors. Compute 3D dot products and the angle between vectors, and test for perpendicularity. Compute u x v with the determinant pattern and check it with dot products. Find a vector orthogonal to two given vectors or to a plane through three points. Find parallelogram and triangle areas from ||u x v|| with square units. Measured: at least 9 of 10 dot and cross products correct without a calculator, and at least 4 of 5 orthogonal-vector and area items."
+  },
+  {
+   "stage": 3,
+   "text": "Justify and apply: prove with the dot product that u x v is orthogonal to u and v for all vectors, and that v x u = -(u x v). Explain why u x v = 0 exactly for parallel vectors or a zero vector, and use that to test collinear points. Solve work (W = F·d), torque (tau = r x F) and force-equilibrium problems on structures with US customary units first. Measured: complete general arguments, and at least 4 of 5 applied problems with model, units and interpretation."
+  }
+ ],
+ "standards": {
+  "ccss": [],
+  "teks": [],
+  "best": [
+   "MA.912.NSO.3.5"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t8-08-vectors-2d",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "component-form-3d",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t8-08-vectors-2d",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "cross-product-meaning",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t8-08-vectors-2d",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "dot-product-angle-3d",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t8-09-matrices-operations-and-applications",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "cross-product-determinant",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-38-pythagorean-theorem",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "magnitude-3d",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t8-06-law-of-sines-and-law-of-cosines",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "area-cross",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t8-08-vectors-2d",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "work-3d",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t8-04-trigonometric-identities",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "lagrange-identity",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "xyz-points",
+   "stage": 1,
+   "order": 1,
+   "title": "Plot and read points (a, b, c) in a right-handed xyz-coordinate system",
+   "new_element": "A third axis and the right-handed orientation of space",
+   "cases": "Points on an axis; points in a coordinate plane (one coordinate 0); first-octant points plotted with a box (rectangular-prism) sketch; negative coordinates in other octants; naming the plane z = 0, y = 0 or x = 0 that contains a point; checking right-handedness (curl the fingers from +x to +y and the thumb points along +z) and rejecting a left-handed sketch; no distances read off the 2D drawing",
+   "prior": [
+    {
+     "skill": "Plot and read points in all four quadrants",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "A vector is a directed segment, not a point (location)",
+     "topic": "secondary-t8-08-vectors-2d",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read a rectangular-prism diagram and locate face and space diagonals",
+     "topic": "secondary-t5-38-pythagorean-theorem",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.3d-sketch-read-as-flat",
+    "mc.advanced-algebra.projected-length-as-spatial-length",
+    "mc.advanced-algebra.left-handed-axis-triad-accepted"
+   ],
+   "standards": [
+    "MA.912.NSO.3.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "component-form-3d",
+   "stage": 1,
+   "order": 2,
+   "title": "Write a 3D vector in component form <a, b, c> and as ai + bj + ck, including from initial and terminal points",
+   "new_element": "Three-component vector representation, with the unit vector k",
+   "cases": "Reading a vector from a box sketch; terminal minus initial with negative coordinates; equal vectors drawn from different starting points; the zero vector <0, 0, 0>; vectors along an axis (<0, 0, -3> = -3k); converting between notations when a component is missing (2i - k = <2, 0, -1>)",
+   "prior": [
+    {
+     "skill": "subgoal:xyz-points",
+     "topic": "subgoal:xyz-points",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Component form from initial and terminal points (terminal minus initial)",
+     "topic": "secondary-t8-08-vectors-2d",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Write a 2D vector as ai + bj",
+     "topic": "secondary-t8-08-vectors-2d",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Signed rational addition and subtraction",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.system-columns-misaligned",
+    "mc.advanced-algebra.difference-direction-reversed"
+   ],
+   "standards": [
+    "MA.912.NSO.3.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "magnitude-3d",
+   "stage": 1,
+   "order": 3,
+   "title": "Compute the magnitude ||<a, b, c>|| = sqrt(a^2 + b^2 + c^2) and the distance between two points in space",
+   "new_element": "The three-term magnitude (space-diagonal) formula",
+   "cases": "Whole-number magnitudes (<2, 3, 6> has length 7; <1, 2, 2> has length 3); exact radicals; decimals with a calculator; negative components; distance between two points through the component form; the zero vector; a check that ||cv|| = |c| ||v||",
+   "prior": [
+    {
+     "skill": "subgoal:component-form-3d",
+     "topic": "subgoal:component-form-3d",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Space diagonal of a rectangular prism by chaining two right triangles",
+     "topic": "secondary-t5-38-pythagorean-theorem",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Magnitude of a 2D vector, sqrt(a^2 + b^2)",
+     "topic": "secondary-t8-08-vectors-2d",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.right-triangles-trig.roots-sum-of-unsquared-components",
+    "mc.advanced-algebra.third-component-mishandled",
+    "mc.integers.even-power-of-negative-negative"
+   ],
+   "standards": [
+    "MA.912.NSO.3.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "operations-3d",
+   "stage": 1,
+   "order": 4,
+   "title": "Add, subtract and scale 3D vectors component-wise, and decide whether two vectors are parallel",
+   "new_element": "Component-wise operations with a third component, including the scalar-multiple test for parallel vectors",
+   "cases": "u + v, u - v and combinations like 2u - 3v; same direction (positive multiple), opposite direction (negative multiple), not parallel (the ratios disagree); a zero component in both vectors (<2, 0, 4> and <-1, 0, -2>); the zero vector counts as parallel to every vector (convention)",
+   "prior": [
+    {
+     "skill": "subgoal:component-form-3d",
+     "topic": "subgoal:component-form-3d",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Component-wise addition, subtraction and scalar multiplication of 2D vectors",
+     "topic": "secondary-t8-08-vectors-2d",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Scalar multiples stretch, shrink or reverse an arrow",
+     "topic": "secondary-t8-08-vectors-2d",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.parallel-test-incomplete",
+    "mc.systems.divides-by-zero-coefficient"
+   ],
+   "standards": [
+    "MA.912.NSO.3.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "unit-vector-3d",
+   "stage": 1,
+   "order": 5,
+   "title": "Find the unit vector in the direction of a nonzero vector and build a vector of a given magnitude in that direction",
+   "new_element": "Normalization v / ||v|| (separating direction from magnitude)",
+   "cases": "<2, -1, 2>/3 with an exact result; a non-integer magnitude (exact radical, rationalized or not); the opposite direction; a 70 lb force toward a given point; the zero vector has no unit vector",
+   "prior": [
+    {
+     "skill": "subgoal:magnitude-3d",
+     "topic": "subgoal:magnitude-3d",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:operations-3d",
+     "topic": "subgoal:operations-3d",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.unit-vector-components-sum-to-one",
+    "mc.advanced-algebra.operation-on-some-entries-only",
+    "mc.advanced-algebra.zero-vector-normalization-assumed-defined"
+   ],
+   "standards": [
+    "MA.912.NSO.3.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "cross-product-meaning",
+   "stage": 1,
+   "order": 6,
+   "title": "Describe u x v geometrically: a vector perpendicular to both u and v, with length ||u|| ||v|| sin(theta) and direction by the right-hand rule",
+   "new_element": "Geometric definition of the cross product (its output is a vector)",
+   "cases": "Axis pairs i x j = k, j x k = i, k x i = j and the reversed orders giving -k, -i, -j; i x i = 0; two vectors in the xy-plane (the product points along +z or -z); perpendicular vectors (length = product of the lengths); theta near 0 degrees vs 90 degrees (the length grows with sin(theta)); the length read as a parallelogram area (preview); contrast with u·v, a scalar tied to cos(theta)",
+   "prior": [
+    {
+     "skill": "subgoal:xyz-points",
+     "topic": "subgoal:xyz-points",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:magnitude-3d",
+     "topic": "subgoal:magnitude-3d",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Angle between two vectors drawn tail to tail, in [0 degrees, 180 degrees]; the dot product as a measure of alignment",
+     "topic": "secondary-t8-08-vectors-2d",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Sine of right and obtuse angles, sin(180 degrees - theta) = sin(theta)",
+     "topic": "secondary-t8-06-law-of-sines-and-law-of-cosines",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.handedness-ignored",
+    "mc.advanced-algebra.cross-product-commutative",
+    "mc.advanced-algebra.cross-product-result-type-scalar",
+    "mc.right-triangles-trig.area-with-cosine"
+   ],
+   "standards": [
+    "MA.912.NSO.3.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "dot-product-angle-3d",
+   "stage": 2,
+   "order": 7,
+   "title": "Compute 3D dot products and use them to find the angle between vectors and to test perpendicularity",
+   "new_element": "The three-term dot product u1v1 + u2v2 + u3v3 (the angle formula and the sign test carry over from 2D)",
+   "cases": "Positive, zero and negative results; v·v = ||v||^2; an exact angle (<1, 1, 0> and <0, 1, 1> give 60 degrees); calculator angles in degree mode; a perpendicularity test; an obtuse angle; the angle between a cube's space diagonal and an edge (about 54.7 degrees); zero-vector inputs rejected before dividing",
+   "prior": [
+    {
+     "skill": "Compute 2D dot products as a scalar sum of products",
+     "topic": "secondary-t8-08-vectors-2d",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Angle between nonzero vectors with theta = arccos(u·v / (||u|| ||v||)) and the sign test for acute, right and obtuse angles",
+     "topic": "secondary-t8-08-vectors-2d",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:magnitude-3d",
+     "topic": "subgoal:magnitude-3d",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Principal inverse-cosine values with technology in the correct mode",
+     "topic": "secondary-t8-03-inverse-trigonometric-functions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.vector-angle-divides-by-one-magnitude",
+    "mc.advanced-algebra.dot-product-omits-third-term",
+    "mc.right-triangles-trig.ratio-as-angle-or-length",
+    "mc.advanced-algebra.dot-product-as-vector"
+   ],
+   "standards": [
+    "MA.912.NSO.3.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "cross-product-determinant",
+   "stage": 2,
+   "order": 8,
+   "title": "Compute u x v with the determinant pattern (rows i j k; u; v) expanded into three 2x2 minors",
+   "new_element": "The determinant layout for the cross product, with the minus sign on the j-term",
+   "cases": "Integer components within plus or minus 10; zero components; the sign of the j-component; recovering i x j = k with the pattern; reversed order; a zero result; every answer checked by dotting it with u and with v",
+   "prior": [
+    {
+     "skill": "Determinant of a 2x2 matrix, ad - bc",
+     "topic": "secondary-t8-09-matrices-operations-and-applications",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:cross-product-meaning",
+     "topic": "subgoal:cross-product-meaning",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:dot-product-angle-3d",
+     "topic": "subgoal:dot-product-angle-3d",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signed integer multiplication and subtraction",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.minor-wrong-row-or-column",
+    "mc.advanced-algebra.cofactor-signs-dropped",
+    "mc.advanced-algebra.cross-product-componentwise",
+    "mc.advanced-algebra.cross-product-result-type-scalar"
+   ],
+   "standards": [
+    "MA.912.NSO.3.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "orthogonal-to-two",
+   "stage": 2,
+   "order": 9,
+   "title": "Find a vector (and a unit vector) orthogonal to two given nonparallel vectors, including a normal to the plane through three points",
+   "new_element": "Using u x v as a construction for a common perpendicular",
+   "cases": "Two given vectors; three points P, Q, R turned into edge vectors PQ and PR first; rescaling the result to a simpler multiple; a unit normal; both opposite directions accepted; parallel inputs flagged (no unique perpendicular direction)",
+   "prior": [
+    {
+     "skill": "subgoal:cross-product-determinant",
+     "topic": "subgoal:cross-product-determinant",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:unit-vector-3d",
+     "topic": "subgoal:unit-vector-3d",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:component-form-3d",
+     "topic": "subgoal:component-form-3d",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:dot-product-angle-3d",
+     "topic": "subgoal:dot-product-angle-3d",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.only-one-orthogonal-vector",
+    "mc.advanced-algebra.crosses-position-vectors"
+   ],
+   "standards": [
+    "MA.912.NSO.3.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "area-cross",
+   "stage": 2,
+   "order": 10,
+   "title": "Find the area of a parallelogram and of a triangle in space from ||u x v||",
+   "new_element": "||u x v|| as parallelogram area (half of it for a triangle)",
+   "cases": "A parallelogram spanned by two vectors; a triangle from three vertices in space; a figure in the xy-plane checked with base x height; collinear points (area 0); exact radical and decimal answers with square units (ft^2, then m^2)",
+   "prior": [
+    {
+     "skill": "subgoal:cross-product-determinant",
+     "topic": "subgoal:cross-product-determinant",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:magnitude-3d",
+     "topic": "subgoal:magnitude-3d",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:cross-product-meaning",
+     "topic": "subgoal:cross-product-meaning",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Triangle area K = (1/2)ab sin C from the included angle",
+     "topic": "secondary-t8-06-law-of-sines-and-law-of-cosines",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.crosses-position-vectors",
+    "mc.advanced-algebra.vector-answer-for-scalar-quantity",
+    "mc.area-perimeter.forgets-one-half"
+   ],
+   "standards": [
+    "MA.912.NSO.3.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "cross-orthogonal-proof",
+   "stage": 3,
+   "order": 11,
+   "title": "Prove with the dot product that u x v is orthogonal to both u and v for all vectors u and v",
+   "new_element": "A general (symbolic) verification of orthogonality",
+   "cases": "Symbolic components u = <u1, u2, u3>, v = <v1, v2, v3>; expansion in which the six terms cancel in pairs; the proof for v as well as u; contrast with checking one numerical pair (not a proof); the case u x v = 0 (still orthogonal by the zero-vector convention)",
+   "prior": [
+    {
+     "skill": "subgoal:cross-product-determinant",
+     "topic": "subgoal:cross-product-determinant",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:dot-product-angle-3d",
+     "topic": "subgoal:dot-product-angle-3d",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Expand and collect symbolic products of several variables",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.cofactor-signs-dropped",
+    "mc.geometric-proof.failed-argument-as-disproof",
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "MA.912.NSO.3.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "anticommutativity",
+   "stage": 3,
+   "order": 12,
+   "title": "Show that v x u = -(u x v), so the cross product is not commutative, and contrast it with u·v = v·u",
+   "new_element": "Reversing the order reverses the direction (anticommutativity)",
+   "cases": "A general symbolic proof (each 2x2 minor changes sign when the rows swap); a right-hand-rule explanation; a numerical counterexample to commutativity; u x u = 0 as a consequence (u x u = -(u x u)); optional: a counterexample to associativity, i x (i x j) = -j but (i x i) x j = 0",
+   "prior": [
+    {
+     "skill": "subgoal:cross-product-determinant",
+     "topic": "subgoal:cross-product-determinant",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:cross-product-meaning",
+     "topic": "subgoal:cross-product-meaning",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:cross-orthogonal-proof",
+     "topic": "subgoal:cross-orthogonal-proof",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.cross-product-commutative",
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "MA.912.NSO.3.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "parallel-zero-cases",
+   "stage": 3,
+   "order": 13,
+   "title": "Explain why u x v = 0 exactly when u and v are parallel or one of them is the zero vector, and use it to test parallel vectors and collinear points",
+   "new_element": "A zero cross product as a test for parallel vectors",
+   "cases": "u x u = 0; u x (cu) = 0 for any scalar c, including negative c; a zero-vector factor; nonzero, nonparallel vectors give a nonzero product; three collinear points (zero area); explanations through sin 0 degrees = sin 180 degrees = 0 and through components; contrast with u·v = 0 (perpendicular)",
+   "prior": [
+    {
+     "skill": "subgoal:operations-3d",
+     "topic": "subgoal:operations-3d",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:cross-product-meaning",
+     "topic": "subgoal:cross-product-meaning",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:anticommutativity",
+     "topic": "subgoal:anticommutativity",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:area-cross",
+     "topic": "subgoal:area-cross",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.zero-product-means-zero-vector",
+    "mc.advanced-algebra.cross-zero-means-perpendicular"
+   ],
+   "standards": [
+    "MA.912.NSO.3.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "work-3d",
+   "stage": 3,
+   "order": 14,
+   "title": "Solve work problems in space: build F and d from magnitudes, directions and points, then find W = F·d with units",
+   "new_element": "Modeling force and displacement vectors in space for W = F·d",
+   "cases": "F given in components and d from two points (ft); F built from a magnitude and a direction (unit vector); positive work, zero work (force perpendicular to the motion) and negative work (force opposing the motion); a ramp; the component of F along d (scalar projection) as an interpretation; units ft·lb first, then N·m = J",
+   "prior": [
+    {
+     "skill": "Work done by a constant force over a straight 2D displacement, W = F·d",
+     "topic": "secondary-t8-08-vectors-2d",
+     "level": "understood",
+     "role": "transfer"
+    },
+    {
+     "skill": "subgoal:dot-product-angle-3d",
+     "topic": "subgoal:dot-product-angle-3d",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:unit-vector-3d",
+     "topic": "subgoal:unit-vector-3d",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:component-form-3d",
+     "topic": "subgoal:component-form-3d",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.magnitudes-multiplied-ignoring-angle",
+    "mc.advanced-algebra.work-has-vector-output",
+    "mc.ratio-rate.mislabels-computed-quantity"
+   ],
+   "standards": [
+    "MA.912.NSO.3.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "torque",
+   "stage": 3,
+   "order": 15,
+   "title": "Find torque as tau = r x F: magnitude ||r|| ||F|| sin(theta), axis direction by the right-hand rule, units lb·ft",
+   "new_element": "Torque as an application of the cross product",
+   "cases": "A wrench in a plane (magnitude through sin(theta), direction along +z or -z); r and F in components (determinant pattern); maximum torque when F is perpendicular to r; zero torque when F is along r; the order r x F (not F x r); lb·ft first, then N·m; comparing two pushes to decide which turns a bolt more",
+   "prior": [
+    {
+     "skill": "subgoal:cross-product-determinant",
+     "topic": "subgoal:cross-product-determinant",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:cross-product-meaning",
+     "topic": "subgoal:cross-product-meaning",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:parallel-zero-cases",
+     "topic": "subgoal:parallel-zero-cases",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:anticommutativity",
+     "topic": "subgoal:anticommutativity",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.cross-product-commutative",
+    "mc.advanced-algebra.magnitudes-multiplied-ignoring-angle",
+    "mc.advanced-algebra.cross-product-as-scalar"
+   ],
+   "standards": [
+    "MA.912.NSO.3.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "forces-equilibrium-3d",
+   "stage": 3,
+   "order": 16,
+   "title": "Model several forces on a structure in space: find the resultant and the equilibrant, and solve for unknown cable tensions",
+   "new_element": "The equilibrium condition in space: the force vectors sum to the zero vector",
+   "cases": "The resultant of two or three forces given in components; forces built from magnitudes and directions toward anchor points (unit vectors); the equilibrant as the opposite of the resultant; weight acting along -k; a load hanging from three cables with unknown tensions (a 3x3 linear system solved by Gaussian elimination or technology); a check by substitution; units lb, then N",
+   "prior": [
+    {
+     "skill": "subgoal:unit-vector-3d",
+     "topic": "subgoal:unit-vector-3d",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:operations-3d",
+     "topic": "subgoal:operations-3d",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Solve a 3-variable linear system by Gaussian elimination or with a graphing calculator (A^-1 B or rref)",
+     "topic": "secondary-t8-09-matrices-operations-and-applications",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Model a context with vectors and interpret the resultant (2D)",
+     "topic": "secondary-t8-08-vectors-2d",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.adds-magnitudes-of-sum",
+    "mc.advanced-algebra.weight-sign-in-force-model",
+    "mc.advanced-algebra.direction-vector-as-force"
+   ],
+   "standards": [
+    "MA.912.NSO.3.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "triple-product-volume",
+   "stage": 3,
+   "order": 17,
+   "title": "(Extension) Use the scalar triple product u·(v x w) to find the volume of a parallelepiped and to test whether three vectors are coplanar",
+   "new_element": "The scalar triple product as signed volume",
+   "cases": "Volume as |u·(v x w)|; a box spanned by axis-aligned vectors (check with length x width x height); a slanted parallelepiped; a zero result meaning coplanar vectors; a tetrahedron as one sixth of the volume",
+   "prior": [
+    {
+     "skill": "subgoal:cross-product-determinant",
+     "topic": "subgoal:cross-product-determinant",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:dot-product-angle-3d",
+     "topic": "subgoal:dot-product-angle-3d",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:area-cross",
+     "topic": "subgoal:area-cross",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.cross-product-with-dot-product-scalar",
+    "mc.advanced-algebra.signed-value-as-area"
+   ],
+   "standards": [
+    "MA.912.NSO.3.5"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "lagrange-identity",
+   "stage": 3,
+   "order": 18,
+   "title": "(Extension) Derive ||u x v|| = ||u|| ||v|| sin(theta) from the identity ||u x v||^2 = ||u||^2 ||v||^2 - (u·v)^2",
+   "new_element": "Deriving the cross-product length from components",
+   "cases": "Verify the identity with numbers, then symbolically; substitute u·v = ||u|| ||v|| cos(theta) and use sin^2 + cos^2 = 1; explain why sin(theta) is nonnegative on [0 degrees, 180 degrees], so the positive root is correct",
+   "prior": [
+    {
+     "skill": "subgoal:cross-orthogonal-proof",
+     "topic": "subgoal:cross-orthogonal-proof",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Pythagorean identity sin^2(theta) + cos^2(theta) = 1 and its rearranged forms",
+     "topic": "secondary-t8-04-trigonometric-identities",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "u·v = ||u|| ||v|| cos(theta)",
+     "topic": "secondary-t8-08-vectors-2d",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.omits-nonzero-divisor-condition",
+    "mc.advanced-algebra.ignores-angle-range-for-sine",
+    "mc.advanced-algebra.magnitude-from-negative-square-root"
+   ],
+   "standards": [
+    "MA.912.NSO.3.5"
+   ],
+   "scope": "extension"
+  }
+ ]
+}

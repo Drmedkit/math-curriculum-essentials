@@ -1,0 +1,1322 @@
+{
+ "id": "secondary-t6-20-properties-of-triangles",
+ "title": "Special segments, midsegments and points of concurrency",
+ "strand": "Geometry",
+ "grade": "HS",
+ "grade_note": "HS Geometry (grade 9-10)",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Identify the midsegment, median, altitude (including outside an obtuse triangle), angle bisector and perpendicular bisector of a triangle from their marked defining conditions; name the centroid, circumcenter, incenter and orthocenter with their defining lines and location by triangle type; and state that points on a perpendicular bisector are equidistant from the endpoints and points on an angle bisector are equidistant from the sides, distinguishing the circumcenter (equidistant from the vertices) from the incenter (equidistant from the sides)."
+  },
+  {
+   "stage": 2,
+   "text": "Use the midsegment theorem, the median and angle-bisector definitions, the centroid's 2:1 ratio and bisector equidistance to find unknown lengths and angle measures, first with numbers and then by writing and solving a linear equation; construct the circumscribed and inscribed circles with compass and straightedge; and recognize when the marked information is not enough."
+  },
+  {
+   "stage": 3,
+   "text": "Write a general proof (two-column, paragraph or flowchart), using triangle congruence without circular reasoning, of the perpendicular-bisector and angle-bisector theorems and their converses, the concurrency of the perpendicular bisectors and of the angle bisectors, both midsegment conclusions, and the medians' two-thirds point and concurrence; critique a flawed argument; and apply a theorem in a context where its conditions must be checked."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSG-CO.C.10",
+   "HSG-CO.C.9",
+   "HSG-C.A.3",
+   "HSG-SRT.B.5"
+  ],
+  "teks": [
+   "G.5A",
+   "G.5C",
+   "G.6A",
+   "G.6D"
+  ],
+  "best": [
+   "MA.912.GR.1.3",
+   "MA.912.GR.5.3"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t6-17-foundations-of-geometry-definitions-postulates-and-reasoning",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "s1-midsegment-identify",
+   "kind": "required",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-37-angle-relationships-in-parallel-lines-and-triangles",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "s2-midsegment-parallel-angles",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-30-solving-linear-equations",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "s2-midsegment-algebra",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-01-ratios-and-ratio-language",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "s2-centroid-ratio",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-35-geometric-constructions",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "s2-construct-circumcircle",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-19-triangle-congruence-sss-sas-asa-aas-hl",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "s3-perp-bisector-theorem-proof",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-22-similarity-criteria-and-applications",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "s3-midsegment-proof",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-38-pythagorean-theorem",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "s2-center-distance-pythagorean",
+   "kind": "recommended",
+   "role": "component",
+   "level": "fluent"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "s1-midsegment-identify",
+   "stage": 1,
+   "order": 1,
+   "title": "Identify a triangle midsegment from two verified side midpoints",
+   "new_element": "Definition of a midsegment: the segment joining the midpoints of two sides",
+   "cases": "All three side pairs; rotated, scalene, acute, right and obtuse triangles; the medial triangle with all three midsegments drawn; non-examples: a segment from a midpoint to a non-midpoint, and a segment that only looks parallel",
+   "prior": [
+    {
+     "skill": "Midpoint, parallel and segment definitions, applied to marked diagrams (congruence ticks, parallel arrows)",
+     "topic": "secondary-t6-17-foundations-of-geometry-definitions-postulates-and-reasoning",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Parallel lines as a concept",
+     "topic": "primary.geometry.lines-planes-parallel-perpendicular-intersecting",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.midsegment-without-two-midpoints"
+   ],
+   "standards": [
+    "HSG-CO.C.10",
+    "G.5A",
+    "MA.912.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-median-identify",
+   "stage": 1,
+   "order": 2,
+   "title": "Identify a median by its vertex and the midpoint of the opposite side",
+   "new_element": "Definition of a median",
+   "cases": "All three medians; rotated triangles; a median that is not perpendicular; contrast with a midsegment (midpoint to midpoint)",
+   "prior": [
+    {
+     "skill": "Midpoint definition and naming the side opposite a vertex",
+     "topic": "secondary-t6-17-foundations-of-geometry-definitions-postulates-and-reasoning",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Midsegment definition",
+     "topic": "subgoal:s1-midsegment-identify",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.median-confused-with-midsegment",
+    "mc.shapes.median-confused-with-altitude"
+   ],
+   "standards": [
+    "HSG-CO.C.10",
+    "G.5A",
+    "MA.912.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-altitude-identify",
+   "stage": 1,
+   "order": 3,
+   "title": "Identify an altitude as the perpendicular from a vertex to the line of the opposite side",
+   "new_element": "Definition of an altitude, including the extended opposite-side line",
+   "cases": "(a) acute: inside; (b) right: the legs are altitudes; (c) obtuse: outside, with the opposite side extended; (d) a diagram whose altitude also carries midpoint marks, so it is also a median (read from the marks, not from an isosceles theorem)",
+   "prior": [
+    {
+     "skill": "Classify triangles as acute, right or obtuse",
+     "topic": "primary.geometry.angle-types",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Perpendicular definition and right-angle marks",
+     "topic": "secondary-t6-17-foundations-of-geometry-definitions-postulates-and-reasoning",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Median definition, to contrast with",
+     "topic": "subgoal:s1-median-identify",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.median-confused-with-altitude",
+    "mc.area-perimeter.rejects-exterior-altitudes",
+    "mc.shapes.parallel-perpendicular-tied-to-horizontal-vertical"
+   ],
+   "standards": [
+    "G.5A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-angle-bisector-identify",
+   "stage": 1,
+   "order": 4,
+   "title": "Identify the angle bisector from a vertex to the opposite side",
+   "new_element": "Definition of a triangle's angle bisector (segment from a vertex)",
+   "cases": "Scalene and isosceles triangles; rotated diagrams; equal angle marks at the vertex with unequal portions of the opposite side",
+   "prior": [
+    {
+     "skill": "Angle-congruence marks and the definition of bisect",
+     "topic": "secondary-t6-17-foundations-of-geometry-definitions-postulates-and-reasoning",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Median definition, to contrast with",
+     "topic": "subgoal:s1-median-identify",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.angle-bisector-hits-midpoint"
+   ],
+   "standards": [
+    "HSG-C.A.3",
+    "G.5A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-perp-bisector-identify",
+   "stage": 1,
+   "order": 5,
+   "title": "Identify the perpendicular bisector of a side (a line that need not pass through a vertex)",
+   "new_element": "Definition of the perpendicular bisector of a triangle side",
+   "cases": "Both conditions (midpoint and 90 degrees) required; a line that misses the opposite vertex; a marked diagram where it also passes through the opposite vertex; non-examples with only one condition",
+   "prior": [
+    {
+     "skill": "Midpoint and perpendicular definitions",
+     "topic": "secondary-t6-17-foundations-of-geometry-definitions-postulates-and-reasoning",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Altitude definition, to contrast with",
+     "topic": "subgoal:s1-altitude-identify",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.altitude-confused-with-perpendicular-bisector"
+   ],
+   "standards": [
+    "HSG-CO.C.9",
+    "G.5A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-centroid-concurrence",
+   "stage": 1,
+   "order": 6,
+   "title": "Recognize that the three medians meet in one point, the centroid",
+   "new_element": "Concurrence of the medians at the centroid",
+   "cases": "Scalene, isosceles, acute, right and obtuse triangles (always inside); distinguish from where the other special lines meet; balance-point demonstration with a cardboard triangle",
+   "prior": [
+    {
+     "skill": "Median definition",
+     "topic": "subgoal:s1-median-identify",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.all-special-lines-meet-at-centroid",
+    "mc.shapes.third-median-may-miss"
+   ],
+   "standards": [
+    "HSG-CO.C.10",
+    "G.5A",
+    "MA.912.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-perp-bisector-equidistance",
+   "stage": 1,
+   "order": 7,
+   "title": "State that each point on a perpendicular bisector is equidistant from the segment's endpoints",
+   "new_element": "Equidistance property of the perpendicular bisector",
+   "cases": "Points above and below the segment; the midpoint itself; a point not on the bisector as a non-example (unequal distances). Only the forward direction (on the bisector, so equidistant) is taught here; the converse is first stated, assessed and proved in s3-perp-bisector-converse-proof",
+   "prior": [
+    {
+     "skill": "Perpendicular-bisector definition",
+     "topic": "subgoal:s1-perp-bisector-identify",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Distance between two points as segment length",
+     "topic": "secondary-t6-17-foundations-of-geometry-definitions-postulates-and-reasoning",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.incenter-circumcenter-swap"
+   ],
+   "standards": [
+    "HSG-CO.C.9",
+    "G.6A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-circumcenter",
+   "stage": 1,
+   "order": 8,
+   "title": "Circumcenter: the perpendicular bisectors meet at a point equidistant from the vertices",
+   "new_element": "Circumcenter as the concurrence point of the perpendicular bisectors, equidistant from the three vertices",
+   "cases": "(a) acute: inside; (b) right: the midpoint of the hypotenuse; (c) obtuse: outside; located on supplied diagrams or a prepared dynamic-geometry sketch with the perpendicular bisectors already drawn; the circumscribed circle recognized as the circle through the three vertices (constructing it is s2-construct-circumcircle)",
+   "prior": [
+    {
+     "skill": "Equidistance property of the perpendicular bisector",
+     "topic": "subgoal:s1-perp-bisector-equidistance",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Classify triangles by angle",
+     "topic": "primary.geometry.angle-types",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.incenter-circumcenter-swap",
+    "mc.shapes.centers-always-inside"
+   ],
+   "standards": [
+    "HSG-C.A.3",
+    "G.5A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-angle-bisector-equidistance",
+   "stage": 1,
+   "order": 9,
+   "title": "State that each point on an angle bisector is equidistant from the sides of the angle",
+   "new_element": "Equidistance property of the angle bisector (perpendicular distance to the sides)",
+   "cases": "Distance measured along the perpendicular to each side; a distance to the vertex as a distractor; a point off the bisector as a non-example. Only the forward direction (on the bisector, so equidistant from the sides) is taught here; the converse, with its interior-of-the-angle condition and the external-bisector counterexample, is first stated, assessed and proved in s3-angle-bisector-converse-proof",
+   "prior": [
+    {
+     "skill": "Angle-bisector definition",
+     "topic": "subgoal:s1-angle-bisector-identify",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Distance from a point to a line as the perpendicular length",
+     "topic": "secondary-t6-17-foundations-of-geometry-definitions-postulates-and-reasoning",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.distance-along-slanted-segment"
+   ],
+   "standards": [
+    "HSG-C.A.3",
+    "G.5A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-incenter",
+   "stage": 1,
+   "order": 10,
+   "title": "Incenter: the angle bisectors meet at a point equidistant from the sides",
+   "new_element": "Incenter as the concurrence point of the angle bisectors, equidistant from the three sides",
+   "cases": "Always inside; located on supplied diagrams with the angle bisectors drawn; the inscribed circle recognized as touching each side; distance measured along the perpendicular (constructing it is s2-construct-incircle)",
+   "prior": [
+    {
+     "skill": "Angle-bisector equidistance",
+     "topic": "subgoal:s1-angle-bisector-equidistance",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Circumcenter, to contrast with",
+     "topic": "subgoal:s1-circumcenter",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.incenter-circumcenter-swap",
+    "mc.shapes.radius-to-wrong-point"
+   ],
+   "standards": [
+    "HSG-C.A.3",
+    "G.5A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-orthocenter",
+   "stage": 1,
+   "order": 11,
+   "title": "Orthocenter: the lines containing the altitudes meet in one point",
+   "new_element": "Orthocenter as the concurrence point of the altitude lines",
+   "cases": "Inside (acute), at the right-angle vertex (right), outside (obtuse)",
+   "prior": [
+    {
+     "skill": "Altitude definition, including the extended side",
+     "topic": "subgoal:s1-altitude-identify",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.all-special-lines-meet-at-centroid",
+    "mc.shapes.centers-always-inside"
+   ],
+   "standards": [
+    "G.5A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-centers-discriminate",
+   "stage": 1,
+   "order": 12,
+   "title": "Tell the four centers apart by their defining lines, property and location",
+   "new_element": "Discrimination among the four points of concurrency",
+   "cases": "Matching centroid, circumcenter, incenter and orthocenter to their defining lines, their property (balance point, equidistant from the vertices, equidistant from the sides, no equidistance property) and their location by triangle type. The centroid's 2:1 ratio is not part of this set; it is added after s2-centroid-ratio, in s2-mixed-selection",
+   "prior": [
+    {
+     "skill": "Centroid",
+     "topic": "subgoal:s1-centroid-concurrence",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Circumcenter",
+     "topic": "subgoal:s1-circumcenter",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Incenter",
+     "topic": "subgoal:s1-incenter",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Orthocenter",
+     "topic": "subgoal:s1-orthocenter",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.median-confused-with-altitude",
+    "mc.shapes.incenter-circumcenter-swap"
+   ],
+   "standards": [
+    "HSG-C.A.3",
+    "G.5A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-midsegment-parallel-angles",
+   "stage": 2,
+   "order": 13,
+   "title": "Use the parallel conclusion of the midsegment theorem to find angles",
+   "new_element": "Midsegment parallelism theorem used in a measure task",
+   "cases": "Identify the correct third side; corresponding and alternate interior angles; whole-degree measures",
+   "prior": [
+    {
+     "skill": "Midsegment definition",
+     "topic": "subgoal:s1-midsegment-identify",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Corresponding and alternate interior angles for parallel lines",
+     "topic": "secondary-t5-37-angle-relationships-in-parallel-lines-and-triangles",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.midsegment-parallel-to-wrong-side"
+   ],
+   "standards": [
+    "HSG-CO.C.10",
+    "G.6D",
+    "MA.912.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-midsegment-length",
+   "stage": 2,
+   "order": 14,
+   "title": "Use the half-length conclusion of the midsegment theorem in either direction (numeric)",
+   "new_element": "Midsegment half-length theorem",
+   "cases": "Find the midsegment from the third side and the third side from the midsegment; whole numbers, then terminating decimals; perimeter of the medial triangle",
+   "prior": [
+    {
+     "skill": "Midsegment definition",
+     "topic": "subgoal:s1-midsegment-identify",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Halving and doubling whole-number and decimal measures (t5-05, upstream of t5-30)",
+     "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.midsegment-halves-a-touched-side",
+    "mc.shapes.midsegment-half-relation-misapplied"
+   ],
+   "standards": [
+    "HSG-CO.C.10",
+    "G.6D",
+    "MA.912.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-midsegment-algebra",
+   "stage": 2,
+   "order": 15,
+   "title": "Write and solve an equation from the midsegment half relation",
+   "new_element": "Translating a geometric relation (the half relation) into a linear equation",
+   "cases": "Midsegment and third side as linear expressions, which gives variables on both sides; find x, then the requested length; check that the length is positive",
+   "prior": [
+    {
+     "skill": "Midsegment half-length theorem",
+     "topic": "subgoal:s2-midsegment-length",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multi-step linear equations, including the distributive property and variables on both sides",
+     "topic": "secondary-t5-30-solving-linear-equations",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.reports-x-not-asked-quantity",
+    "mc.shapes.midsegment-equals-parallel-side"
+   ],
+   "standards": [
+    "HSG-CO.C.10",
+    "G.6D",
+    "MA.912.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-median-equal-parts",
+   "stage": 2,
+   "order": 16,
+   "title": "Turn 'AD is a median' into equal portions of the opposite side",
+   "new_element": "Median definition used as a measure equation",
+   "cases": "Find either portion or the whole side; numeric, then one unknown; the median's own length is not determined",
+   "prior": [
+    {
+     "skill": "Median definition",
+     "topic": "subgoal:s1-median-identify",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Segment addition and doubling (t5-05, upstream of t5-30)",
+     "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.median-half-the-side"
+   ],
+   "standards": [
+    "HSG-CO.C.10",
+    "G.6D",
+    "MA.912.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-angle-bisector-equal-parts",
+   "stage": 2,
+   "order": 17,
+   "title": "Turn 'AD bisects angle A' into two equal angles",
+   "new_element": "Angle-bisector definition used as a measure equation",
+   "cases": "Whole to half and half to whole; then the halves given as linear expressions",
+   "prior": [
+    {
+     "skill": "Angle-bisector definition",
+     "topic": "subgoal:s1-angle-bisector-identify",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Writing and solving a linear equation from a geometric relation",
+     "topic": "subgoal:s2-midsegment-algebra",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.angles.bisection-always-makes-right-angles",
+    "mc.shapes.angle-bisector-hits-midpoint"
+   ],
+   "standards": [
+    "7.G.B.5",
+    "G.5A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-centroid-ratio",
+   "stage": 2,
+   "order": 18,
+   "title": "Use the centroid's 2:1 division of a median",
+   "new_element": "Centroid 2:1 median-partition theorem (the vertex part is 2/3 of the median)",
+   "cases": "Unknown vertex-to-centroid part, centroid-to-midpoint part, or whole median; numeric, then expressions (BG = 3x - 1, GN = x + 2)",
+   "prior": [
+    {
+     "skill": "Centroid as the point where the medians meet",
+     "topic": "subgoal:s1-centroid-concurrence",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Part-to-part and part-to-whole ratio (2:1 versus thirds of the whole)",
+     "topic": "secondary-t5-01-ratios-and-ratio-language",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Writing and solving a linear equation from a geometric relation",
+     "topic": "subgoal:s2-midsegment-algebra",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.centroid-ratio-wrong",
+    "mc.shapes.centroid-bisects-median",
+    "mc.shapes.centroid-long-segment-three-times-short"
+   ],
+   "standards": [
+    "HSG-CO.C.10",
+    "G.6D",
+    "MA.912.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-angle-chains",
+   "stage": 2,
+   "order": 19,
+   "title": "Multi-step angle problems that chain a special-segment property with angle-sum and exterior-angle facts",
+   "new_element": "Chaining a special-segment property with angle-sum facts across two triangles",
+   "cases": "An angle bisector inside a triangle; an altitude that creates right angles; an altitude and an angle bisector from the same vertex (the angle between them); the exterior angle. Isosceles chains are practised in the side-angle topic (s2-isosceles-unknowns), not here",
+   "prior": [
+    {
+     "skill": "Angle sum and the exterior angle",
+     "topic": "secondary-t5-37-angle-relationships-in-parallel-lines-and-triangles",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Altitude definition",
+     "topic": "subgoal:s1-altitude-identify",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Angle bisector as two equal angles",
+     "topic": "subgoal:s2-angle-bisector-equal-parts",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.angles.uses-whole-not-half-after-bisecting",
+    "mc.geometric-proof.diagram-appearance-as-given"
+   ],
+   "standards": [
+    "HSG-CO.C.10",
+    "7.G.B.5",
+    "MA.912.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-equidistance-distances",
+   "stage": 2,
+   "order": 20,
+   "title": "Distance problems with circumcenter, incenter and bisector equidistance",
+   "new_element": "Choosing the right equidistance (to the vertices or to the sides) inside a computation",
+   "cases": "(a) PA = PB as expressions on a perpendicular bisector; (b) equal distances to the sides on an angle bisector; (c) circumcenter distances to all three vertices, including the right-triangle case (half the hypotenuse). Items whose distance needs the Pythagorean theorem are in the extension sub-goal s2-center-distance-pythagorean, not here",
+   "prior": [
+    {
+     "skill": "Telling the four centers apart",
+     "topic": "subgoal:s1-centers-discriminate",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Writing and solving a linear equation from a geometric relation",
+     "topic": "subgoal:s2-midsegment-algebra",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.radius-to-wrong-point",
+    "mc.shapes.incenter-circumcenter-swap"
+   ],
+   "standards": [
+    "HSG-CO.C.9",
+    "HSG-C.A.3",
+    "G.6A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-center-distance-pythagorean",
+   "stage": 2,
+   "order": 21,
+   "title": "Center-distance problems that need the Pythagorean theorem (extension)",
+   "new_element": "Combining a center's equidistance with a right triangle formed by a radius and a perpendicular",
+   "cases": "Incenter: the perpendicular radius r and the distance from the incenter to a vertex given, find the tangent segment from the vertex; circumcenter: the radius and the distance from the circumcenter to a side given, find half the side; Pythagorean triples first, then non-perfect squares (calculator)",
+   "prior": [
+    {
+     "skill": "Pythagorean theorem in a right triangle",
+     "topic": "secondary-t5-38-pythagorean-theorem",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Equidistance distance problems",
+     "topic": "subgoal:s2-equidistance-distances",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.radius-to-wrong-point"
+   ],
+   "standards": [
+    "8.G.B.7",
+    "HSG-C.A.3"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "s2-construct-circumcircle",
+   "stage": 2,
+   "order": 22,
+   "title": "Construct the circumscribed circle of a triangle",
+   "new_element": "Construction of the circumscribed circle (two perpendicular bisectors, then the radius to a vertex)",
+   "cases": "Compass and straightedge, then dynamic geometry; acute, right and obtuse triangles (center inside, on the hypotenuse, outside); two perpendicular bisectors suffice, the third used as a check; radius taken to a vertex",
+   "prior": [
+    {
+     "skill": "Construct the perpendicular bisector of a segment",
+     "topic": "secondary-t6-35-geometric-constructions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Circumcenter as the point equidistant from the vertices",
+     "topic": "subgoal:s1-circumcenter",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.circumradius-to-side-midpoint",
+    "mc.shapes.circumcenter-from-bisectors-or-medians"
+   ],
+   "standards": [
+    "HSG-C.A.3",
+    "G.5C",
+    "MA.912.GR.5.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-construct-incircle",
+   "stage": 2,
+   "order": 23,
+   "title": "Construct the inscribed circle of a triangle",
+   "new_element": "Construction of the inscribed circle (two angle bisectors, then the perpendicular from the incenter to a side as the radius)",
+   "cases": "Compass and straightedge, then dynamic geometry; two angle bisectors locate the incenter; the radius found by constructing the perpendicular from the incenter to one side; a circle drawn with the radius to a vertex as a non-example",
+   "prior": [
+    {
+     "skill": "Construct an angle bisector and the perpendicular from a point to a line",
+     "topic": "secondary-t6-35-geometric-constructions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Incenter as the point equidistant from the sides",
+     "topic": "subgoal:s1-incenter",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Circumscribed-circle construction, to contrast with",
+     "topic": "subgoal:s2-construct-circumcircle",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.distance-along-slanted-segment",
+    "mc.shapes.radius-to-wrong-point",
+    "mc.shapes.incenter-circumcenter-swap"
+   ],
+   "standards": [
+    "HSG-C.A.3",
+    "G.5C",
+    "MA.912.GR.5.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-mixed-selection",
+   "stage": 2,
+   "order": 24,
+   "title": "Choose a justified relationship in mixed unknown-measure problems, including insufficient-information items",
+   "new_element": "Choosing a theorem on your own from the marked conditions (not from appearance)",
+   "cases": "Unfamiliar orientations; one special segment, then two-step combinations; the centroid's 2:1 ratio mixed with median and midsegment items; items where the marked conditions do not determine the answer",
+   "prior": [
+    {
+     "skill": "Midsegment angle transfer",
+     "topic": "subgoal:s2-midsegment-parallel-angles",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Midsegment half-length",
+     "topic": "subgoal:s2-midsegment-length",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Median as equal portions",
+     "topic": "subgoal:s2-median-equal-parts",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Angle bisector as equal angles",
+     "topic": "subgoal:s2-angle-bisector-equal-parts",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Centroid 2:1 ratio",
+     "topic": "subgoal:s2-centroid-ratio",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Angle chains with altitudes and bisectors",
+     "topic": "subgoal:s2-angle-chains",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Equidistance distance problems",
+     "topic": "subgoal:s2-equidistance-distances",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.angles.trusts-diagram-appearance"
+   ],
+   "standards": [
+    "HSG-CO.C.10",
+    "G.6D",
+    "MA.912.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-perp-bisector-theorem-proof",
+   "stage": 3,
+   "order": 25,
+   "title": "Prove the perpendicular-bisector theorem: a point on it is equidistant from the endpoints",
+   "new_element": "Congruence proof of the perpendicular-bisector theorem",
+   "cases": "P on the perpendicular bisector of AB through midpoint M; triangles PMA and PMB congruent by SAS; the case P = M",
+   "prior": [
+    {
+     "skill": "SAS with the correct correspondence",
+     "topic": "secondary-t6-19-triangle-congruence-sss-sas-asa-aas-hl",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Perpendicular-bisector equidistance statement",
+     "topic": "subgoal:s1-perp-bisector-equidistance",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Writing a chain of statements with reasons",
+     "topic": "secondary-t6-17-foundations-of-geometry-definitions-postulates-and-reasoning",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.diagram-appearance-as-given",
+    "mc.geometric-proof.circular-reasoning"
+   ],
+   "standards": [
+    "HSG-CO.C.9",
+    "HSG-SRT.B.5",
+    "G.6A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-perp-bisector-converse-proof",
+   "stage": 3,
+   "order": 26,
+   "title": "State and prove the converse: a point equidistant from the endpoints lies on the perpendicular bisector",
+   "new_element": "Perpendicular-bisector converse, stated as a separate implication and proved by SSS",
+   "cases": "PA = PB with M the midpoint of AB; triangles PMA and PMB congruent by SSS; angles PMA and PMB equal and a linear pair, so each is 90 degrees; the case where P lies on AB (then P = M)",
+   "prior": [
+    {
+     "skill": "SSS with the correct correspondence",
+     "topic": "secondary-t6-19-triangle-congruence-sss-sas-asa-aas-hl",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "A linear pair sums to 180 degrees",
+     "topic": "secondary-t5-37-angle-relationships-in-parallel-lines-and-triangles",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Perpendicular-bisector theorem proof, to contrast the direction of the implication",
+     "topic": "subgoal:s3-perp-bisector-theorem-proof",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.converse-assumed-true",
+    "mc.geometric-proof.stops-after-some-conditions"
+   ],
+   "standards": [
+    "HSG-CO.C.9",
+    "HSG-SRT.B.5",
+    "G.6A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-circumcenter-concurrency-proof",
+   "stage": 3,
+   "order": 27,
+   "title": "Prove that the perpendicular bisectors are concurrent, using the converse",
+   "new_element": "Using a converse plus transitivity to prove concurrency",
+   "cases": "PA = PB and PB = PC give PA = PC, so P lies on the third perpendicular bisector by the converse; the conclusion that P is the center of the circumscribed circle",
+   "prior": [
+    {
+     "skill": "Perpendicular-bisector theorem",
+     "topic": "subgoal:s3-perp-bisector-theorem-proof",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Perpendicular-bisector converse",
+     "topic": "subgoal:s3-perp-bisector-converse-proof",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.two-meet-so-three-concurrent"
+   ],
+   "standards": [
+    "HSG-C.A.3",
+    "HSG-CO.C.9"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-angle-bisector-theorem-proof",
+   "stage": 3,
+   "order": 28,
+   "title": "Prove the angle-bisector theorem: a point on the bisector is equidistant from the sides",
+   "new_element": "Congruence proof of the angle-bisector equidistance theorem",
+   "cases": "P on the bisector of angle A; perpendicular feet E and F on the two sides; triangles AEP and AFP congruent by AAS (right angles, equal half-angles, shared AP), so PE = PF",
+   "prior": [
+    {
+     "skill": "AAS with the correct correspondence",
+     "topic": "secondary-t6-19-triangle-congruence-sss-sas-asa-aas-hl",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Angle-bisector equidistance statement (perpendicular distances)",
+     "topic": "subgoal:s1-angle-bisector-equidistance",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.distance-along-slanted-segment",
+    "mc.transformations.ssa-accepted-as-criterion"
+   ],
+   "standards": [
+    "HSG-SRT.B.5",
+    "HSG-C.A.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-angle-bisector-converse-proof",
+   "stage": 3,
+   "order": 29,
+   "title": "State and prove the angle-bisector converse for a point in the interior of the angle",
+   "new_element": "Angle-bisector converse with the interior-of-the-angle condition, stated as a separate implication and proved by HL",
+   "cases": "P in the interior of angle BAC with PE perpendicular to line AB, PF perpendicular to line AC and PE = PF; triangles AEP and AFP congruent by HL, so angle EAP = angle FAP; a point on the external bisector as the counterexample showing the interior condition is needed",
+   "prior": [
+    {
+     "skill": "HL with the correct correspondence",
+     "topic": "secondary-t6-19-triangle-congruence-sss-sas-asa-aas-hl",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Angle-bisector theorem proof, to contrast the direction",
+     "topic": "subgoal:s3-angle-bisector-theorem-proof",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.cites-theorem-without-checking-hypotheses",
+    "mc.shapes.equidistant-lines-on-one-bisector"
+   ],
+   "standards": [
+    "HSG-SRT.B.5",
+    "HSG-C.A.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-incenter-concurrency-proof",
+   "stage": 3,
+   "order": 30,
+   "title": "Transfer the concurrency argument to the angle bisectors (incenter)",
+   "new_element": "Transferring the converse-plus-transitivity concurrency argument to angle bisectors, keeping the interior condition",
+   "cases": "The internal bisectors of angles A and B meet at I inside the triangle (given); I is equidistant from all three side lines; I lies in the interior of angle C, so the converse puts I on the bisector of angle C; I is the center of the inscribed circle",
+   "prior": [
+    {
+     "skill": "Concurrency argument for the perpendicular bisectors",
+     "topic": "subgoal:s3-circumcenter-concurrency-proof",
+     "level": "accurate",
+     "role": "transfer"
+    },
+    {
+     "skill": "Angle-bisector theorem",
+     "topic": "subgoal:s3-angle-bisector-theorem-proof",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Angle-bisector converse with the interior condition",
+     "topic": "subgoal:s3-angle-bisector-converse-proof",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.step-without-reason",
+    "mc.geometric-proof.two-meet-so-three-concurrent"
+   ],
+   "standards": [
+    "HSG-C.A.3",
+    "HSG-SRT.B.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-midsegment-proof",
+   "stage": 3,
+   "order": 31,
+   "title": "Prove both conclusions of the midsegment theorem for a general triangle",
+   "new_element": "General proof of midsegment parallelism and half-length",
+   "cases": "(a) selected core route, congruence: extend DE to F with EF = DE; triangle ADE is congruent to triangle CFE by SAS (AE = CE, vertical angles at E, DE = FE), so CF = AD = DB and angle ADE = angle CFE, so CF is parallel to AB (converse of alternate interior angles); then triangle DBC is congruent to triangle CFD by SAS (DB = CF, angle BDC = angle FCD as alternate interior angles, DC shared), so DF = BC and angle DCB = angle CDF, so DF is parallel to BC and DE = DF/2 = BC/2; (b) accepted alternative once similarity is complete: triangle ADE similar to triangle ABC by SAS similarity (ratio 1:2) or a dilation with center A and factor 2; (c) optional coordinate route with A(0, 0), B(2a, 2b), C(2c, 0)",
+   "prior": [
+    {
+     "skill": "Choose and apply SAS with the correct correspondence, then use corresponding parts",
+     "topic": "secondary-t6-19-triangle-congruence-sss-sas-asa-aas-hl",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Vertical angles, alternate interior angles and the converse (equal alternate interior angles give parallel lines)",
+     "topic": "secondary-t5-37-angle-relationships-in-parallel-lines-and-triangles",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Writing a chain of statements with reasons",
+     "topic": "secondary-t6-17-foundations-of-geometry-definitions-postulates-and-reasoning",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Midsegment definition",
+     "topic": "subgoal:s1-midsegment-identify",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.stops-after-some-conditions",
+    "mc.reasoning-language.examples-as-proof",
+    "mc.geometric-proof.circular-reasoning"
+   ],
+   "standards": [
+    "HSG-CO.C.10",
+    "HSG-SRT.B.5",
+    "G.6D",
+    "MA.912.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-median-two-thirds-proof",
+   "stage": 3,
+   "order": 32,
+   "title": "Prove that two medians cut each other at the two-thirds point",
+   "new_element": "Proof of the 2:1 division of a median from midsegments",
+   "cases": "Medians AM (M on BC) and BN (N on AC) meet at G; construction supplied. Selected core route, congruence: let P and Q be the midpoints of AG and BG; PQ is a midsegment of triangle ABG and MN is a midsegment of triangle ABC, so both are parallel to AB and equal to AB/2, hence PQ is parallel to MN and PQ = MN; alternate interior angles (transversals PM and QN) and PQ = MN give triangle GPQ congruent to triangle GMN by ASA, so GP = GM and GQ = GN; then AP = PG = GM gives AG = 2GM, and BG = 2GN likewise. Accepted alternative once similarity is complete: triangle GMN similar to triangle GAB (M corresponds to A, N to B) with ratio 1/2. Optional coordinate route: the centroid is the average of the vertex coordinates",
+   "prior": [
+    {
+     "skill": "Midsegment theorem (proved)",
+     "topic": "subgoal:s3-midsegment-proof",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "ASA with the correct correspondence",
+     "topic": "secondary-t6-19-triangle-congruence-sss-sas-asa-aas-hl",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Alternate interior angles for parallel lines",
+     "topic": "secondary-t5-37-angle-relationships-in-parallel-lines-and-triangles",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Centroid 2:1 ratio in computation (the statement being proved)",
+     "topic": "subgoal:s2-centroid-ratio",
+     "level": "fluent",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.add-sub.believes-one-method-is-right",
+    "mc.geometric-proof.circular-reasoning"
+   ],
+   "standards": [
+    "HSG-CO.C.10",
+    "HSG-SRT.B.5",
+    "G.6D",
+    "MA.912.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-median-concurrence-proof",
+   "stage": 3,
+   "order": 33,
+   "title": "Deduce that all three medians meet in one point",
+   "new_element": "Concurrence from the uniqueness of the two-thirds point",
+   "cases": "Compare where the first median meets each of the other two; three pairwise intersections versus one common point",
+   "prior": [
+    {
+     "skill": "Two-thirds-point proof",
+     "topic": "subgoal:s3-median-two-thirds-proof",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.two-meet-so-three-concurrent"
+   ],
+   "standards": [
+    "HSG-CO.C.10",
+    "G.6D",
+    "MA.912.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-critique-proof",
+   "stage": 3,
+   "order": 34,
+   "title": "Critique a triangle argument for its first unsupported or circular step",
+   "new_element": "Finding the first unsupported inference in an argument",
+   "cases": "Measured examples offered as proof; a midpoint assumed without marks; SSA used; the target theorem used to prove itself",
+   "prior": [
+    {
+     "skill": "Using the special-segment definitions and noticing insufficient information",
+     "topic": "subgoal:s2-mixed-selection",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Congruence criteria, including why SSA fails",
+     "topic": "secondary-t6-19-triangle-congruence-sss-sas-asa-aas-hl",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Generality of proof versus checking examples",
+     "topic": "secondary-t6-17-foundations-of-geometry-definitions-postulates-and-reasoning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "A proof whose premises must not include its conclusion (the two-thirds proof)",
+     "topic": "subgoal:s3-median-two-thirds-proof",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.judges-work-by-final-answer"
+   ],
+   "standards": [
+    "HSG-CO.C.10",
+    "HSG-SRT.B.5",
+    "MA.912.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-apply-context",
+   "stage": 3,
+   "order": 35,
+   "title": "Apply a triangle theorem in a design or location context and state its conditions",
+   "new_element": "Moving a theorem from a diagram to a real context, with its conditions checked",
+   "cases": "A brace joining the measured midpoints of a triangular frame (inches); a facility equidistant from three towns (miles; circumcenter); contrast with 'approximately halfway'",
+   "prior": [
+    {
+     "skill": "Midsegment half-length",
+     "topic": "subgoal:s2-midsegment-length",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Circumcenter equidistance",
+     "topic": "subgoal:s1-circumcenter",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Midsegment theorem (proved)",
+     "topic": "subgoal:s3-midsegment-proof",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.angles.trusts-diagram-appearance",
+    "mc.shapes.visually-central-point-equidistant"
+   ],
+   "standards": [
+    "HSG-CO.C.10",
+    "HSG-C.A.3",
+    "G.6D",
+    "MA.912.GR.1.3"
+   ],
+   "scope": "core"
+  }
+ ]
+}

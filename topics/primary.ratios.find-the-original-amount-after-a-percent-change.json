@@ -1,0 +1,348 @@
+{
+ "id": "primary.ratios.find-the-original-amount-after-a-percent-change",
+ "title": "Find the original amount after a percent change",
+ "strand": "Ratios & Percentages",
+ "grade": "7",
+ "grade_note": "7",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Given an amount after a percent increase or decrease of r percent (r the percent numeral; 0 < r < 100 for a decrease, r > 0 for an increase), name the original amount as 100%, label the new amount as (100 - r)% or (100 + r)% of it on a tape diagram, and write the new amount as the expression (1 - r/100)x or (1 + r/100)x; at least 9 of 10 correct (provisional, to calibrate in pilot)."
+  },
+  {
+   "stage": 2,
+   "text": "Find the original amount by dividing the new amount by the positive change multiplier m = 1 - r/100 or 1 + r/100 for discounts, markups, sales tax and tips, giving exact results where they terminate and rounding money to the nearest cent where they do not."
+  },
+  {
+   "stage": 3,
+   "text": "Check a recovered original by applying the change forward under the stated rounding rule, explain why adding back the same percent does not undo a decrease (the base changes), and in context diagnose and correct solutions that use the wrong base."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "7.RP.A.3",
+   "7.EE.A.2",
+   "7.EE.B.3"
+  ],
+  "teks": [
+   "7.4D",
+   "7.13A",
+   "7.13F"
+  ],
+  "best": [
+   "MA.7.AR.3.1"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.ratios.find-original-from-percentage",
+   "from_stage": 3,
+   "to_stage": 1,
+   "to_subgoal": "change-to-resulting-percent",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.ratios.discounts",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "change-to-resulting-percent",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.ratios.calculate-sales-tax",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "change-to-resulting-percent",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.numbers.round-decimals",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "round-to-cent",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.ratios.discounts",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "rounding-check",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.ratios.calculate-sales-tax",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "rounding-check",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "change-to-resulting-percent",
+   "stage": 1,
+   "order": 1,
+   "title": "Write the new amount as a percent of the original after a change",
+   "new_element": "Constructing the resulting percent 100 - r or 100 + r for the amount after a change, with the original as 100%.",
+   "cases": "20% off -> 80%; 25% markup -> 125%; 6% sales tax -> 106%; 15% tip -> 115%; then decimal rates (8.25% tax -> 108.25%, 12.5% off -> 87.5%); decreases have 0 < r < 100. Tape diagrams supplied first, then drawn. No calculator.",
+   "prior": [
+    {
+     "skill": "Find the whole from a part and its percent (all stages; stage-2 methods fluent)",
+     "topic": "primary.ratios.find-original-from-percentage",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Distinguish the discount from the amount paid",
+     "topic": "primary.ratios.discounts",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Price before tax, tax and total",
+     "topic": "primary.ratios.calculate-sales-tax",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.change-reported-as-final-amount",
+    "mc.percent.new-or-estimate-as-base"
+   ],
+   "standards": [
+    "7.RP.A.3",
+    "7.4D",
+    "MA.7.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "change-multiplier-expression",
+   "stage": 1,
+   "order": 2,
+   "title": "Write the change as a single multiplier",
+   "new_element": "Rewriting x - (r/100)x or x + (r/100)x as (1 - r/100)x or (1 + r/100)x, so the change multiplier m is one number (0.8, 1.06).",
+   "cases": "x - 0.2x = 0.8x; x + 0.06x = 1.06x; x + 0.0825x = 1.0825x; matched to the tape from change-to-resulting-percent; both forms read in context ('the sale price is 80% of the original'). No calculator.",
+   "prior": [
+    {
+     "skill": "Resulting percent 100 +/- r",
+     "topic": "subgoal:change-to-resulting-percent",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Convert whole-number and decimal percents to decimals (6% -> 0.06, 8.25% -> 0.0825)",
+     "topic": "primary.ratios.convert-percentage-fraction-decimal",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.expressions.removes-factor-from-first-term-without-outside-factor",
+    "mc.percent.change-reported-as-final-amount"
+   ],
+   "standards": [
+    "7.EE.A.2",
+    "7.RP.A.3",
+    "7.4D",
+    "MA.7.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "reverse-percent-change",
+   "stage": 2,
+   "order": 3,
+   "title": "Find the original by dividing by the change multiplier",
+   "new_element": "Undoing a percent change by dividing the new amount by the positive multiplier m = 1 +/- r/100.",
+   "cases": "Exact cases first: $48 after 20% off -> $60; $54 after 8% tax -> $50; $69 after a 15% tip -> $60; $75 after a 25% markup -> $60; decreases need 0 < r < 100 (a 100% discount leaves $0, which does not determine a unique original). Exact-result items no calculator.",
+   "prior": [
+    {
+     "skill": "Change multiplier m = 1 +/- r/100",
+     "topic": "subgoal:change-multiplier-expression",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Divide the given amount by the multiplier",
+     "topic": "primary.ratios.find-original-from-percentage",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Divide by a decimal divisor",
+     "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.divides-by-rate-to-undo-change",
+    "mc.percent.opposite-percent-to-undo-change"
+   ],
+   "standards": [
+    "7.RP.A.3",
+    "7.EE.B.3",
+    "7.4D",
+    "MA.7.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "round-to-cent",
+   "stage": 2,
+   "order": 4,
+   "title": "Round a recovered money amount to the nearest cent",
+   "new_element": "Rounding a nonterminating recovered original to the nearest cent.",
+   "cases": "$50.00 total with 6% tax -> 50 / 1.06 = 47.1698... -> $47.17; $40.00 after 8.25% tax -> 36.9515... -> $36.95; $30.00 after a 35% discount -> 46.1538... -> $46.15. Calculator allowed for these items.",
+   "prior": [
+    {
+     "skill": "Divide by the change multiplier",
+     "topic": "subgoal:reverse-percent-change",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Round decimals to a given place",
+     "topic": "primary.numbers.round-decimals",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.truncates-instead-of-rounding",
+    "mc.decimals.intermediate-precision-always-invalid"
+   ],
+   "standards": [
+    "7.RP.A.3",
+    "7.EE.B.3",
+    "7.4D",
+    "MA.7.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "rounding-check",
+   "stage": 3,
+   "order": 5,
+   "title": "Check a recovered original under a stated rounding rule",
+   "new_element": "Testing a cent-rounded candidate original by applying the change forward under an explicit rounding model.",
+   "cases": "Model 1, exact supplied amount A: P = A/m rounded to cents; since |P - A/m| <= $0.005, the forward product m x P may differ from A by at most m x $0.005. With m = 1.06: $47.17 -> 50.0002 (within 0.0053, accept); $47.16 -> 49.9896 (off by 0.0104, reject). Model 2, totals rounded to cents: apply the stated forward rule (6% tax rounded to the nearest cent, then added) and compare totals exactly: $47.17 -> tax $2.83 -> $50.00 (correct); $47.16 -> $2.83 -> $49.99 (wrong); $47.18 -> $50.01 (wrong). Items state the model; totals used in Model 2 items are reachable from some cent price. Calculator allowed.",
+   "prior": [
+    {
+     "skill": "Round a recovered money amount to the cent",
+     "topic": "subgoal:round-to-cent",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Apply a discount forward",
+     "topic": "primary.ratios.discounts",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Calculate sales tax and the total, rounding tax to the cent",
+     "topic": "primary.ratios.calculate-sales-tax",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.near-miss-accepted-as-match",
+    "mc.reasoning-language.check-by-repeating-same-steps"
+   ],
+   "standards": [
+    "7.RP.A.3",
+    "7.13A",
+    "7.4D",
+    "MA.7.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "explain-base-change",
+   "stage": 3,
+   "order": 6,
+   "title": "Explain why adding back the same percent does not undo a decrease",
+   "new_element": "Justifying that a reverse change works on a different base: undoing -r% needs division by 1 - r/100, not +r% of the new amount.",
+   "cases": "100 -> 20% off -> 80 -> +20% -> 96; 20% off is undone by +25% of the sale price (1/0.8 = 1.25); 10% markup undone by dividing by 1.1, not by taking 10% off (110 -> 99). Tape diagrams with both bases shown. No calculator.",
+   "prior": [
+    {
+     "skill": "Divide by the change multiplier",
+     "topic": "subgoal:reverse-percent-change",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Explain why dividing by the multiplier recovers the whole",
+     "topic": "primary.ratios.find-original-from-percentage",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.adds-successive-percent-changes"
+   ],
+   "standards": [
+    "7.RP.A.3",
+    "7.EE.A.2",
+    "7.4D",
+    "MA.7.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "context-diagnose-change",
+   "stage": 3,
+   "order": 7,
+   "title": "Apply reverse percent change in context and diagnose a wrong base",
+   "new_element": "Evaluating a reverse-change solution against the context's base (which amount is 100%) in unfamiliar wordings.",
+   "cases": "Sale prices, marked-up prices, receipt totals with tax, bills with tips, coupon and rebate wordings; worked solutions such as taking 6% of the total off ($50.00 - $3.00 = $47.00 instead of $47.17) or adding 20% of the sale price back; contrast with part-and-percent wordings ('the $12 discount was 20%') that need the grade-6 method; bound the answer first with benchmarks. Calculator allowed only for nonterminating money items.",
+   "prior": [
+    {
+     "skill": "Divide by the change multiplier",
+     "topic": "subgoal:reverse-percent-change",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Check under a stated rounding rule",
+     "topic": "subgoal:rounding-check",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Base-change explanation",
+     "topic": "subgoal:explain-base-change",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.opposite-percent-to-undo-change"
+   ],
+   "standards": [
+    "7.RP.A.3",
+    "7.EE.B.3",
+    "7.4D",
+    "7.13F",
+    "MA.7.AR.3.1"
+   ],
+   "scope": "core"
+  }
+ ]
+}

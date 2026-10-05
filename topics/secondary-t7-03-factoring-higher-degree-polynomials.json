@@ -1,0 +1,970 @@
+{
+ "id": "secondary-t7-03-factoring-higher-degree-polynomials",
+ "title": "Factoring higher-degree polynomials",
+ "strand": "Algebra & Modeling",
+ "grade": "HS",
+ "grade_note": "HS Algebra 2",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Given a polynomial of degree 3 or higher, take out its greatest common factor and name the structure of what remains: a repeated binomial or four terms for grouping, a difference of squares, a sum or difference of cubes, a quadratic in form (A^2 + bA + c with A = x^2 or x^3), or 'no taught pattern immediately applies'. Show the structure by rewriting terms as squares or cubes (x^6 - 64 = (x^3)^2 - 8^2 = (x^2)^3 - 4^3), and explain what 'factor completely over the integers' means, using x^2 + 4 and x^2 - 2 as factors that may stay. A sum of squares does not fit A^2 - B^2, but 'no taught pattern applies' does not by itself show that a polynomial cannot be factored (x^4 + 4 = (x^2 - 2x + 2)(x^2 + 2x + 2))."
+  },
+  {
+   "stage": 2,
+   "text": "Factor single-variable polynomials of degree 3 to 6 completely over the integers, for selected polynomials that the taught methods reduce to linear and quadratic factors: take out the GCF; factor four-term polynomials by grouping, including a negative group factor and reordered terms; factor binomials as a difference of squares or a sum or difference of cubes, including coefficients and variable powers; factor trinomials that are quadratic in form; keep factoring every new factor; and choose the method from the structure without a cue. Apply a cube identity once to composite or two-variable bases (8x^6 - 125y^3) without a completeness claim."
+  },
+  {
+   "stage": 3,
+   "text": "Verify a factorization by multiplying the factors and comparing coefficients, and use a substituted value to catch errors (a value can refute but not prove). Separately justify that a factorization is complete over the integers: after the GCF is out, each remaining quadratic factor cannot be factored over the integers because its discriminant is not a nonnegative perfect square (x^2 + 4, x^2 + 2x + 4, x^2 - 2). Use the complete factorization to find all real zeros, including irrational zeros from factors such as x^2 - 2 and none from factors with a negative discriminant, and (B.E.S.T.) rewrite the factorization over the real numbers as a(x - r1)(x - r2) factors times irreducible real quadratics."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSA-SSE.A.2",
+   "HSA-SSE.A.1.b",
+   "HSA-APR.C.4",
+   "HSA-APR.A.1",
+   "HSA-APR.B.3"
+  ],
+  "teks": [
+   "2A.7E",
+   "2A.7D",
+   "P.5J"
+  ],
+  "best": [
+   "MA.912.AR.1.7",
+   "MA.912.AR.1.8",
+   "MA.912.AR.6.1"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t7-02-polynomial-operations-and-identities",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "gcf-first",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-27-integer-exponents-and-scientific-notation",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "gcf-first",
+   "kind": "recommended",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-28-square-roots-and-cube-roots",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "rewrite-as-power",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-12-solving-quadratic-equations",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "completeness-audit",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-06-greatest-common-factor-and-least-common-multiple",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "identity-numerical",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "gcf-first",
+   "stage": 1,
+   "order": 1,
+   "title": "Take out the GCF as the first step on a polynomial of degree 3 or higher",
+   "new_element": "GCF extraction as the fixed opening step of a factoring plan for higher-degree polynomials",
+   "cases": "Numeric GCF only (4x^3 + 8x^2 + 12, GCF 4); numeric and variable GCF (6x^4 - 9x^3 + 3x^2); negative leading coefficient (take out -2x); a term that becomes 1. No calculator.",
+   "prior": [
+    {
+     "skill": "Factor out a greatest common monomial factor, including a negative factor",
+     "topic": "secondary-t6-05-factoring-polynomials",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Quotient of powers on monomials (x^4 / x^2 = x^2; 6x^4 / 3x^2 = 2x^2); entry probe on the quotient of powers",
+     "topic": "secondary-t5-27-integer-exponents-and-scientific-notation",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.factors.gcf-is-smallest-number",
+    "mc.quadratic-polynomial.drop-the-hidden-one"
+   ],
+   "standards": [
+    "HSA-SSE.A.2",
+    "2A.7E",
+    "MA.912.AR.1.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "binomial-as-unit",
+   "stage": 1,
+   "order": 2,
+   "title": "Recognize a whole binomial as a common factor",
+   "new_element": "Treating a binomial as a single common-factor unit",
+   "cases": "x^2(x + 2) + 3(x + 2); identical ordering inside both binomials first; coefficients up to 12; contrast with x^2(x + 2) + 3(x - 2) (no common binomial)",
+   "prior": [
+    {
+     "skill": "Distinguish terms, factors and coefficients; scope of parentheses",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Factoring as reverse distribution that preserves value",
+     "topic": "secondary-t5-18-expressions-expand-and-factor",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.chunk-not-a-unit"
+   ],
+   "standards": [
+    "HSA-SSE.A.1.b",
+    "HSA-SSE.A.2",
+    "2A.7E"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "rewrite-as-power",
+   "stage": 1,
+   "order": 3,
+   "title": "Rewrite a monomial as a square or a cube of a simpler expression",
+   "new_element": "Seeing a monomial as (expression)^2 or (expression)^3 via the power-of-a-power law",
+   "cases": "Variable powers (x^4 = (x^2)^2, x^6 = (x^2)^3 = (x^3)^2, x^9 = (x^3)^3); coefficients (8x^6 = (2x^2)^3, 49x^4 = (7x^2)^2); neither (27x^4 is not a cube, 18x^2 is not a square)",
+   "prior": [
+    {
+     "skill": "Power of a power and power of a product (8.EE.A.1)",
+     "topic": "secondary-t5-27-integer-exponents-and-scientific-notation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Recall perfect squares to 225 and perfect cubes 1, 8, 27, 64, 125, 216, 1000 (8.EE.A.2)",
+     "topic": "secondary-t5-28-square-roots-and-cube-roots",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.power-of-power-adds-exponents",
+    "mc.exponents-roots.root-as-dividing-by-index"
+   ],
+   "standards": [
+    "HSA-SSE.A.2",
+    "HSA-SSE.A.1.b",
+    "MA.912.AR.1.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "recognize-dos-higher",
+   "stage": 1,
+   "order": 4,
+   "title": "Recognize a higher-degree difference of squares; see that a sum of squares does not fit A^2 - B^2",
+   "new_element": "Reading higher-degree monomials as the A and B of A^2 - B^2",
+   "cases": "Degrees 4, 6, 8 with small square coefficients (16x^4 - 81, 9x^6 - 4y^2, 16 - x^4); contrasts 16x^4 + 81, 18x^4 - 1, x^5 - 4; one shown example separating 'pattern does not fit' from 'cannot be factored': x^4 + 4 does not fit A^2 - B^2 as written, yet x^4 + 4 = (x^2 - 2x + 2)(x^2 + 2x + 2). Reviews and extends the linear-base pattern owned by the polynomial-identities topic.",
+   "prior": [
+    {
+     "skill": "subgoal rewrite-as-power",
+     "topic": "subgoal:rewrite-as-power",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Difference-of-squares factoring with linear bases",
+     "topic": "secondary-t6-05-factoring-polynomials",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.declares-prime-too-early",
+    "mc.quadratic-polynomial.pattern-by-surface-features",
+    "mc.quadratic-polynomial.squares-compound-chunk-termwise"
+   ],
+   "standards": [
+    "HSA-SSE.A.2",
+    "MA.912.AR.1.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "recognize-cubes",
+   "stage": 1,
+   "order": 5,
+   "title": "Recognize a sum or difference of cubes and distinguish it from the cube of a sum",
+   "new_element": "Reading a binomial as a sum or difference of two cubed units",
+   "cases": "Degrees 3 and 6; coefficients 1, 8, 27, 64, 125; monomial bases (8x^6 + 27); contrast x^3 + 8 with (x + 2)^3",
+   "prior": [
+    {
+     "skill": "subgoal rewrite-as-power",
+     "topic": "subgoal:rewrite-as-power",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Distinguish terms from factors and parentheses",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.function-distributes-over-sum",
+    "mc.quadratic-polynomial.perfect-power-check-ignores-coefficient"
+   ],
+   "standards": [
+    "HSA-SSE.A.2",
+    "2A.7E",
+    "MA.912.AR.1.8"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "recognize-quad-form",
+   "stage": 1,
+   "order": 6,
+   "title": "Recognize a trinomial that is quadratic in form",
+   "new_element": "Reading a trinomial with exponents 2n, n, 0 as A^2 + bA + c with A = x^n",
+   "cases": "x^4 - 5x^2 + 4 and x^4 + 3x^2 - 10 (A = x^2); x^6 - 7x^3 - 8 (A = x^3); nonexamples x^4 + 3x - 10, x^5 - x^2 + 1",
+   "prior": [
+    {
+     "skill": "subgoal rewrite-as-power",
+     "topic": "subgoal:rewrite-as-power",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize the form of a quadratic trinomial ax^2 + bx + c",
+     "topic": "secondary-t6-05-factoring-polynomials",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.quartic-trinomial-always-quadratic-in-form"
+   ],
+   "standards": [
+    "HSA-SSE.A.2",
+    "HSA-SSE.A.1.b",
+    "MA.912.AR.1.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "meaning-of-complete",
+   "stage": 1,
+   "order": 7,
+   "title": "Explain what 'factor completely over the integers' means",
+   "new_element": "Completeness relative to a stated coefficient set",
+   "cases": "Supplied factorizations: (x^2 - 4)(x^2 + 4) vs (x - 2)(x + 2)(x^2 + 4); x^2 + 4 left as a factor; x^2 - 2 prime over the integers though it splits over the reals ((x - sqrt(2))(x + sqrt(2))). 'Over the integers' is the US textbook wording; for the primitive integer polynomials used here it gives the same factorizations as over the rationals (Gauss's lemma).",
+   "prior": [
+    {
+     "skill": "Factors and products; factoring as producing an equivalent product",
+     "topic": "secondary-t6-05-factoring-polynomials",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.complete-means-linear"
+   ],
+   "standards": [
+    "HSA-SSE.A.2",
+    "MA.912.AR.1.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "extract-binomial",
+   "stage": 2,
+   "order": 8,
+   "title": "Factor out a supplied common binomial",
+   "new_element": "Executing AU + BU = (A + B)U with a binomial U",
+   "cases": "x^2(x + 2) + 3(x + 2) -> (x^2 + 3)(x + 2); 2x(x - 4) - 5(x - 4); a coefficient of 1: x(x - 5) - (x - 5) -> (x - 1)(x - 5); first with the repeated binomial highlighted, then not",
+   "prior": [
+    {
+     "skill": "subgoal binomial-as-unit",
+     "topic": "subgoal:binomial-as-unit",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Factor out a common factor using the distributive property, ab + ac = a(b + c)",
+     "topic": "secondary-t5-18-expressions-expand-and-factor",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.drop-the-hidden-one",
+    "mc.quadratic-polynomial.common-binomial-kept-twice"
+   ],
+   "standards": [
+    "HSA-SSE.A.2",
+    "HSA-SSE.A.1.b",
+    "2A.7E"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "group-adjacent",
+   "stage": 2,
+   "order": 9,
+   "title": "Factor a four-term polynomial by grouping, adjacent pairs, positive signs",
+   "new_element": "Creating a shared binomial by factoring the GCF out of each pair",
+   "cases": "x^3 + 3x^2 + 2x + 6; 2x^3 + x^2 + 6x + 3 (coefficient GCF in one pair); the common binomial appears only after taking each pair's GCF. Entry probe on one-digit products before this sub-goal.",
+   "prior": [
+    {
+     "skill": "subgoal extract-binomial",
+     "topic": "subgoal:extract-binomial",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal gcf-first",
+     "topic": "subgoal:gcf-first",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "One-digit products known from memory (3.OA.C.7); checked with an entry probe",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.sum-of-products-called-factored"
+   ],
+   "standards": [
+    "HSA-SSE.A.2",
+    "2A.7E",
+    "MA.912.AR.6.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "group-negative",
+   "stage": 2,
+   "order": 10,
+   "title": "Factor by grouping when the second pair needs a negative factor",
+   "new_element": "Choosing the sign of a group factor so the binomials match",
+   "cases": "x^3 - 2x^2 - 9x + 18 (take out -9); x^3 - 4x^2 - x + 4 (take out -1); x^3 - 2x^2 - 3x + 6",
+   "prior": [
+    {
+     "skill": "subgoal group-adjacent",
+     "topic": "subgoal:group-adjacent",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Distribute and factor out a negative over a binomial (-9(x - 2) = -9x + 18)",
+     "topic": "secondary-t5-18-expressions-expand-and-factor",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signed-number arithmetic on coefficients",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.integers.distribute-negative-first-term-only"
+   ],
+   "standards": [
+    "HSA-SSE.A.2",
+    "2A.7E"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "group-reorder",
+   "stage": 2,
+   "order": 11,
+   "title": "Reorder terms to expose a useful grouping",
+   "new_element": "Selecting a useful pairing of terms",
+   "cases": "Scrambled four-term cubics and quartics (x^3 + 6 + 2x^2 + 3x); the first adjacent pairing does not work; all items are chosen so that some pairing works",
+   "prior": [
+    {
+     "skill": "subgoal group-negative",
+     "topic": "subgoal:group-negative",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Reorder the terms of a polynomial with commutativity, keeping each sign with its term",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.grouping-must-follow-written-pairs",
+    "mc.quadratic-polynomial.declares-prime-too-early"
+   ],
+   "standards": [
+    "HSA-SSE.A.2",
+    "2A.7E"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "dos-apply",
+   "stage": 2,
+   "order": 12,
+   "title": "Apply the difference of squares once with power bases",
+   "new_element": "Executing A^2 - B^2 = (A - B)(A + B) with monomial A and B of degree greater than 1",
+   "cases": "x^4 - 81 -> (x^2 - 9)(x^2 + 9); 9x^6 - 4y^2; 16 - x^4; one application only (further factoring comes in factor-recursively). Reviews and extends the reverse special products of the polynomial-identities topic (x^4 - y^4 is met there).",
+   "prior": [
+    {
+     "skill": "subgoal recognize-dos-higher",
+     "topic": "subgoal:recognize-dos-higher",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Difference-of-squares factoring with linear bases",
+     "topic": "secondary-t6-05-factoring-polynomials",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.root-as-dividing-by-index",
+    "mc.quadratic-polynomial.dos-constant-not-root",
+    "mc.quadratic-polynomial.dos-as-squared-binomial"
+   ],
+   "standards": [
+    "HSA-SSE.A.2",
+    "MA.912.AR.1.7",
+    "MA.912.AR.1.8"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "diff-cubes",
+   "stage": 2,
+   "order": 13,
+   "title": "Apply the difference of cubes after a guided derivation",
+   "new_element": "The identity a^3 - b^3 = (a - b)(a^2 + ab + b^2)",
+   "cases": "x^3 - 8; x^3 - 1; 27x^3 - 125; the identity is first met in a teacher-guided expansion of (a - b)(a^2 + ab + b^2) (independent proof comes later in prove-cube-identities). This topic is the single owner of the cube identities; the polynomial-identities topic owns only the square special products. The SOAP mnemonic is offered only after the derivation. Entry probe on one-digit products before this sub-goal.",
+   "prior": [
+    {
+     "skill": "subgoal recognize-cubes",
+     "topic": "subgoal:recognize-cubes",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a binomial by a trinomial and collect like terms",
+     "topic": "secondary-t7-02-polynomial-operations-and-identities",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply monomials (x * x^2 = x^3; 3x * 5 = 15x)",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signed-number arithmetic on coefficients",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "One-digit products known from memory (3.OA.C.7); checked with an entry probe",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.function-distributes-over-sum",
+    "mc.quadratic-polynomial.perfect-square-unchecked",
+    "mc.quadratic-polynomial.cubes-trinomial-misremembered"
+   ],
+   "standards": [
+    "HSA-SSE.A.2",
+    "HSA-APR.C.4",
+    "2A.7E",
+    "MA.912.AR.1.8"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sum-cubes",
+   "stage": 2,
+   "order": 14,
+   "title": "Apply the sum of cubes, contrasted with the difference",
+   "new_element": "The sign pattern a^3 + b^3 = (a + b)(a^2 - ab + b^2)",
+   "cases": "x^3 + 27; 8x^3 + 1; contrast pairs x^3 + 64 vs x^3 - 64; interleave only after the sign pattern is understood",
+   "prior": [
+    {
+     "skill": "subgoal diff-cubes",
+     "topic": "subgoal:diff-cubes",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.function-distributes-over-sum",
+    "mc.quadratic-polynomial.sums-of-powers-never-factor",
+    "mc.quadratic-polynomial.cubes-trinomial-misremembered"
+   ],
+   "standards": [
+    "HSA-SSE.A.2",
+    "HSA-APR.C.4",
+    "2A.7E",
+    "MA.912.AR.1.8"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "cubes-composite",
+   "stage": 2,
+   "order": 15,
+   "title": "Use the cube identities with composite a and b",
+   "new_element": "Substituting monomials (coefficient, variable power, second variable) for a and b inside the identity",
+   "cases": "Single identity application with a composite or second-variable base, completeness not assessed: 8x^6 - 125y^3 -> (2x^2 - 5y)(4x^4 + 10x^2y + 25y^2), 8x^6 - 125 -> (2x^2 - 5)(4x^4 + 10x^2 + 25); complete factorization only when the residual is quadratic in x: 54x^4 - 2x -> 2x(3x - 1)(9x^2 + 3x + 1)",
+   "prior": [
+    {
+     "skill": "subgoal sum-cubes",
+     "topic": "subgoal:sum-cubes",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal rewrite-as-power",
+     "topic": "subgoal:rewrite-as-power",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.powers-only-one-product-factor",
+    "mc.expressions.drops-factor-multiplicities-in-monomials"
+   ],
+   "standards": [
+    "HSA-SSE.A.2",
+    "2A.7E",
+    "MA.912.AR.1.8"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "quadratic-in-form",
+   "stage": 2,
+   "order": 16,
+   "title": "Factor a trinomial that is quadratic in form, one step",
+   "new_element": "Factoring A^2 + bA + c in A and substituting x^n back for A",
+   "cases": "x^4 - 5x^2 + 4 -> (x^2 - 1)(x^2 - 4); x^4 + 3x^2 - 10 -> (x^2 + 5)(x^2 - 2); x^6 - 7x^3 - 8 -> (x^3 - 8)(x^3 + 1); first factorization only (continued factoring comes in factor-recursively)",
+   "prior": [
+    {
+     "skill": "subgoal recognize-quad-form",
+     "topic": "subgoal:recognize-quad-form",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Factor quadratic trinomials",
+     "topic": "secondary-t6-05-factoring-polynomials",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.renames-substitution-variable-as-x"
+   ],
+   "standards": [
+    "HSA-SSE.A.2",
+    "2A.7E",
+    "MA.912.AR.1.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "factor-recursively",
+   "stage": 2,
+   "order": 17,
+   "title": "Keep factoring every newly exposed factor while retaining all factors found",
+   "new_element": "Re-scan loop: inspect and factor each residual factor",
+   "cases": "Only selected single-variable polynomials that the taught methods (GCF, grouping, square and cube identities, quadratic in form) reduce to linear and quadratic factors: 2x^4 - 32 -> 2(x - 2)(x + 2)(x^2 + 4); x^3 - 2x^2 - 9x + 18 -> (x - 2)(x - 3)(x + 3); x^4 - 5x^2 + 4 -> (x - 1)(x + 1)(x - 2)(x + 2); x^4 + 3x^2 - 10 -> (x^2 + 5)(x^2 - 2), stop; x^6 - 64 squares-first; first method indicated at first, 2-3 transformations. Polynomials whose factors the taught methods do not expose (x^3 + x^2 + x - 3 = (x - 1)(x^2 + 2x + 3)) are never set as 'factor completely' items; they appear only with a supplied factorization in verify-expand and completeness-audit (finding such factors belongs to the polynomial-theorems topic).",
+   "prior": [
+    {
+     "skill": "subgoal group-reorder",
+     "topic": "subgoal:group-reorder",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal dos-apply",
+     "topic": "subgoal:dos-apply",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal cubes-composite",
+     "topic": "subgoal:cubes-composite",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal quadratic-in-form",
+     "topic": "subgoal:quadratic-in-form",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Factor ordinary differences of squares and quadratic trinomials",
+     "topic": "secondary-t6-05-factoring-polynomials",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.factoring-discards-factor",
+    "mc.quadratic-polynomial.stops-before-complete"
+   ],
+   "standards": [
+    "HSA-SSE.A.2",
+    "2A.7E",
+    "2A.7D",
+    "MA.912.AR.1.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "choose-method",
+   "stage": 2,
+   "order": 18,
+   "title": "Choose a factoring method from structure on an unlabeled mixed set",
+   "new_element": "Choosing the method from term count and pattern without a cue",
+   "cases": "Mixed GCF, grouping, power-base difference of squares, sum/difference of cubes, quadratic in form, and cases where no taught pattern applies (x^2 + 9); a binomial that is both a square and a cube difference (x^6 - 64); x^4 + 4 as a case the taught patterns do not immediately decide (it does factor). 'No taught pattern immediately applies' is a valid answer and is scored as correct when true.",
+   "prior": [
+    {
+     "skill": "subgoal factor-recursively",
+     "topic": "subgoal:factor-recursively",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal quadratic-in-form",
+     "topic": "subgoal:quadratic-in-form",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.declares-prime-too-early",
+    "mc.reasoning-language.last-practiced-method-for-everything"
+   ],
+   "standards": [
+    "HSA-SSE.A.2",
+    "HSA-SSE.A.1.b",
+    "2A.7E"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "verify-expand",
+   "stage": 3,
+   "order": 19,
+   "title": "Verify a factorization by multiplying the factors and comparing coefficients",
+   "new_element": "Coefficient-by-coefficient comparison used as a check of equivalence",
+   "cases": "Binomial x trinomial first; then 3-4 factors multiplied in a smart order ((x - 2)(x + 2) first); numeric GCF; missing powers and cancelling terms; supplied factorizations the taught methods could not have found (x^3 + x^2 + x - 3 = (x - 1)(x^2 + 2x + 3)). Entry probe on fluent polynomial multiplication (and one-digit products) before this sub-goal, with targeted practice if it fails.",
+   "prior": [
+    {
+     "skill": "Multiply polynomials (binomial x trinomial, products of several factors) and collect like terms; checked with an entry probe at fluent",
+     "topic": "secondary-t7-02-polynomial-operations-and-identities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal factor-recursively",
+     "topic": "subgoal:factor-recursively",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "One-digit products known from memory (3.OA.C.7); checked with an entry probe",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.first-last-only-check"
+   ],
+   "standards": [
+    "HSA-APR.A.1",
+    "HSA-SSE.A.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "numeric-test",
+   "stage": 3,
+   "order": 20,
+   "title": "Use a substituted value as a quick check that can refute but not prove",
+   "new_element": "The different logical roles of a numerical counterexample and a symbolic proof",
+   "cases": "Substitute x = 1, 2 into both forms; include a value that accidentally agrees (x = 0 for (x + 2)(x^2 + 2x + 4) vs x^3 + 8). The counterexample logic is taught here, not gated on a logic topic.",
+   "prior": [
+    {
+     "skill": "subgoal verify-expand",
+     "topic": "subgoal:verify-expand",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate polynomial expressions at small integers",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.expressions.error-masking-test-input",
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "HSA-APR.C.4",
+    "HSA-SSE.A.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "completeness-audit",
+   "stage": 3,
+   "order": 21,
+   "title": "Justify that a factorization is complete over the integers, separately from checking equivalence",
+   "new_element": "An integer-factorability test on each remaining quadratic factor: after the GCF is out, it factors over the integers only when its discriminant is a nonnegative perfect square",
+   "cases": "Single-variable tasks whose residual factors are linear or quadratic in x only: sum of squares x^2 + 4 (discriminant -16); cube-identity quadratics x^2 + 2x + 4 (discriminant -12); x^2 - 2 (discriminant 8: not a perfect square, so prime over the integers, though it has real zeros); equivalent-but-incomplete products ((2x^2 - 8)(x^2 + 4)); supplied factorizations not reachable by the taught methods ((x - 1)(x^2 + 2x + 3), discriminant -8). Quartic or multivariate residuals are not assessed for completeness.",
+   "prior": [
+    {
+     "skill": "subgoal meaning-of-complete",
+     "topic": "subgoal:meaning-of-complete",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal verify-expand",
+     "topic": "subgoal:verify-expand",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Use the discriminant to decide whether a quadratic factors",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize perfect squares to 225",
+     "topic": "secondary-t5-28-square-roots-and-cube-roots",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.product-check-proves-complete",
+    "mc.quadratic-polynomial.no-integer-factors-no-roots"
+   ],
+   "standards": [
+    "HSA-SSE.A.2",
+    "2A.7E",
+    "MA.912.AR.1.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "zeros-from-factors",
+   "stage": 3,
+   "order": 22,
+   "title": "Apply: use a complete factorization to find the real zeros",
+   "new_element": "Zero-product property applied to every factor of a higher-degree factorization, with real zeros of each quadratic factor decided by its discriminant (nonnegative), not by integer factorability",
+   "cases": "x^3 - 2x^2 - 9x + 18 = 0 -> x = 2, 3, -3; x^3 - 8 = 0 -> only real zero x = 2 (x^2 + 2x + 4 has a negative discriminant); x^4 - 16 = 0 -> x = +/-2; x^4 + 3x^2 - 10 = (x^2 + 5)(x^2 - 2) = 0 -> x = +/-sqrt(2) (prime over the integers, but real zeros); one context item (a box-volume equation such as x^3 - 2x^2 - 9x + 18 = 0 with a domain restriction). Exact answers, no calculator. Identifies zeros only; the rough graph (rest of HSA-APR.B.3) is in secondary-t7-04-polynomial-functions-graphing-and-behavior; complex zeros are in the polynomial-theorems and complex-numbers topics.",
+   "prior": [
+    {
+     "skill": "Zero-product property; solve x^2 = k and quadratics with real irrational roots",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal completeness-audit",
+     "topic": "subgoal:completeness-audit",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.no-integer-factors-no-roots",
+    "mc.quadratic-polynomial.sqrt-of-negative-as-positive",
+    "mc.quadratic-polynomial.solve-before-factoring"
+   ],
+   "standards": [
+    "HSA-APR.B.3",
+    "2A.7D",
+    "P.5J",
+    "MA.912.AR.6.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "factor-over-reals",
+   "stage": 3,
+   "order": 23,
+   "title": "Factor over the real numbers: write a quadratic factor with real roots as a(x - r1)(x - r2)",
+   "new_element": "Converting the real roots of a quadratic factor back into linear factors over the reals, a(x - r1)(x - r2), including irrational roots",
+   "cases": "x^2 - 2 = (x - sqrt(2))(x + sqrt(2)); 2x^2 - 6 = 2(x - sqrt(3))(x + sqrt(3)); x^2 - 2x - 1 = (x - (1 + sqrt(2)))(x - (1 - sqrt(2))); leading coefficient kept in front (2x^2 - 4x - 1 = 2(x - r1)(x - r2) with r = (2 +/- sqrt(6))/2); higher-degree products: x^4 + 3x^2 - 10 = (x^2 + 5)(x - sqrt(2))(x + sqrt(2)) over the reals, x^3 - 8 = (x - 2)(x^2 + 2x + 4) with the irreducible real quadratic kept. Contrast 'prime over the integers' (x^2 - 2, discriminant 8) with 'irreducible over the reals' (negative discriminant: x^2 + 5, x^2 + 2x + 4). Equivalent radical forms are accepted. Complex factors such as x^2 + 4 = (x + 2i)(x - 2i) belong to the complex-numbers topic.",
+   "prior": [
+    {
+     "skill": "subgoal zeros-from-factors",
+     "topic": "subgoal:zeros-from-factors",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal meaning-of-complete",
+     "topic": "subgoal:meaning-of-complete",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Solve quadratics with real irrational roots (quadratic formula, x^2 = k)",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.integer-irreducibility-is-universal",
+    "mc.quadratic-polynomial.factoring-discards-factor",
+    "mc.quadratic-polynomial.sum-of-squares-factored",
+    "mc.quadratic-polynomial.dos-as-squared-binomial"
+   ],
+   "standards": [
+    "MA.912.AR.1.7",
+    "MA.912.AR.1.8"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "prove-cube-identities",
+   "stage": 3,
+   "order": 24,
+   "title": "Consolidation: prove the cube identities independently for arbitrary a and b",
+   "new_element": "Producing an unguided written proof of both identities (consolidates the guided derivation in diff-cubes; no new identity)",
+   "cases": "Without a model, expand (a - b)(a^2 + ab + b^2) with explicit cancellation, then derive the sum identity the same way; contrast with the guided derivation in diff-cubes",
+   "prior": [
+    {
+     "skill": "subgoal verify-expand",
+     "topic": "subgoal:verify-expand",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal numeric-test",
+     "topic": "subgoal:numeric-test",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "HSA-APR.C.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "identity-numerical",
+   "stage": 3,
+   "order": 25,
+   "title": "Use a cube or square identity to explain a numerical relationship",
+   "new_element": "Using a polynomial identity to establish a numerical fact",
+   "cases": "Divisibility: 12^3 - 2^3 = (12 - 2)(12^2 + 24 + 4) = 10 x 172, so it is divisible by 10; mental computation such as 101^2 - 99^2. Short in-topic bridge first: N = d x k with a whole number k means d divides N (no factors-and-primes topic required).",
+   "prior": [
+    {
+     "skill": "subgoal prove-cube-identities",
+     "topic": "subgoal:prove-cube-identities",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "A whole number written as d x k (k a whole number) is divisible by d; recalled through a short in-topic bridge",
+     "topic": "secondary-t5-06-greatest-common-factor-and-least-common-multiple",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.identities-only-for-letters"
+   ],
+   "standards": [
+    "HSA-APR.C.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "pattern-order",
+   "stage": 3,
+   "order": 26,
+   "title": "Enrichment: choose the order when a binomial is both a difference of squares and of cubes",
+   "new_element": "Strategic choice of pattern order and comparing two complete factorizations",
+   "cases": "x^6 - 64 and x^6 - 1, factored squares-first and cubes-first; cubes-first leaves x^4 + 4x^2 + 16 or x^4 + x^2 + 1, completed only with a supplied rewrite ((x^2 + 4)^2 - (2x)^2; (x^2 + 1)^2 - x^2); unguided completion of the cubes-first route is outside core mastery",
+   "prior": [
+    {
+     "skill": "subgoal completeness-audit",
+     "topic": "subgoal:completeness-audit",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal dos-apply",
+     "topic": "subgoal:dos-apply",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.declares-prime-too-early"
+   ],
+   "standards": [
+    "HSA-SSE.A.2"
+   ],
+   "scope": "extension"
+  }
+ ]
+}

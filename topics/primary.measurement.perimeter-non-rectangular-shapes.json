@@ -1,0 +1,748 @@
+{
+ "id": "primary.measurement.perimeter-non-rectangular-shapes",
+ "title": "Perimeter of polygons and composite figures",
+ "strand": "Measurement",
+ "grade": "3",
+ "grade_note": "3",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Trace the complete boundary of a polygon or composite figure (including L-, T- and U-shapes and the sides inside a notch), tell boundary sides apart from inside lines (dividing lines, grid lines, shared sides), and explain perimeter as the total length, in units, of one trip all the way around; success = at least 4 of 5 figures traced correctly and a correct unit count on grid figures."
+  },
+  {
+   "stage": 2,
+   "text": "Find the perimeter of a polygon or rectilinear figure when all boundary side lengths are labeled, marked equal, shown on a grid, or measured with a ruler: add each boundary side exactly once, leave out inside lines, and label the answer with a length unit (whole numbers, totals within 100, one unit per problem); success = at least 9 of 10 mixed figures correct."
+  },
+  {
+   "stage": 3,
+   "text": "Find missing boundary lengths in two ways, from a given perimeter (whole minus known sides) and from matching spans of an L-shaped rectilinear figure (completing the rectangle and carrying a step length onto the dashed extension so the parts fill the opposite side), and justify each with an equation; say when the information is not enough; then solve and justify real-world boundary problems (fencing, trim, baseboard, joined tables), explaining why inside and shared sides are left out of the total. Extensions: T- and U-shapes with three-part spans, joined-shape shortcuts, how axis-aligned corner cuts and side notches change the perimeter, and three-digit perimeters."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "3.MD.D.8"
+  ],
+  "teks": [
+   "3.7B"
+  ],
+  "best": [
+   "MA.2.GR.2.2",
+   "MA.3.GR.2.4"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.measurement.perimeter-rectangle",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "trace-closed-boundary",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.geometry.2d-shape-properties-sides-angles",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "trace-closed-boundary",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.measurement.measure-length-ruler",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "perimeter-as-unit-length",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.numbers.addition-to-100",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "sum-all-sides",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.subtraction-to-100",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "missing-side-from-perimeter",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.number-bonds",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "missing-side-from-perimeter",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.measurement.perimeter-rectangle",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "match-spans-complete-rectangle",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.measurement.perimeter-rectangle",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "sum-all-sides",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.measurement.area-unit-squares",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "perimeter-as-unit-length",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.numbers.mental-addition-to-1000",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "three-digit-perimeters",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "trace-closed-boundary",
+   "stage": 1,
+   "order": 1,
+   "title": "Trace the boundary of a polygon as one closed path",
+   "new_element": "The boundary of a non-rectangular polygon is one closed path of sides going all the way around",
+   "cases": "Convex non-rectangular polygons (triangle, pentagon, hexagon, irregular quadrilateral) with 3-6 sides; varied orientations; plain outlines and drawings on grid or dot paper; no holes. Florida edition Grade 2 entry (MA.2.GR.2.2): only triangles and pentagons here (rectangles and squares come from perimeter-rectangle sub-goals perimeter-four-labeled and square-four-sides), every side labeled with a whole number.",
+   "prior": [
+    {
+     "skill": "Perimeter as the distance all the way around a rectangle",
+     "topic": "primary.measurement.perimeter-rectangle",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Sides and vertices of polygons",
+     "topic": "primary.geometry.2d-shape-properties-sides-angles",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.sums-a-selected-subset-of-boundary-sides"
+   ],
+   "standards": [
+    "3.MD.D.8",
+    "3.7B",
+    "MA.2.GR.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "concave-notch-edges",
+   "stage": 1,
+   "order": 2,
+   "title": "Include the sides inside a notch in the boundary",
+   "new_element": "Sides facing into a notch (a concave indentation) are part of the boundary",
+   "cases": "L-, T- and U-shaped rectilinear figures with 6-8 sides, including rotated ones; notches of depth 1 and 2 units",
+   "prior": [
+    {
+     "skill": "Trace a closed boundary",
+     "topic": "subgoal:trace-closed-boundary",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.skips-notch-sides-in-perimeter"
+   ],
+   "standards": [
+    "3.MD.D.8",
+    "3.7B",
+    "MA.3.GR.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "exclude-inside-lines",
+   "stage": 1,
+   "order": 3,
+   "title": "Tell inside lines apart from boundary sides",
+   "new_element": "Inside lines (dividing lines, grid lines, shared sides) are not part of the perimeter",
+   "cases": "An L-shape with one dividing line; a figure split into 3 rectangles; a pentagon split by a diagonal; two rectangles drawn touching along a shared side; a grid figure with interior grid lines showing",
+   "prior": [
+    {
+     "skill": "Trace a closed boundary",
+     "topic": "subgoal:trace-closed-boundary",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Notch sides are boundary",
+     "topic": "subgoal:concave-notch-edges",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.includes-inside-segments-in-perimeter"
+   ],
+   "standards": [
+    "3.MD.D.8",
+    "MA.3.GR.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "perimeter-as-unit-length",
+   "stage": 1,
+   "order": 4,
+   "title": "Perimeter as total length in units around the boundary",
+   "new_element": "Perimeter of a non-rectangular figure is counted in unit lengths along the boundary (unit edges of the grid, not squares, sides or corners)",
+   "cases": "Rectilinear figures of 4-20 unit squares on a grid, with corners removed; boundaries made of equal unit segments or string; totals up to 20 units",
+   "prior": [
+    {
+     "skill": "Length as equal units laid end to end, counting units and not endpoints",
+     "topic": "primary.measurement.measure-length-ruler",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Inside lines excluded",
+     "topic": "subgoal:exclude-inside-lines",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.counts-squares-or-points-not-unit-lengths",
+    "mc.area-perimeter.perimeter-as-side-or-corner-count"
+   ],
+   "standards": [
+    "3.MD.D.8",
+    "3.7B",
+    "MA.3.GR.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sum-all-sides",
+   "stage": 2,
+   "order": 5,
+   "title": "Add every labeled side exactly once",
+   "new_element": "A systematic trip around the boundary (mark a starting vertex) gives a perimeter sum with each side counted once",
+   "cases": "Triangles, pentagons, hexagons and irregular quadrilaterals with all sides labeled; whole-number sides 1-50 with totals within 100; one length unit per problem. Florida edition Grade 2 entry (MA.2.GR.2.2): limited to triangles and pentagons (rectangles and squares via perimeter-rectangle), every side labeled with a whole number, totals within 100, added with Grade 2 place-value strategies (up to four or five two-digit addends, 2.NBT.B.6); composite, missing-side and formula sub-goals stay Grade 3.",
+   "prior": [
+    {
+     "skill": "Closed boundary path",
+     "topic": "subgoal:trace-closed-boundary",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Perimeter in length units",
+     "topic": "subgoal:perimeter-as-unit-length",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Multi-addend addition within 100, including crossing a ten",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.confuses-area-with-perimeter",
+    "mc.area-perimeter.loses-track-around-the-boundary",
+    "mc.area-perimeter.sums-a-selected-subset-of-boundary-sides"
+   ],
+   "standards": [
+    "3.MD.D.8",
+    "3.7B",
+    "MA.2.GR.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "equal-side-marks",
+   "stage": 2,
+   "order": 6,
+   "title": "Use equal-side tick marks to fill in unlabeled sides",
+   "new_element": "Tick marks showing equal sides give the lengths of unlabeled sides",
+   "cases": "Regular triangles, pentagons and hexagons with one side labeled; isosceles triangles and kites with tick marks; totals within 100",
+   "prior": [
+    {
+     "skill": "Add every side exactly once",
+     "topic": "subgoal:sum-all-sides",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.perimeter-is-only-some-sides"
+   ],
+   "standards": [
+    "3.MD.D.8",
+    "3.7B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "composite-with-distractors",
+   "stage": 2,
+   "order": 7,
+   "title": "Perimeter of labeled composite figures with inside lines",
+   "new_element": "Applying the perimeter sum to concave and partitioned figures where labeled inside lines must be left out",
+   "cases": "L, T and U shapes with 6-8 boundary sides all labeled; one or two labeled inside lines as distractors; totals within 100 ft or m",
+   "prior": [
+    {
+     "skill": "Inside lines excluded",
+     "topic": "subgoal:exclude-inside-lines",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Notch sides are boundary",
+     "topic": "subgoal:concave-notch-edges",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Add every side exactly once",
+     "topic": "subgoal:sum-all-sides",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.includes-inside-segments-in-perimeter",
+    "mc.area-perimeter.confuses-area-with-perimeter",
+    "mc.area-perimeter.skips-notch-sides-in-perimeter"
+   ],
+   "standards": [
+    "3.MD.D.8",
+    "3.7B",
+    "MA.3.GR.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "measure-then-sum",
+   "stage": 2,
+   "order": 8,
+   "title": "Measure the sides, then find the perimeter",
+   "new_element": "Getting the side lengths by measuring with a ruler before adding",
+   "cases": "Full-size printed convex polygons with 3-5 sides, each a whole number of inches or centimeters; one unit throughout; never on diagrams marked 'not to scale'",
+   "prior": [
+    {
+     "skill": "Measure a segment to the nearest inch or cm with zero aligned",
+     "topic": "primary.measurement.measure-length-ruler",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Add every side exactly once",
+     "topic": "subgoal:sum-all-sides",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.count.counts-points-not-intervals",
+    "mc.measurement-units.end-reading-as-length"
+   ],
+   "standards": [
+    "3.MD.D.8",
+    "3.7B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "missing-side-from-perimeter",
+   "stage": 3,
+   "order": 9,
+   "title": "Find a missing side when the perimeter is given",
+   "new_element": "The perimeter is used as a known total (the whole), so the missing side is an unknown part: whole minus the sum of the known sides",
+   "cases": "Triangle, quadrilateral or pentagon with exactly one unknown side and the total perimeter given; first shown as a length (tape) diagram with the whole perimeter on top and the sides as parts below, then as a plain figure; totals within 100; one unit per problem",
+   "prior": [
+    {
+     "skill": "Add every side exactly once",
+     "topic": "subgoal:sum-all-sides",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract within 100, including across a ten",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Part-part-whole relationship (a whole made of known parts and one unknown part)",
+     "topic": "primary.numbers.number-bonds",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.adds-perimeter-as-another-side",
+    "mc.area-perimeter.mishandles-perimeter-as-the-whole"
+   ],
+   "standards": [
+    "3.MD.D.8",
+    "3.7B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "match-spans-complete-rectangle",
+   "stage": 3,
+   "order": 10,
+   "title": "Match spans in an L-shape by completing the rectangle",
+   "new_element": "Completing the enclosing rectangle with dashed lines makes a small corner rectangle whose dashed side equals the step side (opposite sides of a rectangle are equal); carrying the step length onto that dashed extension puts it on the same line as the top side, so the top side and the carried length together fill the bottom side's full width with no gaps or overlaps (and likewise for heights)",
+   "cases": "Single L-shapes with every corner marked as a square corner, in 4 orientations; students extend the top side and the short outer side with dashed lines to complete the enclosing rectangle, mark the dashed side of the missing corner rectangle as equal to the step side, and color the parts that line up along one horizontal (or vertical) line against the opposite side; identification only, no computation; one non-example where the lined-up parts overlap or leave a gap compared with the opposite side",
+   "prior": [
+    {
+     "skill": "A rectangle has four square corners and opposite sides of equal length",
+     "topic": "primary.measurement.perimeter-rectangle",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Sides and corners (angles) of polygons",
+     "topic": "primary.geometry.2d-shape-properties-sides-angles",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Notch sides are boundary",
+     "topic": "subgoal:concave-notch-edges",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Perimeter of labeled composite figures",
+     "topic": "subgoal:composite-with-distractors",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.infers-equal-length-from-proximity-or-parallelism"
+   ],
+   "standards": [
+    "3.MD.D.8",
+    "MA.3.GR.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "opposite-span-deduction",
+   "stage": 3,
+   "order": 11,
+   "title": "Find one unlabeled segment from a matched span",
+   "new_element": "When the parts carried onto one line exactly fill the opposite side's full width or height, their lengths add to that side's length, so an unknown whole or part can be computed",
+   "cases": "A single L-shape with all square corners marked; one unknown horizontal or vertical segment at a time; the unknown is either the whole (sum of two parts) or a part (whole minus part); spans 1-20 units; drawings not to scale",
+   "prior": [
+    {
+     "skill": "Match spans by completing the rectangle",
+     "topic": "subgoal:match-spans-complete-rectangle",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Part-part-whole with lengths (unknown part)",
+     "topic": "subgoal:missing-side-from-perimeter",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract within 100",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.adds-parallel-runs-without-checking-direction",
+    "mc.area-perimeter.copies-a-nearby-length",
+    "mc.area-perimeter.does-not-deduce-unlabeled-lengths"
+   ],
+   "standards": [
+    "3.MD.D.8",
+    "MA.3.GR.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "two-unknowns-full-perimeter",
+   "stage": 3,
+   "order": 12,
+   "title": "Deduce two missing segments of an L-shape, then find the perimeter",
+   "new_element": "Coordinating a horizontal and a vertical deduction and including the deduced sides in one perimeter sum",
+   "cases": "L-shapes only, with one horizontal and one vertical unknown, each uniquely determined by the given labels (the full width, full height and one part of each are given); a labeled inside dashed line present or absent; totals within 100",
+   "prior": [
+    {
+     "skill": "Opposite-span deduction",
+     "topic": "subgoal:opposite-span-deduction",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Perimeter of labeled composite figures",
+     "topic": "subgoal:composite-with-distractors",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.includes-inside-segments-in-perimeter",
+    "mc.area-perimeter.perimeter-is-only-some-sides"
+   ],
+   "standards": [
+    "3.MD.D.8",
+    "MA.3.GR.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "three-part-spans-tu",
+   "stage": 3,
+   "order": 13,
+   "title": "Extension: unknowns in T- and U-shapes with three-part spans",
+   "new_element": "A width or height can be filled by three parts (arm + notch + arm, or overhang + stem + overhang), and the opposite side still equals their sum",
+   "cases": "Grade 3-4 extension. U-shapes first, then T-shapes; one unknown per item at first, then two; every needed measurement given (e.g. for a U: bottom, both arm widths, outer heights and the notch depth); one new relationship at a time; totals within 100",
+   "prior": [
+    {
+     "skill": "Two unknowns in an L-shape, full perimeter",
+     "topic": "subgoal:two-unknowns-full-perimeter",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Match spans by completing the rectangle",
+     "topic": "subgoal:match-spans-complete-rectangle",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.uses-whole-length-for-a-part",
+    "mc.area-perimeter.counts-two-notch-walls-as-one-depth"
+   ],
+   "standards": [
+    "3.MD.D.8",
+    "MA.3.GR.2.4"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "enough-information",
+   "stage": 3,
+   "order": 14,
+   "title": "Decide whether a missing length can be found",
+   "new_element": "A missing length can only be deduced when the given information pins it down",
+   "cases": "Solvable diagrams mixed with polygons that have no total perimeter, no equal-side marks and no matching widths or heights; a U-shape whose notch depth is not given, so the notch walls cannot be found from the outer heights; drawings marked not to scale",
+   "prior": [
+    {
+     "skill": "Missing side from perimeter",
+     "topic": "subgoal:missing-side-from-perimeter",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Opposite-span deduction",
+     "topic": "subgoal:opposite-span-deduction",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.diagram-appearance-as-given",
+    "mc.reasoning-language.one-determinable-answer"
+   ],
+   "standards": [
+    "3.MD.D.8",
+    "3.7B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "joined-shapes-shared-side",
+   "stage": 3,
+   "order": 15,
+   "title": "Extension: perimeter of shapes joined along a shared side",
+   "new_element": "When two shapes are joined, the shared side drops out of both boundaries (the joined perimeter is the two perimeters minus twice the shared side)",
+   "cases": "Grade 3-4 extension. Two squares joined to make a domino; a shared side equal to a full side of one rectangle; contexts such as pushing two tables together or joining two pens",
+   "prior": [
+    {
+     "skill": "Inside lines excluded",
+     "topic": "subgoal:exclude-inside-lines",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Perimeter of labeled composite figures",
+     "topic": "subgoal:composite-with-distractors",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.adds-full-perimeters-of-joined-parts",
+    "mc.area-perimeter.removes-shared-part-only-once"
+   ],
+   "standards": [
+    "3.MD.D.8",
+    "MA.3.GR.2.4"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "real-world-boundary",
+   "stage": 3,
+   "order": 16,
+   "title": "Solve and justify real-world boundary problems",
+   "new_element": "Turning a real boundary context into the perimeter model and justifying which segments count",
+   "cases": "Fencing a dog run, edging an L-shaped garden, baseboard in an L-shaped room, a border around a bulletin board, two tables pushed together (traced directly, no shortcut rule); an inside divider drawn; one or two missing lengths in L-shaped settings, each uniquely determined; a single unit; no prices or conversions",
+   "prior": [
+    {
+     "skill": "Two unknowns, full perimeter",
+     "topic": "subgoal:two-unknowns-full-perimeter",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Inside lines excluded",
+     "topic": "subgoal:exclude-inside-lines",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.includes-inside-segments-in-perimeter",
+    "mc.area-perimeter.confuses-area-with-perimeter"
+   ],
+   "standards": [
+    "3.MD.D.8",
+    "3.7B",
+    "MA.3.GR.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "corner-cut-same-perimeter",
+   "stage": 3,
+   "order": 17,
+   "title": "Extension: cutting a rectangular corner keeps the perimeter",
+   "new_element": "When a rectangular piece is cut from a corner along horizontal and vertical lines, the new inner sides replace exactly the horizontal and vertical lengths removed, so the perimeter stays the same",
+   "cases": "Grade 3-4 extension. Rectangles with one axis-aligned rectangular piece removed from a corner (L-shapes), then staircases made by repeated corner cuts; compare with the original rectangle's perimeter; diagonal corner cuts excluded (they shorten the boundary and their length cannot be found at this grade)",
+   "prior": [
+    {
+     "skill": "Two unknowns, full perimeter",
+     "topic": "subgoal:two-unknowns-full-perimeter",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Match spans by completing the rectangle",
+     "topic": "subgoal:match-spans-complete-rectangle",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.cutting-out-shrinks-perimeter"
+   ],
+   "standards": [
+    "3.MD.D.8"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "side-notch-adds-perimeter",
+   "stage": 3,
+   "order": 18,
+   "title": "Extension: a rectangular notch in a side adds twice its depth",
+   "new_element": "A rectangular notch cut into the middle of a side keeps the removed width (notch bottom) but adds two notch walls, so the perimeter grows by twice the notch depth",
+   "cases": "Grade 3-4 extension. Rectangles with one axis-aligned rectangular notch cut into the middle of a side (U-shapes), notch depth 1-3 units; then mixed with corner cuts for comparison",
+   "prior": [
+    {
+     "skill": "Corner cut keeps the perimeter",
+     "topic": "subgoal:corner-cut-same-perimeter",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Notch sides are boundary",
+     "topic": "subgoal:concave-notch-edges",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.cutting-out-shrinks-perimeter",
+    "mc.area-perimeter.skips-notch-sides-in-perimeter"
+   ],
+   "standards": [
+    "3.MD.D.8"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "three-digit-perimeters",
+   "stage": 3,
+   "order": 19,
+   "title": "Extension: perimeters with three-digit totals",
+   "new_element": "The same boundary sum and missing-side methods applied when side lengths and totals go beyond 100 (totals within 1,000)",
+   "cases": "Extension unlocked after mental addition within 1,000 (non-blocking). Labeled polygons and L-shapes with two- and three-digit sides (e.g. a park path, a schoolyard fence) and totals 100-1,000; one missing side from a given perimeter; one unit per problem; no calculator",
+   "prior": [
+    {
+     "skill": "Add every side exactly once",
+     "topic": "subgoal:sum-all-sides",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Missing side from perimeter",
+     "topic": "subgoal:missing-side-from-perimeter",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Add and subtract within 1,000",
+     "topic": "primary.numbers.mental-addition-to-1000",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.misaligns-addend-place-values",
+    "mc.area-perimeter.loses-track-around-the-boundary"
+   ],
+   "standards": [
+    "3.MD.D.8",
+    "3.NBT.A.2"
+   ],
+   "scope": "extension"
+  }
+ ]
+}

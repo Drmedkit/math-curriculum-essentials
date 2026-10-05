@@ -1,0 +1,542 @@
+{
+ "id": "secondary.real-number-system-classification-and-closure",
+ "title": "Real number system: classification and closure",
+ "strand": "Algebra & Modeling",
+ "grade": "HS",
+ "grade_note": "HS Algebra 1, opening unit (part 2 of the former 'Real number properties and classification'; Appendix A traditional pathway places HSN-RN.B.3 in Algebra I; secondary integrated-pathway tag Mathematics II, to verify). Stages 1-2 are tagged Grade 6-8 review: 8.NS.A.1 (partial; the conversion of a repeating decimal to a fraction is completed in secondary-t5-26, Grade 8), 7.NS.A.2.b/d. Stage 3 covers HSN-RN.B.3 in full: counterexamples to false closure claims plus the affirmative explanations (rational + rational and rational x rational are rational; rational + irrational and nonzero rational x irrational are irrational).",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Explain, using definitions and a nested diagram, how counting numbers, whole numbers, integers, rational numbers and irrational numbers fit together within the real numbers, applying the Grade 8 p/q and decimal criteria and distinguishing an exact number from a finite display or approximation; and explain what it means for a set to be closed under an operation, supporting a closure judgment with the right kind of evidence (counterexample, exhaustive table, or general reason) for at least 5 of 6 set-operation pairs."
+  },
+  {
+   "stage": 2,
+   "text": "Classify specified numbers into every set they belong to, simplifying first: integers, fractions, terminating and repeating decimals, square roots of whole numbers (perfect squares 0-144 and non-perfect squares), and expressions whose needed rationality facts are supplied (for example 12/4, -sqrt(49), 0.27 with a repeat bar, sqrt(8)), answering 'cannot tell' when a representation such as a truncated calculator display does not determine the classification; at least 90% correct on mixed lists."
+  },
+  {
+   "stage": 3,
+   "text": "Given a closure claim about a set of real numbers, either refute it with an admissible counterexample computed exactly (including irrational inputs such as sqrt(2) x sqrt(2) = 2 and the zero case 0 x sqrt(2)) or explain why it is true: write a general argument that the sum and product of two rational numbers are rational, and an indirect argument that rational + irrational and nonzero rational x irrational are irrational (HSN-RN.B.3), including at least one unfamiliar claim per assessment."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "8.NS.A.1",
+   "7.NS.A.2.b",
+   "7.NS.A.2.d",
+   "HSN-RN.B.3"
+  ],
+  "teks": [
+   "6.2A",
+   "7.2",
+   "8.2A"
+  ],
+  "best": [
+   "MA.8.NSO.1.1",
+   "MA.7.NSO.1.2"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t5-26-the-number-system-rational-and-irrational-numbers",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "nested-subsets",
+   "kind": "required",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-17-operations-with-rational-numbers",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "closure",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-01-real-number-properties-and-classification",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "closure-counterexample",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t5-28-square-roots-and-cube-roots",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "classify-radicals",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "us-set-names",
+   "stage": 1,
+   "order": 1,
+   "title": "Name the US number sets and their membership rules",
+   "new_element": "US set names with their membership rule",
+   "cases": "Counting (natural) numbers {1,2,3,...}; whole numbers {0,1,2,...}; integers; rational numbers. 0 is whole but not counting; negative integers; fractions and terminating decimals. State the counting-number convention explicitly.",
+   "prior": [
+    {
+     "skill": "Integers and opposites on the number line",
+     "topic": "secondary-t5-07-negative-numbers-and-the-number-line",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.zero-excluded-from-whole-numbers",
+    "mc.exponents-roots.whole-numbers-include-negatives"
+   ],
+   "standards": [
+    "8.NS.A.1",
+    "6.2A",
+    "7.2",
+    "8.2A",
+    "MA.8.NSO.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "nested-subsets",
+   "stage": 1,
+   "order": 2,
+   "title": "Explain nested membership: counting within whole within integers within rationals",
+   "new_element": "subset (nested sets) relation",
+   "cases": "Integers written as fractions (-3 = -3/1, 6/2); 0 = 0/1; nested-oval diagram vs list; a number belongs to every set that contains its smallest set",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: set names",
+     "topic": "subgoal:us-set-names",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Rational number as p/q with q != 0 (classification half of t5-26 stage 2, retrieved via entry check)",
+     "topic": "secondary-t5-26-the-number-system-rational-and-irrational-numbers",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.number-sets-not-nested"
+   ],
+   "standards": [
+    "8.NS.A.1",
+    "7.NS.A.2.b",
+    "7.2",
+    "8.2A",
+    "MA.8.NSO.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "exact-vs-display",
+   "stage": 1,
+   "order": 3,
+   "title": "Distinguish an exact number from its finite decimal display or approximation when classifying",
+   "new_element": "an exact number vs a finite display or approximation of it",
+   "cases": "Opens with a 5-item entry retrieval check of the t5-26 criterion (0.375, 0.1666..., 1/7, sqrt(2), sqrt(16)); students who miss 2 or more are routed back to t5-26 stage 2 rather than retaught here. New work: bar notation vs '...' vs a truncated display (0.27 vs 0.27 with a bar over 27); calculator displays 1.41421356 (for sqrt(2)) and 0.3333333 (for 1/3) shown as images; pi vs its approximations 22/7 and 3.14; 0.101001000100001..., defined by an explicit rule: successive 1s are separated by one, then two, then three, then four zeros, and so on indefinitely, so the gaps grow without bound and no block can repeat from some point on.",
+   "prior": [
+    {
+     "skill": "Classification with the terminating-or-eventually-repeating criterion; non-perfect-square roots and pi as irrational (8.NS.A.1)",
+     "topic": "secondary-t5-26-the-number-system-rational-and-irrational-numbers",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Fraction to decimal; terminating or repeating",
+     "topic": "primary.fractions.fraction-decimal-simple",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Square roots of perfect squares",
+     "topic": "primary.numbers.square-roots-of-perfect-squares",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.full-calculator-display-implies-irrationality",
+    "mc.estimation.rounded-value-treated-as-exact",
+    "mc.exponents-roots.repeating-decimal-called-irrational",
+    "mc.exponents-roots.pattern-or-prefix-taken-as-repeating"
+   ],
+   "standards": [
+    "8.NS.A.1",
+    "7.NS.A.2.d",
+    "MA.8.NSO.1.1",
+    "MA.7.NSO.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "real-partition",
+   "stage": 1,
+   "order": 4,
+   "title": "Explain the reals as the disjoint union of rationals and irrationals",
+   "new_element": "disjoint partition of the reals",
+   "cases": "Full real-number diagram with irrationals as a separate region beside the nested rational sets; no number is in both regions",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: nesting",
+     "topic": "subgoal:nested-subsets",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Earlier sub-goal: exact number vs display",
+     "topic": "subgoal:exact-vs-display",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Irrational numbers as the numbers that are not rational (8.NS.A.1)",
+     "topic": "secondary-t5-26-the-number-system-rational-and-irrational-numbers",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.excludes-irrationals-from-reals",
+    "mc.exponents-roots.irrationals-misplaced-in-set-diagram"
+   ],
+   "standards": [
+    "8.NS.A.1",
+    "8.2A",
+    "MA.8.NSO.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "closure",
+   "stage": 1,
+   "order": 5,
+   "title": "Explain closure: a set is closed under an operation if every allowed pair gives a member of the set",
+   "new_element": "closure of a set under an operation",
+   "cases": "Finite sets first: {0, 1} under x (closed, shown by checking all four products in a table) and {0, 1} under + (not closed: 1 + 1 = 2). Whole numbers under + (closed, with a general reason) and under - (not closed); integers under x (closed) and / (not closed); rationals under + and x stated here as supplied closure facts, explained later in this topic (rational-closure-proof); division by zero excluded",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: nesting",
+     "topic": "subgoal:nested-subsets",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Signed rational arithmetic",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.properties.closure-means-result-exists",
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "7.NS.A.2.b",
+    "HSN-RN.B.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "classify-rational-forms",
+   "stage": 2,
+   "order": 6,
+   "title": "Classify rational numbers given in disguised forms into every set they belong to",
+   "new_element": "simplify-then-classify by value",
+   "cases": "Integers -20 to 20; 0; fractions equal to integers (12/4, -8/4, 0/5); terminating and repeating decimals (bar notation); mixed lists of 8-10 numbers; 'all sets' vs 'smallest set' asked deliberately",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: real partition",
+     "topic": "subgoal:real-partition",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Simplify fractions",
+     "topic": "primary.fractions.simplify-fractions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize equivalent fractions",
+     "topic": "primary.fractions.equivalent-fractions",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.fractions-concept.fractions-equal-to-whole-numbers",
+    "mc.exponents-roots.number-sets-not-nested"
+   ],
+   "standards": [
+    "8.NS.A.1",
+    "7.NS.A.2.d",
+    "6.2A",
+    "8.2A",
+    "MA.7.NSO.1.2",
+    "MA.8.NSO.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "classify-radicals",
+   "stage": 2,
+   "order": 7,
+   "title": "Classify square-root expressions with whole-number radicands by their exact value",
+   "new_element": "classification of radical representations",
+   "cases": "Perfect-square radicands 0 to 144: sqrt(81), -sqrt(49), sqrt(0); non-perfect-square whole-number radicands: sqrt(8), -sqrt(2), sqrt(50) vs sqrt(49); radicals mixed with integers and fractions in one list; pi/2 and 2 + sqrt(3) only with the needed irrationality fact supplied (the fact is explained later in rational-irrational-proof); 'cannot tell' when only a truncated display is given. Roots of fractions and decimals (sqrt(25/9), sqrt(0.09)) and radical products are out of scope (secondary-t5-28 territory; t5-28 is a non-blocking recommendation).",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: classify rational forms",
+     "topic": "subgoal:classify-rational-forms",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal: exact number vs display",
+     "topic": "subgoal:exact-vs-display",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Evaluate square roots of perfect squares",
+     "topic": "primary.numbers.square-roots-of-perfect-squares",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "The square root of a whole number that is not a perfect square is irrational (8.NS.A.1, simple irrationals)",
+     "topic": "secondary-t5-26-the-number-system-rational-and-irrational-numbers",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.outside-minus-disqualifies-radical",
+    "mc.exponents-roots.radical-sign-means-irrational",
+    "mc.exponents-roots.principal-root-as-plus-minus"
+   ],
+   "standards": [
+    "8.NS.A.1",
+    "8.2A",
+    "MA.8.NSO.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "closure-counterexample",
+   "stage": 3,
+   "order": 8,
+   "title": "Construct a counterexample to a false closure claim about rational-number subsets",
+   "new_element": "constructing a closure counterexample",
+   "cases": "Whole numbers under subtraction; integers under division by nonzero integers; operands with magnitude at most 10; state inputs, show their membership, compute, show non-membership",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: closure",
+     "topic": "subgoal:closure",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Earlier sub-goal: classify rational forms",
+     "topic": "subgoal:classify-rational-forms",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Counterexample logic: one counterexample disproves; partial checking of an infinite set cannot prove",
+     "topic": "secondary-t6-01-real-number-properties-and-classification",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Exact signed arithmetic",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.counterexample-violates-premise"
+   ],
+   "standards": [
+    "7.NS.A.2.b",
+    "HSN-RN.B.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "admissibility-check",
+   "stage": 3,
+   "order": 9,
+   "title": "Check a proposed counterexample against the claim's domain restrictions",
+   "new_element": "admissibility check against a claim's domain",
+   "cases": "Division claims with and without an explicit nonzero-divisor restriction; undefined output vs a defined output outside the set; 0 x sqrt(2) against 'nonzero rational x irrational'",
+   "prior": [
+    {
+     "skill": "Multiplicative inverse with the zero exclusion (0 has no reciprocal; division by 0 undefined)",
+     "topic": "secondary-t6-01-real-number-properties-and-classification",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Earlier sub-goal: closure counterexample",
+     "topic": "subgoal:closure-counterexample",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.counterexample-violates-premise",
+    "mc.mul-div.division-by-zero-produces-number"
+   ],
+   "standards": [
+    "7.NS.A.2.b",
+    "HSN-RN.B.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "irrational-closure-counterexample",
+   "stage": 3,
+   "order": 10,
+   "title": "Disprove closure claims about irrational numbers with exact results",
+   "new_element": "closure counterexamples with irrational inputs",
+   "cases": "'Irrationals are closed under +': sqrt(2) + (-sqrt(2)) = 0; 'under x': sqrt(2) x sqrt(2) = 2, derived explicitly from the definition (sqrt(2) is the positive number whose square is 2); 'rational x irrational is always irrational': 0 x sqrt(2) = 0 (hence 'nonzero' in N-RN.B.3); only square roots of whole numbers; no rounded calculator evidence; no radical product rules such as sqrt(a) x sqrt(b) = sqrt(ab)",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: classify radicals",
+     "topic": "subgoal:classify-radicals",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal: closure counterexample",
+     "topic": "subgoal:closure-counterexample",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Additive inverse: a + (-a) = 0",
+     "topic": "secondary-t6-01-real-number-properties-and-classification",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Square root as the nonnegative number whose square is the radicand (inverse of squaring)",
+     "topic": "primary.numbers.square-roots-of-perfect-squares",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "sqrt(2) is irrational (8.NS.A.1)",
+     "topic": "secondary-t5-26-the-number-system-rational-and-irrational-numbers",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "HSN-RN.B.3",
+    "8.NS.A.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "rational-closure-proof",
+   "stage": 3,
+   "order": 11,
+   "title": "Explain why the sum and the product of two rational numbers are always rational",
+   "new_element": "general argument for closure of the rationals under + and x (a/b + c/d = (ad + bc)/(bd), (a/b)(c/d) = (ac)/(bd), with integer closure and bd != 0)",
+   "cases": "Numeric generalization first (2/3 + 5/7 = 29/21, -3/4 x 2/5 = -6/20), tracking that the new numerator and denominator are integers and the denominator is not 0; then the letter form with integers a, b, c, d and b, d != 0; integers as n/1; why bd != 0 (product of nonzero integers is nonzero); critique of a 'proof' by three examples; critique of 'it is a fraction, so it is rational' applied to sqrt(2)/1. Also derived: closure under subtraction (r - s = r + (-s)) and under division by a nonzero rational (reciprocal of a/b is b/a).",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: closure (integers closed under + and x; supplied rational closure facts)",
+     "topic": "subgoal:closure",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Rational number as p/q with integers p, q and q != 0",
+     "topic": "secondary-t5-26-the-number-system-rational-and-irrational-numbers",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Add and multiply signed fractions",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Counterexample logic (examples do not prove a claim about an infinite set) and reading variable expressions",
+     "topic": "secondary-t6-01-real-number-properties-and-classification",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.fractions-concept.rational-membership-by-fraction-display",
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "HSN-RN.B.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "rational-irrational-proof",
+   "stage": 3,
+   "order": 12,
+   "title": "Explain why rational + irrational is irrational and nonzero rational x irrational is irrational",
+   "new_element": "indirect argument (proof by contradiction) using closure of the rationals under subtraction and nonzero division",
+   "cases": "Specific first: suppose 3 + sqrt(2) = q with q rational; then sqrt(2) = q - 3 is rational, a contradiction. General: r rational, x irrational, r + x = q would give x = q - r rational. Product: r != 0 and r x = q would give x = q / r rational; why the argument breaks when r = 0 (connects to 0 x sqrt(2) = 0). Applied to explain the facts that were supplied earlier: 2 + sqrt(3), 5 - sqrt(2), 3 sqrt(2) and pi/2 are irrational. Logic of an indirect argument taught inline (P23).",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: rational closure proof (rationals closed under +, -, x and nonzero division)",
+     "topic": "subgoal:rational-closure-proof",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal: admissibility check (the zero case)",
+     "topic": "subgoal:admissibility-check",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Additive and multiplicative inverses used to undo r + x and r x",
+     "topic": "secondary-t6-01-real-number-properties-and-classification",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "sqrt(2) and other non-perfect-square roots are irrational (8.NS.A.1)",
+     "topic": "secondary-t5-26-the-number-system-rational-and-irrational-numbers",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.rational-plus-irrational-can-be-rational",
+    "mc.linear-equations.omits-nonzero-divisor-condition",
+    "mc.reasoning-language.indirect-assumption-as-claim"
+   ],
+   "standards": [
+    "HSN-RN.B.3"
+   ],
+   "scope": "core"
+  }
+ ]
+}

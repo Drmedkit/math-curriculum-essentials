@@ -1,0 +1,796 @@
+{
+ "id": "us.functions.polar-equations-and-their-graphs",
+ "title": "Polar equations and their graphs",
+ "strand": "Functions & Trigonometry",
+ "grade": "HS",
+ "grade_note": "Precalculus (grades 11-12). Follows 'Polar coordinates and complex numbers in trigonometric form' (301). State-driven content: Florida B.E.S.T. MA.912.T.4.2-4.4 and Texas TEKS P.3E; AP Precalculus 3.13-3.14 (the 3.15 rate-of-change content is an optional extension sub-goal). CCSSM has no polar-equation standard; the CCSSM codes listed are supporting only.",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Explain that a polar equation r = f(θ) is the set of all points with at least one polar representation (r, θ) that satisfies it, and test given points for membership, including the pole and points given with negative r. Convert equations both ways with x = r cos θ, y = r sin θ and r² = x² + y² (lines, circles, simple conics), and state any point, such as the pole, that a step adds or loses."
+  },
+  {
+   "stage": 2,
+   "text": "Graph r = f(θ) by hand from a θ–r table over an adequate θ-interval: plot negative r on the opposite ray, find pole crossings from the zeros of f, use symmetry tests to shorten the work, and read a θ–r rectangular graph to plan the sketch. Check the result with polar-mode technology, setting θmin, θmax, θ-step and a square window, and explain any mismatch."
+  },
+  {
+   "stage": 3,
+   "text": "Identify and graph circles, cardioids and limaçons, rose curves and lemniscates from their equations without a table. For each, predict the shape, symmetry, maximum distance from the pole, and petal or loop count, then verify with technology. Write a polar equation for a described or pictured curve, including contexts such as microphone pickup patterns, and justify each prediction from the equation."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSA-REI.D.10",
+   "HSA-REI.A.1",
+   "HSF-TF.C.8",
+   "HSF-TF.A.4",
+   "HSG-GPE.A.1",
+   "HSF-IF.C.7.e",
+   "HSF-IF.B.6"
+  ],
+  "teks": [
+   "P.3E"
+  ],
+  "best": [
+   "MA.912.T.4.2",
+   "MA.912.T.4.3",
+   "MA.912.T.4.4"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t8-07-polar-coordinates-and-complex-numbers-in-trig-form",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "polar-equation-meaning",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t8-07-polar-coordinates-and-complex-numbers-in-trig-form",
+   "from_stage": 3,
+   "to_stage": 1,
+   "to_subgoal": "polar-equation-meaning",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t8-04-trigonometric-identities",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "rect-to-polar-equation",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-28-equations-of-circles",
+   "from_stage": 3,
+   "to_stage": 1,
+   "to_subgoal": "polar-to-rect-equation",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-02-graphing-trigonometric-functions",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "theta-r-graph-reading",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-02-graphing-trigonometric-functions",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "technology-polar-mode",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-04-trigonometric-identities",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "symmetry-tests",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "us.functions.sum-difference-double-angle-and-half-angle-identities",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "lemniscate-family",
+   "kind": "recommended",
+   "role": "component",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t8-05-solving-trigonometric-equations",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "theta-r-graph-reading",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "polar-equation-meaning",
+   "stage": 1,
+   "order": 1,
+   "title": "Read a polar equation as every point with at least one representation that satisfies it",
+   "new_element": "Membership test for a polar graph: a point is on r = f(θ) if at least one of its polar representations satisfies the equation. The pole is on the graph if f(θ) = 0 for some θ.",
+   "cases": "[no calculator] r = 3 (circle) and θ = π/4 (the whole line through the pole, because negative r reaches the opposite ray, not a half-line ray); points tested on r = 1 + cos θ and r = 2 sin θ where the given representation fails but an equivalent one, (-r, θ + π) or (r, θ + 2πk), satisfies; pole membership decided from zeros of f; points that are not on the curve under any representation",
+   "prior": [
+    {
+     "skill": "Plot a polar point (r, θ), including negative r on the opposite ray",
+     "topic": "secondary-t8-07-polar-coordinates-and-complex-numbers-in-trig-form",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "(r, θ), (r, θ + 2πk) and (-r, θ + π) name the same point",
+     "topic": "secondary-t8-07-polar-coordinates-and-complex-numbers-in-trig-form",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "The graph of an equation is exactly the set of its solutions",
+     "topic": "secondary-t6-28-equations-of-circles",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Exact sine and cosine values at special angles",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.polar-point-one-representation",
+    "mc.advanced-algebra.theta-constant-as-ray"
+   ],
+   "standards": [
+    "MA.912.T.4.2",
+    "MA.912.T.4.3",
+    "P.3E",
+    "HSA-REI.D.10"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "rect-to-polar-equation",
+   "stage": 1,
+   "order": 2,
+   "title": "Rewrite a rectangular equation in polar form by substituting x = r cos θ and y = r sin θ",
+   "new_element": "Converting a whole equation: substitute x = r cos θ, y = r sin θ (and r² for x² + y²), then simplify and solve for r where possible",
+   "cases": "[no calculator] vertical and horizontal lines: x = 3 gives r = 3 sec θ, y = -2 gives r = -2 csc θ; lines through the origin: y = -x gives θ = 3π/4 (θ = -π/4 also accepted); a general line: 2x - 3y = 6 gives r = 6/(2 cos θ - 3 sin θ); origin circles: x² + y² = 25 gives r = 5 (r = -5 names the same set); xy = 4 gives r² = 4/(sin θ cos θ); answers left unsolved for r are accepted when solving is impossible",
+   "prior": [
+    {
+     "skill": "subgoal polar-equation-meaning",
+     "topic": "subgoal:polar-equation-meaning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Point conversion formulas x = r cos θ, y = r sin θ, r² = x² + y²",
+     "topic": "secondary-t8-07-polar-coordinates-and-complex-numbers-in-trig-form",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Pythagorean identity sin²θ + cos²θ = 1 and its rearranged forms",
+     "topic": "secondary-t8-04-trigonometric-identities",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Rewrite 1/cos θ as sec θ and 1/sin θ as csc θ",
+     "topic": "secondary-t8-04-trigonometric-identities",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Factor out a common factor and solve for a named variable",
+     "topic": "secondary-t5-18-expressions-expand-and-factor",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.drops-r-in-substitution",
+    "mc.advanced-algebra.polar-read-as-rectangular",
+    "mc.trig-functions.misses-pythagorean-simplification"
+   ],
+   "standards": [
+    "MA.912.T.4.2",
+    "HSF-TF.C.8"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "polar-to-rect-equation",
+   "stage": 1,
+   "order": 3,
+   "title": "Rewrite a polar equation in rectangular form and name the graph",
+   "new_element": "Creating r cos θ, r sin θ or r² in a polar equation (multiply by r, square, or use tan θ = y/x) so that it can be replaced by x, y or x² + y²",
+   "cases": "[no calculator] r = 3 sec θ gives x = 3; θ = π/3 gives y = √3 x; r = 6 sin θ gives x² + (y - 3)² = 9; r = -4 cos θ gives (x + 2)² + y² = 4; r = 4 cos θ + 2 sin θ gives (x - 2)² + (y - 1)² = 5; simple conic r = 2/(1 - cos θ) gives y² = 4x + 4 (a parabola; naming it is optional); general and standard circle forms both accepted (P26)",
+   "prior": [
+    {
+     "skill": "subgoal rect-to-polar-equation",
+     "topic": "subgoal:rect-to-polar-equation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Complete the square in x and y, then read the center and radius of a circle",
+     "topic": "secondary-t6-28-equations-of-circles",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Rewrite sec θ and csc θ as reciprocals of cos θ and sin θ",
+     "topic": "secondary-t8-04-trigonometric-identities",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.polar-conversion-multiplies-one-side",
+    "mc.advanced-algebra.trig-polar-coefficient-as-fixed-radius",
+    "mc.circles.general-form-center-minus-d-e"
+   ],
+   "standards": [
+    "MA.912.T.4.2",
+    "HSG-GPE.A.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "point-set-check",
+   "stage": 1,
+   "order": 4,
+   "title": "Check whether a conversion step added or lost points, especially the pole",
+   "new_element": "Comparing the point sets before and after a step: dividing by r can lose the pole, and multiplying by r can add it; keep the pole only if the remaining factor reaches r = 0",
+   "cases": "[no calculator] r² = 4r cos θ divided by r loses nothing, because 4 cos(π/2) = 0; x² + y² = 6y gives r = 6 sin θ, which keeps the pole (θ = 0); multiplying r = 2 + cos θ by r adds the pole, because 2 + cos θ ≥ 1 is never 0, so the rectangular equation needs 'excluding the origin'; dividing r² = r(2 + cos θ) by r loses the pole, so the answer is 'r = 2 + cos θ, together with the pole'; squaring steps: one case where nothing is added (r = 2/(1 - cos θ))",
+   "prior": [
+    {
+     "skill": "subgoal polar-to-rect-equation",
+     "topic": "subgoal:polar-to-rect-equation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal polar-equation-meaning (the pole is on the graph if f(θ) = 0 for some θ)",
+     "topic": "subgoal:polar-equation-meaning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Factor rather than divide by an expression that can be zero, and track how a step changes the domain",
+     "topic": "secondary-t8-04-trigonometric-identities",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.division-by-r-always-removes-pole",
+    "mc.advanced-algebra.multiply-or-divide-by-r-effect",
+    "mc.linear-equations.omits-nonzero-divisor-condition"
+   ],
+   "standards": [
+    "MA.912.T.4.2",
+    "HSA-REI.A.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "theta-r-table",
+   "stage": 2,
+   "order": 5,
+   "title": "Graph r = f(θ) from a θ–r table, connecting points in θ order",
+   "new_element": "Plotting a polar graph point by point: tabulate r at evenly spaced θ, plot in θ order, and connect with a smooth curve",
+   "cases": "[no calculator] exact values at multiples of π/6 and π/4 with r ≥ 0 throughout: r = 2 + sin θ, r = 3 cos θ on [0, π/2], r = 4 - 2 cos θ; [calculator] r = θ/2 on [0, 2π] (spiral; the interval is part of the definition) and r = 3 - sin θ at π/12 steps; polar grid supplied first, then a blank grid",
+   "prior": [
+    {
+     "skill": "Exact sine and cosine values in every quadrant via reference angles",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Plot a polar point (r, θ) with r > 0",
+     "topic": "secondary-t8-07-polar-coordinates-and-complex-numbers-in-trig-form",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Radian-mode calculator approximation of trig values",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal polar-equation-meaning",
+     "topic": "subgoal:polar-equation-meaning",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.polar-points-joined-wrongly",
+    "mc.functions-concept.straight-segments-for-curve",
+    "mc.advanced-algebra.theta-r-display-as-polar-curve"
+   ],
+   "standards": [
+    "MA.912.T.4.3",
+    "P.3E"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "signed-r-plotting",
+   "stage": 2,
+   "order": 6,
+   "title": "Handle negative values of f(θ) while tracing a polar graph",
+   "new_element": "A stretch of θ where f(θ) < 0 is drawn on the opposite rays, often in the opposite quadrant, which can create an inner loop or retrace part of the curve",
+   "cases": "[no calculator] r = 3 cos θ on (π/2, π), which completes the circle in quadrant IV; r = 1 + 2 cos θ on (2π/3, 4π/3), which forms the inner loop; r = 2 sin 2θ on (π/2, π), which draws a petal in quadrant IV; [calculator] r = 1 - 3 sin θ at π/12 steps",
+   "prior": [
+    {
+     "skill": "subgoal theta-r-table",
+     "topic": "subgoal:theta-r-table",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Interpret negative r as the opposite ray: (-r, θ) = (r, θ + π)",
+     "topic": "secondary-t8-07-polar-coordinates-and-complex-numbers-in-trig-form",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.negative-r-on-ray-theta",
+    "mc.advanced-algebra.negative-polar-radius-discarded-or-unsigned"
+   ],
+   "standards": [
+    "MA.912.T.4.3",
+    "P.3E"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "theta-r-graph-reading",
+   "stage": 2,
+   "order": 7,
+   "title": "Use the θ–r rectangular graph of f to plan the polar sketch, including pole crossings",
+   "new_element": "The auxiliary graph of r = f(θ) on rectangular θ–r axes: its sign intervals give the side of the pole, its zeros give pole crossings (the curve reaches the pole along the ray θ = θ₀), and its extreme |r| gives the farthest points",
+   "cases": "[no calculator] r = 1 + 2 cos θ, r = 3 cos 2θ, r = 2 - 2 sin θ, with zeros at special angles; restricted portions chosen by θ-endpoints (AP 3.14.A.2); [calculator] zeros at non-special angles, e.g. r = 1 + 3 cos θ, found with the inverse cosine",
+   "prior": [
+    {
+     "skill": "Graph y = a cos(bx) + k and y = a sin(bx) + k on a radian axis",
+     "topic": "secondary-t8-02-graphing-trigonometric-functions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Find where sin θ or cos θ equals a special value on [0, 2π)",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal signed-r-plotting",
+     "topic": "subgoal:signed-r-plotting",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.negative-radius-inside-pole",
+    "mc.advanced-algebra.polar-read-as-rectangular",
+    "mc.advanced-algebra.theta-r-display-as-polar-curve"
+   ],
+   "standards": [
+    "MA.912.T.4.3",
+    "P.3E",
+    "HSF-IF.C.7.e"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "tracing-interval",
+   "stage": 2,
+   "order": 8,
+   "title": "Choose a θ-interval that traces the whole curve exactly once",
+   "new_element": "The tracing interval: use the period of f and the equivalence (-r, θ + π) = (r, θ) to find the shortest interval starting at 0 that draws the complete curve",
+   "cases": "[no calculator] r = a cos θ and odd-n cases such as r = 4 cos 3θ: [0, π), because f(θ + π) = -f(θ) retraces the curve; r = 4 cos 2θ and r = 2 + cos θ: [0, 2π); [calculator] r = 2 cos(θ/2): [0, 4π); r = θ: no repetition, so the stated interval defines the graph; retracing shown as overdrawn arcs",
+   "prior": [
+    {
+     "skill": "Period 2π/|b| of sin(bθ) and cos(bθ)",
+     "topic": "secondary-t8-02-graphing-trigonometric-functions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Coterminal and negative-radius representations name the same point",
+     "topic": "secondary-t8-07-polar-coordinates-and-complex-numbers-in-trig-form",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal theta-r-graph-reading",
+     "topic": "subgoal:theta-r-graph-reading",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.default-theta-interval",
+    "mc.advanced-algebra.counts-retraced-polar-parts-again",
+    "mc.advanced-algebra.radial-period-as-single-tracing-interval"
+   ],
+   "standards": [
+    "MA.912.T.4.3",
+    "P.3E",
+    "HSF-TF.A.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "symmetry-tests",
+   "stage": 2,
+   "order": 9,
+   "title": "Test a polar equation for symmetry and use it to shorten the table",
+   "new_element": "Polar symmetry substitutions: θ → -θ (polar axis), θ → π - θ (the line θ = π/2) and r → -r or θ → θ + π (pole). A test that passes proves symmetry; a test that fails proves nothing.",
+   "cases": "[no calculator] cosine-only equations (r = 2 + 3 cos θ): polar axis; sine-only equations (r = 4 sin θ): the line θ = π/2; r² = 9 cos 2θ: all three; r = 3 sin 2θ fails θ → -θ but is symmetric about the polar axis by the alternative test (r, θ) → (-r, π - θ); use symmetry to graph from half a table",
+   "prior": [
+    {
+     "skill": "Even-odd (negative-angle) identities",
+     "topic": "secondary-t8-04-trigonometric-identities",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "sin(π - θ) = sin θ and cos(π - θ) = -cos θ from unit-circle symmetry",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal signed-r-plotting",
+     "topic": "subgoal:signed-r-plotting",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.polar-read-as-rectangular",
+    "mc.advanced-algebra.no-symmetry-from-one-failed-test",
+    "mc.advanced-algebra.polar-reflection-axes-swapped"
+   ],
+   "standards": [
+    "MA.912.T.4.3",
+    "MA.912.T.4.4",
+    "HSF-TF.A.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "technology-polar-mode",
+   "stage": 2,
+   "order": 10,
+   "title": "Graph polar equations with technology and fix poor window or θ-step settings",
+   "new_element": "Polar-mode settings on a graphing calculator or Desmos: θmin, θmax, θ-step and a square window, and diagnosing displays that are jagged, incomplete, distorted or blank",
+   "cases": "[calculator] a θ-step too large: r = 4 sin 2θ with step π/2 shows only the pole; an interval too short: an even-n rose shows only half its petals on [0, π); a non-square window makes a circle look like an ellipse; hand-made table values compared with the trace; Desmos and TI-84 polar mode both accepted",
+   "prior": [
+    {
+     "skill": "Check a technology graph against analytically predicted features",
+     "topic": "secondary-t8-02-graphing-trigonometric-functions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal tracing-interval",
+     "topic": "subgoal:tracing-interval",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal theta-r-table",
+     "topic": "subgoal:theta-r-table",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.blank-display-means-no-graph",
+    "mc.advanced-algebra.default-theta-interval",
+    "mc.data-displays.graph-window-assumed-complete"
+   ],
+   "standards": [
+    "MA.912.T.4.3",
+    "P.3E"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "circle-family",
+   "stage": 3,
+   "order": 11,
+   "title": "Identify and sketch polar circles r = a, r = a cos θ and r = a sin θ",
+   "new_element": "Reading the circle family from its parameter: r = a is a circle of radius |a| centered at the pole. r = a cos θ and r = a sin θ are circles of diameter |a| through the pole, with centers (a/2, 0) and (0, a/2); the sign of a picks the side.",
+   "cases": "[no calculator] positive and negative a for each form; justification by conversion (r² = ar cos θ gives x² + y² = ax); the pole on the circle at θ = π/2 for the cosine form and at θ = 0 for the sine form; contrast r = 4 with r = 4 cos θ",
+   "prior": [
+    {
+     "skill": "subgoal polar-to-rect-equation",
+     "topic": "subgoal:polar-to-rect-equation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal point-set-check",
+     "topic": "subgoal:point-set-check",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read the center and radius from a circle equation",
+     "topic": "secondary-t6-28-equations-of-circles",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.polar-circle-center-axis-or-sign-wrong",
+    "mc.advanced-algebra.polar-circle-misread",
+    "mc.area-perimeter.misuses-side-in-cross-section-formulas"
+   ],
+   "standards": [
+    "MA.912.T.4.4",
+    "MA.912.T.4.2",
+    "HSG-GPE.A.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "limacon-family",
+   "stage": 3,
+   "order": 12,
+   "title": "Classify and sketch limaçons and cardioids r = a ± b cos θ and r = a ± b sin θ",
+   "new_element": "The ratio a/b (with a, b > 0) sets the limaçon type: inner loop if a/b < 1, cardioid if a/b = 1, dimpled if 1 < a/b < 2, convex if a/b ≥ 2. The trig function and sign set the direction; the maximum r is a + b, and an inner loop reaches |a - b| from the pole.",
+   "cases": "[no calculator] one example of each type in all four orientations (+cos to the right, -cos to the left, +sin up, -sin down); pole crossings of inner-loop limaçons from cos θ = -a/b or sin θ = ±a/b at special values; [calculator] crossings at non-special values",
+   "prior": [
+    {
+     "skill": "subgoal theta-r-graph-reading",
+     "topic": "subgoal:theta-r-graph-reading",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal symmetry-tests",
+     "topic": "subgoal:symmetry-tests",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal signed-r-plotting",
+     "topic": "subgoal:signed-r-plotting",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.limacon-thresholds-on-wrong-expression",
+    "mc.advanced-algebra.limacon-loop-wrong-side",
+    "mc.advanced-algebra.limacon-max-r-is-a"
+   ],
+   "standards": [
+    "MA.912.T.4.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "rose-family",
+   "stage": 3,
+   "order": 13,
+   "title": "Predict and sketch rose curves r = a cos nθ and r = a sin nθ",
+   "new_element": "The petal rule for integer n ≥ 2: n petals if n is odd and 2n if n is even, each of length |a| and equally spaced. Cosine roses have a petal tip on the polar axis (when a > 0); sine roses have their first tip at θ = π/(2n).",
+   "cases": "[no calculator] n = 2, 3, 4, 5 for both forms with positive and negative a; tip angles from where nθ is a multiple of π/2; tracing interval [0, π) for odd n and [0, 2π) for even n; n = 1 identified as a circle, not a rose; [calculator] non-integer n shown only as a contrast and not assessed",
+   "prior": [
+    {
+     "skill": "Period of cos(nθ) and sin(nθ)",
+     "topic": "secondary-t8-02-graphing-trigonometric-functions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal tracing-interval",
+     "topic": "subgoal:tracing-interval",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal theta-r-graph-reading",
+     "topic": "subgoal:theta-r-graph-reading",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.rose-even-n-petals",
+    "mc.advanced-algebra.polar-cos-sin-axis-mixup",
+    "mc.advanced-algebra.rose-petal-length-from-n"
+   ],
+   "standards": [
+    "MA.912.T.4.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "lemniscate-family",
+   "stage": 3,
+   "order": 14,
+   "title": "Graph lemniscates r² = a² cos 2θ and r² = a² sin 2θ",
+   "new_element": "An equation in r²: the curve exists only where the right side is ≥ 0, each such θ gives two opposite points (±r), and the result is a two-loop figure-eight through the pole with maximum r = |a|",
+   "cases": "[no calculator] the cosine form gives loops along the x-axis on [-π/4, π/4] and [3π/4, 5π/4]; the sine form gives loops in quadrants I and III; the excluded θ-intervals; the rectangular form (x² + y²)² = a²(x² - y²), with cos 2θ = cos²θ - sin²θ given on the item unless the double-angle topic is completed; [calculator] graphing r = a√(cos 2θ) over [0, 2π) draws both loops, and adding r = -a√(cos 2θ) only retraces",
+   "prior": [
+    {
+     "skill": "subgoal polar-equation-meaning",
+     "topic": "subgoal:polar-equation-meaning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal symmetry-tests",
+     "topic": "subgoal:symmetry-tests",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal theta-r-graph-reading (sign intervals of cos 2θ and sin 2θ)",
+     "topic": "subgoal:theta-r-graph-reading",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Double-angle identity cos 2θ = cos²θ - sin²θ (supplied on the item if not yet completed)",
+     "topic": "us.functions.sum-difference-double-angle-and-half-angle-identities",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.lemniscate-negative-branch-required",
+    "mc.advanced-algebra.lemniscate-loop-count",
+    "mc.advanced-algebra.negative-r-squared-plotted"
+   ],
+   "standards": [
+    "MA.912.T.4.4",
+    "MA.912.T.4.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "identify-predict-verify",
+   "stage": 3,
+   "order": 15,
+   "title": "Identify an unlabeled polar equation's family, predict its features, and verify with technology",
+   "new_element": "Choosing the family from a mixed set and making a full prediction (shape, symmetry, maximum r, petal or loop count, pole crossings) before graphing, then reconciling it with a technology trace",
+   "cases": "[no calculator] prediction and sketch; [calculator] verification; mixed sets with all four families and the forms r = 4 - 4 sin θ, r = -3 cos 4θ, r = 3 + cos θ, r² = 9 cos 2θ, r = 5, r = 2 sin θ; equations given in rectangular form first (x² + y² = 6y); matching 4 equations to 4 unlabeled graphs; explaining one deliberate mismatch, such as a wrong θ-interval or the wrong sign of a",
+   "prior": [
+    {
+     "skill": "subgoal circle-family",
+     "topic": "subgoal:circle-family",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal limacon-family",
+     "topic": "subgoal:limacon-family",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal rose-family",
+     "topic": "subgoal:rose-family",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal lemniscate-family",
+     "topic": "subgoal:lemniscate-family",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal technology-polar-mode",
+     "topic": "subgoal:technology-polar-mode",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.polar-family-from-trig-symbol",
+    "mc.advanced-algebra.rose-a-and-n-swapped",
+    "mc.data-displays.graph-window-assumed-complete"
+   ],
+   "standards": [
+    "MA.912.T.4.4",
+    "MA.912.T.4.3",
+    "P.3E"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "write-equation-in-context",
+   "stage": 3,
+   "order": 16,
+   "title": "Write a polar equation for a described or pictured curve, including real-world patterns",
+   "new_element": "Reversing the family rules: choosing the family and the parameters a, b and n (and sine or cosine) from given features or a picture, and accepting equivalent equations",
+   "cases": "[no calculator] a cardioid microphone pickup pattern reaching 8 ft toward the stage and 0 behind; a figure-eight (bidirectional) pattern; a 4-petal rose with tips on the axes; a circle through the pole with center (0, -2); a limaçon from a labeled graph; [calculator] an antenna or sprinkler coverage pattern checked against given data points; equivalent answers accepted (r = 3 cos 2θ or r = -3 cos 2θ for tips on the axes) (P26)",
+   "prior": [
+    {
+     "skill": "subgoal identify-predict-verify",
+     "topic": "subgoal:identify-predict-verify",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Locate a target from a distance and a standard-position direction in context",
+     "topic": "secondary-t8-07-polar-coordinates-and-complex-numbers-in-trig-form",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.polar-cos-sin-axis-mixup",
+    "mc.advanced-algebra.limacon-max-r-is-a",
+    "mc.advanced-algebra.rose-even-n-petals"
+   ],
+   "standards": [
+    "MA.912.T.4.4",
+    "MA.912.T.4.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "polar-rate-of-change",
+   "stage": 3,
+   "order": 17,
+   "title": "OPTIONAL extension: describe how the distance from the pole changes, and the average rate of change of r",
+   "new_element": "Rate reasoning for polar functions (AP Precalculus 3.15.A): the distance from the pole increases when r is positive and increasing or negative and decreasing, and decreases otherwise; the average rate of change of r over a θ-interval is Δr/Δθ, in units per radian",
+   "cases": "[no calculator] r = 1 + 2 cos θ and r = 3 sin 2θ on intervals where r changes sign; relative extrema as the points locally closest to or farthest from the pole; estimating r from an average rate of change; [calculator] table-based curves",
+   "prior": [
+    {
+     "skill": "subgoal theta-r-graph-reading",
+     "topic": "subgoal:theta-r-graph-reading",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Average rate of change over an interval",
+     "topic": "secondary-t6-34-function-families-overview",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.decreasing-r-means-closer"
+   ],
+   "standards": [
+    "HSF-IF.B.6"
+   ],
+   "scope": "extension"
+  }
+ ]
+}

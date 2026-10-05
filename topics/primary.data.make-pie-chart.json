@@ -1,0 +1,936 @@
+{
+ "id": "primary.data.make-pie-chart",
+ "title": "Make a circle graph (pie chart) with percents",
+ "strand": "Data & Patterns",
+ "grade": "7",
+ "grade_note": "7",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Explain that the whole circle of a circle graph stands for one named data set, which is 100% and 360°; explain why a sector's share depends only on its central angle (not on the number of sectors, the radius or the orientation); and convert benchmark shares (1/2, 1/4, 1/8, 1/10, 1/3; 50%, 25%, 10%, 5%) between percent and central angle in both directions without a calculator, at least 90% correct."
+  },
+  {
+   "stage": 2,
+   "text": "Given a complete frequency table with 2–6 non-overlapping categories (in assessed hand-construction tables every positive category is at least 5° of the circle), calculate each category's percent to the nearest whole percent and its central angle from the unrounded share (exact value 360f/n, reported to 0.1°), and make an angle list that totals exactly 360° by rounding cumulative boundary angles (last boundary 360°). Then, on a circle with its center marked, draw the sectors with a protractor (each within 2° of its listed angle) and label each sector with its category and percent, with a title and the total n."
+  },
+  {
+   "stage": 3,
+   "text": "Given a circle graph and its source data, check every category against the source, including graphs whose totals are 100% and 360°. Decide whether each discrepancy comes from rounding, a calculation or labeling error (including swapped labels and compensating errors), an omitted part, or overlapping categories; justify the decision; and propose a correction that keeps the source data: a rounding note, a provisional 'unaccounted for' sector or a request to verify the source ('other/no answer' only when the source says so), a relabeled restricted whole, or a different display such as a bar graph."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "6.RP.A.3.c",
+   "7.RP.A.3",
+   "4.MD.C.5.a",
+   "4.MD.C.5.b",
+   "4.MD.C.6",
+   "4.MD.C.7",
+   "5.NBT.A.4",
+   "6.SP.B.5.a",
+   "7.NS.A.2.d",
+   "7.EE.B.3"
+  ],
+  "teks": [
+   "4.7A",
+   "4.7B",
+   "4.7C",
+   "4.7D",
+   "5.2C",
+   "6.4F",
+   "6.4G",
+   "6.5B",
+   "6.5C",
+   "6.12D",
+   "7.4D",
+   "7.6G"
+  ],
+  "best": [
+   "MA.4.GR.1.1",
+   "MA.4.GR.1.2",
+   "MA.5.NSO.1.5",
+   "MA.6.NSO.3.5",
+   "MA.6.AR.3.4",
+   "MA.7.NSO.1.2",
+   "MA.7.DP.1.4",
+   "MA.7.DP.1.5"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.data.read-pie-chart",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "circle-is-whole",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.ratios.what-percentage-is-this",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "percent-from-relative-frequency",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.geometry.measuring-angles",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "draw-adjacent-sectors",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.geometry.measuring-angles",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "sector-share-by-central-angle",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.data.read-table-simple",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "circle-is-whole",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.fractions.fraction-of-quantity",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "percent-degree-double-scale",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.round-decimals",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "round-displayed-percent",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.calculator-reasoned-use",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "round-displayed-percent",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.column-addition",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "relative-frequency",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.mental-subtraction-to-1000",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "close-angle-list",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.decimal-arithmetic",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "audit-against-source",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.data.read-bar-graph",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "reject-overlapping-categories",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "circle-is-whole",
+   "stage": 1,
+   "order": 1,
+   "title": "Identify the whole that one circle represents",
+   "new_element": "The whole circle stands for one explicitly named collection, and that collection is 100% whatever its count",
+   "cases": "No calculator. Named collections of 20, 40, 50 and 100 observations; complete choose-one category tables (US contexts: lunch choice, favorite sport, a dollar budget); telling people surveyed apart from responses received",
+   "prior": [
+    {
+     "skill": "Fraction as a share of an identified whole",
+     "topic": "primary.fractions.fraction-as-part-of-whole",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Percent as a rate per 100",
+     "topic": "primary.ratios.percentage-concept-introduction",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read a circle graph as parts of one whole (read-pie-chart stage 1)",
+     "topic": "primary.data.read-pie-chart",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read category labels and counts in a one-way table",
+     "topic": "primary.data.read-table-simple",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.percent-as-fixed-amount",
+    "mc.data-displays.incomplete-subtotal-as-whole"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "6.SP.B.5.a",
+    "6.5C",
+    "7.6G",
+    "MA.7.DP.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sector-share-by-central-angle",
+   "stage": 1,
+   "order": 2,
+   "title": "See that a sector's share is set by its central angle",
+   "new_element": "A sector's share of the whole is set by its central angle, not by the number of sectors, the radius or the orientation",
+   "cases": "No calculator. Visual partitioning only, with no degree arithmetic: fold or cut paper circles into halves and quarters; equal sectors, then unequal sectors of half and quarter size; the same angle in circles of different radii; rotated sectors; a graph with 3 sectors of unequal size",
+   "prior": [
+    {
+     "skill": "Whole circle = one named collection",
+     "topic": "subgoal:circle-is-whole",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read a circle graph as parts of one whole",
+     "topic": "primary.data.read-pie-chart",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Angle size does not depend on ray length; an angle 'cuts out' part of a circle centered at its vertex",
+     "topic": "primary.geometry.measuring-angles",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.sector-share-changes-with-position-or-radius",
+    "mc.fractions-concept.unequal-parts-counted-as-fractions"
+   ],
+   "standards": [
+    "4.MD.C.5.a",
+    "4.7A",
+    "7.6G",
+    "MA.4.GR.1.1",
+    "MA.7.DP.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "percent-degree-double-scale",
+   "stage": 1,
+   "order": 3,
+   "title": "Map shares onto 100% and 360° at the same time",
+   "new_element": "Percent and degrees are two scales for the same share of the circle (100% ↔ 360°)",
+   "cases": "No calculator. Benchmarks reached by partitioning and halving first (1/2 = 180°, 1/4 = 90°, 1/8 = 45°; 1/3 = 120°, 1/6 = 60°, 1/12 = 30°; 1/10 = 36°), then percents that are multiples of 5 or 10, then 1% = 3.6°; double number line from 0–100% over 0–360°; both directions. Shares may be written in any equivalent form (simplest form not required)",
+   "prior": [
+    {
+     "skill": "Whole circle = 100% of one collection",
+     "topic": "subgoal:circle-is-whole",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "A sector's share is set by its central angle",
+     "topic": "subgoal:sector-share-by-central-angle",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "A full turn is 360°; one degree is 1/360 of a circle",
+     "topic": "primary.geometry.measuring-angles",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Benchmark fraction–percent equivalents (1/2 = 50%, 1/4 = 25%, 1/10 = 10%, 1/3 ≈ 33%), derived if not recalled; this sub-goal builds them to fluency",
+     "topic": "primary.ratios.convert-percentage-fraction-decimal",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Find a unit fraction of a whole-number quantity (1/8 of 360 = 45), by division or repeated halving; percent of a quantity accepted as an equivalent route on the entry check",
+     "topic": "primary.fractions.fraction-of-quantity",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.percent-as-degrees"
+   ],
+   "standards": [
+    "4.MD.C.5.a",
+    "4.MD.C.5.b",
+    "6.RP.A.3.c",
+    "4.7B",
+    "6.4F",
+    "6.5C",
+    "MA.6.NSO.3.5",
+    "MA.7.DP.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "estimate-sector-share",
+   "stage": 1,
+   "order": 4,
+   "title": "Estimate a sector's percent from benchmark angles",
+   "new_element": "Estimating a sector's percent by comparing its angle with benchmark angles (bounds between two benchmarks)",
+   "cases": "No calculator, no protractor. Sectors near 90°, 180°, 45° and 120°, then sectors between benchmarks (state both bounds, e.g. between 25% and 33%); sectors in non-standard orientation. This is the topic's reasonableness check, used again in stages 2 and 3",
+   "prior": [
+    {
+     "skill": "Benchmark percent–degree pairs",
+     "topic": "subgoal:percent-degree-double-scale",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize right and straight angles",
+     "topic": "primary.geometry.angle-types",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.sector-share-changes-with-position-or-radius",
+    "mc.data-displays.percent-as-degrees"
+   ],
+   "standards": [
+    "4.MD.C.5.a",
+    "6.RP.A.3.c",
+    "4.7C",
+    "7.6G",
+    "MA.4.GR.1.2",
+    "MA.7.DP.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "relative-frequency",
+   "stage": 2,
+   "order": 5,
+   "title": "Divide each frequency by the common total",
+   "new_element": "Relative frequency = category count ÷ total of all observations",
+   "cases": "2–4 categories with totals 20, 40, 50 and 100 (no calculator), then up to 6 categories with totals up to 1,000 (calculator allowed for the total); the total is either given or must be summed. The share is written as a fraction f/n (any equivalent form accepted)",
+   "prior": [
+    {
+     "skill": "Read counts in a frequency table",
+     "topic": "primary.data.read-table-simple",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add several counts to get the total, by any efficient method",
+     "topic": "primary.numbers.column-addition",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "A fraction names a share of one whole",
+     "topic": "primary.fractions.fraction-as-part-of-whole",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Whole circle = the named collection",
+     "topic": "subgoal:circle-is-whole",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.divides-by-wrong-total"
+   ],
+   "standards": [
+    "6.SP.B.5.a",
+    "6.RP.A.3.c",
+    "6.12D",
+    "MA.7.DP.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "percent-from-relative-frequency",
+   "stage": 2,
+   "order": 6,
+   "title": "Write each share as a percent",
+   "new_element": "Writing a category's share on the per-100 scale",
+   "cases": "Shares that give whole-number percents (n = 20, 25, 50; no calculator), then terminating decimals (n = 8, 40; no calculator); zero-frequency categories (0%)",
+   "prior": [
+    {
+     "skill": "Relative frequency f/n",
+     "topic": "subgoal:relative-frequency",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Percent from a part and a whole other than 100",
+     "topic": "primary.ratios.what-percentage-is-this",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Convert between decimal and percent",
+     "topic": "primary.ratios.convert-percentage-fraction-decimal",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.appends-percent-sign-to-unscaled-value",
+    "mc.percent.percent-as-fixed-amount"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "7.RP.A.3",
+    "6.4G",
+    "6.5B",
+    "6.12D",
+    "MA.6.AR.3.4",
+    "MA.6.NSO.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "round-displayed-percent",
+   "stage": 2,
+   "order": 7,
+   "title": "Round percents that come from repeating decimals",
+   "new_element": "Rounding a percent that comes from a repeating decimal to the stated display precision",
+   "cases": "Calculator allowed. n = 3, 6, 7, 12 and 30; compute the percent as one complete expression, 100 × f ÷ n (one calculator sequence, or divide 100f by n by long division to one place beyond the display precision), never from a share already rounded; round to the nearest whole percent, then to the nearest tenth",
+   "prior": [
+    {
+     "skill": "Share written as a percent",
+     "topic": "subgoal:percent-from-relative-frequency",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Round decimals to a whole number or a tenth",
+     "topic": "primary.numbers.round-decimals",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate a complete expression such as 100 × 7 ÷ 30 or 360 × 7 ÷ 30 with enough precision for the final rounding, by calculator (default route) or by dividing the whole numerator by n with long division (accepted on the entry check)",
+     "topic": "primary.numbers.calculator-reasoned-use",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.intermediate-precision-always-invalid",
+    "mc.decimals.dollars-cents-point-misplaced"
+   ],
+   "standards": [
+    "5.NBT.A.4",
+    "7.NS.A.2.d",
+    "7.EE.B.3",
+    "5.2C",
+    "MA.5.NSO.1.5",
+    "MA.7.NSO.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "central-angle-from-share",
+   "stage": 2,
+   "order": 8,
+   "title": "Calculate each central angle from the share",
+   "new_element": "Central angle = share × 360°, kept exact as 360f/n (or p/100 × 360 when p is exact)",
+   "cases": "n divides 360 (12, 20, 24, 30, 36, 40, 60), so the angles are whole degrees (no calculator); then n does not divide 360: the exact angle is the fraction 360f/n (e.g. 360/7 = 51 3/7°), and any decimal readout is an approximation, computed as one expression 360 × f ÷ n and rounded to 0.1° only when reported (calculator allowed); shares below, equal to and above one half",
+   "prior": [
+    {
+     "skill": "Percent–degree double scale",
+     "topic": "subgoal:percent-degree-double-scale",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Relative frequency f/n",
+     "topic": "subgoal:relative-frequency",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Fraction of a whole-number quantity (f/n of 360)",
+     "topic": "primary.fractions.fraction-of-quantity",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate 360 × f ÷ n with enough precision for the final rounding, by calculator or by dividing 360f by n directly",
+     "topic": "primary.numbers.calculator-reasoned-use",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.angles.wrong-total-line-or-circle",
+    "mc.data-displays.percent-as-degrees",
+    "mc.data-displays.count-times-360"
+   ],
+   "standards": [
+    "7.RP.A.3",
+    "4.MD.C.5.b",
+    "7.NS.A.2.d",
+    "7.EE.B.3",
+    "4.7B",
+    "7.4D",
+    "MA.7.NSO.1.2",
+    "MA.7.DP.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "keep-unrounded-shares",
+   "stage": 2,
+   "order": 9,
+   "title": "Keep unrounded shares until the final step",
+   "new_element": "Keeping calculation precision separate from display precision",
+   "cases": "Calculator allowed. Totals such as 7 or 11; calculate angles from the exact fraction rather than from the rounded percent label or a rounded decimal share (1/7: exact 51 3/7° ≈ 51.4°; from the label 14%: 50.4°; from 0.143: 51.48° ≈ 51.5°); round only the displayed percents and the construction angles",
+   "prior": [
+    {
+     "skill": "Rounding displayed percents",
+     "topic": "subgoal:round-displayed-percent",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Central angle from share",
+     "topic": "subgoal:central-angle-from-share",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.intermediate-precision-always-invalid"
+   ],
+   "standards": [
+    "7.NS.A.2.d",
+    "7.EE.B.3",
+    "MA.7.NSO.1.2",
+    "MA.7.DP.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "close-angle-list",
+   "stage": 2,
+   "order": 10,
+   "title": "Make the angle list close at exactly 360°",
+   "new_element": "Rounding cumulative boundary angles (final boundary fixed at 360°) and taking differences, so the drawing angles total exactly 360° and each stays within 1° of its exact angle",
+   "cases": "Calculator allowed. Control tables where independently rounded angles already total 360°; counts 1, 1, 1, 1, 3 of 7 (independently rounded 51, 51, 51, 51, 154 = 358°); counts 1, 1, 1, 8 of 11 (33, 33, 33, 262 = 361°). Procedure: cumulative counts → cumulative boundary angles, each computed in one step as 360 × cumulative count ÷ n → round each boundary to the nearest degree, the last boundary being 360° → each sector's drawing angle = its rounded boundary minus the previous one (for 1, 1, 1, 1, 3 of 7: boundaries 51, 103, 154, 206, 360; angles 51, 52, 51, 52, 154). Assessed hand-construction tables keep every positive category's exact angle at least 5°; one flag item (counts 1, 499, 500 → 0°, 180°, 180°) shows that whole-degree rounding can erase a positive category, which is then handled by the display convention in label-circle-graph",
+   "prior": [
+    {
+     "skill": "Exact central angles",
+     "topic": "subgoal:central-angle-from-share",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Calculation precision versus display precision",
+     "topic": "subgoal:keep-unrounded-shares",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Running totals of counts",
+     "topic": "primary.numbers.column-addition",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Round decimals to a whole number",
+     "topic": "primary.numbers.round-decimals",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract within 360 (consecutive boundaries), by any efficient mental or written method; column subtraction accepted on the entry check",
+     "topic": "primary.numbers.mental-subtraction-to-1000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.forces-last-value-to-close-whole",
+    "mc.data-displays.counts-not-summing-to-total",
+    "mc.data-displays.small-share-rounds-to-zero"
+   ],
+   "standards": [
+    "4.MD.C.7",
+    "5.NBT.A.4",
+    "7.EE.B.3",
+    "5.2C",
+    "MA.4.GR.1.2",
+    "MA.7.DP.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "draw-adjacent-sectors",
+   "stage": 2,
+   "order": 11,
+   "title": "Draw adjacent sectors one after another",
+   "new_element": "Each sector's ending radius becomes the next sector's starting radius, so the sectors go around the center one after another",
+   "cases": "Entry scaffold first: on a percent circle (a template marked in 1% steps, as in Everyday Mathematics), place 2–4 adjacent sectors from cumulative displayed percents, with no protractor. Then the protractor route: given circle with the center marked; 2–4 sectors, each at most 180°, then up to 6 sectors; vary the starting ray; closed angle lists from close-angle-list. The mastery check for this sub-goal uses the protractor and the closed degree list (no calculator); the percent circle is practice only",
+   "prior": [
+    {
+     "skill": "Draw an angle of a given measure from any starting ray, choosing the correct scale",
+     "topic": "primary.geometry.measuring-angles",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "A sector's share is set by its central angle",
+     "topic": "subgoal:sector-share-by-central-angle",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Closed angle list",
+     "topic": "subgoal:close-angle-list",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Displayed percents (for the percent-circle scaffold)",
+     "topic": "subgoal:round-displayed-percent",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.angles.sectors-from-same-radius",
+    "mc.angles.reads-wrong-protractor-scale"
+   ],
+   "standards": [
+    "4.MD.C.6",
+    "4.MD.C.7",
+    "4.7D",
+    "MA.4.GR.1.2",
+    "MA.7.DP.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "draw-reflex-sector",
+   "stage": 2,
+   "order": 12,
+   "title": "Draw a sector greater than 180°",
+   "new_element": "Drawing a reflex sector as the remainder of 360° (its complement) or as 180° plus an angle",
+   "cases": "No calculator. Shares above 50% (drawn as the remainder after the other sectors, or as 180° + x); a zero-share category has no wedge; a single 100% category fills the circle",
+   "prior": [
+    {
+     "skill": "Draw adjacent sectors",
+     "topic": "subgoal:draw-adjacent-sectors",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract from 360, by any efficient method",
+     "topic": "primary.numbers.mental-subtraction-to-1000",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Percent–degree double scale",
+     "topic": "subgoal:percent-degree-double-scale",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.angles.no-reflex-angles"
+   ],
+   "standards": [
+    "4.MD.C.6",
+    "4.MD.C.7",
+    "4.7D",
+    "MA.4.GR.1.1",
+    "MA.4.GR.1.2",
+    "MA.7.DP.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "label-circle-graph",
+   "stage": 2,
+   "order": 13,
+   "title": "Label the finished circle graph",
+   "new_element": "Circle-graph labeling conventions: category and percent on each sector, title and total n (not degrees)",
+   "cases": "Labels inside large sectors; a legend or leader lines for small sectors (under about 5%); title names the collection and the total n; a positive category too small to draw at whole-degree resolution is never dropped silently: it is shown by a disclosed convention (listed in a note or table beside the graph, or drawn by software at finer resolution), and is kept distinct from a zero-frequency category, which has no wedge; paper and spreadsheet versions",
+   "prior": [
+    {
+     "skill": "Displayed percents",
+     "topic": "subgoal:round-displayed-percent",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Drawn sectors",
+     "topic": "subgoal:draw-adjacent-sectors",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Labeled circle graphs as a reader sees them",
+     "topic": "primary.data.read-pie-chart",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.unconverted-quantities-as-percent-labels",
+    "mc.data-displays.small-share-rounds-to-zero",
+    "mc.data-displays.omits-total-needed-to-recover-counts",
+    "mc.data-displays.swapped-labels"
+   ],
+   "standards": [
+    "7.6G",
+    "6.12D",
+    "MA.7.DP.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "audit-against-source",
+   "stage": 3,
+   "order": 14,
+   "title": "Check a graph against its source data, not only its total",
+   "new_element": "A correct total is necessary for a correct graph but not enough",
+   "cases": "Calculator allowed for recomputation. Exact percents that total 100% and angles that total 360°; swapped labels or compensating errors that leave the total correct; first screen each sector by benchmark bounds, then recompute",
+   "prior": [
+    {
+     "skill": "Recompute shares, percents and angles",
+     "topic": "subgoal:central-angle-from-share",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Labeling conventions",
+     "topic": "subgoal:label-circle-graph",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Estimate a sector's percent from benchmark angles",
+     "topic": "subgoal:estimate-sector-share",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add percents and angles, including decimals",
+     "topic": "primary.numbers.decimal-arithmetic",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.judges-work-by-final-answer"
+   ],
+   "standards": [
+    "7.RP.A.3",
+    "7.EE.B.3",
+    "7.6G",
+    "MA.7.DP.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "rounding-error-bound",
+   "stage": 3,
+   "order": 15,
+   "title": "Decide whether a total that is not 100% is just rounding",
+   "new_element": "Rounding errors add up: the total can be off by at most about 0.5 unit per category",
+   "cases": "No calculator. Thirds labeled 33%, 33%, 33% (99%); 6 equal categories labeled 17% each (102%); 96% with 3 categories, which is too far off for rounding (maximum 3 × 0.5 = 1.5 points)",
+   "prior": [
+    {
+     "skill": "One rounded value is off by at most half a unit",
+     "topic": "primary.numbers.round-decimals",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Rounding displayed percents",
+     "topic": "subgoal:round-displayed-percent",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add decimals and compare the sum with 100 or 360",
+     "topic": "primary.numbers.decimal-arithmetic",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.near-miss-accepted-as-match",
+    "mc.estimation.rounded-parts-must-sum-to-total"
+   ],
+   "standards": [
+    "5.NBT.A.4",
+    "7.EE.B.3",
+    "5.2C",
+    "MA.5.NSO.1.5",
+    "MA.7.DP.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "disclose-rounding",
+   "stage": 3,
+   "order": 16,
+   "title": "Fix a rounded display without changing the data",
+   "new_element": "A display correction must keep the source data and say openly that the values are approximate",
+   "cases": "Default: keep independently rounded labels and add a note such as 'Percents do not total 100% because of rounding' (33% × 3 = 99%; six equal categories at 17% = 102%); contrast with changing a count or one label to force 100%. Optional enrichment only, not assessed and not required by any later content: total-preserving labels by the complete largest-remainder procedure (floor every exact percent, give the remaining points one each to the largest fractional parts, break ties by a stated rule, and disclose that labels were adjusted; six equal categories → four labels of 17% and two of 16%, with a note)",
+   "prior": [
+    {
+     "skill": "Bound on accumulated rounding error",
+     "topic": "subgoal:rounding-error-bound",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Calculation precision versus display precision",
+     "topic": "subgoal:keep-unrounded-shares",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.forces-last-value-to-close-whole"
+   ],
+   "standards": [
+    "5.NBT.A.4",
+    "7.EE.B.3",
+    "7.6G",
+    "MA.7.DP.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "incomplete-whole",
+   "stage": 3,
+   "order": 17,
+   "title": "Detect an incomplete whole and repair it",
+   "new_element": "An omitted part and a changed reference whole are different explanations, and the graph must say which whole it uses",
+   "cases": "No calculator for friendly totals. Counts that add up to less than the reported n; a published graph whose sectors total 85%; a source that states the gap is 'no answer' compared with one that does not explain the gap; a deliberately restricted subset of responses",
+   "prior": [
+    {
+     "skill": "The circle stands for one named collection",
+     "topic": "subgoal:circle-is-whole",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Relative frequency with the correct denominator",
+     "topic": "subgoal:relative-frequency",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Rounding-error bound (to rule rounding out)",
+     "topic": "subgoal:rounding-error-bound",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract a subtotal from a known total, by any efficient method",
+     "topic": "primary.numbers.mental-subtraction-to-1000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.assigns-unaccounted-remainder-to-unsupported-category",
+    "mc.data-displays.pie-of-non-whole",
+    "mc.data-displays.incomplete-subtotal-as-whole"
+   ],
+   "standards": [
+    "6.SP.B.5.a",
+    "6.RP.A.3.c",
+    "7.6G",
+    "MA.7.DP.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "reject-overlapping-categories",
+   "stage": 3,
+   "order": 18,
+   "title": "Decide whether a circle graph fits the data",
+   "new_element": "A circle graph needs categories that do not overlap and together make up the stated whole; otherwise a display that shows each category's value separately, such as a bar graph, fits",
+   "cases": "No calculator. Choose-one versus select-all-that-apply surveys (totals over 100%); data that are not parts of a whole (monthly temperatures, scores per student); a valid single-choice survey as a control; for rejected data sets, compare with a given bar graph of the same data",
+   "prior": [
+    {
+     "skill": "Incomplete whole versus changed whole",
+     "topic": "subgoal:incomplete-whole",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Relative frequency",
+     "topic": "subgoal:relative-frequency",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "A bar graph shows each category's value separately on a shared quantitative scale, without requiring the categories to partition a whole",
+     "topic": "primary.data.read-bar-graph",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.pie-of-non-whole",
+    "mc.estimation.near-miss-accepted-as-match"
+   ],
+   "standards": [
+    "7.6G",
+    "MA.7.DP.1.5",
+    "MA.7.DP.1.4"
+   ],
+   "scope": "core"
+  }
+ ]
+}

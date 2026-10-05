@@ -1,0 +1,824 @@
+{
+ "id": "primary.geometry.draw-reconstruct-views",
+ "title": "Draw views and reconstruct cube buildings",
+ "strand": "Geometry",
+ "grade": "5",
+ "grade_note": "5",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Explain what a top, front or right-side view of a cube building shows (the occupied cells; the tallest stack in each line of sight). Use several given views as conditions on one building: decide which candidate building fits all of them and name the view a wrong candidate fails (4 of 5 candidate sets, untimed)."
+  },
+  {
+   "stage": 2,
+   "text": "(a) Draw the top, front and right-side views of a cube building (up to 10 cubes, within a 3x3 base) on grid paper in one aligned layout. (b) Given a top, front and right-side view (base up to 3x3, view heights up to 3), build a cube building or write its mat plan so that it fits all three, and check each view; no cube total is required. Assess (a) and (b) separately, untimed (4 of 5 tasks each)."
+  },
+  {
+   "stage": 3,
+   "text": "For a small set of views, build two different cube buildings that both fit, check every view, and explain what information the views leave open. Contrast this with a simple set of views that forces every stack, and justify why no cell or height can change (3 of 4 mixed cases, untimed)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "K.G.A.1",
+   "K.G.B.4",
+   "1.G.A.2",
+   "2.G.A.2",
+   "MP.3"
+  ],
+  "teks": [
+   "5.1D",
+   "5.1G"
+  ],
+  "best": [
+   "MA.K12.MTR.2.1",
+   "MA.K12.MTR.4.1"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.geometry.views-front-side-top-basic",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "fixed-frame",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.geometry.3d-shape-properties-faces-edges-vertices",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "tallest-per-sightline",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.measurement.area-unit-squares",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "mat-plan",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.measurement.area-unit-squares",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "views-from-mat-plan",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "build-cube-stacks",
+   "stage": 1,
+   "order": 1,
+   "title": "Build and copy a small cube building as stacks on a base grid",
+   "new_element": "A cube building is a set of supported vertical stacks, each standing on one cell of a square base grid",
+   "cases": "Copy a model or a picture-with-labels of 3-8 linking cubes. Footprint up to 2x3, stacks 1-3 high, faces aligned, every cube supported (no overhangs, no gaps). Start with a single row, then two depth rows. All items no calculator.",
+   "prior": [
+    {
+     "skill": "Recognize a cube as a solid",
+     "topic": "primary.geometry.recognize-3d-shapes-basic",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Count the cubes in a stack of 1-4",
+     "topic": "primary.numbers.number-sense-to-10",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.building-as-loose-pile",
+    "mc.shapes.cube-building-ignores-grid-stack-structure"
+   ],
+   "standards": [
+    "1.G.A.2",
+    "2.G.A.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "fixed-frame",
+   "stage": 1,
+   "order": 2,
+   "title": "Name the top, front and right-side views from a fixed front",
+   "new_element": "A fixed reference frame for named views (front and right side are fixed by the model's base, not by where the student stands)",
+   "cases": "Asymmetric models of 2-6 cubes on a base with FRONT and RIGHT arrows. The model stays fixed while the student moves. Match direction arrows to viewing positions. The RIGHT arrow is always printed, so no unlabeled other-frame left/right judgment is required.",
+   "prior": [
+    {
+     "skill": "Position words: in front, behind, left, right, above",
+     "topic": "primary.geometry.spatial-words-basic",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Match front, side and top views to a block structure",
+     "topic": "primary.geometry.views-front-side-top-basic",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Build and copy stacks on a base grid",
+     "topic": "subgoal:build-cube-stacks",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.egocentric-viewpoint"
+   ],
+   "standards": [
+    "K.G.A.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "tallest-per-sightline",
+   "stage": 1,
+   "order": 3,
+   "title": "Explain why a view shows the tallest stack in each line of sight",
+   "new_element": "Stacks one behind the other project to one column of the view whose height is the greatest height along that line of sight",
+   "cases": "One line of two stacks, heights 1-3: equal heights, taller in front, taller behind. Then two depth rows. Real cubes at eye level first, then supplied grid views.",
+   "prior": [
+    {
+     "skill": "Fixed reference frame for views",
+     "topic": "subgoal:fixed-frame",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Build and copy stacks on a base grid",
+     "topic": "subgoal:build-cube-stacks",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize what a single view looks like",
+     "topic": "primary.geometry.views-front-side-top-basic",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Compare small whole numbers (heights 1-4)",
+     "topic": "primary.numbers.number-sense-to-10",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "A cube has flat square faces (informal; non-blocking recommendation)",
+     "topic": "primary.geometry.3d-shape-properties-faces-edges-vertices",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.adds-heights-in-line-of-sight",
+    "mc.shapes.view-shows-only-nearest-row"
+   ],
+   "standards": [
+    "K.G.A.1",
+    "K.G.B.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "top-view-footprint",
+   "stage": 1,
+   "order": 4,
+   "title": "Read an unnumbered top view as the occupied footprint",
+   "new_element": "The top view shows which base cells are occupied, not how tall the stacks are",
+   "cases": "Bases of 2x2 and 2x3, heights 1-3, occupied and empty cells. Top view shows occupied cells only, no numbers or shading. The front edge is marked.",
+   "prior": [
+    {
+     "skill": "Fixed reference frame for views",
+     "topic": "subgoal:fixed-frame",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Tallest stack per line of sight",
+     "topic": "subgoal:tallest-per-sightline",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Stacks on a base grid",
+     "topic": "subgoal:build-cube-stacks",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.top-view-shows-heights"
+   ],
+   "standards": [
+    "K.G.B.4",
+    "2.G.A.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "one-view-many-buildings",
+   "stage": 1,
+   "order": 5,
+   "title": "Build several different buildings that fit the same single view",
+   "new_element": "One view is a condition that many different buildings can satisfy: a front view leaves depth placement open, a top view leaves stack heights open",
+   "cases": "A front view only (it leaves open where the stacks stand front-to-back), then a top view only (it leaves open how tall each stack is). Free cube count first, then a fixed cube count chosen so that at least two buildings still fit, e.g. an L-shaped 3-cell top view with exactly 5 cubes (heights 3,1,1 or 2,2,1 placed in different cells). Avoid fixed counts that force a unique building (a 3-cell top view with exactly 3 cubes); those belong in forced-unique-case.",
+   "prior": [
+    {
+     "skill": "Tallest stack per line of sight",
+     "topic": "subgoal:tallest-per-sightline",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Top view as footprint",
+     "topic": "subgoal:top-view-footprint",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Build stacks on a base grid",
+     "topic": "subgoal:build-cube-stacks",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.one-view-fixes-the-building"
+   ],
+   "standards": [
+    "1.G.A.2",
+    "K.G.B.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "check-all-views",
+   "stage": 1,
+   "order": 6,
+   "title": "Check that one building satisfies all given views at once",
+   "new_element": "All given views are conditions on the same single building, so a candidate must pass every view",
+   "cases": "Front + top first, then front + top + right side. Two or three supplied candidate buildings on bases up to 2x3 (shown as models, pictures or mat plans). Candidates that fit one view but not another, and one that fits all.",
+   "prior": [
+    {
+     "skill": "Tallest stack per line of sight",
+     "topic": "subgoal:tallest-per-sightline",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Top view as footprint",
+     "topic": "subgoal:top-view-footprint",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "One view as a condition",
+     "topic": "subgoal:one-view-many-buildings",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.satisfies-only-one-view"
+   ],
+   "standards": [
+    "K.G.B.4",
+    "MP.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "draw-front-view",
+   "stage": 2,
+   "order": 7,
+   "title": "Draw the front view of a cube building on a grid",
+   "new_element": "Produce a view as a flat grid drawing (squares only, no depth lines, no perspective)",
+   "cases": "One-row buildings first, then two depth rows. Width 1-3, heights 1-3. Include empty positions and a taller stack behind a shorter one. Grid recording is taught here: supplied square grids with the base line and column positions printed, shading one grid square per visible cube face; square tiles or digital marking allowed instead of pencil. No outside grid or area prerequisite is assumed.",
+   "prior": [
+    {
+     "skill": "Tallest stack per line of sight",
+     "topic": "subgoal:tallest-per-sightline",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Fixed reference frame",
+     "topic": "subgoal:fixed-frame",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Copy stacks cell by cell",
+     "topic": "subgoal:build-cube-stacks",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.view-drawn-in-perspective",
+    "mc.shapes.view-shows-only-nearest-row"
+   ],
+   "standards": [
+    "2.G.A.2",
+    "MA.K12.MTR.2.1",
+    "5.1D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "draw-side-view",
+   "stage": 2,
+   "order": 8,
+   "title": "Draw the right-side view with the depth order",
+   "new_element": "In the right-side view the horizontal axis is depth (front to back), not width",
+   "cases": "Two or three depth rows, heights 1-3. Side-view grid labeled FRONT and BACK at first, then unlabeled (front edge on the left, per the topic layout). Asymmetric depth profiles.",
+   "prior": [
+    {
+     "skill": "Draw a front view on a grid",
+     "topic": "subgoal:draw-front-view",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Fixed reference frame",
+     "topic": "subgoal:fixed-frame",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.side-view-from-wrong-direction",
+    "mc.shapes.side-view-order-reversed"
+   ],
+   "standards": [
+    "2.G.A.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "draw-top-view",
+   "stage": 2,
+   "order": 9,
+   "title": "Draw the top view as one square per occupied cell",
+   "new_element": "Produce the top view by marking occupied cells, one square per stack, regardless of height",
+   "cases": "Bases up to 3x3 with missing cells and unequal heights. Keep the front edge marked.",
+   "prior": [
+    {
+     "skill": "Top view as footprint",
+     "topic": "subgoal:top-view-footprint",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Draw a view on a grid",
+     "topic": "subgoal:draw-front-view",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.top-view-shows-heights"
+   ],
+   "standards": [
+    "2.G.A.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "draw-three-views-aligned",
+   "stage": 2,
+   "order": 10,
+   "title": "Draw a complete, aligned set of top, front and right-side views",
+   "new_element": "The three views form one aligned set: front and top share the width, front and side share the height, side and top share the depth",
+   "cases": "Real cube buildings of up to 10 cubes within a 3x3 base, heights up to 4. The student may look from the top, front and right-side positions (or is given a fully specified building), so every view is determined by what can be seen. Topic layout: top view directly above the front view, with the top view's front edge at the bottom; right-side view directly to the right of the front view, with its front edge on the left. Pre-printed layout sheet with FRONT labels first, then a blank sheet.",
+   "prior": [
+    {
+     "skill": "Draw the front view",
+     "topic": "subgoal:draw-front-view",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Draw the right-side view",
+     "topic": "subgoal:draw-side-view",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Draw the top view",
+     "topic": "subgoal:draw-top-view",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.views-have-inconsistent-shared-dimensions",
+    "mc.shapes.top-view-front-edge-misaligned"
+   ],
+   "standards": [
+    "2.G.A.2",
+    "MA.K12.MTR.2.1",
+    "5.1D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "mat-plan",
+   "stage": 2,
+   "order": 11,
+   "title": "Read and write a mat plan (top view with stack heights)",
+   "new_element": "A number in a top-view cell records the height of the stack on that cell, with 0 for an empty cell (mat plan)",
+   "cases": "Footprints of 2x2, then 3x3, then irregular footprints inside a 3x3 base. Heights 0-4: every cell of the drawn base gets a number, and 0 means no stack stands on that cell. Include plans with empty cells inside the base and one with a whole empty row. Front edge always marked. Supplied grids; rows and columns of the base are named (front row, back row; left, middle, right column) on the sheet.",
+   "prior": [
+    {
+     "skill": "Draw the top view",
+     "topic": "subgoal:draw-top-view",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Stacks on a base grid",
+     "topic": "subgoal:build-cube-stacks",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Count and write numbers 0-4",
+     "topic": "primary.numbers.number-sense-to-10",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Rows and columns of a square grid (non-blocking recommendation)",
+     "topic": "primary.measurement.area-unit-squares",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.zero-plan-cell-gets-one-cube",
+    "mc.shapes.misreads-mat-plan-numbers",
+    "mc.shapes.wrong-front-edge"
+   ],
+   "standards": [
+    "2.G.A.2",
+    "MA.K12.MTR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "views-from-mat-plan",
+   "stage": 2,
+   "order": 12,
+   "title": "Derive the front and side views from a mat plan without building",
+   "new_element": "View heights = the largest number in each column (front view) or row (side view) of the mat plan",
+   "cases": "3x3 plans with heights 0-4, using the 0 convention from mat-plan. Rows with equal maxima. An empty cell inside the footprint. One plan with a completely empty column (front-view height 0 in that position, drawn as a gap on the full-width grid).",
+   "prior": [
+    {
+     "skill": "Mat plans, including the 0 convention",
+     "topic": "subgoal:mat-plan",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Aligned three-view set",
+     "topic": "subgoal:draw-three-views-aligned",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Find the largest of 2-3 numbers up to 4",
+     "topic": "primary.numbers.number-sense-to-10",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Rows and columns of a square grid (non-blocking recommendation)",
+     "topic": "primary.measurement.area-unit-squares",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.adds-heights-in-line-of-sight",
+    "mc.shapes.views-not-aligned",
+    "mc.data-displays.rows-columns-confused"
+   ],
+   "standards": [
+    "2.G.A.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "reconstruct-single-row",
+   "stage": 2,
+   "order": 13,
+   "title": "Reconstruct a one-row building from its top and front views",
+   "new_element": "Reverse direction: build a building from given views",
+   "cases": "Top view shows one depth row of 1-3 occupied cells; front view heights 1-3; include an empty cell. Given information is views only (no mat plan).",
+   "prior": [
+    {
+     "skill": "Check a building against all views",
+     "topic": "subgoal:check-all-views",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Draw the front view",
+     "topic": "subgoal:draw-front-view",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Draw the top view",
+     "topic": "subgoal:draw-top-view",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Build stacks on a base grid",
+     "topic": "subgoal:build-cube-stacks",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.ignores-top-view-footprint"
+   ],
+   "standards": [
+    "1.G.A.2",
+    "2.G.A.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "reconstruct-multi-row",
+   "stage": 2,
+   "order": 14,
+   "title": "Reconstruct a building from top, front and right-side views",
+   "new_element": "Coordinate both profiles: every occupied stack must fit under its front-view column height and its side-view row height, and every view height must be reached by at least one stack in its line",
+   "cases": "Scaffolded sequence: (1) full 2x2 footprints, profile heights 1-2, unique sets first; (2) 2x2 with one empty cell; (3) only then 3x3 with one missing cell and profile heights 1-3. Then sets with several solutions where any valid one is accepted. A three-part checklist is printed with every task until it is used unprompted: empty footprint cells stay 0; each occupied cell gets a height of at least 1 and no greater than either its front-view column height or its side-view row height; each view height is reached by at least one stack in its line. Given information is the three unnumbered views; the answer is a mat plan; no cube total is asked, so the number demand is reading and comparing heights 0-3.",
+   "prior": [
+    {
+     "skill": "One-row reconstruction",
+     "topic": "subgoal:reconstruct-single-row",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Draw the right-side view",
+     "topic": "subgoal:draw-side-view",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Mat plans",
+     "topic": "subgoal:mat-plan",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Views from a mat plan (for checking)",
+     "topic": "subgoal:views-from-mat-plan",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.ignores-top-view-footprint",
+    "mc.shapes.keeps-stacks-below-view-heights",
+    "mc.shapes.front-view-height-copied-to-every-row"
+   ],
+   "standards": [
+    "1.G.A.2",
+    "2.G.A.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "picture-to-views",
+   "stage": 2,
+   "order": 15,
+   "title": "Draw the three views of a building shown in an isometric picture",
+   "new_element": "Infer the cube building, including hidden supporting cubes, from a 2D isometric picture",
+   "cases": "Isometric pictures on isometric dot paper: no hidden cubes, then cubes that must exist for support, then possibly hidden back stacks (state the assumption).",
+   "prior": [
+    {
+     "skill": "Aligned three-view set",
+     "topic": "subgoal:draw-three-views-aligned",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Stacks on a base grid",
+     "topic": "subgoal:build-cube-stacks",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Match views to a pictured block structure",
+     "topic": "primary.geometry.views-front-side-top-basic",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.counts-only-visible-cubes",
+    "mc.shapes.invents-hidden-stacks"
+   ],
+   "standards": [
+    "K.G.B.4",
+    "1.G.A.2",
+    "MA.K12.MTR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "verify-counterexample-pair",
+   "stage": 3,
+   "order": 16,
+   "title": "Verify that two different buildings have the same three views",
+   "new_element": "Two checked, different buildings with the same views show that views need not fix the building",
+   "cases": "Supplied pairs with identical full 2x2 footprints and identical front and right-side views; pairs with different cube totals first (avoids rotation disputes). Include one pair that fails one view. The pair may be supplied as models or as mat plans: each mat plan describes one candidate building; it is not an extra condition the other building must match.",
+   "prior": [
+    {
+     "skill": "Check a building against all views",
+     "topic": "subgoal:check-all-views",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Aligned three-view set",
+     "topic": "subgoal:draw-three-views-aligned",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Mat plans (to compare cell by cell)",
+     "topic": "subgoal:mat-plan",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.view-set-always-fixes-building"
+   ],
+   "standards": [
+    "MP.3",
+    "5.1G",
+    "MA.K12.MTR.4.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "generate-second-structure",
+   "stage": 3,
+   "order": 17,
+   "title": "Make a second building with the same views by changing an undetermined stack",
+   "new_element": "Generate a change to a stack whose height no view fixes, keeping every view the same",
+   "cases": "Full 2x2 footprints, heights 1-2 at first, then 3x3. The starting building may be given as a model or a mat plan; the student must preserve its three unnumbered views, not its mat plan. Keep occupancy; make sure another stack still holds each affected view height.",
+   "prior": [
+    {
+     "skill": "Reconstruct from three views",
+     "topic": "subgoal:reconstruct-multi-row",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Verify a counterexample pair",
+     "topic": "subgoal:verify-counterexample-pair",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.hidden-cube-changes-freely"
+   ],
+   "standards": [
+    "MP.3",
+    "5.1G"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "explain-lost-information",
+   "stage": 3,
+   "order": 18,
+   "title": "Explain what information the views leave undetermined",
+   "new_element": "Non-uniqueness is explained by the depth and height information each view loses",
+   "cases": "Use already verified pairs. Explain orally, by pointing, or by annotating grids. No formal max notation required.",
+   "prior": [
+    {
+     "skill": "Tallest stack per line of sight",
+     "topic": "subgoal:tallest-per-sightline",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Top view as footprint",
+     "topic": "subgoal:top-view-footprint",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Generate a second building",
+     "topic": "subgoal:generate-second-structure",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.matching-views-as-accident",
+    "mc.shapes.view-set-always-fixes-building"
+   ],
+   "standards": [
+    "MP.3",
+    "5.1G",
+    "MA.K12.MTR.4.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "forced-unique-case",
+   "stage": 3,
+   "order": 19,
+   "title": "Contrast ambiguous view sets with a set that forces the building",
+   "new_element": "Justify uniqueness by showing that every cell and every height is forced by the views",
+   "cases": "Restricted family: a top view of one row plus a front view, where every stack is forced. Mixed sets of unique and ambiguous cases, all given as unnumbered views. No general uniqueness test or exhaustive search.",
+   "prior": [
+    {
+     "skill": "One-row reconstruction",
+     "topic": "subgoal:reconstruct-single-row",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Explain information lost in views",
+     "topic": "subgoal:explain-lost-information",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.view-set-always-fixes-building",
+    "mc.shapes.every-view-set-ambiguous"
+   ],
+   "standards": [
+    "MP.3",
+    "5.1G",
+    "MA.K12.MTR.4.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "min-max-cubes",
+   "stage": 3,
+   "order": 20,
+   "title": "Find the fewest and the most cubes that fit a set of views (optional)",
+   "new_element": "Optimize over all fitting buildings: the smallest and largest possible cube count, justified by a lower-bound and an upper-bound argument",
+   "cases": "Only 2x2 footprints; view sets screened so that the largest fitting building has at most 10 cubes (the limit selects examples; it is not an extra rule on buildings): profile heights 1-2, or a single 3 where the screen still holds (e.g. front 3, 1 and side 3, 1 gives at most 6). Sequence: front + side only (wide range, cells may be empty), then front + side + top (narrower), then a case where fewest = most (unique, e.g. all heights 1 with a full top view). Every answer needs a witness mat plan for each count and a bound argument why no building does better. Optional last sub-goal; does not gate stage-3 completion.",
+   "prior": [
+    {
+     "skill": "Reconstruct from three views",
+     "topic": "subgoal:reconstruct-multi-row",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Mat plans",
+     "topic": "subgoal:mat-plan",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Count a small total of cubes (up to 10)",
+     "topic": "primary.numbers.number-sense-to-10",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.multiplies-view-heights-for-maximum-cubes",
+    "mc.shapes.satisfies-only-one-view",
+    "mc.shapes.one-count-taken-as-optimal"
+   ],
+   "standards": [
+    "MP.3",
+    "5.1G",
+    "MA.K12.MTR.4.1"
+   ],
+   "scope": "extension"
+  }
+ ]
+}

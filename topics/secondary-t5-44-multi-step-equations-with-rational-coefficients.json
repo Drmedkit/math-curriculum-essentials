@@ -1,0 +1,972 @@
+{
+ "id": "secondary-t5-44-multi-step-equations-with-rational-coefficients",
+ "title": "Multi-step linear equations with rational coefficients",
+ "strand": "Algebra & Modeling",
+ "grade": "8",
+ "grade_note": "8",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Recognize equivalent forms of a rational coefficient (x/4 = (1/4)x = 0.25x; 2 1/2 x = (5/2)x; (x + 2)/3 = (1/3)(x + 2)), and explain why multiplying every term on both sides of an equation by the same nonzero number (such as a common multiple of the denominators or a power of 10) gives an equivalent equation with the same solution set; choose a positive integer multiplier that clears all denominators and identify the least one when asked."
+  },
+  {
+   "stage": 2,
+   "text": "Solve linear equations in one variable with fraction and decimal coefficients (including negatives and mixed numbers), including equations that need the distributive property, combining like terms and variables on both sides, using exact arithmetic either by clearing denominators or by working with the rational numbers directly; recognize when such an equation has no solution or infinitely many solutions."
+  },
+  {
+   "stage": 3,
+   "text": "Verify a candidate solution by substituting it into the original equation; judge reasonableness with a benchmark estimate; justify each transformation with a property of operations or of equality; find and repair the first invalid step in a worked solution; interpret a solution in a given real-world model; and translate in both directions between comparison situations and equations or inequalities with rational coefficients and the variable on both sides (define the variable with units, explain each term and the relation symbol, solve and verify the equation)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "8.EE.C.7.b",
+   "8.EE.C.7",
+   "8.EE.C.7.a",
+   "7.EE.B.4.a",
+   "7.EE.A.1",
+   "6.EE.B.5",
+   "7.EE.B.3",
+   "HSA-REI.A.1",
+   "HSA-REI.B.3"
+  ],
+  "teks": [
+   "8.8A",
+   "8.8B",
+   "8.8C",
+   "7A.7C",
+   "7A.7D",
+   "7A.7E",
+   "A.5A"
+  ],
+  "best": [
+   "MA.8.AR.2.1",
+   "MA.7.AR.2.2",
+   "MA.912.AR.2.1"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t5-30-solving-linear-equations",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "clear-every-term-two-step",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-17-operations-with-rational-numbers",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "coefficient-as-multiplier",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-06-greatest-common-factor-and-least-common-multiple",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "choose-clearing-multiplier",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-30-solving-linear-equations",
+   "from_stage": 3,
+   "to_stage": 2,
+   "to_subgoal": "identity-after-cancel",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "coefficient-as-multiplier",
+   "stage": 1,
+   "order": 1,
+   "title": "Interpret a rational coefficient as the signed multiplier of the variable",
+   "new_element": "A rational coefficient as a signed multiplier of the variable",
+   "cases": "Fraction and terminating-decimal coefficients, positive and negative, including 1 and -1. Start with denominators 2, 4, 5, 10 and magnitudes at most 5. Evaluate the term at positive and negative inputs, e.g. -(3/4)x at x = -8. No calculator.",
+   "prior": [
+    {
+     "skill": "Multiply signed fractions and decimals",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read terms, coefficients and implicit multiplication in an expression",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.expressions.reads-coefficient-as-addition",
+    "mc.integers.minus-sign-means-negative"
+   ],
+   "standards": [
+    "8.EE.C.7.b",
+    "7.EE.A.1",
+    "MA.8.AR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "equivalent-coefficient-forms",
+   "stage": 1,
+   "order": 2,
+   "title": "Recognize equivalent notations for the same rational coefficient",
+   "new_element": "Equivalent notations (fraction bar, fractional factor, decimal, mixed number) for one rational coefficient",
+   "cases": "Fraction-notation equivalence, denominators 2-12: x/4 = (1/4)x; 2x/3 = (2/3)x; -(3/5)x = -3x/5. Mixed-number coefficients written with clear spacing and converted to improper fractions: 2 1/2 x = (5/2)x. Fraction-decimal equivalence only for fractions that terminate within hundredths (simplest-form denominators 2, 4, 5, 10, 20, 25, 50, 100): x/4 = 0.25x; -(3/5)x = -0.6x. Coefficients with denominators such as 3, 6, 7, 9, 11, 12 stay in fraction form because their decimals repeat (x/3 is not 0.33x). 1/8 = 0.125 only as an explicitly marked optional thousandths case. Non-examples: 2x/3 vs 2/(3x); 0.33x vs x/3. Terminating fraction-decimal pairs are practised here to fluency (238-Q3). No calculator.",
+   "prior": [
+    {
+     "skill": "Fraction as division (a/b = a ÷ b)",
+     "topic": "primary.fractions.fractions-as-division",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Benchmark fraction-decimal equivalents (1/4 = 0.25, 3/5 = 0.6)",
+     "topic": "primary.numbers.decimals-place-value",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Rational coefficient as multiplier",
+     "topic": "subgoal:coefficient-as-multiplier",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.rounded-value-treated-as-exact",
+    "mc.expressions.reads-mixed-number-coefficient-as-product",
+    "mc.expressions.misreads-variable-over-number",
+    "mc.expressions.fractional-coefficient-forms-treated-as-different"
+   ],
+   "standards": [
+    "8.EE.C.7.b",
+    "7.EE.A.1",
+    "MA.8.AR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "fraction-bar-grouping",
+   "stage": 1,
+   "order": 3,
+   "title": "Treat a fraction bar over a binomial as a grouping symbol",
+   "new_element": "The fraction bar as a grouping symbol for a binomial numerator",
+   "cases": "(x + 2)/3 = (1/3)(x + 2) = x/3 + 2/3, contrasted with x + 2/3 and (1/3)x + 2. A subtracted fraction such as -(x - 3)/4, where the sign applies to the whole numerator. Only numerical denominators. No calculator.",
+   "prior": [
+    {
+     "skill": "Distributive property with rational factors",
+     "topic": "secondary-t5-18-expressions-expand-and-factor",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Equivalent coefficient notations",
+     "topic": "subgoal:equivalent-coefficient-forms",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.expressions.divides-only-one-term-of-numerator",
+    "mc.integers.distribute-negative-first-term-only"
+   ],
+   "standards": [
+    "8.EE.C.7.b",
+    "7.EE.A.1",
+    "MA.8.AR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "equivalent-equations-solution-set",
+   "stage": 1,
+   "order": 4,
+   "title": "Decide whether two rational-coefficient equations are equivalent by comparing their complete solution sets",
+   "new_element": "Equation equivalence judged by complete solution sets for rational-coefficient equations (a shared value suffices only when each solution is unique)",
+   "cases": "Short rational-coefficient transfer of secondary-t5-30 stage 1. Introductory pairs in which each equation is transformed reversibly into x = c, so both solution sets are exactly {c}: (1/2)x = 3 and x = 6; 0.4x + 1 = 3 and x = 5. Contrast with equivalent expressions, which are equal for every x. Non-example: x = 6 and 0.5(2x + 4) = x + 2 are both true at x = 6 but are not equivalent, because the second is true for every x. State explicitly: one shared value proves equivalence only when each equation is already known to have exactly one solution. Skip-on-mastery: students who pass a short entry check go straight to the delayed check.",
+   "prior": [
+    {
+     "skill": "Equivalence-preserving steps and the solution set (integer coefficients)",
+     "topic": "secondary-t5-30-solving-linear-equations",
+     "level": "understood",
+     "role": "transfer"
+    },
+    {
+     "skill": "A solution makes the equation true; check by substitution (6.EE.B.5)",
+     "topic": "secondary-t5-10-one-step-equations-and-inequalities",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Solve simple px + q = r equations",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Rational coefficient as multiplier",
+     "topic": "subgoal:coefficient-as-multiplier",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.equivalent-equation-vs-expression-identity",
+    "mc.functions-concept.unique-equation-for-graph",
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "8.EE.C.7",
+    "6.EE.B.5",
+    "HSA-REI.A.1",
+    "MA.8.AR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "scale-whole-equation",
+   "stage": 1,
+   "order": 5,
+   "title": "Explain why multiplying every term on both sides by the same nonzero number gives an equivalent equation",
+   "new_element": "Scaling a whole equation by a nonzero number as a transformation that keeps the solution set",
+   "cases": "Contrast pairs: x/2 + 1/3 = 5/6 vs 3x + 2 = 5 (all terms multiplied by 6, equivalent); x/2 + 1/3 = 5/6 vs 3x + 1/3 = 5/6 (one term scaled, not equivalent); 0.3x = 1.2 vs 3x = 12. Include negative and fractional multipliers, and multiplying by 0 as a non-example. No calculator.",
+   "prior": [
+    {
+     "skill": "Equivalent equations as same solution set",
+     "topic": "subgoal:equivalent-equations-solution-set",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Distributive property (scaling a sum scales every term)",
+     "topic": "secondary-t5-18-expressions-expand-and-factor",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Signed rational arithmetic for substitution checks",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.scales-only-some-terms",
+    "mc.linear-equations.any-same-operation-preserves",
+    "mc.linear-equations.transformed-equation-new-solution"
+   ],
+   "standards": [
+    "8.EE.C.7",
+    "HSA-REI.A.1",
+    "MA.8.AR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "choose-clearing-multiplier",
+   "stage": 1,
+   "order": 6,
+   "title": "Choose one positive integer multiplier that clears all denominators or decimal places, and identify the least one when asked",
+   "new_element": "Selecting a single positive integer clearing multiplier for all terms (any positive common multiple of the reduced denominators is valid; the least one is most efficient)",
+   "cases": "First write every fraction in simplest form, so the denominators used are those of reduced fractions (6/8 -> 3/4). Validity first: any positive common multiple of the reduced denominators clears the equation (the product of the denominators always works). Efficiency second: the least positive integer clearing multiplier, which is the LCM of the reduced denominators. LCD equal to one denominator (2, 4 -> 4); coprime denominators (3, 4 -> 12); shared factor (4, 6 -> 12 is least; 24 is valid but nonminimal). Decimals: the smallest power of 10 is set by the most decimal places (0.5x + 1.25 -> 100), but the least positive integer multiplier can be smaller (0.5 = 1/2 and 1.25 = 5/4, so 4 also works). Mixed fraction and decimal (0.5x + 1/3 -> 6 after writing 0.5 = 1/2). Teacher note: a non-integer multiplier such as 3/2 can also produce integer coefficients ((2/3)x + 4/3 = 2 -> x + 2 = 3); that is valid scaling, but items in this sub-goal ask for integer multipliers. Items say explicitly whether they ask for a positive integer clearing multiplier, the least positive integer one, or the smallest power of 10. Denominators up to 12, decimals to hundredths. No calculator.",
+   "prior": [
+    {
+     "skill": "Common denominator / common multiple of denominators up to 12",
+     "topic": "primary.fractions.create-common-denominators",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiplying decimals by powers of 10",
+     "topic": "primary.numbers.decimals-place-value",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Write a terminating decimal as an exact fraction (0.5 = 1/2, 1.25 = 5/4, 0.7 = 7/10); used only by the decimal-coefficient items",
+     "topic": "primary.numbers.decimals-place-value",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiplication facts",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Whole-equation scaling",
+     "topic": "subgoal:scale-whole-equation",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.only-powers-of-ten-clear-decimals",
+    "mc.fractions-concept.least-clearing-multiplier-from-unreduced-denominators",
+    "mc.linear-equations.only-one-multiplier-clears",
+    "mc.linear-equations.clearing-multiplier-too-small"
+   ],
+   "standards": [
+    "8.EE.C.7.b",
+    "MA.8.AR.2.1",
+    "A.5A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "clear-every-term-two-step",
+   "stage": 2,
+   "order": 7,
+   "title": "Clear fractions or decimals in a one-sided two-step equation by multiplying every term, then solve",
+   "new_element": "Applying the clearing multiplier to every term on both sides, including whole-number constants",
+   "cases": "x/3 + 1/2 = 5/6; (2/3)x - 4 = 6 (integer constant must also be scaled); 0.4x - 1.2 = 2.6; -(3/4)x + 2 = 1/2. Compare with solving directly by reciprocal or fraction arithmetic. Include non-integer and negative answers. From this sub-goal on, every solved item ends with a substitution check in the original equation (practice of the 6.EE.B.5 check; mastery assessed in stage 3). A quick rounded-coefficient estimate is added for one-sided equations like these; for later both-sides equations the estimate is made only after collecting x-terms and constants exactly (see estimate-reasonableness), and for identities and contradictions a solution-set check replaces the numerical estimate. Grade 7 review content (7.EE.B.4.a, MA.7.AR.2.2) at Grade 8 depth. No calculator.",
+   "prior": [
+    {
+     "skill": "Choose a clearing multiplier",
+     "topic": "subgoal:choose-clearing-multiplier",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solve px + q = r and p(x + q) = r fluently (7.EE.B.4.a)",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signed fraction and decimal arithmetic",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Integer-coefficient equations with parentheses and variables on both sides (L1, gates all of stage 2)",
+     "topic": "secondary-t5-30-solving-linear-equations",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.scales-only-some-terms",
+    "mc.exponential-log.multiplies-only-left-side-by-exponential-factor"
+   ],
+   "standards": [
+    "8.EE.C.7.b",
+    "7.EE.B.4.a",
+    "MA.8.AR.2.1",
+    "MA.7.AR.2.2",
+    "A.5A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "collect-like-terms-one-side",
+   "stage": 2,
+   "order": 8,
+   "title": "Solve an equation by first combining like terms with rational coefficients on one side",
+   "new_element": "Combining rational-coefficient like terms as the first step of solving",
+   "cases": "No parentheses, variable on one side: (3/4)x - (1/2)x + 2 = 1; 0.6x + 1.5 - 0.2x = 3.1. Denominators up to 12, include negative and non-integer solutions. No calculator.",
+   "prior": [
+    {
+     "skill": "Collect like terms with signed rational coefficients (7.EE.A.1)",
+     "topic": "secondary-t5-18-expressions-expand-and-factor",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solve px + q = r",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Equivalent equations",
+     "topic": "subgoal:equivalent-equations-solution-set",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.expressions.combines-unlike-terms",
+    "mc.integers.minus-sign-detached-from-term"
+   ],
+   "standards": [
+    "8.EE.C.7.b",
+    "7.EE.A.1",
+    "MA.8.AR.2.1",
+    "A.5A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "distribute-rational-factor",
+   "stage": 2,
+   "order": 9,
+   "title": "Solve p(x + q) = r and similar equations with a fractional, decimal or negative factor, by distributing or by multiplying by the reciprocal first",
+   "new_element": "Distributing a fractional or negative rational factor across a binomial inside an equation",
+   "cases": "(2/3)(x - 6) = 4 (reciprocal first is efficient); -(1/2)(4x - 6) = 9 (distributing a negative); 1.5(x + 0.4) = 4.5; -(1/2)(x - 4) + (1/4)x = 3. No calculator.",
+   "prior": [
+    {
+     "skill": "Distributive property with signed rational coefficients (stage-2 entry readiness requirement on the existing ancestor, not a new link)",
+     "topic": "secondary-t5-18-expressions-expand-and-factor",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Reciprocals and division by a fraction",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Clear and solve one-sided equations",
+     "topic": "subgoal:clear-every-term-two-step",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.integers.distribute-negative-first-term-only",
+    "mc.properties.partial-distribution"
+   ],
+   "standards": [
+    "8.EE.C.7.b",
+    "MA.8.AR.2.1",
+    "A.5A",
+    "HSA-REI.B.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "clear-binomial-numerators",
+   "stage": 2,
+   "order": 10,
+   "title": "Clear fractions whose numerators are binomials, keeping each numerator as a group",
+   "new_element": "Keeping a binomial numerator in parentheses when the clearing multiplier is applied",
+   "cases": "(x + 2)/3 = 4; (x - 1)/3 + x/2 = 5; (2x - 1)/5 = (x + 4)/2 (after clearing, an integer equation with variables on both sides, covered by L1); a subtracted binomial numerator x/2 - (x - 3)/4 = 2. No variables in denominators (those belong to secondary-t7-06). No calculator.",
+   "prior": [
+    {
+     "skill": "Fraction bar as grouping symbol",
+     "topic": "subgoal:fraction-bar-grouping",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Distribute a rational or negative factor",
+     "topic": "subgoal:distribute-rational-factor",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Clear every term",
+     "topic": "subgoal:clear-every-term-two-step",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Integer-coefficient equations with variables on both sides (L1, gates all of stage 2)",
+     "topic": "secondary-t5-30-solving-linear-equations",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.properties.ignores-grouping-symbols",
+    "mc.integers.distribute-negative-first-term-only",
+    "mc.linear-equations.cross-multiplies-sum"
+   ],
+   "standards": [
+    "8.EE.C.7.b",
+    "MA.8.AR.2.1",
+    "A.5A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "variables-both-sides-rational",
+   "stage": 2,
+   "order": 11,
+   "title": "Solve equations with variables on both sides and rational coefficients",
+   "new_element": "Collecting rational-coefficient variable terms from both sides",
+   "cases": "(1/2)x + 3 = (2/3)x - 1; 0.3x + 2 = 0.5x - 1.4; (1/2)x + 3 = (3/2)x - 1. The net coefficient of x becomes negative; the variable ends up isolated on the right; negative or fractional solutions; supplied two-plan cost comparisons (equation given). Estimates are made only after x-terms and constants are collected exactly. No calculator.",
+   "prior": [
+    {
+     "skill": "Variables on both sides with integer coefficients and parentheses",
+     "topic": "secondary-t5-30-solving-linear-equations",
+     "level": "fluent",
+     "role": "transfer"
+    },
+    {
+     "skill": "Combine rational like terms in an equation",
+     "topic": "subgoal:collect-like-terms-one-side",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Clear every term",
+     "topic": "subgoal:clear-every-term-two-step",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.moves-term-without-sign-change",
+    "mc.calculus.dydx-not-collected",
+    "mc.linear-equations.unknown-on-both-sides-gap"
+   ],
+   "standards": [
+    "8.EE.C.7.b",
+    "8.8C",
+    "7A.7E",
+    "MA.8.AR.2.1",
+    "A.5A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "plan-multi-step-strategy",
+   "stage": 2,
+   "order": 12,
+   "title": "Plan and carry out a full multi-step solution, choosing an efficient order and an exact number representation",
+   "new_element": "Strategic choice and sequencing of known moves (distribute, clear, collect, isolate)",
+   "cases": "(3/4)(x - 8) = (1/2)x + 2; 0.2(5x - 3) = 1.4 - x/2; 0.5(x - 2) + x/3 = 0.25x + 2.5 (mixed fractions and decimals, solved exactly without rounding); a mixed-number coefficient (2 1/2 x - 3 = x + 6); a case where clearing is not worth it ((3/5)x = 12: multiply by 5/3). Compressed lines (e.g. distribute and combine in one step) are accepted when every component step is valid. Any exact equivalent answer form is accepted (16/3, 5 1/3); rounded decimals are not exact answers. No calculator.",
+   "prior": [
+    {
+     "skill": "Distribute a rational factor",
+     "topic": "subgoal:distribute-rational-factor",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Clear binomial numerators",
+     "topic": "subgoal:clear-binomial-numerators",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Variables on both sides with rational coefficients",
+     "topic": "subgoal:variables-both-sides-rational",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Exact fraction-decimal conversion (7.NS.A.2.d)",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.intermediate-precision-always-invalid",
+    "mc.estimation.method-not-chosen-from-numbers"
+   ],
+   "standards": [
+    "8.EE.C.7.b",
+    "8.8C",
+    "7A.7E",
+    "MA.8.AR.2.1",
+    "A.5A",
+    "HSA-REI.B.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "identity-after-cancel",
+   "stage": 2,
+   "order": 13,
+   "title": "Recognize an identity (infinitely many solutions) when rational-coefficient variable terms cancel to a true statement",
+   "new_element": "Recognizing the identity case (a = a, every real number a solution) in rational-coefficient equations after distributing or clearing",
+   "cases": "Short rational-coefficient transfer of secondary-t5-30 stage 3: equations whose identity status is visible only after distributing or clearing: (1/2)(x + 2) = 0.5x + 1; 0.5(2x + 4) = x + 2. Domain is the real numbers. The solution-set check (test two different values) replaces a numerical estimate here. Skip-on-mastery: students who show prior mastery on an entry item go to the delayed check; students without it get a brief worked introduction of what a = a means, so the sub-goal does not depend on t5-30 stage 3 having been completed (238-Q2).",
+   "prior": [
+    {
+     "skill": "Number of solutions of a linear equation (8.EE.C.7.a), integer cases",
+     "topic": "secondary-t5-30-solving-linear-equations",
+     "level": "understood",
+     "role": "transfer"
+    },
+    {
+     "skill": "Equivalent equations as same solution set",
+     "topic": "subgoal:equivalent-equations-solution-set",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Full multi-step solving",
+     "topic": "subgoal:plan-multi-step-strategy",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.zero-vs-no-solution"
+   ],
+   "standards": [
+    "8.EE.C.7.a",
+    "8.EE.C.7",
+    "MA.8.AR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "contradiction-after-cancel",
+   "stage": 2,
+   "order": 14,
+   "title": "Recognize a contradiction (no solution) when rational-coefficient variable terms cancel to a false statement",
+   "new_element": "Recognizing the contradiction case (a = b, empty solution set) in rational-coefficient equations after distributing or clearing",
+   "cases": "Short rational-coefficient transfer of secondary-t5-30 stage 3: (1/2)(x + 2) = 0.5x + 2; 0.25(4x - 8) = x + 1. Mix with identity and one-solution cases. Students also write their own example of each type by changing one number in a given rational-coefficient equation (8.EE.C.7.a 'give examples'). A solution-set check replaces a numerical estimate. Skip-on-mastery as for identity-after-cancel.",
+   "prior": [
+    {
+     "skill": "Identity after cancelling",
+     "topic": "subgoal:identity-after-cancel",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Full multi-step solving",
+     "topic": "subgoal:plan-multi-step-strategy",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.cancellation-always-infinitely-many"
+   ],
+   "standards": [
+    "8.EE.C.7.a",
+    "8.EE.C.7",
+    "MA.8.AR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "check-in-original",
+   "stage": 3,
+   "order": 15,
+   "title": "Check a candidate solution by substituting it into the ORIGINAL equation and evaluating each side separately",
+   "new_element": "An independent substitution check anchored to the original equation",
+   "cases": "Supplied candidates and the student's own answers: integer, fractional, negative and decimal (money) candidates; correct and incorrect candidates; a candidate that satisfies a wrongly transformed later line but not the original. Checking is practised from clear-every-term-two-step onward; this sub-goal is the mastery gate. No calculator.",
+   "prior": [
+    {
+     "skill": "Evaluate expressions with order of operations",
+     "topic": "primary.numbers.order-of-operations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signed fraction and decimal arithmetic",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "A solution makes the equation true (6.EE.B.5)",
+     "topic": "secondary-t5-10-one-step-equations-and-inequalities",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Meaning of a solution / equivalent equations",
+     "topic": "subgoal:equivalent-equations-solution-set",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.equal-sign.run-on-chain",
+    "mc.linear-equations.derived-equation-check-proves-original",
+    "mc.reasoning-language.check-by-repeating-same-steps"
+   ],
+   "standards": [
+    "6.EE.B.5",
+    "8.EE.C.7.b",
+    "MA.8.AR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "estimate-reasonableness",
+   "stage": 3,
+   "order": 16,
+   "title": "Make a quick benchmark estimate of the solution to judge whether an answer is reasonable",
+   "new_element": "Estimating a solution from benchmark-rounded numbers after the equation is in a safe form",
+   "cases": "One-sided equations: round coefficients and constants to benchmarks (0.48x is about x/2; 2.98 is about 3); compare sign and size of the candidate. Both-sides equations: first collect x-terms and constants exactly, keeping small nonzero differences (0.48x + 2 = 0.49x + 3 becomes -0.01x = 1, so x = -100), then estimate from the collected form; non-example showing why rounding both sides' coefficients to 0.5 before collecting wrongly produces a contradiction. Identities and contradictions: no numerical estimate; check the solution set instead (test two values). Context sense (a price cannot be negative). Estimation prompts appear in stage-2 practice from clear-every-term-two-step onward under these rules; this sub-goal is the mastery check. Estimation by bounds and benchmarks, not formal rounding rules (P28). No calculator.",
+   "prior": [
+    {
+     "skill": "Estimation with rational numbers (7.EE.B.3)",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Solve simple px + q = r equations with benchmark numbers",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Benchmark coefficient equivalents (0.5x = x/2)",
+     "topic": "subgoal:equivalent-coefficient-forms",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.accepts-result-without-size-check",
+    "mc.estimation.equal-after-rounding-means-equal"
+   ],
+   "standards": [
+    "7.EE.B.3",
+    "8.EE.C.7.b"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "justify-steps-properties",
+   "stage": 3,
+   "order": 17,
+   "title": "Justify each nontrivial step by naming the property of operations or property of equality it uses",
+   "new_element": "Property names as justifications that connect successive equivalent equations",
+   "cases": "Multiplication property of equality (scaling by a common multiple, nonzero), distributive property, combining like terms, addition/subtraction property of equality, division by a nonzero number. Expression rewrites vs equation transformations. A compressed arrow (distribute and combine in one line) is justified by naming each component operation. US property names as in HSA-REI.A.1.",
+   "prior": [
+    {
+     "skill": "Properties of operations (6.EE.A.3, 7.EE.A.1)",
+     "topic": "secondary-t5-18-expressions-expand-and-factor",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Whole-equation scaling and the zero exception",
+     "topic": "subgoal:scale-whole-equation",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Full multi-step solving",
+     "topic": "subgoal:plan-multi-step-strategy",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.move-and-change-sign-justification"
+   ],
+   "standards": [
+    "HSA-REI.A.1",
+    "8.EE.C.7.b",
+    "7.EE.A.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "locate-first-invalid-step",
+   "stage": 3,
+   "order": 18,
+   "title": "Locate and repair the first invalid transformation in a worked solution",
+   "new_element": "Auditing a worked solution for the first step that does not keep the solution set",
+   "cases": "One planted error at a time: one term not scaled when clearing, first-term-only distribution, lost negative sign, wrong sign when collecting, arithmetic slip, division by zero. A fully correct solution as a control. Later, mixed error types.",
+   "prior": [
+    {
+     "skill": "Step justification",
+     "topic": "subgoal:justify-steps-properties",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Substitution check",
+     "topic": "subgoal:check-in-original",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Clearing with binomial numerators",
+     "topic": "subgoal:clear-binomial-numerators",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.familiar-looking-step-is-valid",
+    "mc.linear-equations.error-located-at-first-suspicious-result",
+    "mc.reasoning-language.judges-work-by-final-answer"
+   ],
+   "standards": [
+    "HSA-REI.A.1",
+    "8.EE.C.7.b",
+    "MA.8.AR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "check-versus-justification",
+   "stage": 3,
+   "order": 19,
+   "title": "Distinguish checking one value from justifying that a rewrite is valid for all values",
+   "new_element": "The logical limits of a numerical check (one value vs all values)",
+   "cases": "An invalid expression rewrite that happens to agree at a tested value (0.5(x + 2) vs 0.5x + x agree at x = 1 only); a counterexample that disproves a claimed identity; contrast with a property-based justification. The counterexample logic is taught here in-topic (P23).",
+   "prior": [
+    {
+     "skill": "Substitution check",
+     "topic": "subgoal:check-in-original",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Step justification",
+     "topic": "subgoal:justify-steps-properties",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Equivalent expressions (7.EE.A.1)",
+     "topic": "secondary-t5-18-expressions-expand-and-factor",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "HSA-REI.A.1",
+    "7.EE.A.1",
+    "8.EE.C.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "interpret-solution-in-context",
+   "stage": 3,
+   "order": 20,
+   "title": "Solve and interpret a rational-coefficient equation in a supplied real-world model, checking units and feasibility",
+   "new_element": "Interpreting the solution and checking its feasibility in context",
+   "cases": "Supplied models only (no equation writing here): two plans A = 4 + 0.75g and B = 7 + 0.50g dollars; recipe amounts in cups; prices in dollars and cents; distances in miles. A nonnegative or whole-number variable where the context requires it. Unit checks taught in-topic. No sales-tax or percent-discount contexts (Percent applications, secondary-t5-43, is not an ancestor). Calculator allowed only for the final money arithmetic when the item is marked 'calculator'; default 'no calculator'.",
+   "prior": [
+    {
+     "skill": "Interpret a supplied linear expression as a quantity with units",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Variables on both sides with rational coefficients",
+     "topic": "subgoal:variables-both-sides-rational",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Substitution check",
+     "topic": "subgoal:check-in-original",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.context-domain-all-reals"
+   ],
+   "standards": [
+    "8.EE.C.7.b",
+    "8.8C",
+    "7A.7E",
+    "MA.8.AR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "model-comparison-both-sides",
+   "stage": 3,
+   "order": 21,
+   "title": "Write a both-sides equation or inequality with rational coefficients that models a comparison situation, then solve and verify the equation in context",
+   "new_element": "Constructing a model with the variable on both sides from a comparison context (context to relation)",
+   "cases": "Comparison situations with rational coefficients and constants: two pricing plans, two savings accounts, two growing or shrinking quantities, e.g. 25 + 0.5x = 10 + 0.75x for 'same cost' and 25 + 0.5x < 10 + 0.75x for 'plan A is cheaper'. Define one variable with units; explain what each side and each term means; choose =, <, >, <= or >= from the wording of the question ('the same', 'cheaper', 'at least', 'no more than'). Equations are solved exactly and verified in context (8.8C). Inequalities are written and interpreted only, and checked by testing a value; solving inequalities with variables on both sides is not part of this topic (owned by the inequality topics, A.5B / MA.8.AR.2.2 scope). Dollars and cents, US customary units. Merges coverage additions for 7A.7C and 8.8A/8.8C.",
+   "prior": [
+    {
+     "skill": "Write two-step equations and inequalities from a context; inequality symbols and their wording (7.EE.B.4)",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Interpret a linear expression as a quantity with units",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Variables on both sides with rational coefficients",
+     "topic": "subgoal:variables-both-sides-rational",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Interpret a solution in a supplied model",
+     "topic": "subgoal:interpret-solution-in-context",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.expressions.defines-variable-incompletely",
+    "mc.expressions.writes-operations-in-word-order",
+    "mc.linear-equations.bound-phrase-direction-reversed"
+   ],
+   "standards": [
+    "8.8A",
+    "8.8C",
+    "7A.7C",
+    "7A.7E",
+    "MA.912.AR.2.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "write-context-for-relation",
+   "stage": 3,
+   "order": 22,
+   "title": "Write a real-world problem that matches a given both-sides equation or inequality with rational coefficients",
+   "new_element": "Translating a given relation with the variable on both sides into a matching context (relation to context)",
+   "cases": "Given relations such as 12 + 0.25x = 4 + 0.75x, 3.5x + 12 = 5x, or 40 - 2x >= 15 + 0.5x. Define the variable, give each side a meaning with units, state the question the solution answers, and check that the story fits the coefficients, the constants and the relation symbol (strict vs inclusive). For equations, solve and confirm the solution makes sense in the story; for inequalities, test one value that should and one that should not satisfy the story. Dollars and cents, US customary units. Merges coverage additions for 7A.7D and 8.8B.",
+   "prior": [
+    {
+     "skill": "Model a comparison with the variable on both sides",
+     "topic": "subgoal:model-comparison-both-sides",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Interpret a linear expression as a quantity with units",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Substitution check",
+     "topic": "subgoal:check-in-original",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.story-wrong-structure",
+    "mc.linear-functions.drops-slope-sign"
+   ],
+   "standards": [
+    "8.8B",
+    "7A.7D"
+   ],
+   "scope": "state"
+  }
+ ]
+}

@@ -1,0 +1,765 @@
+{
+ "id": "primary.geometry.read-map-scale-legend-distance",
+ "title": "Read a map: map key, scale, and estimating distance",
+ "strand": "Geometry",
+ "grade": "7",
+ "grade_note": "7",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Use the map key (legend) to find the places in a distance question and identify their designated location points, explaining that location icons and road-line widths do not show the real size of places or roads (mapped area outlines can be to scale); explain with a labeled strip that the same scale holds everywhere on one map, so every inch (or cm) represents the same real distance; read what each labeled interval of a zero-left scale bar represents; and tell straight-line distance (as the crow flies) apart from distance along a route, on at least 4 of 5 items per part."
+  },
+  {
+   "stage": 2,
+   "text": "Find real distances on simple maps and always report the real-world unit: lay a scale bar along a segment (whole, then half and quarter intervals); measure map lengths exactly to the 1/4 inch or 1/2 cm and round lengths between marks to the nearest 1/4 inch or 1/2 cm; derive a whole-number unit scale from a friendly scale bar (2 inches for 4 miles gives 1 inch represents 2 miles); convert map lengths up to 9 units with a unit scale such as '1 inch represents 2 miles' or '1 cm represents 5 km' (scale values 1, 2, 4, 5, 8 or 10); estimate distances by eye with the scale bar, giving a low-high range or a rounded estimate and naming the benchmark used; and find the length of a route of 2-4 straight segments by converting each segment and adding (whole-mile results, totals within 10). General non-unit verbal scales (2 inches represent 5 miles), fractional unit rates and representative-fraction scales (1:24,000) are excluded and belong to use-map-scale."
+  },
+  {
+   "stage": 3,
+   "text": "Check a distance found on a map against supplied real-world evidence of the same distance (road sign, trip meter, measuring wheel, known local distance): choose evidence with the same endpoints, distance type and unit; judge plausibility against a benchmark and agreement within a stated tolerance (with the difference shown on a half-mile number line or supplied); explain why the same map-measurement error represents a greater real-distance error when each map inch represents more miles; and name and correct the likely error (wrong endpoint, missing section, additive scale, wrong unit, misread scale bar, zero-point error) or state that the evidence is not enough, on at least 4 of 5 unfamiliar cases."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "7.G.A.1",
+   "4.MD.A.2",
+   "3.MD.B.4",
+   "4.NF.B.4",
+   "2.MD.A.3",
+   "6.RP.A.3.b"
+  ],
+  "teks": [
+   "7.5C",
+   "4.8C",
+   "2.9D",
+   "2.9E",
+   "3.7A",
+   "5.3I",
+   "6.5A"
+  ],
+  "best": [
+   "MA.7.GR.1.5",
+   "MA.4.M.2.1",
+   "MA.4.M.1.1",
+   "MA.3.M.1.1",
+   "MA.4.FR.2.4",
+   "MA.2.M.1.1",
+   "MA.6.AR.3.2"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.geometry.read-floor-plan-basic",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "legend-locate",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.ratios.scale-drawing-reality-calculations",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "unit-scale-whole",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.fractions.multiply-whole-number-by-fraction",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "bar-fraction-intervals",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.measurement.estimate-with-benchmarks",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "estimate-with-bar",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.measurement.speed-concept-mph-kmh",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "benchmark-check",
+   "kind": "recommended",
+   "role": "component",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "legend-locate",
+   "stage": 1,
+   "order": 1,
+   "title": "Use the map key (legend) to find the places in a distance question and the location point to measure from",
+   "new_element": "Legend symbol-to-meaning lookup that fixes the two measurement endpoints (designated location points)",
+   "cases": "3-6 pictorial and abstract symbols (dot size for town size, line style for road type, color for land use); labeled endpoint dots; start without overlapping symbols or clutter; point icons and road-line widths that do not encode real object size, contrasted with a mapped area boundary (lake outline) that is drawn to scale",
+   "prior": [
+    {
+     "skill": "Read symbols on a top-view plan (symbol stands for an object)",
+     "topic": "primary.geometry.read-floor-plan-basic",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.measures-from-symbol-edge",
+    "mc.data-displays.symbol-appearance-as-object-property"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "7.5C",
+    "MA.7.GR.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "uniform-scale",
+   "stage": 1,
+   "order": 2,
+   "title": "Apply the scale idea to maps: every map inch represents the same real distance, everywhere on the map",
+   "new_element": "Map application of the established scale correspondence (same scale everywhere on one map; map size vs. real distance)",
+   "cases": "One map inch represents 1, 2, 5 or 10 miles; compare 1, 2 and 3 equal intervals; the same region on two maps of different size; the contrast between 'represents' and a physical equality",
+   "prior": [
+    {
+     "skill": "Conceptual scale: a drawing length corresponds to a real length",
+     "topic": "primary.ratios.scale-introduction",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Relative size of inch vs. mile, cm vs. km",
+     "topic": "primary.measurement.length-units-mi-mm-km",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.scale-statement-as-equality",
+    "mc.ratio-rate.map-enlargement-changes-real-distance",
+    "mc.ratio-rate.drawing-length-used-as-actual",
+    "mc.ratio-rate.additive-keep-difference"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "7.5C",
+    "MA.7.GR.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "scale-bar-read",
+   "stage": 1,
+   "order": 3,
+   "title": "Read a scale bar as a number line: find the real distance each labeled interval represents",
+   "new_element": "Scale bar as a number line of relabeled intervals (interval value)",
+   "cases": "Zero at the left end; one unit only (miles); equal labeled intervals of 1, 2, 5 or 10 miles; read the value of one interval and of a labeled point; no conversion to distance per inch yet",
+   "prior": [
+    {
+     "skill": "Ruler as a number line: read intervals, not marks",
+     "topic": "primary.measurement.measure-length-ruler",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Uniform map-to-ground correspondence",
+     "topic": "subgoal:uniform-scale",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.count.counts-points-not-intervals",
+    "mc.measurement-units.scale-bar-total-as-one-interval"
+   ],
+   "standards": [
+    "4.MD.A.2",
+    "7.G.A.1",
+    "7.5C",
+    "MA.7.GR.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "straight-vs-route",
+   "stage": 1,
+   "order": 4,
+   "title": "Distinguish straight-line distance ('as the crow flies') from distance along a given route",
+   "new_element": "Distance type: direct separation vs. route length",
+   "cases": "Same two endpoints joined by a direct segment and by a route with 1-2 bends; a straight route where the two are equal; road around a lake or hill",
+   "prior": [
+    {
+     "skill": "Locate measurement endpoints with the map key",
+     "topic": "subgoal:legend-locate",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Length as an attribute measured along a path",
+     "topic": "primary.measurement.measure-length-ruler",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.straight-line-for-route"
+   ],
+   "standards": [
+    "4.MD.A.2",
+    "4.8C",
+    "MA.4.M.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "bar-iterate",
+   "stage": 2,
+   "order": 5,
+   "title": "Find a real distance by laying copies of the scale bar (paper strip) along a map segment, counting whole intervals",
+   "new_element": "Iterating the scale bar as a measuring unit along a segment",
+   "cases": "Bars labeled 0, 2, 4, 6 mi or 0, 5, 10 mi; segments of 1-5 whole bar lengths in different orientations; results of at most 50 miles; as a final variation, dual mi/km bars (use the miles side only)",
+   "prior": [
+    {
+     "skill": "Scale bar interval value",
+     "topic": "subgoal:scale-bar-read",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Iterate a unit without gaps or overlaps",
+     "topic": "primary.measurement.measure-length-ruler",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Skip count by 2s, 5s and 10s",
+     "topic": "primary.numbers.multiplication-facts-2-5-10-introduction",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.count.counts-points-not-intervals",
+    "mc.measurement-units.gaps-or-overlaps-iterating"
+   ],
+   "standards": [
+    "4.MD.A.2",
+    "7.G.A.1",
+    "4.8C",
+    "7.5C",
+    "MA.4.M.2.1",
+    "MA.7.GR.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "bar-fraction-intervals",
+   "stage": 2,
+   "order": 6,
+   "title": "Interpret half and quarter bar intervals and the leftover piece after whole intervals",
+   "new_element": "Fractional scale-bar intervals",
+   "cases": "First labeled half-intervals, then quarter-intervals; 1 1/2 to 4 3/4 bar lengths; interval values 2, 4 or 8 miles, so that results are whole or half miles; as a final variation, a divided bar whose subdivided section lies to the left of 0. Preceded by a short entry probe of reading halves and quarters on a number line beyond 1 (fluent), because the graph guarantees that skill only at 'demonstrated once' through the fraction-multiplication ancestor path",
+   "prior": [
+    {
+     "skill": "Iterating whole scale-bar intervals",
+     "topic": "subgoal:bar-iterate",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Halves and quarters as lengths on a number line beyond 1",
+     "topic": "primary.fractions.fractions-on-number-line",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a whole number by halves, quarters and simple mixed numbers",
+     "topic": "primary.fractions.multiply-whole-number-by-fraction",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.fractions-concept.subdivision-read-as-whole-unit",
+    "mc.measurement-units.rounds-reading-wrongly"
+   ],
+   "standards": [
+    "4.MD.A.2",
+    "4.NF.B.4",
+    "3.7A",
+    "5.3I",
+    "MA.4.FR.2.4",
+    "MA.4.M.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "ruler-map-measure",
+   "stage": 2,
+   "order": 7,
+   "title": "Measure the exact straight-line map distance between two points with a ruler (whole, half and quarter inches; whole and half cm)",
+   "new_element": "Point-to-point ruler measurement between map locations in any orientation, with exact readings on marks",
+   "cases": "Segments drawn at exact lengths: whole inches, then half inches, then quarter inches; cm and half cm (written as fractions, for example 3 1/2 cm, not 3.5 cm); diagonal segments not parallel to the page edge; shifted starts only at whole-number marks with endpoint readings within 10, solved by the whole-plus-fraction strategy (count whole inches from the start mark, then add the fractional part); no rounding between marks (see ruler-round). Arbitrary fractional starting marks (start at 1 1/4) are an optional extension that needs subtraction with mixed numbers (4.NF.B.3.c) and is not in the core",
+   "prior": [
+    {
+     "skill": "Ruler measurement with zero alignment and whole-number shifted starts",
+     "topic": "primary.measurement.measure-length-ruler",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read halves and quarters on a number line",
+     "topic": "primary.fractions.fractions-on-number-line",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.end-reading-as-length",
+    "mc.measurement-units.aligns-at-ruler-end-or-1"
+   ],
+   "standards": [
+    "3.MD.B.4",
+    "2.9D",
+    "MA.3.M.1.1",
+    "MA.4.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "ruler-round",
+   "stage": 2,
+   "order": 8,
+   "title": "Round a map length that falls between ruler marks to the nearest 1/4 inch or 1/2 cm",
+   "new_element": "Choosing the nearer mark for an endpoint that falls between marks",
+   "cases": "Zero-aligned measurements only; true lengths at least 1/16 inch (or 1 mm) away from a rounding boundary; endpoints just past a mark, just before a mark and near the middle of a quarter-inch section; same rule for half cm; record the rounded length with its unit",
+   "prior": [
+    {
+     "skill": "Exact point-to-point ruler measurement",
+     "topic": "subgoal:ruler-map-measure",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Compare positions of halves and quarters on a number line",
+     "topic": "primary.fractions.fractions-on-number-line",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.rounds-reading-wrongly",
+    "mc.measurement-units.rounds-to-whole-unit-ignoring-increment"
+   ],
+   "standards": [
+    "3.MD.B.4",
+    "2.9D",
+    "MA.3.M.1.1",
+    "MA.4.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "unit-scale-whole",
+   "stage": 2,
+   "order": 9,
+   "title": "Convert a whole-number map length to a real distance with a unit verbal scale (1 inch represents N miles; 1 cm represents N km)",
+   "new_element": "Integrating the established forward conversion with a measured map length and the real-world unit (map-context application)",
+   "cases": "Map lengths of 1-9 inches; N = 1, 2, 4, 5, 10 (all products within 100); separate metric items with whole cm and km; no conversion between systems. Preceded by an entry probe of the multiplication facts used (x1, x2, x4, x5, x8, x10). N = 25 only as an optional extension after a separate check of multiplying by 25",
+   "prior": [
+    {
+     "skill": "Forward drawing-to-real conversion with a unit scale",
+     "topic": "primary.ratios.scale-drawing-reality-calculations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiplication facts within 100 for the factors used (x1, x2, x4, x5, x8, x10)",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Point-to-point ruler measurement",
+     "topic": "subgoal:ruler-map-measure",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.wrong-unit-on-scale-result",
+    "mc.ratio-rate.wrong-form-proportional-equation",
+    "mc.ratio-rate.divides-by-rate-when-multiplying-needed"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "4.MD.A.2",
+    "7.5C",
+    "4.8C",
+    "MA.7.GR.1.5",
+    "MA.4.M.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "bar-to-unit-scale",
+   "stage": 2,
+   "order": 10,
+   "title": "Find what one inch (or cm) represents by measuring a friendly scale bar with a ruler",
+   "new_element": "Normalizing a scale bar to a whole-number unit verbal scale (value per inch or per cm)",
+   "cases": "Bars of 1, 2 or 4 whole inches (or whole cm) labeled with totals that divide evenly so the unit scale is a whole number (2 inches for 4 miles, 4 inches for 20 miles); then bars with 1/2-inch sections each labeled 1 mile; 0 at the left end; one unit only. Deriving a whole-number unit scale from these friendly bars is in scope; bars or verbal scales whose unit rate is not a whole number (2 inches represent 5 miles) belong to use-map-scale",
+   "prior": [
+    {
+     "skill": "Scale bar interval value",
+     "topic": "subgoal:scale-bar-read",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Point-to-point ruler measurement",
+     "topic": "subgoal:ruler-map-measure",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Meaning of '1 inch represents N miles'",
+     "topic": "subgoal:unit-scale-whole",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Division facts within 100",
+     "topic": "primary.numbers.division-facts",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.unit-rate-division-reversed",
+    "mc.measurement-units.scale-bar-total-as-one-interval"
+   ],
+   "standards": [
+    "6.RP.A.3.b",
+    "7.G.A.1",
+    "6.5A",
+    "7.5C",
+    "MA.6.AR.3.2",
+    "MA.7.GR.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "unit-scale-fraction",
+   "stage": 2,
+   "order": 11,
+   "title": "Convert fractional map lengths (halves and quarters) with a unit verbal scale",
+   "new_element": "Fraction-times-whole step inside a scale conversion",
+   "cases": "1/4 to 5 inches in quarter-inch steps; 1 inch represents 2, 4, 8 or 10 miles; 3 1/2 cm at 1 cm represents 2 km (fraction notation, no decimals); no general decimal or fractional scale factors",
+   "prior": [
+    {
+     "skill": "Whole-number unit-scale conversion",
+     "topic": "subgoal:unit-scale-whole",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Exact ruler measurement to the quarter inch",
+     "topic": "subgoal:ruler-map-measure",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Rounding a length to the nearest quarter inch",
+     "topic": "subgoal:ruler-round",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a whole number by halves, quarters and simple mixed numbers",
+     "topic": "primary.fractions.multiply-whole-number-by-fraction",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.operates-on-whole-part-only",
+    "mc.decimals.intermediate-precision-always-invalid"
+   ],
+   "standards": [
+    "4.NF.B.4",
+    "4.MD.A.2",
+    "7.G.A.1",
+    "5.3I",
+    "7.5C",
+    "MA.4.FR.2.4",
+    "MA.7.GR.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "estimate-with-bar",
+   "stage": 2,
+   "order": 12,
+   "title": "Estimate a real distance by eye against the scale bar, without a ruler, and round to a sensible value",
+   "new_element": "Visual estimation of map distance using the scale bar as a benchmark",
+   "cases": "Segments falling between whole or half bar intervals; short (under 2 bar lengths) vs. long distances; mi and km (separate items); give a low-high range or a rounded estimate and name the bar benchmark used; then measure and check whether the measured value is inside the student's own bounds",
+   "prior": [
+    {
+     "skill": "Estimate lengths with whole-unit and half-unit benchmarks",
+     "topic": "primary.measurement.estimate-with-benchmarks",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Iterating whole and fractional bar intervals",
+     "topic": "subgoal:bar-fraction-intervals",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Whole-number unit-scale conversion",
+     "topic": "subgoal:unit-scale-whole",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.estimate-as-unanchored-guess",
+    "mc.data-displays.visual-estimate-as-exact"
+   ],
+   "standards": [
+    "2.MD.A.3",
+    "7.G.A.1",
+    "2.9E",
+    "MA.2.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "route-length",
+   "stage": 2,
+   "order": 13,
+   "title": "Find the real length of a route made of 2-4 straight segments by measuring and converting each segment, then adding",
+   "new_element": "Route length as the sum of scaled straight segments",
+   "cases": "2-4 sections, each 1/4 to 3 inches long; convert each segment first, then add; scale values chosen so each converted section is a whole number of miles; route totals of at most 10 miles; a winding road approximated by segments. Curved routes measured with string and routes whose converted sections are mixed numbers (needing mixed-number addition) are optional extensions, not core",
+   "prior": [
+    {
+     "skill": "Straight-line vs. route distance",
+     "topic": "subgoal:straight-vs-route",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Fractional unit-scale conversion",
+     "topic": "subgoal:unit-scale-fraction",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add small whole numbers",
+     "topic": "primary.numbers.addition-to-10",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.loses-track-around-the-boundary",
+    "mc.measurement-units.straight-line-for-route",
+    "mc.ratio-rate.scales-only-one-length-component"
+   ],
+   "standards": [
+    "4.MD.A.2",
+    "7.G.A.1",
+    "4.8C",
+    "7.5C",
+    "MA.4.M.2.1",
+    "MA.7.GR.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "select-evidence",
+   "stage": 3,
+   "order": 14,
+   "title": "Choose independent real-world evidence that measures the same distance (same endpoints, distance type and unit)",
+   "new_element": "Selecting a comparable independent measurement",
+   "cases": "Road-sign distance, trip-meter reading, measuring-wheel record, known local distance; invalid choices: recalculating the same map, or a driving distance used to check a straight-line distance",
+   "prior": [
+    {
+     "skill": "Straight-line vs. route distance",
+     "topic": "subgoal:straight-vs-route",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Route length from segments",
+     "topic": "subgoal:route-length",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.straight-line-for-route",
+    "mc.reasoning-language.check-by-repeating-same-steps"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "7.5C",
+    "MA.7.GR.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "benchmark-check",
+   "stage": 3,
+   "order": 15,
+   "title": "Judge whether a map distance is reasonable against a benchmark (known distance, road sign, type of trip)",
+   "new_element": "Benchmark plausibility check of a computed distance",
+   "cases": "A known local distance (school to home, a city block about 1/10 to 1/20 mile); road-sign and trailhead-sign miles; a distance implausible for the trip described (a 40-mile walk to the playground); answers off by a factor of 10. Travel-time checks (walking about 3 mph, driving about 60 mph) are an optional extension with primary.measurement.speed-concept-mph-kmh as a non-blocking recommendation",
+   "prior": [
+    {
+     "skill": "Benchmark distances (block, mile, km)",
+     "topic": "primary.measurement.estimate-with-benchmarks",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Whole-number unit-scale conversion",
+     "topic": "subgoal:unit-scale-whole",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Division within 100 for reverse checks",
+     "topic": "primary.numbers.division-facts",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.accepts-result-without-size-check"
+   ],
+   "standards": [
+    "4.MD.A.2",
+    "7.G.A.1",
+    "4.8C",
+    "MA.4.M.2.1",
+    "MA.7.GR.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "error-scaling",
+   "stage": 3,
+   "order": 16,
+   "title": "Explain why the same map-measurement error represents a greater real-distance error when each map inch represents more miles",
+   "new_element": "Error magnification by the scale value",
+   "cases": "A 1/4-inch error at 1 inch represents 1 mile vs. at 1 inch represents 20 miles; the same error on two maps with different miles per inch; no large-scale/small-scale terminology",
+   "prior": [
+    {
+     "skill": "Fractional unit-scale conversion",
+     "topic": "subgoal:unit-scale-fraction",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.error-not-scaled-through-operation"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "4.NF.B.4",
+    "7.5C",
+    "MA.7.GR.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "tolerance-agreement",
+   "stage": 3,
+   "order": 17,
+   "title": "Decide whether a map distance and an independent measurement agree within a stated tolerance",
+   "new_element": "Agreement judged by comparing the difference with a stated tolerance",
+   "cases": "Whole and half miles, at most 50 miles; both values shown on a number-line excerpt marked in half miles (so the gap is read as a length), or the difference supplied; same route and same unit; tolerance given (for example within 1 mile); at least one case outside the tolerance; no percent-error formula, no decimals. Computing differences such as 32 - 28 1/2 symbolically is an optional extension that would need subtraction with mixed numbers (4.NF.B.3.c); no link is added for it",
+   "prior": [
+    {
+     "skill": "Comparable independent evidence",
+     "topic": "subgoal:select-evidence",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Error magnification by the scale",
+     "topic": "subgoal:error-scaling",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Read the gap between two points on a number line in whole and half units",
+     "topic": "primary.fractions.fractions-on-number-line",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.rough-match-as-confirmation",
+    "mc.reasoning-language.model-judged-all-or-nothing"
+   ],
+   "standards": [
+    "4.MD.A.2",
+    "7.G.A.1",
+    "4.8C",
+    "MA.4.M.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "diagnose-discrepancy",
+   "stage": 3,
+   "order": 18,
+   "title": "Use the recorded work and the comparison evidence to find the likely cause of a distance discrepancy and correct it",
+   "new_element": "Evidence-based diagnosis of the error source",
+   "cases": "One error at a time: wrong endpoint, left-out route section, additive scale operation, wrong unit, scale-bar misread by a factor of 10, zero-point ruler error; plus one correct solution with an unexplained discrepancy (the answer is 'not enough evidence')",
+   "prior": [
+    {
+     "skill": "Tolerance judgment",
+     "topic": "subgoal:tolerance-agreement",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Benchmark plausibility check",
+     "topic": "subgoal:benchmark-check",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Route length from segments",
+     "topic": "subgoal:route-length",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.changes-answer-without-locating-error",
+    "mc.reasoning-language.assumes-single-cause-for-mismatch"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "4.MD.A.2",
+    "7.5C",
+    "MA.7.GR.1.5",
+    "MA.4.M.2.1"
+   ],
+   "scope": "core"
+  }
+ ]
+}

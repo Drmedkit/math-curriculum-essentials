@@ -1,0 +1,1283 @@
+{
+ "id": "v2.extension.technology-projects",
+ "title": "Math and Technology Modeling Projects",
+ "strand": "Algebra & Modeling",
+ "grade": "HS",
+ "grade_note": "HS, Algebra 1 or later (capstone)",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Given an engineering or technology situation, state the question and the target quantity with its unit; give each relevant quantity an operational definition with its unit, a model role (varied input, held-fixed parameter, or predicted output) and, recorded separately, its source (measured, given, or calculated), and set aside irrelevant ones; state at least two simplifying assumptions; and write a formula, table, or rule (or use a supplied geometric formula) that passes a unit check, together with its physically meaningful input range."
+  },
+  {
+   "stage": 2,
+   "text": "Carry out one measurement, calculation, or deterministic simulation project with familiar tools: follow a written procedure, record inputs with units (with repeated trials for a measurement), compute the model's output with traceable steps on a calculator or in a spreadsheet, check the implementation with an estimate or a hand-checked case, compare the prediction with an observed or known outcome, and write a report from which a classmate can reproduce a result."
+  },
+  {
+   "stage": 3,
+   "text": "For the completed project, report the result with a justified measurement bound (and, for measurements, the observed range as a description), rounded to match; carry input bounds through the model to a worst-case prediction interval reported with outward rounding; check the prediction against independent observations, stating whether uncertain inputs are shared across trials; find how sensitive the result is to each input by changing one input at a time (by the same percent for nonzero ratio-scale inputs, by a meaningful absolute amount otherwise), ranking inputs when several are compared; replace one structural assumption and rerun the model; and use this evidence to judge, against a stated project tolerance, whether to accept, revise, or restrict the model."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSN-Q.A.1",
+   "HSN-Q.A.2",
+   "HSN-Q.A.3",
+   "HSA-CED.A.2",
+   "HSA-CED.A.3",
+   "HSF-BF.A.1.a",
+   "HSF-IF.B.5",
+   "7.RP.A.3",
+   "7.EE.B.3",
+   "HSF-BF.A.2",
+   "HSF-LE.A.1",
+   "HSS-ID.B.6.b",
+   "MP3",
+   "MP4",
+   "MP5",
+   "MP6"
+  ],
+  "teks": [
+   "A.1A",
+   "A.1B",
+   "A.1C",
+   "A.1D",
+   "A.1G",
+   "A.2A",
+   "A.5A"
+  ],
+  "best": [
+   "MA.912.AR.2.1",
+   "MA.912.AR.2.5",
+   "MA.K12.MTR.6.1",
+   "MA.K12.MTR.7.1"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t6-02-reasoning-with-units-and-quantities",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "operational-definition",
+   "kind": "recommended",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-02-reasoning-with-units-and-quantities",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "report-precision",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-06-creating-equations-and-inequalities",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "write-model",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.data.statistical-investigation-cycle",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "repeated-trials",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.ratios.calculate-percentage-change",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "relative-sensitivity",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.calculator-reasoned-use",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "run-model",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.estimation-multiplication-division",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "implementation-check",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-11-dependent-and-independent-variables",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "quantity-roles",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t6-10-sequences-arithmetic",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "time-step-simulation",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-14-sequences-geometric",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "time-step-simulation",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-39-volume-cones-cylinders-spheres",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "write-model",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "quant-question",
+   "stage": 1,
+   "order": 1,
+   "title": "Turn an engineering or technology brief into a quantitative question with a target quantity and unit",
+   "new_element": "A target quantity with its unit as the explicit goal of a model",
+   "cases": "Explicit question ('Will the 50-gal barrel be full before my 20-min break ends?') vs open brief ('Investigate this pump'). The answer is a single number, a range, or a yes/no decision. Familiar filling, motion or production contexts. Give a short context introduction if the physical process is unfamiliar.",
+   "prior": [
+    {
+     "skill": "Quantities as number plus unit (N-Q.A.1)",
+     "topic": "secondary-t6-02-reasoning-with-units-and-quantities",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.related-quantity-substituted-for-target",
+    "mc.reasoning-language.computes-before-defining-question",
+    "mc.statistics.question-lacks-variable-or-group"
+   ],
+   "standards": [
+    "HSN-Q.A.2",
+    "MP4",
+    "A.1A",
+    "A.1B",
+    "MA.K12.MTR.7.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "operational-definition",
+   "stage": 1,
+   "order": 2,
+   "title": "Give each selected quantity an operational definition (how it is measured, in which unit)",
+   "new_element": "An operational definition of a modeling quantity",
+   "cases": "Direct measurements first (seconds, gallons, inches), then familiar derived rates (gal/min, mi/h). One customary example, then a separate metric one. Elapsed time in seconds or minutes, never clock time.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: quantitative question",
+     "topic": "subgoal:quant-question",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Rates as quantities with compound units (gal/min, mi/h, $/gal); first use of the unit-analysis component (L1)",
+     "topic": "secondary-t6-02-reasoning-with-units-and-quantities",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.measurable-attribute-unclear"
+   ],
+   "standards": [
+    "HSN-Q.A.1",
+    "HSN-Q.A.2",
+    "MP6",
+    "A.1A",
+    "MA.K12.MTR.7.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "quantity-roles",
+   "stage": 1,
+   "order": 3,
+   "title": "Assign each quantity a model role (varied input, held-fixed parameter, predicted output), record its source separately, and set aside irrelevant ones",
+   "new_element": "The role of each quantity within a stated model, kept separate from its data source (measured / given / calculated)",
+   "cases": "Two to six quantities for a stated model with stated operating assumptions. Model role and source are recorded in two separate columns: a held-fixed parameter may be measured, and a predicted output may also be measured later for validation. Some quantities are distractors. One predicted output, no random variables. Customary and metric mixed. Alternative classifications are accepted when the student states a coherent assumption that supports them.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: operational definitions",
+     "topic": "subgoal:operational-definition",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Independent vs dependent variable: the output depends on the input",
+     "topic": "secondary-t5-11-dependent-and-independent-variables",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.expressions.misclassifies-quantity-roles",
+    "mc.expressions.measured-quantity-cannot-be-parameter",
+    "mc.expressions.treats-every-symbol-as-unsolved-unknown",
+    "mc.reasoning-language.uses-every-number"
+   ],
+   "standards": [
+    "HSN-Q.A.2",
+    "HSA-CED.A.2",
+    "MP4",
+    "A.1B",
+    "MA.K12.MTR.7.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "simplifying-assumptions",
+   "stage": 1,
+   "order": 4,
+   "title": "State simplifying assumptions explicitly as conditional claims",
+   "new_element": "A model assumption as an explicit conditional claim",
+   "cases": "Constant rate, negligible leakage or friction, shape approximated by a cylinder or box, unchanged operating conditions. Examine one assumption at a time.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: quantity roles",
+     "topic": "subgoal:quantity-roles",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.assumptions-unstated-or-ignored",
+    "mc.volume.no-modeling-assumptions"
+   ],
+   "standards": [
+    "HSN-Q.A.2",
+    "MP4",
+    "A.1B",
+    "MA.K12.MTR.7.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "write-model",
+   "stage": 1,
+   "order": 5,
+   "title": "Represent the technical relationship with familiar mathematics (formula, table or rule)",
+   "new_element": "Transfer of a familiar relationship into a technical model",
+   "cases": "Proportional first (V = qt, d = rt), then linear with a nonzero start value (V = 2 + 0.5t), then products of rates. Geometric relationships (V = πr²h) appear only as a supplied formula with every quantity defined (r = radius, h = height); students build their own geometric model only after secondary-t5-39 (8.G.C.9). Simple decimal coefficients.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: assumptions",
+     "topic": "subgoal:simplifying-assumptions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Define variables and write equations or constraints from a context",
+     "topic": "secondary-t6-06-creating-equations-and-inequalities",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.scales-non-proportional"
+   ],
+   "standards": [
+    "HSA-CED.A.2",
+    "HSF-BF.A.1.a",
+    "MP4",
+    "A.1A",
+    "MA.912.AR.2.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "unit-check",
+   "stage": 1,
+   "order": 6,
+   "title": "Check that a model formula is unit-consistent, converting units inside it where needed",
+   "new_element": "A dimensional (unit) check of a formula",
+   "cases": "Units already consistent. Minutes vs hours. Inches vs feet. ft³ vs gallons with the conversion factor supplied (1 ft³ ≈ 7.48 gal). Compound units cancelling (gal ÷ gal/min = min). Volumes are given, not computed from geometry, so the check isolates dimensional reasoning. No-calculator items.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: the model",
+     "topic": "subgoal:write-model",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Unit analysis and conversion factors inside formulas (N-Q.A.1)",
+     "topic": "secondary-t6-02-reasoning-with-units-and-quantities",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.arithmetic-on-unconverted-unit-numerals"
+   ],
+   "standards": [
+    "HSN-Q.A.1",
+    "MP6",
+    "MA.K12.MTR.6.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "domain-restriction",
+   "stage": 1,
+   "order": 7,
+   "title": "Restrict the model to physically meaningful inputs",
+   "new_element": "Contextual domain restriction",
+   "cases": "Nonnegative elapsed time, finite capacity (overflow), discrete counts, design limits (e.g., ADA ramp slope max 1:12). Familiar linear models with given limits; the boundary value comes from a one- or two-step equation or inequality.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: the model",
+     "topic": "subgoal:write-model",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal: assumptions",
+     "topic": "subgoal:simplifying-assumptions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Write constraints from a context",
+     "topic": "secondary-t6-06-creating-equations-and-inequalities",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Solve a two-step linear equation or inequality for a boundary value",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.context-domain-all-reals"
+   ],
+   "standards": [
+    "HSA-CED.A.3",
+    "HSF-IF.B.5",
+    "A.2A",
+    "MA.912.AR.2.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "procedure-design",
+   "stage": 2,
+   "order": 8,
+   "title": "Specify a reproducible project procedure",
+   "new_element": "Reproducible procedure design",
+   "cases": "Separate templates for the measurement, calculation and simulation routes. A data-recording format is supplied. Familiar tools only.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: operational definitions",
+     "topic": "subgoal:operational-definition",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal: quantity roles (what is held fixed)",
+     "topic": "subgoal:quantity-roles",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal: assumptions",
+     "topic": "subgoal:simplifying-assumptions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.vague-record-reproducible"
+   ],
+   "standards": [
+    "MP4",
+    "MP6",
+    "A.1B",
+    "A.1D",
+    "MA.K12.MTR.7.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "spreadsheet-basics",
+   "stage": 2,
+   "order": 9,
+   "title": "Spreadsheet route checkpoint: compute a model column with cell-reference formulas, a parameter cell and fill-down",
+   "new_element": "A spreadsheet formula with relative input references and an absolute parameter reference, copied by fill-down",
+   "cases": "Labeled columns with units in the headers. Typed inputs vs formulas (=B4*$B$1). Relative reference to the input that changes by row; absolute reference ($B$1) to a held-fixed parameter cell. Fill-down over 5 rows. Checking one row by hand. Tool-neutral: Google Sheets or Excel. Required only for students who execute the model in a spreadsheet; calculator users take primary.numbers.calculator-reasoned-use instead.",
+   "prior": [
+    {
+     "skill": "Order of operations in formula entry",
+     "topic": "primary.numbers.order-of-operations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal: quantity roles (input vs parameter cell)",
+     "topic": "subgoal:quantity-roles",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.typed-values-not-formulas",
+    "mc.data-displays.relative-reference-shift"
+   ],
+   "standards": [
+    "MP5",
+    "A.1C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "repeated-trials",
+   "stage": 2,
+   "order": 10,
+   "title": "Measurement route: take repeated trials and keep a traceable labeled record",
+   "new_element": "A repeated-trial, traceable measurement protocol",
+   "cases": "3-5 repeated trials. Length (in/cm), time (s), volume (gal/L), mass (lb/g); each device in its native units. Units in the column headers. Raw values kept. An interrupted or anomalous trial is annotated, not deleted. Elapsed time recorded in seconds or minutes, not clock time. Reading timers, balances and sensors (zero point, increment) is pre-taught in this sub-goal; the ruler case comes from the ancestor.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: procedure",
+     "topic": "subgoal:procedure-design",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read the instrument's scale, zero point and increment (ruler case; other instruments pre-taught here)",
+     "topic": "primary.measurement.measure-length-ruler",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Collect and record data in a table (soft link L4)",
+     "topic": "primary.data.statistical-investigation-cycle",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.measurement-treated-as-exact",
+    "mc.statistics.selects-valid-data-for-preferred-result"
+   ],
+   "standards": [
+    "HSN-Q.A.3",
+    "MP5",
+    "MP6",
+    "A.1C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "run-model",
+   "stage": 2,
+   "order": 11,
+   "title": "All routes: execute the model on measured or supplied inputs with traceable substitution and units",
+   "new_element": "Executing the project model on traceable inputs",
+   "cases": "Formula already solved for the target quantity: direct substitution. Formula not solved for the target: substitute the known values first, then solve the resulting one- or two-step numeric equation (e.g., 5.76 = 0.48t). Symbolic rearrangement (A-CED.A.4, e.g., R = V/I) only as an option for students who already have it. Mixed-unit inputs converted first. Unrounded intermediate values kept. Calculator items; executed on a calculator, or in a spreadsheet after the spreadsheet-basics checkpoint.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: unit check",
+     "topic": "subgoal:unit-check",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal: procedure",
+     "topic": "subgoal:procedure-design",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multi-digit decimal operations (6.NS.B.3)",
+     "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Order of operations in formula evaluation",
+     "topic": "primary.numbers.order-of-operations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solve a one- or two-step numeric linear equation after substitution",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Calculator users: enter the formula with correct grouping and interpret the output",
+     "topic": "primary.numbers.calculator-reasoned-use",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Spreadsheet users: formula entry with cell references (replaces the calculator component for them)",
+     "topic": "subgoal:spreadsheet-basics",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.uses-unconverted-inputs-in-unit-specific-formula",
+    "mc.estimation.trusts-calculator-display"
+   ],
+   "standards": [
+    "HSN-Q.A.1",
+    "HSA-CED.A.2",
+    "MP5",
+    "MP6",
+    "A.1C",
+    "A.5A",
+    "MA.912.AR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "scenario-table",
+   "stage": 2,
+   "order": 12,
+   "title": "Calculation/simulation route: run the model over a specified input range in a spreadsheet",
+   "new_element": "A reproducible batch of model-generated scenarios",
+   "cases": "5-10 input values, one input varied. Formula with cell references and fill-down. Simulated entries labeled as model output. Deterministic: no programming, no random sampling.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: model execution",
+     "topic": "subgoal:run-model",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal: domain restriction",
+     "topic": "subgoal:domain-restriction",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal: spreadsheet formulas with cell references and fill-down",
+     "topic": "subgoal:spreadsheet-basics",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.simulation-output-as-data"
+   ],
+   "standards": [
+    "HSF-BF.A.1.a",
+    "MP5",
+    "A.1C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "time-step-simulation",
+   "stage": 2,
+   "order": 13,
+   "title": "Optional extension: run a fixed-step simulation from an update rule",
+   "new_element": "A recursive update rule executed with a fixed time step",
+   "cases": "Fixed step Δt = 1 min only. Constant change per step (next = now + c). Constant retention of a difference (coffee keeps 92% of its difference from room temperature each minute): find the difference, multiply by 0.92, add the room temperature back. No threshold questions and no step-size changes here.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: scenario table (spreadsheet fill-down)",
+     "topic": "subgoal:scenario-table",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Recursive 'next = now + change' rule",
+     "topic": "secondary-t6-10-sequences-arithmetic",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Recursive 'next = now × factor' rule",
+     "topic": "secondary-t6-14-sequences-geometric",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Percent as a ratio out of 100 ('keeps 92%' means × 0.92)",
+     "topic": "primary.ratios.percentage-concept-introduction",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponential-log.cooling-decays-to-zero",
+    "mc.statistics.simulation-output-as-data"
+   ],
+   "standards": [
+    "HSF-BF.A.2",
+    "HSF-BF.A.1.a",
+    "MP5"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "threshold-step",
+   "stage": 2,
+   "order": 14,
+   "title": "Optional extension: find when a simulated quantity first crosses a threshold",
+   "new_element": "First-crossing detection in a simulation table",
+   "cases": "First step below or above a threshold. Converting the step count to time (n × Δt). Threshold reached exactly. Threshold never reached within the table.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: time-step simulation",
+     "topic": "subgoal:time-step-simulation",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.index-shifted-by-one",
+    "mc.sequences-series.threshold-crossing-misreported"
+   ],
+   "standards": [
+    "HSF-BF.A.2",
+    "MP4"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "step-size-effect",
+   "stage": 2,
+   "order": 15,
+   "title": "Optional extension: compare step sizes in an explicitly defined rate-based approximation",
+   "new_element": "Step size as a parameter of a numerical approximation",
+   "cases": "The rule is defined as a rate: change per step = −0.08 × (T − 70) × Δt, with Δt in minutes. Δt = 1 min (factor 0.92) vs Δt = 0.5 min (factor 0.96 per half-minute). A smaller step is a different, closer approximation of a continuously changing process, not the same model. Contrast: the exact half-minute retention for the 1-minute model is √0.92 ≈ 0.959, not 0.96 (only with secondary-t6-13).",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: time-step simulation",
+     "topic": "subgoal:time-step-simulation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal: threshold step",
+     "topic": "subgoal:threshold-step",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multi-digit decimal operations (rate × time step)",
+     "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponential-log.step-size-irrelevant"
+   ],
+   "standards": [
+    "HSF-BF.A.1.a",
+    "MP4",
+    "MP5"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "implementation-check",
+   "stage": 2,
+   "order": 16,
+   "title": "Verify that the calculation or simulation implements the intended model",
+   "new_element": "Implementation verification with independent checks",
+   "cases": "One hand-checkable input, a zero or boundary input, an order-of-magnitude estimate (round-number estimate or benchmark bounds both accepted), and a unit check. The same model is used throughout. Estimate items are no-calculator.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: model execution",
+     "topic": "subgoal:run-model",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Estimate a product or quotient with round numbers or benchmark bounds",
+     "topic": "primary.numbers.estimation-multiplication-division",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.software-output-validates-model"
+   ],
+   "standards": [
+    "7.EE.B.3",
+    "MP5",
+    "MP6",
+    "A.1B",
+    "MA.K12.MTR.6.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "compare-prediction",
+   "stage": 2,
+   "order": 17,
+   "title": "Compare the model's prediction with a measured or known outcome and give specific reasons for the gap",
+   "new_element": "Prediction-observation comparison",
+   "cases": "Prediction higher than the measurement, lower, or about equal. Reasons drawn from the assumptions or from the measurements.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: model execution",
+     "topic": "subgoal:run-model",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal: assumptions",
+     "topic": "subgoal:simplifying-assumptions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Signed and absolute differences with decimals",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.assumes-single-cause-for-mismatch",
+    "mc.reasoning-language.model-judged-all-or-nothing"
+   ],
+   "standards": [
+    "HSN-Q.A.3",
+    "MP4",
+    "A.1B",
+    "MA.K12.MTR.6.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "project-report",
+   "stage": 2,
+   "order": 18,
+   "title": "Document the project so a classmate can reproduce a result",
+   "new_element": "A reproducible mathematical report",
+   "cases": "Short lab-style report or annotated workbook: question, quantities with units, roles and sources, assumptions, procedure, inputs and sources, model, result with unit, implementation check, comparison.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: procedure",
+     "topic": "subgoal:procedure-design",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal: implementation check",
+     "topic": "subgoal:implementation-check",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal: prediction comparison",
+     "topic": "subgoal:compare-prediction",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Choose and label a suitable table or graph",
+     "topic": "primary.data.choose-graph-type",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.vague-record-reproducible"
+   ],
+   "standards": [
+    "MP6",
+    "A.1D",
+    "A.1G"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "error-vs-uncertainty",
+   "stage": 3,
+   "order": 19,
+   "title": "Distinguish measurement error (vs a reference value) from uncertainty about an unknown value",
+   "new_element": "The distinction between error and uncertainty",
+   "cases": "A measured value with an accepted reference (percent error can be computed) vs a measurement with no reference (only uncertainty can be stated). Mistakes vs measurement error. Opens the measurement-uncertainty unit (error-vs-uncertainty through interval-propagation), which is kept addressable as a block.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: prediction comparison",
+     "topic": "subgoal:compare-prediction",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Signed and absolute differences",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.percent-error-vs-uncertainty",
+    "mc.measurement-units.error-means-mistake",
+    "mc.measurement-units.exact-error-always-determinable"
+   ],
+   "standards": [
+    "HSN-Q.A.3",
+    "MP6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "random-vs-systematic",
+   "stage": 3,
+   "order": 20,
+   "title": "Distinguish random variation from systematic bias",
+   "new_element": "Random variation vs systematic bias",
+   "cases": "Readings that scatter vs a device with a constant offset (a scale reading 0.2 lb when empty). Qualitative reasoning before any formal statistics.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: error vs uncertainty",
+     "topic": "subgoal:error-vs-uncertainty",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.averaging-removes-all-error"
+   ],
+   "standards": [
+    "HSN-Q.A.3",
+    "MP6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "resolution-interval",
+   "stage": 3,
+   "order": 21,
+   "title": "Represent a stated measurement limitation (resolution or a supplied tolerance) as an interval with its assumptions",
+   "new_element": "An interval representation of a stated measurement limitation",
+   "cases": "Digital display (last digit). Analog scale (half the smallest division). Customary fractional readings (±1/32 in on a 1/16-in ruler). A supplied manufacturer tolerance (flow meter ±2%, scale ±0.1 lb). The assumption behind each bound is stated ('rounding is the only limit', 'the device is within its stated tolerance'). These justified bounds are the baseline measurement bounds; statistical estimation from data is an extension (type-a-uncertainty).",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: error vs uncertainty",
+     "topic": "subgoal:error-vs-uncertainty",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Earlier sub-goal: random vs systematic",
+     "topic": "subgoal:random-vs-systematic",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Round decimals and read decimal intervals",
+     "topic": "primary.numbers.round-decimals",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.measurement-treated-as-exact",
+    "mc.measurement-units.precision-as-accuracy"
+   ],
+   "standards": [
+    "HSN-Q.A.3",
+    "MP6",
+    "A.1C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "observed-spread",
+   "stage": 3,
+   "order": 22,
+   "title": "Measurement route: describe the spread of repeated trials with the range and compare it with the instrument resolution",
+   "new_element": "The range of repeated readings as a descriptive measure of measurement spread",
+   "cases": "Readings all equal (spread smaller than the resolution). Spread much larger than the resolution (reaction-time timing). Report the mean together with the observed minimum-maximum and range as a description of what happened, not as a guaranteed bound and not as an uncertainty estimate. Range, MAD and standard error are not interchangeable; statistical uncertainty of a mean is taught only in type-a-uncertainty.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: repeated trials",
+     "topic": "subgoal:repeated-trials",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal: resolution interval",
+     "topic": "subgoal:resolution-interval",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Calculate the mean",
+     "topic": "primary.data.calculate-mean",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.precision-as-accuracy",
+    "mc.statistics.observed-extremes-as-guaranteed-bounds"
+   ],
+   "standards": [
+    "HSN-Q.A.3",
+    "6.SP.B.5.c",
+    "MP6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "type-a-uncertainty",
+   "stage": 3,
+   "order": 23,
+   "title": "Statistics extension: estimate the standard uncertainty of a mean from repeated independent readings (Type A)",
+   "new_element": "The standard uncertainty of a mean, s/√n, as distinct from the spread of individual readings",
+   "cases": "The estimated quantity is the mean of n repeated readings. Stated assumptions: readings independent, same conditions, no drift. Sample standard deviation s describes individual readings; s/√n estimates the uncertainty of the mean, and it shrinks as n grows while s does not. Type A evaluation covers only random variation: systematic offsets and resolution or tolerance (Type B) bounds remain and are reported separately; combining them by root-sum-of-squares (NIST TN 1297) belongs to a later science or statistics course. MAD is not used as an uncertainty method. Calculator or spreadsheet items.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: observed spread",
+     "topic": "subgoal:observed-spread",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal: random vs systematic",
+     "topic": "subgoal:random-vs-systematic",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Compute and interpret the sample standard deviation (HSS-ID.A.2); topic id to resolve",
+     "topic": "secondary-t6-15-statistics-summarizing-and-interpreting-data-algebra-i",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.individual-vs-statistic-spread",
+    "mc.statistics.averaging-removes-all-error"
+   ],
+   "standards": [
+    "HSN-Q.A.3",
+    "MP6"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "report-precision",
+   "stage": 3,
+   "order": 24,
+   "title": "Round the reported result to match its uncertainty, rounding guaranteed bounds outward",
+   "new_element": "Matching reported digits to the uncertainty",
+   "cases": "Uncertainty in the tenths, ones or tens place. Calculator outputs with too many digits. Unrounded intermediate values kept until the final report. Reporting a guaranteed interval: lower bound rounded down and upper bound rounded up (outward), while the unrounded bounds are kept for every comparison. The digit-matching rule is linked explicitly to the sig-fig rules students meet in US chemistry and physics.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: resolution interval",
+     "topic": "subgoal:resolution-interval",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Choose a level of accuracy for reporting (N-Q.A.3, separate link split from L1)",
+     "topic": "secondary-t6-02-reasoning-with-units-and-quantities",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Round decimals",
+     "topic": "primary.numbers.round-decimals",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.sig-fig-rule-without-uncertainty-justification",
+    "mc.estimation.decimal-length-guarantees-accuracy",
+    "mc.estimation.bounds-rounded-inward"
+   ],
+   "standards": [
+    "HSN-Q.A.3",
+    "MP6",
+    "MA.K12.MTR.6.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "one-factor-sensitivity",
+   "stage": 3,
+   "order": 25,
+   "title": "Measure how the output changes when one input changes and the others stay fixed",
+   "new_element": "Controlled one-input variation",
+   "cases": "Positive and negative changes within the valid domain. The input is a factor, a divisor (output moves the opposite way), or a squared term in a supplied formula.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: quantity roles",
+     "topic": "subgoal:quantity-roles",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal: model execution",
+     "topic": "subgoal:run-model",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal: domain restriction",
+     "topic": "subgoal:domain-restriction",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Signed differences",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.changes-several-inputs-at-once"
+   ],
+   "standards": [
+    "MP4",
+    "A.1A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "relative-sensitivity",
+   "stage": 3,
+   "order": 26,
+   "title": "Compare input sensitivities on a common scale (equal percent changes for nonzero ratio-scale inputs)",
+   "new_element": "Normalizing input changes for a relative sensitivity comparison",
+   "cases": "Nonzero ratio-scale inputs: equal 5% or 10% changes; proportional input (same % change), squared input in a supplied formula (about double), divisor (opposite direction). Zero baselines and interval-scale temperatures in °F/°C: use meaningful absolute changes (±5 °F, vary ΔT) instead. Single-input projects: report the percent (or absolute) sensitivity without ranking. Ranking is required only when two or more inputs are compared.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: one-factor sensitivity",
+     "topic": "subgoal:one-factor-sensitivity",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Percent increase and decrease from a nonzero baseline (7.RP.A.3)",
+     "topic": "primary.ratios.calculate-percentage-change",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.compares-sensitivity-without-input-normalization",
+    "mc.percent.percent-of-interval-scale"
+   ],
+   "standards": [
+    "7.RP.A.3",
+    "MP4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "interval-propagation",
+   "stage": 3,
+   "order": 27,
+   "title": "Carry an input interval through a monotone model with a min/max (worst-case) calculation",
+   "new_element": "Propagation of an input interval to an output (prediction) interval",
+   "cases": "Input bounds come from justified sources (resolution or supplied tolerance), never from the observed range. Output increasing in the input. Output decreasing in the input (a divisor, so the minimum output uses the maximum divisor). One uncertain input first, then two. The result is a worst-case prediction interval under the stated assumptions, with no confidence-level interpretation. Endpoints are computed unrounded, kept unrounded for comparisons, and reported with outward rounding.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: resolution interval",
+     "topic": "subgoal:resolution-interval",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal: report precision (outward rounding of guaranteed bounds)",
+     "topic": "subgoal:report-precision",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal: one-factor sensitivity (direction of change)",
+     "topic": "subgoal:one-factor-sensitivity",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.bounds-rounded-inward",
+    "mc.estimation.rounding-up-always-overestimates",
+    "mc.estimation.error-not-scaled-through-operation"
+   ],
+   "standards": [
+    "HSN-Q.A.3",
+    "MP4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "independent-validation",
+   "stage": 3,
+   "order": 28,
+   "title": "Validate a prediction against independent observations using both the prediction interval and the observation bounds",
+   "new_element": "Empirical validation using independent observations",
+   "cases": "3-5 observations not used to build the model, each with its own measurement bound. The prediction carries the unrounded interval from interval-propagation. First state whether each uncertain input may vary between trials or is one shared fixed quantity (same pump, same meter). Varying inputs: check whether each observation interval overlaps the prediction interval (pointwise compatibility). Shared fixed inputs: also check whether one admissible parameter value accounts for all observations at once (a simple common-intersection of the parameter values each observation implies); otherwise limit the conclusion to pointwise compatibility. Gaps all on one side vs scattered. Agreement within the stated uncertainties is a separate question from whether the model is good enough for the project, which uses the project tolerance in adequacy-decision. Optional residual-plot extension (HSS-ID.B.6.b) only when a line was fitted.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: prediction comparison",
+     "topic": "subgoal:compare-prediction",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal: resolution interval (observation bounds)",
+     "topic": "subgoal:resolution-interval",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal: interval propagation (prediction bounds)",
+     "topic": "subgoal:interval-propagation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Signed differences and comparing decimals with bounds",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.precision-as-accuracy",
+    "mc.reasoning-language.model-fit-proves-assumptions",
+    "mc.statistics.fitting-data-prove-new-data-accuracy",
+    "mc.statistics.overlap-implies-single-setting"
+   ],
+   "standards": [
+    "MP4",
+    "HSS-ID.B.6.b",
+    "A.1B",
+    "MA.K12.MTR.6.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "assumption-test",
+   "stage": 3,
+   "order": 29,
+   "title": "Test one structural assumption: replace it, rerun the model, and see whether the number and the decision change",
+   "new_element": "A controlled comparison of structural model assumptions",
+   "cases": "Replace 'no leakage' with a constant leak (V = (q − l)t). Replace constant flow with a supplied piecewise flow (0.5 gal/min for the first 10 min, then 0.4 gal/min as the supply tank drops). Linear vs percent-per-step change (F-LE.A.1) only for students who completed time-step-simulation. Explicitly contrast with one-factor sensitivity: changing a parameter's value keeps the model's form, changing an assumption changes the form. The change affects the number but not the decision, or it flips the decision. The original data stay fixed.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: assumptions",
+     "topic": "subgoal:simplifying-assumptions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal: model execution",
+     "topic": "subgoal:run-model",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal: one-factor sensitivity (to contrast parameter change with structural change)",
+     "topic": "subgoal:one-factor-sensitivity",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.parameter-change-tests-structure"
+   ],
+   "standards": [
+    "MP4",
+    "HSF-LE.A.1",
+    "A.1B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "adequacy-decision",
+   "stage": 3,
+   "order": 30,
+   "title": "Defend an accept, revise or restrict decision about the model relative to its purpose",
+   "new_element": "An evidence-based decision about whether the model is good enough for its purpose",
+   "cases": "A project decision tolerance stated separately from the observation bounds and the prediction interval. Evidence from validation, uncertainty, sensitivity and the assumption test. Revisions chosen from alternatives already understood.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: independent validation",
+     "topic": "subgoal:independent-validation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal: report precision",
+     "topic": "subgoal:report-precision",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal: relative sensitivity",
+     "topic": "subgoal:relative-sensitivity",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal: interval propagation",
+     "topic": "subgoal:interval-propagation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal: assumption test",
+     "topic": "subgoal:assumption-test",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.uncertainty-as-task-tolerance",
+    "mc.reasoning-language.model-validity-independent-of-purpose",
+    "mc.statistics.small-discrepancy-proves-universal-validity",
+    "mc.reasoning-language.model-judged-all-or-nothing"
+   ],
+   "standards": [
+    "MP3",
+    "MP4",
+    "A.1G",
+    "MA.K12.MTR.6.1",
+    "MA.K12.MTR.7.1"
+   ],
+   "scope": "core"
+  }
+ ]
+}

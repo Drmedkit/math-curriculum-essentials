@@ -1,0 +1,672 @@
+{
+ "id": "primary.fractions.convert-mixed-improper",
+ "title": "Convert mixed numbers and improper fractions",
+ "strand": "Fractions",
+ "grade": "4",
+ "grade_note": "4",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Using equal-whole strip models and a number line, show a quantity greater than 1 both as complete wholes plus a leftover part less than 1 and as a count of unit fractions (e.g., 2 1/3 and 7/3), read 2 1/3 as 2 + 1/3 ('two and one-third'), and mark both names at the same point."
+  },
+  {
+   "stage": 2,
+   "text": "Convert between mixed numbers and fractions greater than 1 in both directions (denominators 2, 3, 4, 5, 6, 8, 10, then 12; whole part 1-9, or 1-7 for twelfths, so every numerator stays below 100): first with a model and a decomposition equation, then efficiently (multiply and add; find the greatest multiple and the leftover), including fractions less than 1 and results that are whole numbers. Keep the denominator; do not require simplifying."
+  },
+  {
+   "stage": 3,
+   "text": "Check or correct a conversion by showing exactly that the part size AND the total number of parts are unchanged (by converting back, by a multiply-and-add count, or by exact placement on a partitioned number line; an estimate only screens for reasonableness), tell a true equality from a finished mixed number, and use the right form in a one-step measurement context (e.g., 2 1/4 cups = how many 1/4-cup scoops?)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "4.NF.B.3.b",
+   "4.NF.B.3.a",
+   "4.NF.B.3.c",
+   "3.NF.A.3.c",
+   "3.NF.A.3.a",
+   "3.NF.A.2.b"
+  ],
+  "teks": [
+   "4.3A",
+   "4.3B",
+   "4.3C"
+  ],
+  "best": [
+   "MA.4.FR.2.1",
+   "MA.4.FR.1.3",
+   "MA.4.FR.1.4",
+   "MA.3.FR.1.2",
+   "MA.3.FR.1.3"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.fractions.mixed-numbers-improper-fractions-understand",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "wholes-as-unit-counts",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.multiplication-facts-1-10",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "mixed-to-improper-efficient",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.division-facts",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "greatest-multiple-and-leftover",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.addition-to-100",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "mixed-to-improper-efficient",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.subtraction-to-100",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "greatest-multiple-and-leftover",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.fractions.add-subtract-like-denominators",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "record-decomposition-equation",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.fractions.fraction-as-part-of-whole",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "wholes-as-unit-counts",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.fractions.fractions-on-number-line",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "same-point-number-line",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.fractions.equivalent-fractions",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "same-point-number-line",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "wholes-as-unit-counts",
+   "stage": 1,
+   "order": 1,
+   "title": "Express complete wholes as a count of unit fractions",
+   "new_element": "One whole is b unit fractions of size 1/b, so n wholes = (n x b)/b",
+   "cases": "1-4 identical wholes; denominators 2, 3, 4, 6, 8 on pre-partitioned strips; both directions (3 wholes = ?/4 and 12/4 = ? wholes); exact multiples only",
+   "prior": [
+    {
+     "skill": "Model fractions greater than 1 as copies of a unit fraction (a/b with a > b)",
+     "topic": "primary.fractions.mixed-numbers-improper-fractions-understand",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Fraction as equal parts of a fixed whole",
+     "topic": "primary.fractions.fraction-as-part-of-whole",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.fractions-concept.numerator-counted-as-whole-units",
+    "mc.fractions-concept.whole-counted-as-one-piece"
+   ],
+   "standards": [
+    "3.NF.A.3.c",
+    "4.NF.B.3.b",
+    "4.3A",
+    "MA.3.FR.1.2",
+    "MA.4.FR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "mixed-notation-as-sum",
+   "stage": 1,
+   "order": 2,
+   "title": "Entry check with targeted repair: a mixed number is a sum of wholes and a part",
+   "new_element": "Writing the hidden addition explicitly: 2 3/4 = 2 + 3/4 (needed as the starting line of the decomposition equation)",
+   "cases": "Delivered first as a short entry check on the L2 prerequisite, not as full new instruction. Denominators 2, 3, 4, 6, 8; fractional part less than 1. Number-line items use whole parts 1-3 on a line from 0 to 4; whole parts 4-9 are written as sums or shown with strips only. Compare with neighboring whole numbers; read aloud as 'two and three-fourths'. Students who miss the check get one targeted repair lesson on the hidden plus sign, then a recheck.",
+   "prior": [
+    {
+     "skill": "subgoal:wholes-as-unit-counts",
+     "topic": "subgoal:wholes-as-unit-counts",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Model mixed numbers",
+     "topic": "primary.fractions.mixed-numbers-improper-fractions-understand",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.fractions-concept.misreads-mixed-number-notation",
+    "mc.fractions-concept.mixed-number-size-from-largest-term",
+    "mc.expressions.reads-mixed-number-coefficient-as-product"
+   ],
+   "standards": [
+    "4.NF.B.3.b",
+    "3.NF.A.2.b",
+    "4.3B",
+    "MA.3.FR.1.3",
+    "MA.4.FR.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "regroup-collection-model",
+   "stage": 1,
+   "order": 3,
+   "title": "Regroup one collection of unit-fraction pieces both ways with a model",
+   "new_element": "Reversible regrouping: the same collection is named as all parts (7/3) or as wholes plus parts (2 1/3)",
+   "cases": "Amounts between 1 and 4, not whole; denominators 2, 3, 4, 6, 8; start from loose pieces (7 one-third strips) or from grouped wholes plus pieces (2 1/3)",
+   "prior": [
+    {
+     "skill": "subgoal:wholes-as-unit-counts",
+     "topic": "subgoal:wholes-as-unit-counts",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:mixed-notation-as-sum",
+     "topic": "subgoal:mixed-notation-as-sum",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.fractions-concept.fraction-must-be-less-than-one"
+   ],
+   "standards": [
+    "4.NF.B.3.b",
+    "4.NF.B.3.a",
+    "4.3A",
+    "4.3B",
+    "MA.4.FR.2.1",
+    "MA.3.FR.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "same-point-number-line",
+   "stage": 1,
+   "order": 4,
+   "title": "Place both names at the same number-line point",
+   "new_element": "Mixed and improper names are equal in value: they mark the same point (equivalence as same location)",
+   "cases": "Pre-partitioned number lines from 0 to 3 or 4 with the unit interval labeled; denominators 2, 3, 4, 6, 8; amounts chosen to lie within the drawn line",
+   "prior": [
+    {
+     "skill": "subgoal:regroup-collection-model",
+     "topic": "subgoal:regroup-collection-model",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Locate fractions on a number line by intervals from 0, with the 0-1 interval as the whole",
+     "topic": "primary.fractions.fractions-on-number-line",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.fractions-concept.counts-marks-not-intervals",
+    "mc.fractions-concept.all-shown-taken-as-one-whole"
+   ],
+   "standards": [
+    "3.NF.A.2.b",
+    "3.NF.A.3.a",
+    "4.NF.B.3.b",
+    "4.3C",
+    "MA.4.FR.1.4",
+    "MA.4.FR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "record-decomposition-equation",
+   "stage": 2,
+   "order": 5,
+   "title": "Record a conversion as a decomposition equation that matches the model",
+   "new_element": "Recording the wholes-plus-leftover regrouping as an equation of same-denominator fractions",
+   "cases": "Both directions: 11/4 = 4/4 + 4/4 + 3/4 = 2 + 3/4 = 2 3/4, and 2 3/4 = 4/4 + 4/4 + 3/4 = 11/4; whole part 1-5; denominators 2, 3, 4, 5, 6, 8; leftover not zero. The step of joining same-unit parts (8/4 + 3/4 = 11/4) is modeled explicitly with strips in the first examples; no subtraction and no mixed-number regrouping.",
+   "prior": [
+    {
+     "skill": "subgoal:regroup-collection-model",
+     "topic": "subgoal:regroup-collection-model",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Compose counts of the same unit fraction (a/b + c/b = (a + c)/b as joining parts of the same whole); subtraction and mixed-number regrouping not required",
+     "topic": "primary.fractions.add-subtract-like-denominators",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.fractions-concept.whole-counted-as-one-piece",
+    "mc.mul-div.forces-whole-number-quotient",
+    "mc.fractions-concept.remainder-denominator-reassigned"
+   ],
+   "standards": [
+    "4.NF.B.3.b",
+    "4.NF.B.3.a",
+    "4.3B",
+    "MA.4.FR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "mixed-to-improper-efficient",
+   "stage": 2,
+   "order": 6,
+   "title": "Convert a mixed number to a fraction greater than 1 efficiently",
+   "new_element": "Multiplicative shortcut: whole x denominator counts the parts in the wholes, then add the leftover parts",
+   "cases": "Whole part 1-9; denominators 2, 3, 4, 5, 6, 8, 10; nonzero fractional part; all numerators at most 99; includes two-digit sums across a ten (7 5/8 = 56 + 5 = 61 eighths); for denominator 10 the product n x 10 is read from place value (n tens), not from one-digit facts; denominator kept; no simplification required. All items no calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:record-decomposition-equation",
+     "topic": "subgoal:record-decomposition-equation",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Products of the whole part (1-9) and a one-digit denominator, accessed efficiently and accurately without counting or drawing (recall or a quick derived-fact strategy)",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add a one-digit number to a two-digit number, including across a ten",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.fractions-concept.whole-counted-as-one-piece",
+    "mc.fractions-concept.denominator-varies-with-whole-count",
+    "mc.fractions-concept.mixed-to-improper-multiplies-wrong-terms"
+   ],
+   "standards": [
+    "4.NF.B.3.c",
+    "4.NF.B.3.b",
+    "4.3A",
+    "MA.4.FR.1.3",
+    "MA.4.FR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "greatest-multiple-and-leftover",
+   "stage": 2,
+   "order": 7,
+   "title": "Find how many whole groups of the denominator fit in the numerator, and the leftover",
+   "new_element": "Quotient and remainder within the fact range, read as whole groups of unit fractions: a = q x b + r with q <= 9 and r < b",
+   "cases": "Only a = q x b + r with group size b in 2, 3, 4, 5, 6, 8, 10, quotient q = 1-9 and 0 <= r < b, so every numerator is at most 99 and every q x b is a known fact (no multidigit division); include r = 0, r = 1 and r = b - 1; find the nearest multiple from a known fact, then subtract (23 = 4 x 5 + 3). Framed in the fraction context (groups of b unit fractions); general whole-number division with remainders and remainder interpretation in word problems are not taught here (owned by the remainder stage of Division with partial quotients, 4.NBT.B.6/4.OA.A.3). All items no calculator.",
+   "prior": [
+    {
+     "skill": "Division facts and missing factors",
+     "topic": "primary.numbers.division-facts",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Products of one-digit factors and of n x 10, accessed efficiently and accurately",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract within 100 (numerator minus nearest multiple)",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:regroup-collection-model",
+     "topic": "subgoal:regroup-collection-model",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.overshoots-the-amount-left",
+    "mc.mul-div.remainder-not-less-than-divisor"
+   ],
+   "standards": [
+    "4.NF.B.3.b",
+    "3.OA.C.7",
+    "4.NBT.B.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "improper-to-mixed-efficient",
+   "stage": 2,
+   "order": 8,
+   "title": "Convert a fraction greater than 1 to a mixed number efficiently",
+   "new_element": "Interpreting the quotient as wholes and the remainder as the numerator over the same denominator (a/b = q r/b)",
+   "cases": "Denominators 2, 3, 4, 5, 6, 8, 10; numerator greater than the denominator and not a multiple of it; quotient 1-9; reducible fractional parts kept unsimplified (simplest form never required). All items no calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:greatest-multiple-and-leftover",
+     "topic": "subgoal:greatest-multiple-and-leftover",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:record-decomposition-equation",
+     "topic": "subgoal:record-decomposition-equation",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.fractions-concept.interchanges-quotient-and-remainder",
+    "mc.mul-div.forces-whole-number-quotient",
+    "mc.fractions-concept.remainder-written-as-r-or-decimal",
+    "mc.fractions-concept.remainder-misplaced-in-fraction-part"
+   ],
+   "standards": [
+    "4.NF.B.3.b",
+    "4.NF.B.3.c",
+    "4.3A",
+    "4.3B",
+    "MA.4.FR.1.3",
+    "MA.4.FR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "boundary-cases",
+   "stage": 2,
+   "order": 9,
+   "title": "Recognize the no-whole case, with whole-number results as review",
+   "new_element": "The no-whole case: when the numerator is less than the denominator there are zero complete wholes and no conversion to a mixed number is needed",
+   "cases": "New: numerator smaller than the denominator (3/4, 5/8): there is no whole part and the fraction is already final; taught explicitly with a model showing no complete whole. Review (retrieval practice of wholes-as-unit-counts, not new content): exact multiples (15/5 = 3, 4/4 = 1) and a whole number to a given denominator (4 = ?/3). All interleaved with ordinary conversions; value and requested form scored separately. Taught and assessed for meaning while conversion fluency is still developing; the timed mixed set is a later practice target.",
+   "prior": [
+    {
+     "skill": "subgoal:mixed-to-improper-efficient",
+     "topic": "subgoal:mixed-to-improper-efficient",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:improper-to-mixed-efficient",
+     "topic": "subgoal:improper-to-mixed-efficient",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:wholes-as-unit-counts",
+     "topic": "subgoal:wholes-as-unit-counts",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Whole numbers as fractions (b/b = 1)",
+     "topic": "primary.fractions.mixed-numbers-improper-fractions-understand",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.fractions-concept.proper-fraction-given-a-whole",
+    "mc.fractions-concept.wrong-wholes-in-conversion",
+    "mc.fractions-concept.mixed-number-form-unfinished"
+   ],
+   "standards": [
+    "3.NF.A.3.c",
+    "4.NF.B.3.b",
+    "4.3A",
+    "MA.4.FR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "twelve-multiples-by-decomposition",
+   "stage": 2,
+   "order": 10,
+   "title": "Build the multiples of 12 by splitting 12 into 10 and 2",
+   "new_element": "Distributive decomposition of a product whose factor is beyond the fact range: n x 12 = n x 10 + n x 2",
+   "cases": "n x 12 for n = 1-7 only, found as n x 10 + n x 2 (7 x 12 = 70 + 14 = 84), with an array or area sketch of the split; students build and check the list 12, 24, 36, 48, 60, 72, 84; no memorized 12s facts required (the optional topic v2.extension.tables-eleven-twelve is not needed). No calculator.",
+   "prior": [
+    {
+     "skill": "Products n x 10 and n x 2 for n = 1-7, accessed efficiently",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add two two-digit numbers within 100 (70 + 14)",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.properties.partial-distribution"
+   ],
+   "standards": [
+    "3.OA.B.5",
+    "4.NBT.B.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "extend-to-twelfths",
+   "stage": 2,
+   "order": 11,
+   "title": "Extend both procedures to twelfths using the multiples-of-12 list",
+   "new_element": "Using a constructed multiples list in place of recalled facts to find the product (one direction) or the greatest multiple and its leftover (other direction)",
+   "cases": "Denominator 12; whole part or quotient 1-7 and leftover 0-11, so every numerator is at most 95. Mixed to fraction: take n x 12 from the list, then add the leftover (2 7/12: 24 + 7 = 31 twelfths). Fraction to mixed: find the greatest multiple of 12 in the list that is not above the numerator, then subtract for the leftover (31/12: 24 <= 31 < 36, 31 - 24 = 7, so 2 7/12). Hundredths are left to the decimals topics (4.NF.C.5-6). No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:twelve-multiples-by-decomposition",
+     "topic": "subgoal:twelve-multiples-by-decomposition",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:mixed-to-improper-efficient",
+     "topic": "subgoal:mixed-to-improper-efficient",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:improper-to-mixed-efficient",
+     "topic": "subgoal:improper-to-mixed-efficient",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add within 100",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract within 100 (numerator minus a multiple of 12)",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.factors.times-table-bound",
+    "mc.mul-div.overshoots-the-amount-left",
+    "mc.mul-div.remainder-not-less-than-divisor"
+   ],
+   "standards": [
+    "4.NF.B.3.b",
+    "4.NF.B.3.c",
+    "4.3B",
+    "MA.4.FR.2.1",
+    "MA.4.FR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "check-unit-and-count",
+   "stage": 3,
+   "order": 12,
+   "title": "Check a conversion exactly with two invariants: unit size and total count",
+   "new_element": "Exact verification: a conversion is confirmed only when both the part size (denominator) and the total number of parts match, with the same reference whole; an estimate only screens for reasonableness",
+   "cases": "Correct and incorrect worked examples; errors that keep the denominator (2 3/4 = 10/4, 2 1/3 = 5/3) and errors that change it (11/8). Verification must be exact: convert back, write the multiply-and-add count equation, or place both names exactly on a number line partitioned into the same unit. A benchmark estimate (between 2 and 3) is used only as a reasonableness screen, and one item shows it cannot decide (10/4 and 11/4 both lie between 2 and 3).",
+   "prior": [
+    {
+     "skill": "subgoal:mixed-to-improper-efficient",
+     "topic": "subgoal:mixed-to-improper-efficient",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:improper-to-mixed-efficient",
+     "topic": "subgoal:improper-to-mixed-efficient",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:same-point-number-line",
+     "topic": "subgoal:same-point-number-line",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.fractions-concept.surface-check-as-proof",
+    "mc.fractions-concept.same-whole-number-interval-proves-equality"
+   ],
+   "standards": [
+    "4.NF.B.3.b",
+    "3.NF.A.3.a",
+    "4.3C",
+    "MA.4.FR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "equality-vs-conventional-form",
+   "stage": 3,
+   "order": 13,
+   "title": "Tell a true equality apart from a finished mixed number",
+   "new_element": "Separating value correctness from the form requirement (a finished mixed number has a whole part of at least 1 and a fractional part greater than 0 and less than 1)",
+   "cases": "Noncanonical equalities written first as sums (17/5 = 2 + 7/5 = 3 + 2/5) before the notation 2 7/5 is discussed; zero-part forms (3 0/5 for 15/5, 0 3/4 for 3/4) judged as correct values in an unconventional or unfinished form; conventional mixed numbers; value and requested form assessed separately. Form is required only when the item asks for a mixed number; simplest form is never required.",
+   "prior": [
+    {
+     "skill": "subgoal:check-unit-and-count",
+     "topic": "subgoal:check-unit-and-count",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal:boundary-cases",
+     "topic": "subgoal:boundary-cases",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.fractions-concept.mixed-number-form-unfinished",
+    "mc.fractions-concept.rejects-correct-unfinished-form"
+   ],
+   "standards": [
+    "4.NF.B.3.b",
+    "4.NF.B.3.c",
+    "3.NF.A.3.c",
+    "4.3B",
+    "MA.4.FR.2.1",
+    "MA.4.FR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "apply-measurement-contexts",
+   "stage": 3,
+   "order": 14,
+   "title": "Apply conversions in US measurement contexts and choose the form",
+   "new_element": "Choosing which form the context needs and keeping the measurement unit",
+   "cases": "Counts of unit amounts to a mixed number (9 quarter-cup scoops = 2 1/4 cups; 11 quarter-inches = 2 3/4 in); mixed number to a count of unit amounts (2 1/4 cups = how many 1/4-cup scoops?); one step, a single unit, no conversion between units; lengths are given, not measured. Customary contexts (cups, inches) first, metric second. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:check-unit-and-count",
+     "topic": "subgoal:check-unit-and-count",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal:mixed-to-improper-efficient",
+     "topic": "subgoal:mixed-to-improper-efficient",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:improper-to-mixed-efficient",
+     "topic": "subgoal:improper-to-mixed-efficient",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Fraction of a specified whole (a 1/4-cup scoop is one fourth of a cup)",
+     "topic": "primary.fractions.fraction-as-part-of-whole",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.fractions-concept.whole-counted-as-one-piece",
+    "mc.fractions-concept.numerator-counted-as-whole-units"
+   ],
+   "standards": [
+    "4.NF.B.3.b",
+    "4.NF.B.3.c",
+    "4.MD.A.2",
+    "4.3A",
+    "MA.4.FR.2.1"
+   ],
+   "scope": "core"
+  }
+ ]
+}

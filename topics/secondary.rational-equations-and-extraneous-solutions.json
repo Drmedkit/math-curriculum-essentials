@@ -1,0 +1,606 @@
+{
+ "id": "secondary.rational-equations-and-extraneous-solutions",
+ "title": "Rational equations and extraneous solutions",
+ "strand": "Algebra & Modeling",
+ "grade": "HS",
+ "grade_note": "HS Algebra 2",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "List every excluded value of a one-variable rational equation (all denominators on both sides, linear or factorable quadratic) before transforming it, and explain why a value that makes any original denominator 0 can never be a solution."
+  },
+  {
+   "stage": 2,
+   "text": "Solve one-variable rational equations that lead to linear or factorable quadratic equations by multiplying every term by the LCD, explain that this step keeps the same solutions only on the recorded domain, check each candidate against the original equation, and report the full solution set (including no solution or all allowed x)."
+  },
+  {
+   "stage": 3,
+   "text": "Explain why multiplying both sides by an expression that can equal 0 can create extraneous solutions and construct an example; write and solve rational equations for contexts (cost sharing in $, combined work rates in hours, round trips in miles and mph, inverse variation y = k/x), rejecting each candidate that is extraneous or not viable and saying which of the two it is."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSA-REI.A.2",
+   "HSA-REI.A.1",
+   "HSA-CED.A.1"
+  ],
+  "teks": [
+   "2A.6H",
+   "2A.6I",
+   "2A.6J",
+   "2A.6L",
+   "P.2N",
+   "P.5L"
+  ],
+  "best": [
+   "MA.912.AR.8.1",
+   "MA.912.AR.8.3",
+   "MA.912.AR.1.10",
+   "MA.912.F.3.3"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t7-06-rational-expressions-and-equations",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "equation-domain",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t7-06-rational-expressions-and-equations",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "clear-with-lcd",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-07-solving-linear-equations-and-inequalities-algebra-i",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "validate-linear-candidate",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-42-rate-problems-and-unit-conversions",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "model-cost-sharing",
+   "kind": "required",
+   "role": "transfer",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "equation-domain",
+   "stage": 1,
+   "order": 1,
+   "title": "Record the excluded values of a whole rational equation before transforming it",
+   "new_element": "An equation's domain requires every original denominator, on both sides, to be nonzero",
+   "cases": "Two or three rational terms on both sides; distinct and shared denominator zeros; factored linear denominators first, then quadratics; explain with one substituted excluded value why it cannot be a solution (the equation cannot even be evaluated there)",
+   "prior": [
+    {
+     "skill": "Complete exclusion sets for linear and factorable quadratic denominators (excluded-quadratic)",
+     "topic": "secondary-t7-06-rational-expressions-and-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Undefined at denominator zeros (defined-at-input)",
+     "topic": "secondary-t7-06-rational-expressions-and-equations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.rational-radical.incomplete-excluded-value-list"
+   ],
+   "standards": [
+    "HSA-REI.A.2",
+    "2A.6I",
+    "P.5L",
+    "MA.912.AR.8.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "clear-single-denominator",
+   "stage": 2,
+   "order": 2,
+   "title": "Clear one variable denominator by multiplying both entire sides",
+   "new_element": "Multiplying both sides by a nonzero expression turns a rational equation into a polynomial equation on the recorded domain",
+   "cases": "Exactly one distinct variable denominator, repeated across terms, with and without a term that has no denominator (x/(x+2) = 4/(x+2); 2/(x-1) + 3 = 5/(x-1)); stop at the polynomial equation, restrictions recorded. Equations with two distinct variable denominators, including proportions, are deferred to clear-with-lcd.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: equation domain",
+     "topic": "subgoal:equation-domain",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Distribute a factor across every term",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Equality-preserving operations on both sides",
+     "topic": "secondary-t6-07-solving-linear-equations-and-inequalities-algebra-i",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.scales-only-some-terms"
+   ],
+   "standards": [
+    "HSA-REI.A.2",
+    "HSA-REI.A.1",
+    "2A.6I",
+    "MA.912.AR.8.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "clear-with-lcd",
+   "stage": 2,
+   "order": 3,
+   "title": "Clear several unlike denominators by multiplying every term by the LCD",
+   "new_element": "Multiplying every term of the equation, including terms with no denominator, by the polynomial LCD",
+   "cases": "Two or three terms; factored linear or quadratic denominators; shared factors; a whole-number term (2/x + 1/3 = 1; 1/(x-1) + 1/(x+1) = 1); proportion form a/b = c/d (3/(x+1) = 2/x): multiplying both sides by the LCD x(x+1) gives 3x = 2(x+1), so cross-multiplying is derived here as the special case of exactly one fraction on each side",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: clear a single denominator",
+     "topic": "subgoal:clear-single-denominator",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Polynomial LCD (polynomial-lcd)",
+     "topic": "secondary-t7-06-rational-expressions-and-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply polynomials",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.cross-multiplies-around-extra-addends",
+    "mc.linear-equations.scales-only-some-terms"
+   ],
+   "standards": [
+    "HSA-REI.A.2",
+    "2A.6I",
+    "MA.912.AR.8.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "validate-linear-candidate",
+   "stage": 2,
+   "order": 4,
+   "title": "Solve the resulting linear equation and accept the candidate only if it satisfies the original equation",
+   "new_element": "A root of the cleared equation is a solution only if it lies in the original domain and satisfies the original equation",
+   "cases": "One candidate that is allowed; one candidate equal to an excluded value; check against the exclusion list and by substituting into the original",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: clear with the LCD",
+     "topic": "subgoal:clear-with-lcd",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solve linear equations with variables on both sides",
+     "topic": "secondary-t6-07-solving-linear-equations-and-inequalities-algebra-i",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Check a solution by substituting into the original equation (6.EE.B.5)",
+     "topic": "secondary-t5-30-solving-linear-equations",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.derived-equation-check-proves-original",
+    "mc.fractions-concept.zero-numerator-misread"
+   ],
+   "standards": [
+    "HSA-REI.A.2",
+    "2A.6I",
+    "2A.6J",
+    "MA.912.AR.8.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "validate-quadratic-candidates",
+   "stage": 2,
+   "order": 5,
+   "title": "When clearing gives a quadratic, find both candidates and check each one",
+   "new_element": "Filtering a set of several polynomial candidates one by one against the original equation",
+   "cases": "Factorable cleared quadratics only (all verified): both candidates valid ((x^2 - 1)/(x - 1) = 3/(x - 1) → x^2 - 4 = 0, candidates ±2, both valid); one valid and one excluded ((x^2 - 1)/(x - 1) = 3 → x^2 - 3x + 2 = 0, candidates 1 and 2, only 2 valid); repeated root (x/(x-1) = 4/x → (x - 2)^2 = 0, the double root 2 is valid). The case where every candidate is excluded is handled in empty-solution-set.",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: validate a linear candidate",
+     "topic": "subgoal:validate-linear-candidate",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solve factorable quadratic equations, keeping every root (guaranteed through the expressions topic's stage 1 link)",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.exactly-one-solution",
+    "mc.rational-radical.rejects-all-when-one-fails"
+   ],
+   "standards": [
+    "HSA-REI.A.2",
+    "2A.6I",
+    "2A.6J",
+    "MA.912.AR.8.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "empty-solution-set",
+   "stage": 2,
+   "order": 6,
+   "title": "Report 'no solution' when every candidate is excluded or the cleared equation is a contradiction",
+   "new_element": "When every candidate fails, the solution set of the rational equation is empty",
+   "cases": "The only candidate is extraneous ((x^2 - 1)/(x - 1) = 2 → (x - 1)^2 = 0, candidate 1 excluded); both quadratic candidates excluded (x^2/((x-1)(x-2)) = (3x-2)/((x-1)(x-2)) → x^2 - 3x + 2 = 0, candidates 1 and 2, both excluded); the cleared equation is a contradiction",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: validate quadratic candidates",
+     "topic": "subgoal:validate-quadratic-candidates",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize a contradiction when solving a linear equation",
+     "topic": "secondary-t6-07-solving-linear-equations-and-inequalities-algebra-i",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.no-solution-means-error",
+    "mc.linear-equations.empty-solution-set-means-zero"
+   ],
+   "standards": [
+    "HSA-REI.A.2",
+    "2A.6I",
+    "2A.6J",
+    "MA.912.AR.8.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "identity-solution-set",
+   "stage": 2,
+   "order": 7,
+   "title": "When clearing gives an identity, report the original domain as the solution set",
+   "new_element": "An identity after transforming yields every input in the original domain, not every real number",
+   "cases": "Identities with one or two original exclusions ((x^2 - 4)/(x - 2) = x + 2 has solution set all real x except 2)",
+   "prior": [
+    {
+     "skill": "Domain kept after rewriting (domain-kept-after-rewrite)",
+     "topic": "secondary-t7-06-rational-expressions-and-equations",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Earlier sub-goal: validate a linear candidate",
+     "topic": "subgoal:validate-linear-candidate",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize an identity when solving a linear equation",
+     "topic": "secondary-t6-07-solving-linear-equations-and-inequalities-algebra-i",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.rational-radical.drops-restriction-after-simplifying"
+   ],
+   "standards": [
+    "HSA-REI.A.2",
+    "HSA-REI.A.1",
+    "2A.6I"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "explain-extraneous",
+   "stage": 3,
+   "order": 8,
+   "title": "Explain why extraneous solutions arise: multiplying by an expression that can be 0 is not reversible",
+   "new_element": "Reversibility argument: clearing denominators is reversible only where the multiplier is nonzero",
+   "cases": "Analyze a supplied worked solution first; rational examples with linear and quadratic cleared equations; contrast with linear equations (every step reversible); optional link to squaring in radical equations",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: empty solution set / extraneous candidates",
+     "topic": "subgoal:empty-solution-set",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Solving as reasoning: steps that preserve the solution set (A-REI.A.1)",
+     "topic": "secondary-t6-07-solving-linear-equations-and-inequalities-algebra-i",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.rational-radical.extraneous-always-created",
+    "mc.rational-radical.extraneous-from-arithmetic-error"
+   ],
+   "standards": [
+    "HSA-REI.A.2",
+    "HSA-REI.A.1",
+    "2A.6J",
+    "MA.912.AR.8.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "construct-extraneous-example",
+   "stage": 3,
+   "order": 9,
+   "title": "Construct a rational equation that produces a given extraneous candidate",
+   "new_element": "Designing an equation to show how an extraneous candidate arises (A-REI.A.2 'give examples')",
+   "cases": "Prescribed excluded value x = a with small integer a; a linear cleared equation suffices (x/(x-a) = a/(x-a) clears to x = a, which the original excludes); the equation must be nontrivial; verify that the candidate fails",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: explain extraneous solutions",
+     "topic": "subgoal:explain-extraneous",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Earlier sub-goal: validate a linear candidate",
+     "topic": "subgoal:validate-linear-candidate",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.rational-radical.denominator-zero-assumed-candidate"
+   ],
+   "standards": [
+    "HSA-REI.A.2",
+    "2A.6J",
+    "MA.912.AR.8.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "context-admissibility",
+   "stage": 3,
+   "order": 10,
+   "title": "Separate algebraic restrictions from contextual restrictions in a supplied rational model",
+   "new_element": "Distinguishing algebraic admissibility (domain) from contextual admissibility (viable in the situation)",
+   "cases": "Supplied average-cost model in dollars, A(n) = (100 + 8n)/n with n a positive integer; candidates that are algebraically valid but not viable in the context",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: validate a linear candidate",
+     "topic": "subgoal:validate-linear-candidate",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Interpret variables and units of a supplied formula",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.context-domain-all-reals",
+    "mc.rational-radical.context-rejection-called-extraneous"
+   ],
+   "standards": [
+    "HSA-CED.A.1",
+    "2A.6J",
+    "P.2N",
+    "MA.912.AR.8.1",
+    "MA.912.AR.8.3",
+    "MA.912.AR.1.10",
+    "MA.912.F.3.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "model-cost-sharing",
+   "stage": 3,
+   "order": 11,
+   "title": "Write and solve a cost-sharing equation from per-person shares C/n",
+   "new_element": "Expressing each share as total cost over number of people (C/n) and equating a stated difference between two shares",
+   "cases": "First with the per-person expressions supplied, then written by the student; a $240 rental split among n people versus n + 2 people, each paying $10 less: 240/n - 240/(n + 2) = 10 → n^2 + 2n - 48 = 0, candidates 6 and -8, both algebraically valid, only 6 viable; amounts in dollars",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: validate quadratic candidates",
+     "topic": "subgoal:validate-quadratic-candidates",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal: contextual admissibility",
+     "topic": "subgoal:context-admissibility",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Unit rate as a quotient (dollars per person)",
+     "topic": "secondary-t5-42-rate-problems-and-unit-conversions",
+     "level": "accurate",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.context-domain-all-reals",
+    "mc.rational-radical.multiplies-instead-of-divides-share",
+    "mc.rational-radical.subtracts-wrong-quantities-in-model"
+   ],
+   "standards": [
+    "HSA-CED.A.1",
+    "HSA-REI.A.2",
+    "2A.6H",
+    "2A.6J",
+    "P.2N",
+    "MA.912.AR.8.1",
+    "MA.912.AR.8.3",
+    "MA.912.AR.1.10",
+    "MA.912.F.3.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "model-work-rate",
+   "stage": 3,
+   "order": 12,
+   "title": "Write and solve a combined work-rate equation by adding rates for one common job",
+   "new_element": "Rates of simultaneous workers on the same job add: 1/a + 1/b = 1/(time together)",
+   "cases": "One job (filling one tank) as the common unit; a completion time of t hours becomes a rate of 1/t tank per hour, first in a supplied rate table; two pumps together: 1/6 + 1/x = 1/4 → x = 12 hours; then the student builds the table and the equation",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: clear with the LCD",
+     "topic": "subgoal:clear-with-lcd",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal: validate a linear candidate",
+     "topic": "subgoal:validate-linear-candidate",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal: contextual admissibility",
+     "topic": "subgoal:context-admissibility",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Unit rate from an amount and a time (1 job in t hours = 1/t job per hour)",
+     "topic": "secondary-t5-42-rate-problems-and-unit-conversions",
+     "level": "accurate",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.combines-completion-times-directly"
+   ],
+   "standards": [
+    "HSA-CED.A.1",
+    "HSA-REI.A.2",
+    "2A.6H",
+    "2A.6I",
+    "P.2N",
+    "MA.912.AR.8.1",
+    "MA.912.AR.8.3",
+    "MA.912.AR.1.10",
+    "MA.912.F.3.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "model-round-trip",
+   "stage": 3,
+   "order": 13,
+   "title": "Write and solve a round-trip equation by adding the times of the two legs",
+   "new_element": "The total time of a multi-leg trip is the sum of the leg times d/r, not total distance divided by the mean of the speeds",
+   "cases": "Time for each leg = distance / speed, first in a supplied distance-speed-time table; 120 miles out at r mph and back at r + 20 mph, 5 hours in total: 120/r + 120/(r + 20) = 5 → r^2 - 28r - 480 = 0, candidates 40 and -12, only 40 mph viable; then the student builds the table",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: validate quadratic candidates",
+     "topic": "subgoal:validate-quadratic-candidates",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal: contextual admissibility",
+     "topic": "subgoal:context-admissibility",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Time = distance / speed (d = rt) with units in miles, hours and mph",
+     "topic": "secondary-t5-42-rate-problems-and-unit-conversions",
+     "level": "accurate",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.add-leg-speeds",
+    "mc.statistics.unweighted-average"
+   ],
+   "standards": [
+    "HSA-CED.A.1",
+    "HSA-REI.A.2",
+    "2A.6H",
+    "2A.6I",
+    "MA.912.AR.8.1",
+    "MA.912.AR.8.3",
+    "MA.912.AR.1.10"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "model-inverse-variation",
+   "stage": 3,
+   "order": 14,
+   "title": "Model inverse variation: recognize a constant product xy = k, write y = k/x and solve for an unknown value",
+   "new_element": "Inverse variation: two quantities whose product is a nonzero constant k, so y = k/x",
+   "cases": "Tables and contexts with a constant product: speed vs. travel time for a fixed 240-mile trip, workers vs. days for a fixed job (6 workers take 4 days, so k = 24 worker-days), Boyle's law PV = k (science units); find k from one nonzero data pair; write y = k/x; solve for an unknown with k or with x1*y1 = x2*y2 (8 workers take 3 days); contrast tables with a constant product (inverse) and a constant ratio y/x (direct variation y = kx) and a decreasing linear table that is neither; state x ≠ 0 and contextual restrictions (positive speeds, whole numbers of workers)",
+   "prior": [
+    {
+     "skill": "Earlier sub-goal: clear a single denominator (solve k/x = c for x)",
+     "topic": "subgoal:clear-single-denominator",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Earlier sub-goal: contextual admissibility",
+     "topic": "subgoal:context-admissibility",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Direct proportion y = kx with a constant ratio y/x, and d = rt with a fixed distance",
+     "topic": "secondary-t5-42-rate-problems-and-unit-conversions",
+     "level": "accurate",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.decreasing-means-inverse-variation",
+    "mc.ratio-rate.inverse-constant-as-quotient",
+    "mc.ratio-rate.inverse-treated-as-direct"
+   ],
+   "standards": [
+    "2A.6L"
+   ],
+   "scope": "state"
+  }
+ ]
+}

@@ -1,0 +1,886 @@
+{
+ "id": "primary.geometry.nets-rectangular-prism-cylinder-pyramid",
+ "title": "Nets of a rectangular prism, cylinder, and pyramid",
+ "strand": "Geometry",
+ "grade": "6",
+ "grade_note": "6",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Match each face of a rectangular prism and a pyramid to its region in a net, and explain that every face appears exactly once. Show that a right circular cylinder's curved surface unrolls into a rectangle while its two bases stay circles."
+  },
+  {
+   "stage": 2,
+   "text": "Decide whether a given figure is a net of a rectangular prism, a square, rectangular or triangular pyramid, or a right circular cylinder, and name the failure in an invalid one. Make a net that folds without gaps or overlaps for a given rectangular prism and right square pyramid (from supplied pieces, then on a one-unit grid) and for a right circular cylinder (a rectangle sized from a given or strip-measured wrap length and height, plus two equal circles traced from the base)."
+  },
+  {
+   "stage": 3,
+   "text": "Show which edges of a net meet when it is folded. Use unequal joining lengths to reject a proposed net, and accept a net only after checking that it folds so every face or base is covered exactly once, with no gaps or overlapping faces. Find the shape, size and a valid position of a missing face (or base), repair a flawed packaging net, and explain why the repaired net now folds into the solid."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "6.G.A.4"
+  ],
+  "teks": [
+   "7.9D",
+   "8.7B"
+  ],
+  "best": [
+   "MA.6.GR.2.4",
+   "MA.7.GR.2.1"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.geometry.3d-shape-properties-faces-edges-vertices",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "prism-face-correspondence",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.geometry.recognize-cube-net",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "fold-test-prism",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.geometry.2d-shape-properties-sides-angles",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "same-size-faces",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.measurement.measure-length-ruler",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "grid-unit-length",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "prism-face-correspondence",
+   "stage": 1,
+   "order": 1,
+   "title": "Match each face of a box to one region of its unfolded net",
+   "new_element": "A net is the unfolded surface of a solid, with one region per face",
+   "cases": "Physical cube, then a non-square box such as a cereal or tissue box, with faces marked (top, bottom, front, back, left, right). Next, a picture of the box beside its net. Closed solids only. A valid net covers the surface exactly once.",
+   "prior": [
+    {
+     "skill": "Name a rectangular prism or cube in any orientation",
+     "topic": "primary.geometry.recognize-3d-shapes-basic",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Point to and count the faces of a prism",
+     "topic": "primary.geometry.3d-shape-properties-faces-edges-vertices",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize rectangles and squares, including tilted ones",
+     "topic": "primary.geometry.recognize-2d-shapes-basic",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.counts-only-visible-parts-of-solid",
+    "mc.shapes.net-as-perspective-drawing"
+   ],
+   "standards": [
+    "6.G.A.4",
+    "MA.6.GR.2.4",
+    "7.9D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "same-size-faces",
+   "stage": 1,
+   "order": 2,
+   "title": "Decide whether two face pieces have the same shape and the same size",
+   "new_element": "Two faces are interchangeable only if they have the same shape and the same size: one fits exactly on the other after turning or flipping, so their matching sides are equal",
+   "cases": "Cut-out rectangles, squares and triangles in different sizes and orientations. Introduce the words side, corner and equal sides here as needed. Test by laying one piece on the other (turning or flipping allowed), then compare sides by lining edges up or tracing, then compare pieces labeled in one unit (whole numbers up to 10). Include same-name-different-size pairs (a 2-by-3 and a 4-by-6 rectangle), different-shape pairs with one equal side (2-by-6 vs 3-by-4), and a turned copy of the same piece.",
+   "prior": [
+    {
+     "skill": "Recognize squares, rectangles and triangles in any orientation",
+     "topic": "primary.geometry.recognize-2d-shapes-basic",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Count sides and angles and use them to describe shapes (helpful preparation, non-blocking)",
+     "topic": "primary.geometry.2d-shape-properties-sides-angles",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.prototype-only-recognition",
+    "mc.shapes.same-shape-name-means-congruent"
+   ],
+   "standards": [
+    "6.G.A.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "prism-congruent-pairs",
+   "stage": 1,
+   "order": 3,
+   "title": "See that opposite faces of a box come in congruent pairs",
+   "new_element": "The opposite faces of a rectangular prism are congruent pairs (3 pairs)",
+   "cases": "Cube (6 congruent squares). A box with two square ends, e.g. 2 in x 2 in x 5 in. A box with three different dimensions, e.g. 4 in x 3 in x 2 in.",
+   "prior": [
+    {
+     "skill": "Net as the unfolded surface, one region per face",
+     "topic": "subgoal:prism-face-correspondence",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Judge same shape and same size by laying pieces on top or matching sides",
+     "topic": "subgoal:same-size-faces",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.loses-track-counting-faces",
+    "mc.area-perimeter.assumes-all-faces-congruent"
+   ],
+   "standards": [
+    "6.G.A.4",
+    "MA.6.GR.2.4",
+    "7.9D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "pyramid-face-correspondence",
+   "stage": 1,
+   "order": 4,
+   "title": "Match a pyramid's base and triangles to its net",
+   "new_element": "Pyramid structure: one base polygon plus one triangle per base edge, all meeting at the apex",
+   "cases": "Recognition scope: square pyramid (1 square base + 4 triangular lateral faces), then a rectangular pyramid (1 rectangular base + 4 triangular lateral faces), then a triangular pyramid (4 triangles). Congruent pairs of lateral triangles are pointed out only for explicitly right rectangular pyramids and are never used as a general recognition criterion. Use pre-cut models, including non-equilateral triangles in different orientations.",
+   "prior": [
+    {
+     "skill": "Net as the unfolded surface, one region per face",
+     "topic": "subgoal:prism-face-correspondence",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Name a pyramid and point to its base, faces and apex",
+     "topic": "primary.geometry.3d-shape-properties-faces-edges-vertices",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize triangles and squares in any orientation",
+     "topic": "primary.geometry.recognize-2d-shapes-basic",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.every-pyramid-square-base",
+    "mc.shapes.pyramid-face-count-wrong"
+   ],
+   "standards": [
+    "6.G.A.4",
+    "MA.6.GR.2.4",
+    "7.9D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "cylinder-unroll",
+   "stage": 1,
+   "order": 5,
+   "title": "Show that a cylinder's curved surface unrolls into a rectangle",
+   "new_element": "A curved lateral surface, cut straight along its height, unrolls into a rectangle",
+   "cases": "Right circular cylinders only. Slit a soup-can label straight down and flatten it. Roll a sheet of paper into a tube both ways (long edge around, short edge around). Show cylinders upright and on their side. The two circular bases stay circles. Qualitative only: no formulas, no C = πd.",
+   "prior": [
+    {
+     "skill": "Net as the unfolded surface of a solid",
+     "topic": "subgoal:prism-face-correspondence",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Name a cylinder and tell its flat circular bases from its curved surface",
+     "topic": "primary.geometry.3d-shape-properties-faces-edges-vertices",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize circles and rectangles",
+     "topic": "primary.geometry.recognize-2d-shapes-basic",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.curved-surface-cannot-unroll-to-rectangle",
+    "mc.shapes.cylinder-lateral-net-retains-curvature"
+   ],
+   "standards": [
+    "MA.7.GR.2.1",
+    "8.7B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "fold-test-prism",
+   "stage": 2,
+   "order": 6,
+   "title": "Test a proposed box net by folding it",
+   "new_element": "Folding as a validity test: a net is valid only if it closes with no gap and no overlapping faces",
+   "cases": "Open with a brief cube-net diagnostic (2-3 items drawn from the cube-net topic; reteach only on error). Main set: boxes with unequal dimensions. Include valid unfamiliar arrangements, a net with a missing face, a net where two faces land on the same spot and leave an end open, and six correctly paired rectangles arranged so that edges of different lengths would have to meet.",
+   "prior": [
+    {
+     "skill": "Recognize and fold valid cube nets",
+     "topic": "primary.geometry.recognize-cube-net",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Opposite faces of a box are congruent pairs",
+     "topic": "subgoal:prism-congruent-pairs",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.right-faces-connected-make-a-net"
+   ],
+   "standards": [
+    "6.G.A.4",
+    "MA.6.GR.2.4",
+    "7.9D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "construct-prism-net-pieces",
+   "stage": 2,
+   "order": 7,
+   "title": "Build a valid box net from supplied face pieces",
+   "new_element": "Generating a net: arranging the given faces so that edges which must meet have equal length",
+   "cases": "A 2 in x 3 in x 4 in box from two 2-by-3, two 2-by-4 and two 3-by-4 rectangles, then a box with two square ends. Arrange the pieces, tape them, and fold to check. Physical folding is the check; no prior mental prediction is required.",
+   "prior": [
+    {
+     "skill": "Folding test for net validity",
+     "topic": "subgoal:fold-test-prism",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Opposite faces are congruent pairs",
+     "topic": "subgoal:prism-congruent-pairs",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Match pieces and sides by shape and size",
+     "topic": "subgoal:same-size-faces",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.net-pieces-fit-regardless-of-size"
+   ],
+   "standards": [
+    "6.G.A.4",
+    "MA.6.GR.2.4",
+    "7.9D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "pyramid-net-validity",
+   "stage": 2,
+   "order": 8,
+   "title": "Tell valid pyramid nets from invalid arrangements",
+   "new_element": "Arrangement rule: in the folded pyramid each lateral triangle covers a different base edge; in the flat net a triangle may hang from the base or from a neighboring triangle",
+   "cases": "Fold-verified diagrams. Right square pyramid. Valid: the star net (all four triangles on the square); a net where one triangle hangs from a neighboring triangle's slanted edge; a fan of four triangles hinged to the square at one edge. Invalid, with the failure named: two triangles that land on the same base edge while another edge stays open; a triangle attached to a square side by a slanted edge of a different length; the base missing. Rectangular pyramid: each triangle must match the length of the base edge it covers. Triangular pyramid (core recognition): the big-triangle net and the strip-of-four net are both valid; a fan of four triangles around one vertex is invalid because the fourth triangle overlaps the first.",
+   "prior": [
+    {
+     "skill": "Pyramid face-to-net correspondence",
+     "topic": "subgoal:pyramid-face-correspondence",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Folding test for net validity",
+     "topic": "subgoal:fold-test-prism",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.pyramid-net-triangles-must-touch-base",
+    "mc.shapes.right-faces-connected-make-a-net"
+   ],
+   "standards": [
+    "6.G.A.4",
+    "MA.6.GR.2.4",
+    "7.9D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "construct-pyramid-net",
+   "stage": 2,
+   "order": 9,
+   "title": "Assemble a square-pyramid net from supplied faces",
+   "new_element": "Face compatibility for a right square pyramid: four congruent isosceles triangles whose bases equal the square's sides, confirmed by folding them up to meet at one apex",
+   "cases": "Right square pyramids only, from supplied pieces. Closing sets: a square and four congruent isosceles triangles whose bases equal the square's side. Distractor sets: one triangle of a different height; four triangles too short to meet (e.g., base 4 in, triangle height 1 in), discovered by folding. Authoring rule: in every set meant to close, the triangle height is greater than half the square's side. No slant-height calculation.",
+   "prior": [
+    {
+     "skill": "Pyramid arrangement rule",
+     "topic": "subgoal:pyramid-net-validity",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Match pieces and sides by shape and size",
+     "topic": "subgoal:same-size-faces",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.net-pieces-fit-regardless-of-size"
+   ],
+   "standards": [
+    "6.G.A.4",
+    "MA.6.GR.2.4",
+    "7.9D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "construct-triangular-pyramid-net",
+   "stage": 2,
+   "order": 10,
+   "title": "Assemble a triangular-pyramid net from supplied faces",
+   "new_element": "Face compatibility for a triangular pyramid: each lateral triangle's base equals the base edge it covers, and slanted edges that meet are equal",
+   "cases": "Extension. Supplied pieces only: four congruent equilateral triangles (regular tetrahedron), then an equilateral base with three congruent isosceles lateral triangles. Distractor: one lateral triangle with a slanted edge that does not match its neighbor's. Fold to check.",
+   "prior": [
+    {
+     "skill": "Pyramid arrangement rule, including triangular-pyramid nets",
+     "topic": "subgoal:pyramid-net-validity",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Face compatibility for a right square pyramid",
+     "topic": "subgoal:construct-pyramid-net",
+     "level": "accurate",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.net-pieces-fit-regardless-of-size"
+   ],
+   "standards": [
+    "7.9D"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "predict-prism-net",
+   "stage": 2,
+   "order": 11,
+   "title": "Predict whether a box net will close before folding it",
+   "new_element": "Mental folding: predicting where each face lands without physical folding",
+   "cases": "Start with one face fixed as the base and labeled neighbors, then fade the labels. Main set: box nets with unequal faces, including rotated and reflected copies of nets already folded, and nets where two faces land on the same spot. Cube nets only as a warm-up; classifying all 11 cube nets is enrichment owned by the cube-net topic.",
+   "prior": [
+    {
+     "skill": "Folding test for net validity",
+     "topic": "subgoal:fold-test-prism",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize shapes across changes in orientation",
+     "topic": "primary.geometry.recognize-2d-shapes-basic",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.only-familiar-net-layout",
+    "mc.shapes.turning-net-changes-folding"
+   ],
+   "standards": [
+    "6.G.A.4",
+    "MA.6.GR.2.4",
+    "7.9D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "grid-unit-length",
+   "stage": 2,
+   "order": 12,
+   "title": "Draw sides of a given length on grid paper by counting unit intervals",
+   "new_element": "A length on grid paper is the number of unit spaces between the endpoints, not the number of grid points or lines",
+   "cases": "Square grid where one square side is one unit: 1-inch grid for inch tasks, cm grid or a grid labeled '1 square = 1 unit' otherwise. No quarter-inch-to-inch scaling. Draw horizontal and vertical segments, then rectangles, with whole-number sides up to 10 units. Include an off-by-one distractor drawn by counting dots.",
+   "prior": [
+    {
+     "skill": "Count to 10 and compare numbers to 10",
+     "topic": "primary.numbers.number-sense-to-10",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize rectangles and squares",
+     "topic": "primary.geometry.recognize-2d-shapes-basic",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.count.counts-points-not-intervals"
+   ],
+   "standards": [
+    "6.G.A.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "draw-prism-net-grid",
+   "stage": 2,
+   "order": 13,
+   "title": "Draw a box net with given dimensions on grid paper",
+   "new_element": "Mapping the three box dimensions onto the sides of the drawn rectangles",
+   "cases": "One grid interval per stated unit, every side 10 units or less. A 2-unit cube, then a box with 2 equal dimensions, then a box with 3 different dimensions (e.g., 5 x 2 x 3 units). Inch tasks on 1-inch grid with boxes small enough to fit the page (e.g., 3 x 2 x 1 in). Any arrangement that folds into the specified box is accepted.",
+   "prior": [
+    {
+     "skill": "Building a box net from pieces",
+     "topic": "subgoal:construct-prism-net-pieces",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Draw sides of a given length by counting unit intervals",
+     "topic": "subgoal:grid-unit-length",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.net-pieces-fit-regardless-of-size"
+   ],
+   "standards": [
+    "6.G.A.4",
+    "MA.6.GR.2.4",
+    "7.9D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "draw-pyramid-net-grid",
+   "stage": 2,
+   "order": 14,
+   "title": "Draw a square-pyramid net on grid paper",
+   "new_element": "Placing a lateral triangle's apex: count the triangle height straight out from the midpoint of its base edge",
+   "cases": "Right square pyramid, square drawn along the grid lines, even base side (4 or 6 units), whole-number triangle height greater than half the side (e.g., base 4, height 3). Midpoints of the base edges are marked. Each apex is found by counting the triangle height in grid intervals straight out from the marked midpoint along the grid line, then joined to the ends of the base edge. Unmarked midpoints are an extension item.",
+   "prior": [
+    {
+     "skill": "Face compatibility for a right square pyramid",
+     "topic": "subgoal:construct-pyramid-net",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Draw sides of a given length by counting unit intervals",
+     "topic": "subgoal:grid-unit-length",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Drawing net faces to size on a grid",
+     "topic": "subgoal:draw-prism-net-grid",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.uses-slant-side-as-height",
+    "mc.shapes.pyramid-net-apex-misplaced"
+   ],
+   "standards": [
+    "6.G.A.4",
+    "MA.6.GR.2.4",
+    "7.9D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "draw-net-ruler",
+   "stage": 2,
+   "order": 15,
+   "title": "Draw a box or pyramid net to measured size with a ruler",
+   "new_element": "Drawing net faces to size on plain paper by measuring with a ruler instead of counting grid units",
+   "cases": "Extension. Measure a real box (and a model square pyramid) to the nearest whole or half inch, or whole centimeter, then draw the net with a ruler on plain paper; also quarter-inch grid where 4 squares = 1 inch. Unmarked base-edge midpoints found by measuring. One unit system per item.",
+   "prior": [
+    {
+     "skill": "Measure and draw lengths with a ruler",
+     "topic": "primary.measurement.measure-length-ruler",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Drawing net faces to size on a grid",
+     "topic": "subgoal:draw-prism-net-grid",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Placing a lateral triangle's apex",
+     "topic": "subgoal:draw-pyramid-net-grid",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.arithmetic-on-unconverted-unit-numerals",
+    "mc.measurement-units.aligns-at-ruler-end-or-1"
+   ],
+   "standards": [
+    "6.G.A.4"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "cylinder-net-recognize",
+   "stage": 2,
+   "order": 16,
+   "title": "Recognize a cylinder net by where its two circles sit",
+   "new_element": "The two equal circular bases attach to a pair of opposite edges of the rectangle, one at each rim; either pair can be the rims, depending on which way the rectangle rolls",
+   "cases": "Correct nets: one rectangle with two equal circles, one on each edge of a pair of opposite edges. Include nets where those edges are shorter than, equal to and longer than the other pair (tall narrow can, square label, short wide tuna can). Distractors: both circles on the same edge, circles on adjacent edges, circles of different sizes, a missing circle. Placement is a preliminary check; a net is accepted only after the wrap-length check in the next sub-goal.",
+   "prior": [
+    {
+     "skill": "Curved surface unrolls into a rectangle; the bases stay circles",
+     "topic": "subgoal:cylinder-unroll",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Recognize circles and rectangles",
+     "topic": "primary.geometry.recognize-2d-shapes-basic",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.cylinder-net-circle-placement",
+    "mc.area-perimeter.wrapping-side-always-longer"
+   ],
+   "standards": [
+    "MA.7.GR.2.1",
+    "8.7B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "cylinder-wrap-length",
+   "stage": 2,
+   "order": 17,
+   "title": "Size a cylinder net's rectangle by the distance around the base",
+   "new_element": "The rectangle's wrapping edges must equal the distance around the circular base",
+   "cases": "The wrap length is either given as a whole-number label (10 in or less) or found by wrapping a paper strip once around the can, marking it, and laying the marked strip directly against the rectangle's edge (no ruler). The other side of the rectangle is the cylinder's height. Include wrap lengths shorter than, equal to and longer than the height, and cylinders on their side. No radius-to-circumference calculation at this placement.",
+   "prior": [
+    {
+     "skill": "Cylinder net arrangement",
+     "topic": "subgoal:cylinder-net-recognize",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Compare whole-number labeled lengths",
+     "topic": "primary.numbers.number-sense-to-10",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.circles.distance-around-as-across",
+    "mc.area-perimeter.wrapping-side-always-longer"
+   ],
+   "standards": [
+    "MA.7.GR.2.1",
+    "8.7B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "cylinder-net-make",
+   "stage": 2,
+   "order": 18,
+   "title": "Make a complete cylinder net for a real can",
+   "new_element": "Composing a full cylinder net: a rectangle sized by wrap length and height, plus two equal circles on the wrapping edges",
+   "cases": "Trace the can's base twice for two equal circles. Mark the wrap length on one paper strip (wrapped once around the base) and the height on a second strip (held upright against the can). Build the rectangle on a supplied right-angle corner card or a one-unit grid by laying the wrap strip along one side and the height strip along the adjacent side, then completing the rectangle. For numerical-label cases (wrap length and height given as whole numbers 10 or less), draw the rectangle on the matching one-unit grid by counting unit spaces. Attach one circle to each wrapping edge, roll it up and check that both ends are covered. Small gaps from hand tracing are acceptable. A tall narrow can and a short wide can.",
+   "prior": [
+    {
+     "skill": "Size the rectangle by the distance around the base",
+     "topic": "subgoal:cylinder-wrap-length",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Cylinder net arrangement",
+     "topic": "subgoal:cylinder-net-recognize",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Draw sides of a given length by counting unit intervals",
+     "topic": "subgoal:grid-unit-length",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.net-pieces-fit-regardless-of-size"
+   ],
+   "standards": [
+    "MA.7.GR.2.1",
+    "8.7B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "edge-pairing",
+   "stage": 3,
+   "order": 19,
+   "title": "Mark which edges of a net meet when it is folded",
+   "new_element": "Edge pairing: identifying which cut edges join after folding",
+   "cases": "Labeled cube nets (7 pairs of cut edges), then box nets, then pyramid nets (slanted edges). Distinguish fold lines (hinges) from pairs of cut edges that rejoin.",
+   "prior": [
+    {
+     "skill": "Mental folding of box nets",
+     "topic": "subgoal:predict-prism-net",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Pyramid arrangement rule",
+     "topic": "subgoal:pyramid-net-validity",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Identify the edges of a solid",
+     "topic": "primary.geometry.3d-shape-properties-faces-edges-vertices",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.only-flat-touching-net-edges-can-meet"
+   ],
+   "standards": [
+    "6.G.A.4",
+    "MA.6.GR.2.4",
+    "7.9D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "edge-length-check",
+   "stage": 3,
+   "order": 20,
+   "title": "Use unequal joining lengths to reject a net",
+   "new_element": "Edges that meet when folded must have equal length, so one mismatch is enough to reject the net",
+   "cases": "Whole-number lengths in inches first, then centimeters, one unit system per item. One mismatch per introductory item. Some drawings marked 'not to scale'. For cylinders, compare the rectangle's wrapping edge with the distance around the base. Include nets with all lengths matching but a folding defect, so students state that matching lengths do not settle acceptance.",
+   "prior": [
+    {
+     "skill": "Edge pairing",
+     "topic": "subgoal:edge-pairing",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Compare labeled whole-number lengths",
+     "topic": "primary.numbers.number-sense-to-10",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.angles.trusts-diagram-appearance"
+   ],
+   "standards": [
+    "6.G.A.4",
+    "MA.6.GR.2.4",
+    "7.9D",
+    "MA.7.GR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "missing-face-size",
+   "stage": 3,
+   "order": 21,
+   "title": "Work out the shape and size of a missing face or base",
+   "new_element": "Inferring the missing piece's shape and dimensions from the solid's structure",
+   "cases": "One missing piece: a box face, a pyramid triangle or base, or a cylinder base. Give the solid or its dimensions at first. Include a net with one extra face (find what to remove).",
+   "prior": [
+    {
+     "skill": "Opposite faces are congruent pairs",
+     "topic": "subgoal:prism-congruent-pairs",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Pyramid structure",
+     "topic": "subgoal:pyramid-face-correspondence",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Cylinder net arrangement (two equal circles)",
+     "topic": "subgoal:cylinder-net-recognize",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.copies-neighbor-for-missing-net-face",
+    "mc.shapes.net-pieces-fit-regardless-of-size"
+   ],
+   "standards": [
+    "6.G.A.4",
+    "MA.6.GR.2.4",
+    "7.9D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "missing-face-position",
+   "stage": 3,
+   "order": 22,
+   "title": "Choose a valid place to attach the missing face",
+   "new_element": "Finding a valid attachment position for a missing face",
+   "cases": "The correct face is given, so placement is the only new demand. Include several valid positions, an overlapping position and rotated incomplete nets.",
+   "prior": [
+    {
+     "skill": "Missing piece's shape and size",
+     "topic": "subgoal:missing-face-size",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Edge pairing",
+     "topic": "subgoal:edge-pairing",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Mental folding",
+     "topic": "subgoal:predict-prism-net",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.one-determinable-answer",
+    "mc.shapes.right-faces-connected-make-a-net"
+   ],
+   "standards": [
+    "6.G.A.4",
+    "MA.6.GR.2.4",
+    "7.9D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "necessary-not-sufficient",
+   "stage": 3,
+   "order": 23,
+   "title": "Explain why the right face count and matching edges do not prove a net works",
+   "new_element": "Telling necessary checks (count, lengths) apart from a sufficient check (folds without overlap)",
+   "cases": "Candidates with correct face counts and correct dimensions, where overlap or failure to close is the only defect. Include the 2x3 block of six squares and a box net with both end faces on the same side. The counterexample reasoning is taught in this sub-goal.",
+   "prior": [
+    {
+     "skill": "Edge-length check",
+     "topic": "subgoal:edge-length-check",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Folding test for validity",
+     "topic": "subgoal:fold-test-prism",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.right-faces-connected-make-a-net"
+   ],
+   "standards": [
+    "6.G.A.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "repair-design",
+   "stage": 3,
+   "order": 24,
+   "title": "Find and fix the error in a packaging net",
+   "new_element": "Transferring net checks to a real packaging design",
+   "cases": "A closed box, a pyramid gift box or a cylindrical container, with one planted defect at a time: a wrong-size face, a missing face, an overlap, or a label rectangle that is too short. All dimensions in inches are given. Ignore glue tabs and material thickness.",
+   "prior": [
+    {
+     "skill": "Edge-length check",
+     "topic": "subgoal:edge-length-check",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Missing-face position",
+     "topic": "subgoal:missing-face-position",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Cylinder wrap length",
+     "topic": "subgoal:cylinder-wrap-length",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.familiar-template-assumed-to-close"
+   ],
+   "standards": [
+    "6.G.A.4",
+    "MA.6.GR.2.4",
+    "7.9D",
+    "MA.7.GR.2.1"
+   ],
+   "scope": "core"
+  }
+ ]
+}

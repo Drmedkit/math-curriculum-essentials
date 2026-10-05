@@ -1,0 +1,854 @@
+{
+ "id": "us.algebra.election-theory-voting-methods-fairness-criteria-and-weighte",
+ "title": "Election theory: voting methods, fairness criteria and weighted voting",
+ "strand": "Algebra & Modeling",
+ "grade": "HS",
+ "grade_note": "HS Discrete Mathematics (grades 11-12; Florida Discrete Mathematics Honors / Mathematics for College Liberal Arts). Florida B.E.S.T. only (MA.912.LT.3.1-3.3); no CCSSM content standard and no TEKS benchmark in the local sources.",
+ "scope": "extension",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Build a preference schedule from ranked ballots and find the winner of an election with 3-5 candidates by plurality, plurality with a top-two runoff, instant runoff (sequential runoff), Borda count and pairwise comparisons, and from approval ballots by approval voting; decide whether a candidate has a majority and whether a Condorcet candidate exists, correct on at least 4 of 5 elections per method (provisional cutoff, to calibrate in pilot)."
+  },
+  {
+   "stage": 2,
+   "text": "Apply several methods to the same election data and summarize how the winners differ; state the majority, Condorcet, monotonicity and independence-of-irrelevant-alternatives criteria as if-then conditions and test whether a given election violates each; for a weighted voting system [q: w1, ..., wn] with 3-5 players, check that the quota is valid, list the winning coalitions, identify critical players, dictators, players with veto power and dummies, count pairwise comparisons with C(n, 2) and coalitions with 2^n - 1, and compute each player's Banzhaf power index as a fraction and a percent (Shapley-Shubik index as an optional extension)."
+  },
+  {
+   "stage": 3,
+   "text": "Prove that a voting method fails a fairness criterion by constructing a counterexample election, and explain why examples alone cannot show that a method always satisfies one; state Arrow's impossibility theorem and explain what it does and does not imply about the fairness of a particular election; evaluate a real weighted voting system (Electoral College, UN Security Council, shareholder vote, county board) by comparing power indices with weight or population shares and giving evidence-based pros and cons."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "MP3",
+   "MP4"
+  ],
+  "teks": [],
+  "best": [
+   "MA.912.LT.3.1",
+   "MA.912.LT.3.2",
+   "MA.912.LT.3.3"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t5-03-percents",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "majority-threshold",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t5-03-percents",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "weighted-voting-system",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-03-percents",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "banzhaf-index",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t7-16-probability-counting-permutations-and-combinations",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "count-pairwise-comparisons",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t7-16-probability-counting-permutations-and-combinations",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "winning-coalitions",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t7-16-probability-counting-permutations-and-combinations",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "shapley-shubik-index",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "v2.extension.logical-reasoning",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "fairness-criteria-statements",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "v2.extension.logical-reasoning",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "method-vs-criterion-proof",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "ballot-types",
+   "stage": 1,
+   "order": 1,
+   "title": "Tell preference, approval and single-choice ballots apart and say what each records",
+   "new_element": "Ballot type as the information a voting method can use: one choice, a full ranking, or the set of acceptable candidates",
+   "cases": "3-4 candidates; school, club and fictional-town contexts (class trip destination, team mascot, club president). Single-choice ('vote for one'), preference ballot (rank every candidate 1st, 2nd, 3rd; truncated rankings are named but not used in core items), approval ballot (mark every acceptable candidate). Decide which questions a ballot type can answer (Who is this voter's second choice? Which candidates does this voter accept?). Real formats named neutrally: ranked-choice ballots (used for example in Maine, Alaska and New York City primaries) and approval ballots (Fargo, ND; St. Louis, MO). No calculator.",
+   "prior": [],
+   "misconceptions": [
+    "mc.advanced-algebra.approval-marks-read-as-ranking",
+    "mc.advanced-algebra.ranked-ballot-first-choice-only"
+   ],
+   "standards": [
+    "MA.912.LT.3.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "preference-schedule",
+   "stage": 1,
+   "order": 2,
+   "title": "Combine identical ranked ballots into a preference schedule and read it",
+   "new_element": "Preference schedule: one column per distinct ranking, headed by the number of voters who cast it",
+   "cases": "From 10-40 individual ballots to a schedule of 3-6 columns with 3-4 candidates. Read the total number of voters (sum of the column heads), first-place counts, and where a candidate ranks in each column. Reverse task: expand a column back into ballots. Columns may appear in any order; identical full rankings always share one column. No calculator.",
+   "prior": [
+    {
+     "skill": "Preference ballot as a full ranking",
+     "topic": "subgoal:ballot-types",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read a table by row and column labels, including a lookup with two keys (stage 2)",
+     "topic": "primary.data.read-table-simple",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.counts-columns-not-voters",
+    "mc.advanced-algebra.repeated-ballots-separate-columns"
+   ],
+   "standards": [
+    "MA.912.LT.3.1",
+    "MA.912.LT.3.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "plurality-method",
+   "stage": 1,
+   "order": 3,
+   "title": "Find the winner by the plurality method",
+   "new_element": "Plurality method: the candidate with the most first-place votes wins",
+   "cases": "From preference schedules and from single-choice tallies; 3-5 candidates. Ties are reported as ties unless the item states a tie-breaking rule. Include elections where the plurality winner has fewer than half of the votes. No calculator.",
+   "prior": [
+    {
+     "skill": "Read first-place counts from a preference schedule",
+     "topic": "subgoal:preference-schedule",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.counts-all-rank-mentions"
+   ],
+   "standards": [
+    "MA.912.LT.3.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "majority-threshold",
+   "stage": 1,
+   "order": 4,
+   "title": "Decide whether a candidate has a majority (more than half) of the first-place votes",
+   "new_element": "Majority = more than half of the votes cast; a plurality winner need not have a majority",
+   "cases": "Even and odd voter totals (20 voters: 11 needed; 21 voters: 11 needed); exactly half is not a majority; reported shares given as percents (a winner with 38% of the vote has no majority); 'majority' versus 'most votes'. No calculator.",
+   "prior": [
+    {
+     "skill": "Plurality winner and first-place counts",
+     "topic": "subgoal:plurality-method",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Percent as a rate per 100 of a stated whole, for reported vote shares (stage 1)",
+     "topic": "secondary-t5-03-percents",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.majority-threshold-wrong",
+    "mc.advanced-algebra.majority-plurality-confused",
+    "mc.advanced-algebra.exactly-half-as-majority"
+   ],
+   "standards": [
+    "MA.912.LT.3.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "top-two-runoff",
+   "stage": 1,
+   "order": 5,
+   "title": "Find the winner by plurality with a top-two runoff",
+   "new_element": "Runoff: if no candidate has a majority, keep the two candidates with the most first-place votes and recount every ballot between just those two",
+   "cases": "3-4 candidates on preference ballots (the runoff reuses the same ballots, no second vote). A first-round majority ends the count. Ballots whose first choice was eliminated count for whichever finalist ranks higher on them. A tie for second place is reported unless the item states a rule. No calculator.",
+   "prior": [
+    {
+     "skill": "Majority test",
+     "topic": "subgoal:majority-threshold",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read rankings in a preference schedule",
+     "topic": "subgoal:preference-schedule",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.eliminated-ballots-dropped"
+   ],
+   "standards": [
+    "MA.912.LT.3.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "instant-runoff",
+   "stage": 1,
+   "order": 6,
+   "title": "Find the winner by instant runoff (sequential runoff, ranked-choice voting)",
+   "new_element": "Repeated elimination: drop the candidate with the fewest first-place votes, move each of those ballots to its next remaining choice, and repeat until one candidate has a majority",
+   "cases": "3-5 candidates, 2-3 elimination rounds recorded in a round table; one candidate eliminated per round. Core items use complete rankings (no exhausted ballots). Names taught together: instant runoff, sequential runoff (B.E.S.T. term), Hare method, plurality with elimination, ranked-choice voting (RCV, the US news term). Official round-by-round tables, where used, are supplied and cited. No calculator.",
+   "prior": [
+    {
+     "skill": "Top-two runoff with ballot transfer",
+     "topic": "subgoal:top-two-runoff",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read rankings in a preference schedule",
+     "topic": "subgoal:preference-schedule",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.counts-all-rank-mentions",
+    "mc.advanced-algebra.transfers-to-eliminated-candidate"
+   ],
+   "standards": [
+    "MA.912.LT.3.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "borda-count",
+   "stage": 1,
+   "order": 7,
+   "title": "Find the winner by the Borda count",
+   "new_element": "Positional points: with n candidates a ballot gives n points to first place down to 1 point to last (or n - 1 down to 0); the highest total wins",
+   "cases": "3-5 candidates. The point scheme is stated in every item; both schemes give the same winner. Check: total of all candidates' points = number of voters x points on one ballot. Calculator allowed only when there are more than 100 voters (item marked 'calculator').",
+   "prior": [
+    {
+     "skill": "Read column sizes and rankings in a preference schedule",
+     "topic": "subgoal:preference-schedule",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.counts-columns-not-voters",
+    "mc.advanced-algebra.borda-points-reversed"
+   ],
+   "standards": [
+    "MA.912.LT.3.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "head-to-head-condorcet",
+   "stage": 1,
+   "order": 8,
+   "title": "Compare two candidates head to head and identify a Condorcet candidate",
+   "new_element": "Head-to-head comparison: each voter supports whichever of the two candidates ranks higher on the ballot; a Condorcet candidate beats every other candidate head to head",
+   "cases": "3-4 candidates. Include a Condorcet candidate with few first-place votes, and an election with no Condorcet candidate (a cycle A beats B, B beats C, C beats A: the Condorcet paradox). No calculator.",
+   "prior": [
+    {
+     "skill": "Majority test (a head-to-head win is a majority of the two-candidate count)",
+     "topic": "subgoal:majority-threshold",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read rankings in a preference schedule",
+     "topic": "subgoal:preference-schedule",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.condorcet-winner-always-exists",
+    "mc.advanced-algebra.head-to-head-first-places-only"
+   ],
+   "standards": [
+    "MA.912.LT.3.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "pairwise-comparison-method",
+   "stage": 1,
+   "order": 9,
+   "title": "Find the winner by the method of pairwise comparisons",
+   "new_element": "Pairwise-comparison scoring: 1 point to the winner of every head-to-head matchup, 1/2 point each for a tie; the most points wins",
+   "cases": "3-4 candidates with every pair listed systematically by hand (AB, AC, AD, BC, BD, CD); ties in total points are reported. The formula count C(n, 2) is not needed here (stage 2). No calculator.",
+   "prior": [
+    {
+     "skill": "Head-to-head comparison",
+     "topic": "subgoal:head-to-head-condorcet",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.pairwise-matchup-skipped",
+    "mc.probability.counts-orders-as-different"
+   ],
+   "standards": [
+    "MA.912.LT.3.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "approval-method",
+   "stage": 1,
+   "order": 10,
+   "title": "Find the winner by approval voting",
+   "new_element": "Approval method: every approved candidate gets one vote from that ballot; the most approvals wins",
+   "cases": "Approval ballots tallied by voter group; voters approve 1 up to all candidates. Contrast with plurality on the same voters. When rankings are also given, show that the approval winner can be no group's first choice. No calculator.",
+   "prior": [
+    {
+     "skill": "Approval ballot records a set of acceptable candidates",
+     "topic": "subgoal:ballot-types",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Plurality method, for contrast",
+     "topic": "subgoal:plurality-method",
+     "level": "accurate",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.more-approvals-increase-ballot-weight",
+    "mc.advanced-algebra.ballot-types-confused"
+   ],
+   "standards": [
+    "MA.912.LT.3.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "count-pairwise-comparisons",
+   "stage": 2,
+   "order": 11,
+   "title": "Count the head-to-head comparisons with C(n, 2)",
+   "new_element": "The number of matchups for n candidates is C(n, 2) = n(n - 1)/2, which is also the total number of points awarded in the pairwise method",
+   "cases": "n = 3 to 10 by hand; n > 10 with a calculator (marked). Use the count to check a pairwise score table (all points must add to C(n, 2)).",
+   "prior": [
+    {
+     "skill": "Pairwise-comparison method with listed matchups",
+     "topic": "subgoal:pairwise-comparison-method",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Write and evaluate C(n, r) and decide that order does not matter (stage 2)",
+     "topic": "secondary-t7-16-probability-counting-permutations-and-combinations",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.counts-orders-as-different"
+   ],
+   "standards": [
+    "MA.912.LT.3.1",
+    "MA.912.LT.3.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "compare-methods-same-data",
+   "stage": 2,
+   "order": 12,
+   "title": "Apply several methods to one set of election data and compare the winners",
+   "new_element": "Method dependence: the same preference schedule can produce different winners under different methods",
+   "cases": "4-5 candidates and 30-1,000 voters (calculator allowed above 100 voters). Classic schedules in which three or more methods give different winners; summary table of method and winner. Analyze supplied, sourced real data (an official ranked-choice round table, or the 2009 Burlington, VT mayoral election, where the first-round plurality leader, the instant-runoff winner and the Condorcet candidate were three different people). Neutral framing; no partisan evaluation.",
+   "prior": [
+    {
+     "skill": "Plurality, top-two runoff and instant runoff",
+     "topic": "subgoal:instant-runoff",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Borda count",
+     "topic": "subgoal:borda-count",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Pairwise-comparison method",
+     "topic": "subgoal:pairwise-comparison-method",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Approval method, when approval data are given",
+     "topic": "subgoal:approval-method",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.one-method-is-the-true-one",
+    "mc.advanced-algebra.edits-ballots-to-force-method-agreement"
+   ],
+   "standards": [
+    "MA.912.LT.3.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "fairness-criteria-statements",
+   "stage": 2,
+   "order": 13,
+   "title": "State the majority, Condorcet, monotonicity and independence-of-irrelevant-alternatives criteria as if-then conditions",
+   "new_element": "A fairness criterion is a conditional property that a method may or may not satisfy, not a way to pick a winner",
+   "cases": "Majority: if a candidate has a majority of first-place votes, that candidate should win. Condorcet: if there is a Condorcet candidate, that candidate should win. Monotonicity: if X wins and in a re-vote the only changes move X up on some ballots, X should still win. Independence of irrelevant alternatives (IIA): if X wins and a losing candidate is removed and the ballots are recounted, X should still win. Sort statements as 'method' or 'criterion'. The needed conditional logic is taught here: the hypothesis and conclusion of each criterion, and that an election whose hypothesis is false (no majority candidate) cannot violate it. No calculator.",
+   "prior": [
+    {
+     "skill": "Majority test",
+     "topic": "subgoal:majority-threshold",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Condorcet candidate",
+     "topic": "subgoal:head-to-head-condorcet",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Write a conditional in if-then form and decide when it is false (stage 1)",
+     "topic": "v2.extension.logical-reasoning",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.criterion-treated-as-method",
+    "mc.geometric-proof.false-hypothesis-breaks-conditional"
+   ],
+   "standards": [
+    "MA.912.LT.3.1",
+    "MA.912.LT.3.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "check-majority-condorcet",
+   "stage": 2,
+   "order": 14,
+   "title": "Check whether a given election violates the majority or the Condorcet criterion",
+   "new_element": "One-election criterion check: decide whether the hypothesis holds (a majority or Condorcet candidate exists), then compare that candidate with the method's winner",
+   "cases": "Borda violating the majority criterion; plurality, top-two runoff, instant runoff and Borda violating the Condorcet criterion; elections with no violation and elections where the hypothesis is false. Build a running methods-by-criteria table of observed violations (plurality, runoff and instant runoff always satisfy majority; pairwise comparison always satisfies Condorcet; Borda can violate both). No calculator for 3-4 candidates.",
+   "prior": [
+    {
+     "skill": "Criteria as if-then conditions",
+     "topic": "subgoal:fairness-criteria-statements",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Winners by several methods on one schedule",
+     "topic": "subgoal:compare-methods-same-data",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.criterion-violation-unchecked"
+   ],
+   "standards": [
+    "MA.912.LT.3.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "check-monotonicity",
+   "stage": 2,
+   "order": 15,
+   "title": "Check whether a re-vote shows a monotonicity violation",
+   "new_element": "Re-vote test: confirm that every ballot change only moves the winner up, recompute, and compare the winners",
+   "cases": "Original and modified schedules supplied; first verify the changes are favorable-only. Violations by instant runoff and top-two runoff; plurality, Borda and pairwise comparison never violate it (checked on examples, proved in stage 3 only for plurality). No calculator.",
+   "prior": [
+    {
+     "skill": "Instant runoff and top-two runoff",
+     "topic": "subgoal:instant-runoff",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Monotonicity criterion as a conditional",
+     "topic": "subgoal:fairness-criteria-statements",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.monotonicity-test-changes-too-much"
+   ],
+   "standards": [
+    "MA.912.LT.3.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "check-iia",
+   "stage": 2,
+   "order": 16,
+   "title": "Check whether removing a losing candidate changes the winner (independence of irrelevant alternatives)",
+   "new_element": "Removal test: delete a losing candidate, close the gaps on every ballot, recompute with the same method, and compare the winners",
+   "cases": "Violations by Borda, plurality (the 'spoiler' effect), instant runoff and pairwise comparison; removing the winner is not a valid test; point scheme adjusted to the new number of candidates. No calculator for 3-4 candidates.",
+   "prior": [
+    {
+     "skill": "Borda count and plurality",
+     "topic": "subgoal:borda-count",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "IIA criterion as a conditional",
+     "topic": "subgoal:fairness-criteria-statements",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.eliminated-ballots-dropped"
+   ],
+   "standards": [
+    "MA.912.LT.3.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "weighted-voting-system",
+   "stage": 2,
+   "order": 17,
+   "title": "Read and set up a weighted voting system [q: w1, ..., wn]",
+   "new_element": "Weighted voting system: players with weights and a quota; a motion passes when the total weight of the 'yes' players is at least the quota",
+   "cases": "3-6 players, weights listed in decreasing order (P1, ..., Pn). Valid quota: more than half the total weight and at most the total weight; show what goes wrong below (both sides can pass) and above (nothing can pass). Quota given as a supermajority fraction or percent of total weight (two-thirds, at least 60%). Contexts: shareholders (one vote per share), business partners, county boards, Electoral College. Calculator only for percents of large totals (marked).",
+   "prior": [
+    {
+     "skill": "Majority as more than half",
+     "topic": "subgoal:majority-threshold",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Find a part from a whole and a percent (stage 2)",
+     "topic": "secondary-t5-03-percents",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.quota-majority-of-players",
+    "mc.advanced-algebra.exactly-half-as-majority"
+   ],
+   "standards": [
+    "MA.912.LT.3.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "winning-coalitions",
+   "stage": 2,
+   "order": 18,
+   "title": "List all coalitions and identify the winning ones",
+   "new_element": "Coalition = any nonempty set of players; it wins when its total weight reaches the quota; there are 2^n - 1 coalitions",
+   "cases": "n = 3-5 by systematic listing (by size, set notation {P1, P3}); check the count with 2^n - 1; order does not matter in a coalition; single-player coalitions and the grand coalition included. No calculator.",
+   "prior": [
+    {
+     "skill": "Weighted voting system and quota",
+     "topic": "subgoal:weighted-voting-system",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Decide whether order matters (stage 1) and count yes/no choices with the multiplication principle, 2^n (stage 2)",
+     "topic": "secondary-t7-16-probability-counting-permutations-and-combinations",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.counts-orders-as-different",
+    "mc.probability.incomplete-sample-space"
+   ],
+   "standards": [
+    "MA.912.LT.3.1",
+    "MA.912.LT.3.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "critical-players",
+   "stage": 2,
+   "order": 19,
+   "title": "Find the critical players in each winning coalition",
+   "new_element": "Critical player: a member whose departure makes the winning coalition lose (coalition weight minus the member's weight is below the quota)",
+   "cases": "From the winning-coalition list; a winning coalition can have zero, one or several critical players; losing coalitions have none. No calculator.",
+   "prior": [
+    {
+     "skill": "Winning coalitions",
+     "topic": "subgoal:winning-coalitions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.critical-in-losing-coalition",
+    "mc.advanced-algebra.heaviest-player-always-critical"
+   ],
+   "standards": [
+    "MA.912.LT.3.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "dictator-veto-dummy",
+   "stage": 2,
+   "order": 20,
+   "title": "Classify players as dictator, player with veto power, or dummy",
+   "new_element": "Power roles: dictator (own weight reaches the quota), veto power (total weight minus the player's weight is below the quota), dummy (never critical)",
+   "cases": "Systems with each role; a dictator makes every other player a dummy; veto power without a dictator (UN Security Council permanent members); a dummy with positive weight (Nassau County Board of Supervisors, 1964 model [58: 31, 31, 28, 21, 2, 2], in which three members are dummies). No calculator.",
+   "prior": [
+    {
+     "skill": "Critical players",
+     "topic": "subgoal:critical-players",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.power-proportional-to-weight",
+    "mc.advanced-algebra.heaviest-player-always-veto"
+   ],
+   "standards": [
+    "MA.912.LT.3.1",
+    "MA.912.LT.3.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "banzhaf-index",
+   "stage": 2,
+   "order": 21,
+   "title": "Compute the Banzhaf power index and compare power with weight share",
+   "new_element": "Banzhaf power index: the number of times a player is critical divided by the total number of critical instances of all players",
+   "cases": "n = 3-5 by hand from the critical-player list; give each index as a fraction and as a percent (to 0.1%); indices add to 1 (100%); compare with weight shares (weight / total weight). Systems with 6 or more players use a supplied table or online calculator (marked 'calculator').",
+   "prior": [
+    {
+     "skill": "Critical players",
+     "topic": "subgoal:critical-players",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Find the percent from a part and a whole (stage 2)",
+     "topic": "secondary-t5-03-percents",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.banzhaf-normalizes-by-wrong-count"
+   ],
+   "standards": [
+    "MA.912.LT.3.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "shapley-shubik-index",
+   "stage": 2,
+   "order": 22,
+   "title": "Compute the Shapley-Shubik power index (optional extension)",
+   "new_element": "Sequential coalitions (all n! orders of joining) and the pivotal player whose joining first reaches the quota; index = pivotal count / n!",
+   "cases": "n = 3-4 by listing the 6 or 24 orders; compare with the Banzhaf index for the same system; n of 5 or more with supplied software (marked 'calculator'). Not required by any core or state sub-goal.",
+   "prior": [
+    {
+     "skill": "Weighted voting system and quota",
+     "topic": "subgoal:weighted-voting-system",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Factorial notation and ordered arrangements of all n items (stage 2)",
+     "topic": "secondary-t7-16-probability-counting-permutations-and-combinations",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.pivotal-after-quota",
+    "mc.probability.ordered-outcomes-merged"
+   ],
+   "standards": [
+    "MA.912.LT.3.3"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "method-vs-criterion-proof",
+   "stage": 3,
+   "order": 23,
+   "title": "Show that a method fails a criterion with one counterexample election, and explain why examples cannot show that it always satisfies one",
+   "new_element": "A method satisfies a criterion only if the criterion holds in every possible election; one constructed violating election proves that it fails",
+   "cases": "Construct or modify a schedule in which Borda violates the majority criterion, plurality violates the Condorcet criterion, and instant runoff violates monotonicity. Give the short general argument that plurality always satisfies the majority criterion (a candidate with more than half of the first-place votes must have the most). Separate 'violated in this election' from 'fails the criterion'. The needed counterexample logic is taught in this sub-goal. No calculator.",
+   "prior": [
+    {
+     "skill": "Majority and Condorcet checks",
+     "topic": "subgoal:check-majority-condorcet",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Monotonicity check",
+     "topic": "subgoal:check-monotonicity",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "IIA removal test",
+     "topic": "subgoal:check-iia",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Disprove a universal claim with one checked counterexample; examples versus a general proof (stage 2)",
+     "topic": "v2.extension.logical-reasoning",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.not-always-means-never",
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "MA.912.LT.3.2",
+    "MP3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "arrows-theorem",
+   "stage": 3,
+   "order": 24,
+   "title": "State Arrow's impossibility theorem and explain what it does and does not imply",
+   "new_element": "Arrow's impossibility theorem: with three or more candidates, no voting method that uses preference ballots can satisfy all of the fairness criteria in every election",
+   "cases": "Textbook form (no ranked-ballot method with 3 or more candidates always satisfies majority, Condorcet, monotonicity and IIA), with the formal conditions named as reading only (any preferences allowed, unanimity, IIA, no dictator). Does imply: every ranked method can fail some criterion in some election, so choosing a method means choosing which criteria to give up. Does not imply: that a particular election's outcome was unfair, that all methods are equally good, anything about two-candidate elections (majority rule works), or anything about approval voting (not a ranked method). Apply to supplied election data: decide whether that election actually showed a violation. Complete methods-by-criteria summary table.",
+   "prior": [
+    {
+     "skill": "Method versus criterion; counterexample elections",
+     "topic": "subgoal:method-vs-criterion-proof",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Negate 'all' and 'some' statements (stage 1)",
+     "topic": "v2.extension.logical-reasoning",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.impossibility-theorem-misread",
+    "mc.reasoning-language.general-theorem-restricted-to-one-instance"
+   ],
+   "standards": [
+    "MA.912.LT.3.2",
+    "MP3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "evaluate-weighted-systems",
+   "stage": 3,
+   "order": 25,
+   "title": "Evaluate a real weighted voting system: power versus weight, pros and cons",
+   "new_element": "Judging a real weighted system by comparing power indices with weight or population shares and stating trade-offs with evidence",
+   "cases": "Electoral College (538 electors, 270 to win; electors per state = House seats + 2; 48 states and DC winner-take-all, Maine and Nebraska by congressional district) studied through simplified models and supplied power tables; UN Security Council (permanent members' veto); shareholder votes; county boards (Nassau County). Pros and cons stated as claims with evidence, both sides presented (weight of small states, attention to swing states, a president can win without the national popular vote, as in 2000 and 2016). Neutral framing. Calculator or software for systems with 6 or more players.",
+   "prior": [
+    {
+     "skill": "Banzhaf power index and comparison with weight share",
+     "topic": "subgoal:banzhaf-index",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Dictator, veto power and dummy",
+     "topic": "subgoal:dictator-veto-dummy",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Percent of a whole for weight and population shares (stage 2)",
+     "topic": "secondary-t5-03-percents",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.power-proportional-to-weight"
+   ],
+   "standards": [
+    "MA.912.LT.3.3",
+    "MP4"
+   ],
+   "scope": "state"
+  }
+ ]
+}

@@ -1,0 +1,909 @@
+{
+ "id": "primary.data.read-pie-chart",
+ "title": "Read a circle graph (pie chart)",
+ "strand": "Data & Patterns",
+ "grade": "6",
+ "grade_note": "6",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Explain what the whole circle stands for: all the data, meaning the population and its total. Explain that each section's share of the circle is its category's share of the total. Estimate an unlabeled section as a benchmark fraction (about 1/2, 1/4, 1/3 or 1/10, or between two of them). Say which category is largest or smallest, or that two sections are too close to tell without labels."
+  },
+  {
+   "stage": 2,
+   "text": "Given a circle graph with fraction, percent or count labels and the total, students:\n- read the fraction or percent of a category;\n- find one missing section;\n- turn a count into a fraction or percent of the total;\n- find the count in a category from its percent;\n- write a part-to-whole ratio and a part-to-part ratio, naming both quantities (any equivalent form is accepted).\nUse single or combined benchmark percents with whole-number results, or any percent of n = 100."
+  },
+  {
+   "stage": 3,
+   "text": "Compare a category across two circle graphs:\n- use each graph's total to decide whether a larger section means a larger count;\n- explain why it does when the totals are equal, and give a counterexample when they differ;\n- say when a 'how many' question cannot be answered because the total is missing;\n- judge whether the data form one whole that a pie can show. Exact labels must total exactly 100%; rounded labels may differ from 100% only by what the rounding allows."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "3.NF.A.1",
+   "4.NF.A.2",
+   "6.RP.A.1",
+   "6.RP.A.3.c",
+   "6.SP.B.5.a"
+  ],
+  "teks": [
+   "7.6G",
+   "6A.14D"
+  ],
+  "best": [
+   "MA.7.DP.1.4",
+   "MA.3.DP.1.2"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.data.read-bar-graph",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "whole-circle",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.fractions.fraction-as-part-of-whole",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "whole-circle",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.numbers.addition-to-100",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "whole-circle",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.ratios.percentage-concept-introduction",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "percent-label-meaning",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.fractions.fraction-percentage-simple",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "percent-label-meaning",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.fractions.equivalent-fractions",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "count-to-share",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.ratios.calculate-benchmark-percents",
+   "from_stage": 3,
+   "to_stage": 2,
+   "to_subgoal": "percent-to-count",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.ratios.write-ratio-pair",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "part-to-whole-ratio",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.ratios.equivalent-ratios",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "part-to-whole-ratio",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.subtraction-to-100",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "missing-sector",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.ratios.what-percentage-is-this",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "count-to-share-any-total",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.ratios.percent-of-quantity",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "any-percent-to-count",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.ratios.find-original-from-percentage",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "reverse-percent-total",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "whole-circle",
+   "stage": 1,
+   "order": 1,
+   "title": "Identify the data whole one circle represents",
+   "new_element": "One complete circle stands for one specified data set (all n observations); the sections together make exactly that whole",
+   "cases": "Flat 2D circle graphs with 2-5 mutually exclusive categories that cover the whole. Count-labeled graphs come first (a class survey, n = 10-40, so every sum stays within 100), then fraction-labeled graphs. The title states the population and the total ('the 40 students in Room 6'). Non-example: count labels that add up to more than the stated total (the student adds them; at most four two-digit addends, sum within 100). No calculator.",
+   "prior": [
+    {
+     "skill": "Read categorical data: categories and the count in each category",
+     "topic": "primary.data.read-bar-graph",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Fraction as a share of one whole",
+     "topic": "primary.fractions.fraction-as-part-of-whole",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Add up to four two-digit numbers within 100 (check that the category counts make the total)",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.pie-sectors-as-separate-wholes",
+    "mc.percent.percent-as-fixed-amount"
+   ],
+   "standards": [
+    "6.SP.B.5.a",
+    "3.NF.A.1",
+    "MA.3.DP.1.2",
+    "MA.7.DP.1.4",
+    "7.6G",
+    "6A.14D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "match-legend",
+   "stage": 1,
+   "order": 2,
+   "title": "Match sections to categories with labels or a legend",
+   "new_element": "Labels or the legend, not position or color habit, decide which category a section shows",
+   "cases": "Direct labels first, then a legend with 2-5 categories. Vary where sections sit (not always starting at 12 o'clock). Use patterns or text as well as colors (accessible for color-blind students). Legend use is taught here explicitly, not assumed from bar graphs.",
+   "prior": [
+    {
+     "skill": "Whole circle as one data set",
+     "topic": "subgoal:whole-circle",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Category labels name what a part of a display shows",
+     "topic": "primary.data.read-bar-graph",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.symbol-by-look-not-key"
+   ],
+   "standards": [
+    "MA.3.DP.1.2",
+    "MA.7.DP.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sector-size-share",
+   "stage": 1,
+   "order": 3,
+   "title": "Explain that section size shows the category's share",
+   "new_element": "A category's share of the data is shown by its section's share of the circle, not by how many sections there are",
+   "cases": "Equal sections, then unequal sections made from familiar equal subdivisions (one half plus two quarters). Contrast the number of sections with the size of each.",
+   "prior": [
+    {
+     "skill": "Whole circle as one data set",
+     "topic": "subgoal:whole-circle",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Fractions as equal parts of a specified whole",
+     "topic": "primary.fractions.fraction-as-part-of-whole",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.fractions-concept.unequal-parts-counted-as-fractions"
+   ],
+   "standards": [
+    "3.NF.A.1",
+    "MA.7.DP.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "estimate-benchmark",
+   "stage": 1,
+   "order": 4,
+   "title": "Estimate an unlabeled section as a benchmark fraction",
+   "new_element": "Judging an unequal section's size against half, quarter, third and tenth of the circle",
+   "cases": "Exact halves and quarters (a right angle at the center), then about 1/3, about 1/10, and sizes between benchmarks. Sections in different orientations. Flat pies only. Reasoning with arcs or angles inside one flat circle is accepted. 3D and exploded pies come in later only as distortion cases. Accepted intervals (answer-key convention): 'about 1/2' for 45-55%, 'about 1/3' for 30-38%, 'about 1/4' for 20-29%, 'about 1/10' for 7-13%; otherwise name the two benchmarks the section lies between.",
+   "prior": [
+    {
+     "skill": "Section size shows share",
+     "topic": "subgoal:sector-size-share",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Halves and fourths of a circle; name a fraction part",
+     "topic": "primary.fractions.fraction-as-part-of-whole",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.radian-as-length-depends-on-size",
+    "mc.data-displays.sector-share-from-nonshare-cues",
+    "mc.fractions-concept.unequal-parts-counted-as-fractions"
+   ],
+   "standards": [
+    "4.NF.A.2",
+    "3.NF.A.1",
+    "MA.7.DP.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "compare-within-graph",
+   "stage": 1,
+   "order": 5,
+   "title": "Order sections by size within one graph",
+   "new_element": "Ordering the sections of one graph by size, including judging when two sections are too close to order by eye",
+   "cases": "Clearly different sizes: name the largest and smallest category and order 3-4 categories. Nearly equal sections (23% vs 27%), where the student must say that labels are needed. Multiplicative comparisons ('about twice', 'about half') are not taught here; they come in with ratios in part-to-part-ratio.",
+   "prior": [
+    {
+     "skill": "Section size shows share",
+     "topic": "subgoal:sector-size-share",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Benchmark estimation of sections",
+     "topic": "subgoal:estimate-benchmark",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Match sections to categories",
+     "topic": "subgoal:match-legend",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.visual-estimate-as-exact"
+   ],
+   "standards": [
+    "4.NF.A.2",
+    "7.6G",
+    "6A.14D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "fraction-from-subdivisions",
+   "stage": 2,
+   "order": 6,
+   "title": "Read a section's fraction from marked equal subdivisions",
+   "new_element": "Reading a category's fraction from the graph's equal-unit structure",
+   "cases": "Halves, fourths and eighths first, then explicitly marked fifths and tenths. Categories that take up several subdivisions. No angle measuring. Any equivalent fraction is accepted (4/8 or 1/2).",
+   "prior": [
+    {
+     "skill": "Section size shows share",
+     "topic": "subgoal:sector-size-share",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Name a part and link it to a fraction",
+     "topic": "primary.fractions.fraction-as-part-of-whole",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.fractions-concept.unequal-parts-counted-as-fractions"
+   ],
+   "standards": [
+    "3.NF.A.1",
+    "7.6G",
+    "6A.14D",
+    "MA.7.DP.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "percent-label-meaning",
+   "stage": 2,
+   "order": 7,
+   "title": "Read a percent label as a share and match it to the section",
+   "new_element": "A percent label as the section's share of the represented whole (out of 100%)",
+   "cases": "Benchmark percents (10, 20, 25, 50, 75%) first. Then non-benchmark whole percents (37%), matched to the right benchmark region. Exact labels that add up to exactly 100% (sums of up to four labels, within 100). Rounded display: one graph marked 'percents are rounded to the nearest whole percent' whose labels total 99% or 101%; accepted because each label is off by at most half a point. Error cases: a 10% label on a quarter-sized slice; exact labels whose total is not 100%. When labels total more than 100% (110%), the item states the sum ('these labels add to 110%'); the student does not add past 100 here. The within-100 complement check comes later in critique-misuse.",
+   "prior": [
+    {
+     "skill": "Percent as parts per hundred, 100% = the whole",
+     "topic": "primary.ratios.percentage-concept-introduction",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Convert benchmark fractions and percents",
+     "topic": "primary.fractions.fraction-percentage-simple",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Benchmark estimation of sections",
+     "topic": "subgoal:estimate-benchmark",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Add up to four two-digit labels within 100 to check the 100% total",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.percent-as-fixed-amount"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "7.6G",
+    "6A.14D",
+    "MA.7.DP.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "exact-vs-estimate",
+   "stage": 2,
+   "order": 8,
+   "title": "Tell an exact reading from a visual estimate",
+   "new_element": "The information on the graph limits how precise a reading can be",
+   "cases": "Printed exact percents or marked equal subdivisions, compared with unlabeled sections that only look close to a benchmark. Rounded labels are recognized as approximate (marked as rounded, so they may total 99% or 101%).",
+   "prior": [
+    {
+     "skill": "Percent label as share",
+     "topic": "subgoal:percent-label-meaning",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Benchmark estimation",
+     "topic": "subgoal:estimate-benchmark",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.visual-estimate-as-exact"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "MA.7.DP.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "missing-sector",
+   "stage": 2,
+   "order": 9,
+   "title": "Find a missing section percent (or count) from the whole",
+   "new_element": "Using the 100% (or n) total to infer an unlabeled share",
+   "cases": "3-5 exclusive categories with exact whole-number labels and exactly one missing percent. Count labels with the total given, n at most 100. Labels in these items are explicitly exact; rounded labels are never used in exact subtraction items. Two equal missing sections are an extension (two-equal-missing). No calculator.",
+   "prior": [
+    {
+     "skill": "Percent label as share",
+     "topic": "subgoal:percent-label-meaning",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Whole circle as one data set",
+     "topic": "subgoal:whole-circle",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Add the known sections within 100",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract within 100 mentally (100 minus a sum)",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.missing-data-as-zero",
+    "mc.percent.divides-by-wrong-total"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "7.6G",
+    "6A.14D",
+    "MA.7.DP.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "count-to-share",
+   "stage": 2,
+   "order": 10,
+   "title": "Turn count labels into a fraction or percent of the total",
+   "new_element": "Dividing a category count by the total n (not by the largest category or the number of categories)",
+   "cases": "Count-labeled graphs with totals n = 10, 20, 25, 50 or 100. The student writes count/n, then either scales it to an equivalent fraction with denominator 100 (8/25 = 32/100 = 32%) or uses a known benchmark (5/20 = 1/4 = 25%). Any equivalent fraction is accepted. No calculator. Totals like n = 30 belong to the extension count-to-share-any-total.",
+   "prior": [
+    {
+     "skill": "Whole circle as one data set (total n)",
+     "topic": "subgoal:whole-circle",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Convert benchmark fractions to percents",
+     "topic": "primary.fractions.fraction-percentage-simple",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Scale a fraction to an equivalent fraction with denominator 100 (same factor on numerator and denominator)",
+     "topic": "primary.fractions.equivalent-fractions",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.divides-by-wrong-total"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "7.6G",
+    "6A.14D",
+    "MA.7.DP.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "percent-to-count",
+   "stage": 2,
+   "order": 11,
+   "title": "Find a category count from its percent and the total",
+   "new_element": "Using the graph's total n as the base for turning a share into a count",
+   "cases": "Totals of 20-1,000 with whole-number results. Single benchmarks first (50, 25, 10, 1%: 25% of 240, 10% of 300). Then combined benchmarks as taught in calculate-benchmark-percents stage 3 (75% = 50% + 25%, 20% = 2 x 10%, 60% = 50% + 10%, 5% = half of 10%). Any whole percent only with n = 100, where the count equals the percent number. Non-benchmark percents of unfriendly totals (35% of 60, 37% of 200) belong to the extension any-percent-to-count. No calculator.",
+   "prior": [
+    {
+     "skill": "Percent label as share",
+     "topic": "subgoal:percent-label-meaning",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Calculate benchmark percents (50, 25, 10, 1%) of a quantity and combine them (75%, 20%, 60%, 5%)",
+     "topic": "primary.ratios.calculate-benchmark-percents",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.reads-p-percent-as-one-pth",
+    "mc.percent.percent-numeral-without-dividing-by-100",
+    "mc.percent.percent-as-fixed-amount"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "7.6G",
+    "6A.14D",
+    "MA.7.DP.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "part-to-whole-ratio",
+   "stage": 2,
+   "order": 12,
+   "title": "Write a part-to-whole ratio from a circle graph",
+   "new_element": "Taking the two quantities of a part-to-whole ratio from a section and the whole",
+   "cases": "Exact whole-number percent labels or count labels; category : all, written with a colon, 'to' or 'for every'; name both quantities and keep the requested order. Any equivalent ratio is accepted (30 : 100 or 3 : 10); a separate prompt may ask for an equivalent ratio with smaller whole numbers, but simplest form is never required. No calculator.",
+   "prior": [
+    {
+     "skill": "Percent label as share",
+     "topic": "subgoal:percent-label-meaning",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Write an ordered ratio as a number pair",
+     "topic": "primary.ratios.write-ratio-pair",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Scale both terms of a ratio by a common factor",
+     "topic": "primary.ratios.equivalent-ratios",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.confuses-whole-with-other-part"
+   ],
+   "standards": [
+    "6.RP.A.1",
+    "7.6G",
+    "6A.14D",
+    "MA.7.DP.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "part-to-part-ratio",
+   "stage": 2,
+   "order": 13,
+   "title": "Write a part-to-part ratio between two sections",
+   "new_element": "Choosing two category quantities for a part-to-part ratio",
+   "cases": "Two percent labels from the same graph (40% : 20%, equivalent to 2 : 1); count labels; some items reverse the requested order. Any equivalent ratio is accepted. Check a computed ratio against the picture: 2 : 1 means one section is about twice the other, and 1 : 2 about half. This is where multiplicative comparison of sections enters. No calculator.",
+   "prior": [
+    {
+     "skill": "Part-to-whole ratio from a graph",
+     "topic": "subgoal:part-to-whole-ratio",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Benchmark estimation of sections (picture check)",
+     "topic": "subgoal:estimate-benchmark",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.confuses-whole-with-other-part",
+    "mc.ratio-rate.percent-ratios-always-end-in-100"
+   ],
+   "standards": [
+    "6.RP.A.1",
+    "7.6G",
+    "6A.14D",
+    "MA.7.DP.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "two-equal-missing",
+   "stage": 2,
+   "order": 14,
+   "title": "Find two equal missing sections (extension)",
+   "new_element": "Splitting the remaining share equally between two unlabeled categories",
+   "cases": "Optional extension. Exact labels; one remainder (100% minus the known labels) shared by two categories stated to be equal. Start with remainders that are multiples of 10 or 20 (60% -> 30% each), then other even remainders (46% -> 23% each). Count versions with n at most 100. No calculator.",
+   "prior": [
+    {
+     "skill": "Find one missing section from the 100% (or n) total",
+     "topic": "subgoal:missing-sector",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.parts-overfill-100-percent"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "7.6G"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "count-to-share-any-total",
+   "stage": 2,
+   "order": 15,
+   "title": "Turn a count into an approximate percent for any total (extension)",
+   "new_element": "Reporting count/n as a rounded percent when n does not scale to 100",
+   "cases": "Optional extension, marked 'calculator'. Totals such as 30, 40, 60 or 120; compute count / n and round to the nearest whole percent, labeling the result as approximate. Check that the rounded percents of all categories total close to 100%.",
+   "prior": [
+    {
+     "skill": "Count to share with friendly totals",
+     "topic": "subgoal:count-to-share",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Find what percent a part is of a whole",
+     "topic": "primary.ratios.what-percentage-is-this",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.divides-whole-by-part",
+    "mc.percent.appends-percent-sign-to-unscaled-value"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "7.6G",
+    "MA.7.DP.1.4"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "any-percent-to-count",
+   "stage": 2,
+   "order": 16,
+   "title": "Find a count from a non-benchmark percent (extension)",
+   "new_element": "Applying any whole percent to a total that is not 100",
+   "cases": "Optional extension. Non-benchmark percents of unfriendly totals with whole-number results (35% of 60, 37% of 200, 15% of 80). Items with friendly numbers are marked 'no calculator'; others are marked 'calculator'.",
+   "prior": [
+    {
+     "skill": "Percent to count with benchmark percents",
+     "topic": "subgoal:percent-to-count",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Calculate a percent of a given whole",
+     "topic": "primary.ratios.percent-of-quantity",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.reads-p-percent-as-one-pth",
+    "mc.percent.percent-as-fixed-amount"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "7.6G",
+    "MA.7.DP.1.4"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "equal-totals-compare",
+   "stage": 3,
+   "order": 17,
+   "title": "Justify when comparing shares also compares counts",
+   "new_element": "With equal totals (or within one graph), the order of the shares is the order of the counts",
+   "cases": "Sections within one graph; two graphs whose totals are explicitly equal; equal and unequal shares. Percents stay within single or combined benchmarks, or any percent of n = 100. No calculator.",
+   "prior": [
+    {
+     "skill": "Percent to count with the total",
+     "topic": "subgoal:percent-to-count",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Order sections within one graph",
+     "topic": "subgoal:compare-within-graph",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.percent-count-comparison-always-rejected"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "7.6G",
+    "6A.14D",
+    "MA.7.DP.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "different-totals-compare",
+   "stage": 3,
+   "order": 18,
+   "title": "Compare counts across two graphs with different totals",
+   "new_element": "Each graph's share must be applied to its own total before counts are compared",
+   "cases": "First a fixed percent with a changing total, then both changing. Include a larger share with a smaller count, equal counts, and a larger count. Totals up to 1,000 with whole-number counts. Percents stay within the percent-to-count scope: single benchmarks, combined benchmarks (20%, 60%, 75%), or any percent of n = 100. Other percents are extensions only. No calculator.",
+   "prior": [
+    {
+     "skill": "Percent to count with the total",
+     "topic": "subgoal:percent-to-count",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Equal totals make shares compare counts",
+     "topic": "subgoal:equal-totals-compare",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.fractions-concept.different-wholes-treated-as-same"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "7.6G",
+    "6A.14D",
+    "MA.7.DP.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "cannot-determine",
+   "stage": 3,
+   "order": 19,
+   "title": "Recognize when a count question cannot be answered",
+   "new_element": "An unknown total makes a claim about counts undetermined",
+   "cases": "Two graphs with percents but no totals or counts; contrast share questions (answerable) with count questions (not answerable); the student builds two pairs of totals that give opposite answers (totals chosen so the benchmark percents give whole numbers).",
+   "prior": [
+    {
+     "skill": "Compare counts across different totals",
+     "topic": "subgoal:different-totals-compare",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.pie-percent-determines-count-without-total"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "7.6G",
+    "MA.7.DP.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "critique-misuse",
+   "stage": 3,
+   "order": 20,
+   "title": "Critique a circle graph whose quantities do not partition one whole",
+   "new_element": "A circle graph is valid only when its quantities are non-overlapping parts that together make one clearly defined total",
+   "cases": "Contrast pairs:\n- Monthly sales shown as shares of one year's total sales (valid), against a 'pie' of each month's growth rate or of unrelated yearly rates (invalid).\n- A choose-all-that-apply survey drawn as percents of respondents (invalid as a pie), against the same data as shares of all selections (valid, but it answers 'what share of all choices', not 'what share of students').\n- Overlapping categories.\n- Exact labels must total exactly 100%: exact totals of 99%, 105% or 120% are all errors (110% and 120% are the easy introductory cases, not the threshold).\n- Rounded labels: accepted only when the graph says they are rounded and the total is within what rounding allows (to the nearest whole percent, each label is off by at most 1/2 point, so 3 categories can total 99-101%, 4 categories 98-102%). A 'rounded' graph totaling 106% is still an error.\n- A newspaper-style claim.\nOver-100 detection uses a within-100 complement check: 100 - 60 = 40, and the next label 50 is more than 40, so the labels pass 100% (no sums beyond 100 are computed); or the item states the total. No calculator.",
+   "prior": [
+    {
+     "skill": "Whole circle as one data set",
+     "topic": "subgoal:whole-circle",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Labels of a complete partition total 100%; complement of a sum within 100",
+     "topic": "subgoal:missing-sector",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Exact versus rounded labels",
+     "topic": "subgoal:percent-label-meaning",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.chooses-display-by-surface",
+    "mc.data-displays.pie-of-non-whole",
+    "mc.estimation.near-miss-accepted-as-match",
+    "mc.estimation.rounded-parts-must-sum-to-total"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "MA.7.DP.1.4",
+    "7.6G"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "print-size-irrelevant",
+   "stage": 3,
+   "order": 21,
+   "title": "Separate printed circle size from the size of the group",
+   "new_element": "An ordinary pie chart's printed size does not show the total",
+   "cases": "Two ordinary flat pies printed at different diameters, with stated percents and totals (benchmark percents, whole-number counts). Displays that deliberately encode the total in circle area are excluded. No calculator.",
+   "prior": [
+    {
+     "skill": "Compare counts across different totals",
+     "topic": "subgoal:different-totals-compare",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Percent to count with the total",
+     "topic": "subgoal:percent-to-count",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.printed-chart-size-as-count"
+   ],
+   "standards": [
+    "MA.7.DP.1.4",
+    "7.6G"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "reverse-percent-total",
+   "stage": 3,
+   "order": 22,
+   "title": "Find the total from one count and its percent (extension)",
+   "new_element": "Working backward from a part and its percent to the whole the circle represents",
+   "cases": "Optional extension. One count and its benchmark or friendly percent are given (12 students = 15%, so n = 80; 30 students = 25%, so n = 120); then use the found total to compare counts across two graphs where only one count per graph is given. Check by calculating forward. Friendly numbers are marked 'no calculator'; others 'calculator'.",
+   "prior": [
+    {
+     "skill": "Percent to count with the total (forward check)",
+     "topic": "subgoal:percent-to-count",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Compare counts across different totals",
+     "topic": "subgoal:different-totals-compare",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Find an original amount from a part and its percent",
+     "topic": "primary.ratios.find-original-from-percentage",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.whole-from-part-adds-percent-numeral",
+    "mc.ratio-rate.multiplies-by-rate-when-dividing-needed"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "7.6G"
+   ],
+   "scope": "extension"
+  }
+ ]
+}

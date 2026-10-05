@@ -1,0 +1,985 @@
+{
+ "id": "secondary-t7-15-sequences-and-series",
+ "title": "Finite arithmetic and geometric series",
+ "strand": "Functions & Trigonometry",
+ "grade": "HS",
+ "grade_note": "HS Algebra 2 (integrated pathway tag: Mathematics III, per CCSSM Appendix A placement of A-SSE.B.4); arithmetic series and sigma notation are Precalculus in Texas (TEKS P.5); financial sub-goals serve the Florida Financial Literacy benchmark MA.912.FL.3.3",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Distinguish a term a_n from the partial sum S_n (the sum of the first n terms of a sequence starting at a_1), find one from the other, and read and write finite sums in sigma notation, including the number of terms between the bounds; at least 90% correct on a mixed check of these four skills."
+  },
+  {
+   "stage": 2,
+   "text": "Calculate finite arithmetic and finite geometric series given as a list or in sigma notation: first determine the first term, the number of terms and d or r, choose the correct formula, and handle r = 1 separately; at least 9 of 10 mixed sums correct with first term, count and d or r written out."
+  },
+  {
+   "stage": 3,
+   "text": "Justify the arithmetic sum formula (reverse and add) and derive the geometric sum formula (S - rS), explain why the geometric formula requires r != 1 and how the index bounds determine the first term and the number of terms, and use finite series to solve and interpret context problems, including (Florida, scope state) present and future values of single amounts and of regular payment streams; correct model, answer with units and interpretation on at least 4 of 5 unfamiliar problems."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSA-SSE.B.4",
+   "HSF-IF.A.3",
+   "HSF-BF.A.2",
+   "HSF-LE.A.2",
+   "HSA-REI.B.3"
+  ],
+  "teks": [
+   "P.5A",
+   "P.5C",
+   "P.5D",
+   "P.5E",
+   "8.12C"
+  ],
+  "best": [
+   "MA.912.AR.10.3",
+   "MA.912.AR.10.4",
+   "MA.912.FL.3.3"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t6-10-sequences-arithmetic",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "index-vs-term",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-10-sequences-arithmetic",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "term-count-from-values",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-14-sequences-geometric",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "geometric-term-count",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "term-count-from-values",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-27-integer-exponents-and-scientific-notation",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "geometric-term-count",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-18-expressions-expand-and-factor",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "justify-arithmetic-pairing",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-13-exponential-functions-and-growth-decay",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "present-future-value",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-32-functions-concept-and-representations",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "index-vs-term",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "index-vs-term",
+   "stage": 1,
+   "order": 1,
+   "title": "Entry bridge: read a sequence as index -> term in both directions (a_n for a given n; which index has a given value)",
+   "new_element": "index vs term-value distinction in subscript notation (n names a position, a_n names the value there)",
+   "cases": "Lists, tables and explicit LINEAR rules only. Exponential rules are first evaluated in stage 2, after the Geometric sequences gate. Start index 1 (US default), plus one table item whose first entry is a_0. Find the index of a given value from a list or table, never by solving an equation. Run as an entry diagnostic (P04 entry probe): students who meet the criterion on the first attempt skip the practice set. Calculator: no calculator.",
+   "prior": [
+    {
+     "skill": "Read terms of an indexed sequence from a list, table or explicit linear rule (index -> term)",
+     "topic": "secondary-t6-10-sequences-arithmetic",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate a simple linear expression at a given input",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "A function assigns one output to each input (sequence as a function of an integer index); non-blocking recommendation",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.position-value-confusion"
+   ],
+   "standards": [
+    "HSF-IF.A.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "term-vs-partial-sum",
+   "stage": 1,
+   "order": 2,
+   "title": "Distinguish a term a_n from the partial sum S_n of a 1-based sequence (S_n = a_1 + ... + a_n, with S_0 = 0)",
+   "new_element": "partial sum S_n as a cumulative quantity",
+   "cases": "All items use sequences starting at a_1; S_0 = 0 is the empty sum. Paired tables of a_n and S_n for n = 1 to 6. Increasing positive terms first, then zero and negative terms (S_n can decrease or repeat), then alternating signs. Small integers between -20 and 20. Calculator: no calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:index-vs-term",
+     "topic": "subgoal:index-vs-term",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add small signed integers",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.partial-sums-must-increase",
+    "mc.sequences-series.series-confused-with-terms",
+    "mc.sequences-series.term-sum-confusion"
+   ],
+   "standards": [
+    "HSF-IF.A.3",
+    "P.5C",
+    "P.5E"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "term-from-partial-sums",
+   "stage": 1,
+   "order": 3,
+   "title": "Recover a term of a 1-based sequence from consecutive partial sums (a_n = S_n - S_(n-1), with S_0 = 0 so a_1 = S_1)",
+   "new_element": "inverse relation between partial sums and terms",
+   "cases": "1-based sequences only. Partial sums given as a list or table. Include n = 1 (using S_0 = 0) and a case where a term is negative (S_n decreases). Dutch-origin content kept in the core (P16). Calculator: no calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:term-vs-partial-sum",
+     "topic": "subgoal:term-vs-partial-sum",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract signed integers",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.term-sum-confusion",
+    "mc.sequences-series.wrong-earlier-partial-sum",
+    "mc.sequences-series.a1-needs-earlier-partial-sum"
+   ],
+   "standards": [
+    "HSF-IF.A.3",
+    "P.5C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sigma-notation",
+   "stage": 1,
+   "order": 4,
+   "title": "Read and write sigma notation: expand a finite sum and condense a written-out sum",
+   "new_element": "sigma notation (bounds plus dummy index)",
+   "cases": "Constant, linear and power summands. Lower bound 1 first, then 0 and m > 1. Index letters k, i, j (dummy variable). Up to about 6 written terms. Calculator: no calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:term-vs-partial-sum",
+     "topic": "subgoal:term-vs-partial-sum",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:index-vs-term",
+     "topic": "subgoal:index-vs-term",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.constant-summand-counted-once",
+    "mc.sequences-series.term-sum-confusion",
+    "mc.sequences-series.sigma-as-upper-bound-multiplier",
+    "mc.sequences-series.sigma-summand-not-varied"
+   ],
+   "standards": [
+    "P.5D",
+    "P.5A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "term-count-from-bounds",
+   "stage": 1,
+   "order": 5,
+   "title": "Count the terms between two inclusive index bounds (N = n - m + 1) and name the first and last terms",
+   "new_element": "inclusive term count from bounds (fencepost rule)",
+   "cases": "Lower bound 0, 1 and m > 1. The singleton case m = n. Bounds up to 50. For a 0-based sequence, contrast the sum of the first n terms, sum_{k=0}^{n-1} a_k, with the sum through index n, sum_{k=0}^{n} a_k (n + 1 terms). Calculator: no calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:sigma-notation",
+     "topic": "subgoal:sigma-notation",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.n-steps-for-nth-term",
+    "mc.sequences-series.index-shifted-by-one",
+    "mc.sequences-series.upper-index-as-term-count"
+   ],
+   "standards": [
+    "P.5A",
+    "P.5D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "term-count-from-values",
+   "stage": 2,
+   "order": 6,
+   "title": "Find the number of terms of an arithmetic list from its first and last values (n = (last - first)/d + 1, d != 0, or by solving a_1 + (n-1)d = a_n)",
+   "new_element": "term count from term values via the explicit formula",
+   "cases": "d != 0 only; for a constant list (d = 0) the endpoints do not determine n, so n is supplied. Positive and negative d. Lists that cross zero. The result must be a positive integer; a non-integer result means the last value is not in the list. Solving for n is taught here (using the two-step-equation skill), not assumed from Arithmetic sequences. Geometric lists are handled separately in geometric-term-count. Calculator: no calculator.",
+   "prior": [
+    {
+     "skill": "Evaluate the explicit formula a_n = a_1 + (n-1)d and identify a_1 and d",
+     "topic": "secondary-t6-10-sequences-arithmetic",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solve p(x + q) = r for x",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:term-count-from-bounds",
+     "topic": "subgoal:term-count-from-bounds",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.discrete-quantity-allows-fractions",
+    "mc.sequences-series.solves-n-ignoring-first-term",
+    "mc.sequences-series.n-steps-for-nth-term"
+   ],
+   "standards": [
+    "P.5C",
+    "MA.912.AR.10.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "arithmetic-series-pairing",
+   "stage": 2,
+   "order": 7,
+   "title": "Calculate a finite arithmetic series as the number of terms times the average of the first and last terms: S_n = n(a_1 + a_n)/2",
+   "new_element": "average-times-count (pairing) formula for arithmetic series",
+   "cases": "n even and n odd, including n = 1. Positive and negative d; d = 0 only with n supplied. Series that cross zero. Endpoints given first, then endpoints and n found with term-count-from-values. Integer and simple rational terms; any equivalent exact answer form is accepted (P26). Reasonableness check by bounds: the sum lies between n times the smallest and n times the largest term (P28). Calculator: no calculator on routine items; calculator allowed on items marked for long arithmetic.",
+   "prior": [
+    {
+     "skill": "subgoal:term-count-from-values",
+     "topic": "subgoal:term-count-from-values",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:term-vs-partial-sum",
+     "topic": "subgoal:term-vs-partial-sum",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Evaluate the explicit arithmetic formula to find a needed endpoint term",
+     "topic": "secondary-t6-10-sequences-arithmetic",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.pairing-fails-odd-n",
+    "mc.sequences-series.arithmetic-series-forget-half",
+    "mc.sequences-series.n-steps-for-nth-term",
+    "mc.sequences-series.position-value-confusion"
+   ],
+   "standards": [
+    "P.5C",
+    "MA.912.AR.10.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "arithmetic-series-no-last-term",
+   "stage": 2,
+   "order": 8,
+   "title": "Calculate an arithmetic series from a_1, d and n, or from sigma form, when the last term is not given: S_n = n/2 (2a_1 + (n-1)d)",
+   "new_element": "substituting the nth-term formula into the sum formula",
+   "cases": "Given a_1, d and n. Given as sum_{k=1}^{n} (dk + c). Negative d. Calculator: no calculator on routine items; calculator allowed on items marked for long arithmetic.",
+   "prior": [
+    {
+     "skill": "subgoal:arithmetic-series-pairing",
+     "topic": "subgoal:arithmetic-series-pairing",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:sigma-notation",
+     "topic": "subgoal:sigma-notation",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.n-steps-for-nth-term"
+   ],
+   "standards": [
+    "P.5C",
+    "P.5A",
+    "MA.912.AR.10.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "geometric-term-count",
+   "stage": 2,
+   "order": 9,
+   "title": "Find the number of terms of a geometric list from its first and last values by solving a_1 r^(n-1) = a_n by inspection",
+   "new_element": "term count from geometric endpoint values (finding the exponent n - 1 by inspection)",
+   "cases": "a_1 != 0 and r not 0, 1 or -1; otherwise the endpoints do not determine n and n is supplied. Integer r (2, 3, -2) and simple fractional r (1/2, 1/3) with n - 1 <= 10, so the power is recognized from known powers or by repeated multiplication. The result must be a positive integer. Cases that need logarithms are left out. Solving for n is taught here, not assumed from Geometric sequences. Calculator: no calculator.",
+   "prior": [
+    {
+     "skill": "Evaluate the explicit geometric formula a_n = a_1 r^(n-1) and find r from consecutive nonzero terms",
+     "topic": "secondary-t6-14-sequences-geometric",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate integer powers of negative and fractional bases",
+     "topic": "secondary-t5-27-integer-exponents-and-scientific-notation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:term-count-from-bounds",
+     "topic": "subgoal:term-count-from-bounds",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.n-steps-for-nth-term",
+    "mc.sequences-series.divides-endpoint-by-ratio-to-find-count",
+    "mc.sequences-series.constant-case-in-solving-n"
+   ],
+   "standards": [
+    "HSA-SSE.B.4",
+    "P.5E",
+    "MA.912.AR.10.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "geometric-series-formula",
+   "stage": 2,
+   "order": 10,
+   "title": "Calculate a finite geometric series with S_n = a_1(1 - r^n)/(1 - r), r != 1",
+   "new_element": "geometric series sum formula",
+   "cases": "r > 1, 0 < r < 1, negative r, fractional r. n given, read from sigma bounds, or found with geometric-term-count. Calculator grouping of the numerator and the denominator (1 - r). Equivalent forms such as a_1(r^n - 1)/(r - 1), exact fractions or correctly rounded decimals are all accepted (P26). Calculator: no calculator for small powers; calculator allowed for large powers (items marked). Extension case only (not in the core assessment, P12): r = 0, defined by a_1 and a_(k+1) = 0 * a_k with n >= 1, so S_n = a_1; students are not asked to find r by dividing zero terms (0/0) or to evaluate a_1 * 0^0, and a brief conceptual check confirms the formula also gives a_1 because 0^n = 0 for n >= 1.",
+   "prior": [
+    {
+     "skill": "Evaluate the explicit geometric formula a_n = a_1 r^(n-1) and find r",
+     "topic": "secondary-t6-14-sequences-geometric",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate integer powers of negative and fractional bases",
+     "topic": "secondary-t5-27-integer-exponents-and-scientific-notation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate a grouped quotient in the correct order",
+     "topic": "primary.numbers.order-of-operations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:term-count-from-bounds",
+     "topic": "subgoal:term-count-from-bounds",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:geometric-term-count",
+     "topic": "subgoal:geometric-term-count",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.integers.even-power-of-negative-negative",
+    "mc.sequences-series.finite-geometric-sum-extra-ratio-restriction",
+    "mc.sequences-series.term-sum-confusion",
+    "mc.sequences-series.geometric-sum-exponent-n-minus-1"
+   ],
+   "standards": [
+    "HSA-SSE.B.4",
+    "P.5E",
+    "P.5A",
+    "MA.912.AR.10.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "geometric-r-equals-1",
+   "stage": 2,
+   "order": 11,
+   "title": "Handle the constant case r = 1 with S_n = n * a_1 instead of the quotient formula",
+   "new_element": "the r = 1 exception and its direct sum",
+   "cases": "1 to 100 equal nonzero terms, including negative values, with n always supplied (equal endpoints do not determine n), mixed among ordinary geometric sums. The justification (0/0) is deepened in stage 3. Calculator: no calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:geometric-series-formula",
+     "topic": "subgoal:geometric-series-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Division by zero is undefined (7.NS.A.2.b)",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.zero-over-zero-assigned-a-value",
+    "mc.sequences-series.r-equals-one-case"
+   ],
+   "standards": [
+    "HSA-SSE.B.4",
+    "P.5E",
+    "MA.912.AR.10.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sum-with-shifted-lower-bound",
+   "stage": 2,
+   "order": 12,
+   "title": "Apply a sum formula to a sigma sum whose lower bound is not 1 (first included term a_m, count N = n - m + 1)",
+   "new_element": "mapping an indexed segment onto a standard formula (first included term and count)",
+   "cases": "Lower bound 0 and m > 1. Summand written as a*r^k vs a*r^(k-1). Arithmetic and geometric summands. A singleton range. Calculator: allowed on items with large powers (marked); otherwise no calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:term-count-from-bounds",
+     "topic": "subgoal:term-count-from-bounds",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:arithmetic-series-no-last-term",
+     "topic": "subgoal:arithmetic-series-no-last-term",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:geometric-series-formula",
+     "topic": "subgoal:geometric-series-formula",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.reassigns-start-without-coordinate-adjustment",
+    "mc.sequences-series.upper-index-as-term-count"
+   ],
+   "standards": [
+    "P.5A",
+    "HSA-SSE.B.4",
+    "MA.912.AR.10.3",
+    "MA.912.AR.10.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "classify-series-method",
+   "stage": 2,
+   "order": 13,
+   "title": "Classify a finite sum as arithmetic, geometric, constant or neither, and choose the matching method",
+   "new_element": "discrimination between series types to select a method",
+   "cases": "Interleaved sets including 1 + 4 + 9 + 16 (neither: add directly), 2 + 2 + 2 (d = 0 and r = 1), alternating geometric sums. The rule or structure is always stated or determined, never inferred from a few terms alone. Calculator: no calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:arithmetic-series-pairing",
+     "topic": "subgoal:arithmetic-series-pairing",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:geometric-series-formula",
+     "topic": "subgoal:geometric-series-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:geometric-r-equals-1",
+     "topic": "subgoal:geometric-r-equals-1",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize constant ratio vs constant difference",
+     "topic": "secondary-t6-14-sequences-geometric",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.arithmetic-geometric-sum-formulas-interchanged",
+    "mc.functions-concept.family-from-rough-shape"
+   ],
+   "standards": [
+    "P.5A",
+    "P.5D",
+    "MA.912.AR.10.3",
+    "MA.912.AR.10.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "justify-arithmetic-pairing",
+   "stage": 3,
+   "order": 14,
+   "title": "Justify the arithmetic series formula by writing the sum forward and backward and adding (2S = n(a_1 + a_n))",
+   "new_element": "reverse-and-add argument",
+   "cases": "Even and odd n, including n = 1. Numeric case first, then general a_1, d, n. The needed proof logic is taught in-topic (P23). Calculator: no calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:arithmetic-series-pairing",
+     "topic": "subgoal:arithmetic-series-pairing",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Combine like terms and collect equal pair sums",
+     "topic": "secondary-t5-18-expressions-expand-and-factor",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.pairing-fails-odd-n",
+    "mc.sequences-series.arithmetic-series-forget-half"
+   ],
+   "standards": [
+    "MA.912.AR.10.3",
+    "P.5C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "solve-for-sum-symbolic-coefficient",
+   "stage": 3,
+   "order": 15,
+   "title": "Bridge: solve cS = b for S when the coefficient c is a letter expression, S = b/c provided c != 0 (including c = 1 - r)",
+   "new_element": "dividing both sides by a letter-expression coefficient under a nonzero condition",
+   "cases": "Numeric c first (3S = 12, -2S = 8) as a diagnostic, then letter coefficients: aS = b, (1 - r)S = 5(1 - r^4), (r - 1)S = r^n - 1. Every answer states the condition c != 0. One item with c = 0 (r = 1) where division is not allowed. Calculator: no calculator.",
+   "prior": [
+    {
+     "skill": "Solve two-step equations with specific rational coefficients",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read a parenthesized expression such as (1 - r) as one quantity",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Division by zero is undefined (7.NS.A.2.b)",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.expressions.divides-a-selected-numerator-term-only",
+    "mc.linear-equations.omits-nonzero-divisor-condition",
+    "mc.linear-equations.subtracts-multiplicative-coefficient"
+   ],
+   "standards": [
+    "HSA-SSE.B.4",
+    "HSA-REI.B.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "derive-geometric-formula",
+   "stage": 3,
+   "order": 16,
+   "title": "Derive the finite geometric series formula by multiply-shift-subtract (S - rS)",
+   "new_element": "telescoping by shifting and subtracting",
+   "cases": "Numeric case first (1 + 3 + ... + 3^9, or n = 4), then general a_1, r, n. Align terms of S and rS explicitly. Calculator: no calculator (a calculator may check the final numeric value).",
+   "prior": [
+    {
+     "skill": "subgoal:geometric-series-formula",
+     "topic": "subgoal:geometric-series-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Distribute, subtract expressions and factor out a common factor (S - rS = S(1 - r))",
+     "topic": "secondary-t5-18-expressions-expand-and-factor",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Exponent rule r * r^k = r^(k+1)",
+     "topic": "secondary-t5-27-integer-exponents-and-scientific-notation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:solve-for-sum-symbolic-coefficient",
+     "topic": "subgoal:solve-for-sum-symbolic-coefficient",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.integers.expression-subtraction-sign-lost",
+    "mc.sequences-series.misaligned-shift-subtract",
+    "mc.sequences-series.geometric-sum-exponent-n-minus-1"
+   ],
+   "standards": [
+    "HSA-SSE.B.4",
+    "MA.912.AR.10.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "explain-r-not-1-condition",
+   "stage": 3,
+   "order": 17,
+   "title": "Explain the validity conditions of the sum formulas: r != 1 for the geometric quotient (division by 1 - r), no restriction on d, and why |r| < 1 is NOT a condition for finite sums",
+   "new_element": "domain condition of a sum formula",
+   "cases": "r = 1 (0/0), r = -1 (formula valid), r > 1 (finite sum exists), arithmetic formula with any d. Calculator: no calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:derive-geometric-formula",
+     "topic": "subgoal:derive-geometric-formula",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:geometric-r-equals-1",
+     "topic": "subgoal:geometric-r-equals-1",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Division by zero is undefined (7.NS.A.2.b)",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.finite-geometric-sum-extra-ratio-restriction",
+    "mc.linear-equations.omits-nonzero-divisor-condition"
+   ],
+   "standards": [
+    "HSA-SSE.B.4",
+    "P.5E"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "reindex-sum",
+   "stage": 3,
+   "order": 18,
+   "title": "Justify a change of summation index by showing that the included terms are unchanged",
+   "new_element": "reindexing a finite sum",
+   "cases": "Renaming the dummy index. Shifting between 0-based and 1-based sums (j = k - 1). Shifting a lower bound m to 0 or 1. Summand and bounds both change. Calculator: no calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:sum-with-shifted-lower-bound",
+     "topic": "subgoal:sum-with-shifted-lower-bound",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:term-count-from-bounds",
+     "topic": "subgoal:term-count-from-bounds",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Substitute an equivalent expression for a variable",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.reindexes-bounds-only",
+    "mc.sequences-series.dummy-index-name-changes-sum"
+   ],
+   "standards": [
+    "P.5A",
+    "P.5D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "model-arithmetic-context",
+   "stage": 3,
+   "order": 19,
+   "title": "Model and interpret a finite arithmetic accumulation in context (seats per row, a fixed weekly increase in savings without interest)",
+   "new_element": "translating an additive context into a_1, d and n",
+   "cases": "5 to 30 rows or periods. Identify the first term, difference, count and units. US contexts in dollars and feet. Check the total by bounds (between n times the smallest and n times the largest amount, P28). Calculator: allowed (marked calculator).",
+   "prior": [
+    {
+     "skill": "Construct an arithmetic sequence from a verbal description",
+     "topic": "secondary-t6-10-sequences-arithmetic",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:arithmetic-series-pairing",
+     "topic": "subgoal:arithmetic-series-pairing",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:term-vs-partial-sum",
+     "topic": "subgoal:term-vs-partial-sum",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.extra-contribution-period-in-total",
+    "mc.sequences-series.term-sum-confusion"
+   ],
+   "standards": [
+    "MA.912.AR.10.3",
+    "P.5C",
+    "HSF-LE.A.2",
+    "HSF-BF.A.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "model-geometric-context",
+   "stage": 3,
+   "order": 20,
+   "title": "Model and interpret a finite geometric accumulation in a non-financial context (doubling contributions, sums of successive bounce heights, population or production totals)",
+   "new_element": "translating a multiplicative context into a_1, r and n",
+   "cases": "Core: 3 to 12 periods of simple contribution or height sums (each amount or height is the previous one times a stated multiplier). Growth and decay in separate examples. State when the first amount occurs and justify the count n. Later scaffolded application, not assessed independently until practiced: total distance travelled by a bouncing ball, taught with a trajectory diagram, the initial drop separated from the up-and-down pairs, and an explicit stopping event (for example 'until it hits the ground for the 5th time'). Interest-bearing savings and loan contexts are taught in the following state-scope sub-goals; mortgage-payment (amortization) algebra is left to the Florida credit and loans topic and secondary-t8-14. Calculator: allowed (marked calculator).",
+   "prior": [
+    {
+     "skill": "Construct a geometric sequence from a verbal description",
+     "topic": "secondary-t6-14-sequences-geometric",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:geometric-series-formula",
+     "topic": "subgoal:geometric-series-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:explain-r-not-1-condition",
+     "topic": "subgoal:explain-r-not-1-condition",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal:classify-series-method",
+     "topic": "subgoal:classify-series-method",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.extra-contribution-period-in-total",
+    "mc.sequences-series.term-sum-confusion",
+    "mc.sequences-series.geometric-sum-exponent-n-minus-1"
+   ],
+   "standards": [
+    "HSA-SSE.B.4",
+    "MA.912.AR.10.4",
+    "P.5E",
+    "HSF-LE.A.2",
+    "HSF-BF.A.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "present-future-value",
+   "stage": 3,
+   "order": 21,
+   "title": "Find the future value FV = PV(1 + i)^n and the present value PV = FV/(1 + i)^n of a single amount, and move several dated amounts to one valuation date before adding or comparing them",
+   "new_element": "discounting money back to today (present value) and comparing amounts at a common valuation date",
+   "cases": "Periodic rate i given, or found as APR/m for annual, quarterly or monthly compounding (stated in the item). Whole numbers of periods only. Lump-sum FV first (review of the growth model), then PV as division by (1 + i)^n, written also as FV(1 + i)^(-n). Then 2 or 3 dated payments moved to one date (today or a future date) and compared or added, with a timeline drawn. Money rounded to the cent only at the final step. Checked in a spreadsheet column of period-by-period balances. Calculator: calculator (spreadsheet allowed).",
+   "prior": [
+    {
+     "skill": "Convert a percent rate to a growth factor (b = 1 + r) and write and evaluate y = a(1 + r)^t for whole periods",
+     "topic": "secondary-t6-13-exponential-functions-and-growth-decay",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Recover an initial value by dividing by the factor k times",
+     "topic": "secondary-t6-13-exponential-functions-and-growth-decay",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Evaluate negative integer exponents (b^(-n) = 1/b^n)",
+     "topic": "secondary-t5-27-integer-exponents-and-scientific-notation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:model-geometric-context",
+     "topic": "subgoal:model-geometric-context",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.adds-amounts-at-different-dates",
+    "mc.finance.pv-multiplies-instead-of-divides",
+    "mc.measurement-units.combine-mismatched-units"
+   ],
+   "standards": [
+    "MA.912.FL.3.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "annuity-future-value",
+   "stage": 3,
+   "order": 22,
+   "title": "Find the future value of regular end-of-period deposits, FV = PMT((1 + i)^n - 1)/i, as a finite geometric series, and the deposit needed to reach a savings goal",
+   "new_element": "a stream of compounded deposits as a finite geometric series with a_1 = PMT and r = 1 + i",
+   "cases": "End-of-period deposits (ordinary annuity) as the default and always stated; one contrast item with start-of-period deposits, shown on a timeline. Derive the formula once from the list PMT, PMT(1 + i), ..., PMT(1 + i)^(n-1) and the geometric series formula, then use it. Savings for college and retirement (8.12C). Solve for PMT when FV is the goal (division by the series factor). Checked in a spreadsheet. Formula may be supplied on a reference sheet in application items once derived. Calculator: calculator (spreadsheet allowed).",
+   "prior": [
+    {
+     "skill": "subgoal:present-future-value",
+     "topic": "subgoal:present-future-value",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:geometric-series-formula",
+     "topic": "subgoal:geometric-series-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:solve-for-sum-symbolic-coefficient",
+     "topic": "subgoal:solve-for-sum-symbolic-coefficient",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.compounds-last-end-of-period-deposit",
+    "mc.finance.payments-times-periods-ignores-interest",
+    "mc.finance.payment-stream-treated-as-single-deposit"
+   ],
+   "standards": [
+    "MA.912.FL.3.3",
+    "8.12C"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "annuity-present-value",
+   "stage": 3,
+   "order": 23,
+   "title": "Find the present value of a stream of equal payments, PV = PMT(1 - (1 + i)^(-n))/i, as a finite geometric series, and the amount a given payment can borrow",
+   "new_element": "a stream of discounted payments as a finite geometric series with a_1 = PMT/(1 + i) and r = 1/(1 + i)",
+   "cases": "End-of-period payments. Derive once by discounting each payment to today and summing, then use the formula. Applications: the loan principal a monthly payment can repay (car loan, student loan), and the value today of a prize paid in installments vs a lump sum. Solving for the payment M of a given loan and amortization schedules are left to the Florida credit and loans topic (optional preview only). Checked in a spreadsheet. Calculator: calculator (spreadsheet allowed).",
+   "prior": [
+    {
+     "skill": "subgoal:present-future-value",
+     "topic": "subgoal:present-future-value",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:annuity-future-value",
+     "topic": "subgoal:annuity-future-value",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:sum-with-shifted-lower-bound",
+     "topic": "subgoal:sum-with-shifted-lower-bound",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.pv-and-fv-of-stream-confused",
+    "mc.finance.deposits-grow-same-number-of-periods",
+    "mc.finance.payments-times-periods-ignores-interest"
+   ],
+   "standards": [
+    "MA.912.FL.3.3"
+   ],
+   "scope": "state"
+  }
+ ]
+}

@@ -1,0 +1,973 @@
+{
+ "id": "us.algebra.fair-division-and-apportionment",
+ "title": "Fair division and apportionment",
+ "strand": "Algebra & Modeling",
+ "grade": "HS",
+ "grade_note": "HS Discrete Mathematics (grades 11-12 elective; Florida B.E.S.T. MA.912.LT.3.4)",
+ "scope": "extension",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Understand: explain that a fair (proportional) share is worth at least 1/n of the whole by that player's own valuation, find what a piece is worth to a player from their valuation of its parts, tell proportionality from envy-freeness, classify a division as continuous, discrete or mixed, and describe apportionment as turning quotas (population / standard divisor) into whole seats that must add up exactly to the house size."
+  },
+  {
+   "stage": 2,
+   "text": "Perform: carry out divider-chooser and lone-divider divisions, settle an estate by sealed bids with cash compensation and an equal split of the surplus, allocate items by the method of markers, allocate a capped budget in proportion to claims, and apportion seats with Hamilton's method and with the Jefferson, Adams, Webster and Huntington-Hill divisor methods, getting every seat count and settlement exactly right on at least 4 of 5 items (provisional, to calibrate in pilot)."
+  },
+  {
+   "stage": 3,
+   "text": "Justify and apply: explain why each fair-division method guarantees a fair share to an honest player, apply all five apportionment methods to the same data and identify quota-rule violations, demonstrate the Alabama, population and new-states paradoxes with data, state what the Balinski-Young theorem rules out, and write an argument for the fairest method in a given context (inheritance with indivisible items, a team salary cap, US House seats, school staffing)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "MP3",
+   "MP4"
+  ],
+  "teks": [],
+  "best": [
+   "MA.912.LT.3.4",
+   "MA.K12.MTR.4.1",
+   "MA.K12.MTR.6.1",
+   "MA.K12.MTR.7.1"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t5-02-unit-rates-and-ratio-tables",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "standard-divisor-quota",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-02-unit-rates-and-ratio-tables",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "value-piece-by-proportion",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-03-percents",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "capped-proportional-allocation",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-03-percents",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "fair-share-own-value",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "standard-divisor-quota",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.round-decimals",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "quota-bounds-exact-sum",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.fractions.fraction-of-quantity-advanced",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "value-piece-by-proportion",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.fractions.fraction-of-quantity",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "fair-share-own-value",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-28-square-roots-and-cube-roots",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "huntington-hill-method",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.calculator-reasoned-use",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "jefferson-method",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.data.calculate-mean",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "sealed-bid-first-settlement",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "fair-share-own-value",
+   "stage": 1,
+   "order": 1,
+   "title": "A fair share is worth at least 1/n of the whole by the player's own valuation",
+   "new_element": "fairness (proportionality) judged by each player's own value system, with threshold 1/n of that player's total",
+   "cases": "2, 3 and 4 players; values in dollars, points or percents; the same piece judged by two players with different valuations (fair for one, not for the other); a piece worth exactly 1/n (fair); sizes that differ from values (a small piece can be a fair share). Whole-number values, no calculator.",
+   "prior": [
+    {
+     "skill": "find 1/n of a quantity",
+     "topic": "primary.fractions.fraction-of-quantity",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "the same percent of different wholes gives different amounts (a share is relative to its whole)",
+     "topic": "secondary-t5-03-percents",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.fair-share-requires-equal-physical-size",
+    "mc.advanced-algebra.fair-share-means-equal"
+   ],
+   "standards": [
+    "MA.912.LT.3.4",
+    "MA.K12.MTR.7.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "value-piece-by-proportion",
+   "stage": 1,
+   "order": 2,
+   "title": "Find a piece's value to a player from their values of its regions (value per unit times amount, added over regions)",
+   "new_element": "value of a piece = sum over regions of (fraction of the region in the piece) x (player's value of that region)",
+   "cases": "Cakes or land made of 2-3 regions (half chocolate, half vanilla; a lot with lake front and woods); player values given per region or as 'twice as much as'; pieces that cut across regions; result compared with the 1/n threshold. Fractions with denominators up to 12, values in whole dollars, no calculator.",
+   "prior": [
+    {
+     "skill": "subgoal: fair share by own valuation",
+     "topic": "subgoal:fair-share-own-value",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "a fraction of a quantity with non-whole intermediate results",
+     "topic": "primary.fractions.fraction-of-quantity-advanced",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "value per unit (unit rate) times amount gives a total",
+     "topic": "secondary-t5-02-unit-rates-and-ratio-tables",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.value-by-size-alone"
+   ],
+   "standards": [
+    "MA.912.LT.3.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "envy-free-vs-proportional",
+   "stage": 1,
+   "order": 3,
+   "title": "Tell envy-freeness (no player values another's share above their own) apart from proportionality",
+   "new_element": "envy-freeness as a second, stronger fairness criterion",
+   "cases": "Tables of each player's values for every share (in percents or dollars); 2 players (proportional and envy-free coincide); 3 and 4 players where a share is proportional but the player envies another share; a division that is neither.",
+   "prior": [
+    {
+     "skill": "subgoal: fair share by own valuation",
+     "topic": "subgoal:fair-share-own-value",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: value a piece from region values",
+     "topic": "subgoal:value-piece-by-proportion",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.envy-by-piece-size",
+    "mc.advanced-algebra.proportional-means-envy-free"
+   ],
+   "standards": [
+    "MA.912.LT.3.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "continuous-vs-discrete",
+   "stage": 1,
+   "order": 4,
+   "title": "Classify a fair-division problem as continuous, discrete or mixed, and say which kind each method handles",
+   "new_element": "the continuous/discrete distinction for the things being divided",
+   "cases": "Cake, pizza, land, time (continuous); a house, a car, a painting, a set of 30 trading cards, seats in a legislature (discrete); an estate with a house and cash (mixed, cash treated as continuous to the cent). Methods named: divider-chooser and lone divider (continuous), sealed bids (discrete with cash), markers (many small discrete items in a line), apportionment (identical indivisible seats).",
+   "prior": [
+    {
+     "skill": "subgoal: fair share by own valuation",
+     "topic": "subgoal:fair-share-own-value",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.divisibility-misjudged",
+    "mc.advanced-algebra.treats-monetary-pot-as-indivisible"
+   ],
+   "standards": [
+    "MA.912.LT.3.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "standard-divisor-quota",
+   "stage": 1,
+   "order": 5,
+   "title": "Find the standard divisor (people per seat) and each state's standard quota (population / standard divisor)",
+   "new_element": "standard divisor and standard quota as the exact proportional share of seats",
+   "cases": "Total population and house size giving a whole-number standard divisor (600,000 / 20 = 30,000); quotas to the hundredth; check that the quotas add up to the house size; non-legislative contexts (teachers to schools by enrollment, buses to routes by riders). No calculator with round numbers; calculator allowed once populations are not multiples of the divisor's leading digits.",
+   "prior": [
+    {
+     "skill": "unit rate (amount per 1) and dividing a total by a unit rate to find the reference quantity",
+     "topic": "secondary-t5-02-unit-rates-and-ratio-tables",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "multi-digit decimal division and reporting a quotient to a stated place",
+     "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: continuous vs discrete (seats are indivisible)",
+     "topic": "subgoal:continuous-vs-discrete",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.quota-already-whole",
+    "mc.ratio-rate.unit-rate-division-reversed"
+   ],
+   "standards": [
+    "MA.912.LT.3.4",
+    "MA.K12.MTR.7.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "quota-bounds-exact-sum",
+   "stage": 1,
+   "order": 6,
+   "title": "Name each state's lower and upper quota and show why rounding every quota separately can miss the house size",
+   "new_element": "the apportionment problem: whole seats between lower and upper quota that must add up exactly to the house size",
+   "cases": "Quotas whose conventional roundings sum to the house size (no problem), to one seat too many (4.6, 3.6, 1.8 for 10 seats gives 11) and to one seat too few (3.4, 3.4, 3.2 for 10 seats gives 9); a quota that is already a whole number (lower = upper quota).",
+   "prior": [
+    {
+     "skill": "subgoal: standard divisor and quota",
+     "topic": "subgoal:standard-divisor-quota",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "name the two neighbors at a place and round with the next-digit rule",
+     "topic": "primary.numbers.round-decimals",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.rounded-parts-must-sum-to-total"
+   ],
+   "standards": [
+    "MA.912.LT.3.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "divider-chooser",
+   "stage": 2,
+   "order": 7,
+   "title": "Carry out the divider-chooser method for two players and report each player's value of their share",
+   "new_element": "the cut-and-choose procedure (divider cuts two pieces equal in the divider's own value; chooser takes the piece the chooser values more)",
+   "cases": "Uniform cake (equal size = equal value for the divider); mixed cake where the divider must cut by value, not size; chooser who prefers either piece; reporting each player's share as a dollar value and as a percent of their total.",
+   "prior": [
+    {
+     "skill": "subgoal: value a piece from region values",
+     "topic": "subgoal:value-piece-by-proportion",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: envy-free vs proportional",
+     "topic": "subgoal:envy-free-vs-proportional",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.value-by-size-alone"
+   ],
+   "standards": [
+    "MA.912.LT.3.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "lone-divider",
+   "stage": 2,
+   "order": 8,
+   "title": "Carry out the lone-divider method for three players, including the standoff case",
+   "new_element": "choosers' declarations (bids) of acceptable pieces and the rule for assigning or recombining pieces",
+   "cases": "Divider cuts 3 pieces each worth 1/3 to the divider; choosers' acceptable-piece lists with a direct assignment; the standoff (both choosers accept only the same piece): the divider takes an unwanted piece, the other two pieces are recombined and divided by divider-chooser; values given as percents per piece.",
+   "prior": [
+    {
+     "skill": "subgoal: divider-chooser",
+     "topic": "subgoal:divider-chooser",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: fair share by own valuation (1/3 threshold)",
+     "topic": "subgoal:fair-share-own-value",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.lone-divider-standoff-wrong",
+    "mc.advanced-algebra.lone-divider-contested-piece-to-highest-valuer"
+   ],
+   "standards": [
+    "MA.912.LT.3.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "last-diminisher",
+   "stage": 2,
+   "order": 9,
+   "title": "Optional: carry out the last-diminisher method for three or four players",
+   "new_element": "trimming a claimed piece to 1/n of one's own value; the last trimmer receives it",
+   "cases": "Round 1 with 3 or 4 players, values in percents; a player who trims and a player who passes; the last diminisher takes the piece and the rest continue; the final two use divider-chooser.",
+   "prior": [
+    {
+     "skill": "subgoal: divider-chooser",
+     "topic": "subgoal:divider-chooser",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: fair share by own valuation",
+     "topic": "subgoal:fair-share-own-value",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.first-cutter-keeps-piece",
+    "mc.advanced-algebra.trims-below-fair-share"
+   ],
+   "standards": [
+    "MA.912.LT.3.4"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "sealed-bid-first-settlement",
+   "stage": 2,
+   "order": 10,
+   "title": "Sealed bids: find each player's fair share from their own bids, award each item to its highest bidder, and compute the first settlement",
+   "new_element": "fair share = (sum of the player's own bids) / n, with cash paid in or out as fair share minus value of items won",
+   "cases": "2-4 heirs, 2-4 indivisible items, bids in whole dollars or thousands; a player who wins no item (receives all of the fair share in cash); a player who wins several items; signed amounts (pays into the estate vs receives). No calculator when bids are in thousands; calculator allowed for cents.",
+   "prior": [
+    {
+     "skill": "subgoal: continuous vs discrete (cash compensates for indivisible items)",
+     "topic": "subgoal:continuous-vs-discrete",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal: fair share by own valuation",
+     "topic": "subgoal:fair-share-own-value",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "multi-digit decimal addition, subtraction and division (money)",
+     "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "total-then-share (leveling out) meaning of a fair share",
+     "topic": "primary.data.calculate-mean",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.sealed-bids-fair-share-averaged",
+    "mc.advanced-algebra.sealed-bids-item-by-need"
+   ],
+   "standards": [
+    "MA.912.LT.3.4",
+    "MA.K12.MTR.7.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "sealed-bid-surplus",
+   "stage": 2,
+   "order": 11,
+   "title": "Sealed bids: split the surplus equally and give the final settlement",
+   "new_element": "the surplus (cash left after the first settlement) shared equally, so every player ends above their fair share",
+   "cases": "Surplus divisible by n; surplus that needs rounding to the cent (state the leftover cent rule); final settlement written as items plus net cash; check that cash in equals cash out and that each player's final value equals fair share plus surplus share.",
+   "prior": [
+    {
+     "skill": "subgoal: sealed-bid first settlement",
+     "topic": "subgoal:sealed-bid-first-settlement",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "round money to the nearest cent",
+     "topic": "primary.numbers.round-decimals",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.sealed-bids-surplus-misdistributed",
+    "mc.advanced-algebra.sealed-bids-surplus-proportional-to-bid-totals"
+   ],
+   "standards": [
+    "MA.912.LT.3.4",
+    "MA.K12.MTR.6.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "method-of-markers",
+   "stage": 2,
+   "order": 12,
+   "title": "Allocate items in a row by the method of markers and handle the leftover items",
+   "new_element": "each player's n - 1 markers split the row into n segments of equal value to that player; segments are awarded left to right by first markers",
+   "cases": "3 or 4 players, 10-20 items in a row; marker positions given in a table; the first first-marker, then the first second-marker among the rest, then the last player's final segment; leftover items listed and shared (players pick in random order); a case where items are few or unequal in value (method not suitable).",
+   "prior": [
+    {
+     "skill": "subgoal: fair share by own valuation",
+     "topic": "subgoal:fair-share-own-value",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: continuous vs discrete",
+     "topic": "subgoal:continuous-vs-discrete",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.markers-ignore-order",
+    "mc.advanced-algebra.leftover-items-to-last-player"
+   ],
+   "standards": [
+    "MA.912.LT.3.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "capped-proportional-allocation",
+   "stage": 2,
+   "order": 13,
+   "title": "Allocate a fixed budget (such as a team salary cap) in proportion to claims, capping any share above a limit and redistributing the excess",
+   "new_element": "an individual cap: a share above the limit is set to the limit and the excess is shared among the others in proportion to their claims",
+   "cases": "Budget split by performance points or hours (dollars in millions, to the hundredth); no share above the cap (plain proportional split); one share above the cap with one redistribution; check that the total equals the budget and no share exceeds the cap. Calculator allowed.",
+   "prior": [
+    {
+     "skill": "subgoal: standard divisor and quota (proportional share of a fixed total)",
+     "topic": "subgoal:standard-divisor-quota",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "find a part from a whole and a percent; express a part as a percent of a whole",
+     "topic": "secondary-t5-03-percents",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "unit rate (dollars per point) applied to each claim",
+     "topic": "secondary-t5-02-unit-rates-and-ratio-tables",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.capped-excess-dropped",
+    "mc.ratio-rate.equal-split-not-proportional"
+   ],
+   "standards": [
+    "MA.912.LT.3.4",
+    "MA.K12.MTR.7.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "hamilton-method",
+   "stage": 2,
+   "order": 14,
+   "title": "Apportion seats with Hamilton's method (lower quotas, then leftover seats by largest fractional parts)",
+   "new_element": "distributing the leftover seats in order of the fractional parts of the quotas",
+   "cases": "3-5 states, house sizes 10-30; 1-3 leftover seats; quotas given or computed; no ties in fractional parts (items avoid them); seat-sum check.",
+   "prior": [
+    {
+     "skill": "subgoal: lower and upper quota, exact-sum problem",
+     "topic": "subgoal:quota-bounds-exact-sum",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "compare and order decimals by place value",
+     "topic": "primary.numbers.round-decimals",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.hamilton-leftovers-by-size"
+   ],
+   "standards": [
+    "MA.912.LT.3.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "jefferson-method",
+   "stage": 2,
+   "order": 15,
+   "title": "Apportion seats with Jefferson's method: find a modified divisor so the rounded-down modified quotas add up to the house size",
+   "new_element": "the modified divisor (adjusting the divisor until the rounded quotas sum exactly to the house size)",
+   "cases": "Same data sets as Hamilton; first try with the standard divisor (always too few seats when any quota is non-whole), then a smaller divisor; any divisor in the working interval is accepted; trial-and-adjust with a calculator or spreadsheet.",
+   "prior": [
+    {
+     "skill": "subgoal: Hamilton's method (same quota table)",
+     "topic": "subgoal:hamilton-method",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "carry intermediate results between calculator steps and interpret a quotient display",
+     "topic": "primary.numbers.calculator-reasoned-use",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.jefferson-seat-total-by-manual-top-up",
+    "mc.advanced-algebra.divisor-moved-wrong-way"
+   ],
+   "standards": [
+    "MA.912.LT.3.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "adams-method",
+   "stage": 2,
+   "order": 16,
+   "title": "Apportion seats with Adams's method (modified quotas rounded up, divisor larger than the standard divisor)",
+   "new_element": "rounding every modified quota up, which needs a larger divisor",
+   "cases": "Same data sets; standard divisor gives too many seats; larger divisor found by trial; every state with a positive quota gets at least 1 seat.",
+   "prior": [
+    {
+     "skill": "subgoal: Jefferson's method (modified divisor search)",
+     "topic": "subgoal:jefferson-method",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.divisor-moved-wrong-way"
+   ],
+   "standards": [
+    "MA.912.LT.3.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "webster-method",
+   "stage": 2,
+   "order": 17,
+   "title": "Apportion seats with Webster's method (modified quotas rounded conventionally at .5)",
+   "new_element": "conventional rounding of modified quotas, with the divisor moved up or down as needed",
+   "cases": "Data sets where the standard divisor already works, where it gives too few seats (smaller divisor) and where it gives too many (larger divisor); an exact .5 quota rounds up (stated convention).",
+   "prior": [
+    {
+     "skill": "subgoal: Adams's method",
+     "topic": "subgoal:adams-method",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "round to the nearest whole number with the halfway convention",
+     "topic": "primary.numbers.round-decimals",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.standard-divisor-always-works",
+    "mc.advanced-algebra.divisor-moved-wrong-way"
+   ],
+   "standards": [
+    "MA.912.LT.3.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "huntington-hill-method",
+   "stage": 2,
+   "order": 18,
+   "title": "Apportion seats with the Huntington-Hill method (round at the geometric mean of the lower and upper quota)",
+   "new_element": "the cutoff sqrt(L(L + 1)) in place of L + 0.5",
+   "cases": "Cutoffs for L = 1 to 20 computed to the thousandth; quotas that round differently under Webster and Huntington-Hill (1.43: Webster 1, Huntington-Hill 2); L = 0 (cutoff 0, so every state gets at least 1 seat); modified divisor found as in Webster. Calculator required.",
+   "prior": [
+    {
+     "skill": "subgoal: Webster's method",
+     "topic": "subgoal:webster-method",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "evaluate and approximate square roots; compare a square root with a decimal",
+     "topic": "secondary-t5-28-square-roots-and-cube-roots",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.huntington-hill-square-root-l-cutoff",
+    "mc.advanced-algebra.huntington-hill-cutoff-wrong"
+   ],
+   "standards": [
+    "MA.912.LT.3.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "fair-share-guarantee",
+   "stage": 3,
+   "order": 19,
+   "title": "Explain why each fair-division method guarantees an honest player a fair share, and what it does not guarantee",
+   "new_element": "the guarantee argument (what each player can secure by playing honestly, whatever the others do)",
+   "cases": "Divider-chooser (each at least 1/2; envy-free for two); lone divider (each at least 1/3; not always envy-free); sealed bids (each at least the fair share plus the surplus share; assumes enough cash and money values); markers (each at least 1/n before leftovers, if items are many and evenly valued); a dishonest divider who cuts unequal pieces and risks less than a fair share.",
+   "prior": [
+    {
+     "skill": "subgoal: lone divider",
+     "topic": "subgoal:lone-divider",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: sealed-bid surplus",
+     "topic": "subgoal:sealed-bid-surplus",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: method of markers",
+     "topic": "subgoal:method-of-markers",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: envy-free vs proportional",
+     "topic": "subgoal:envy-free-vs-proportional",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.fair-division-guarantees-equal-outcomes",
+    "mc.advanced-algebra.misreporting-always-helps"
+   ],
+   "standards": [
+    "MA.912.LT.3.4",
+    "MP3",
+    "MA.K12.MTR.4.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "compare-apportionment-methods",
+   "stage": 3,
+   "order": 20,
+   "title": "Apply all five apportionment methods to the same data and describe which states each method favors",
+   "new_element": "side-by-side comparison of methods on one data set (Jefferson tends to favor large states, Adams small states, Webster and Huntington-Hill fall between)",
+   "cases": "4-6 states with one large state; a table of standard quotas and the five results; methods that agree and disagree; the US House context (Huntington-Hill since 1941, 435 seats; Jefferson, Webster and Hamilton used earlier). Calculator or spreadsheet allowed.",
+   "prior": [
+    {
+     "skill": "subgoal: Huntington-Hill method",
+     "topic": "subgoal:huntington-hill-method",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: Hamilton's method",
+     "topic": "subgoal:hamilton-method",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.apportionment-methods-all-agree",
+    "mc.advanced-algebra.accuracy-judged-by-large-party"
+   ],
+   "standards": [
+    "MA.912.LT.3.4",
+    "MA.K12.MTR.7.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "quota-rule-violations",
+   "stage": 3,
+   "order": 21,
+   "title": "State the quota rule and detect quota-rule violations",
+   "new_element": "the quota rule (every state gets its lower or upper quota) as a criterion for judging a method",
+   "cases": "Upper-quota violations under Jefferson; lower-quota violations under Adams; Hamilton never violates the rule (explain why); Webster and Huntington-Hill rarely violate it (state, not prove).",
+   "prior": [
+    {
+     "skill": "subgoal: compare apportionment methods",
+     "topic": "subgoal:compare-apportionment-methods",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: lower and upper quota",
+     "topic": "subgoal:quota-bounds-exact-sum",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.quota-rule-misread"
+   ],
+   "standards": [
+    "MA.912.LT.3.4",
+    "MP3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "alabama-paradox",
+   "stage": 3,
+   "order": 22,
+   "title": "Demonstrate the Alabama paradox: a larger house makes a state lose a seat under Hamilton's method",
+   "new_element": "comparing apportionments of the same populations for house sizes h and h + 1",
+   "cases": "3-state data sets with h and h + 1; the history (1880 census, Alabama); show that divisor methods cannot produce this paradox (seats only rise as the divisor falls).",
+   "prior": [
+    {
+     "skill": "subgoal: Hamilton's method",
+     "topic": "subgoal:hamilton-method",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: Jefferson's method (modified divisor)",
+     "topic": "subgoal:jefferson-method",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.more-resources-cannot-hurt"
+   ],
+   "standards": [
+    "MA.912.LT.3.4",
+    "MA.K12.MTR.7.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "population-paradox",
+   "stage": 3,
+   "order": 23,
+   "title": "Demonstrate the population paradox: a faster-growing state loses a seat to a slower-growing one",
+   "new_element": "comparing growth rates (percent change) of states with the seat changes they cause",
+   "cases": "Two censuses with the same house size; percent growth of each state to the tenth of a percent; a state that grows faster losing a seat to one that grows slower (or shrinks).",
+   "prior": [
+    {
+     "skill": "subgoal: Hamilton's method",
+     "topic": "subgoal:hamilton-method",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "find what percent a part is of a whole; percents above 100%",
+     "topic": "secondary-t5-03-percents",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.any-seat-loss-is-paradox",
+    "mc.ratio-rate.compares-by-one-quantity"
+   ],
+   "standards": [
+    "MA.912.LT.3.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "new-states-paradox",
+   "stage": 3,
+   "order": 24,
+   "title": "Demonstrate the new-states paradox: adding a state with its fair number of seats changes the other states' seats",
+   "new_element": "adding a state and its quota-worth of seats to the house, then reapportioning",
+   "cases": "2-3 original states; new state's seats = its quota under the old standard divisor, rounded; reapportion all states with the enlarged house; history (Oklahoma, 1907).",
+   "prior": [
+    {
+     "skill": "subgoal: Hamilton's method",
+     "topic": "subgoal:hamilton-method",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: standard divisor and quota",
+     "topic": "subgoal:standard-divisor-quota",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.new-state-cannot-change-old-allocations"
+   ],
+   "standards": [
+    "MA.912.LT.3.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "balinski-young",
+   "stage": 3,
+   "order": 25,
+   "title": "State what the Balinski-Young impossibility theorem rules out and connect it to the five methods",
+   "new_element": "the trade-off between satisfying the quota rule and avoiding the paradoxes",
+   "cases": "Hamilton satisfies quota but can show the paradoxes; divisor methods avoid the paradoxes but can violate quota; a council asking for a method with both properties.",
+   "prior": [
+    {
+     "skill": "subgoal: quota-rule violations",
+     "topic": "subgoal:quota-rule-violations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: Alabama paradox",
+     "topic": "subgoal:alabama-paradox",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: population paradox",
+     "topic": "subgoal:population-paradox",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal: new-states paradox",
+     "topic": "subgoal:new-states-paradox",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.impossibility-as-undiscovered-method",
+    "mc.advanced-algebra.impossibility-theorem-misread"
+   ],
+   "standards": [
+    "MA.912.LT.3.4",
+    "MP3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "fairest-method-argument",
+   "stage": 3,
+   "order": 26,
+   "title": "Choose and defend the fairest division or apportionment method for a given context",
+   "new_element": "a written argument that weighs fairness properties, assumptions and limits against the context",
+   "cases": "An inheritance with a house, a car and cash (sealed bids; needs cash); land with differing preferences (lone divider); a toy or card collection (markers); a team salary cap (capped proportional allocation); US House seats or school staffing (apportionment: quota rule vs paradoxes, bias toward large or small units); counterarguments named.",
+   "prior": [
+    {
+     "skill": "subgoal: fair-share guarantees",
+     "topic": "subgoal:fair-share-guarantee",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: Balinski-Young trade-off",
+     "topic": "subgoal:balinski-young",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: capped proportional allocation",
+     "topic": "subgoal:capped-proportional-allocation",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.hamilton-fairest-under-every-criterion",
+    "mc.advanced-algebra.fairness-from-one-favorable-outcome"
+   ],
+   "standards": [
+    "MA.912.LT.3.4",
+    "MP3",
+    "MP4",
+    "MA.K12.MTR.4.1",
+    "MA.K12.MTR.7.1"
+   ],
+   "scope": "state"
+  }
+ ]
+}

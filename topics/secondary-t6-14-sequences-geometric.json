@@ -1,0 +1,1044 @@
+{
+ "id": "secondary-t6-14-sequences-geometric",
+ "title": "Geometric sequences",
+ "strand": "Functions & Trigonometry",
+ "grade": "HS",
+ "grade_note": "HS Algebra 1 (grade 9; grade 8 in accelerated pathways; integrated pathway tag: Mathematics 1). Revisited in Algebra 2 with series and in AP Precalculus 2.1.",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Treat a sequence as a function of its term number. For a sequence with a nonzero first term given as a list or table, decide whether it is geometric by checking that every ratio of consecutive terms is the same, state the (nonzero) common ratio, including fractional, decimal and negative ratios, and distinguish geometric from arithmetic sequences with a one-sentence justification (at least 90% correct on a mixed set of 10)."
+  },
+  {
+   "stage": 2,
+   "text": "For sequences indexed from n = 1, read and evaluate a_n and f(n) notation; write a complete recursive rule (first term a_1 and a_n = r·a_(n−1) for n ≥ 2) and the explicit formula a_n = a_1·r^(n−1) from a list, table or description; use either form to find a specified term; and translate between the two forms (at least 90% correct on mixed items). Zero-based indexing and index changes belong to stage 3."
+  },
+  {
+   "stage": 3,
+   "text": "In a growth or decay context, write a geometric model whose starting index (n = 0 or n = 1), initial value and common ratio match the situation; state the percent change per period that the ratio represents and how it compounds over several periods; interpret a term in units and find the first period at which the quantity crosses a threshold; justify why a geometric (not arithmetic) model fits and why the recursive and explicit forms agree; and correct a model whose index or parameters are inconsistent (rubric: at least 4 of 5 tasks at full credit)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSF-BF.A.2",
+   "HSF-IF.A.3",
+   "HSF-IF.A.2",
+   "HSF-BF.A.1.a",
+   "HSF-LE.A.1.a",
+   "HSF-LE.A.2",
+   "HSF-LE.B.5",
+   "HSF-LE.A.1.c",
+   "HSF-IF.C.8.b",
+   "HSA-SSE.A.1"
+  ],
+  "teks": [
+   "A.12C",
+   "A.12D",
+   "A.12B",
+   "A.9B",
+   "A.9C",
+   "8A.12D",
+   "8A.12E",
+   "2A.5B",
+   "P.5B",
+   "P.5E"
+  ],
+  "best": [
+   "MA.912.AR.10.2",
+   "MA.912.AR.10.5",
+   "MA.912.AR.10.6",
+   "MA.912.AR.5.3",
+   "MA.912.AR.5.4",
+   "MA.912.LT.1.1",
+   "MA.912.LT.1.2"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.patterns.number-sequence-multiplication-pattern",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "ratio-whole",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-09-algebraic-expressions",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "notation-evaluate",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-27-integer-exponents-and-scientific-notation",
+   "from_stage": 3,
+   "to_stage": 2,
+   "to_subgoal": "explicit-derive",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-32-functions-concept-and-representations",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "seq-index",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t6-10-sequences-arithmetic",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "classify-arith-geo",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t6-10-sequences-arithmetic",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "recursive-generate",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-17-operations-with-rational-numbers",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "ratio-fraction",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-43-percent-applications-grade-7",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "factor-percent",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-41-writing-and-interpreting-expressions-from-context",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "context-model",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-28-square-roots-and-cube-roots",
+   "from_stage": 3,
+   "to_stage": 2,
+   "to_subgoal": "nonadjacent-ratio",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "seq-index",
+   "stage": 1,
+   "order": 1,
+   "title": "Read a sequence as a function from term number to term value",
+   "new_element": "An integer index n labels each term (a_n = value at position n)",
+   "cases": "No calculator. Lists and labeled tables of 4-6 terms indexed from n = 1. Separate position from value. Include repeated values. Ask why n = 3.5 is not an allowed index (the domain is a set of consecutive integers).",
+   "prior": [
+    {
+     "skill": "Function as one output per input; reading an input-output table",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.discrete-quantity-allows-fractions",
+    "mc.sequences-series.position-value-confusion"
+   ],
+   "standards": [
+    "HSF-IF.A.3",
+    "MA.912.AR.10.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "ratio-whole",
+   "stage": 1,
+   "order": 2,
+   "title": "Check for a constant ratio of consecutive terms and name it (whole-number ratios)",
+   "new_element": "Common ratio r = a_(n+1) / a_n for a sequence of nonzero terms, the same for every consecutive pair",
+   "cases": "No calculator. ENTRY CHECK before instruction (probe, not taught here): recall of one-digit multiplication products (owner: Multiplication facts; provisional guide about 3 s each) and whole-number division facts. A student who fails is routed to targeted practice in the fact topics before going on. Then: positive whole-number terms; r = 2, 3, 4, 5, 10. List and table forms. Ask 'how many times as large is each term than the one before?' Nonexamples: arithmetic, irregular, and 'almost geometric' with one term off. A finite list only shows that the displayed steps are consistent. Topic convention: a_1 ≠ 0 and r ≠ 0, so every term is nonzero; sequences that contain 0 (0, 0, 0, ... or 5, 0, 0, ...) are outside the quotient test because a ratio with a zero denominator is undefined.",
+   "prior": [
+    {
+     "skill": "One-digit multiplication products recalled from memory (3.OA.C.7), entry-checked",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Whole-number division facts (no automatic recall of arbitrary quotients required), entry-checked",
+     "topic": "primary.numbers.division-facts",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Complete multiplicative number patterns ('how many times as large')",
+     "topic": "primary.patterns.number-sequence-multiplication-pattern",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Index and term language",
+     "topic": "subgoal:seq-index",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.initial-rows-only-model-check",
+    "mc.sequences-series.ratio-inverted"
+   ],
+   "standards": [
+    "HSF-IF.A.3",
+    "HSF-BF.A.2",
+    "MA.912.AR.10.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "classify-arith-geo",
+   "stage": 1,
+   "order": 3,
+   "title": "Classify sequences as arithmetic, geometric or neither, and justify by differences versus ratios",
+   "new_element": "Contrast criterion: equal differences versus equal ratios",
+   "cases": "No calculator. Mixed sets with the same start (2, 4, 6 versus 2, 4, 8). Constant sequence 7, 7, 7 (both: d = 0 and r = 1). Squares 1, 4, 9, 16 (neither). A sequence that contains a zero term is named as outside the ratio test (topic convention a_1 ≠ 0, r ≠ 0), with the reason.",
+   "prior": [
+    {
+     "skill": "Common ratio check",
+     "topic": "subgoal:ratio-whole",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Arithmetic sequence and common difference",
+     "topic": "secondary-t6-10-sequences-arithmetic",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.rule-types-mutually-exclusive",
+    "mc.functions-concept.family-from-rough-shape"
+   ],
+   "standards": [
+    "HSF-LE.A.1.a",
+    "HSF-BF.A.2",
+    "MA.912.AR.10.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "ratio-fraction",
+   "stage": 1,
+   "order": 4,
+   "title": "Find positive fractional or decimal common ratios (decay), written as a multiplier",
+   "new_element": "A common ratio between 0 and 1, or a non-integer ratio, expressed as a multiplier",
+   "cases": "No calculator for simple fractions. r = 1/2, 1/3, 2/3, 3/2, 0.5, 0.8. Whole-number terms that shrink (81, 27, 9, 3). Decimal terms (100, 80, 64, 51.2). Equivalent answer forms accepted (2/3, 4/6; 0.5 or 1/2).",
+   "prior": [
+    {
+     "skill": "Common ratio check",
+     "topic": "subgoal:ratio-whole",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Dividing and multiplying fractions and decimals",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponential-log.constant-factor-as-constant-amount",
+    "mc.sequences-series.ratio-inverted"
+   ],
+   "standards": [
+    "HSF-BF.A.2",
+    "MA.912.AR.10.2",
+    "A.12D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "ratio-negative",
+   "stage": 1,
+   "order": 5,
+   "title": "Find negative common ratios and connect them to alternating signs",
+   "new_element": "The sign of r controls sign alternation",
+   "cases": "No calculator. r = -1, -2, -3, -1/2. Positive and negative first terms. Distinguish a negative first term with a positive r from a negative r.",
+   "prior": [
+    {
+     "skill": "Fractional ratios",
+     "topic": "subgoal:ratio-fraction",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiplying and dividing signed numbers",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.negative-ratio-sign",
+    "mc.sequences-series.negative-first-term-implies-negative-ratio",
+    "mc.sequences-series.geometric-ratio-must-be-positive"
+   ],
+   "standards": [
+    "HSF-BF.A.2",
+    "MA.912.AR.10.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "notation-evaluate",
+   "stage": 2,
+   "order": 6,
+   "title": "Read a_n and f(n) notation as the output at input n, and evaluate a given rule at a specified integer input",
+   "new_element": "Function and subscript notation name the output for a given input (f(4) or a_4 = the value when n = 4), including the contrast f(n + 1) versus f(n) + 1",
+   "cases": "No calculator. Short bridge, assessed on its own before any recursive work. Starts with an entry check on reading f(n) and a_n from the arithmetic-sequences topic (function-notation owner upstream); this sub-goal reviews and extends it. Familiar non-geometric rules: f(n) = 3n − 1, a_n = n², a_n = 2n + 5. Evaluate at n = 1, 4, 10 and, where the domain allows it, n = 0. Write f(4) and a_4 for the same rule. Contrast f(n + 1) with f(n) + 1, and a_(n−1) with a_n − 1, on tables.",
+   "prior": [
+    {
+     "skill": "Index and term language",
+     "topic": "subgoal:seq-index",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Function as one output per allowed input",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Substitute a value into an expression with order of operations",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Reading f(n) and a_n for arithmetic sequences (entry check; reviewed here)",
+     "topic": "secondary-t6-10-sequences-arithmetic",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.shifted-input-added-to-output",
+    "mc.functions-concept.f-of-x-as-multiplication"
+   ],
+   "standards": [
+    "HSF-IF.A.2",
+    "A.12B",
+    "A.12C",
+    "8A.12D",
+    "MA.912.AR.10.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "recursive-generate",
+   "stage": 2,
+   "order": 7,
+   "title": "Generate terms from a recursive definition a_1 = c, a_n = r·a_(n−1)",
+   "new_element": "Recursive notation with a multiplicative step: each term is r times the previous term",
+   "cases": "No calculator. Generate a_2 through a_5. Whole-number ratios first, then fractional and negative ratios. Always state n ≥ 2 for the update.",
+   "prior": [
+    {
+     "skill": "Recursive subscript notation a_n = a_(n−1) + d with a stated first term",
+     "topic": "secondary-t6-10-sequences-arithmetic",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Reading a_n notation and evaluating at an input",
+     "topic": "subgoal:notation-evaluate",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "All ratio cases",
+     "topic": "subgoal:ratio-negative",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.current-index-replaces-previous-term",
+    "mc.sequences-series.subscript-notation-misread"
+   ],
+   "standards": [
+    "HSF-IF.A.3",
+    "HSF-BF.A.2",
+    "A.12C",
+    "8A.12D",
+    "P.5B",
+    "MA.912.LT.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "recursive-write",
+   "stage": 2,
+   "order": 8,
+   "title": "Write a complete recursive definition from a list or table",
+   "new_element": "A complete recursive rule needs both an initial condition and the update",
+   "cases": "No calculator. Four or more consecutive terms indexed from n = 1, with any ratio studied so far. The answer must include the first term a_1 and the update for n ≥ 2. Also from a short written description (B.E.S.T. AR.10.5).",
+   "prior": [
+    {
+     "skill": "Generating terms from a recursive rule",
+     "topic": "subgoal:recursive-generate",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Write an algebraic expression for a rule",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.initial-condition-omitted"
+   ],
+   "standards": [
+    "HSF-BF.A.2",
+    "HSF-LE.A.2",
+    "MA.912.AR.10.5",
+    "P.5B",
+    "MA.912.LT.1.1",
+    "MA.912.LT.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "explicit-derive",
+   "stage": 2,
+   "order": 9,
+   "title": "Explain why the nth term is a_1·r^(n−1): the exponent counts the steps from a_1",
+   "new_element": "Exponent n−1 = number of multiplications by r after the first term",
+   "cases": "No calculator. Expand c, cr, cr², cr³ and generalize. Include n = 1 (r^0 = 1, no steps taken), under the topic convention r ≠ 0.",
+   "prior": [
+    {
+     "skill": "Recursive generation",
+     "topic": "subgoal:recursive-generate",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Whole-number powers as repeated multiplication",
+     "topic": "primary.numbers.squares-powers",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Zero exponent r^0 = 1 for nonzero r, explained (8.EE.A.1), from the stage-3 goal of the exponents topic (via L4)",
+     "topic": "secondary-t5-27-integer-exponents-and-scientific-notation",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.n-steps-for-nth-term"
+   ],
+   "standards": [
+    "HSF-BF.A.2",
+    "A.12D",
+    "8A.12E",
+    "P.5E"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "explicit-evaluate",
+   "stage": 2,
+   "order": 10,
+   "title": "Evaluate a given explicit formula for a specified term",
+   "new_element": "Jumping directly to a term without generating the earlier terms",
+   "cases": "ENTRY CHECK before instruction (probe with targeted practice, not new teaching): about 10 restricted powers by hand (2^5, 3^4, (1/2)^3, (2/3)^2, (−3)^3, (−2)^4 versus −2^4, 0.5^2). A student who fails gets targeted practice on powers and signed or fraction products before going on. Then: a_n = c·r^(n−1) for n = 1-8 with whole-number, fractional and negative r. Items marked 'no calculator' for small powers; 'calculator' for large n or decimal r.",
+   "prior": [
+    {
+     "skill": "Meaning of the n−1 exponent",
+     "topic": "subgoal:explicit-derive",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Evaluate small whole-number powers as repeated multiplication, including fractional bases (6.EE.A.1)",
+     "topic": "primary.numbers.squares-powers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply signed numbers and fractions (the step inside a power of a negative or fractional base)",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Substitute into an expression with powers using order of operations, including the (−2)^4 versus −2^4 convention",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Reading a_n notation",
+     "topic": "subgoal:notation-evaluate",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.integers.even-power-of-negative-negative",
+    "mc.exponents-roots.power-as-base-times-exponent",
+    "mc.properties.exponent-applied-beyond-base"
+   ],
+   "standards": [
+    "HSF-BF.A.2",
+    "HSF-IF.A.2",
+    "MA.912.AR.10.2",
+    "P.5E"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "explicit-write",
+   "stage": 2,
+   "order": 11,
+   "title": "Write the explicit formula from consecutive terms in a list or table",
+   "new_element": "Reading the parameters a_1 and r off sequence data and placing them in a_1·r^(n−1)",
+   "cases": "No calculator. Lists or tables of consecutive terms indexed from n = 1 with nonzero a_1 and r; also from a short written description. Integer, fractional and negative ratios. Self-check at n = 1 and n = 2.",
+   "prior": [
+    {
+     "skill": "Evaluating explicit formulas",
+     "topic": "subgoal:explicit-evaluate",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Finding signed and fractional ratios",
+     "topic": "subgoal:ratio-negative",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Meaning of n−1",
+     "topic": "subgoal:explicit-derive",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.exponential-initial-value-as-growth-factor",
+    "mc.linear-functions.first-output-as-intercept"
+   ],
+   "standards": [
+    "HSF-BF.A.2",
+    "HSF-LE.A.2",
+    "A.12D",
+    "8A.12E",
+    "MA.912.AR.10.2",
+    "MA.912.AR.10.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "translate-forms",
+   "stage": 2,
+   "order": 12,
+   "title": "Translate between the recursive and explicit forms of the same sequence",
+   "new_element": "Mapping between the forms: first term ↔ coefficient, step multiplier ↔ base",
+   "cases": "No calculator. Both directions, both indexed from n = 1 (update for n ≥ 2). Fractional and negative ratios. Identify a_1 and r inside 4·3^(n−1) and 12·(1/2)^(n−1).",
+   "prior": [
+    {
+     "skill": "Writing recursive rules",
+     "topic": "subgoal:recursive-write",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Writing explicit formulas",
+     "topic": "subgoal:explicit-write",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.index-shifted-by-one",
+    "mc.linear-functions.exponential-initial-value-as-growth-factor"
+   ],
+   "standards": [
+    "HSF-BF.A.2",
+    "MA.912.AR.10.5",
+    "P.5B",
+    "MA.912.LT.1.2",
+    "2A.5B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "nonadjacent-ratio",
+   "stage": 2,
+   "order": 13,
+   "title": "(Optional extension) Find the possible common ratios from two terms that are k steps apart",
+   "new_element": "Terms k steps apart differ by the factor r^k, so their quotient equals r^k",
+   "cases": "Optional; not part of the stage-2 core mastery check, and no core sub-goal depends on it. No calculator. First establish a_(n+k) = a_n·r^k by counting steps, so q = (later term) ÷ (earlier term) = r^k. Then solve r^k = q, using the root-equation skill from t5-28 stage 3. Gaps of 2 and 3 with perfect squares and cubes. Odd gap: exactly one real ratio, r = q^(1/k) (gap 3: r = ∛q). Even gap with q > 0: two nonzero real ratios, r = ±q^(1/k) (for the included gap-2 cases, r = ±√q); example a_1 = 3, a_3 = 27 gives r² = 9, r = 3 or −3. Even gap with q < 0: no real ratio. A context can rule out a sign (for example, a positive-valued quantity). The core owner of two-point construction (HSF-LE.A.2 from two input-output pairs) is the exponential-functions topic secondary-t6-13.",
+   "prior": [
+    {
+     "skill": "Exponent as a count of multiplications by r",
+     "topic": "subgoal:explicit-derive",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Solve r² = q and r³ = q accurately: both solutions of a square equation, principal root versus all solutions, and sign restrictions (t5-28 stage 3)",
+     "topic": "secondary-t5-28-square-roots-and-cube-roots",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Signed and fractional ratios",
+     "topic": "subgoal:ratio-negative",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.drops-negative-root-of-even-power",
+    "mc.sequences-series.arithmetic-difference-as-geometric-ratio",
+    "mc.linear-functions.raw-output-ratios-ignore-input-gaps"
+   ],
+   "standards": [
+    "HSF-LE.A.2",
+    "A.12D"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "nonadjacent-formula",
+   "stage": 2,
+   "order": 14,
+   "title": "(Optional extension) Recover the first term from a later term and write the explicit formula",
+   "new_element": "Stepping backward: the first term is a later term divided by r once for each step",
+   "cases": "Optional; not part of the stage-2 core mastery check. No calculator. Only after r is known (nonadjacent-ratio). Step backward by dividing by r, or use a_1 = a_m ÷ r^(m−1). With two admissible ratios, write one formula for each. Tables with missing rows.",
+   "prior": [
+    {
+     "skill": "Ratio from non-adjacent terms",
+     "topic": "subgoal:nonadjacent-ratio",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Writing explicit formulas",
+     "topic": "subgoal:explicit-write",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Dividing by fractional and negative ratios",
+     "topic": "subgoal:ratio-fraction",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.forward-op-when-backward",
+    "mc.linear-functions.first-output-as-intercept"
+   ],
+   "standards": [
+    "HSF-LE.A.2",
+    "A.12D"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "index-zero",
+   "stage": 3,
+   "order": 15,
+   "title": "Use a zero-based index: n = number of elapsed periods, a_n = a_0·r^n",
+   "new_element": "A sequence may start at index 0, so the exponent is n rather than n−1",
+   "cases": "No calculator for small powers. 'Starts with 500, doubles every hour' (a_0 = 500, n = hours elapsed) versus 'the nth row' (first term at n = 1). State what n counts and the domain (n ≥ 0 or n ≥ 1).",
+   "prior": [
+    {
+     "skill": "Meaning of the exponent as a count of steps",
+     "topic": "subgoal:explicit-derive",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Both forms with a 1-based index",
+     "topic": "subgoal:translate-forms",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Reading f(n) and a_n notation, including f(0)",
+     "topic": "subgoal:notation-evaluate",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.index-shifted-by-one"
+   ],
+   "standards": [
+    "HSF-IF.A.3",
+    "HSF-LE.A.2",
+    "MA.912.AR.10.6",
+    "MA.912.AR.10.2",
+    "A.9C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "reindex",
+   "stage": 3,
+   "order": 16,
+   "title": "Relabel the same observations between 1-based and 0-based indices",
+   "new_element": "Relabeling with a shifted index (b_n = a_(n+1)) moves the formula and the domain together",
+   "cases": "No calculator. Relabel the same first observation a_1 as b_0, so b_n = a_(n+1) = a_1·r^n with domain n ≥ 0. Check both labelings at the first two observations. Distinguish relabeling the same observations from extrapolating to an earlier observation.",
+   "prior": [
+    {
+     "skill": "Zero-based index",
+     "topic": "subgoal:index-zero",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Exponent as a count of steps from the first observation",
+     "topic": "subgoal:explicit-derive",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Evaluating explicit formulas",
+     "topic": "subgoal:explicit-evaluate",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.keeps-old-parameter-interval"
+   ],
+   "standards": [
+    "HSF-IF.A.3",
+    "MA.912.AR.10.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "rewrite-same-index",
+   "stage": 3,
+   "order": 17,
+   "title": "Rewrite a_1·r^(n−1) as (a_1/r)·r^n while keeping the same index and domain, and compare with relabeling",
+   "new_element": "An equivalent expression with the same index: the coefficient changes to a_1/r but n and its domain do not",
+   "cases": "No calculator. Same n, same domain n ≥ 1: a_1·r^(n−1) = (a_1/r)·r^n by r^(n−1) = r^n / r (r ≠ 0). Used to match the form y = a·b^x. Compare side by side with reindex: here the labels do not change. a_1/r is the value 'one step before the first term' only if the domain is extended to n = 0. Equivalent coefficient forms accepted (5/2 or 2.5).",
+   "prior": [
+    {
+     "skill": "Relabeling with a shifted index",
+     "topic": "subgoal:reindex",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Integer exponent property r^(n−1) = r^n / r for nonzero r (via L4, stage-3 goal)",
+     "topic": "secondary-t5-27-integer-exponents-and-scientific-notation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Dividing by a fractional or whole-number ratio",
+     "topic": "subgoal:ratio-fraction",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.algebraic-rewrite-resets-index-domain"
+   ],
+   "standards": [
+    "HSF-IF.C.8.b",
+    "A.9C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "factor-percent",
+   "stage": 3,
+   "order": 18,
+   "title": "Interpret a constant ratio as the same percent change repeated over equal periods",
+   "new_element": "Repeated percent change compounds: after n equal periods the factor is (1 ± p)^n, not 1 ± n·p",
+   "cases": "Calculator allowed for decimal powers; no calculator for the factor-percent reading. Growth and decay with r = 1.05, 1.2, 1.025, 0.95, 0.85, 0.8, and 1. Money (interest with no deposits, depreciation) and population. Classify a model as growth or decay from r. Contrast 'grows 5% per year' with 'grows $5 per year'. Two periods of 10% growth give 21%, not 20%. Single factor ↔ percent conversions are only warm-up retrieval from the percent prerequisite, not new instruction. Keep negative ratios out of percent models.",
+   "prior": [
+    {
+     "skill": "Percent increase or decrease as a single multiplier (×1.05, ×0.85)",
+     "topic": "secondary-t5-43-percent-applications-grade-7",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Zero-based index for 'after n periods'",
+     "topic": "subgoal:index-zero",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluating explicit formulas",
+     "topic": "subgoal:explicit-evaluate",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.adds-successive-percent-changes",
+    "mc.percent.percent-of-read-as-percent-change",
+    "mc.exponential-log.factor-confused-with-rate"
+   ],
+   "standards": [
+    "HSF-IF.C.8.b",
+    "HSF-LE.A.1.c",
+    "HSF-LE.B.5",
+    "A.9B",
+    "MA.912.AR.10.2",
+    "MA.912.AR.5.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "context-model",
+   "stage": 3,
+   "order": 19,
+   "title": "Build a geometric model in a context and interpret a stated term in units",
+   "new_element": "Interpreting a term of a discrete model in context: what the index counts, the units of the value, and the allowed domain",
+   "cases": "Calculator allowed. Money in dollars, population, bouncing ball (inches or feet), medicine dose. Model from a written description or a table, recursive or explicit. Evaluate at a stated index and interpret the value with units. Name what the index counts and the allowed whole-number domain (no 2.5 bounces). Plot discrete points only. No threshold questions yet. Leave out deposits and changing rates.",
+   "prior": [
+    {
+     "skill": "Repeated percent change as a factor",
+     "topic": "subgoal:factor-percent",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Recursive and explicit forms",
+     "topic": "subgoal:translate-forms",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Index start",
+     "topic": "subgoal:index-zero",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Interpret what variables and parameters of an expression mean in context, with units",
+     "topic": "secondary-t5-41-writing-and-interpreting-expressions-from-context",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.discrete-quantity-allows-fractions",
+    "mc.sequences-series.index-shifted-by-one",
+    "mc.sequences-series.contextual-term-meaning-misassigned"
+   ],
+   "standards": [
+    "HSF-BF.A.1.a",
+    "HSF-LE.B.5",
+    "HSA-SSE.A.1",
+    "A.9B",
+    "A.9C",
+    "MA.912.AR.5.4",
+    "MA.912.AR.10.2",
+    "MA.912.AR.10.5",
+    "2A.5B",
+    "MA.912.LT.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "context-threshold",
+   "stage": 3,
+   "order": 20,
+   "title": "Find the first period at which a geometric model crosses a threshold",
+   "new_element": "First-crossing reasoning: the first index past the threshold, confirmed by checking the index before it",
+   "cases": "Calculator allowed. Growth above and decay below a target. Use a table or iteration, no logarithms (solving for the index with logarithms is in secondary-t7-08). The answer gives the index, what it counts, and the values at both neighboring indices. Contexts indexed from 0 and from 1.",
+   "prior": [
+    {
+     "skill": "Context model and interpretation",
+     "topic": "subgoal:context-model",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluating explicit formulas",
+     "topic": "subgoal:explicit-evaluate",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Index start",
+     "topic": "subgoal:index-zero",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.rounds-before-threshold-test",
+    "mc.sequences-series.first-crossing-minimality-unverified",
+    "mc.sequences-series.index-shifted-by-one"
+   ],
+   "standards": [
+    "HSF-LE.A.1.c",
+    "MA.912.AR.10.2",
+    "MA.912.LT.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "justify-model-type",
+   "stage": 3,
+   "order": 21,
+   "title": "Justify that a situation is geometric rather than arithmetic, and critique a wrong model type",
+   "new_element": "Choosing the model type from the structure of change (equal factor per equal step)",
+   "cases": "Calculator allowed. 'Add $20 per week' versus 'doubles each week'; data tables whose consecutive ratios are roughly constant; a classmate's arithmetic model for percent growth; a context with deposits that is not purely geometric.",
+   "prior": [
+    {
+     "skill": "Classifying arithmetic versus geometric",
+     "topic": "subgoal:classify-arith-geo",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Context models",
+     "topic": "subgoal:context-model",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Threshold search",
+     "topic": "subgoal:context-threshold",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Arithmetic sequences as linear (additive) change",
+     "topic": "secondary-t6-10-sequences-arithmetic",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.model-family-from-keywords"
+   ],
+   "standards": [
+    "HSF-LE.A.1.a",
+    "HSF-LE.A.1.c",
+    "MA.912.AR.10.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "justify-forms-agree",
+   "stage": 3,
+   "order": 22,
+   "title": "Justify that the explicit and recursive definitions give the same sequence",
+   "new_element": "An equivalence argument: initial condition plus general update, not checking a few terms",
+   "cases": "No calculator. a_1 = c and a_n = c·r^(n−1) with nonzero r. Check the initial condition, then the general update r·r^(n−1) = r^n. No formal induction vocabulary.",
+   "prior": [
+    {
+     "skill": "Translating between forms",
+     "topic": "subgoal:translate-forms",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Meaning of n−1",
+     "topic": "subgoal:explicit-derive",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Product rule for integer powers r·r^k = r^(k+1) (via L4, stage-3 goal)",
+     "topic": "secondary-t5-27-integer-exponents-and-scientific-notation",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "HSF-BF.A.2",
+    "HSF-LE.A.1.a",
+    "MA.912.LT.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "diagnose-index",
+   "stage": 3,
+   "order": 23,
+   "title": "Diagnose and correct an inconsistent index or parameter in a proposed model",
+   "new_element": "Using the starting-index check to critique and repair a model",
+   "cases": "Calculator allowed. One inconsistency per item at first (n−1 used with a 0-based context; percent used as the factor; wrong initial value; domain that does not match what n counts), then mixed review.",
+   "prior": [
+    {
+     "skill": "Re-indexing",
+     "topic": "subgoal:reindex",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Repeated percent change as a factor",
+     "topic": "subgoal:factor-percent",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Context models",
+     "topic": "subgoal:context-model",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Equivalence argument",
+     "topic": "subgoal:justify-forms-agree",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.geometric-formula-coefficients-only"
+   ],
+   "standards": [
+    "HSF-BF.A.1.a",
+    "HSF-LE.B.5",
+    "MA.912.AR.10.6"
+   ],
+   "scope": "core"
+  }
+ ]
+}

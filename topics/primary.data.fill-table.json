@@ -1,0 +1,737 @@
+{
+ "id": "primary.data.fill-table",
+ "title": "Fill in a two-way table",
+ "strand": "Data & Patterns",
+ "grade": "2",
+ "grade_note": "2",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Understand: in a two-way table of up to 2x3 with picture or word labels, say which attribute the rows sort by and which attribute the columns sort by, point to the cell for a given pair (for example 'red AND triangle'), and explain that the number in a cell counts the items that fit both categories (at least 4 of 5 items correct)."
+  },
+  {
+   "stage": 2,
+   "text": "Perform: given 10 to 20 objects or picture cards that each have two attributes, and a labeled two-way table with non-overlapping categories, sort every item into exactly one cell using an exactly-once routine (moving each card from the unsorted pile, or crossing off each list entry). Then record each cell's count, writing 0 for a checked empty cell, with no item left out or recorded twice."
+  },
+  {
+   "stage": 3,
+   "text": "Justify and apply: compute row and column totals and check that the grand total equals the number of items. Given a table where exactly one body entry is wrong and the totals are correct, find the mismatching row and column, name the wrong entry, correct it by finding the missing part, and recheck. Explain why the totals point to that entry and when totals would not catch a mistake (for example, source rows 2,1 and 1,2 recorded as 1,2 and 2,1: every total still matches). All displayed numbers stay within 20; no calculator."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "K.MD.B.3",
+   "1.MD.C.4",
+   "1.OA.A.2",
+   "1.OA.B.4",
+   "1.OA.D.8",
+   "8.SP.A.4",
+   "HSS-ID.B.5"
+  ],
+  "teks": [
+   "K.8A",
+   "1.8A",
+   "1.5G",
+   "3.8A"
+  ],
+  "best": [
+   "MA.K.DP.1.1",
+   "MA.1.DP.1.1",
+   "MA.2.DP.1.1",
+   "MA.3.DP.1.1",
+   "MA.4.DP.1.1",
+   "MA.912.DP.3.1"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.data.read-table-simple",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "headings-two-attributes",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.addition-to-10",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "marginal-total",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.number-sense-to-20",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "track-once",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.addition-to-20-without-regrouping",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "marginal-total",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.addition-across-ten",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "marginal-total",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.number-bonds-to-20",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "correct-entry",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "sort-one-attribute",
+   "stage": 1,
+   "order": 1,
+   "title": "Sort objects by one given attribute and count each group (review)",
+   "new_element": "Each object belongs to exactly one category of a given attribute (one-attribute classification). This is reviewed here; the P08 sorting / tally-chart topic owns first teaching of K.MD.B.3 and 1.MD.C.4 sorting",
+   "cases": "Start with an entry probe (sort 8 cards by color and count each group). Students who pass go straight on; students who miss it get targeted practice. Picture cards or objects with familiar attributes (color, shape, bus/walk); 2 then 3 categories; 6-10 items; the teacher names the attribute; one category may be empty",
+   "prior": [
+    {
+     "skill": "Count a collection within 10 with one-to-one correspondence and cardinality",
+     "topic": "primary.numbers.number-sense-to-10",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.item-in-two-categories",
+    "mc.data-displays.switches-sort-attribute"
+   ],
+   "standards": [
+    "K.MD.B.3",
+    "K.8A",
+    "1.8A",
+    "3.8A",
+    "MA.K.DP.1.1",
+    "MA.1.DP.1.1",
+    "MA.2.DP.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "two-attribute-object",
+   "stage": 1,
+   "order": 2,
+   "title": "Describe one object by two attributes at once",
+   "new_element": "One object has a value for each of two attributes at the same time (multiple classification)",
+   "cases": "Name both attributes of a single card ('red AND triangle'); pick the one card out of four that matches both given values; distractors match only one value",
+   "prior": [
+    {
+     "skill": "Sort by one attribute",
+     "topic": "subgoal:sort-one-attribute",
+     "level": "fluent",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.stops-after-some-conditions"
+   ],
+   "standards": [
+    "K.MD.B.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "headings-two-attributes",
+   "stage": 1,
+   "order": 3,
+   "title": "Row headings and column headings name categories of two different attributes",
+   "new_element": "In a two-way table the rows sort by one attribute and the columns sort by a second attribute, so every object belongs to one row and one column at the same time",
+   "cases": "Open with a short diagnostic of what Read a simple table already taught (shade a row, shade a column, look up a value by heading and position); only students who miss it get positional remediation. New instruction: 2x2 then 2x3 grids whose row headings are colors and column headings are shapes (picture or orally supported labels); place a picture of one object's row and column; swap which attribute is on the rows",
+   "prior": [
+    {
+     "skill": "Heading scope and positional look-up in a simple table",
+     "topic": "primary.data.read-table-simple",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Sort by one attribute",
+     "topic": "subgoal:sort-one-attribute",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Describe an object by two attributes",
+     "topic": "subgoal:two-attribute-object",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.rows-columns-confused",
+    "mc.data-displays.heading-scope",
+    "mc.data-displays.two-way-axes-sort-same-attribute"
+   ],
+   "standards": [
+    "1.MD.C.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "locate-cell",
+   "stage": 1,
+   "order": 4,
+   "title": "Find the cell for a given row label and column label",
+   "new_element": "The intersection of one row and one column picks out exactly one cell",
+   "cases": "Empty or pictorial body cells only (no numbers, no Total row or column yet); 2x2 picture labels, then 2x3 word labels; point to the cell; distractors are neighboring cells and swapped row/column",
+   "prior": [
+    {
+     "skill": "Headings name two different attributes",
+     "topic": "subgoal:headings-two-attributes",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Positional look-up in a simple table",
+     "topic": "primary.data.read-table-simple",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.rows-columns-confused",
+    "mc.data-displays.one-label-lookup",
+    "mc.data-displays.line-slip"
+   ],
+   "standards": [
+    "1.MD.C.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "cell-as-and",
+   "stage": 1,
+   "order": 5,
+   "title": "Describe a cell as 'row category AND column category'",
+   "new_element": "A cell means membership in both categories at once (conjunction), not in either one",
+   "cases": "Point to a body cell and name both labels; locate a cell from given attributes and describe a given cell; contrast a cell (two categories) with a whole row or column (one category); later swap which attribute is on the rows. Body cells only; Total cells come in stage 3",
+   "prior": [
+    {
+     "skill": "Locate a cell",
+     "topic": "subgoal:locate-cell",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Describe an object by two attributes",
+     "topic": "subgoal:two-attribute-object",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.one-label-lookup",
+    "mc.data-displays.two-way-cell-not-and"
+   ],
+   "standards": [
+    "1.MD.C.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "entry-as-frequency",
+   "stage": 1,
+   "order": 6,
+   "title": "A number in a cell counts the items that fit both categories",
+   "new_element": "A cell entry is a frequency: the number of observations that meet both conditions",
+   "cases": "First, cell counts 0-5 shown next to the matching objects or pictures; ask whether those items are also part of the row group and the column group; then numeric look-ups in body-only tables ('How many girls take the bus?') with neighboring-cell distractors",
+   "prior": [
+    {
+     "skill": "Cell as conjunction",
+     "topic": "subgoal:cell-as-and",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Locate a cell",
+     "topic": "subgoal:locate-cell",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Cardinality: a count tells how many are in a group",
+     "topic": "primary.numbers.number-sense-to-10",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.joint-cell-as-whole-row-total",
+    "mc.data-displays.frequency-as-object-identifier",
+    "mc.data-displays.joint-cell-disjoint-from-parent-groups"
+   ],
+   "standards": [
+    "1.MD.C.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "place-item",
+   "stage": 1,
+   "order": 7,
+   "title": "Place one object into the single correct cell using both attributes",
+   "new_element": "Simultaneous classification of one item into exactly one cell",
+   "cases": "Physical cards on a floor grid, then a drawn grid; 2x2 then 2x3; ask 'can it go in two places?'",
+   "prior": [
+    {
+     "skill": "Cell as conjunction",
+     "topic": "subgoal:cell-as-and",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Locate a cell",
+     "topic": "subgoal:locate-cell",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Sort by one attribute",
+     "topic": "subgoal:sort-one-attribute",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.one-item-two-cells",
+    "mc.geometric-proof.stops-after-some-conditions"
+   ],
+   "standards": [
+    "K.MD.B.3",
+    "1.MD.C.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "track-once",
+   "stage": 2,
+   "order": 8,
+   "title": "Process every item exactly once (move-a-card / cross-off routine)",
+   "new_element": "An exactly-once routine: each observation passes from unprocessed to processed exactly once (moving a card, or marking a list entry), leaving one record per observation",
+   "cases": "First with movable cards: each card moves from the unprocessed pile into a group exactly once. Then a fixed one-way list of 10-20 items into 3 categories, with an explicitly modeled routine (cross off the entry, or place one token per observation in its category). Repeated values adjacent vs spread out; item-by-item scanning (taught) vs category-by-category scanning (shown as risky); two identical-looking items both count",
+   "prior": [
+    {
+     "skill": "One-to-one counting with keeping track, up to 20",
+     "topic": "primary.numbers.number-sense-to-20",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Sort by one attribute",
+     "topic": "subgoal:sort-one-attribute",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.repeated-values-counted-once",
+    "mc.count.skips-or-double-counts-objects"
+   ],
+   "standards": [
+    "1.MD.C.4",
+    "1.8A",
+    "MA.1.DP.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "build-two-way",
+   "stage": 2,
+   "order": 9,
+   "title": "Sort a whole two-attribute list into a two-way table, each item into one cell",
+   "new_element": "Combining two-attribute placement with the exactly-once routine across a whole data set",
+   "cases": "Cards, then a class list (Name | Boy/Girl | Walk/Bus); 2x2 then 2x3; 10-20 items; categories exclusive and exhaustive within each attribute",
+   "prior": [
+    {
+     "skill": "Place one item into one cell",
+     "topic": "subgoal:place-item",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Exactly-once tracking routine",
+     "topic": "subgoal:track-once",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.one-item-two-cells"
+   ],
+   "standards": [
+    "1.MD.C.4",
+    "MA.3.DP.1.1",
+    "8.SP.A.4",
+    "HSS-ID.B.5",
+    "MA.912.DP.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "record-count",
+   "stage": 2,
+   "order": 10,
+   "title": "Replace each sorted group with its number",
+   "new_element": "Converting each tracked cell group into a written frequency",
+   "cases": "All cells nonempty at first; cell counts within 10, total within 20; objects before illustrated lists; tallies allowed as an optional recording tool, not required",
+   "prior": [
+    {
+     "skill": "Cell entry as frequency",
+     "topic": "subgoal:entry-as-frequency",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Build a two-way sort",
+     "topic": "subgoal:build-two-way",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read and write numerals 0-20",
+     "topic": "primary.numbers.number-sense-to-20",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.frequency-as-item-number",
+    "mc.data-displays.total-for-one-category"
+   ],
+   "standards": [
+    "K.MD.B.3",
+    "1.MD.C.4",
+    "1.8A",
+    "3.8A",
+    "MA.K.DP.1.1",
+    "MA.1.DP.1.1",
+    "MA.2.DP.1.1",
+    "MA.3.DP.1.1",
+    "MA.4.DP.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "record-zero",
+   "stage": 2,
+   "order": 11,
+   "title": "Write 0 for a category combination with no items",
+   "new_element": "A written 0 means 'checked, none'; a blank means 'not done yet'",
+   "cases": "Completed data sets with one empty cell, then an empty row; contrast a checked empty cell with a cell not yet filled in",
+   "prior": [
+    {
+     "skill": "Record a count",
+     "topic": "subgoal:record-count",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Zero as the count of an empty collection",
+     "topic": "primary.numbers.number-sense-to-10",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.count.empty-set-has-no-number",
+    "mc.data-displays.missing-data-as-zero"
+   ],
+   "standards": [
+    "1.MD.C.4",
+    "1.8A",
+    "MA.2.DP.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "marginal-total",
+   "stage": 3,
+   "order": 12,
+   "title": "Compute a row total and a column total",
+   "new_element": "A marginal total is the sum of the separate cells in one row or column and counts every item of that one category",
+   "cases": "Row total first, then column total; 2x2 (two addends) before 2x3 rows (three addends). Three-addend totals start with support (add two numbers, write the partial sum, add the third; make-ten allowed) before independent totals. Totals within 20, including zero and crossing ten; Total row at the bottom, Total column at the right. Then read a Total cell as 'all the items in this one row (or column) category' and contrast it with a body cell in numeric look-ups with Total-cell distractors. No calculator",
+   "prior": [
+    {
+     "skill": "Cell as conjunction",
+     "topic": "subgoal:cell-as-and",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Record counts and zeros",
+     "topic": "subgoal:record-zero",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Add two counts with sum within 10",
+     "topic": "primary.numbers.addition-to-10",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add within 20 without regrouping (e.g. 12 + 3)",
+     "topic": "primary.numbers.addition-to-20-without-regrouping",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add across ten, sums to 20 (e.g. 8 + 7)",
+     "topic": "primary.numbers.addition-across-ten",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.total-counted-in-sum",
+    "mc.data-displays.diagonal-sum-as-row-or-column-total",
+    "mc.data-displays.total-cell-as-joint-cell"
+   ],
+   "standards": [
+    "1.MD.C.4",
+    "1.OA.A.2",
+    "1.5G",
+    "8.SP.A.4",
+    "HSS-ID.B.5",
+    "MA.912.DP.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "grand-total-two-ways",
+   "stage": 3,
+   "order": 13,
+   "title": "Row totals and column totals both add to the same grand total",
+   "new_element": "The two sets of marginal totals agree on one grand total, which counts every item once",
+   "cases": "2x2 and 2x3 within 20; find the grand total from the row totals and again from the column totals; the corner cell (grand total) counts all items, unlike a margin (one category) or a body cell (two categories)",
+   "prior": [
+    {
+     "skill": "Marginal total",
+     "topic": "subgoal:marginal-total",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.wrong-cells-for-totals",
+    "mc.data-displays.total-counted-in-sum"
+   ],
+   "standards": [
+    "1.MD.C.4",
+    "8.SP.A.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "grand-total-equals-items",
+   "stage": 3,
+   "order": 14,
+   "title": "Check that the grand total equals the number of data items",
+   "new_element": "Conservation check: the sum of all cells must equal the number of items in the data",
+   "cases": "Correct tables; one item missing; one item recorded twice; all displayed totals, including wrong ones, within 20 (e.g. 19 items with a table adding to 18 or 20)",
+   "prior": [
+    {
+     "skill": "Grand total two ways",
+     "topic": "subgoal:grand-total-two-ways",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Exactly-once tracking routine",
+     "topic": "subgoal:track-once",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.counts-not-summing-to-total",
+    "mc.data-displays.accepts-chart-without-total-check"
+   ],
+   "standards": [
+    "1.MD.C.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "flag-mismatch",
+   "stage": 3,
+   "order": 15,
+   "title": "Use a mismatching total to flag the row or column to investigate",
+   "new_element": "One failed margin narrows the search to a row or column but does not by itself identify the cell",
+   "cases": "Given totals that are correct (checked against the source data); matching and mismatching rows; detecting a problem vs identifying its cell",
+   "prior": [
+    {
+     "skill": "Marginal total",
+     "topic": "subgoal:marginal-total",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Compare two numbers within 20 for equality",
+     "topic": "primary.numbers.number-sense-to-20",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.locates-error-from-one-total",
+    "mc.reasoning-language.check-by-repeating-same-steps"
+   ],
+   "standards": [
+    "1.MD.C.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "locate-cross",
+   "stage": 3,
+   "order": 16,
+   "title": "Locate the wrong entry where the mismatching row and column cross",
+   "new_element": "Under a single-error assumption, the failed row and the failed column cross at the wrong cell",
+   "cases": "Exactly one body entry wrong; all supplied totals correct; 2x2, then 2x3, within 20",
+   "prior": [
+    {
+     "skill": "Flag a mismatching row or column",
+     "topic": "subgoal:flag-mismatch",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Locate a cell",
+     "topic": "subgoal:locate-cell",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Marginal total",
+     "topic": "subgoal:marginal-total",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.locates-error-from-one-total"
+   ],
+   "standards": [
+    "1.MD.C.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "correct-entry",
+   "stage": 3,
+   "order": 17,
+   "title": "Correct the wrong entry by finding the missing part, then recheck",
+   "new_element": "The correct entry is the missing part: the amount the other entries in its row (or column) need to reach the trusted total",
+   "cases": "Required entry probe of missing-part readiness within 20 before any correction task (5 items such as 3 + ? = 7, 9 + ? = 14, 6 + ? = 13; pass = 4 of 5). Students who fail get targeted missing-part instruction with a part-whole model from Number bonds to 20, then a parallel re-probe; correction tasks start only after a pass. Then 2x2: the one other entry plus the missing part makes the trusted total. 2x3: first combine the other two entries, then find the part needed to reach the trusted total. Wrong entry too large or too small; recheck that both the row and the column now match. No calculator",
+   "prior": [
+    {
+     "skill": "Locate the wrong cell",
+     "topic": "subgoal:locate-cross",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Combine the other entries in a row or column",
+     "topic": "subgoal:marginal-total",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Find a missing part of a total within 20 (unknown addend), checked by entry probe",
+     "topic": "primary.numbers.number-bonds-to-20",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.locates-error-from-one-total",
+    "mc.data-displays.writes-mismatch-not-correction",
+    "mc.reasoning-language.changes-givens-to-fit-answer"
+   ],
+   "standards": [
+    "1.MD.C.4",
+    "1.OA.B.4",
+    "1.OA.D.8"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "total-as-error",
+   "stage": 3,
+   "order": 18,
+   "title": "Extension: recognize when a given total is the mistake",
+   "new_element": "If exactly one number in the table is wrong, and only one margin fails with no crossing margin failing, then that total itself is the wrong number",
+   "cases": "Stated assumption on every item: 'exactly one number in this table is wrong' (a body entry or a total). All body entries correct but one row total (or one column total) wrong, so only that one margin fails; compare with the single-body-entry pattern, where a row AND a column fail. Contrast case without the assumption: one failed margin could also come from several errors, so the student checks the total against the source data. Kept out of the stage 3 mastery check",
+   "prior": [
+    {
+     "skill": "Locate the wrong cell by crossing",
+     "topic": "subgoal:locate-cross",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.assumes-exactly-one-table-error",
+    "mc.data-displays.printed-total-has-fixed-truth-status"
+   ],
+   "standards": [
+    "1.MD.C.4"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "limits-of-check",
+   "stage": 3,
+   "order": 19,
+   "title": "Explain why matching totals do not prove every entry is right",
+   "new_element": "Compensating errors can keep the marginal totals the same, so totals catch some errors but not all",
+   "cases": "Two unequal entries swapped within one row (the row total stays the same, the column totals catch it); compensating errors that keep every margin, e.g. source rows [2,1] and [1,2] recorded as [1,2] and [2,1] (only the source data reveal them)",
+   "prior": [
+    {
+     "skill": "Locate the wrong cell by crossing",
+     "topic": "subgoal:locate-cross",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Grand total equals number of items",
+     "topic": "subgoal:grand-total-equals-items",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.matching-totals-prove-correct"
+   ],
+   "standards": [
+    "1.MD.C.4"
+   ],
+   "scope": "core"
+  }
+ ]
+}

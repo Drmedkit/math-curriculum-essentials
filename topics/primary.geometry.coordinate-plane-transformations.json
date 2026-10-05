@@ -1,0 +1,907 @@
+{
+ "id": "primary.geometry.coordinate-plane-transformations",
+ "title": "Transformations in the coordinate plane: reflect and translate",
+ "strand": "Geometry",
+ "grade": "8",
+ "grade_note": "8",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Using a slide or fold model on a four-quadrant grid, explain how a translation changes the x-coordinate by the horizontal move and the y-coordinate by the vertical move, and why a reflection across the x-axis or the y-axis replaces exactly one coordinate with its opposite while points on the mirror axis stay fixed. Label each image with a prime (A -> A') and use the words preimage and image. Mastery: at least 4 of 5 explained cases per sub-goal (provisional, to calibrate in pilot)."
+  },
+  {
+   "stage": 2,
+   "text": "Read and write coordinate rules such as (x, y) -> (x + a, y - b), (x, y) -> (x, -y) and (x, y) -> (-x, y). Given a translation (in words or as a rule) or a reflection across the x-axis or y-axis, compute and plot the images of points and labeled polygons with integer coordinates in all four quadrants by applying one rule to every vertex, without counting grid squares. Given a figure and its image with labeled corresponding vertices, name the translation or axis reflection and write its rule, checking every pair. Mastery: at least 9 of 10 point images and 4 of 5 polygon tasks correct, retained after 7-14 days (provisional, to calibrate in pilot)."
+  },
+  {
+   "stage": 3,
+   "text": "For translations and axis reflections, check by coordinates, tracing or (optionally) measurement that lines stay lines and that segment lengths, angle measures and parallelism are preserved, and explain why a few checks are evidence, not a proof for all cases. Show that a reflection reverses orientation and a translation does not. Use the coordinate rule to accept or correct a proposed image, carry out a named transformation in a grid-based context, and apply the rules to points with halves and terminating-decimal coordinates. (Classifying non-rigid rules and reflecting across x = k / y = k are optional extensions outside this goal.)"
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "8.G.A.3",
+   "8.G.A.1.a",
+   "8.G.A.1.b",
+   "8.G.A.1.c",
+   "6.NS.C.6.b",
+   "6.NS.C.6.c",
+   "6.NS.C.8",
+   "HSG-CO.A.2 (extension only)",
+   "HSG-CO.A.5 (extension only)"
+  ],
+  "teks": [
+   "8.10A",
+   "8.10C",
+   "8.10B (extension sub-goal only; see open issues)"
+  ],
+  "best": [
+   "MA.8.GR.2.1",
+   "MA.8.GR.2.3",
+   "MA.6.GR.1.1",
+   "MA.6.GR.1.2",
+   "MA.912.GR.2.1 (extension only)",
+   "MA.912.GR.2.2 (extension only)"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "translation-uniform-slide",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "transform-polygon",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.geometry.reflect-2d-shapes",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "reflect-point-across-axis",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-09-algebraic-expressions",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "coordinate-rule-notation",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.negative-numbers-introduction",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "translate-point-by-rule",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.geometry.draw-shapes-with-coordinates",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "transform-polygon",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-17-operations-with-rational-numbers",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "rational-coordinates",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "translation-uniform-slide",
+   "stage": 1,
+   "order": 1,
+   "title": "Model a translation as the same directed slide applied to every point",
+   "new_element": "Translation means every point moves by the same horizontal and vertical displacement, without turning",
+   "cases": "Slide a transparent asymmetric triangle on a four-quadrant grid. Start with horizontal-only and vertical-only slides, then both together. Include non-examples: one vertex moves a different amount; the figure turns. Integer coordinates within -10..10. No calculator.",
+   "prior": [
+    {
+     "skill": "Read and plot points in all four quadrants and on the axes, with x horizontal and first (includes first-quadrant plotting)",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.diagonal-square-as-unit-length",
+    "mc.transformations.translation-vertices-move-differently"
+   ],
+   "standards": [
+    "8.G.A.3",
+    "8.G.A.1",
+    "8.10C",
+    "MA.8.GR.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "translation-coordinate-effect",
+   "stage": 1,
+   "order": 2,
+   "title": "Explain that a horizontal move changes only x and a vertical move changes only y, by the signed amount",
+   "new_element": "Each component of a translation changes only its own coordinate, by the signed size of the move",
+   "cases": "Left, right, up and down moves of 1-5 units. Include images that cross an axis, points starting on an axis, and combined moves (e.g. 5 left and 3 up) read off as image coordinates. Integers within -10..10; grid counting allowed. No calculator.",
+   "prior": [
+    {
+     "skill": "Translation as a uniform slide",
+     "topic": "subgoal:translation-uniform-slide",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read and plot four-quadrant points",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.integers.left-move-forces-negative-coordinate",
+    "mc.transformations.translation-shift-to-wrong-coordinate"
+   ],
+   "standards": [
+    "8.G.A.3",
+    "8.10C",
+    "MA.8.GR.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "reflect-point-across-axis",
+   "stage": 1,
+   "order": 3,
+   "title": "Reflect a point across the x-axis or y-axis on the grid by equal perpendicular distance",
+   "new_element": "Reflection of a point in a coordinate axis: perpendicular to the axis, same distance on the other side",
+   "cases": "Points in each quadrant; a point on the mirror axis (stays fixed); a point on the other axis; the origin. Fold or transparency model first. Integers within -10..10. 'Reflect across' and 'reflect over' are used as synonyms. No calculator.",
+   "prior": [
+    {
+     "skill": "Reflect a point across a horizontal or vertical line by equal perpendicular distance (points on the line stay fixed)",
+     "topic": "primary.geometry.reflect-2d-shapes",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read and plot four-quadrant points",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize perpendicular lines",
+     "topic": "primary.geometry.lines-planes-parallel-perpendicular-intersecting",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Line symmetry as folding matching parts onto each other",
+     "topic": "primary.geometry.recognize-symmetry-lines",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.reflect-negates-named-coordinate",
+    "mc.transformations.axis-reflection-moves-point-diagonally",
+    "mc.transformations.reflection-jumps-whole-figure"
+   ],
+   "standards": [
+    "6.NS.C.6.b",
+    "8.G.A.3",
+    "8.10C",
+    "MA.6.GR.1.1",
+    "MA.8.GR.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "x-axis-reflection-rule",
+   "stage": 1,
+   "order": 4,
+   "title": "Explain why reflection across the x-axis keeps x and replaces y with its opposite",
+   "new_element": "Coordinate effect of reflection across the x-axis: (x, y) maps to (x, -y)",
+   "cases": "All quadrants; negative y (image y is positive); y = 0 (fixed point); the origin. Integers within -10..10. Stated in words and as coordinate pairs; the arrow-rule notation itself is introduced in stage 2. No calculator.",
+   "prior": [
+    {
+     "skill": "Geometric reflection of a point across an axis",
+     "topic": "subgoal:reflect-point-across-axis",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Opposites as equal distances on opposite sides of 0, including -(-a) = a and 0 as its own opposite (inherited ancestor through t5-08)",
+     "topic": "secondary-t5-07-negative-numbers-and-the-number-line",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.reflect-negates-named-coordinate",
+    "mc.transformations.reflect-negates-both-coordinates"
+   ],
+   "standards": [
+    "6.NS.C.6.b",
+    "8.G.A.3",
+    "8.10C",
+    "MA.6.GR.1.1",
+    "MA.8.GR.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "y-axis-reflection-rule",
+   "stage": 1,
+   "order": 5,
+   "title": "Explain why reflection across the y-axis keeps y and replaces x with its opposite",
+   "new_element": "Coordinate effect of reflection across the y-axis: (x, y) maps to (-x, y), where the opposite of a negative coordinate is positive",
+   "cases": "All quadrants, especially negative x (the image x is positive); x = 0 (fixed point); the origin. Mixed with x-axis items so students must choose. No calculator.",
+   "prior": [
+    {
+     "skill": "Geometric reflection of a point across an axis",
+     "topic": "subgoal:reflect-point-across-axis",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "x-axis reflection rule",
+     "topic": "subgoal:x-axis-reflection-rule",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Opposites, -(-a) = a (inherited ancestor through t5-08)",
+     "topic": "secondary-t5-07-negative-numbers-and-the-number-line",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.integers.minus-sign-means-negative"
+   ],
+   "standards": [
+    "6.NS.C.6.b",
+    "8.G.A.3",
+    "8.10C",
+    "MA.6.GR.1.1",
+    "MA.8.GR.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "prime-labels",
+   "stage": 1,
+   "order": 6,
+   "title": "Name the image of each point with a prime label (A -> A') and use the words preimage and image",
+   "new_element": "Prime labels as a correspondence between each original point and its own image",
+   "cases": "Single points and triangle vertices under the translations and axis reflections already modeled; matching A with A', B with B'; a fixed point on the mirror axis where A' = A. No calculator.",
+   "prior": [
+    {
+     "skill": "Coordinate effect of translations",
+     "topic": "subgoal:translation-coordinate-effect",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Axis-reflection coordinate effects",
+     "topic": "subgoal:y-axis-reflection-rule",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.prime-labels-not-tied-to-correspondence",
+    "mc.transformations.primed-point-unrelated-to-original"
+   ],
+   "standards": [
+    "8.G.A.3",
+    "8.10C",
+    "MA.8.GR.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "coordinate-rule-notation",
+   "stage": 2,
+   "order": 7,
+   "title": "Read and write arrow rules for the modeled transformations and evaluate them at a given point",
+   "new_element": "Arrow rule notation as a map from any point's coordinates to its image's coordinates",
+   "cases": "(x, y) -> (x + a, y + b) with left/down moves written as subtraction (x - 4) and a zero component; (x, y) -> (x, -y); (x, y) -> (-x, y). Equivalent input-output tables. Grid check allowed. Only transformations already modeled. The form x + (-4) is not used here. No calculator.",
+   "prior": [
+    {
+     "skill": "Prime labels for preimage-image correspondence",
+     "topic": "subgoal:prime-labels",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Coordinate effect of translations",
+     "topic": "subgoal:translation-coordinate-effect",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Axis-reflection coordinate effects",
+     "topic": "subgoal:y-axis-reflection-rule",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate a one-operation expression such as x + 3, x - 4 or -y for a given value (narrow evaluation sub-skill only)",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.left-right-confused-on-grid",
+    "mc.integers.minus-sign-means-negative",
+    "mc.transformations.translation-shift-to-both-coordinates",
+    "mc.transformations.arrow-read-as-equals"
+   ],
+   "standards": [
+    "8.G.A.3",
+    "8.10C",
+    "MA.8.GR.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "translate-point-by-rule",
+   "stage": 2,
+   "order": 8,
+   "title": "Compute the image of a point under a translation with both components, by calculation rather than counting",
+   "new_element": "Computing translation images arithmetically for both coordinates at once, without counting grid squares",
+   "cases": "Entry probe (point-of-use check of the negative-numbers-introduction skill) before practice: moving a whole number of units either way from a negative start, e.g. -3 - 2, -2 + 5, -7 + 4; targeted practice if missed. Then: coordinates within -10..10; moves of 0-5 units in each direction, written in words or as a rule with + or - a whole number; both components nonzero, then one zero. Images that cross zero and starts at negative coordinates. Left/down moves always written as subtraction. No calculator.",
+   "prior": [
+    {
+     "skill": "Coordinate effect of translations",
+     "topic": "subgoal:translation-coordinate-effect",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Rule notation",
+     "topic": "subgoal:coordinate-rule-notation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Add or subtract a whole number to or from a small signed integer, including results that cross zero and moves from a negative start",
+     "topic": "primary.numbers.negative-numbers-introduction",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.integers.add-magnitudes-mixed-signs",
+    "mc.transformations.translation-shift-to-both-coordinates",
+    "mc.transformations.translation-shift-to-wrong-coordinate"
+   ],
+   "standards": [
+    "8.G.A.3",
+    "8.10C",
+    "MA.8.GR.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "mixed-point-transformations",
+   "stage": 2,
+   "order": 9,
+   "title": "Choose and apply the named translation or axis reflection to a single point, in mixed sets",
+   "new_element": "Selecting the correct rule from the named transformation when transformations are mixed",
+   "cases": "Mixed items: translations, x-axis and y-axis reflections, and points in all quadrants, on axes and at the origin. No reflection through the origin. Integers within -10..10. No calculator.",
+   "prior": [
+    {
+     "skill": "x-axis rule",
+     "topic": "subgoal:x-axis-reflection-rule",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "y-axis rule",
+     "topic": "subgoal:y-axis-reflection-rule",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Translation by rule",
+     "topic": "subgoal:translate-point-by-rule",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Find the opposite of a signed integer (inherited ancestor through t5-08)",
+     "topic": "secondary-t5-07-negative-numbers-and-the-number-line",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.reflection-sign-rule-without-axis-check",
+    "mc.transformations.reflect-negates-both-coordinates"
+   ],
+   "standards": [
+    "8.G.A.3",
+    "6.NS.C.6.b",
+    "8.10C",
+    "MA.8.GR.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "transform-polygon",
+   "stage": 2,
+   "order": 10,
+   "title": "Transform a polygon by applying one rule to every vertex, labeling with primes and reconnecting in the same order",
+   "new_element": "Coordinating one point rule across all vertices of a figure while preserving vertex correspondence",
+   "cases": "Triangles and quadrilaterals; asymmetric figures; figures fully on one side, crossing an axis, or with a vertex on the mirror axis. Translations and both axis reflections. Integers within -10..10. No calculator.",
+   "prior": [
+    {
+     "skill": "Mixed point transformations",
+     "topic": "subgoal:mixed-point-transformations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Plot four-quadrant points efficiently, without counting from the origin (efficiency, not a timed cutoff)",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Draw a polygon from labeled vertex coordinates, connecting in the given order",
+     "topic": "primary.geometry.draw-shapes-with-coordinates",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.transforms-one-anchor-sketches-rest",
+    "mc.coordinate-geometry.vertex-order-ignored",
+    "mc.transformations.reflection-as-slide"
+   ],
+   "standards": [
+    "8.G.A.3",
+    "8.10C",
+    "MA.8.GR.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "identify-transformation-from-pairs",
+   "stage": 2,
+   "order": 11,
+   "title": "Given a figure and its image, name the translation or axis reflection and describe it as a rule",
+   "new_element": "Inverse task: inferring the transformation from preimage-image pairs",
+   "cases": "Unique-answer items use nondegenerate triangles or quadrilaterals with labeled corresponding vertices (A -> A'), and students check every supplied pair. Translations: the signed displacement from each preimage coordinate to its image coordinate, found as a directed distance on the grid or number line (6.NS.C.8), not by formal subtraction of negatives. Axis reflections: the axis midway between matching points. Separate items with unlabeled symmetric figures (e.g. a rectangle whose image fits both an axis reflection and a translation) ask for all valid transformations or an explanation that the information is insufficient. Distractor pairs where one vertex does not fit the rule. Integer coordinates. No calculator.",
+   "prior": [
+    {
+     "skill": "Translation by rule",
+     "topic": "subgoal:translate-point-by-rule",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Mixed point transformations",
+     "topic": "subgoal:mixed-point-transformations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Horizontal or vertical distance between two coordinates, including across zero (6.NS.C.8), read with a direction",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.integers.translation-direction-reversed",
+    "mc.transformations.opposite-sides-suffice-for-reflection",
+    "mc.transformations.one-point-checked-for-whole-figure"
+   ],
+   "standards": [
+    "8.G.A.3",
+    "6.NS.C.8",
+    "8.10C",
+    "MA.8.GR.2.1",
+    "MA.6.GR.1.1",
+    "MA.6.GR.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "verify-straightness",
+   "stage": 3,
+   "order": 12,
+   "title": "Verify experimentally that lines map to lines: collinear points stay collinear",
+   "new_element": "Straightness (collinearity) is preserved by translations and axis reflections",
+   "cases": "A line with three collinear marked points, horizontal, vertical and oblique, under translations and both axis reflections. Check with a straightedge or tracing paper; for horizontal and vertical lines also by a shared coordinate. No slope calculations. The difference between a few checks (evidence) and a proof for all cases is taught in this sub-goal. No calculator.",
+   "prior": [
+    {
+     "skill": "Polygon transformation",
+     "topic": "subgoal:transform-polygon",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize lines and line segments",
+     "topic": "primary.geometry.lines-planes-parallel-perpendicular-intersecting",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.omits-requested-interior-point-check",
+    "mc.transformations.segment-image-may-bend"
+   ],
+   "standards": [
+    "8.G.A.1.a",
+    "8.10A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "verify-segment-length",
+   "stage": 3,
+   "order": 13,
+   "title": "Verify experimentally that corresponding segments have the same length",
+   "new_element": "Segment length is preserved by translations and axis reflections",
+   "cases": "Translations and both axis reflections. Horizontal and vertical sides checked by coordinate differences, including across zero. Oblique sides checked by tracing or ruler, without the distance formula. Every side of the figure is checked. No calculator.",
+   "prior": [
+    {
+     "skill": "Lines map to lines",
+     "topic": "subgoal:verify-straightness",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Polygon transformation",
+     "topic": "subgoal:transform-polygon",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Axis-aligned lengths from coordinates, using absolute value across zero (6.NS.C.8)",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.one-matching-side-proves-congruence",
+    "mc.transformations.turned-or-flipped-copy-not-congruent",
+    "mc.transformations.preserves-only-axis-aligned-lengths"
+   ],
+   "standards": [
+    "8.G.A.1.a",
+    "6.NS.C.8",
+    "8.10A",
+    "MA.6.GR.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "verify-angle-measure",
+   "stage": 3,
+   "order": 14,
+   "title": "Verify experimentally that corresponding angle measures are preserved",
+   "new_element": "Angle measure is unchanged by translations and axis reflections",
+   "cases": "Acute, right and obtuse angles, including oblique arms. Translations and both axis reflections. Default method: trace the preimage angle and superpose it on the corresponding image angle (flipping the tracing for a reflection); this is a complete verification for 8.G.A.1.b. Protractor measurement is an optional alternative method; the 2-degree tolerance applies only when a student chooses to measure. No measuring-angles prerequisite. No calculator.",
+   "prior": [
+    {
+     "skill": "Length check",
+     "topic": "subgoal:verify-segment-length",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Polygon transformation with prime labels for correspondence",
+     "topic": "subgoal:transform-polygon",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Classify acute, right, obtuse angles",
+     "topic": "primary.geometry.angle-types",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.angles.angle-size-from-arm-length",
+    "mc.transformations.measures-change-when-figure-faces-another-way"
+   ],
+   "standards": [
+    "8.G.A.1.b",
+    "8.10A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "verify-parallelism",
+   "stage": 3,
+   "order": 15,
+   "title": "Verify that parallel sides and lines stay parallel",
+   "new_element": "Parallelism is preserved between corresponding image lines",
+   "cases": "Parallelograms and trapezoids; horizontal, vertical and oblique parallel pairs. Translations and both axis reflections. Tracing or the grid; no slope calculations. No calculator.",
+   "prior": [
+    {
+     "skill": "Lines map to lines",
+     "topic": "subgoal:verify-straightness",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Recognize parallel lines in varied orientations",
+     "topic": "primary.geometry.lines-planes-parallel-perpendicular-intersecting",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.side-lengths-alone-verify-motion",
+    "mc.transformations.direction-change-destroys-parallelism"
+   ],
+   "standards": [
+    "8.G.A.1.c",
+    "8.10A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "orientation-reversal",
+   "stage": 3,
+   "order": 16,
+   "title": "Show that a reflection reverses vertex order (orientation) while a translation keeps it",
+   "new_element": "Orientation (clockwise or counterclockwise order of corresponding vertices) as a property that reflection reverses and translation keeps",
+   "cases": "Asymmetric triangles labeled clockwise or counterclockwise, L or flag shapes. Avoid symmetric figures that hide the difference. No calculator.",
+   "prior": [
+    {
+     "skill": "Polygon transformation",
+     "topic": "subgoal:transform-polygon",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Length check",
+     "topic": "subgoal:verify-segment-length",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Angle check",
+     "topic": "subgoal:verify-angle-measure",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.orientation-reversal-changes-measures"
+   ],
+   "standards": [
+    "8.10A",
+    "8.G.A.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "check-proposed-image",
+   "stage": 3,
+   "order": 17,
+   "title": "Accept or correct a proposed image using the specified rule, not just matching size and shape",
+   "new_element": "Distinguishing whether the specified transformation was carried out from whether properties were preserved",
+   "cases": "A correct image; one vertex wrong; a wrong translation vector; reflection across the wrong axis; a congruent image in the wrong place. Integer-coordinate triangles. No calculator.",
+   "prior": [
+    {
+     "skill": "Polygon transformation",
+     "topic": "subgoal:transform-polygon",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Length check",
+     "topic": "subgoal:verify-segment-length",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Angle check",
+     "topic": "subgoal:verify-angle-measure",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Orientation",
+     "topic": "subgoal:orientation-reversal",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.reflection-equals-any-congruent-copy"
+   ],
+   "standards": [
+    "8.G.A.3",
+    "8.G.A.1",
+    "8.10C",
+    "MA.8.GR.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "apply-in-context",
+   "stage": 3,
+   "order": 18,
+   "title": "Interpret a contextual instruction as a translation or axis reflection, carry it out, and justify the result",
+   "new_element": "Translating a contextual instruction into a coordinate transformation",
+   "cases": "Move a game sprite or a design on a grid screen; mirror a logo across a stated axis. 3-4 vertices, integer coordinates within -10..10, one transformation only. Directions in left/right/up/down language. No calculator.",
+   "prior": [
+    {
+     "skill": "Polygon transformation",
+     "topic": "subgoal:transform-polygon",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Checking a proposed image",
+     "topic": "subgoal:check-proposed-image",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.translation-vertices-move-differently",
+    "mc.transformations.context-permits-approximate-image"
+   ],
+   "standards": [
+    "8.G.A.3",
+    "8.10C",
+    "MA.8.GR.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "rational-coordinates",
+   "stage": 3,
+   "order": 19,
+   "title": "Apply the same rules to points with halves and terminating-decimal coordinates",
+   "new_element": "Applying the transformation rules to points between integer grid points",
+   "cases": "Halves and terminating decimals within -10..10 on half-unit grids. Start with rational points and integer shifts, then familiar rational shifts (halves, tenths). Any equivalent form is accepted (1.5, 3/2 or 1 1/2); no simplest-form requirement. No calculator.",
+   "prior": [
+    {
+     "skill": "Mixed point transformations",
+     "topic": "subgoal:mixed-point-transformations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Plot points with rational coordinates (6.NS.C.6.c)",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add, subtract and negate familiar signed fractions and decimals (narrow sub-skill only)",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.axis-reflection-changes-fraction-magnitude",
+    "mc.transformations.transforms-only-grid-points"
+   ],
+   "standards": [
+    "8.G.A.3",
+    "6.NS.C.6.c",
+    "MA.6.GR.1.1",
+    "MA.8.GR.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "reflect-non-axis-line",
+   "stage": 3,
+   "order": 20,
+   "title": "Optional extension (not required for topic completion): reflect across a horizontal or vertical line that is not an axis (x = k or y = k)",
+   "new_element": "A mirror line that does not pass through the origin, so the sign shortcut no longer works",
+   "cases": "k positive or negative; a point on the line; a figure crossing the line. Taught only after the core sequence. Beyond Grade 8 coordinate scope (Progressions p. 222 limits it to the axes), toward HSG-CO.A.5. Assessed separately; not in any stage goal; never required by core content. No calculator.",
+   "prior": [
+    {
+     "skill": "Geometric reflection by equal perpendicular distance",
+     "topic": "subgoal:reflect-point-across-axis",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Polygon transformation",
+     "topic": "subgoal:transform-polygon",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Horizontal/vertical distance between points sharing a coordinate (6.NS.C.8)",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.axis-rule-for-other-lines-or-centers"
+   ],
+   "standards": [
+    "HSG-CO.A.5",
+    "MA.912.GR.2.1"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "non-rigid-non-examples",
+   "stage": 3,
+   "order": 21,
+   "title": "Optional extension (not required for topic completion): decide whether a coordinate rule is a translation, an axis reflection, or neither by testing preserved properties",
+   "new_element": "Non-examples: coordinate rules that do not preserve distance or angle",
+   "cases": "Rigid rules (x + a, y + b), (x, -y), (-x, y) against non-rigid rules (2x, y) and (x, y + x), tested on a unit square or a right triangle. Taught only after the core sequence; assessed separately; not in any stage goal; never required by core content. No calculator.",
+   "prior": [
+    {
+     "skill": "Rule notation",
+     "topic": "subgoal:coordinate-rule-notation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Length check",
+     "topic": "subgoal:verify-segment-length",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Angle check",
+     "topic": "subgoal:verify-angle-measure",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Mixed point transformations",
+     "topic": "subgoal:mixed-point-transformations",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.calls-any-move-a-translation",
+    "mc.transformations.transformation-moves-picture-not-points"
+   ],
+   "standards": [
+    "HSG-CO.A.2",
+    "8.10B",
+    "MA.912.GR.2.2"
+   ],
+   "scope": "extension"
+  }
+ ]
+}

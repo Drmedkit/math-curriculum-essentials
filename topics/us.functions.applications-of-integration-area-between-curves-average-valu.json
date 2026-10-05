@@ -1,0 +1,1132 @@
+{
+ "id": "us.functions.applications-of-integration-area-between-curves-average-valu",
+ "title": "Applications of integration: area between curves, average value and volume",
+ "strand": "Functions & Trigonometry",
+ "grade": "HS",
+ "grade_note": "AP Calculus AB/BC (grades 11-12; AP CED Unit 8, topics 8.1 and 8.4-8.12) or college Calculus I. Beyond CCSSM, so not on-grade content.",
+ "scope": "extension",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Understand: explain that a definite integral adds up thin slices. Area between two curves is the integral of the slice height (top minus bottom), average value is the height of the rectangle with the same area, (1/(b - a)) times the integral of f from a to b, and volume is the integral of the cross-sectional area A(x). Identify the disc or washer slice of a solid of revolution."
+  },
+  {
+   "stage": 2,
+   "text": "Perform: find areas between curves with vertical slices (top minus bottom) and horizontal slices (right minus left), splitting where the curves cross and choosing the slicing direction. Compute average values from formulas, graphs and tables, and find a c where f(c) equals the average. Find volumes of solids with known square, rectangle, semicircle and triangle cross-sections, and of solids of revolution by discs and washers about the axes and about other horizontal and vertical lines. Each item is marked calculator or no calculator."
+  },
+  {
+   "stage": 3,
+   "text": "Justify and apply: justify every set-up from a labeled representative slice and repair faulty set-ups. Interpret average value in context with units and distinguish it from average rate of change. State the units of area, volume and average-value integrals, and check results against bounding shapes and known cone and sphere formulas. Solve inverse problems (find a bound or parameter) and model real objects with the right integral."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSA-REI.D.11",
+   "HSG-GMD.A.1",
+   "HSG-GMD.A.2",
+   "HSG-GMD.A.3",
+   "HSG-GMD.A.4",
+   "HSF-IF.B.6",
+   "HSN-Q.A.1"
+  ],
+  "teks": [],
+  "best": [
+   "MA.912.C.5.5",
+   "MA.912.C.5.6",
+   "MA.912.C.5.7"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "v2.extension.integral-calculus",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "area-integral-from-slices",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "v2.extension.integral-calculus",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "area-between-one-order",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "v2.extension.integral-calculus",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "area-split-at-crossings",
+   "kind": "required",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "v2.extension.integral-calculus",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "units-of-slice-integrals",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t7-14-systems-of-equations-nonlinear",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "intersection-bounds",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-30-surface-area-and-volume-of-prisms-cylinders-pyramids-cones-spheres",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "volume-from-slab-slices",
+   "kind": "required",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-30-surface-area-and-volume-of-prisms-cylinders-pyramids-cones-spheres",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "verify-known-solid",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-21-area-and-circumference-of-circles",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "cross-section-area-function",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-38-pythagorean-theorem",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "cross-section-area-function",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-12-area-of-polygons",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "cross-section-area-function",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t7-10-function-operations-and-composition",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "area-horizontal-slices",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-16-introduction-to-derivatives-pre-calculus",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "average-value-vs-rate",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-02-reasoning-with-units-and-quantities",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "units-of-slice-integrals",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t7-21-function-notation-and-analysis-advanced",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "slice-height-top-minus-bottom",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t7-02-polynomial-operations-and-identities",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "known-cross-section-volume",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-12-solving-quadratic-equations",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "average-value-attained",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "slice-height-top-minus-bottom",
+   "stage": 1,
+   "order": 1,
+   "title": "Give the height of a vertical slice between two curves as top minus bottom, f(x) - g(x)",
+   "new_element": "Slice height between two graphs = upper function value minus lower function value at the same x",
+   "cases": "Both curves above the x-axis; one or both curves below the axis (the height is still top minus bottom); a line and a parabola; read from a graph and from formulas at a given x. No calculator.",
+   "prior": [
+    {
+     "skill": "evaluate f(x) and g(x) at a given input from a formula or a graph",
+     "topic": "secondary-t7-21-function-notation-and-analysis-advanced",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "decide on which intervals one graph lies above another (sign of f - g)",
+     "topic": "secondary-t7-21-function-notation-and-analysis-advanced",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.below-axis-slice-height-assigned-negative-sign",
+    "mc.calculus.below-axis-slice-height-not-coordinate-difference"
+   ],
+   "standards": [
+    "MA.912.C.5.5"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "area-integral-from-slices",
+   "stage": 1,
+   "order": 2,
+   "title": "Build the area between two curves as the limit of sums of slice rectangles, the integral of (f(x) - g(x)) dx from a to b",
+   "new_element": "Area between curves = integral of slice height x dx, the limit of the sum of (f(x_i) - g(x_i)) delta-x",
+   "cases": "Shaded region with a marked representative rectangle; an estimate with n = 4 strips, then the exact integral written; region with given lines x = a and x = b; the special case g(x) = 0 reproduces area under a curve from 319. No calculator (set-up only).",
+   "prior": [
+    {
+     "skill": "slice height top minus bottom",
+     "topic": "subgoal:slice-height-top-minus-bottom",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Riemann sums as sums of rate x width rectangles",
+     "topic": "v2.extension.integral-calculus",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "definite-integral notation with f(x) dx read as height x thin width",
+     "topic": "v2.extension.integral-calculus",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.planar-area-disconnected-from-slice-sums"
+   ],
+   "standards": [
+    "MA.912.C.5.5"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "average-value-meaning",
+   "stage": 1,
+   "order": 3,
+   "title": "Explain the average value of f on [a, b] as the height of the rectangle with the same area: f_avg = (1/(b - a)) times the integral of f from a to b",
+   "new_element": "Average value as the constant height that gives the same accumulated area over [a, b], and as the limit of the mean of n equally spaced samples",
+   "cases": "Piecewise-constant f first (a width-weighted average of the pieces), then a linear f (height at the midpoint), then a curve shown with its equal-area rectangle. Graphical, no calculator.",
+   "prior": [
+    {
+     "skill": "definite integral as the limit of Riemann sums",
+     "topic": "v2.extension.integral-calculus",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "evaluate a definite integral from a graph as signed area",
+     "topic": "v2.extension.integral-calculus",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.average-of-endpoint-values",
+    "mc.calculus.unweighted-average-of-samples"
+   ],
+   "standards": [
+    "MA.912.C.5.6"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "volume-from-slab-slices",
+   "stage": 1,
+   "order": 4,
+   "title": "Explain the volume of a solid as the integral of its cross-sectional area: V = integral of A(x) dx from a to b",
+   "new_element": "A thin slab perpendicular to an axis has volume about A(x) delta-x; summing the slabs and taking the limit gives V = integral of A(x) dx",
+   "cases": "Prism or cylinder (constant A, so V = A x length matches V = Bh); a pyramid with square sections given by A(x); Cavalieri: two solids with equal A(x) at every x have equal volume. No calculator.",
+   "prior": [
+    {
+     "skill": "volume of a prism or cylinder as base area x height, V = Bh",
+     "topic": "secondary-t6-30-surface-area-and-volume-of-prisms-cylinders-pyramids-cones-spheres",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "area as a limit of slice sums",
+     "topic": "subgoal:area-integral-from-slices",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "evaluate a definite integral of a power function",
+     "topic": "v2.extension.integral-calculus",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.setup-memorized-not-built-from-slice",
+    "mc.calculus.side-length-instead-of-area"
+   ],
+   "standards": [
+    "MA.912.C.5.7",
+    "HSG-GMD.A.1",
+    "HSG-GMD.A.2"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "solid-of-revolution-slices",
+   "stage": 1,
+   "order": 5,
+   "title": "Identify the solid generated by rotating a region about a line and the shape of its slices perpendicular to that line (disc or washer)",
+   "new_element": "A slice perpendicular to the axis of rotation sweeps out a disc (the region touches the axis) or a washer (a gap between the region and the axis)",
+   "cases": "Rectangle -> cylinder, right triangle -> cone, semicircle -> sphere, about the x-axis and the y-axis; region touching vs not touching the axis; axis y = k or x = h outside the region. Sketch the solid and one slice; name the outer and inner radius at a given x. No calculator.",
+   "prior": [
+    {
+     "skill": "slab volume = cross-sectional area x thickness",
+     "topic": "subgoal:volume-from-slab-slices",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "recognize cylinders, cones and spheres and their dimensions",
+     "topic": "secondary-t6-30-surface-area-and-volume-of-prisms-cylinders-pyramids-cones-spheres",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "slice height between two curves",
+     "topic": "subgoal:slice-height-top-minus-bottom",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.slices-parallel-to-axis",
+    "mc.calculus.washer-hole-omitted"
+   ],
+   "standards": [
+    "MA.912.C.5.7",
+    "HSG-GMD.A.4"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "intersection-bounds",
+   "stage": 2,
+   "order": 6,
+   "title": "Find the limits of integration for a bounded region as the x-coordinates (or y-coordinates) of the curves' intersection points",
+   "new_element": "Integration bounds come from solving f(x) = g(x), unless boundary lines x = a and x = b are given",
+   "cases": "Line-parabola and two parabolas solved algebraically (no calculator); cubic and line with three intersections; transcendental pairs such as e^x and x + 2 solved with a graphing calculator, stored at full precision and not rounded before integrating (calculator).",
+   "prior": [
+    {
+     "skill": "solve y = f(x), y = g(x) by setting f(x) = g(x) and recovering all solutions",
+     "topic": "secondary-t7-14-systems-of-equations-nonlinear",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "solve a nonlinear system graphically with technology to a stated precision",
+     "topic": "secondary-t7-14-systems-of-equations-nonlinear",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "area as an integral of slices over [a, b]",
+     "topic": "subgoal:area-integral-from-slices",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.bounds-in-wrong-variable",
+    "mc.decimals.intermediate-precision-always-invalid"
+   ],
+   "standards": [
+    "MA.912.C.5.5",
+    "HSA-REI.D.11"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "area-between-one-order",
+   "stage": 2,
+   "order": 7,
+   "title": "Compute the area of a region where one curve stays on top: the integral of (top - bottom) dx",
+   "new_element": "Complete evaluation of an area-between-curves integral (set-up plus F(b) - F(a))",
+   "cases": "Given lines x = a and x = b; enclosed regions from intersections; polynomial, power, 1/x, e^x and sin/cos pairs within 319's rule families (no calculator); integrands outside those families with a numerical integration feature (calculator). Exact answers or decimals to three places.",
+   "prior": [
+    {
+     "skill": "bounds from intersections",
+     "topic": "subgoal:intersection-bounds",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "evaluate definite integrals with F(b) - F(a)",
+     "topic": "v2.extension.integral-calculus",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "choose the antiderivative rule for each term",
+     "topic": "v2.extension.integral-calculus",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.negative-area-sign-dropped",
+    "mc.calculus.curves-on-different-intervals"
+   ],
+   "standards": [
+    "MA.912.C.5.5"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "area-split-at-crossings",
+   "stage": 2,
+   "order": 8,
+   "title": "Find the area between curves that switch order by splitting at each crossing (the integral of |f - g|)",
+   "new_element": "Split the interval at interior intersection points and take top minus bottom on each piece",
+   "cases": "Two pieces on a given interval [a, b]; a cubic and a line with three intersections; the curve and the x-axis as the special case g = 0 (review of 319's total-area-split); calculator items using the absolute value of f - g inside a numerical integral.",
+   "prior": [
+    {
+     "skill": "area between curves with one order",
+     "topic": "subgoal:area-between-one-order",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "total area between a curve and the x-axis by splitting at zeros",
+     "topic": "v2.extension.integral-calculus",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.signed-integral-as-geometric-area"
+   ],
+   "standards": [
+    "MA.912.C.5.5"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "area-horizontal-slices",
+   "stage": 2,
+   "order": 9,
+   "title": "Find an area with horizontal slices: the integral of (right - left) dy, rewriting each boundary as x = h(y)",
+   "new_element": "Slicing perpendicular to the y-axis: slice length = x_right - x_left, with bounds in y",
+   "cases": "x = y^2 and x = y + 2; y = sqrt(x) rewritten as x = y^2 with y >= 0; bounds are the y-coordinates of intersections. No calculator.",
+   "prior": [
+    {
+     "skill": "area between curves with vertical slices",
+     "topic": "subgoal:area-between-one-order",
+     "level": "fluent",
+     "role": "foundation"
+    },
+    {
+     "skill": "solve y = f(x) for x on a one-to-one branch",
+     "topic": "secondary-t7-10-function-operations-and-composition",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "bounds from intersections",
+     "topic": "subgoal:intersection-bounds",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.horizontal-slice-top-minus-bottom",
+    "mc.calculus.bounds-in-wrong-variable"
+   ],
+   "standards": [
+    "MA.912.C.5.5"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "choose-slice-direction",
+   "stage": 2,
+   "order": 10,
+   "title": "Choose vertical or horizontal slices so that the area needs the fewest integrals",
+   "new_element": "Comparing dx and dy set-ups by whether the top/bottom (or right/left) boundary changes along the slicing axis",
+   "cases": "Region bounded by y = sqrt(x), y = x - 2 and the x-axis (two dx integrals vs one dy integral); a region where dx is simpler; write both set-ups, then evaluate the simpler one. No calculator.",
+   "prior": [
+    {
+     "skill": "area with horizontal slices",
+     "topic": "subgoal:area-horizontal-slices",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "splitting an area where a boundary changes",
+     "topic": "subgoal:area-split-at-crossings",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.integrates-only-in-x",
+    "mc.calculus.missed-boundary-change"
+   ],
+   "standards": [
+    "MA.912.C.5.5"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "average-value-compute",
+   "stage": 2,
+   "order": 11,
+   "title": "Compute the average value of a function given by a formula on [a, b]",
+   "new_element": "Evaluate (1/(b - a)) times the integral of f from a to b",
+   "cases": "Polynomial, sqrt(x), 1/x, e^x and sin/cos on intervals, within 319's rule families (no calculator); a function with negative values (the average can be negative); non-elementary integrands with a numerical integration feature (calculator).",
+   "prior": [
+    {
+     "skill": "average value as an equal-area height",
+     "topic": "subgoal:average-value-meaning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "evaluate definite integrals with F(b) - F(a)",
+     "topic": "v2.extension.integral-calculus",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.average-value-wrong-divisor",
+    "mc.calculus.average-value-equals-integral"
+   ],
+   "standards": [
+    "MA.912.C.5.6"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "average-value-graph-table",
+   "stage": 2,
+   "order": 12,
+   "title": "Find or estimate an average value from a graph (geometric areas) or a table (a stated Riemann sum)",
+   "new_element": "Using a graph's signed area, or a Riemann-sum estimate of the integral, inside the average-value formula",
+   "cases": "Piecewise-linear and semicircle graphs (exact, no calculator); tables with equal and unequal spacing using a stated left, right or midpoint sum; units of f kept; a part below the axis lowers the average.",
+   "prior": [
+    {
+     "skill": "average value from a formula",
+     "topic": "subgoal:average-value-compute",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "evaluate a definite integral from a graph as signed area",
+     "topic": "v2.extension.integral-calculus",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "left, right and midpoint Riemann sums from a table, including unequal widths",
+     "topic": "v2.extension.integral-calculus",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.unweighted-average-of-samples"
+   ],
+   "standards": [
+    "MA.912.C.5.6"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "average-value-attained",
+   "stage": 2,
+   "order": 13,
+   "title": "Find a value c in [a, b] where f(c) equals the average value, and state when such a c must exist",
+   "new_element": "Mean Value Theorem for integrals: a function continuous on [a, b] attains its average value somewhere in [a, b]",
+   "cases": "Solve f(c) = f_avg algebraically (quadratic, keep only c in [a, b]); read c from a graph; a step function with a jump where no such c exists. No calculator, except a calculator solve for a transcendental f.",
+   "prior": [
+    {
+     "skill": "average value from a formula",
+     "topic": "subgoal:average-value-compute",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "solve a quadratic equation and reject roots outside a stated interval",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.context-domain-all-reals",
+    "mc.calculus.average-value-reported-as-c"
+   ],
+   "standards": [
+    "MA.912.C.5.6"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "cross-section-area-function",
+   "stage": 2,
+   "order": 14,
+   "title": "Write the cross-sectional area A(x) when a cross-section's base spans the region from g(x) to f(x)",
+   "new_element": "Turn the base length s(x) = f(x) - g(x) into an area: square s^2, rectangle of given height k x s, semicircle on a diameter (pi/8)s^2, equilateral triangle (sqrt(3)/4)s^2, isosceles right triangle with a leg on the base s^2/2",
+   "cases": "Each shape for a fixed s first, then for s(x); sections perpendicular to the x-axis and to the y-axis (s(y)). No calculator.",
+   "prior": [
+    {
+     "skill": "slice length between two curves",
+     "topic": "subgoal:slice-height-top-minus-bottom",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "circle area from a diameter",
+     "topic": "secondary-t5-21-area-and-circumference-of-circles",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "find a missing leg with the Pythagorean theorem (height of an equilateral triangle)",
+     "topic": "secondary-t5-38-pythagorean-theorem",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "triangle area from base and height",
+     "topic": "secondary-t5-12-area-of-polygons",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.uses-side-squared-for-equilateral-triangle-area",
+    "mc.area-perimeter.misuses-side-in-cross-section-formulas"
+   ],
+   "standards": [
+    "MA.912.C.5.7"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "known-cross-section-volume",
+   "stage": 2,
+   "order": 15,
+   "title": "Find the volume of a solid with known cross-sections by integrating A(x) or A(y)",
+   "new_element": "Complete volume integral of a cross-sectional area over the base region",
+   "cases": "Squares and semicircles on a region bounded by a parabola and the x-axis; triangles on a region between two curves; sections perpendicular to the y-axis; expand (polynomial)^2 before integrating (no calculator); non-polynomial s(x) with a numerical integration feature (calculator).",
+   "prior": [
+    {
+     "skill": "cross-sectional area function",
+     "topic": "subgoal:cross-section-area-function",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "volume as the integral of A(x)",
+     "topic": "subgoal:volume-from-slab-slices",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "evaluate definite integrals with F(b) - F(a)",
+     "topic": "v2.extension.integral-calculus",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "square a binomial or trinomial expression",
+     "topic": "secondary-t7-02-polynomial-operations-and-identities",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.side-length-instead-of-area",
+    "mc.calculus.bounds-in-wrong-variable"
+   ],
+   "standards": [
+    "MA.912.C.5.7"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "disc-method-horizontal-axis",
+   "stage": 2,
+   "order": 16,
+   "title": "Find the volume of a solid of revolution about the x-axis by discs: V = pi times the integral of R(x)^2 dx",
+   "new_element": "Disc cross-section area pi R(x)^2, with R(x) the distance from the curve to the axis",
+   "cases": "y = sqrt(x), y = x^2, y = 1/x on [1, 3], y = sqrt(r^2 - x^2) (a sphere); no calculator. Integrands such as sin^2 x or e^(2x) are calculator items.",
+   "prior": [
+    {
+     "skill": "disc and washer slices of a solid of revolution",
+     "topic": "subgoal:solid-of-revolution-slices",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "volume by integrating a cross-sectional area",
+     "topic": "subgoal:known-cross-section-volume",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "circle area from a radius",
+     "topic": "secondary-t5-21-area-and-circumference-of-circles",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.disc-radius-not-squared",
+    "mc.calculus.integral-of-product-as-product"
+   ],
+   "standards": [
+    "MA.912.C.5.7"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "washer-method",
+   "stage": 2,
+   "order": 17,
+   "title": "Find the volume of a solid with a hole by washers: V = pi times the integral of (R^2 - r^2) dx",
+   "new_element": "Washer area pi(R^2 - r^2), with outer radius R and inner radius r",
+   "cases": "Region between two curves rotated about the x-axis; region not touching the axis (constant inner radius); polynomial and power integrands (no calculator); intersection-dependent bounds with a calculator.",
+   "prior": [
+    {
+     "skill": "disc method about the x-axis",
+     "topic": "subgoal:disc-method-horizontal-axis",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "bounds from intersections",
+     "topic": "subgoal:intersection-bounds",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.circles.ring-area-subtract-radii-first"
+   ],
+   "standards": [
+    "MA.912.C.5.7"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "vertical-axis-dy",
+   "stage": 2,
+   "order": 18,
+   "title": "Rotate about the y-axis with slices perpendicular to it: radii as functions of y, V = pi times the integral of (R(y)^2 - r(y)^2) dy",
+   "new_element": "Disc or washer integral in y, with each radius rewritten as x = h(y)",
+   "cases": "y = x^2 for x >= 0 rotated about the y-axis (region left of the curve vs right of it); washers with x = sqrt(y) and x = y. No calculator.",
+   "prior": [
+    {
+     "skill": "washer method about a horizontal axis",
+     "topic": "subgoal:washer-method",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "horizontal slices with boundaries rewritten as x = h(y)",
+     "topic": "subgoal:area-horizontal-slices",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.integrand-mixes-variables",
+    "mc.calculus.bounds-in-wrong-variable"
+   ],
+   "standards": [
+    "MA.912.C.5.7"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "offset-axis-radius",
+   "stage": 2,
+   "order": 19,
+   "title": "Rotate about a line y = k or x = h other than an axis: each radius is the distance from the boundary to that line",
+   "new_element": "Radius = distance to the axis line, e.g. R = k - g(x) for an axis above the region, R = f(x) + 1 for the axis y = -1",
+   "cases": "Axis above the region, below it, and to its left or right (x = h with dy); disc and washer cases. Set-up without a calculator; evaluation with or without a calculator as marked.",
+   "prior": [
+    {
+     "skill": "disc and washer integrals in y",
+     "topic": "subgoal:vertical-axis-dy",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "washer method",
+     "topic": "subgoal:washer-method",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "slice length as a difference of positions",
+     "topic": "subgoal:slice-height-top-minus-bottom",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.offset-axis-radius-subtraction-reversed",
+    "mc.calculus.radius-not-measured-from-axis"
+   ],
+   "standards": [
+    "MA.912.C.5.7"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "justify-setup-from-slice",
+   "stage": 3,
+   "order": 20,
+   "title": "Justify an area or volume set-up from one representative slice, and find and repair set-up errors",
+   "new_element": "Slice-to-integral argument: name the slice, its dimensions in terms of x or y, its thickness and the bounds",
+   "cases": "Written justification for one area, one known cross-section and one washer set-up; error analysis of pi(R - r)^2, bottom minus top, x-bounds with dy, a radius that ignores an offset axis, and an unsplit area. No calculator.",
+   "prior": [
+    {
+     "skill": "radius to an offset axis",
+     "topic": "subgoal:offset-axis-radius",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "choosing the slicing direction",
+     "topic": "subgoal:choose-slice-direction",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "volume with known cross-sections",
+     "topic": "subgoal:known-cross-section-volume",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.integral-setup-recall-without-reconstruction"
+   ],
+   "standards": [
+    "MA.912.C.5.5",
+    "MA.912.C.5.7"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "average-value-context",
+   "stage": 3,
+   "order": 21,
+   "title": "Interpret an average value in context with units, and say what it does and does not tell about the function",
+   "new_element": "Average-value statement in context: over [a, b], the quantity averaged ___ (units of f)",
+   "cases": "Temperature, speed, concentration and flow-rate models; the units of f, not of the integral; average value vs maximum or 'usual' value. Calculator allowed.",
+   "prior": [
+    {
+     "skill": "average value from graphs and tables",
+     "topic": "subgoal:average-value-graph-table",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "units of a definite integral",
+     "topic": "v2.extension.integral-calculus",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.average-value-units",
+    "mc.calculus.average-value-as-most-common"
+   ],
+   "standards": [
+    "MA.912.C.5.6",
+    "HSN-Q.A.1"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "average-value-vs-rate",
+   "stage": 3,
+   "order": 22,
+   "title": "Distinguish the average value of f from the average rate of change of f, and connect them through f'",
+   "new_element": "Average value of f = (1/(b - a)) times the integral of f; average rate of change of f = (f(b) - f(a))/(b - a), which equals the average value of f'",
+   "cases": "One function: compute both and compare their units; velocity: average velocity = average value of v = average rate of change of position; table-based items. No calculator.",
+   "prior": [
+    {
+     "skill": "average value from a formula",
+     "topic": "subgoal:average-value-compute",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "average rate of change as a secant slope, with units",
+     "topic": "secondary-t8-16-introduction-to-derivatives-pre-calculus",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "integral of a rate as net change",
+     "topic": "v2.extension.integral-calculus",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.average-rate-for-average-value"
+   ],
+   "standards": [
+    "MA.912.C.5.6",
+    "HSF-IF.B.6"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "units-of-slice-integrals",
+   "stage": 3,
+   "order": 23,
+   "title": "State the units of an area, volume or average-value integral from the units of its slice, and convert when the units are mixed",
+   "new_element": "Units of a slice integral = units of the slice measure x units of dx (in x in = in^2, in^2 x in = in^3); mixed units are converted to one unit before integrating, and square or cubic units are converted at the end",
+   "cases": "Axes in inches, feet or centimeters (customary first, metric second); a radius in inches with a length in feet; final answer converted to cubic feet, gallons or liters as requested (conversion only in this final stage).",
+   "prior": [
+    {
+     "skill": "units of a definite integral",
+     "topic": "v2.extension.integral-calculus",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "unit algebra and converting square and cubic units",
+     "topic": "secondary-t6-02-reasoning-with-units-and-quantities",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "slice-to-integral argument",
+     "topic": "subgoal:justify-setup-from-slice",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.linear-factor-for-area",
+    "mc.measurement-units.labels-length-with-cubic-units"
+   ],
+   "standards": [
+    "MA.912.C.5.5",
+    "MA.912.C.5.7",
+    "HSN-Q.A.1"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "bounding-shape-check",
+   "stage": 3,
+   "order": 24,
+   "title": "Check an area, average value or volume against a bounding rectangle, box or cylinder",
+   "new_element": "Reasonableness bounds: 0 < area < enclosing rectangle; min f <= f_avg <= max f; volume < enclosing cylinder or box",
+   "cases": "Catch a negative area, an average above the maximum, and a volume larger than its enclosing cylinder; calculator results checked by a bound, not by formal rounding.",
+   "prior": [
+    {
+     "skill": "slice-to-integral argument",
+     "topic": "subgoal:justify-setup-from-slice",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "cylinder and box volume",
+     "topic": "secondary-t6-30-surface-area-and-volume-of-prisms-cylinders-pyramids-cones-spheres",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.trusts-calculator-display"
+   ],
+   "standards": [
+    "MA.912.C.5.5",
+    "MA.912.C.5.6",
+    "MA.912.C.5.7"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "verify-known-solid",
+   "stage": 3,
+   "order": 25,
+   "title": "Derive a known volume formula (cone, sphere, frustum) with discs and match it to the geometry formula",
+   "new_element": "Rotating a line segment or a semicircle reproduces V = (1/3) pi r^2 h and V = (4/3) pi r^3, as a check on the method",
+   "cases": "Cone from y = (r/h)x about the x-axis; sphere from y = sqrt(r^2 - x^2) on [-r, r]; frustum compared with a cone minus a cone; r and h are constants (no calculator); the comparison formulas may come from a reference sheet.",
+   "prior": [
+    {
+     "skill": "disc method",
+     "topic": "subgoal:disc-method-horizontal-axis",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "cone, cylinder and sphere volume formulas and their 1 : 2 : 3 relation",
+     "topic": "secondary-t6-30-surface-area-and-volume-of-prisms-cylinders-pyramids-cones-spheres",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "reverse power rule with constant coefficients",
+     "topic": "v2.extension.integral-calculus",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.half-interval-for-symmetric-solid",
+    "mc.calculus.parameters-as-integration-variables"
+   ],
+   "standards": [
+    "MA.912.C.5.7",
+    "HSG-GMD.A.1",
+    "HSG-GMD.A.3"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "parameter-from-measure",
+   "stage": 3,
+   "order": 26,
+   "title": "Find an unknown bound or parameter from a given area, average value or volume",
+   "new_element": "Inverse problem: write the integral as an expression in the unknown k, set it equal to the given value and solve",
+   "cases": "Find k so that the line x = k (or y = k) splits a region into equal areas; find b so that an average value has a given size; find the fill height for a given bowl volume. Algebraic (no calculator) and calculator-solve items.",
+   "prior": [
+    {
+     "skill": "area between curves",
+     "topic": "subgoal:area-between-one-order",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "average value from a formula",
+     "topic": "subgoal:average-value-compute",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "integral with a variable bound as a function",
+     "topic": "v2.extension.integral-calculus",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "solve a quadratic or radical equation and reject values outside the region",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.context-domain-all-reals",
+    "mc.calculus.parameter-substituted-too-early"
+   ],
+   "standards": [
+    "MA.912.C.5.5",
+    "MA.912.C.5.6",
+    "MA.912.C.5.7"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "integration-application-model",
+   "stage": 3,
+   "order": 27,
+   "title": "Model a real object or quantity with an area, average-value or volume integral and report the result in context",
+   "new_element": "Choosing the slice and the integral type for an unlabeled context",
+   "cases": "Area of a pond from a table of widths (Riemann sum); average temperature from a model; volume of a vase or tank from a radius profile; a solid with a stated cross-section shape. Report with units; each item marked calculator or no calculator; unit conversion as the final step.",
+   "prior": [
+    {
+     "skill": "bounding-shape check",
+     "topic": "subgoal:bounding-shape-check",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "units of slice integrals",
+     "topic": "subgoal:units-of-slice-integrals",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "average value in context",
+     "topic": "subgoal:average-value-context",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "complete accumulation model from a context",
+     "topic": "v2.extension.integral-calculus",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.average-keyword-triggers-average-value"
+   ],
+   "standards": [
+    "MA.912.C.5.5",
+    "MA.912.C.5.6",
+    "MA.912.C.5.7"
+   ],
+   "scope": "extension"
+  }
+ ]
+}

@@ -1,0 +1,272 @@
+{
+ "id": "primary.data.judge-sample-representativeness-and-limit-conclusions",
+ "title": "Judge sample representativeness and limit conclusions",
+ "strand": "Data & Patterns",
+ "grade": "7",
+ "grade_note": "7",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Given a study description, name the population (the whole group the statistical question is about) and the sample (the group that supplied the data), and classify the match as a census, part of the population, or a different group, with a one-sentence reason; correct in at least 4 of 5 cases."
+  },
+  {
+   "stage": 2,
+   "text": "Identify how the way data were collected or returned left out or over-included part of the population (convenience sample, voluntary response, restricted place or time, keeping only selected results, non-response), name the group affected, and state the likely direction of the effect or explain why it cannot be determined."
+  },
+  {
+   "stage": 3,
+   "text": "Rewrite an overreaching conclusion so it is stated only for the group the data support (the whole population for a census or when guaranteed under every completion of unknown responses, otherwise the group studied), corrected for duplicate and missing records and measurement limits, and justify each limit with specific evidence from the data and the collection description. Inference from a random sample to a population and cause-and-effect claims are out of scope."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "7.SP.A.1"
+  ],
+  "teks": [],
+  "best": []
+ },
+ "requires": [
+  {
+   "topic": "primary.data.evaluate-data-set-reliability",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "name-population",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.data.evaluate-data-set-reliability",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "nonresponse-bias",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.data.evaluate-data-set-reliability",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "generalize-scope",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "name-population",
+   "stage": 1,
+   "order": 1,
+   "title": "Name the population a statistical question is about",
+   "new_element": "The population is the whole group the statistical question is about.",
+   "cases": "Population named explicitly in the question vs implied by context ('our school', 'kids in our town'). Population of people vs objects or days. Distractor: the people who actually answered offered as the population.",
+   "prior": [
+    {
+     "skill": "Recognize the statistical question",
+     "topic": "primary.data.evaluate-data-set-reliability",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.confuses-sample-and-population-terms",
+    "mc.statistics.population-description-omits-scope"
+   ],
+   "standards": [
+    "7.SP.A.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sample-vs-population",
+   "stage": 1,
+   "order": 2,
+   "title": "Compare the group studied with the group the question is about",
+   "new_element": "The group studied (sample) and the target group (population) can differ.",
+   "cases": "Census (the whole class surveyed about the class). Part of the same population. A different group (a soccer club asked about the whole school; adults asked about kids).",
+   "prior": [
+    {
+     "skill": "Name the population",
+     "topic": "subgoal:name-population",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Identify the group studied and n",
+     "topic": "primary.data.evaluate-data-set-reliability",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.target-population-assumed-measured",
+    "mc.statistics.large-sample-cures-bias"
+   ],
+   "standards": [
+    "7.SP.A.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "nonresponse-bias",
+   "stage": 2,
+   "order": 3,
+   "title": "Judge whether missing data are missing for a reason linked to the answer",
+   "new_element": "When the reason data are missing is linked to the answer, the missingness can bias the result (non-response).",
+   "cases": "Missing for a stipulated reason unrelated to the answer (a folder of forms was lost before anyone read them; a scheduled band rehearsal unrelated to the topic). Missing for a related reason (students who read little skip the reading survey). Reason unknown, so the direction stays unknown; conditional explanations ('if the non-returners read less, the result is too high') are accepted. Counts are stated, not computed.",
+   "prior": [
+    {
+     "skill": "Detect missing values",
+     "topic": "primary.data.evaluate-data-set-reliability",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Report among known responses with the number unknown",
+     "topic": "primary.data.evaluate-data-set-reliability",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Compare the group studied with the target group",
+     "topic": "subgoal:sample-vs-population",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.nonrespondents-answer-like-respondents",
+    "mc.statistics.missingness-mechanism-does-not-matter"
+   ],
+   "standards": [
+    "7.SP.A.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "selection-bias",
+   "stage": 2,
+   "order": 4,
+   "title": "Recognize selectively collected data and state who is favored or excluded",
+   "new_element": "A collection rule can systematically over-include or exclude part of the population (selection bias).",
+   "cases": "One mechanism per case at first: convenience (friends, one club), voluntary response (online poll), restricted place/time (survey at the gym about exercise), keeping only favorable results. Includes a large selective sample (200 students in the cafeteria line). Includes a case where the group left out is clear but the direction of the effect is not. Judged by who is left out or over-included; no comparison with random selection here.",
+   "prior": [
+    {
+     "skill": "Compare the group studied with the target group",
+     "topic": "subgoal:sample-vs-population",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Missingness linked to the answer biases results",
+     "topic": "subgoal:nonresponse-bias",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.generalizes-beyond-sampled-group",
+    "mc.statistics.large-sample-cures-bias"
+   ],
+   "standards": [
+    "7.SP.A.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "generalize-scope",
+   "stage": 3,
+   "order": 5,
+   "title": "Decide which group a conclusion may be stated for, given how the data were collected",
+   "new_element": "How the data were collected limits which group a conclusion may be stated for: a census supports the whole population, a selective or undescribed sample supports only the group studied (with the collection defect as the reason).",
+   "cases": "Three kinds of statement kept apart: exact descriptions of the observed responses; census results stated for the whole group; complete-group claims guaranteed under every possible completion of unknown responses (allowed). Clearly selective sample: limit the claim to the group studied and name who is left out. Group studied differs from the population (soccer club vs whole school). Selection method not described: no population claim here; say what you would need to know about how members were chosen. Teacher note: whether a representative random sample supports a population claim is taught in the sampling topic (secondary-t5-25), so this is a limit on this topic's cases, not a rule that only a census can inform a population. Over-generalization ('our class' becomes 'kids') vs refusing to state even the census or observed-group conclusion.",
+   "prior": [
+    {
+     "skill": "Recognize selective collection",
+     "topic": "subgoal:selection-bias",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Match quantifier to observed counts",
+     "topic": "primary.data.evaluate-data-set-reliability",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Distinguish sample and population",
+     "topic": "subgoal:sample-vs-population",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "A claim true under every completion of unknown responses holds for the whole group",
+     "topic": "primary.data.evaluate-data-set-reliability",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.generalizes-beyond-sampled-group",
+    "mc.statistics.census-result-hedged",
+    "mc.statistics.no-sample-supports-population-claim"
+   ],
+   "standards": [
+    "7.SP.A.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "integrate-report",
+   "stage": 3,
+   "order": 6,
+   "title": "Revise an overreaching data claim and justify each limit",
+   "new_element": "Combining the separate checks into one justified, limited conclusion.",
+   "cases": "A short collection description, a table of 12-20 rows and a proposed conclusion. One defect first, then two familiar defects with an audit checklist (question, observation unit, measurement, group, missing/duplicate, collection, scope). Includes a case where a defect does not change the conclusion and a case where a limited conclusion is still valid. Counts only, within the Grade 6 topic's arithmetic limits.",
+   "prior": [
+    {
+     "skill": "Recompute after removing a confirmed duplicate",
+     "topic": "primary.data.evaluate-data-set-reliability",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize selection bias",
+     "topic": "subgoal:selection-bias",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Scope a conclusion to the group the data support",
+     "topic": "subgoal:generalize-scope",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Bound results with unknown responses",
+     "topic": "primary.data.evaluate-data-set-reliability",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Limit claims to the measurement",
+     "topic": "primary.data.evaluate-data-set-reliability",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.generic-model-limitations",
+    "mc.statistics.one-flaw-rejects-all-data"
+   ],
+   "standards": [
+    "7.SP.A.1",
+    "6.SP.B.5"
+   ],
+   "scope": "core"
+  }
+ ]
+}

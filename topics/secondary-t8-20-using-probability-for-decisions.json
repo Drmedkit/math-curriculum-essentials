@@ -1,0 +1,748 @@
+{
+ "id": "secondary-t8-20-using-probability-for-decisions",
+ "title": "Using probability to make decisions",
+ "strand": "Statistics & Probability",
+ "grade": "HS",
+ "grade_note": "Grades 11-12, advanced HS (+): Algebra 2, Statistics/AP Statistics or a fourth-year course (no single course fixed; integrated-pathway tag: Mathematics IV / fourth-year course)",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "For a decision with two or more options and a given probability model, build a labelled payoff table or tree that separates choices from chance outcomes and shows, for each option, every outcome with its probability (summing to 1) and its net payoff in dollars (receipts minus costs, losses negative) from a named person's perspective; design a fair random procedure (lots, random number generator, coins or dice) for a selection decision and show with probabilities that each party gets the intended chance."
+  },
+  {
+   "stage": 2,
+   "text": "Compute and compare the expected net gain or expected cost of two or more options on a common basis, find a fair price, choose under a stated objective, state the assumptions behind each probability and cost, use a scenario table to show where the best choice changes when one assumption changes, and compare insurance policies and warranties by total cost over several claim scenarios in a spreadsheet."
+  },
+  {
+   "stage": 3,
+   "text": "Justify a decision using the expected value together with a quantified downside risk (worst case, chance of a loss and, where required, the standard deviation of the payoff distribution), what repetition and pooling of independent decisions do and do not change, one limitation of the probability model, and a stated risk preference or constraint; explain why people with different preferences can rationally choose differently from the same model."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSS-MD.B.5",
+   "HSS-MD.B.5.a",
+   "HSS-MD.B.5.b",
+   "HSS-MD.B.6",
+   "HSS-MD.B.7"
+  ],
+  "teks": [],
+  "best": [
+   "MA.912.DP.6.7",
+   "MA.912.DP.6.8",
+   "MA.912.FL.4.1",
+   "MA.912.FL.4.2"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t8-19-expected-value-and-probability-distributions",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "s2-expected-net-payoff",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t8-19-expected-value-and-probability-distributions",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "s1-payoff-distribution",
+   "kind": "required",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-17-operations-with-rational-numbers",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "s1-net-payoff",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t7-17-probability-conditional-and-independent-events",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "s3-conditional-recommendation",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-15-statistics-summarizing-and-interpreting-data-algebra-i",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "s3-downside-risk",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t6-15-statistics-summarizing-and-interpreting-data-algebra-i",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "s3-payoff-sd",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "s1-decision-structure",
+   "stage": 1,
+   "order": 1,
+   "title": "Lay out a decision: separate the choices you control from the chance outcomes, in a table or tree",
+   "new_element": "Choice-by-chance-outcome decision structure (decision table or tree)",
+   "cases": "(a) one option vs doing nothing (buy a raffle ticket or not); (b) two options sharing the same chance events (low vs high deductible: no accident / minor / major); (c) options with different event sets (extended warranty: breaks in years 1-3 or not); (d) optional extension: a two-stage chance sequence drawn as a compound tree, only for students who already handle compound-event trees (7.SP.C.8). Core: start with 2 choices and 2-3 single-stage outcomes, using a labelled choice-by-outcome table or a one-level choice-then-chance tree. No calculator needed.",
+   "prior": [
+    {
+     "skill": "Sample space of a single chance process: list every possible outcome (7.SP.C.7). Compound-event trees (7.SP.C.8) are needed only for optional case (d).",
+     "topic": "secondary-t5-24-probability-concepts",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.chance-outcome-as-controllable-choice",
+    "mc.probability.omits-alternative-branch-outcomes"
+   ],
+   "standards": [
+    "HSS-MD.B.5",
+    "HSS-MD.B.5.b"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-net-payoff",
+   "stage": 1,
+   "order": 2,
+   "title": "Assign a net payoff (receipts minus all costs, losses negative) to each outcome from a named person's perspective",
+   "new_element": "Net payoff = receipts - costs for a named decision maker, as the value attached to each outcome",
+   "cases": "(a) cost paid up front in every branch (ticket); (b) cost paid only in some branches (deductible only after an accident); (c) several costs (premium + deductible); (d) buyer's vs seller's perspective on the same deal; (e) cost framing, where every value is a cost to minimize. Amounts from -$100 to $100 in dollars and cents. Introduce outcome-dependent costs after fixed-cost cases. No calculator.",
+   "prior": [
+    {
+     "skill": "Add and subtract signed rational numbers in money contexts (7.NS.A.1, 7.NS.A.3)",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Choice-by-outcome structure",
+     "topic": "subgoal:s1-decision-structure",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.seller-perspective-payoff",
+    "mc.finance.revenue-treated-as-profit",
+    "mc.finance.subtracts-ticket-cost-only-on-wins",
+    "mc.finance.cost-subtracted-twice"
+   ],
+   "standards": [
+    "HSS-MD.B.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-payoff-distribution",
+   "stage": 1,
+   "order": 3,
+   "title": "Write each choice as a complete net-payoff probability distribution (probabilities attached, checked to sum to 1)",
+   "new_element": "Choice-specific net-payoff probability distribution",
+   "cases": "(a) theoretical probabilities (spinner, dice game); (b) empirical probabilities from a given frequency table (accident rates); (c) an assumed estimate, labelled as an assumption; (d) outcomes sharing the same net payoff, combined into one value; (e) a certain option (one value with probability 1); (f) optional extension: multi-stage probabilities found by multiplying along branches, using probabilities conditional on the preceding branch, or multiplying marginal probabilities only after independence is explicitly stated. Supply the probability model; do not require students to estimate it. Probabilities accepted as equivalent fractions, decimals or percents.",
+   "prior": [
+    {
+     "skill": "Random variable as a number assigned to each outcome (HSS-MD.A.1)",
+     "topic": "secondary-t8-19-expected-value-and-probability-distributions",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read value-probability pairs in a finite probability-distribution table and identify which values make up an event (HSS-MD.A.1); verified with a short entry check before this sub-goal",
+     "topic": "secondary-t8-19-expected-value-and-probability-distributions",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Probability model: outcomes exhaustive, probabilities nonnegative and summing to 1, outcomes not necessarily equally likely (7.SP.C.7)",
+     "topic": "secondary-t5-24-probability-concepts",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Net payoffs per outcome",
+     "topic": "subgoal:s1-net-payoff",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.equiprobability-bias",
+    "mc.probability.no-change-outcome-omitted"
+   ],
+   "standards": [
+    "HSS-MD.B.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-fair-random-decision",
+   "stage": 1,
+   "order": 4,
+   "title": "Design and check a fair random procedure for a selection decision (lots, random number generator, coins or dice)",
+   "new_element": "Fair random selection: a chance procedure whose selection probabilities match the intended (usually equal) chances",
+   "cases": "(a) drawing lots: identical, indistinguishable slips, one per party; (b) random number generator with value ranges assigned to options (1-30 / 31-60 / 61-90 for three people), including weighted ranges when unequal chances are intended (proportional to tickets bought); (c) coin and die schemes (one die for 6 people; a coin plus a die for 12; re-roll rules for 5 people); (d) detect and repair unfair schemes: unequal ranges (1-33 / 34-66 / 67-100), sums of two dice, unequal or distinguishable lots; (e) compute each party's selection probability and justify fairness. Calculator/technology allowed for the random number generator; probability work by hand. The contrast between fair selection (equal chances) and a fair game (zero expected net payoff) is made later in s2-fair-price.",
+   "prior": [
+    {
+     "skill": "Uniform probability model: equally likely outcomes, P = favorable/total (7.SP.C.7a)",
+     "topic": "secondary-t5-24-probability-concepts",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Sample space of a compound event such as two dice, to see why sums are not equally likely (7.SP.C.8a/b)",
+     "topic": "secondary-t5-24-probability-concepts",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Probability model summing to 1 over all outcomes",
+     "topic": "subgoal:s1-payoff-distribution",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.positive-chance-implies-fair-selection",
+    "mc.probability.equiprobability-bias"
+   ],
+   "standards": [
+    "HSS-MD.B.6",
+    "MA.912.DP.6.8"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "s2-common-basis",
+   "stage": 2,
+   "order": 5,
+   "title": "Put competing choices on a common comparison basis (same decision maker, quantity and time period)",
+   "new_element": "Common basis for comparing options",
+   "cases": "Monthly vs annual costs; per-ticket vs per-play; gross revenue vs net gain; one-time vs yearly premium. Unit conversions supplied; no interest or discounting. Calculator allowed.",
+   "prior": [
+    {
+     "skill": "Choice-specific payoff distributions",
+     "topic": "subgoal:s1-payoff-distribution",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply and compare signed money amounts",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.revenue-treated-as-profit",
+    "mc.measurement-units.combine-mismatched-units"
+   ],
+   "standards": [
+    "HSS-MD.B.5.b"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-expected-net-payoff",
+   "stage": 2,
+   "order": 6,
+   "title": "Compute the expected net payoff (or expected cost) of a single option",
+   "new_element": "Expected value applied to a net-payoff distribution",
+   "cases": "(a) 2 outcomes; (b) 3-5 outcomes with small decimal probabilities (0.002); (c) negative net values; (d) equivalent routes and why they agree: the branchwise sum of p x net payoff always works; with a fixed cost c paid in every branch, E(receipts) - c gives the same result; with uncertain or outcome-dependent costs (deductibles), use the branchwise net payoffs or E(receipts) - E(costs), shown from the same table (subtracting expected costs does not require receipts and costs to be independent); (e) calculator for cumbersome products.",
+   "prior": [
+    {
+     "skill": "Calculate E(X) as a probability-weighted mean of a finite distribution (HSS-MD.A.2)",
+     "topic": "secondary-t8-19-expected-value-and-probability-distributions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply probabilities by signed decimals and add the products (7.NS.A.2, 7.NS.A.3, 6.NS.B.3)",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Payoff distribution per choice",
+     "topic": "subgoal:s1-payoff-distribution",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.revenue-treated-as-profit",
+    "mc.finance.deductible-subtracted-in-every-branch",
+    "mc.finance.cost-subtracted-twice",
+    "mc.statistics.unweighted-average"
+   ],
+   "standards": [
+    "HSS-MD.B.5",
+    "HSS-MD.B.5.a",
+    "HSS-MD.B.5.b"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-fair-price",
+   "stage": 2,
+   "order": 7,
+   "title": "Find the fair price: the fixed cost that makes the expected net payoff zero, with the payout distribution unchanged",
+   "new_element": "Fair price as the fixed cost that makes expected net payoff zero",
+   "cases": "Entry retrieval (not graded as new): EV as the mean of the distribution, not a guaranteed or necessarily possible single outcome (from secondary-t8-19). Then (a) fixed-price game with negative expected net payoff: fair price = expected gross payout; (b) EV = 0 already, confirm fair; (c) positive expected net payoff, so the price could rise; (d) contrast 'fair game' (EV = 0) with 'win half the time' and with 'fair selection' (equal chances, from s1-fair-random-decision): a fair selection scheme need not be a game with zero expected profit, and a zero-EV game need not give equal chances. Always state the current price and that changing the price leaves prizes and probabilities unchanged; use fixed costs only. Calculator allowed.",
+   "prior": [
+    {
+     "skill": "Interpret E(X) as the mean of the probability distribution, a long-run average per trial (HSS-MD.A.2); retrieved with a brief entry check",
+     "topic": "secondary-t8-19-expected-value-and-probability-distributions",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Probability as long-run relative frequency (7.SP.C.6)",
+     "topic": "secondary-t5-24-probability-concepts",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Expected net payoff of one option, including the E(receipts) - c route for a fixed cost",
+     "topic": "subgoal:s2-expected-net-payoff",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Fair random selection (equal chances), used only for the contrast in case (d)",
+     "topic": "subgoal:s1-fair-random-decision",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.fair-price-wrong-direction",
+    "mc.probability.ev-as-guaranteed-outcome",
+    "mc.probability.fair-game-misread",
+    "mc.probability.fair-means-half-wins"
+   ],
+   "standards": [
+    "HSS-MD.B.5.a",
+    "HSS-MD.B.6",
+    "MA.912.DP.6.8"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-ev-decision-rule",
+   "stage": 2,
+   "order": 8,
+   "title": "Compare and rank options by expected value under an explicitly stated objective (maximize expected gain or minimize expected cost)",
+   "new_element": "EV-based decision rule",
+   "cases": "(a) gain framing (two games); (b) cost framing (insurance: premium + deductible x P(one claim), stated for at most one covered claim per period and a loss larger than the deductible); (c) 'do nothing' option with EV 0; (d) all-negative expected gains; (e) ties and near-ties. Calculator allowed.",
+   "prior": [
+    {
+     "skill": "Common comparison basis",
+     "topic": "subgoal:s2-common-basis",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Expected net payoff of one option",
+     "topic": "subgoal:s2-expected-net-payoff",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.chooses-by-prize-or-entry-cost",
+    "mc.probability.cost-gain-direction-ignored"
+   ],
+   "standards": [
+    "HSS-MD.B.5.a",
+    "HSS-MD.B.5.b"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-assumption-audit",
+   "stage": 2,
+   "order": 9,
+   "title": "State the assumptions behind an expected-value comparison (where each probability comes from, which costs are fixed, the time horizon)",
+   "new_element": "Explicit assumption audit",
+   "cases": "Theoretical vs empirical vs assumed probabilities; whether an intervention changes the probabilities; fixed vs uncertain costs; number of claims or events per period and whether a loss always exceeds the deductible; ignored sales tax, prize taxes or fees; independence stated only when the calculation actually uses it.",
+   "prior": [
+    {
+     "skill": "EV decision rule",
+     "topic": "subgoal:s2-ev-decision-rule",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Theoretical probability vs relative-frequency estimate (7.SP.C.7a/b)",
+     "topic": "secondary-t5-24-probability-concepts",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.assumes-independence-by-default",
+    "mc.statistics.sample-statistic-as-exact-parameter"
+   ],
+   "standards": [
+    "HSS-MD.B.5",
+    "HSS-MD.B.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-sensitivity",
+   "stage": 2,
+   "order": 10,
+   "title": "Test sensitivity with a scenario table: vary one assumption and locate where the best choice changes (the changeover value or interval)",
+   "new_element": "Sensitivity/changeover analysis of a decision",
+   "cases": "Core: (a) scenario table of EVs for several values of p; (b) locate the changeover between two tabled values, or at a tabled value; (c) change a payoff assumption (repair cost) in the same way. Keep complements updated so probabilities still sum to 1. Calculator or spreadsheet allowed. Non-graded extensions, only for students who already have accurate graph interpretation of linear functions and linear-equation solving (secondary-t5-33 / secondary-t5-30, not ancestors of this topic): (d) graph EV vs p for two options as crossing lines; (e) solve the linear equation for the exact break-even p.",
+   "prior": [
+    {
+     "skill": "Expected net payoff of one option",
+     "topic": "subgoal:s2-expected-net-payoff",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "EV decision rule",
+     "topic": "subgoal:s2-ev-decision-rule",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Assumption audit",
+     "topic": "subgoal:s2-assumption-audit",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.probabilities-not-summing-to-one",
+    "mc.reasoning-language.recommendation-without-assumption-qualification"
+   ],
+   "standards": [
+    "HSS-MD.B.5.b",
+    "HSS-MD.B.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "insurance-warranty-spreadsheet",
+   "stage": 2,
+   "order": 11,
+   "title": "Compare insurance policies and one-time warranties by total cost over claim scenarios in a spreadsheet",
+   "new_element": "Multi-feature cost formulas (premium, fees, deductible, coinsurance or copays, out-of-pocket maximum) evaluated over claim scenarios in a spreadsheet, instead of a single expected value",
+   "cases": "(a) medical plans: total annual cost = premiums + fees + deductible + coinsurance or copays, capped at the out-of-pocket maximum, under no-use / moderate-use / major-claim scenarios; (b) car, homeowners or renters policies with coverage limits and exclusions (a loss above the limit or an excluded loss is paid by the policyholder); (c) life insurance and rental-car coverage, personal and business use, compared by cost per period and coverage; (d) store, car and home protection plans (one-time warranties): total warranty cost vs expected and worst-case repair costs over one purchase and over several purchases; (e) justify a choice using cost and risk (worst-case scenario cost), citing the scenario table. Spreadsheet or calculator required; formulas built by the student (SUM, MIN for the out-of-pocket cap). Vocabulary pre-taught: premium, deductible, coinsurance, copay, out-of-pocket maximum, coverage limit, exclusion.",
+   "prior": [
+    {
+     "skill": "Common comparison basis (same period, same decision maker)",
+     "topic": "subgoal:s2-common-basis",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Expected net payoff or expected cost of one option (expected repair cost for warranties)",
+     "topic": "subgoal:s2-expected-net-payoff",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Scenario table: evaluate options across several assumptions and locate where the cheaper option changes",
+     "topic": "subgoal:s2-sensitivity",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Net payoff from a named person's perspective, including outcome-dependent costs (deductible only after a claim)",
+     "topic": "subgoal:s1-net-payoff",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.coinsurance-before-deductible",
+    "mc.finance.warranty-covers-everything",
+    "mc.measurement-units.combine-mismatched-units",
+    "mc.finance.judges-cost-by-one-visible-fee",
+    "mc.finance.ignores-stated-cap"
+   ],
+   "standards": [
+    "MA.912.FL.4.1",
+    "MA.912.FL.4.2",
+    "HSS-MD.B.5.b"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "s3-downside-risk",
+   "stage": 3,
+   "order": 12,
+   "title": "Describe each option's risk in addition to its EV: worst case, chance of a loss, chance of a loss beyond a threshold, and spread",
+   "new_element": "Downside-risk profile of a payoff distribution beyond its mean",
+   "cases": "(a) equal EV, different spread (sure $50 vs 50% $100 / 50% $0); (b) higher EV but a large possible loss; (c) quantify with maximum loss, P(loss), P(loss >= threshold) and range. Standard deviation is not required here; it is taught in the state sub-goal s3-payoff-sd. No calculator needed.",
+   "prior": [
+    {
+     "skill": "Payoff distribution per choice",
+     "topic": "subgoal:s1-payoff-distribution",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Expected net payoff",
+     "topic": "subgoal:s2-expected-net-payoff",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Probability of an event as a sum of outcome probabilities in a finite table (7.SP.C.7)",
+     "topic": "secondary-t5-24-probability-concepts",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Comparing data distributions by center and spread (non-blocking recommendation only)",
+     "topic": "secondary-t6-15-statistics-summarizing-and-interpreting-data-algebra-i",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.equal-means-equal-distributions",
+    "mc.probability.risk-from-prize-or-loss-possibility"
+   ],
+   "standards": [
+    "HSS-MD.B.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-payoff-sd",
+   "stage": 3,
+   "order": 13,
+   "title": "Measure risk with the standard deviation of a payoff distribution and compare strategies on EV and SD, including diversification",
+   "new_element": "Standard deviation of a net-payoff distribution, SD = sqrt(sum of (x - mu)^2 P(x)), as the measure of risk paired with EV as the measure of reward",
+   "cases": "(a) compute SD by table (columns x, P(x), x - mu, (x - mu)^2 P(x)) for 2-4 outcomes, then with technology (calculator one-variable statistics with frequencies as probabilities, or spreadsheet); (b) interpret SD as the typical deviation of one result from the EV, in dollars; (c) compare strategies on both: equal EV with different SD; higher EV with higher SD vs lower EV with lower SD, choice depending on a stated preference; (d) diversification: splitting a stake equally across two independent options with the same distribution keeps the EV and lowers the SD (shown by listing the combined distribution); (e) explain why dependence (both options hit by the same event) weakens that benefit, with a perfectly linked case giving no reduction. The SD formula is supplied on the reference sheet in application items.",
+   "prior": [
+    {
+     "skill": "Payoff distribution per choice",
+     "topic": "subgoal:s1-payoff-distribution",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Expected net payoff (mu)",
+     "topic": "subgoal:s2-expected-net-payoff",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Downside-risk profile (worst case, P(loss), range)",
+     "topic": "subgoal:s3-downside-risk",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Product rule for independent single-stage events, to list the combined distribution in case (d) (7.SP.C.8)",
+     "topic": "secondary-t5-24-probability-concepts",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Spread of a data distribution (mean absolute deviation or standard deviation of data) as typical distance from the center (non-blocking recommendation only)",
+     "topic": "secondary-t6-15-statistics-summarizing-and-interpreting-data-algebra-i",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.ignores-linked-outcomes-in-long-run",
+    "mc.probability.diversification-raises-ev",
+    "mc.probability.equiprobability-bias",
+    "mc.probability.higher-payoff-sd-always-better"
+   ],
+   "standards": [
+    "MA.912.DP.6.7"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "s3-repetition-pooling",
+   "stage": 3,
+   "order": 14,
+   "title": "Explain what repetition changes: the expected total vs how closely the average result concentrates around EV over many independent repetitions of an unchanged model, and why pooling can fail",
+   "new_element": "Concentration of the average payoff around EV under many independent repetitions (pooling), distinct from the expected total",
+   "cases": "(a) expected total over 100 or 1,000 plays (n x EV) described as an expected, not guaranteed, total (EV -$0.50 gives an expected total of -$100 over 200 plays); (b) simulated averages for 1, 10 and 1,000 independent plays of the same finite-payoff game, showing the averages bunching near EV while totals still vary; (c) an insurer pooling 10,000 independent policies vs one family insuring one car: whose average result per policy stays close to EV; (d) a common shock (a hurricane or hailstorm damaging many insured cars at once) that breaks independence and undermines pooling; (e) a one-time decision with a large possible loss: maximizing expected gain is still a coherent objective, but the single realized outcome can be far from EV, so downside risk matters. Independence is used as a conceptual condition (one play does not change another's chances; the model stays the same); no formal independence testing. Why the buyer's purchase can still be reasonable is assessed later in s3-risk-preference. Simulation technology allowed.",
+   "prior": [
+    {
+     "skill": "Probability as long-run relative frequency; repeated trials of a chance process and simulation (7.SP.C.6, 7.SP.C.8c)",
+     "topic": "secondary-t5-24-probability-concepts",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "E(X) as the mean of the distribution (HSS-MD.A.2)",
+     "topic": "secondary-t8-19-expected-value-and-probability-distributions",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Expected net payoff of one option",
+     "topic": "subgoal:s2-expected-net-payoff",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Downside-risk profile",
+     "topic": "subgoal:s3-downside-risk",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.gamblers-fallacy",
+    "mc.probability.repetition-alone-forces-average-to-ev",
+    "mc.probability.dismisses-expected-value",
+    "mc.probability.ev-as-guaranteed-outcome",
+    "mc.probability.ev-as-most-likely-value"
+   ],
+   "standards": [
+    "HSS-MD.B.5",
+    "HSS-MD.B.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-model-uncertainty",
+   "stage": 3,
+   "order": 15,
+   "title": "Distinguish randomness within a model from uncertainty about the model's inputs",
+   "new_element": "Model (input) uncertainty as distinct from outcome variability",
+   "cases": "Known chance mechanism vs a probability estimated from limited or unrepresentative data; uncertain costs; supplied plausible ranges (no formal confidence intervals).",
+   "prior": [
+    {
+     "skill": "Assumption audit",
+     "topic": "subgoal:s2-assumption-audit",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Sensitivity analysis",
+     "topic": "subgoal:s2-sensitivity",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Repetition and pooling under an unchanged model",
+     "topic": "subgoal:s3-repetition-pooling",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.uncertain-inputs-treated-as-exact",
+    "mc.probability.single-outcome-judges-probability"
+   ],
+   "standards": [
+    "HSS-MD.B.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-risk-preference",
+   "stage": 3,
+   "order": 16,
+   "title": "Explain how a stated risk preference or affordability constraint can rationally change the choice, with the probabilities and EVs unchanged",
+   "new_element": "Risk preference or constraint as a decision criterion alongside EV",
+   "cases": "(a) insurance or an extended warranty with negative EV for the buyer, including why the same policy can be a reasonable purchase for the buyer (affordability, risk aversion) and a reasonable sale for the insurer (pooling, from s3-repetition-pooling); (b) a lottery ticket as cheap entertainment vs as an investment; (c) a sure option vs a risky option with higher EV; (d) maximum tolerable loss; (e) sports strategy (pulling the goalie, going for it on 4th down or a 2-point conversion). No utility functions required.",
+   "prior": [
+    {
+     "skill": "EV decision rule",
+     "topic": "subgoal:s2-ev-decision-rule",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Downside-risk profile",
+     "topic": "subgoal:s3-downside-risk",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Repetition and pooling: one-time vs repeated decisions, insurer vs single policyholder",
+     "topic": "subgoal:s3-repetition-pooling",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.preference-confused-with-model",
+    "mc.probability.dismisses-expected-value",
+    "mc.probability.desire-changes-event-probability"
+   ],
+   "standards": [
+    "HSS-MD.B.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-conditional-recommendation",
+   "stage": 3,
+   "order": 17,
+   "title": "Write a conditional recommendation that combines the EV comparison, quantified downside risk, a model limitation and a stated decision criterion",
+   "new_element": "Integrated written decision justification conditional on criterion and assumptions",
+   "cases": "Two options with 2-4 outcomes and one uncertain input given as a supplied range; reuse familiar tables, then transfer to a new warranty, inventory or event-planning context. Calculator allowed. Optional extension, only once conditional probability is in place: medical or product-testing decisions using expected-count tables (S-MD.B.7).",
+   "prior": [
+    {
+     "skill": "Sensitivity analysis",
+     "topic": "subgoal:s2-sensitivity",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Downside-risk profile",
+     "topic": "subgoal:s3-downside-risk",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Model uncertainty",
+     "topic": "subgoal:s3-model-uncertainty",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Risk preference as a criterion",
+     "topic": "subgoal:s3-risk-preference",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.single-outcome-judges-probability",
+    "mc.reasoning-language.preference-as-justification"
+   ],
+   "standards": [
+    "HSS-MD.B.5.b",
+    "HSS-MD.B.7"
+   ],
+   "scope": "core"
+  }
+ ]
+}

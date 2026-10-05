@@ -1,0 +1,745 @@
+{
+ "id": "primary.measurement.calendar-date-calculations",
+ "title": "Calendar: date calculations",
+ "strand": "Measurement",
+ "grade": "3",
+ "grade_note": "3",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Identify a date on a Sunday-first monthly calendar by its month and day number; order dates in the same year, in words and in US m/d/yyyy notation; state the number of days in each month (by recall, rhyme, knuckles or a supplied table, with February's leap status given); name the next date, including at a month end and at December 31 (year labels given); order dates in different years year first; and show on a dated strip that moving to the next date is one elapsed day (at least 9 of 10 items correct per skill, provisional)."
+  },
+  {
+   "stage": 2,
+   "text": "Find the number of elapsed days (moves) from one date to the same or a later date: within a month (by counting moves, then as end day - start day), across one month boundary by bridging through the month end, and across several boundaries including February (leap status given) and December to January (year labels given); find an end date or a start date from a given date and a number of days or whole weeks, with forward, week-sized and backward problems taught separately (at least 9 of 10 correct on within-month and one-boundary items, provisional)."
+  },
+  {
+   "stage": 3,
+   "text": "In real-world date problems (hotel nights vs. days, events 'through' a date, countdowns, due dates, medicine schedules), decide from the whole situation, not from a single cue word, whether the question asks for elapsed days D or for a count of dates with both (D + 1), one (D) or neither (max(D - 1, 0)) endpoint included; calculate the answer, justify the choice with a calendar or dated-strip drawing, judge another student's count, and, when the situation leaves the convention open, state the needed clarification or an explicit assumption (at least 5 of 6 mixed context items correct with a valid justification, provisional)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "3.MD.A.1",
+   "4.MD.A.2",
+   "2.NBT.B.5",
+   "2.OA.A.1",
+   "2.MD.B.6"
+  ],
+  "teks": [
+   "4.8C"
+  ],
+  "best": [
+   "MA.4.M.2.1"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.measurement.calendar-days-weeks-months",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "locate-date",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.subtraction-to-100",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "difference-within-month",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.addition-to-100",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "bridge-one-boundary",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.measurement.measure-length-ruler",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "elapsed-moves",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "locate-date",
+   "stage": 1,
+   "order": 1,
+   "title": "Identify a date by its month and day number on a monthly calendar (with an entry check on reading the grid)",
+   "new_element": "A date is identified by its month and day number together (within the year shown), not by a day number or weekday alone",
+   "cases": "Entry check (review of the Calendar: days, weeks, and months skill, not new learning): find a numbered day on a supplied Sunday-first grid with labeled columns and read its weekday, in months that start on different weekdays; if failed, re-teach before continuing. New: the same day number in two different months of the same stated year (a day number alone does not identify a date); naming a date as month + day ('October 15') with the year shown on the calendar header; matching a named date to its square when two months are shown side by side. No calculator.",
+   "prior": [
+    {
+     "skill": "Read a monthly calendar grid: weekday and month labels, locate a numbered day",
+     "topic": "primary.measurement.calendar-days-weeks-months",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read numerals 1-31",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.time.leading-calendar-blanks-count-as-month-days",
+    "mc.time.date-number-alone-identifies-date"
+   ],
+   "standards": [],
+   "scope": "core"
+  },
+  {
+   "id": "compare-order-dates",
+   "stage": 1,
+   "order": 2,
+   "title": "Compare and order dates in the same year (month first, then day)",
+   "new_element": "Within one year, order dates by month first, then by day",
+   "cases": "All dates in one stated year: same month; different months where the later date has the smaller day number; same day number in different months; dates written in words. No calculator.",
+   "prior": [
+    {
+     "skill": "Identify a date by month and day number",
+     "topic": "subgoal:locate-date",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Month names in order",
+     "topic": "primary.measurement.calendar-days-weeks-months",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.time.compares-dates-by-smaller-unit"
+   ],
+   "standards": [],
+   "scope": "core"
+  },
+  {
+   "id": "us-numeric-dates",
+   "stage": 1,
+   "order": 3,
+   "title": "Read and write US numeric dates (m/d/yyyy)",
+   "new_element": "US month/day/year numeric notation",
+   "cases": "3/4/2027 = March 4, 2027; numeric pairs in the same year such as 3/28 vs 4/3; converting between words and numerals. The year part is copied or read as a supplied label ('twenty twenty-seven'); no four-digit place-value knowledge is assumed. No calculator.",
+   "prior": [
+    {
+     "skill": "Compare and order dates in the same year",
+     "topic": "subgoal:compare-order-dates",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.time.us-dates-read-day-first"
+   ],
+   "standards": [],
+   "scope": "core"
+  },
+  {
+   "id": "month-lengths",
+   "stage": 1,
+   "order": 4,
+   "title": "State the number of days in each month (by recall, rhyme, knuckles or a supplied table)",
+   "new_element": "Month lengths vary (30/31/28/29)",
+   "cases": "31-day months; 30-day months (Apr, Jun, Sep, Nov); July and August both 31; February 28 or 29, always with the leap status stated in the task ('2027 is a common year', '2028 is a leap year') or with February's calendar supplied. The leap-year rule is not taught or required. A month-length reference table is allowed. No calculator.",
+   "prior": [
+    {
+     "skill": "Month names in order",
+     "topic": "primary.measurement.calendar-days-weeks-months",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Identify a date on the grid (find the last date of a month)",
+     "topic": "subgoal:locate-date",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.time.month-lengths-alternate-through-august",
+    "mc.time.all-months-same-length"
+   ],
+   "standards": [],
+   "scope": "core"
+  },
+  {
+   "id": "next-date",
+   "stage": 1,
+   "order": 5,
+   "title": "Name the next date, including at the end of a month (within one year)",
+   "new_element": "After the last day of a month, the day number wraps to 1 in the next month",
+   "cases": "On supplied calendars, within one stated year: within a month; end of a 30-day month; end of a 31-day month; Feb 28 to Mar 1 ('2027 is a common year'); Feb 28 to Feb 29 and Feb 29 to Mar 1 ('2028 is a leap year'). No calculator.",
+   "prior": [
+    {
+     "skill": "Month lengths",
+     "topic": "subgoal:month-lengths",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Count on from any number within 31",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.time.day-numbers-past-month-end"
+   ],
+   "standards": [],
+   "scope": "core"
+  },
+  {
+   "id": "full-date-year",
+   "stage": 1,
+   "order": 6,
+   "title": "Use the year as part of a full date: year-end rollover and ordering across years",
+   "new_element": "A full date includes the year, and dates in time order compare year first, then month, then day",
+   "cases": "Consecutive years given as readable labels on calendar covers ('2026 calendar', '2027 calendar'), told which one is the next year; Dec 31, 2026 to Jan 1, 2027; comparing January 5, 2027 with December 20, 2026; comparing two dates in the same year, where the year makes no difference. No calculator.",
+   "prior": [
+    {
+     "skill": "Compare and order dates in the same year",
+     "topic": "subgoal:compare-order-dates",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Name the next date at a month end",
+     "topic": "subgoal:next-date",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read the m/d/yyyy notation with the year as a label",
+     "topic": "subgoal:us-numeric-dates",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.time.month-axis-misordered",
+    "mc.time.year-not-rolled-over"
+   ],
+   "standards": [],
+   "scope": "core"
+  },
+  {
+   "id": "elapsed-moves",
+   "stage": 1,
+   "order": 7,
+   "title": "Distinguish a date position from a one-day move between dates",
+   "new_element": "Elapsed days count moves between dates, not date squares",
+   "cases": "A dated strip introduced here (each date is a point, each one-day move is a jump between points) alongside the calendar grid; same date (0 days); adjacent dates (1 day); spans of 2-7 days within a month shown as jumps. Optional teacher connection (non-blocking): ruler spaces vs. marks and number-line jumps. No calculator.",
+   "prior": [
+    {
+     "skill": "Name the next date",
+     "topic": "subgoal:next-date",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Count on within 31",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.count.counts-points-not-intervals"
+   ],
+   "standards": [
+    "2.MD.B.6",
+    "3.MD.A.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "count-moves-within-month",
+   "stage": 2,
+   "order": 8,
+   "title": "Count elapsed days within one month by counting moves",
+   "new_element": "A counting procedure that adds up one-day moves",
+   "cases": "Spans 0-30 days within one month; spans that wrap across a week row; elapsed convention stated in every task. Counting on the calendar is allowed (this is the route that needs no subtraction). No calculator.",
+   "prior": [
+    {
+     "skill": "Elapsed days = moves",
+     "topic": "subgoal:elapsed-moves",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Identify a date on the grid",
+     "topic": "subgoal:locate-date",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Count on within 31",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.count.counts-points-not-intervals"
+   ],
+   "standards": [
+    "3.MD.A.1",
+    "2.MD.B.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "difference-within-month",
+   "stage": 2,
+   "order": 9,
+   "title": "Find elapsed days within one month as a difference (end day - start day)",
+   "new_element": "Within one month, elapsed days = end day number - start day number",
+   "cases": "Entry probe (prior component check, not new learning): a few two-digit subtractions within 31, with targeted practice from Subtraction within 100 if missed. New: day numbers 1-31 in the same month only; differences with and without crossing a ten; same date gives 0; checking a difference by counting jumps; a contrast item in two different months, where day-number subtraction does not apply. No calculator.",
+   "prior": [
+    {
+     "skill": "Count moves within a month",
+     "topic": "subgoal:count-moves-within-month",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract within 100 by decomposing, counting up or compensating (differences here stay within 31)",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.time.always-adds-one-to-date-difference",
+    "mc.time.day-numbers-subtracted-across-months"
+   ],
+   "standards": [
+    "2.NBT.B.5",
+    "3.MD.A.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "bridge-one-boundary",
+   "stage": 2,
+   "order": 10,
+   "title": "Count across one month boundary by bridging through the month end",
+   "new_element": "Bridge strategy: days left in the start month + day number in the end month",
+   "cases": "Start in a 31-day month; start in a 30-day month; start in February with leap status stated; December to January (year labels given); end date on the 1st. Month lengths from recall or a supplied table. No calculator.",
+   "prior": [
+    {
+     "skill": "Month lengths",
+     "topic": "subgoal:month-lengths",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Difference within a month (days left = month length - start day)",
+     "topic": "subgoal:difference-within-month",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Full date with year (December-January crossing)",
+     "topic": "subgoal:full-date-year",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Add within 100 (e.g. 6 + 8, 21 + 25)",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.time.double-counts-boundary-step",
+    "mc.time.day-numbers-subtracted-across-months",
+    "mc.time.all-months-same-length"
+   ],
+   "standards": [
+    "4.MD.A.2",
+    "3.MD.A.1",
+    "2.NBT.B.5",
+    "4.8C",
+    "MA.4.M.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "chain-several-months",
+   "stage": 2,
+   "order": 11,
+   "title": "Count across several month boundaries",
+   "new_element": "Adding whole-month lengths in a chain between the partial months",
+   "cases": "Two or three boundaries; a span including February, with the year's leap status stated ('2027 is a common year', '2028 is a leap year'); a span crossing December 31 with year labels given; total spans up to about 100 days. No calculator.",
+   "prior": [
+    {
+     "skill": "Bridge one boundary",
+     "topic": "subgoal:bridge-one-boundary",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Full date with year",
+     "topic": "subgoal:full-date-year",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Add within 100",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.time.february-short-length-ignored",
+    "mc.time.all-months-same-length"
+   ],
+   "standards": [
+    "4.MD.A.2",
+    "2.NBT.B.5",
+    "4.8C",
+    "MA.4.M.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "forward-duration",
+   "stage": 2,
+   "order": 12,
+   "title": "Find the end date from a start date and a number of days (forward)",
+   "new_element": "Inverse direction: start date + number of days = end date",
+   "cases": "Forward within a month; forward across one month boundary (use the days left, then continue); forward across December 31 with year labels given; February with leap status stated. No calculator.",
+   "prior": [
+    {
+     "skill": "Bridge one boundary",
+     "topic": "subgoal:bridge-one-boundary",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Next date at a month end",
+     "topic": "subgoal:next-date",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Add within 100",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract within 100 (remaining days after the month end, e.g. 21 - 12)",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.time.day-numbers-past-month-end",
+    "mc.count.counts-points-not-intervals"
+   ],
+   "standards": [
+    "4.MD.A.2",
+    "3.MD.A.1",
+    "4.8C",
+    "MA.4.M.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "week-durations",
+   "stage": 2,
+   "order": 13,
+   "title": "Move forward by whole weeks (1 week = 7 days, same weekday)",
+   "new_element": "A duration of whole weeks is a jump of 7 days per week that lands on the same weekday",
+   "cases": "One and two weeks later within a month (next row, same column); one or two weeks later across a month end ('one week after May 27'); stating the weekday of the result. Say '2 weeks', never 'fortnight' or week numbers. No calculator.",
+   "prior": [
+    {
+     "skill": "Forward duration",
+     "topic": "subgoal:forward-duration",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Days in a week; weekday order",
+     "topic": "primary.measurement.calendar-days-weeks-months",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.time.day-numbers-past-month-end",
+    "mc.time.week-later-means-next-monday"
+   ],
+   "standards": [
+    "4.MD.A.2",
+    "4.8C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "backward-start-date",
+   "stage": 2,
+   "order": 14,
+   "title": "Find a start (earlier) date from a date and a number of days or weeks (backward)",
+   "new_element": "Backward direction: date - number of days = earlier date",
+   "cases": "The day before; backward within a month; backward across the start of a month using the previous month's length ('10 days before May 3'); one week before; backward across January 1 into the previous year (year labels given). No calculator.",
+   "prior": [
+    {
+     "skill": "Forward duration",
+     "topic": "subgoal:forward-duration",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Week durations",
+     "topic": "subgoal:week-durations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Month lengths",
+     "topic": "subgoal:month-lengths",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Full date with year",
+     "topic": "subgoal:full-date-year",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract within 100",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.count.counts-points-not-intervals",
+    "mc.time.current-month-length-used-counting-back"
+   ],
+   "standards": [
+    "4.MD.A.2",
+    "3.MD.A.1",
+    "4.8C",
+    "MA.4.M.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "inclusive-count",
+   "stage": 3,
+   "order": 15,
+   "title": "Count dates when both endpoints are included (D + 1, where D = elapsed days)",
+   "new_element": "Including both endpoint dates gives D + 1, where D is the elapsed-day count found by the appropriate calendar method",
+   "cases": "'From Aug 10 through Aug 16' (D = 6, so 7 days); a whole month June 1-30 (30 days); a one-day event (start = end, D = 0, so 1); across one month boundary, where D comes from bridging, not from subtracting day numbers. No calculator.",
+   "prior": [
+    {
+     "skill": "Elapsed days = moves",
+     "topic": "subgoal:elapsed-moves",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Difference within a month",
+     "topic": "subgoal:difference-within-month",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Bridge one boundary",
+     "topic": "subgoal:bridge-one-boundary",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.time.always-adds-one-to-date-difference",
+    "mc.time.date-difference-as-inclusive-count"
+   ],
+   "standards": [
+    "2.MD.B.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "one-endpoint-count",
+   "stage": 3,
+   "order": 16,
+   "title": "Count dates when exactly one endpoint (start or end) is included",
+   "new_element": "Including exactly one endpoint gives the same count as the elapsed days D",
+   "cases": "Include start and exclude end; exclude start and include end; within a month and across one boundary. No calculator.",
+   "prior": [
+    {
+     "skill": "Inclusive count",
+     "topic": "subgoal:inclusive-count",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Difference within a month",
+     "topic": "subgoal:difference-within-month",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.time.one-endpoint-choice-changes-count"
+   ],
+   "standards": [
+    "2.MD.B.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "strictly-between",
+   "stage": 3,
+   "order": 17,
+   "title": "Count dates strictly between two dates (neither endpoint)",
+   "new_element": "Excluding both endpoints gives D - 1 for distinct dates and 0 for identical dates, that is max(D - 1, 0)",
+   "cases": "Distinct dates within a month and across one boundary (D - 1); adjacent dates (D = 1, so 0); the same date (0, not -1). No calculator.",
+   "prior": [
+    {
+     "skill": "One-endpoint count",
+     "topic": "subgoal:one-endpoint-count",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Inclusive count",
+     "topic": "subgoal:inclusive-count",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.time.fixed-endpoint-rule",
+    "mc.time.strictly-between-count-as-date-difference"
+   ],
+   "standards": [
+    "2.MD.B.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "context-cues",
+   "stage": 3,
+   "order": 18,
+   "title": "Decide from the whole situation what is counted and which dates are included",
+   "new_element": "Interpreting the full context to identify what is counted (moves/nights vs. dates/days) and which endpoint dates are included",
+   "cases": "Hotel nights vs. days at the hotel; countdowns 'days until Dec 25' from Dec 15 (10 elapsed); 'Monday through Friday' (5, both included); medicine 'for 10 days starting today' (last dose on start + 9); contrasting uses of 'until' with decisive context only: 'days until the party' counts moves, while 'The pool is open every day until Friday; Friday is its last open day and it closes Friday evening' includes Friday, contrasted with 'The pool is open until Friday; it is closed all day Friday' which excludes Friday; mixed within-month and cross-boundary spans. The bare sentence 'the pool is open until Friday' is not used here (it belongs to underspecified-question). No calculator.",
+   "prior": [
+    {
+     "skill": "Inclusive count",
+     "topic": "subgoal:inclusive-count",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "One-endpoint count",
+     "topic": "subgoal:one-endpoint-count",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Strictly-between count",
+     "topic": "subgoal:strictly-between",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Bridge one boundary",
+     "topic": "subgoal:bridge-one-boundary",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.time.endpoint-inclusion-by-keyword",
+    "mc.time.endpoint-inclusion-as-personal-choice"
+   ],
+   "standards": [
+    "2.OA.A.1",
+    "4.MD.A.2",
+    "4.8C",
+    "MA.4.M.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "critique-count",
+   "stage": 3,
+   "order": 19,
+   "title": "Judge another student's date count and explain the error",
+   "new_element": "Written justification of the convention used",
+   "cases": "A wrong answer from counting squares; a wrong answer from using 30-day months; a correct answer with a wrong reason. No calculator.",
+   "prior": [
+    {
+     "skill": "Context interpretation",
+     "topic": "subgoal:context-cues",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Inclusive count",
+     "topic": "subgoal:inclusive-count",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.correct-arithmetic-validates-setup"
+   ],
+   "standards": [
+    "2.OA.A.1",
+    "2.MD.B.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "underspecified-question",
+   "stage": 3,
+   "order": 20,
+   "title": "Recognize an underspecified date question and state the needed clarification or assumption",
+   "new_element": "Recognizing when the situation does not fix a unique counting convention",
+   "cases": "Ambiguous 'days between', 'from Monday to Friday', and the bare 'the pool is open until Friday' (is Friday an open day?), each accepting either the answers under the relevant interpretations or an answer under an explicitly stated assumption; contrasted with clearly worded elapsed or inclusive tasks. No calculator.",
+   "prior": [
+    {
+     "skill": "Context interpretation",
+     "topic": "subgoal:context-cues",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.time.days-between-assumed-unambiguous"
+   ],
+   "standards": [
+    "2.OA.A.1"
+   ],
+   "scope": "core"
+  }
+ ]
+}

@@ -1,0 +1,966 @@
+{
+ "id": "us.pfl.consumer-credit-loans-and-debt-repayment",
+ "title": "Consumer credit, loans and debt repayment",
+ "strand": "Personal Financial Literacy",
+ "grade": "HS",
+ "grade_note": "HS Financial Literacy",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Classify cash, debit cards, credit cards, installment plans and loans by when the money is paid and whether interest can be charged, for an individual and for a business. Find the cost of credit (total paid minus cash price). Convert between APR and the monthly (APR/12) or daily (APR/365) periodic rate. Explain that each payment covers the period's interest first, so a payment at or below the interest never clears the debt. Describe student-loan types and terms, mortgage types and fees, and the credit-score factors (payment history, amount of debt, public records, length of credit history, recent inquiries). Mastery: at least 4 of 5 varied items correct per sub-goal, untimed (provisional cutoff, to calibrate in pilot)."
+  },
+  {
+   "stage": 2,
+   "text": "Estimate first, then compute by calculator or spreadsheet: credit-card finance charges and amounts due (previous-balance and average-daily-balance methods), month by month; loan payments with M = P*i/(1 - (1 + i)^(-n)) and full amortization schedules; the total cost of a financed purchase under different down payments, payments, deferred-interest offers and fees; student-loan cost with in-school interest and capitalization; mortgage closing costs, and payments for different terms; the largest loan a debt-to-income cap allows; and the payment needed to meet a payoff date or the payoff time for a fixed payment. Mastery: money answers correct to the cent under the stated rounding rule on at least 4 of 5 items per sub-goal (provisional cutoff, to calibrate in pilot)."
+  },
+  {
+   "stage": 3,
+   "text": "Weigh cash against financing for a stated purchase by an individual or a business (cost, emergency reserve, building credit, risk). Explain how given purchases and deferred payments may raise or lower a credit score, and quantify how a score changes the payment and the largest affordable loan. Defend a student-loan or mortgage choice with computed evidence (lower payment vs lower total interest, points break-even, ARM reset risk). Establish and defend a payoff plan for several debts with its timeline and total interest. Mastery: each recommendation states the computed totals, at least two non-cost factors and the conditions under which the choice would change; rubric score of at least 3 of 4 (provisional, to calibrate in pilot)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSA-SSE.B.4",
+   "HSF-BF.A.1.a",
+   "HSF-LE.A.4"
+  ],
+  "teks": [],
+  "best": [
+   "MA.912.FL.3.5",
+   "MA.912.FL.3.6",
+   "MA.912.FL.3.7",
+   "MA.912.FL.3.8",
+   "MA.912.FL.3.9",
+   "MA.912.FL.3.10",
+   "MA.912.FL.3.11"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t5-43-percent-applications-grade-7",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "apr-to-periodic-rate",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-13-exponential-functions-and-growth-decay",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "loan-payment-formula",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t7-15-sequences-and-series",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "loan-payment-formula",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t7-08-exponential-and-logarithmic-functions",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "payoff-time-and-target-payment",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "v2.extension.technology-projects",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "card-balance-over-months",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-43-percent-applications-grade-7",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "cash-vs-financing",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "payment-options",
+   "stage": 1,
+   "order": 1,
+   "title": "Classify payment and financing options by when the money is paid and whether interest can be charged",
+   "new_element": "The difference between paying now (cash, debit card) and borrowing (credit card, installment plan, loan), including that a credit card charges interest only on a balance carried past the grace period",
+   "cases": "Options from the B.E.S.T. clarification: cash, debit card, credit card paid in full by the due date, credit card balance carried, store installment plan, bank loan; plus a business line of credit. Contexts for an individual and for a business. For each option: who pays the seller, when the money leaves the buyer's account, whether interest or fees can apply. No calculations. No calculator.",
+   "prior": [
+    {
+     "skill": "Interest as a percent charged on a borrowed principal (stage 1)",
+     "topic": "secondary-t5-43-percent-applications-grade-7",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.credit-card-always-charges-interest",
+    "mc.finance.debit-purchase-creates-borrowed-debt"
+   ],
+   "standards": [
+    "MA.912.FL.3.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "cost-of-credit",
+   "stage": 1,
+   "order": 2,
+   "title": "Find the cost of credit as the total paid minus the cash price",
+   "new_element": "Cost of credit (total finance charge) = down payment + all payments + fees - cash price",
+   "cases": "Installment plans with a given monthly payment, 6-60 payments; prices $100-$30,000; one plan with a 'no interest' label but a fee; one plan with a down payment. Estimate the total first (e.g., 18 x $68 is about 18 x $70), then compute. Calculator allowed after the estimate.",
+   "prior": [
+    {
+     "skill": "subgoal:payment-options",
+     "topic": "subgoal:payment-options",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Compute and round money amounts to the cent with a stated rule (stage 2)",
+     "topic": "secondary-t5-43-percent-applications-grade-7",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.payment-total-omits-upfront-charges",
+    "mc.finance.confuses-borrowed-repaid-and-cost"
+   ],
+   "standards": [
+    "MA.912.FL.3.5",
+    "MA.912.FL.3.8"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "apr-to-periodic-rate",
+   "stage": 1,
+   "order": 3,
+   "title": "Convert between APR and the monthly or daily periodic rate and find one period's interest",
+   "new_element": "Monthly periodic rate = APR/12, daily periodic rate = APR/365, and back (APR = 12 x monthly rate); one period's interest = balance x periodic rate",
+   "cases": "APRs 6%-29.99%. Friendly rates first (18% -> 1.5%, 24% -> 2%), no calculator. Then non-friendly rates (17.99% -> about 1.4992% per month; 21.9% -> 0.06% per day), with a calculator, keeping at least 4 significant digits in the rate. Unit check in-topic: 'per year' vs 'per month' vs 'per day'. Includes the B.E.S.T. case where an item gives both a monthly rate and an APR that do not match exactly: use the rate the item says to use.",
+   "prior": [
+    {
+     "skill": "Convert a duration in months to years for an annual rate (interest-months, stage 2)",
+     "topic": "secondary-t5-43-percent-applications-grade-7",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Compute simple interest on a principal (simple-interest-years, stage 2)",
+     "topic": "secondary-t5-43-percent-applications-grade-7",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.combine-mismatched-units"
+   ],
+   "standards": [
+    "MA.912.FL.3.6"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "interest-first-payments",
+   "stage": 1,
+   "order": 4,
+   "title": "Explain why each payment covers the period's interest first and when a payment can never clear the debt",
+   "new_element": "A payment first pays the period's interest; only the rest reduces the balance, so a payment at or below the interest leaves the balance the same or growing",
+   "cases": "One and two periods by hand: interest = balance x i; principal paid = payment - interest; new balance. Include a payment exactly equal to the interest (balance stays the same) and one below it (balance grows). Balances $500-$5,000, friendly periodic rates. Calculator allowed.",
+   "prior": [
+    {
+     "skill": "subgoal:apr-to-periodic-rate",
+     "topic": "subgoal:apr-to-periodic-rate",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Round money to the cent with a stated rule (round-to-cent, stage 2)",
+     "topic": "secondary-t5-43-percent-applications-grade-7",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.whole-payment-reduces-balance"
+   ],
+   "standards": [
+    "MA.912.FL.3.6",
+    "MA.912.FL.3.11",
+    "HSF-BF.A.1.a"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "credit-score-factors",
+   "stage": 1,
+   "order": 5,
+   "title": "Describe the credit-score factors and predict the direction of a given action's effect",
+   "new_element": "A credit score summarizes a credit report through five categories (payment history, amount of debt including utilization = balance/limit, public records, length of credit history, recent inquiries), and each action moves the score up or down",
+   "cases": "Qualitative. Scores on the common 300-850 scale. Compute a utilization percent. Scenarios: a late payment, paying down a card, opening several cards in one month (hard inquiries), closing the oldest card, a collection or bankruptcy record, checking your own score (a soft inquiry). Published approximate category weights of one scoring model may be used only as supplied data, not as facts to memorize. Entry check (no link): what a credit report contains (Grade 6 personal finance content). No calculator.",
+   "prior": [
+    {
+     "skill": "Find what percent one amount is of another (stage 2)",
+     "topic": "secondary-t5-43-percent-applications-grade-7",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.carrying-balance-raises-score",
+    "mc.finance.checking-own-score-lowers-it",
+    "mc.finance.salary-directly-changes-fico-score"
+   ],
+   "standards": [
+    "MA.912.FL.3.10"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "student-loan-terms",
+   "stage": 1,
+   "order": 6,
+   "title": "Describe student-loan types and terms",
+   "new_element": "Federal student-loan types and terms: subsidized loans (interest does not accrue in school or during deferment), unsubsidized loans (interest accrues from disbursement), PLUS loans and private loans; grace period, deferment, forbearance, capitalization and repayment plans",
+   "cases": "The B.E.S.T. list: subsidized (Stafford), unsubsidized, direct unsubsidized and PLUS loans, plus private loans for contrast. Program rules (rates, limits, who is eligible for PLUS, available repayment plans) are supplied with a school-year date, because federal law changes them. A research task on current rules is a project activity, not an assessed item. Match terms to descriptions and decide who pays the interest while the student is in school. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:interest-first-payments",
+     "topic": "subgoal:interest-first-payments",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal:apr-to-periodic-rate",
+     "topic": "subgoal:apr-to-periodic-rate",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.capitalized-interest-forgiven",
+    "mc.finance.deferment-stops-all-interest"
+   ],
+   "standards": [
+    "MA.912.FL.3.7"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "mortgage-terms",
+   "stage": 1,
+   "order": 7,
+   "title": "Describe mortgage types, fees, equity and debt-to-income qualification",
+   "new_element": "Mortgage vocabulary: fixed vs adjustable rate (initial period, reset, caps), 15- vs 30-year term, down payment and loan amount, points, closing costs (origination, brokerage, documentary stamps, prorated expenses), equity = home value - loan balance, and the debt-to-income ratio",
+   "cases": "Match terms to descriptions. Compute the down payment, the loan amount (price - down payment) and the equity at a given balance. Read a 5/1 ARM description (fixed for 5 years, then adjusts each year within caps). Prices $150,000-$600,000. Calculator allowed.",
+   "prior": [
+    {
+     "skill": "Find a percent of a base amount (stage 2)",
+     "topic": "secondary-t5-43-percent-applications-grade-7",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:interest-first-payments",
+     "topic": "subgoal:interest-first-payments",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.adjustable-rate-cannot-rise",
+    "mc.finance.equity-equals-cumulative-payments"
+   ],
+   "standards": [
+    "MA.912.FL.3.9"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "card-statement-month",
+   "stage": 2,
+   "order": 8,
+   "title": "Compute one billing cycle on a credit-card statement, estimating the finance charge first",
+   "new_element": "New balance = previous balance + finance charge + new purchases + fees - payments and credits, with the finance charge computed by the method the statement states (previous-balance or adjusted-balance)",
+   "cases": "Statements with purchases, payments, a late fee and a supplied minimum-payment rule. Estimate the finance charge with a benchmark (1.5% of about $800 is about $12), then compute to the cent; the estimate is a bounds check, not formal rounding. Previous balances $100-$5,000. Calculator allowed after the estimate.",
+   "prior": [
+    {
+     "skill": "subgoal:apr-to-periodic-rate",
+     "topic": "subgoal:apr-to-periodic-rate",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Check a percent answer with a benchmark estimate or bounds (estimate-check, stage 2)",
+     "topic": "secondary-t5-43-percent-applications-grade-7",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Round money to the cent with a stated rule (round-to-cent, stage 2)",
+     "topic": "secondary-t5-43-percent-applications-grade-7",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.reverses-money-in-and-money-out",
+    "mc.finance.expands-stated-interest-base"
+   ],
+   "standards": [
+    "MA.912.FL.3.6"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "average-daily-balance",
+   "stage": 2,
+   "order": 9,
+   "title": "Compute a finance charge with the average daily balance method",
+   "new_element": "Average daily balance = sum of (balance x days at that balance) / days in the cycle; finance charge = ADB x APR/365 x days in the cycle",
+   "cases": "Cycles of 28-31 days with 2-4 dated transactions; new purchases included in the daily balance (the common method; stated in the item). Table or spreadsheet with one row per balance segment. Entry check taught in-topic: a weighted mean of values held for different numbers of days. Calculator or spreadsheet.",
+   "prior": [
+    {
+     "skill": "subgoal:card-statement-month",
+     "topic": "subgoal:card-statement-month",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:apr-to-periodic-rate",
+     "topic": "subgoal:apr-to-periodic-rate",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.unweighted-average",
+    "mc.measurement-units.combine-mismatched-units"
+   ],
+   "standards": [
+    "MA.912.FL.3.6"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "card-balance-over-months",
+   "stage": 2,
+   "order": 10,
+   "title": "Track a credit-card balance month by month with a recursive rule in a table or spreadsheet",
+   "new_element": "The recursive balance model: next balance = balance + i x balance - payment, run month by month to a target month, with the total paid and the total finance charges",
+   "cases": "Fixed payments, and a supplied minimum-payment rule (percent of the balance with a dollar floor). No new purchases unless stated. 3-6 months by hand, checked with an estimate; longer runs in a spreadsheet with a fill-down formula that rounds interest each row (=ROUND(B2*rate,2)). Spreadsheet fill-down is taught in-topic with an entry check.",
+   "prior": [
+    {
+     "skill": "subgoal:card-statement-month",
+     "topic": "subgoal:card-statement-month",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:interest-first-payments",
+     "topic": "subgoal:interest-first-payments",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Run a model over a range of inputs in a spreadsheet (scenario-table, stage 2; entry-checked)",
+     "topic": "v2.extension.technology-projects",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.adds-successive-percent-changes",
+    "mc.finance.stops-counting-finance-charges"
+   ],
+   "standards": [
+    "MA.912.FL.3.6",
+    "MA.912.FL.3.11",
+    "HSF-BF.A.1.a"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "loan-payment-formula",
+   "stage": 2,
+   "order": 11,
+   "title": "Compute the fixed payment, total paid and total interest of an amortized loan",
+   "new_element": "The amortized-loan payment M = P*i/(1 - (1 + i)^(-n)), with i = APR/12 and n = number of monthly payments; total paid = n x M; total interest = n x M - P",
+   "cases": "Car, appliance, student and mortgage loans; P $1,000-$500,000, APR 0.9%-18%, n 12-360. The equivalent form M = P*i*(1 + i)^n/((1 + i)^n - 1) is offered for students who have not met negative exponents. The formula is on the reference sheet; recall is not required. Calculator and spreadsheet PMT (explain its sign convention). Reasonableness: M must exceed both P/n and P x i. The derivation from a finite geometric series is shown in instruction, not assessed.",
+   "prior": [
+    {
+     "skill": "subgoal:apr-to-periodic-rate",
+     "topic": "subgoal:apr-to-periodic-rate",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Growth factor 1 + r per period and the factor over n periods as (1 + r)^n (factor-percent, multi-period-factor, stage 2)",
+     "topic": "secondary-t6-13-exponential-functions-and-growth-decay",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Finite geometric series formula (geometric-series-formula, stage 2)",
+     "topic": "secondary-t7-15-sequences-and-series",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.combine-mismatched-units",
+    "mc.percent.adds-successive-percent-changes"
+   ],
+   "standards": [
+    "HSA-SSE.B.4",
+    "MA.912.FL.3.7",
+    "MA.912.FL.3.8",
+    "MA.912.FL.3.9",
+    "MA.912.FL.3.11"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "amortization-schedule",
+   "stage": 2,
+   "order": 12,
+   "title": "Build an amortization schedule and read balances and principal paid from it",
+   "new_element": "An amortization schedule: one row per payment with interest = i x balance, principal = M - interest and the new balance, with the last payment adjusted so the balance ends at $0",
+   "cases": "Short loans (6-12 rows) by hand; longer loans in a spreadsheet with rounding in each row. Observe the interest share shrinking over time. Read the principal paid and the balance after k payments (used later for equity and ARM resets). Check that the sum of the interest column equals the total paid minus P.",
+   "prior": [
+    {
+     "skill": "subgoal:interest-first-payments",
+     "topic": "subgoal:interest-first-payments",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:loan-payment-formula",
+     "topic": "subgoal:loan-payment-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Run a model over a range of inputs in a spreadsheet (scenario-table, stage 2; entry-checked)",
+     "topic": "v2.extension.technology-projects",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.adds-successive-percent-changes",
+    "mc.finance.even-interest-principal-split"
+   ],
+   "standards": [
+    "HSA-SSE.B.4",
+    "HSF-BF.A.1.a",
+    "MA.912.FL.3.7",
+    "MA.912.FL.3.9"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "durable-total-cost",
+   "stage": 2,
+   "order": 13,
+   "title": "Compare the total cost of a financed consumer durable under different plans",
+   "new_element": "Total cost of a financed purchase = down payment + all payments (from the formula or given) + fees, compared with the cash price and across plans in a spreadsheet",
+   "cases": "Car, sofa, appliance or phone; plans differ in down payment, APR, term, dealer or origination fees, and a rebate vs a 0% APR offer; one spreadsheet column per plan. Sales tax is applied to the price before financing, as stated. Loan interest on these purchases is not tax-deductible (handled in the tax sub-goal).",
+   "prior": [
+    {
+     "skill": "subgoal:cost-of-credit",
+     "topic": "subgoal:cost-of-credit",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:loan-payment-formula",
+     "topic": "subgoal:loan-payment-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Apply one percent change in context, such as sales tax (single-change-in-context, stage 2)",
+     "topic": "secondary-t5-43-percent-applications-grade-7",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.loan-cost-judged-by-rate-or-payment-alone",
+    "mc.finance.payment-total-omits-upfront-charges"
+   ],
+   "standards": [
+    "MA.912.FL.3.8"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "deferred-interest-offers",
+   "stage": 2,
+   "order": 14,
+   "title": "Compute the cost of a deferred-interest promotion and contrast it with a true 0% APR offer",
+   "new_element": "Under deferred interest, interest accrues from the purchase date and is all charged if the balance is not paid in full by the end of the promotion; a true 0% APR offer charges interest only on the balance left after the promotion",
+   "cases": "Promotions of 6-24 months. The accrual rule is stated in each item (rate and the amount interest accrues on). Compute the monthly payment that clears the balance inside the promotion (balance / months), and the interest charged when it is not cleared. Deferred-payment plans whose first payment is due later while interest accrues. Calculator allowed.",
+   "prior": [
+    {
+     "skill": "subgoal:durable-total-cost",
+     "topic": "subgoal:durable-total-cost",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:apr-to-periodic-rate",
+     "topic": "subgoal:apr-to-periodic-rate",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.deferred-interest-on-remaining-only"
+   ],
+   "standards": [
+    "MA.912.FL.3.8",
+    "MA.912.FL.3.10"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "student-loan-cost",
+   "stage": 2,
+   "order": 15,
+   "title": "Compute student-loan cost with in-school interest and capitalization",
+   "new_element": "Interest that accrues on an unsubsidized loan during school and the grace period (simple interest on the principal) is capitalized at repayment, so the payment and total cost are computed on the larger principal",
+   "cases": "Supplied rates and limits with a school-year date; 4 years plus a 6-month grace period; subsidized vs unsubsidized of the same amount; paying the interest during school vs letting it capitalize; a standard 10-year plan, and an extended or graduated plan with supplied payments. Spreadsheet that varies amount, rate and term.",
+   "prior": [
+    {
+     "skill": "subgoal:student-loan-terms",
+     "topic": "subgoal:student-loan-terms",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal:loan-payment-formula",
+     "topic": "subgoal:loan-payment-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Simple interest over a number of years (simple-interest-years, stage 2)",
+     "topic": "secondary-t5-43-percent-applications-grade-7",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.compounds-simple-interest",
+    "mc.finance.ignores-capitalized-interest"
+   ],
+   "standards": [
+    "MA.912.FL.3.7"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "loan-interest-tax-effect",
+   "stage": 2,
+   "order": 16,
+   "title": "Find how a supplied tax deduction for loan interest changes the cost of a loan",
+   "new_element": "A deduction for loan interest lowers taxable income, so it saves deductible interest x marginal rate, not the full interest",
+   "cases": "Student-loan interest deduction with a supplied cap and income limit; mortgage interest when itemizing (supplied rule); personal loans for consumer durables, which are not deductible. Interest paid in a year read from an amortization schedule. Tax rules supplied with a tax year. Calculator allowed.",
+   "prior": [
+    {
+     "skill": "subgoal:amortization-schedule",
+     "topic": "subgoal:amortization-schedule",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Find a percent of a base amount (stage 2)",
+     "topic": "secondary-t5-43-percent-applications-grade-7",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.all-loan-interest-deductible",
+    "mc.finance.credit-treated-as-deduction"
+   ],
+   "standards": [
+    "MA.912.FL.3.7",
+    "MA.912.FL.3.8",
+    "MA.912.FL.3.9"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "mortgage-closing-costs",
+   "stage": 2,
+   "order": 17,
+   "title": "Calculate mortgage closing costs: points, origination, brokerage, documentary stamps and prorated expenses",
+   "new_element": "Closing costs as rate-based fees: points (1 point = 1% of the loan), origination fee, a brokerage fee under a supplied cap on the net or gross loan, documentary stamp tax per $100, and expenses prorated by days",
+   "cases": "Florida examples with supplied, dated rates (for example, documentary stamp tax on the note at a stated rate per $100 or fraction of $100). A brokerage fee computed on the net loan vs the gross loan (fee financed into the loan). Property tax prorated between seller and buyer by days. Loans $100,000-$500,000. Calculator allowed.",
+   "prior": [
+    {
+     "skill": "subgoal:mortgage-terms",
+     "topic": "subgoal:mortgage-terms",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Find a percent of a base amount (stage 2)",
+     "topic": "secondary-t5-43-percent-applications-grade-7",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Round money to the cent with a stated rule (round-to-cent, stage 2)",
+     "topic": "secondary-t5-43-percent-applications-grade-7",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.prorates-by-months-when-days-stated",
+    "mc.finance.mortgage-points-based-on-home-price"
+   ],
+   "standards": [
+    "MA.912.FL.3.9"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "mortgage-term-comparison",
+   "stage": 2,
+   "order": 18,
+   "title": "Compare 15- and 30-year mortgages by payment, total interest and equity",
+   "new_element": "Shortening the term raises the payment by much less than double but cuts total interest sharply and builds equity faster",
+   "cases": "15- vs 30-year loans with supplied rates (the 15-year rate usually lower); different down payments; equity after k years read from the schedule; spreadsheet. Same loan amount within each comparison.",
+   "prior": [
+    {
+     "skill": "subgoal:loan-payment-formula",
+     "topic": "subgoal:loan-payment-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:amortization-schedule",
+     "topic": "subgoal:amortization-schedule",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:mortgage-terms",
+     "topic": "subgoal:mortgage-terms",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.compares-totals-of-different-loan-amounts",
+    "mc.finance.halving-term-doubles-payment"
+   ],
+   "standards": [
+    "HSA-SSE.B.4",
+    "MA.912.FL.3.9"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "max-affordable-loan",
+   "stage": 2,
+   "order": 19,
+   "title": "Find the largest affordable loan from a debt-to-income cap",
+   "new_element": "Working backward: the debt-to-income cap gives the largest payment, and P = M(1 - (1 + i)^(-n))/i gives the largest loan that payment supports",
+   "cases": "Supplied DTI caps (for example 28% for housing, 36% for all debt), gross monthly income and other debt payments; taxes and insurance supplied or excluded as stated. The rearranged formula is supplied (or a spreadsheet PV function is used), and the answer is checked by putting it back into the payment formula. Calculator or spreadsheet.",
+   "prior": [
+    {
+     "skill": "subgoal:loan-payment-formula",
+     "topic": "subgoal:loan-payment-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:mortgage-terms",
+     "topic": "subgoal:mortgage-terms",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Find a percent of a base amount (stage 2)",
+     "topic": "secondary-t5-43-percent-applications-grade-7",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.loan-amount-as-payment-over-rate",
+    "mc.finance.payments-times-periods-ignores-interest",
+    "mc.finance.confuses-gross-and-net"
+   ],
+   "standards": [
+    "MA.912.FL.3.9",
+    "MA.912.FL.3.10"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "payoff-time-and-target-payment",
+   "stage": 2,
+   "order": 20,
+   "title": "Find the payment needed to pay off a debt by a date, and the payoff time for a fixed payment",
+   "new_element": "Solving the loan relation for the unknown: the payment for a known n (payoff date), or the number of payments for a known payment (by spreadsheet to the first month the balance reaches 0, or by n = -log(1 - iP/M)/log(1 + i)), with a smaller last payment",
+   "cases": "Credit-card and loan balances with no new charges; target dates of 1-5 years. Spreadsheet route always available; the logarithm route for students who have studied logarithms. A payment at or below the interest gives no payoff (the log is undefined), linked back to stage 1. Round the payoff time up to whole payments. Calculator or spreadsheet.",
+   "prior": [
+    {
+     "skill": "subgoal:card-balance-over-months",
+     "topic": "subgoal:card-balance-over-months",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:loan-payment-formula",
+     "topic": "subgoal:loan-payment-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solve a*b^(ct) = d with a logarithm (solve-by-log, stage 2; log route only)",
+     "topic": "secondary-t7-08-exponential-and-logarithmic-functions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.whole-payment-reduces-balance",
+    "mc.mul-div.drops-remainder"
+   ],
+   "standards": [
+    "MA.912.FL.3.11",
+    "HSF-LE.A.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "cash-vs-financing",
+   "stage": 3,
+   "order": 21,
+   "title": "Weigh paying cash against financing for a stated purchase and recommend an option",
+   "new_element": "A decision that combines the computed difference in total cost with non-cost factors (emergency reserve, opportunity cost, building credit, risk of debt, cash flow), for an individual and for a business",
+   "cases": "A tank of gas paid by cash, by card paid in full, or by card over 2 months; an appliance; business equipment that a business could pay for in cash or finance. Recommend and state when the recommendation would change.",
+   "prior": [
+    {
+     "skill": "subgoal:durable-total-cost",
+     "topic": "subgoal:durable-total-cost",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:payment-options",
+     "topic": "subgoal:payment-options",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Build, check and defend a percent model to choose between offers (compare-offers, stage 3)",
+     "topic": "secondary-t5-43-percent-applications-grade-7",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.loan-cost-judged-by-rate-or-payment-alone",
+    "mc.finance.all-borrowing-is-bad"
+   ],
+   "standards": [
+    "MA.912.FL.3.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "credit-score-buying-power",
+   "stage": 3,
+   "order": 22,
+   "title": "Explain how purchases and deferred payments affect a credit score and quantify how a score changes buying power",
+   "new_element": "Linking score to buying power: a score band sets qualification and the rate (from a supplied table), which changes the payment, the total interest and the largest affordable loan",
+   "cases": "Supplied rate tables by score band for a mortgage and an auto loan. Qualitative scenarios: a new installment loan, a deferred-payment plan paid late at the end of the promotion, paying off a car loan, a maxed-out card. Explain each scenario's likely effect through the factor categories.",
+   "prior": [
+    {
+     "skill": "subgoal:credit-score-factors",
+     "topic": "subgoal:credit-score-factors",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal:max-affordable-loan",
+     "topic": "subgoal:max-affordable-loan",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:loan-payment-formula",
+     "topic": "subgoal:loan-payment-formula",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.score-affects-only-approval",
+    "mc.finance.few-rate-points-barely-matter"
+   ],
+   "standards": [
+    "MA.912.FL.3.10"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "compare-student-loan-plans",
+   "stage": 3,
+   "order": 23,
+   "title": "Compare student-loan options and repayment plans and defend a choice",
+   "new_element": "Choosing a student-loan option by varying amount, rate, term, subsidy and deferment or forbearance in a spreadsheet and weighing total cost against monthly affordability and risk",
+   "cases": "Subsidized vs unsubsidized vs PLUS vs private (supplied, dated terms); standard vs extended repayment; forbearance that adds capitalized interest; the supplied interest deduction. Recommend for a stated student and starting salary.",
+   "prior": [
+    {
+     "skill": "subgoal:student-loan-cost",
+     "topic": "subgoal:student-loan-cost",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:loan-interest-tax-effect",
+     "topic": "subgoal:loan-interest-tax-effect",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.loan-cost-judged-by-rate-or-payment-alone",
+    "mc.finance.deferment-stops-all-interest"
+   ],
+   "standards": [
+    "MA.912.FL.3.7"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "points-break-even",
+   "stage": 3,
+   "order": 24,
+   "title": "Decide whether to buy mortgage points using the break-even time",
+   "new_element": "Break-even time for points = cost of the points / monthly payment saving, compared with how long the buyer expects to keep the loan",
+   "cases": "A higher rate with fewer points vs a lower rate with more points (0-2 points); total cost over a stated horizon (5 or 10 years) as a check; the break-even rounded up to whole months.",
+   "prior": [
+    {
+     "skill": "subgoal:mortgage-closing-costs",
+     "topic": "subgoal:mortgage-closing-costs",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:loan-payment-formula",
+     "topic": "subgoal:loan-payment-formula",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.chooses-mortgage-points-by-rate-alone",
+    "mc.finance.points-without-break-even-vs-holding-time"
+   ],
+   "standards": [
+    "MA.912.FL.3.9"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "arm-rate-risk",
+   "stage": 3,
+   "order": 25,
+   "title": "Quantify an adjustable-rate mortgage's reset risk and recommend fixed or adjustable for a stated buyer",
+   "new_element": "At each reset the adjustable-rate payment is recomputed from the remaining balance, the new rate and the remaining term, so its payment risk can be measured against a fixed-rate loan",
+   "cases": "5/1 and 7/1 ARMs with supplied caps; worst-case reset under the cap; balance after the fixed period from the schedule; compare with a fixed-rate payment; recommend for a stated buyer (time horizon, income stability).",
+   "prior": [
+    {
+     "skill": "subgoal:amortization-schedule",
+     "topic": "subgoal:amortization-schedule",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:loan-payment-formula",
+     "topic": "subgoal:loan-payment-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:mortgage-term-comparison",
+     "topic": "subgoal:mortgage-term-comparison",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.arm-reset-on-original-loan",
+    "mc.finance.adjustable-rate-cannot-rise"
+   ],
+   "standards": [
+    "MA.912.FL.3.9"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "debt-payoff-plan",
+   "stage": 3,
+   "order": 26,
+   "title": "Establish, compare and defend a payoff plan for several debts",
+   "new_element": "A multi-debt payoff plan: pay every minimum, put the extra money on one target debt (highest rate first = avalanche, smallest balance first = snowball), and compare plans by payoff time and total interest",
+   "cases": "2-4 debts with a fixed monthly budget, for an individual (cards, a car loan) and a business (a line of credit, an equipment loan); a consolidation-loan alternative. Spreadsheet. Defend a plan with its timeline and the interest saved.",
+   "prior": [
+    {
+     "skill": "subgoal:card-balance-over-months",
+     "topic": "subgoal:card-balance-over-months",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:payoff-time-and-target-payment",
+     "topic": "subgoal:payoff-time-and-target-payment",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Run a model over a range of inputs in a spreadsheet (scenario-table, stage 2; entry-checked)",
+     "topic": "v2.extension.technology-projects",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.splits-extra-payments-evenly",
+    "mc.finance.snowball-always-saves-most"
+   ],
+   "standards": [
+    "MA.912.FL.3.11"
+   ],
+   "scope": "state"
+  }
+ ]
+}

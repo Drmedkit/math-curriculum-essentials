@@ -1,0 +1,807 @@
+{
+ "id": "us.functions.sum-difference-double-angle-and-half-angle-identities",
+ "title": "Sum, difference, double-angle and half-angle identities",
+ "strand": "Functions & Trigonometry",
+ "grade": "HS",
+ "grade_note": "Precalculus (grades 11-12). HSF-TF.C.9 is a CCSSM (+) standard; Florida B.E.S.T. (MA.912.T.1.6) and Texas TEKS (P.5M) require the content in Precalculus; matches AP Precalculus 3.12. Integrated-pathway tag: Integrated Math IV / Precalculus.",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Show with a numerical counterexample that sin, cos and tan do not distribute over a sum or a multiple. Derive cos(A - B) = cos A cos B + sin A sin B from equal chord lengths on the unit circle (distance formula). From it, derive cos(A + B), sin(A ± B), tan(A ± B), the double-angle formulas (all three forms of cos 2x), the power-reducing formulas and the half-angle formulas, stating the tangent restrictions (A, B, A ± B or 2x not equal to π/2 + kπ) and the step each restriction comes from."
+  },
+  {
+   "stage": 2,
+   "text": "Find exact values such as sin 15°, cos 105°, tan(7π/12) and sin(π/8). Given one ratio and the quadrant of each angle, find sin, cos and tan of A ± B, 2θ and θ/2 and name the quadrant of the result. Expand and condense expressions such as sin 3x cos x - cos 3x sin x, rewrite a sin x + b cos x as R sin(x + φ), and convert products to sums and sums to products. Target: at least 90% correct on mixed item sets."
+  },
+  {
+   "stage": 3,
+   "text": "Choose among the sum, difference, double-angle and half-angle identities to simplify expressions and to verify identities as a chain of justified rewrites with every restriction stated. Solve equations such as sin 2x = cos x and cos 2x = sin x on [0, 2π) without losing solutions, and use the identities in modeling problems (projectile range, two combined waves), interpreting each solution in context."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSF-TF.C.9"
+  ],
+  "teks": [
+   "P.5M",
+   "P.5N"
+  ],
+  "best": [
+   "MA.912.T.1.6",
+   "MA.912.T.1.7"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "not-distributive",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "cos-difference-proof",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t6-24-coordinate-geometry-distance-midpoint-and-slope-proofs",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "cos-difference-proof",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-04-trigonometric-identities",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "not-distributive",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-04-trigonometric-identities",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "cos-difference-proof",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t8-04-trigonometric-identities",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "sum-difference-family",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t8-04-trigonometric-identities",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "choose-identity-verify",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-04-trigonometric-identities",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "multiple-angle-equations",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-05-solving-trigonometric-equations",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "multiple-angle-equations",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t8-05-solving-trigonometric-equations",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "multiple-angle-modeling",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-02-graphing-trigonometric-functions",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "exact-sum-difference-values",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-02-graphing-trigonometric-functions",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "harmonic-form",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-03-inverse-trigonometric-functions",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "harmonic-form",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-06-law-of-sines-and-law-of-cosines",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "cos-difference-proof",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "not-distributive",
+   "stage": 1,
+   "order": 1,
+   "title": "Show that trig functions do not distribute over sums or multiples",
+   "new_element": "Non-linearity of sin, cos and tan: f(A + B) and f(2x) are generally not f(A) + f(B) and 2 f(x)",
+   "cases": "sin(30° + 60°) vs sin 30° + sin 60°; cos(π/3 + π/6) vs cos π/3 + cos π/6; sin 2x vs 2 sin x at x = π/6; tan(π/4 + π/4) vs 2 tan(π/4); the rare inputs where equality happens to hold (A = 0 or B = 0, x = 0) are not evidence of an identity",
+   "prior": [
+    {
+     "skill": "Exact sin, cos, tan of special angles in all quadrants",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Disprove a proposed identity with one counterexample; finite checks do not prove",
+     "topic": "secondary-t8-04-trigonometric-identities",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read trig notation: sin 2x vs 2 sin x, sin(A + B) as a function of one input",
+     "topic": "secondary-t8-04-trigonometric-identities",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.function-distributes-over-sum",
+    "mc.trig-functions.pulls-coefficient-out-of-argument"
+   ],
+   "standards": [
+    "HSF-TF.C.9",
+    "MA.912.T.1.6",
+    "P.5M"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "cos-difference-proof",
+   "stage": 1,
+   "order": 2,
+   "title": "Derive cos(A - B) from equal chord lengths on the unit circle",
+   "new_element": "Chord-length argument: the chord from P(A) to P(B) equals the chord from (1, 0) to P(A - B) because both subtend the same central angle (a rotation preserves distance); equating squared distances gives cos(A - B) = cos A cos B + sin A sin B",
+   "cases": "Points P(A) = (cos A, sin A), P(B) = (cos B, sin B), Q = (cos(A - B), sin(A - B)), R = (1, 0); expand both squared distances, collapse cos² + sin² = 1 three times; argue validity for all real A and B (any quadrants, A < B, negative angles); optional alternative route: law of cosines on the triangle O P(A) P(B)",
+   "prior": [
+    {
+     "skill": "Coordinates of the terminal point (cos θ, sin θ) for any real θ",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Distance formula as the Pythagorean theorem on coordinates; compare squared distances",
+     "topic": "secondary-t6-24-coordinate-geometry-distance-midpoint-and-slope-proofs",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Pythagorean identity and its rearranged forms; expanding squares of trig binomials",
+     "topic": "secondary-t8-04-trigonometric-identities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Trig functions are not distributive",
+     "topic": "subgoal:not-distributive",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Law of cosines (alternative derivation of the chord length)",
+     "topic": "secondary-t8-06-law-of-sines-and-law-of-cosines",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.proof-covers-only-drawn-case"
+   ],
+   "standards": [
+    "HSF-TF.C.9",
+    "MA.912.T.1.6",
+    "P.5M"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sum-difference-family",
+   "stage": 1,
+   "order": 3,
+   "title": "Derive cos(A + B) and sin(A ± B) from cos(A - B)",
+   "new_element": "Deriving new identities by substitution into a proven identity: B to -B (even/odd identities) for cos(A + B), and sin θ = cos(π/2 - θ) (cofunction) for sin(A - B) and sin(A + B)",
+   "cases": "cos(A + B) = cos A cos B - sin A sin B; sin(A + B) = sin A cos B + cos A sin B; sin(A - B) = sin A cos B - cos A sin B; sign pattern check with A = B (cos 0 = 1, sin 0 = 0); degrees and radians",
+   "prior": [
+    {
+     "skill": "cos(A - B) formula",
+     "topic": "subgoal:cos-difference-proof",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Even/odd identities sin(-θ) = -sin θ, cos(-θ) = cos θ",
+     "topic": "secondary-t8-04-trigonometric-identities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Cofunction identities for every angle",
+     "topic": "secondary-t8-04-trigonometric-identities",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.sum-formula-sign-mix"
+   ],
+   "standards": [
+    "HSF-TF.C.9",
+    "MA.912.T.1.6",
+    "P.5M"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "tan-sum-difference",
+   "stage": 1,
+   "order": 4,
+   "title": "Derive tan(A ± B) and state its restrictions",
+   "new_element": "Tangent sum/difference formula tan(A ± B) = (tan A ± tan B)/(1 ∓ tan A tan B) with the restriction introduced by dividing numerator and denominator by cos A cos B",
+   "cases": "Derivation from sin(A ± B)/cos(A ± B); restrictions A, B, A ± B ≠ π/2 + kπ; boundary checks: tan(π/4 + π/4) gives a zero denominator, matching tan(π/2) undefined; tan(π/2 + π/4) cannot use the formula, so use the cofunction route (-cot π/4 = -1)",
+   "prior": [
+    {
+     "skill": "Sine and cosine sum/difference formulas",
+     "topic": "subgoal:sum-difference-family",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "tan x = sin x / cos x as a rewriting move; common domain of an identity",
+     "topic": "secondary-t8-04-trigonometric-identities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Combine and simplify trig fractions (complex fractions)",
+     "topic": "secondary-t8-04-trigonometric-identities",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.tan-sum-formula-with-undefined-tangent",
+    "mc.trig-functions.no-formula-means-no-value"
+   ],
+   "standards": [
+    "HSF-TF.C.9",
+    "MA.912.T.1.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "double-angle-derivation",
+   "stage": 1,
+   "order": 5,
+   "title": "Derive the double-angle formulas as the case A = B",
+   "new_element": "Double-angle formulas sin 2x = 2 sin x cos x, cos 2x = cos²x - sin²x = 2cos²x - 1 = 1 - 2sin²x, tan 2x = 2 tan x/(1 - tan²x), and converting among the three cos 2x forms with the Pythagorean identity",
+   "cases": "Set A = B in the sum formulas; convert cos 2x to one function only (cos or sin); tan 2x restrictions x ≠ π/2 + kπ and 2x ≠ π/2 + kπ (x ≠ π/4 + kπ/2); check sin 2x vs 2 sin x numerically",
+   "prior": [
+    {
+     "skill": "Sum formulas for sin, cos, tan",
+     "topic": "subgoal:tan-sum-difference",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Rearranged Pythagorean forms",
+     "topic": "secondary-t8-04-trigonometric-identities",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.one-form-of-cos-2x",
+    "mc.trig-functions.pulls-coefficient-out-of-argument"
+   ],
+   "standards": [
+    "HSF-TF.C.9",
+    "MA.912.T.1.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "power-reducing",
+   "stage": 1,
+   "order": 6,
+   "title": "Derive the power-reducing formulas from the cos 2x forms",
+   "new_element": "Solving a cos 2u form for a square: cos²u = (1 + cos 2u)/2, sin²u = (1 - cos 2u)/2, tan²u = (1 - cos 2u)/(1 + cos 2u)",
+   "cases": "Rearrange 2cos²u - 1 and 1 - 2sin²u; rewrite sin²x, cos²(3x), sin²x cos²x with first powers of cosine; tan² restriction cos 2u ≠ -1",
+   "prior": [
+    {
+     "skill": "Three forms of cos 2x",
+     "topic": "subgoal:double-angle-derivation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Rearrange an identity; factor trig chunks",
+     "topic": "secondary-t8-04-trigonometric-identities",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.power-reducing-halves-angle"
+   ],
+   "standards": [
+    "MA.912.T.1.6",
+    "MA.912.T.1.7"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "half-angle-derivation",
+   "stage": 1,
+   "order": 7,
+   "title": "Derive the half-angle formulas and fix the sign by the quadrant of the half angle",
+   "new_element": "Half-angle formulas sin(u/2) = ±√((1 - cos u)/2), cos(u/2) = ±√((1 + cos u)/2), tan(u/2) = (1 - cos u)/sin u = sin u/(1 + cos u), with the ± sign chosen by the quadrant of u/2, not of u",
+   "cases": "Substitute x = u/2 into the power-reducing forms and take square roots; sign from the interval of u/2 (u in (π, 3π/2) gives u/2 in (π/2, 3π/4)); the two radical-free tangent forms and their restrictions (sin u ≠ 0, cos u ≠ -1)",
+   "prior": [
+    {
+     "skill": "Power-reducing formulas",
+     "topic": "subgoal:power-reducing",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Sign selection by quadrant after taking a square root",
+     "topic": "secondary-t8-04-trigonometric-identities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signs of sin, cos, tan by quadrant; dividing an angle interval by 2",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.sign-from-wrong-angles-quadrant",
+    "mc.trig-functions.leaves-plus-minus-unresolved"
+   ],
+   "standards": [
+    "MA.912.T.1.6"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "exact-sum-difference-values",
+   "stage": 2,
+   "order": 8,
+   "title": "Find exact values by writing an angle as a sum or difference of special angles",
+   "new_element": "Decomposing a non-special angle into two special angles (15° = 45° - 30°, 105° = 60° + 45°, 7π/12 = π/3 + π/4, 5π/12 = π/4 + π/6) to evaluate it exactly",
+   "cases": "sin 15° = (√6 - √2)/4; cos 105° = (√2 - √6)/4; tan(7π/12) = -(2 + √3); sin 165°, cos(-π/12); radian decompositions need common denominators of π fractions; tangent results may be left unrationalized or simplified by a conjugate",
+   "prior": [
+    {
+     "skill": "Sum/difference formulas for sin, cos, tan",
+     "topic": "subgoal:tan-sum-difference",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Exact values of special angles in all quadrants",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add and subtract rational multiples of π",
+     "topic": "secondary-t8-02-graphing-trigonometric-functions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply by a conjugate as a form of 1",
+     "topic": "secondary-t8-04-trigonometric-identities",
+     "level": "accurate",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.function-distributes-over-sum",
+    "mc.trig-functions.splits-into-non-special-angles"
+   ],
+   "standards": [
+    "HSF-TF.C.9",
+    "MA.912.T.1.6",
+    "P.5M"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "two-angle-values",
+   "stage": 2,
+   "order": 9,
+   "title": "Find sin, cos and tan of A ± B from one ratio of each angle and their quadrants",
+   "new_element": "Assembling the full ratio sets of two angles (each found from one ratio and a quadrant) inside a sum/difference formula, and locating A ± B from the signs of the results",
+   "cases": "Pythagorean-triple ratios (3/5, 5/13, 8/17) and radical ratios; angles in different quadrants; given tan or sec instead of sin/cos; deciding the quadrant of A + B from the signs of sin(A + B) and cos(A + B)",
+   "prior": [
+    {
+     "skill": "Find the other ratios from one ratio and the quadrant (including from tan, sec, csc, cot)",
+     "topic": "secondary-t8-04-trigonometric-identities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Sum/difference formulas",
+     "topic": "subgoal:tan-sum-difference",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.drops-negative-root-of-even-power",
+    "mc.trig-functions.one-angles-ratio-for-both"
+   ],
+   "standards": [
+    "HSF-TF.C.9",
+    "MA.912.T.1.6",
+    "P.5M"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "double-angle-values",
+   "stage": 2,
+   "order": 10,
+   "title": "Find sin 2θ, cos 2θ and tan 2θ from one ratio and the quadrant of θ",
+   "new_element": "Locating 2θ from the interval of θ and choosing the cos 2θ form that uses the given ratio directly",
+   "cases": "Given sin θ, cos θ or tan θ in any quadrant; choosing 1 - 2sin²θ when sin θ is given; checking the quadrant of 2θ (θ in (π, 3π/2) gives 2θ in (2π, 3π)) against the signs of the answers; tan 2θ undefined cases",
+   "prior": [
+    {
+     "skill": "Double-angle formulas",
+     "topic": "subgoal:double-angle-derivation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Find the other ratios from one ratio and the quadrant",
+     "topic": "secondary-t8-04-trigonometric-identities",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.sign-from-wrong-angles-quadrant",
+    "mc.trig-functions.pulls-coefficient-out-of-argument"
+   ],
+   "standards": [
+    "HSF-TF.C.9",
+    "MA.912.T.1.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "half-angle-values",
+   "stage": 2,
+   "order": 11,
+   "title": "Find exact half-angle values with the correct sign",
+   "new_element": "Evaluating half-angle values: locate θ/2, choose the sign, and simplify a nested radical expression",
+   "cases": "sin(π/8) = √(2 - √2)/2, cos 165°, tan 22.5° = √2 - 1; given cos θ and the interval of θ, find sin(θ/2), cos(θ/2), tan(θ/2); use the radical-free tangent forms; equivalent forms of a result accepted",
+   "prior": [
+    {
+     "skill": "Half-angle formulas and the sign rule",
+     "topic": "subgoal:half-angle-derivation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Exact values of special angles",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Find the other ratios from one ratio and the quadrant",
+     "topic": "secondary-t8-04-trigonometric-identities",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.sign-from-wrong-angles-quadrant",
+    "mc.trig-functions.pulls-coefficient-out-of-argument"
+   ],
+   "standards": [
+    "MA.912.T.1.6"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "expand-condense",
+   "stage": 2,
+   "order": 12,
+   "title": "Expand and condense expressions with the sum, difference and double-angle patterns",
+   "new_element": "Reading a formula right to left: recognizing an expanded sum/difference or double-angle pattern and condensing it to a single function of one angle",
+   "cases": "Condense sin 3x cos x - cos 3x sin x = sin 2x; cos 75° cos 15° + sin 75° sin 15° = 1/2; 2 sin(π/12) cos(π/12) = 1/2; cos²x - sin²x; (tan 50° - tan 20°)/(1 + tan 50° tan 20°) = √3/3; expand sin(x + π/3), cos(x - π/2) to recover cofunctions, cos 3x in powers of cos x",
+   "prior": [
+    {
+     "skill": "Sum/difference formulas",
+     "topic": "subgoal:tan-sum-difference",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Double-angle formulas",
+     "topic": "subgoal:double-angle-derivation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Treat sin x and cos x as algebraic chunks: expand and factor",
+     "topic": "secondary-t8-04-trigonometric-identities",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.condenses-mismatched-pairs",
+    "mc.trig-functions.sum-formula-sign-mix"
+   ],
+   "standards": [
+    "HSF-TF.C.9",
+    "MA.912.T.1.6",
+    "MA.912.T.1.7",
+    "P.5M"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "harmonic-form",
+   "stage": 2,
+   "order": 13,
+   "title": "Rewrite a sin x + b cos x as R sin(x + φ)",
+   "new_element": "Matching a sin x + b cos x to the expanded R sin(x + φ) = R cos φ sin x + R sin φ cos x, so R = √(a² + b²), cos φ = a/R, sin φ = b/R with φ in the quadrant fixed by the signs of a and b",
+   "cases": "Special φ (sin x + √3 cos x = 2 sin(x + π/3); cos x - sin x = √2 sin(x + 3π/4)); non-special φ with a calculator (3 sin x - 4 cos x = 5 sin(x + φ), φ ≈ -0.927); read the amplitude, maximum, minimum and phase shift; optional form R cos(x - δ)",
+   "prior": [
+    {
+     "skill": "Sine sum formula",
+     "topic": "subgoal:expand-condense",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Amplitude and phase shift of a sinusoid",
+     "topic": "secondary-t8-02-graphing-trigonometric-functions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Find an angle from a ratio (inverse trig, calculator principal values) and adjust its quadrant",
+     "topic": "secondary-t8-03-inverse-trigonometric-functions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.right-triangles-trig.adds-lengths-not-squares",
+    "mc.trig-functions.arctan-without-quadrant-correction"
+   ],
+   "standards": [
+    "HSF-TF.C.9",
+    "MA.912.T.1.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "product-sum-conversion",
+   "stage": 2,
+   "order": 14,
+   "title": "Convert products to sums and sums to products",
+   "new_element": "Product-to-sum forms obtained by adding or subtracting two sum/difference formulas (e.g. sin A cos B = ½[sin(A + B) + sin(A - B)]) and the sum-to-product forms obtained by the substitution A + B = u, A - B = v",
+   "cases": "sin 75° cos 15° = (2 + √3)/4; 2 cos 3x cos x = cos 4x + cos 2x; cos 3x + cos x = 2 cos 2x cos x; sin 5x - sin x; the four product-to-sum and four sum-to-product forms supplied on a reference sheet",
+   "prior": [
+    {
+     "skill": "Sum/difference formulas",
+     "topic": "subgoal:tan-sum-difference",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Expand and condense sum/difference patterns",
+     "topic": "subgoal:expand-condense",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.function-distributes-over-sum",
+    "mc.trig-functions.drops-conversion-factor",
+    "mc.trig-functions.multiplies-arguments"
+   ],
+   "standards": [
+    "MA.912.T.1.6",
+    "MA.912.T.1.7"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "choose-identity-verify",
+   "stage": 3,
+   "order": 15,
+   "title": "Choose a multiple-angle identity to simplify or verify, keeping the restrictions",
+   "new_element": "Strategy choice among sum, double-angle and half-angle identities (match the angles first, choose the cos 2x form that cancels, or power-reduce) inside a proof, with the restrictions of both sides stated",
+   "cases": "sin 2x/(1 + cos 2x) = tan x (both sides undefined at x = π/2 + kπ); cos⁴x - sin⁴x = cos 2x (all reals); (1 - cos 2x)/sin 2x = tan x; sin 3x = 3 sin x - 4 sin³x; cos(x + y) cos(x - y) = cos²x - sin²y; a flawed proof that divides by sin x to audit; a false claim (cos 2x = 2 cos x - 1) to reject with a counterexample",
+   "prior": [
+    {
+     "skill": "Write a valid identity proof as a chain of justified rewrites; choose a proof strategy",
+     "topic": "secondary-t8-04-trigonometric-identities",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Track domain changes after cancellation; repair steps that add restrictions",
+     "topic": "secondary-t8-04-trigonometric-identities",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Expand and condense multiple-angle patterns",
+     "topic": "subgoal:expand-condense",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Power-reducing and half-angle forms",
+     "topic": "subgoal:half-angle-derivation",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.rational-radical.division-preserves-identity-domain",
+    "mc.trig-functions.works-both-sides-to-true-statement"
+   ],
+   "standards": [
+    "HSF-TF.C.9",
+    "MA.912.T.1.6",
+    "MA.912.T.1.7",
+    "P.5M"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "multiple-angle-equations",
+   "stage": 3,
+   "order": 16,
+   "title": "Solve equations that need a sum, double-angle or half-angle substitution",
+   "new_element": "Rewriting a multiple-angle equation into one function of one angle (via a double-angle or sum formula), then factoring rather than dividing, before applying the basic solving routine",
+   "cases": "sin 2x = cos x on [0, 2π) (factor cos x(2 sin x - 1) = 0: π/6, π/2, 5π/6, 3π/2); cos 2x = sin x (quadratic in sin x: π/6, 5π/6, 3π/2); cos 2x + cos x = 0; sin x + √3 cos x = 1 via the R sin(x + φ) form; sin x cos x = 1/4 condensed to sin 2x = 1/2 (scaled argument); half-angle substitution only in state-scope items; general solutions with k",
+   "prior": [
+    {
+     "skill": "Solve f(x) = c on an interval and in general form, including scaled arguments",
+     "topic": "secondary-t8-05-solving-trigonometric-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Factor instead of dividing by sin x or cos x",
+     "topic": "secondary-t8-04-trigonometric-identities",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Factor a quadratic in a trig function",
+     "topic": "secondary-t8-04-trigonometric-identities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Choose the cos 2x form that leaves one function",
+     "topic": "subgoal:double-angle-values",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Harmonic form R sin(x + φ)",
+     "topic": "subgoal:harmonic-form",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.omits-nonzero-divisor-condition",
+    "mc.trig-functions.transforms-only-one-solution-family"
+   ],
+   "standards": [
+    "HSF-TF.C.9",
+    "MA.912.T.1.6",
+    "P.5N"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "multiple-angle-modeling",
+   "stage": 3,
+   "order": 17,
+   "title": "Use the identities in modeling problems and interpret the solutions",
+   "new_element": "Using an identity to turn a model into a form whose maximum, amplitude or solutions can be read and interpreted in the context",
+   "cases": "Projectile range R = (v₀²/32) sin 2θ (feet, g = 32 ft/s²): maximum at 45°, two launch angles for one range (v₀ = 80 ft/s, R = 100 ft gives θ = 15° or 75°); two same-period waves y = 3 sin t + 4 cos t combined into 5 sin(t + φ) (maximum displacement and first time it occurs); rectangle inscribed in a semicircle with area r² sin 2θ; calculator allowed and marked",
+   "prior": [
+    {
+     "skill": "Turn a question about a supplied periodic model into an equation; interpret all solutions in the context's domain",
+     "topic": "secondary-t8-05-solving-trigonometric-equations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Solve multiple-angle equations",
+     "topic": "subgoal:multiple-angle-equations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Harmonic form and its amplitude/phase",
+     "topic": "subgoal:harmonic-form",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.context-domain-all-reals",
+    "mc.trig-functions.omits-symmetric-solution-branch"
+   ],
+   "standards": [
+    "HSF-TF.C.9",
+    "MA.912.T.1.6",
+    "P.5N"
+   ],
+   "scope": "core"
+  }
+ ]
+}

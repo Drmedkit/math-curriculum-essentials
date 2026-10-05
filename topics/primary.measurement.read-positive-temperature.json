@@ -1,0 +1,749 @@
+{
+ "id": "primary.measurement.read-positive-temperature",
+ "title": "Read temperature: above zero",
+ "strand": "Measurement",
+ "grade": "3",
+ "grade_note": "3",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "On equally spaced °F thermometers with readings from 0 to 100 °F, find how many degrees each gap stands for (steps of 1, 2, 5 or 10) from two labels and the number of gaps between them, and explain why every gap on one scale is worth the same number of degrees (at least 9 of 10 step items correct; cutoff provisional, to calibrate in pilot)."
+  },
+  {
+   "stage": 2,
+   "text": "Read positive whole-degree temperatures: first in °F (1-120 °F on single-scale liquid thermometers, including cropped scales and steps of 2, 5 or 10, then on dial thermometers, and to the nearest whole degree when the liquid ends exactly midway between two marks); then in °C (1-50 °C); then on dual-scale thermometers at or above 32 °F / 0 °C. Write each reading with its unit, compare two or three readings in the same unit (warmer, colder, equal), including readings on differently drawn scales, and find how many degrees warmer or colder one same-unit reading is than another."
+  },
+  {
+   "stage": 3,
+   "text": "Justify a thermometer reading by naming the reference label, the step and the number of steps; find and correct errors in someone else's reading; mark a given temperature on a blank scale; and use a justified reading (and, where asked, a same-unit difference) to answer a simple threshold question in a real-world context."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "2.MD.B.6",
+   "2.NBT.A.2",
+   "1.NBT.A.1",
+   "2.NBT.A.4",
+   "3.MD.A.2",
+   "4.MD.A.2"
+  ],
+  "teks": [
+   "1.5B",
+   "2.2D",
+   "2.2E",
+   "2.2F",
+   "2.9C"
+  ],
+  "best": [
+   "MA.3.M.1.1",
+   "MA.3.M.1.2",
+   "MA.3.NSO.1.3"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.numbers.number-sense-to-100",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "thermometer-vertical-scale",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.measurement.measure-length-ruler",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "equal-gaps-equal-change",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.number-sense-to-1000",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "read-unlabeled-mark",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.addition-to-100",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "temperature-difference",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "thermometer-vertical-scale",
+   "stage": 1,
+   "order": 1,
+   "title": "See a thermometer as a vertical number line: higher on the scale means a bigger number and warmer",
+   "new_element": "vertical orientation of a measurement scale (up = more = warmer)",
+   "cases": "Fully labeled °F liquid thermometer drawn from 0 to 100 °F with labels every 10 (0 shown only as the bottom reference mark), then a fully labeled step-1 segment within 100; compare with a horizontal number line; two thermometers with different column heights on the same scale. All stage-1 numbers stay within 0-100.",
+   "prior": [
+    {
+     "skill": "Read and order whole-number labels to 100",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.count.counts-from-wrong-end"
+   ],
+   "standards": [
+    "2.MD.B.6",
+    "2.2F",
+    "MA.3.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "read-at-labeled-mark",
+   "stage": 1,
+   "order": 2,
+   "title": "Read the temperature where the liquid ends when that mark is labeled, and record it with °F",
+   "new_element": "reading point = top of the liquid column (not the bulb, not the top label)",
+   "cases": "Liquid-column thermometers only; liquid ends exactly on a labeled mark; the largest label (100) printed at the top as a distractor; readings and labels within 0-100 °F. Dial thermometers come later as a separate sub-goal (read-dial-thermometer).",
+   "prior": [
+    {
+     "skill": "Thermometer as vertical scale",
+     "topic": "subgoal:thermometer-vertical-scale",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read whole-number labels to 100",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.compares-across-different-scales",
+    "mc.data-displays.axis-ceiling-as-observed-maximum",
+    "mc.measurement-units.thermometer-bulb-as-reading-location"
+   ],
+   "standards": [
+    "MA.3.M.1.1",
+    "2.MD.B.6",
+    "2.2F"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "equal-gaps-equal-change",
+   "stage": 1,
+   "order": 3,
+   "title": "Explain that equal gaps between marks stand for equal temperature changes; count gaps, not marks",
+   "new_element": "uniform scale: equal distance on the thermometer = equal number of degrees",
+   "cases": "Fully labeled scales with step 1 and step 2 in the same drawing format (within 0-100 °F); count gaps from 10 to 18 when the marks are 10, 12, 14, 16, 18; decoy 'broken' scale with equally spaced labels 0, 10, 15, 30",
+   "prior": [
+    {
+     "skill": "Count unit intervals on a ruler from a start mark, not the marks themselves",
+     "topic": "primary.measurement.measure-length-ruler",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read at labeled marks",
+     "topic": "subgoal:read-at-labeled-mark",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.unequal-scale-steps",
+    "mc.measurement-units.misjudges-interval-value",
+    "mc.count.counts-points-not-intervals"
+   ],
+   "standards": [
+    "2.MD.B.6",
+    "3.MD.A.2",
+    "4.MD.A.2",
+    "MA.3.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "equal-step-sequences",
+   "stage": 1,
+   "order": 4,
+   "title": "Continue an equal-step count forward by 2s, 5s or 10s from a multiple of 10 within 100 (bridge before scale inference)",
+   "new_element": "equal-step sequence: repeatedly adding the same step (2, 5 or 10) from a labeled anchor",
+   "cases": "Bare number sequences first, then the same sequences on an unlabeled number line: by 2s from 60 (60, 62, ... 70), from 20 and from 80 to 90; by 5s from 40 (40, 45, 50, ...); by 10s from 30; crossings of a ten (68, 70, 72; 85, 90, 95); all anchors are the multiples of 10 that thermometer labels use, all results within 100; forward only (backward counting is an optional extension, not assessed here). Crossings of 100 are taught in stage 2 (read-nonunit-step). This bridge reviews and applies skip counting owned upstream (P09 owner) to non-zero anchors; it does not re-teach skip counting from zero.",
+   "prior": [
+    {
+     "skill": "Count on by 1s and find 10 more from any number within 100; tens structure",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.count.counts-ones-instead-of-seeing-groups",
+    "mc.count.skip-count-step-drifts"
+   ],
+   "standards": [
+    "2.NBT.A.2",
+    "1.5B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "find-step",
+   "stage": 1,
+   "order": 5,
+   "title": "Find the scale step: how many degrees one gap stands for, from two labels and the number of gaps between them",
+   "new_element": "step = label difference shared equally over the number of gaps",
+   "cases": "Steps of 1, 2, 5 and 10; labels 10 or 20 apart with 2, 5 or 10 gaps (60 to 70 with 5 gaps = step 2, the typical US °F case); adjacent then separated labels; decoy with labels every 20 and 10 gaps; strategy by testing equal-step counts (does counting by 2 five times from 60 land on 70?), division as an optional strategy; all labels within 0-100 °F",
+   "prior": [
+    {
+     "skill": "Equal gaps mean equal change (uniform scale)",
+     "topic": "subgoal:equal-gaps-equal-change",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Count the gaps (not the marks) between two labels",
+     "topic": "primary.measurement.measure-length-ruler",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Continue an equal-step count by 2s, 5s or 10s from a multiple of 10 within 100",
+     "topic": "subgoal:equal-step-sequences",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Tens structure: the difference between labels such as 60 and 70 or 20 and 40",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.misjudges-interval-value",
+    "mc.count.counts-points-not-intervals",
+    "mc.measurement-units.label-difference-as-each-gap-value"
+   ],
+   "standards": [
+    "3.MD.A.2",
+    "4.MD.A.2",
+    "MA.3.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "read-unlabeled-mark",
+   "stage": 2,
+   "order": 6,
+   "title": "Read a temperature at an unlabeled mark on a step-1 °F scale by counting on from the nearest label below",
+   "new_element": "assigning a value to an unlabeled mark by counting on from a labeled anchor",
+   "cases": "Step 1, stated at first; liquid ends exactly on a mark; readings 1-120 °F, with 0 only as a reference mark; crossings 69 to 70 and 99 to 100 to 101; readings 101-120 °F, first appearing here; counting up from the label below (counting down from the label above is an optional alternative, not required)",
+   "prior": [
+    {
+     "skill": "Read at labeled marks",
+     "topic": "subgoal:read-at-labeled-mark",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Count on from a number within 100",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read, order and count on by 1s through 120 (numerals 101-120)",
+     "topic": "primary.numbers.number-sense-to-1000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.count.counts-points-not-intervals",
+    "mc.data-displays.snaps-to-labeled-gridline"
+   ],
+   "standards": [
+    "1.NBT.A.1",
+    "2.MD.B.6",
+    "2.2F",
+    "MA.3.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "read-nonunit-step",
+   "stage": 2,
+   "order": 7,
+   "title": "Read a temperature on °F scales with steps of 2, 5 or 10 by counting the step from the nearest label below",
+   "new_element": "each mark above a label adds one step: reading a scale by an equal-step count from a reference label",
+   "cases": "Step 2 (most common US °F case, e.g. 66 °F), step 5, step 10; stated step first, then step to be found from labels; mixed scales; then crossings of 100, practised first as bare sequences (96, 98, 100, 102; 90, 95, 100, 105; 90, 100, 110, 120) and then on the scale; readings 1-120 °F. Counting down from the label above is optional, not assessed.",
+   "prior": [
+    {
+     "skill": "Find the scale step",
+     "topic": "subgoal:find-step",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read an unlabeled mark by counting on",
+     "topic": "subgoal:read-unlabeled-mark",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Continue an equal-step count by 2s, 5s or 10s from a multiple of 10",
+     "topic": "subgoal:equal-step-sequences",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read and count through 120",
+     "topic": "primary.numbers.number-sense-to-1000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.count.skip-count-step-drifts",
+    "mc.measurement-units.misjudges-interval-value"
+   ],
+   "standards": [
+    "2.NBT.A.2",
+    "1.5B",
+    "2.2F",
+    "MA.3.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "read-cropped-scale",
+   "stage": 2,
+   "order": 8,
+   "title": "Read a thermometer whose visible part does not start at zero",
+   "new_element": "using a non-zero visible anchor (the bottom visible mark is not zero)",
+   "cases": "Cropped °F scales starting at a labeled 40 or 60, with steps already mastered; liquid ends exactly on a mark",
+   "prior": [
+    {
+     "skill": "Read on non-unit-step scales",
+     "topic": "subgoal:read-nonunit-step",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.assumes-axis-starts-at-zero"
+   ],
+   "standards": [
+    "MA.3.M.1.1",
+    "2.2F",
+    "3.MD.A.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "read-dial-thermometer",
+   "stage": 2,
+   "order": 9,
+   "title": "Read a °F dial thermometer where the needle points",
+   "new_element": "circular scale: the reading is where the needle tip points along the curved scale",
+   "cases": "Dial (needle) thermometers with a curved °F scale, labels every 10 and steps of 2 or 10; positive section only; needle exactly on a mark; a dial whose lowest label is not 0",
+   "prior": [
+    {
+     "skill": "Read cropped and non-unit-step scales in °F",
+     "topic": "subgoal:read-cropped-scale",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.angles.misreads-protractor-ticks",
+    "mc.data-displays.axis-ceiling-as-observed-maximum"
+   ],
+   "standards": [
+    "MA.3.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "estimate-between-marks",
+   "stage": 2,
+   "order": 10,
+   "title": "Read to the nearest whole degree when the liquid ends exactly midway between two marks",
+   "new_element": "the unmarked whole degree inside a gap (on a step-2 scale, the midpoint of each gap is an odd degree)",
+   "cases": "Step-2 °F scales with the liquid at the midpoint of a gap, where the one unmarked whole degree sits (between 66 and 68 the answer must be 67); step-10 scales with the liquid at a midpoint (65); control items where the liquid ends exactly on a mark; no other between-mark positions (no quarter-gaps, no step-5 interpolation). Drawing rule: the liquid end is drawn exactly at the gap midpoint; total rendering error, including line thickness, stays below 0.2 degree (well under the 0.5-degree ambiguity limit, also on step-10 scales). Answers are whole degrees; a decimal answer is outside the requested format and is re-prompted, not scored as a concept error.",
+   "prior": [
+    {
+     "skill": "Read on non-unit-step scales",
+     "topic": "subgoal:read-nonunit-step",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Find the scale step",
+     "topic": "subgoal:find-step",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.rounds-reading-wrongly",
+    "mc.measurement-units.only-marked-scale-values-exist"
+   ],
+   "standards": [
+    "MA.3.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "read-celsius",
+   "stage": 2,
+   "order": 11,
+   "title": "Read Celsius thermometers as a separate unit and record the reading in the displayed unit",
+   "new_element": "°C as a distinct temperature unit with its own numbers",
+   "cases": "Separate °C-only displays, readings 1-50 °C with 0 as a reference mark, steps 1, 2, 5 or 10 and cropped scales; then a mixed set of °F-only and °C-only items; no conversion",
+   "prior": [
+    {
+     "skill": "Read cropped and non-unit-step scales in °F",
+     "topic": "subgoal:read-cropped-scale",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.only-one-correct-unit",
+    "mc.measurement-units.fahrenheit-celsius-confusion"
+   ],
+   "standards": [
+    "MA.3.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "read-dual-scale",
+   "stage": 2,
+   "order": 12,
+   "title": "Read the correct side of a dual-scale (°F | °C) thermometer",
+   "new_element": "two unit scales on one instrument (choose the side that matches the unit asked for)",
+   "cases": "Dual scales whose sides have different steps (°F step 2, °C step 1); readings at or above 32 °F / 0 °C only, so the °C side is never negative; 0 °C appears as a boundary case and is named as 'zero, the freezing point', not as a positive reading. Item constraint: the requested side always ends on a mark or at an exact gap midpoint (already taught in estimate-between-marks). When both readings are asked, use only physically consistent pairs readable on both sides: °C multiples of 5 from 0 to 45 (32/0, 41/5, 50/10, 59/15, 68/20, 77/25, 86/30, 95/35, 104/40, 113/45); odd °F values in these pairs sit at a step-2 midpoint. Never ask for both readings at positions such as 70 °F (about 21.1 °C).",
+   "prior": [
+    {
+     "skill": "Read °F and °C single-scale thermometers",
+     "topic": "subgoal:read-celsius",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read the whole degree at an exact gap midpoint",
+     "topic": "subgoal:estimate-between-marks",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.expects-equal-numerals-on-dual-scales",
+    "mc.measurement-units.reads-wrong-scale-edge"
+   ],
+   "standards": [
+    "MA.3.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "benchmark-temperatures",
+   "stage": 2,
+   "order": 13,
+   "title": "Use benchmark temperatures to judge whether a reading is reasonable",
+   "new_element": "benchmark temperatures in each unit",
+   "cases": "Water freezes at 32 °F / 0 °C; room about 70 °F / 21 °C; body about 98 °F / 37 °C; hot summer day about 90 °F / 32 °C; fridge about 40 °F; choose the reasonable reading for a context (pool water 80 °F or 80 °C?)",
+   "prior": [
+    {
+     "skill": "Read °F and °C single-scale thermometers",
+     "topic": "subgoal:read-celsius",
+     "level": "fluent",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.fahrenheit-celsius-confusion"
+   ],
+   "standards": [
+    "MA.3.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "compare-same-unit",
+   "stage": 2,
+   "order": 14,
+   "title": "Compare two or three temperatures in the same unit: warmer, colder, equal, and in order",
+   "new_element": "numerical order read as temperature order (warmer / colder)",
+   "cases": "Recorded values first, then two thermometers with the same scale; °F with °F and °C with °C only; equality; 2-digit vs 3-digit °F (98 vs 102); order three readings",
+   "prior": [
+    {
+     "skill": "Read °F and °C thermometers",
+     "topic": "subgoal:read-celsius",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Compare whole numbers to 100",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Compare numbers to 120 (98 vs 102)",
+     "topic": "primary.numbers.number-sense-to-1000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.count.hears-fewer-as-more",
+    "mc.place-value.first-digit-ignoring-length"
+   ],
+   "standards": [
+    "2.NBT.A.4",
+    "2.2D",
+    "MA.3.NSO.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "compare-different-drawings",
+   "stage": 2,
+   "order": 15,
+   "title": "Compare same-unit temperatures shown on differently drawn scales",
+   "new_element": "comparing by value, not by drawn column height",
+   "cases": "Vary drawn height, visible start and step one at a time, then combine; both readings in the same unit",
+   "prior": [
+    {
+     "skill": "Read cropped scales",
+     "topic": "subgoal:read-cropped-scale",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Compare in the same unit",
+     "topic": "subgoal:compare-same-unit",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.compares-across-different-scales"
+   ],
+   "standards": [
+    "2.NBT.A.4",
+    "2.2D",
+    "MA.3.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "temperature-difference",
+   "stage": 2,
+   "order": 16,
+   "title": "Find how many degrees warmer or colder one same-unit temperature is than another",
+   "new_element": "the difference between two temperatures as the number of degrees between them on the scale (a distance, not a reading)",
+   "cases": "Two readings in the same unit, both positive: first on one drawn scale (count the degrees between the two liquid ends by steps, then by jumps to the next ten and by tens), then from two recorded values; °F within 1-100 first, then °C within 1-50; small differences that cross 100 °F (98 to 104) only on a drawn scale by counting steps; answers are whole degrees written as 'degrees warmer/colder' (16 degrees, not 16 °F as a reading); subtraction within 100 accepted as an alternative strategy. Rise/fall stories with a start and a change, multi-step stories and the other operations belong to the Grade 3 word-problem topic (One- and two-step word problems with the four operations), and differences across zero to the negative-temperature sibling topic.",
+   "prior": [
+    {
+     "skill": "Compare in the same unit",
+     "topic": "subgoal:compare-same-unit",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read on non-unit-step scales (count by the step)",
+     "topic": "subgoal:read-nonunit-step",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Count on by 1s and by tens from any number within 100",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract within 100 (alternative strategy, not required)",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.new-value-as-change",
+    "mc.measurement-units.misjudges-interval-value",
+    "mc.count.counts-points-not-intervals"
+   ],
+   "standards": [
+    "MA.3.M.1.2",
+    "2.MD.B.6",
+    "2.9C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "compare-cross-unit-dual-scale",
+   "stage": 2,
+   "order": 17,
+   "title": "Compare a °F and a °C temperature with a dual-scale picture or benchmarks, never by the raw numbers",
+   "new_element": "cross-unit comparison: place both temperatures on one physical scale before comparing",
+   "cases": "Optional, non-gating. Pairs such as 80 °F vs 30 °C, 50 °F vs 20 °C; locate both on a dual-scale picture (constrained pairs as in read-dual-scale) or reason from benchmarks (freezing, room, hot day); no conversion formulas; all readings at or above 32 °F / 0 °C",
+   "prior": [
+    {
+     "skill": "Read the correct side of a dual-scale thermometer",
+     "topic": "subgoal:read-dual-scale",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Benchmark temperatures in each unit",
+     "topic": "subgoal:benchmark-temperatures",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.compares-unlike-units-or-things"
+   ],
+   "standards": [
+    "MA.3.M.1.1"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "justify-reading",
+   "stage": 3,
+   "order": 18,
+   "title": "Justify a reading by naming the reference label, the step and the number of steps, with the unit",
+   "new_element": "three-part justification (reference label, step, number of steps)",
+   "cases": "Step 2 and step 5 scales in either unit; oral, annotated-diagram, repeated-addition or multiplication justifications accepted; counting down from the label above accepted as an optional alternative",
+   "prior": [
+    {
+     "skill": "Find the scale step",
+     "topic": "subgoal:find-step",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read on non-unit-step scales",
+     "topic": "subgoal:read-nonunit-step",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read °C as well as °F",
+     "topic": "subgoal:read-celsius",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.restates-or-asserts-instead-of-reason"
+   ],
+   "standards": [
+    "MA.3.M.1.1",
+    "4.MD.A.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "diagnose-reading-error",
+   "stage": 3,
+   "order": 19,
+   "title": "Find and fix the error in someone else's reading",
+   "new_element": "diagnosing a reading error",
+   "cases": "One error type per item, then mixed: assumed step 1, counted marks instead of gaps, ignored a non-zero anchor, read the wrong side of a dual scale, off by one",
+   "prior": [
+    {
+     "skill": "Justify a reading",
+     "topic": "subgoal:justify-reading",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.no-interpolation-between-marks"
+   ],
+   "standards": [
+    "MA.3.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "mark-value-on-scale",
+   "stage": 3,
+   "order": 20,
+   "title": "Mark a given temperature on a blank scale, or fill in missing labels",
+   "new_element": "reverse task: value to position",
+   "cases": "Mark 46 °F on a step-2 scale labeled every 10; fill in missing labels when only two labels are given; °C version",
+   "prior": [
+    {
+     "skill": "Justify a reading",
+     "topic": "subgoal:justify-reading",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.misjudges-interval-value"
+   ],
+   "standards": [
+    "2.MD.B.6",
+    "2.2E",
+    "MA.3.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "contextual-decision",
+   "stage": 3,
+   "order": 21,
+   "title": "Use a justified reading to make a simple decision against a given threshold",
+   "new_element": "using a reading as evidence for a decision",
+   "cases": "Same-unit thresholds given in the problem (move indoors above 80 °F; plant seeds when the soil is at least 50 °F); all context supplied; some items also ask 'how many degrees above or below the threshold?' using temperature-difference; no conversion; rise/fall and multi-step stories stay in the Grade 3 word-problem topic",
+   "prior": [
+    {
+     "skill": "Compare in the same unit",
+     "topic": "subgoal:compare-same-unit",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Justify a reading",
+     "topic": "subgoal:justify-reading",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Find a same-unit temperature difference",
+     "topic": "subgoal:temperature-difference",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.answers-a-different-question"
+   ],
+   "standards": [
+    "MA.3.M.1.2",
+    "MA.3.M.1.1"
+   ],
+   "scope": "core"
+  }
+ ]
+}

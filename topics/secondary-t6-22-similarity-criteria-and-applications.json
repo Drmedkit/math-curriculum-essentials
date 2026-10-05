@@ -1,0 +1,1114 @@
+{
+ "id": "secondary-t6-22-similarity-criteria-and-applications",
+ "title": "Similarity: criteria and applications",
+ "strand": "Geometry",
+ "grade": "HS",
+ "grade_note": "HS Geometry",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Given facts about two triangles (marked angles, side lengths), decide what the facts guarantee: congruent (SSS, SAS, ASA, AAS, HL); similar (AA, SAS~, SSS~) with congruence undetermined; similar and not congruent; not enough information; or not similar (no correspondence can work). Name the criterion. Explain why congruence is the scale-factor-1 case of similarity, and justify AA, SAS~ and SSS~ with a dilation followed by a congruence (ASA, SAS or SSS) and a rigid motion. Explain why these triangle criteria do not carry over to other polygons."
+  },
+  {
+   "stage": 2,
+   "text": "For two similar triangles (separate, nested, hourglass, or the three triangles formed by the altitude to the hypotenuse of a right triangle; rotated or reflected), write the similarity statement with matching vertex order, find the scale factor in the stated direction, and solve for an unknown side. Cases include whole-versus-part sides, sides written as expressions in x, and geometric-mean lengths (h^2 = pq, leg^2 = adjacent segment x hypotenuse) given exactly, including radicals."
+  },
+  {
+   "stage": 3,
+   "text": "Prove that two triangles are similar using AA, SAS~ or SSS~ (or congruence as the k = 1 case), with a reason for every condition. Deduce a stated proportion between corresponding sides without circular reasoning. Prove the side-splitter theorem (AD/DB = AE/EC) and its converse, and prove the Pythagorean theorem using the similar triangles formed by the altitude to the hypotenuse. Use a similarity model with stated assumptions to find an inaccessible height or distance (for example, a tree from its shadow), with consistent units."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSG-SRT.A.2",
+   "HSG-SRT.A.3",
+   "HSG-SRT.B.4",
+   "HSG-SRT.B.5",
+   "HSG-MG.A.1"
+  ],
+  "teks": [
+   "G.7A",
+   "G.7B",
+   "G.8A",
+   "G.8B"
+  ],
+  "best": [
+   "MA.912.GR.1.2",
+   "MA.912.GR.1.6",
+   "MA.912.GR.2.8",
+   "MA.912.GR.2.9"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t5-36-dilations-and-similarity",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "congruence-as-scale-factor-1",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t6-19-triangle-congruence-sss-sas-asa-aas-hl",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "congruence-as-scale-factor-1",
+   "kind": "required",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-37-angle-relationships-in-parallel-lines-and-triangles",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "aa-criterion",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-02-unit-rates-and-ratio-tables",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "sss-similarity",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-30-solving-linear-equations",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "algebraic-side-lengths",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-38-pythagorean-theorem",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "geometric-mean-relations",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.measurement.convert-length-simple",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "indirect-measurement",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "congruence-as-scale-factor-1",
+   "stage": 1,
+   "order": 1,
+   "title": "Explain congruence as the scale-factor-1 case of similarity",
+   "new_element": "Congruent figures are similar figures with k = 1, so the two relations are nested, not mutually exclusive.",
+   "cases": "Triangle pairs with scale factors 1, 2 and 1/2; rotated and reflected copies; correspondence supplied at first. [no calculator]",
+   "prior": [
+    {
+     "skill": "Similarity as rigid motions plus a dilation; a dilation preserves angles and multiplies lengths by k",
+     "topic": "secondary-t5-36-dilations-and-similarity",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Congruence as a rigid-motion image; applying the congruence criteria with the correct correspondence",
+     "topic": "secondary-t6-19-triangle-congruence-sss-sas-asa-aas-hl",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.special-case-excluded-from-class"
+   ],
+   "standards": [
+    "HSG-SRT.A.2",
+    "MA.912.GR.2.8",
+    "G.7A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "aa-criterion",
+   "stage": 1,
+   "order": 2,
+   "title": "Apply the AA criterion, including a hidden third angle",
+   "new_element": "Two pairs of congruent angles are enough for triangle similarity, because the third pair is forced and the size is left free.",
+   "cases": "Angles given as numbers (40, 75 vs 40, 65, so the third angle must be checked); angles given only by marks; acute, right and obtuse triangles; one triangle rotated or reflected; the 'hidden third angle' case (40, 75 vs 65, 40). [no calculator]",
+   "prior": [
+    {
+     "skill": "Triangle angle sum is 180 degrees: compute a third angle",
+     "topic": "secondary-t5-37-angle-relationships-in-parallel-lines-and-triangles",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Definition of similarity (corresponding angles congruent, sides proportional)",
+     "topic": "secondary-t5-36-dilations-and-similarity",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Congruence as the k = 1 case",
+     "topic": "subgoal:congruence-as-scale-factor-1",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.angles.aa-compares-listed-angles-only",
+    "mc.transformations.demands-all-parts-for-triangles",
+    "mc.transformations.equal-angles-prove-congruence"
+   ],
+   "standards": [
+    "HSG-SRT.A.3",
+    "HSG-SRT.B.5",
+    "G.7B",
+    "MA.912.GR.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sss-similarity",
+   "stage": 1,
+   "order": 3,
+   "title": "Apply SSS similarity: one common ratio across all three side pairs",
+   "new_element": "The three-ratio test, with sides paired shortest to shortest, middle to middle, longest to longest.",
+   "cases": "Whole-number scale factor (3-4-5 vs 6-8-10); fractional or decimal factor (6-9-12 vs 4-6-8; 4-5-6 vs 6-7.5-9); a non-example where two ratios match and the third does not; sides listed out of order, so they must be paired by size. [no calculator]",
+   "prior": [
+    {
+     "skill": "Compare ratio pairs with non-whole-number values (6/4 = 9/6 = 12/8 = 1.5; 7.5/5 = 1.5)",
+     "topic": "secondary-t5-02-unit-rates-and-ratio-tables",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "SSS congruence meaning",
+     "topic": "secondary-t6-19-triangle-congruence-sss-sas-asa-aas-hl",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Congruence as the k = 1 case",
+     "topic": "subgoal:congruence-as-scale-factor-1",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.additive-keep-difference",
+    "mc.transformations.checks-one-side-ratio",
+    "mc.ratio-rate.matches-sides-by-list-order"
+   ],
+   "standards": [
+    "HSG-SRT.B.5",
+    "MA.912.GR.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sas-similarity",
+   "stage": 1,
+   "order": 4,
+   "title": "Apply SAS similarity: two proportional side pairs with the included angle congruent",
+   "new_element": "The included-angle condition attached to a ratio condition instead of to equal sides.",
+   "cases": "Included angle marked; shared angle in a nested figure; integer and simple fractional ratios. Non-included angles: a genuinely ambiguous SSA pair (the equal angle is acute and lies opposite the shorter given side, so two non-similar triangles fit the data: not established); an angle that is included in one triangle but not in the other (SAS~ does not apply). Items separate 'SAS~ does not apply' from 'no valid argument exists': proportional sides with a right or obtuse angle opposite the longer pair can still be settled by another justified argument, which is handled in classify-congruent-similar-neither. [no calculator]",
+   "prior": [
+    {
+     "skill": "Ratio test across side pairs",
+     "topic": "subgoal:sss-similarity",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "SAS congruence and the meaning of 'included angle'",
+     "topic": "secondary-t6-19-triangle-congruence-sss-sas-asa-aas-hl",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.ssa-accepted-as-criterion",
+    "mc.transformations.no-criterion-means-not-similar",
+    "mc.transformations.similar-sides-set-equal"
+   ],
+   "standards": [
+    "HSG-SRT.B.5",
+    "MA.912.GR.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "aa-from-similarity-transformations",
+   "stage": 1,
+   "order": 5,
+   "title": "Justify AA, SAS~ and SSS~ with similarity transformations",
+   "new_element": "The dilate-then-congruence argument: dilating one triangle by the common ratio gives an image congruent (by ASA, SAS or SSS) to the other triangle, so a dilation followed by a rigid motion maps one triangle onto the other.",
+   "cases": "AA first: dilate by the ratio of the sides between the two angle pairs; the angles are preserved, so ASA makes the image congruent to the other triangle; a rigid motion finishes the mapping. Then SAS~ (dilate by the common ratio of the two side pairs, then SAS) and SSS~ (dilate by the common ratio, then SSS). Enlargement and reduction. Students explain why the composed mapping (dilation followed by a rigid motion) is a similarity transformation, so it establishes each criterion. [no calculator]",
+   "prior": [
+    {
+     "skill": "Dilation properties: angles preserved, lengths multiplied by k",
+     "topic": "secondary-t5-36-dilations-and-similarity",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "ASA, SAS and SSS congruence criteria",
+     "topic": "secondary-t6-19-triangle-congruence-sss-sas-asa-aas-hl",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Short geometric argument with an explicit reason for each step (guaranteed transitively: triangle congruence requires Foundations stage 2)",
+     "topic": "secondary-t6-17-foundations-of-geometry-definitions-postulates-and-reasoning",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Using AA",
+     "topic": "subgoal:aa-criterion",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Using SSS~ (common ratio)",
+     "topic": "subgoal:sss-similarity",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Using SAS~ (included angle)",
+     "topic": "subgoal:sas-similarity",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.whole-figure-coincidence-asserted",
+    "mc.geometric-proof.diagram-appearance-as-given",
+    "mc.geometric-proof.circular-reasoning",
+    "mc.transformations.accepts-scale-factor-inconsistent-with-sides"
+   ],
+   "standards": [
+    "HSG-SRT.A.3",
+    "MA.912.GR.2.9",
+    "G.7B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "insufficient-vs-not-similar",
+   "stage": 1,
+   "order": 6,
+   "title": "Decide what the evidence establishes: established, not enough information, or disproved",
+   "new_element": "Three evidence statuses: a criterion establishes the relation; failing to find a criterion means only 'not enough information'; similarity is disproved only when no correspondence can work (compare the full angle sets or the sorted side ratios).",
+   "cases": "Only one angle pair given; two proportional side pairs alone; genuinely ambiguous SSA data (not enough information); disproof by angle measures (angle sets 40-60-80 vs 40-70-70 cannot match under any correspondence); disproof by sorted side ratios (4-6-8 vs 6-9-13); a 'disproof' that fails because only one correspondence was tried (angles 40 and 60 listed in a different order). [no calculator]",
+   "prior": [
+    {
+     "skill": "AA, including the forced third angle",
+     "topic": "subgoal:aa-criterion",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "SSS similarity with sides sorted by size",
+     "topic": "subgoal:sss-similarity",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Included-angle identification",
+     "topic": "subgoal:sas-similarity",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Insufficient combinations (SSA, AAA) tested with a counterexample, as meaning",
+     "topic": "secondary-t6-19-triangle-congruence-sss-sas-asa-aas-hl",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.ssa-accepted-as-criterion",
+    "mc.transformations.no-criterion-means-not-similar",
+    "mc.transformations.failed-search-proves-impossible"
+   ],
+   "standards": [
+    "HSG-SRT.B.5",
+    "MA.912.GR.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "classify-congruent-similar-neither",
+   "stage": 1,
+   "order": 7,
+   "title": "Classify what a fact set guarantees and name the criterion",
+   "new_element": "Nested classification across the two criteria families (SSS, SAS, ASA, AAS, HL vs AA, SAS~, SSS~). The categories record what the evidence guarantees: congruent; similar with congruence undetermined; similar and not congruent (k ≠ 1 shown); not enough information; not similar.",
+   "cases": "AAA (similar; congruence undetermined); ASA/AAS (congruent, and therefore similar with k = 1); SSS with ratio 1 (congruent); 5-7-9 vs 10-14-18 (similar and not congruent, since k = 2); genuinely ambiguous SSA (not enough information); SSA with a right angle (HL, congruent); SSA where the given angle is obtuse or lies opposite the longer given side (congruent, accepted when justified, though it is not on the named US list); two proportional side pairs with a right angle opposite the longer pair in each triangle (similar: dilate, then HL; accepted when justified); angle sets that cannot match (not similar). [no calculator]",
+   "prior": [
+    {
+     "skill": "Congruence criteria SSS, SAS, ASA, AAS, HL and the insufficient combinations SSA and AAA",
+     "topic": "secondary-t6-19-triangle-congruence-sss-sas-asa-aas-hl",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Evidence status: established / not enough information / disproved",
+     "topic": "subgoal:insufficient-vs-not-similar",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "AA",
+     "topic": "subgoal:aa-criterion",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "SSS similarity",
+     "topic": "subgoal:sss-similarity",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "SAS similarity",
+     "topic": "subgoal:sas-similarity",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Dilate-then-congruence argument (for the justified HL-type similarity case)",
+     "topic": "subgoal:aa-from-similarity-transformations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.ssa-accepted-as-criterion",
+    "mc.transformations.valid-ssa-cases-rejected",
+    "mc.shapes.special-case-excluded-from-class",
+    "mc.transformations.equal-angles-prove-congruence"
+   ],
+   "standards": [
+    "HSG-SRT.A.2",
+    "HSG-SRT.B.5",
+    "MA.912.GR.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "triangle-criteria-scope",
+   "stage": 1,
+   "order": 8,
+   "title": "Restrict AA, SAS~ and SSS~ to triangles",
+   "new_element": "The triangle criteria do not carry over unchanged to other polygons.",
+   "cases": "Equiangular rectangles 2-by-3 and 2-by-5; rhombi with equal side ratios but different angles; contrasted with triangles. [no calculator]",
+   "prior": [
+    {
+     "skill": "AA criterion",
+     "topic": "subgoal:aa-criterion",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Definition of similarity for general figures",
+     "topic": "secondary-t5-36-dilations-and-similarity",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Comparing ratio pairs with non-whole-number values",
+     "topic": "secondary-t5-02-unit-rates-and-ratio-tables",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.equal-angles-make-polygons-similar"
+   ],
+   "standards": [
+    "HSG-SRT.A.2",
+    "HSG-SRT.A.3",
+    "G.7A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "correspondence-from-statement",
+   "stage": 2,
+   "order": 9,
+   "title": "Read corresponding vertices and sides from an ordered similarity statement",
+   "new_element": "An ordered similarity statement encodes the correspondence of vertices and sides.",
+   "cases": "Separated triangles; arbitrary vertex labels; same, rotated and reflected orientation; no side lengths needed. [no calculator]",
+   "prior": [
+    {
+     "skill": "Vertex-order convention in congruence statements; side, angle and marking notation",
+     "topic": "secondary-t6-19-triangle-congruence-sss-sas-asa-aas-hl",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Congruence as the k = 1 case",
+     "topic": "subgoal:congruence-as-scale-factor-1",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.statement-vertex-order-ignored"
+   ],
+   "standards": [
+    "HSG-SRT.A.2",
+    "G.7A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "correspondence-from-angle-marks",
+   "stage": 2,
+   "order": 10,
+   "title": "Infer correspondence from angle markings and write a correctly ordered similarity statement",
+   "new_element": "Recovering correspondence from equal angles, whatever the orientation.",
+   "cases": "Similarity already established; rotated and reflected separated triangles; isosceles cases with more than one valid mapping (accept all valid ones). [no calculator]",
+   "prior": [
+    {
+     "skill": "Reading correspondence from a statement",
+     "topic": "subgoal:correspondence-from-statement",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Reading angle and side markings",
+     "topic": "secondary-t6-19-triangle-congruence-sss-sas-asa-aas-hl",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.matches-parts-by-position-or-letters"
+   ],
+   "standards": [
+    "HSG-SRT.A.2",
+    "HSG-SRT.B.5",
+    "G.7A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "directed-scale-factor",
+   "stage": 2,
+   "order": 11,
+   "title": "Determine a directed scale factor from one corresponding side pair",
+   "new_element": "The direction of the scale factor fixes the order of the ratio (image over preimage).",
+   "cases": "Enlargement, reduction and k = 1; integer, simple-fraction and terminating-decimal factors (1.5, 2/3); forward and reverse direction. Equivalent forms of k accepted (8/12, 2/3, 0.666... is not accepted as exact). [no calculator]",
+   "prior": [
+    {
+     "skill": "Correspondence from markings",
+     "topic": "subgoal:correspondence-from-angle-marks",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Positive rational multiplication and division in ratio contexts (unit rates, non-whole-number ratio-table values, simplified ratios such as 8:12 = 2:3)",
+     "topic": "secondary-t5-02-unit-rates-and-ratio-tables",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.scale-factor-larger-over-smaller"
+   ],
+   "standards": [
+    "HSG-SRT.A.2",
+    "HSG-SRT.B.5",
+    "G.7A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "missing-length-separated",
+   "stage": 2,
+   "order": 12,
+   "title": "Find an unknown side in two separate similar triangles",
+   "new_element": "Finding a missing length from corresponding sides, by k-multiplication or a numerical proportion.",
+   "cases": "Unknown in either triangle (multiply or divide by k); k > 1 and k < 1; non-integer k; decimal answers; same units. [no calculator for whole-number and simple-fraction k; calculator allowed for decimal k]",
+   "prior": [
+    {
+     "skill": "Directed scale factor",
+     "topic": "subgoal:directed-scale-factor",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply or divide a length by a rational factor; complete a ratio pair with a non-whole-number value",
+     "topic": "secondary-t5-02-unit-rates-and-ratio-tables",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.proportion-inconsistent-order",
+    "mc.ratio-rate.additive-keep-difference"
+   ],
+   "standards": [
+    "HSG-SRT.B.5",
+    "G.7B",
+    "MA.912.GR.1.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "nested-triangles-whole-vs-part",
+   "stage": 2,
+   "order": 13,
+   "title": "Nested triangles: pair the whole side of the large triangle with the side of the small one",
+   "new_element": "Identifying whole versus part sides in overlapping triangles.",
+   "cases": "Shared angle with a segment parallel to the base; parts given (AD and DB), so the whole must be added; whole given and a part asked (EC = AC - AE); numerical lengths only (whole numbers and simple decimals). [no calculator]",
+   "prior": [
+    {
+     "skill": "Missing-length proportions",
+     "topic": "subgoal:missing-length-separated",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Corresponding angles with parallel lines; shared angle",
+     "topic": "secondary-t5-37-angle-relationships-in-parallel-lines-and-triangles",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Adding and subtracting positive rational lengths, one step per item (upstream via the Solving linear equations stage-2 gate)",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.part-segment-for-whole-side"
+   ],
+   "standards": [
+    "HSG-SRT.B.5",
+    "G.7B",
+    "MA.912.GR.1.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "altitude-similar-triangles",
+   "stage": 2,
+   "order": 14,
+   "title": "Altitude to the hypotenuse: identify the three similar right triangles and their correspondence",
+   "new_element": "The altitude to the hypotenuse splits a right triangle into two triangles that are similar to the original and to each other (AA: each shares an acute angle with the original and has a right angle).",
+   "cases": "Right triangle with the altitude drawn to the hypotenuse, in several orientations and labelings; write all three similarity statements with correct vertex order; redraw the three triangles separated in the same orientation; a non-right triangle with an altitude, where the parts are not similar to the original. [no calculator]",
+   "prior": [
+    {
+     "skill": "AA with a shared angle and right angles",
+     "topic": "subgoal:aa-criterion",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Writing a correctly ordered similarity statement from equal angles",
+     "topic": "subgoal:correspondence-from-angle-marks",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Overlapping (nested) triangles that share an angle",
+     "topic": "subgoal:nested-triangles-whole-vs-part",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Angle sum: the two acute angles of a right triangle are complementary",
+     "topic": "secondary-t5-37-angle-relationships-in-parallel-lines-and-triangles",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.altitude-similarity-without-right-triangle",
+    "mc.transformations.matches-parts-by-position-or-letters",
+    "mc.transformations.altitude-hypotenuse-similarity-misapplied"
+   ],
+   "standards": [
+    "HSG-SRT.B.5",
+    "G.8B",
+    "MA.912.GR.1.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "geometric-mean-relations",
+   "stage": 2,
+   "order": 15,
+   "title": "Derive and apply the geometric-mean relations h^2 = pq and leg^2 = (adjacent segment) x c",
+   "new_element": "The geometric mean sqrt(ab): the altitude is the geometric mean of the two hypotenuse segments, and each leg is the geometric mean of the whole hypotenuse and the segment adjacent to that leg.",
+   "cases": "Hypotenuse c split by the altitude h into segments p and q. Derive h/p = q/h and leg/c = (adjacent segment)/leg from the similarity statements; define the geometric mean and read each relation as one. Solve for the altitude, a leg, a segment or the hypotenuse: perfect-square products first (p = 4, q = 9 gives h = 6), then exact radical answers (p = 3, q = 5 gives h = sqrt(15)), then a two-step item (find a segment, then a leg, using c = p + q). Exact answers in any equivalent form (sqrt(48) or 4 sqrt(3)); decimal approximations to the nearest tenth only when asked. [no calculator for exact answers; calculator allowed for approximations]",
+   "prior": [
+    {
+     "skill": "The three similar triangles and their correspondence",
+     "topic": "subgoal:altitude-similar-triangles",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Missing-length proportions",
+     "topic": "subgoal:missing-length-separated",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Whole-vs-part sides (c = p + q)",
+     "topic": "subgoal:nested-triangles-whole-vs-part",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Report a non-perfect-square length exactly as a square root and approximately",
+     "topic": "secondary-t5-38-pythagorean-theorem",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.right-triangles-trig.leg-with-far-segment",
+    "mc.right-triangles-trig.arithmetic-not-geometric-mean",
+    "mc.right-triangles-trig.part-used-as-whole-hypotenuse"
+   ],
+   "standards": [
+    "G.8B",
+    "HSG-SRT.B.5",
+    "MA.912.GR.1.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "hourglass-figures",
+   "stage": 2,
+   "order": 16,
+   "title": "Hourglass (X) figures: opposite-facing correspondence from vertical and alternate interior angles",
+   "new_element": "Correspondence for opposite-facing triangles, established from angle relationships (vertical angles at E, alternate interior angles at A/C and B/D) instead of from visual position.",
+   "cases": "AB parallel to CD, with AC and BD meeting at E between the endpoints; correspondence A ↔ C, B ↔ D, E ↔ E (a half-turn about E followed by a dilation); unknown in either triangle; a non-parallel version, where similarity is not justified. [no calculator]",
+   "prior": [
+    {
+     "skill": "Vertical angles; alternate interior angles with parallel lines",
+     "topic": "secondary-t5-37-angle-relationships-in-parallel-lines-and-triangles",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Correspondence from markings",
+     "topic": "subgoal:correspondence-from-angle-marks",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Missing-length proportions",
+     "topic": "subgoal:missing-length-separated",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.similarity-judged-by-appearance",
+    "mc.transformations.matches-parts-by-position-or-letters"
+   ],
+   "standards": [
+    "HSG-SRT.B.5",
+    "G.7B",
+    "MA.912.GR.1.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "algebraic-side-lengths",
+   "stage": 2,
+   "order": 17,
+   "title": "Side lengths given as variable expressions: solve for x from the proportion",
+   "new_element": "A variable expression used as a side length inside a similarity proportion.",
+   "cases": "x/(x+3) = 4/6 in nested triangles; (2x+1)/9 = x/4; check that the resulting lengths are positive. [no calculator]",
+   "prior": [
+    {
+     "skill": "Nested whole-vs-part setup",
+     "topic": "subgoal:nested-triangles-whole-vs-part",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solving linear equations with distribution and variables on both sides (8.EE.C.7b), with written steps",
+     "topic": "secondary-t5-30-solving-linear-equations",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.properties.partial-distribution"
+   ],
+   "standards": [
+    "HSG-SRT.B.5",
+    "MA.912.GR.1.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "justify-criterion-conditions",
+   "stage": 3,
+   "order": 18,
+   "title": "Justify each condition of a criterion from givens and diagram facts",
+   "new_element": "Giving a reason (given, vertical angles, reflexive/shared angle, parallel-line angles, computed ratio) for every angle or ratio pair used.",
+   "cases": "AA from parallel lines; AA from a shared angle plus right angles (altitude to the hypotenuse); SAS~ from a shared angle plus computed ratios; SSS~ from lengths; similarity via congruence (ASA with an equal corresponding side, then k = 1); a distractor that looks similar but has no valid reason; diagrams not to scale. [no calculator]",
+   "prior": [
+    {
+     "skill": "Vertical, corresponding and alternate interior angles; angle sum, as stated reasons",
+     "topic": "secondary-t5-37-angle-relationships-in-parallel-lines-and-triangles",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Choosing a criterion",
+     "topic": "subgoal:classify-congruent-similar-neither",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Nested and hourglass configurations",
+     "topic": "subgoal:hourglass-figures",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Altitude-to-hypotenuse configuration",
+     "topic": "subgoal:altitude-similar-triangles",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.cites-theorem-without-checking-hypotheses",
+    "mc.geometric-proof.step-without-reason",
+    "mc.geometric-proof.diagram-appearance-as-given",
+    "mc.transformations.equal-angles-prove-congruence"
+   ],
+   "standards": [
+    "HSG-SRT.B.5",
+    "MA.912.GR.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "write-similarity-proof",
+   "stage": 3,
+   "order": 19,
+   "title": "Write a complete similarity proof ending in a correctly ordered similarity statement",
+   "new_element": "Organizing verified conditions into a criterion-based similarity proof.",
+   "cases": "AA proof with parallel lines; SAS~ proof with a shared angle; SSS~ proof from lengths; first in separate tasks, then mixed. Two-column, flow or paragraph format, introduced here as accepted formats. [no calculator]",
+   "prior": [
+    {
+     "skill": "Short argument with a reason for each statement (guaranteed transitively through triangle congruence)",
+     "topic": "secondary-t6-17-foundations-of-geometry-definitions-postulates-and-reasoning",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Applying a congruence criterion with the correct correspondence and stated reasons, including the reflexive property",
+     "topic": "secondary-t6-19-triangle-congruence-sss-sas-asa-aas-hl",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Justifying criterion conditions",
+     "topic": "subgoal:justify-criterion-conditions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Ordered correspondence",
+     "topic": "subgoal:correspondence-from-angle-marks",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Transformation-based justification of AA, SAS~ and SSS~",
+     "topic": "subgoal:aa-from-similarity-transformations",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.cites-theorem-without-checking-hypotheses",
+    "mc.transformations.statement-vertex-order-ignored"
+   ],
+   "standards": [
+    "HSG-SRT.B.5",
+    "MA.912.GR.1.2",
+    "G.8A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "deduce-proportion-from-similarity",
+   "stage": 3,
+   "order": 20,
+   "title": "Deduce the requested proportion from a proven similarity",
+   "new_element": "Similarity implies the particular requested proportion (sides proportional, not equal).",
+   "cases": "Ratio of corresponding sides between the two triangles; ratios within each triangle; cross-product form; the whole-to-whole result AD/AB = AE/AC; a symbolic case with no numerical scale factor. [no calculator]",
+   "prior": [
+    {
+     "skill": "Similarity proof",
+     "topic": "subgoal:write-similarity-proof",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Whole-vs-part sides",
+     "topic": "subgoal:nested-triangles-whole-vs-part",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Ratio direction",
+     "topic": "subgoal:directed-scale-factor",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.similar-sides-set-equal",
+    "mc.transformations.part-equalities-ignore-correspondence",
+    "mc.transformations.angle-equality-determines-scale-factor",
+    "mc.transformations.part-segment-for-whole-side"
+   ],
+   "standards": [
+    "HSG-SRT.B.5",
+    "G.8A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "pythagorean-proof-by-similarity",
+   "stage": 3,
+   "order": 21,
+   "title": "Prove the Pythagorean theorem using triangle similarity",
+   "new_element": "Adding the two leg relations from the altitude to the hypotenuse proves the theorem from similarity alone: a^2 + b^2 = (segment adjacent to a) x c + (segment adjacent to b) x c = (sum of the segments) x c = c^2.",
+   "cases": "Right triangle with legs a and b, hypotenuse c and the altitude to the hypotenuse; state the two similarity statements with AA reasons, deduce each leg relation as a proportion, cross-multiply, add, factor out c and use (sum of the segments) = c. Paragraph or two-column form. A check that no step uses the Pythagorean theorem itself. Contrast with the dissection (area) proof met in the Pythagorean theorem topic. [no calculator]",
+   "prior": [
+    {
+     "skill": "Geometric-mean (leg) relations from the altitude to the hypotenuse",
+     "topic": "subgoal:geometric-mean-relations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Deducing a proportion from a proven similarity",
+     "topic": "subgoal:deduce-proportion-from-similarity",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Writing a criterion-based similarity proof",
+     "topic": "subgoal:write-similarity-proof",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Statement of the Pythagorean theorem, its right-angle condition, and the dissection proof",
+     "topic": "secondary-t5-38-pythagorean-theorem",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Combining like terms and factoring out a common factor (pc + qc = (p + q)c); the transfer from numerical coefficients to letters is shown in a worked example here",
+     "topic": "secondary-t5-30-solving-linear-equations",
+     "level": "accurate",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.step-without-reason",
+    "mc.geometric-proof.circular-reasoning",
+    "mc.right-triangles-trig.leg-with-far-segment"
+   ],
+   "standards": [
+    "HSG-SRT.B.4",
+    "G.8B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "side-splitter-theorem",
+   "stage": 3,
+   "order": 22,
+   "title": "Prove the side-splitter theorem: a line parallel to one side divides the other two proportionally",
+   "new_element": "Deriving the part-to-part proportion AD/DB = AE/EC from the whole-to-whole proportion AD/AB = AE/AC, using AB = AD + DB and AC = AE + EC.",
+   "cases": "Scaffold first: a worked example, then a faded one, turning a/(a+b) = c/(c+d) (all lengths positive, so no denominator is zero) into a(c+d) = c(a+b), then ad = bc after cancelling ac, then a/b = c/d. Then the general proof from triangle ADE ~ triangle ABC. Alternative accepted route: the common-scale-factor proof (AB = k AD and AC = k AE, so DB = (k - 1)AD and EC = (k - 1)AE, hence AD/DB = AE/EC). Numerical checks; contrast between the part-to-part form AD/DB = AE/EC and the part-to-whole form AD/AB = DE/BC (the latter does not extend to DE and BC as parts). [no calculator]",
+   "prior": [
+    {
+     "skill": "Deducing a proportion from similarity",
+     "topic": "subgoal:deduce-proportion-from-similarity",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Whole-vs-part sides",
+     "topic": "subgoal:nested-triangles-whole-vs-part",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Cross-multiplying and distributing in linear equations with numerical coefficients; the transfer to multi-letter segment expressions is scaffolded in this sub-goal, not assumed",
+     "topic": "secondary-t5-30-solving-linear-equations",
+     "level": "accurate",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.rational-radical.cancels-terms-not-factors",
+    "mc.properties.partial-distribution",
+    "mc.geometric-proof.circular-reasoning",
+    "mc.transformations.part-segment-for-whole-side"
+   ],
+   "standards": [
+    "HSG-SRT.B.4",
+    "G.8A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "side-splitter-converse",
+   "stage": 3,
+   "order": 23,
+   "title": "Prove the converse: proportional division of two sides implies the segment is parallel to the third side",
+   "new_element": "Using a similarity criterion in the converse direction to prove that two lines are parallel.",
+   "cases": "The corresponding-angles converse (if corresponding angles are congruent, the lines are parallel) is printed as an available theorem in every task, and one warm-up item first checks that students can tell it apart from the forward statement. Given AD/DB = AE/EC (symbolic and numerical); rewrite to AD/AB = AE/AC, apply SAS~ with the shared angle A, then use equal corresponding angles and the supplied converse to conclude DE parallel to BC; a non-example where the ratios differ. [no calculator]",
+   "prior": [
+    {
+     "skill": "Side-splitter part-to-part relationship (and its algebra, run in reverse)",
+     "topic": "subgoal:side-splitter-theorem",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "SAS similarity with a shared included angle",
+     "topic": "subgoal:sas-similarity",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Corresponding angles formed by parallel lines (forward direction), as the base for the supplied converse",
+     "topic": "secondary-t5-37-angle-relationships-in-parallel-lines-and-triangles",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.converse-assumed-true"
+   ],
+   "standards": [
+    "HSG-SRT.B.4",
+    "G.8A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "repair-circular-argument",
+   "stage": 3,
+   "order": 24,
+   "title": "Identify and repair a circular similarity argument",
+   "new_element": "Checking that the evidence for similarity does not depend on the conclusion.",
+   "cases": "Short written proofs that assume the desired side ratio in order to get SAS~ or SSS~, then cite similarity to conclude that same ratio. [no calculator]",
+   "prior": [
+    {
+     "skill": "Evidence status: established / not enough information / disproved",
+     "topic": "subgoal:insufficient-vs-not-similar",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Similarity proof",
+     "topic": "subgoal:write-similarity-proof",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Deducing proportions",
+     "topic": "subgoal:deduce-proportion-from-similarity",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Distinguishing givens from conclusions",
+     "topic": "secondary-t6-17-foundations-of-geometry-definitions-postulates-and-reasoning",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.validity-judged-by-truth"
+   ],
+   "standards": [
+    "HSG-SRT.B.5",
+    "MA.912.GR.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "indirect-measurement",
+   "stage": 3,
+   "order": 25,
+   "title": "Indirect measurement: model a context as similar triangles, justify the criterion, compute the height or distance",
+   "new_element": "Translating a physical situation, with its stated assumptions, into a justified similar-triangle model.",
+   "cases": "Start with familiar shadow problems, where the item states the assumptions (vertical objects on level ground; the same sun angle at the same time). Then mirror-on-the-ground problems, where the item supplies the reflection law (equal angles with the ground) and the vertical-object assumption as givens. Then river width with nested triangles. Context and units are varied separately: same-unit items first, one item mixing feet and inches later (linked to the length-conversion topic, final application stage only). Using feet before metric is a localization design preference, not a standards requirement. [calculator allowed]",
+   "prior": [
+    {
+     "skill": "Justifying criterion conditions (right angles, equal angles from stated assumptions)",
+     "topic": "subgoal:justify-criterion-conditions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Missing-length proportions",
+     "topic": "subgoal:missing-length-separated",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Nested whole-vs-part setup (river width)",
+     "topic": "subgoal:nested-triangles-whole-vs-part",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Converting feet and inches",
+     "topic": "primary.measurement.convert-length-simple",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.arithmetic-on-unconverted-unit-numerals",
+    "mc.ratio-rate.cross-pairs-objects-in-similarity-proportion",
+    "mc.transformations.similarity-judged-by-appearance"
+   ],
+   "standards": [
+    "HSG-MG.A.1",
+    "HSG-SRT.B.5",
+    "G.7B",
+    "MA.912.GR.1.6"
+   ],
+   "scope": "core"
+  }
+ ]
+}

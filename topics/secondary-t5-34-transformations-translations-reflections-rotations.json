@@ -1,0 +1,996 @@
+{
+ "id": "secondary-t5-34-transformations-translations-reflections-rotations",
+ "title": "Translations, reflections, and rotations",
+ "strand": "Geometry",
+ "grade": "8",
+ "grade_note": "8",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Given a preimage and its image, decide whether a single translation, reflection or rotation maps one onto the other, and state its parameters (displacement; line of reflection; center, angle and direction). Justify with corresponding points: the same displacement for every point; points on one line stay fixed and that line perpendicularly bisects the segment from every other point to its image; or one fixed center, with every other point keeping its distance to the center and turning through the same directed angle. Use vertex order (orientation kept or reversed) as supporting evidence. Distinguish labeled figures, whose correspondence fixes at most one motion, from unlabeled symmetric figures that more than one motion carries onto the image. Success: at least 8 of 10 mixed pairs classified with correct parameters and a correspondence-based reason."
+  },
+  {
+   "stage": 2,
+   "text": "Draw the image of a point, segment or polygon under a given translation, reflection or rotation using a grid, tracing paper, a protractor or geometry software: horizontal, vertical and slanted lines of reflection; any given center; and given angles including ones that are not multiples of 90 degrees (such as 60 degrees). Apply the same parameters to every vertex and read the coordinates of grid images by counting. Success: at least 5 of 6 polygon images correct across all three motions."
+  },
+  {
+   "stage": 3,
+   "text": "Verify experimentally that translations, reflections and rotations take lines to lines and segments to segments of the same length, angles to angles of the same measure, and parallel lines to parallel lines. Then use these properties to: describe and apply the effect on coordinates ((x, y) -> (x + a, y + b); reflections in the x- and y-axes, and, for Florida, lines parallel to the axes; 90-, 180-, 270- and 360-degree rotations about the origin, including composing quarter turns); find unknown image lengths and angles without measuring; show with one violated invariant that a transformation is not rigid; and explain what measured evidence does and does not establish. Success: at least 4 of 5 justification items with a named property, and at least 90% of coordinate images correct without drawing."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "8.G.A.1",
+   "8.G.A.1.a",
+   "8.G.A.1.b",
+   "8.G.A.1.c",
+   "8.G.A.3"
+  ],
+  "teks": [
+   "8.10A",
+   "8.10B",
+   "8.10C"
+  ],
+  "best": [
+   "MA.8.GR.2.1",
+   "MA.8.GR.2.3"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "reflect-grid-line",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.geometry.reflect-2d-shapes",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "recog-reflection",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.geometry.rotate-in-degrees",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "recog-rotation",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t5-17-operations-with-rational-numbers",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "coord-translate",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.geometry.measuring-angles",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "rotate-any-angle",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.measurement.measure-length-ruler",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "verify-distance",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-22-angle-relationships",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "verify-angle",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.geometry.coordinate-plane-transformations",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "translate-grid",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "correspondence",
+   "stage": 1,
+   "order": 1,
+   "title": "Track corresponding points from a preimage to its image using prime notation",
+   "new_element": "Preimage-image correspondence with prime notation",
+   "cases": "Labeled asymmetric triangles and quadrilaterals; overlapping vs. separated figures; A -> A', side AB -> A'B', angle B -> angle B'. The preimage is labeled once and its labels are carried to the image by correspondence.",
+   "prior": [
+    {
+     "skill": "Identify vertices, sides and angles of polygons in any orientation",
+     "topic": "primary.geometry.2d-shape-properties-sides-angles",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.matches-parts-by-position-or-letters"
+   ],
+   "standards": [
+    "8.G.A.1",
+    "8.10A",
+    "MA.8.GR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "recog-translation",
+   "stage": 1,
+   "order": 2,
+   "title": "Recognize a translation: every point moves the same distance in the same direction",
+   "new_element": "Translation as the same directed displacement for every point",
+   "cases": "Horizontal, vertical and diagonal slides; image overlapping vs. separate; unnumbered grid and plain or tracing paper; describe it as 'a units right/left, b units up/down', or with a displacement arrow. Distractor: every point moves the same distance but in different directions.",
+   "prior": [
+    {
+     "skill": "Correspondence",
+     "topic": "subgoal:correspondence",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Count horizontal and vertical units on a grid",
+     "topic": "primary.geometry.coordinates-first-quadrant",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.calls-any-move-a-translation",
+    "mc.transformations.translation-measured-as-gap"
+   ],
+   "standards": [
+    "8.G.A.1",
+    "MA.8.GR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "recog-reflection",
+   "stage": 1,
+   "order": 3,
+   "title": "Recognize a reflection: points on the line of reflection stay fixed, and for every other point the line is the perpendicular bisector of the segment joining the point to its image",
+   "new_element": "Reflection as one line that is fixed pointwise and perpendicularly bisects every point-image segment for points off it",
+   "cases": "Vertical, horizontal and slanted lines of reflection; line through vs. away from the figure; points on the line stay fixed (they are not tested with the bisector condition, since PP' has zero length); asymmetric figures. Distractors meet only one condition: equal distances from the line but shifted along it, or perpendicular segments with unequal distances.",
+   "prior": [
+    {
+     "skill": "Correspondence",
+     "topic": "subgoal:correspondence",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Reflect points and shapes across a line (flip/mirror idea)",
+     "topic": "primary.geometry.reflect-2d-shapes",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Line symmetry by folding",
+     "topic": "primary.geometry.recognize-symmetry-lines",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Perpendicular lines",
+     "topic": "primary.geometry.lines-planes-parallel-perpendicular-intersecting",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.reflects-not-perpendicular-to-line",
+    "mc.transformations.reflection-one-condition-only"
+   ],
+   "standards": [
+    "8.G.A.1",
+    "MA.8.GR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "recog-rotation",
+   "stage": 1,
+   "order": 4,
+   "title": "Recognize a rotation: the center stays fixed, and every other point keeps its distance to the center (CP = CP') and turns through the same directed angle; name the center, angle (90/180/270 degrees) and direction",
+   "new_element": "Rotation as a fixed center with a common directed turn and each other point's distance to the center kept",
+   "cases": "Center at a vertex (that vertex stays fixed and is not tested with the angle condition), inside the figure, or outside it; 90 degrees clockwise vs. counterclockwise; 180 degrees. Distractors: equal distances from the center but different angles, or a common angle but CP' different from CP.",
+   "prior": [
+    {
+     "skill": "Correspondence",
+     "topic": "subgoal:correspondence",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Angle as turn in benchmark degrees; clockwise vs. counterclockwise",
+     "topic": "primary.geometry.rotate-in-degrees",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.rotates-about-wrong-center",
+    "mc.transformations.reverses-rotation-direction",
+    "mc.transformations.rotation-ignores-distance-to-center"
+   ],
+   "standards": [
+    "8.G.A.1",
+    "MA.8.GR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "orientation-test",
+   "stage": 1,
+   "order": 5,
+   "title": "Use orientation (corresponding vertex order) as supporting evidence to separate a reflection from a translation or rotation, then confirm the single motion by its parameters",
+   "new_element": "Orientation comparison of corresponding vertex orders (kept vs. reversed)",
+   "cases": "The preimage is labeled once and the image is labeled through correspondence (never relabeled from scratch). Look-alikes: a 180-degree rotation vs. a reflection across a horizontal line. Orientation kept: translation vs. rotation, decided by a common displacement vs. a common center. Orientation reversed: confirm the line of reflection. Generalization (TX 8.10A): translations and rotations keep orientation, reflections reverse it. Pairs that need more than one motion (e.g. glide reflections) are excluded and deferred to secondary-t5-35.",
+   "prior": [
+    {
+     "skill": "Recognize translations",
+     "topic": "subgoal:recog-translation",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Recognize reflections",
+     "topic": "subgoal:recog-reflection",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Recognize rotations",
+     "topic": "subgoal:recog-rotation",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.rotation-and-reflection-confused",
+    "mc.transformations.prime-labels-not-tied-to-correspondence",
+    "mc.transformations.preserved-orientation-proves-translation"
+   ],
+   "standards": [
+    "8.G.A.1",
+    "8.10A",
+    "MA.8.GR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "nonuniqueness",
+   "stage": 1,
+   "order": 6,
+   "title": "Distinguish labeled correspondences, which fix at most one motion, from unlabeled symmetric figures that more than one motion carries onto the image",
+   "new_element": "Non-uniqueness of the motion for unlabeled symmetric figures",
+   "cases": "Unlabeled square and isosceles triangle drawn on an unnumbered grid and mapped onto themselves or onto a drawn image vs. the same figures with labeled vertices; asymmetric figures (one motion only).",
+   "prior": [
+    {
+     "skill": "Correspondence",
+     "topic": "subgoal:correspondence",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize reflections",
+     "topic": "subgoal:recog-reflection",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Recognize rotations",
+     "topic": "subgoal:recog-rotation",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Line symmetry",
+     "topic": "primary.geometry.recognize-symmetry-lines",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.end-image-determines-one-motion",
+    "mc.transformations.ignores-vertex-labels-when-matching-images"
+   ],
+   "standards": [
+    "8.G.A.1",
+    "MA.8.GR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "translate-grid",
+   "stage": 2,
+   "order": 7,
+   "title": "Translate points and segments on a grid by a given description or arrow",
+   "new_element": "Executing a specified translation on points and segments",
+   "cases": "Single points and segments; horizontal, vertical and diagonal displacements from -5 to 5 units; no coordinates or rule; also sliding tracing paper along a displacement arrow (software 'translate by vector' tools allowed).",
+   "prior": [
+    {
+     "skill": "Recognize translations",
+     "topic": "subgoal:recog-translation",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Count horizontal and vertical grid units",
+     "topic": "primary.geometry.coordinates-first-quadrant",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.diagonal-square-as-unit-length",
+    "mc.transformations.transforms-one-anchor-sketches-rest"
+   ],
+   "standards": [
+    "8.G.A.1",
+    "MA.8.GR.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "reflect-grid-line",
+   "stage": 2,
+   "order": 8,
+   "title": "Reflect points and segments across a horizontal or vertical grid line (an axis, or a line such as x = 4) and read the image coordinates by counting",
+   "new_element": "Executing a reflection across a horizontal or vertical line by perpendicular counting",
+   "cases": "Line is an axis vs. another grid line; points clear of, on, or on both sides of the line (points on the line stay fixed); four quadrants; coordinates found by counting, no rule.",
+   "prior": [
+    {
+     "skill": "Recognize reflections",
+     "topic": "subgoal:recog-reflection",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Reflect points and shapes across a line",
+     "topic": "primary.geometry.reflect-2d-shapes",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Plot and read ordered pairs in four quadrants; horizontal and vertical distances",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.reflection-distance-taken-from-figure-edge",
+    "mc.transformations.reflection-as-slide"
+   ],
+   "standards": [
+    "8.G.A.1",
+    "MA.8.GR.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "rotate-tracing",
+   "stage": 2,
+   "order": 9,
+   "title": "Rotate points and segments 90 or 180 degrees about a given center (the origin, a vertex or another grid point) with tracing paper",
+   "new_element": "Executing a rotation about a given center with a tool",
+   "cases": "90 degrees clockwise and counterclockwise, 180 degrees; center at the origin, at a vertex, or at another grid point outside the figure; the center as a fixed point; image coordinates read by counting, no rule.",
+   "prior": [
+    {
+     "skill": "Recognize rotations",
+     "topic": "subgoal:recog-rotation",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Carry out 90/180/270-degree turns in a given direction",
+     "topic": "primary.geometry.rotate-in-degrees",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Perpendicular lines",
+     "topic": "primary.geometry.lines-planes-parallel-perpendicular-intersecting",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Plot and read ordered pairs in four quadrants",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.rotates-about-wrong-center",
+    "mc.transformations.reverses-rotation-direction"
+   ],
+   "standards": [
+    "8.G.A.1",
+    "MA.8.GR.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "reflect-slanted-line",
+   "stage": 2,
+   "order": 10,
+   "title": "Reflect points and segments across a slanted line with tracing paper: trace the line with two marked reference points on it and the figure, flip the paper, and align both reference points with their original positions so the whole line stays fixed",
+   "new_element": "Oblique line of reflection",
+   "cases": "Diagonal grid lines and slanted lines on plain paper; dynamic geometry software; points on the line stay fixed; the two-reference-point alignment prevents sliding along the line (which would give a glide reflection); check each result with the perpendicular-bisector condition. No coordinate rule (the y = x rule is HS).",
+   "prior": [
+    {
+     "skill": "Recognize reflections",
+     "topic": "subgoal:recog-reflection",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Reflect across a grid line",
+     "topic": "subgoal:reflect-grid-line",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.reflection-one-condition-only",
+    "mc.transformations.reflects-not-perpendicular-to-line"
+   ],
+   "standards": [
+    "8.G.A.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "rotate-any-angle",
+   "stage": 2,
+   "order": 11,
+   "title": "Rotate a point or segment by a given angle that is not a multiple of 90 degrees (such as 60) about a given center, using a protractor and tracing paper, an isometric grid, or software",
+   "new_element": "Turn angle other than a multiple of 90 degrees, measured at the center of rotation",
+   "cases": "Plain paper, isometric grid and dynamic geometry; clockwise and counterclockwise; center at a vertex or outside the figure; the distance from the center is kept.",
+   "prior": [
+    {
+     "skill": "Rotate with tracing paper about a given center",
+     "topic": "subgoal:rotate-tracing",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Measure and draw angles with a protractor",
+     "topic": "primary.geometry.measuring-angles",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.rotation-ignores-distance-to-center",
+    "mc.transformations.rotation-angle-measured-at-vertex"
+   ],
+   "standards": [
+    "8.G.A.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "whole-figure",
+   "stage": 2,
+   "order": 12,
+   "title": "Transfer from points to polygons: apply one motion with the same parameters to every vertex and reconnect the image in the original order",
+   "new_element": "Applying one motion consistently to every vertex of a polygon",
+   "cases": "Triangles and quadrilaterals under each motion, including slanted lines, off-origin centers and 60-degree turns; overlapping images; a vertex on the line of reflection or at the center of rotation.",
+   "prior": [
+    {
+     "skill": "Correspondence",
+     "topic": "subgoal:correspondence",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Translate points on a grid",
+     "topic": "subgoal:translate-grid",
+     "level": "accurate",
+     "role": "transfer"
+    },
+    {
+     "skill": "Reflect across a grid line",
+     "topic": "subgoal:reflect-grid-line",
+     "level": "accurate",
+     "role": "transfer"
+    },
+    {
+     "skill": "Rotate with tracing paper",
+     "topic": "subgoal:rotate-tracing",
+     "level": "accurate",
+     "role": "transfer"
+    },
+    {
+     "skill": "Reflect across a slanted line",
+     "topic": "subgoal:reflect-slanted-line",
+     "level": "accurate",
+     "role": "transfer"
+    },
+    {
+     "skill": "Rotate by a given angle",
+     "topic": "subgoal:rotate-any-angle",
+     "level": "accurate",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.translation-vertices-move-differently",
+    "mc.transformations.transforms-one-anchor-sketches-rest"
+   ],
+   "standards": [
+    "8.G.A.1",
+    "8.G.A.3",
+    "MA.8.GR.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "verify-lines",
+   "stage": 3,
+   "order": 13,
+   "title": "Verify experimentally that lines go to lines and segments to segments: collinear points stay collinear, and a segment's image is the segment between the image endpoints",
+   "new_element": "Straightness invariance (lines to lines)",
+   "cases": "Several marked points on a segment and on a line under each motion; a point between the endpoints stays between them; tracing paper and grid.",
+   "prior": [
+    {
+     "skill": "Correspondence",
+     "topic": "subgoal:correspondence",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Whole-figure images",
+     "topic": "subgoal:whole-figure",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.segment-image-may-bend"
+   ],
+   "standards": [
+    "8.G.A.1",
+    "8.G.A.1.a"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "verify-distance",
+   "stage": 3,
+   "order": 14,
+   "title": "Verify experimentally that distances between corresponding point pairs are preserved",
+   "new_element": "Pairwise distance invariance",
+   "cases": "All three motions; sides, diagonals and a pair of non-boundary points; grid counting for horizontal and vertical segments; a ruler (numerical route) or a tracing-paper overlay (comparison route) for slanted ones. Lengths in inches first, centimeters second.",
+   "prior": [
+    {
+     "skill": "Correspondence",
+     "topic": "subgoal:correspondence",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Whole-figure images",
+     "topic": "subgoal:whole-figure",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Measure length with a ruler (numerical route only; tracing-paper overlay is the alternative route)",
+     "topic": "primary.measurement.measure-length-ruler",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.verifies-lengths-of-noncorresponding-parts",
+    "mc.transformations.equal-distance-means-same-displacement"
+   ],
+   "standards": [
+    "8.G.A.1",
+    "8.G.A.1.a",
+    "8.10A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "verify-angle",
+   "stage": 3,
+   "order": 15,
+   "title": "Verify experimentally that corresponding angle measures are preserved",
+   "new_element": "Angle-measure invariance",
+   "cases": "Acute, right and obtuse angles under each motion; reflected angles whose rays point in unfamiliar directions; images made with 60-degree turns.",
+   "prior": [
+    {
+     "skill": "Correspondence",
+     "topic": "subgoal:correspondence",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Whole-figure images",
+     "topic": "subgoal:whole-figure",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Measure angles with a protractor",
+     "topic": "primary.geometry.measuring-angles",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.angles.angle-size-from-arm-length",
+    "mc.transformations.measures-change-when-figure-faces-another-way"
+   ],
+   "standards": [
+    "8.G.A.1",
+    "8.G.A.1.b",
+    "8.10A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "verify-parallel",
+   "stage": 3,
+   "order": 16,
+   "title": "Verify that parallel lines map to parallel lines",
+   "new_element": "Parallelism invariance",
+   "cases": "A parallelogram under each rigid motion; grid and plain paper.",
+   "prior": [
+    {
+     "skill": "Parallel lines",
+     "topic": "primary.geometry.lines-planes-parallel-perpendicular-intersecting",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Whole-figure images",
+     "topic": "subgoal:whole-figure",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.direction-change-destroys-parallelism"
+   ],
+   "standards": [
+    "8.G.A.1",
+    "8.G.A.1.c"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "coord-translate",
+   "stage": 3,
+   "order": 17,
+   "title": "Describe a translation with the coordinate rule (x, y) -> (x + a, y + b), including negative a or b and images that cross an axis",
+   "new_element": "Coordinate translation rule",
+   "cases": "All four quadrants; a and b positive, negative or zero; rule given in words vs. symbols; reverse task: find the rule from a point and its image; explain the rule as the common displacement; apply the rule to every vertex of a polygon. Integer coordinates from -10 to 10.",
+   "prior": [
+    {
+     "skill": "Plot and read ordered pairs in four quadrants",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add and subtract integers",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Translate on a grid",
+     "topic": "subgoal:translate-grid",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Translation as common displacement",
+     "topic": "subgoal:recog-translation",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.integers.add-magnitudes-mixed-signs",
+    "mc.transformations.translation-shift-to-wrong-coordinate"
+   ],
+   "standards": [
+    "8.G.A.3",
+    "8.10C",
+    "MA.8.GR.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "coord-reflect-axes",
+   "stage": 3,
+   "order": 18,
+   "title": "Derive and use the rules for reflection in the axes: x-axis (x, y) -> (x, -y); y-axis (x, y) -> (-x, y)",
+   "new_element": "Coordinate rules for reflection in the axes (negate the coordinate perpendicular to the axis)",
+   "cases": "Points in each quadrant, points on either axis, the origin; mixed x-axis/y-axis sets; whole polygons; derive each rule from the reflection condition (points on the axis fixed; every other point the same distance on the opposite side, on the same perpendicular line).",
+   "prior": [
+    {
+     "skill": "Identify the opposite of a number and its sign",
+     "topic": "secondary-t5-07-negative-numbers-and-the-number-line",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Plot and read ordered pairs in four quadrants",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Reflect across a grid line",
+     "topic": "subgoal:reflect-grid-line",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.reflect-negates-named-coordinate"
+   ],
+   "standards": [
+    "8.G.A.3",
+    "8.10C",
+    "MA.8.GR.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "coord-reflect-parallel",
+   "stage": 3,
+   "order": 19,
+   "title": "Describe and apply the effect on coordinates of a reflection across a line parallel to an axis (x = h or y = k)",
+   "new_element": "Coordinate description for a reflection line parallel to an axis (the coordinate along the line is kept; the other moves to the same distance on the other side of h or k)",
+   "cases": "Vertical lines x = h and horizontal lines y = k with h, k from -5 to 5; points on the line (fixed), on either side, and in different quadrants; whole polygons; description in words ('y stays the same; x is as far past 4 as it was before 4'); the symbolic form (x, y) -> (2h - x, y) is optional; contrast with the axis rule, which is the case h = 0.",
+   "prior": [
+    {
+     "skill": "Reflect across a grid line by counting",
+     "topic": "subgoal:reflect-grid-line",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Axis reflection rules",
+     "topic": "subgoal:coord-reflect-axes",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Add and subtract integers",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.axis-rule-for-other-lines-or-centers"
+   ],
+   "standards": [
+    "MA.8.GR.2.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "coord-rotate-180",
+   "stage": 3,
+   "order": 20,
+   "title": "Rotate 180 degrees about the origin with the rule (x, y) -> (-x, -y)",
+   "new_element": "Half-turn coordinate rule",
+   "cases": "Either direction gives the same image; the origin and points on the axes; whole polygons; link to reflecting in both axes.",
+   "prior": [
+    {
+     "skill": "Axis reflection rules",
+     "topic": "subgoal:coord-reflect-axes",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Rotate with tracing paper",
+     "topic": "subgoal:rotate-tracing",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.opposite-turn-directions-never-match",
+    "mc.transformations.coordinate-swap-as-motion-rule"
+   ],
+   "standards": [
+    "8.G.A.3",
+    "8.10C",
+    "MA.8.GR.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "coord-rotate-90",
+   "stage": 3,
+   "order": 21,
+   "title": "Rotate 90 degrees about the origin: counterclockwise (x, y) -> (-y, x); clockwise (x, y) -> (y, -x); compose quarter turns to get 180, 270 and 360 degrees",
+   "new_element": "Quarter-turn coordinate rule and its repetition (two, three and four quarter turns)",
+   "cases": "Clockwise vs. counterclockwise mixed; points in all quadrants and on axes; predict the quadrant first; justify the rule by rotating the right triangle from the point to the x-axis (legs and right angle preserved). Composition: applying the counterclockwise rule twice gives (-x, -y), matching the half-turn rule; three times gives (y, -x), so 270 degrees counterclockwise = 90 degrees clockwise; four times gives (x, y), so a 360-degree rotation has the identity rule and leaves every vertex of a figure in place. Apply each rule to every vertex of a polygon. Contrast case: a center other than the origin needs tracing paper, not the rule.",
+   "prior": [
+    {
+     "skill": "Rotate with tracing paper",
+     "topic": "subgoal:rotate-tracing",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Distance invariance",
+     "topic": "subgoal:verify-distance",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Angle invariance",
+     "topic": "subgoal:verify-angle",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Clockwise vs. counterclockwise",
+     "topic": "primary.geometry.rotate-in-degrees",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Half-turn rule (two quarter turns make a half turn)",
+     "topic": "subgoal:coord-rotate-180",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.reverses-rotation-direction",
+    "mc.transformations.full-turn-changes-position",
+    "mc.transformations.coordinate-swap-as-motion-rule",
+    "mc.transformations.axis-rule-for-other-lines-or-centers"
+   ],
+   "standards": [
+    "8.G.A.3",
+    "8.10C",
+    "MA.8.GR.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "predict-measures",
+   "stage": 3,
+   "order": 22,
+   "title": "Use rigid-motion invariants to find unknown lengths and angles in an image without measuring",
+   "new_element": "Reasoning from invariants instead of measuring",
+   "cases": "Missing measures in the image; error analysis of a drawn image with one wrong length; contexts such as signs or floor-plan pieces (inches first).",
+   "prior": [
+    {
+     "skill": "Correspondence",
+     "topic": "subgoal:correspondence",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Distance invariance",
+     "topic": "subgoal:verify-distance",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Angle invariance",
+     "topic": "subgoal:verify-angle",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.rigid-image-measures-require-new-measurement"
+   ],
+   "standards": [
+    "8.G.A.1.a",
+    "8.G.A.1.b",
+    "8.10A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "reject-nonrigid",
+   "stage": 3,
+   "order": 23,
+   "title": "Use one violated invariant to show that a transformation (dilation, stretch (x, y) -> (2x, y), or a distorted drawing) is not a rigid motion",
+   "new_element": "Invariant as a necessary-condition test (non-rigid counterexample)",
+   "cases": "A dilation that keeps angles but changes lengths; a horizontal stretch of a tilted square; a distorted quadrilateral that keeps some lengths; contrasted with a genuine rigid motion, which is confirmed by naming the motion and its parameters. The counterexample logic is taught here, inline.",
+   "prior": [
+    {
+     "skill": "Distance invariance",
+     "topic": "subgoal:verify-distance",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Angle invariance",
+     "topic": "subgoal:verify-angle",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Identify a single motion and its parameters",
+     "topic": "subgoal:orientation-test",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.partial-measure-agreement-proves-rigid-mapping",
+    "mc.transformations.size-change-confused-with-rigid-motion"
+   ],
+   "standards": [
+    "8.G.A.1",
+    "8.10B",
+    "MA.8.GR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "evidence-vs-proof",
+   "stage": 3,
+   "order": 24,
+   "title": "Distinguish what measured examples show from a claim proved for every case",
+   "new_element": "Scope of experimental verification",
+   "cases": "Several measured examples with imperfect measurements; an observed pattern contrasted with an established rigid-motion property. The logic is taught inline (no separate logic topic required).",
+   "prior": [
+    {
+     "skill": "Distance invariance",
+     "topic": "subgoal:verify-distance",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Angle invariance",
+     "topic": "subgoal:verify-angle",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "8.G.A.1"
+   ],
+   "scope": "core"
+  }
+ ]
+}

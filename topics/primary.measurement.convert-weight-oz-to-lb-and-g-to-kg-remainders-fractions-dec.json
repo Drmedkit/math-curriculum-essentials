@@ -1,0 +1,659 @@
+{
+ "id": "primary.measurement.convert-weight-oz-to-lb-and-g-to-kg-remainders-fractions-dec",
+ "title": "Convert weight: oz to lb and g to kg (remainders, fractions, decimals)",
+ "strand": "Measurement",
+ "grade": "5",
+ "grade_note": "5",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Find how many whole pounds or kilograms fit in an amount given in ounces or grams and how much is left over, showing it with a table or bar model and explaining why the number in the larger unit is smaller; correct on at least 4 of 5 items including boundary cases (provisional cutoff)."
+  },
+  {
+   "stage": 2,
+   "text": "Convert grams to kilograms and ounces to pounds within one system, writing results as whole units, mixed units with a leftover (50 oz = 3 lb 2 oz), fractional pounds (40 oz = 2 1/2 lb), decimal pounds (.25, .5, .75) and decimal kilograms to thousandths (2,050 g = 2.05 kg), with at least 90% accuracy and retention after one week (provisional cutoffs, untimed)."
+  },
+  {
+   "stage": 3,
+   "text": "Check a recorded weight for display-format and reverse-conversion errors and justify the correction, decide whether records written in different number forms are the same weight by choosing a common form, and solve multi-step real-world problems in which a result must be converted back to the larger unit."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "5.MD.A.1"
+  ],
+  "teks": [
+   "4.8B",
+   "5.7"
+  ],
+  "best": [
+   "MA.4.M.1.2",
+   "MA.5.M.1.1"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.measurement.convert-weight-lb-oz-kg-g",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "groups-and-leftovers",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.measurement.convert-weight-lb-oz-kg-g",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "check-display-format",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.measurement.convert-weight-lb-oz-kg-g",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "compare-records-reverse",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.numbers.mental-subtraction-to-1000",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "groups-and-leftovers",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.partial-quotients-division",
+   "from_stage": 3,
+   "to_stage": 1,
+   "to_subgoal": "groups-and-leftovers",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.numbers.divide-by-10-100-1000",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "g-to-kg-whole",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.multiply-by-10-100-1000",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "decimal-kg",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.decimals-place-value",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "decimal-kg",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.fractions.fractions-as-division",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "fractional-lb",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.fractions.equivalent-fractions",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "fractional-lb",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.fractions.fraction-decimal-simple",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "decimal-lb-contrast",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "groups-and-leftovers",
+   "stage": 1,
+   "order": 19,
+   "title": "Find how many whole pounds or kilograms fit in a smaller-unit amount and how much is left over (50 oz: 3 groups of 16, 2 oz left)",
+   "new_element": "Quotient and remainder as complete larger units plus leftover smaller units",
+   "cases": "Metric first: grams up to 10,000 by thousands decomposition (5,060 = 5,000 + 60). Then ounces up to 160 using the multiples of 16 (largest multiple not exceeding the amount, then the leftover). Includes remainder 0 (exact multiples) and amounts just below, at and above a boundary. Meaning only; no division algorithm. Explicitly assessed (resolution 119-Q4). No calculator.",
+   "prior": [
+    {
+     "skill": "Multiples of 16 (Grade 4 topic, stage 2)",
+     "topic": "primary.measurement.convert-weight-lb-oz-kg-g",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "kg-to-g: a kg = a thousands of grams (Grade 4 topic, stage 2)",
+     "topic": "primary.measurement.convert-weight-lb-oz-kg-g",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Decompose a 4-digit amount into thousands and the rest (5,060 = 5,000 + 60)",
+     "topic": "primary.numbers.number-sense-to-10000",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract a multiple of 16 within 160 mentally (50 - 48; 70 - 64)",
+     "topic": "primary.numbers.mental-subtraction-to-1000",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Direction of change: the larger unit gives the smaller number (Grade 4 topic, stage 1)",
+     "topic": "primary.measurement.convert-weight-lb-oz-kg-g",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.leftover-too-large",
+    "mc.measurement-units.decimal-part-as-smaller-unit"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "4.OA.A.3",
+    "4.8B",
+    "5.7",
+    "MA.4.M.1.2",
+    "MA.4.AR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "g-to-kg-whole",
+   "stage": 2,
+   "order": 20,
+   "title": "Convert exact multiples of 1,000 g to whole kilograms, including missing kg entries in a kg | g table",
+   "new_element": "Reversing kg-g conversion (divide by 1,000 / count groups of 1,000)",
+   "cases": "1,000-10,000 g in multiples of 1,000 only. kg|g tables with missing kg entries (which kg value goes with 6,000 g?), moved here from the Grade 4 table lesson. No calculator.",
+   "prior": [
+    {
+     "skill": "kg-to-g and the kg|g table (Grade 4 topic, stage 2)",
+     "topic": "primary.measurement.convert-weight-lb-oz-kg-g",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Groups and leftovers (remainder 0 case)",
+     "topic": "subgoal:groups-and-leftovers",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Divide a whole number by 1,000 using place value",
+     "topic": "primary.numbers.divide-by-10-100-1000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.wrong-direction-for-quantity",
+    "mc.measurement-units.wrong-power-of-ten-metric"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "5.NBT.A.2",
+    "4.8B",
+    "5.7",
+    "MA.4.M.1.2",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "oz-to-lb-whole",
+   "stage": 2,
+   "order": 21,
+   "title": "Convert exact multiples of 16 oz to whole pounds",
+   "new_element": "Reversing lb-oz conversion by finding how many groups of 16",
+   "cases": "16-160 oz in multiples of 16 only, including missing lb entries in an lb|oz table. Use the table or known multiples before any written division. No calculator.",
+   "prior": [
+    {
+     "skill": "lb-to-oz and the lb|oz table (Grade 4 topic, stage 2)",
+     "topic": "primary.measurement.convert-weight-lb-oz-kg-g",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiples of 16 (Grade 4 topic, stage 2)",
+     "topic": "primary.measurement.convert-weight-lb-oz-kg-g",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Groups and leftovers (remainder 0 case)",
+     "topic": "subgoal:groups-and-leftovers",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.wrong-direction-for-quantity"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "4.8B",
+    "5.7",
+    "MA.4.M.1.2",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "remainder-to-mixed",
+   "stage": 2,
+   "order": 22,
+   "title": "Write a smaller-unit weight as whole larger units plus a leftover (50 oz = 3 lb 2 oz; 5,060 g = 5 kg 60 g)",
+   "new_element": "Recording the conversion result in mixed-unit notation with a leftover smaller than one larger unit",
+   "cases": "Metric first: grams below 10,000, with zero placeholders (5,006 g = 5 kg 6 g). Then ounces below 160. Amounts just below, at and above a pound/kilogram boundary. The item states 'as many whole pounds (kilograms) as possible and the ounces (grams) left over', which defines the required form. No calculator.",
+   "prior": [
+    {
+     "skill": "Groups and leftovers",
+     "topic": "subgoal:groups-and-leftovers",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "oz-to-lb-whole",
+     "topic": "subgoal:oz-to-lb-whole",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "g-to-kg-whole",
+     "topic": "subgoal:g-to-kg-whole",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Leftover ounces by mental subtraction within 160 (70 - 64)",
+     "topic": "primary.numbers.mental-subtraction-to-1000",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Leftover grams by thousands decomposition (5,060 = 5,000 + 60)",
+     "topic": "primary.numbers.number-sense-to-10000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.leftover-too-large",
+    "mc.measurement-units.decimal-part-as-smaller-unit"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "5.7",
+    "MA.4.M.1.2",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "gram-as-thousandth",
+   "stage": 2,
+   "order": 23,
+   "title": "Name a gram as one thousandth of a kilogram and write gram amounts below 1,000 g as decimal kilograms (1 g = 0.001 kg; 10 g = 0.01 kg; 100 g = 0.1 kg; 5 g = 0.005 kg)",
+   "new_element": "The thousandths place in the kilogram context (1 g = 0.001 kg)",
+   "cases": "Single-place amounts first (100 g, 10 g, 1 g and multiples: 300 g = 0.3 kg, 40 g = 0.04 kg, 7 g = 0.007 kg), then amounts with internal zeros (305 g = 0.305 kg; 50 g = 0.05 kg). Place-value chart with kg | tenths | hundredths | thousandths columns. Short bridge so decimal-kg does not depend on unverified thousandths coverage upstream. No calculator.",
+   "prior": [
+    {
+     "skill": "Decimal place value: tenths and hundredths (thousandths extended here)",
+     "topic": "primary.numbers.decimals-place-value",
+     "level": "fluent",
+     "role": "foundation"
+    },
+    {
+     "skill": "1 kg = 1,000 g (Grade 4 topic, stage 1)",
+     "topic": "primary.measurement.convert-weight-lb-oz-kg-g",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "g-to-kg-whole",
+     "topic": "subgoal:g-to-kg-whole",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.decimal-part-as-smaller-unit",
+    "mc.measurement-units.wrong-power-of-ten-metric"
+   ],
+   "standards": [
+    "5.NBT.A.1",
+    "5.NBT.A.3.a",
+    "5.MD.A.1",
+    "5.2A",
+    "MA.5.NSO.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "decimal-kg",
+   "stage": 2,
+   "order": 24,
+   "title": "Convert between grams and decimal kilograms to thousandths (2,050 g = 2.05 kg; 1.75 kg = 1,750 g)",
+   "new_element": "Decimal notation for a weight in the larger metric unit, in both directions",
+   "cases": "Both directions. Tenths, hundredths and thousandths of a kg; values below 1 kg (450 g = 0.45 kg; 0.5 kg = 500 g); internal zeros (2.005 kg, 1,080 g). Totals below 10 kg. No calculator.",
+   "prior": [
+    {
+     "skill": "g-to-kg-whole",
+     "topic": "subgoal:g-to-kg-whole",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Gram as one thousandth of a kilogram",
+     "topic": "subgoal:gram-as-thousandth",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Divide a decimal or whole number by 1,000 with the decimal shift (g to kg)",
+     "topic": "primary.numbers.divide-by-10-100-1000",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a decimal by 1,000 with the decimal shift (kg to g)",
+     "topic": "primary.numbers.multiply-by-10-100-1000",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Decimal place value",
+     "topic": "primary.numbers.decimals-place-value",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.shift-mishandles-zeros",
+    "mc.decimals.digit-assigned-wrong-decimal-unit",
+    "mc.measurement-units.wrong-power-of-ten-metric"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "5.NBT.A.2",
+    "5.7",
+    "MA.5.M.1.1",
+    "MA.5.NSO.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "fractional-lb",
+   "stage": 2,
+   "order": 25,
+   "title": "Write ounces as a fraction or mixed number of pounds and back (40 oz = 2 1/2 lb; 4 oz = 1/4 lb)",
+   "new_element": "Ounces as sixteenths of a pound (a non-decimal sub-unit as a fraction of the larger unit)",
+   "cases": "First halves, fourths and eighths of a pound; other sixteenths (2 lb 3 oz = 2 3/16 lb) assessed separately. Totals below 10 lb. Fractional-pound outputs belong here; fractional-pound inputs were handled in the Grade 4 topic (fraction-of-unit). Equivalent fractions (2 8/16 lb) are accepted unless the item asks for the fewest sixteenths. No calculator.",
+   "prior": [
+    {
+     "skill": "remainder-to-mixed",
+     "topic": "subgoal:remainder-to-mixed",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Fraction as division (r oz = r/16 lb)",
+     "topic": "primary.fractions.fractions-as-division",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Equivalences 8/16 = 1/2, 4/16 = 1/4, 12/16 = 3/4, 2/16 = 1/8",
+     "topic": "primary.fractions.equivalent-fractions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Fraction of a pound to ounces (Grade 4 topic, stage 2)",
+     "topic": "primary.measurement.convert-weight-lb-oz-kg-g",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.decimal-part-as-smaller-unit"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "5.NF.B.3",
+    "5.7",
+    "MA.5.M.1.1",
+    "MA.5.FR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "decimal-lb-contrast",
+   "stage": 2,
+   "order": 26,
+   "title": "Translate a decimal-pound weight into pounds and ounces (2.5 lb = 2 lb 8 oz; 1.25 lb = 1 lb 4 oz) and contrast it with decimal kilograms",
+   "new_element": "Decimal-pound notation as different from lb-oz notation",
+   "cases": "Decimal pounds limited to .25, .5 and .75, both directions. Explicit contrast items: 2.8 kg, 2 lb 8 oz, 2.5 lb. Every display format is labeled (deli scale: decimal pounds; kitchen or baby scale: lb and oz). No calculator.",
+   "prior": [
+    {
+     "skill": "fractional-lb",
+     "topic": "subgoal:fractional-lb",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Familiar fraction-decimal equivalents (1/2 = 0.5, 1/4 = 0.25, 3/4 = 0.75)",
+     "topic": "primary.fractions.fraction-decimal-simple",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "decimal-kg",
+     "topic": "subgoal:decimal-kg",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.decimal-part-as-smaller-unit"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "4.NF.C.6",
+    "5.7",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "check-display-format",
+   "stage": 3,
+   "order": 27,
+   "title": "Check a recorded reading for display-format and reverse-conversion errors and correct it with a justification",
+   "new_element": "Display-format errors as a category in the error analysis of a measurement record",
+   "cases": "Decimal-pound vs lb-oz records (2.5 lb recorded as 2 lb 5 oz), decimal-kg place errors (1,080 g recorded as 1.8 kg), too many leftover units (3 lb 18 oz). Analog dials read with the Grade 4 interval method; digital decimal displays. Zeroed scales only. No calculator.",
+   "prior": [
+    {
+     "skill": "Interval value of an analog scale (Grade 4 topic, stage 3)",
+     "topic": "primary.measurement.convert-weight-lb-oz-kg-g",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Error analysis of a record with justification (Grade 4 topic, stage 3)",
+     "topic": "primary.measurement.convert-weight-lb-oz-kg-g",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "decimal-lb-contrast",
+     "topic": "subgoal:decimal-lb-contrast",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "decimal-kg",
+     "topic": "subgoal:decimal-kg",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "remainder-to-mixed",
+     "topic": "subgoal:remainder-to-mixed",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.digit-match-validates-record",
+    "mc.measurement-units.decimal-part-as-smaller-unit"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "5.7",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "compare-records-reverse",
+   "stage": 3,
+   "order": 28,
+   "title": "Decide whether records written in different number forms are the same weight (2.5 lb vs 40 oz; 1.08 kg vs 1,080 g; 2 3/4 lb vs 2 lb 12 oz)",
+   "new_element": "Choosing a common unit and number form to compare records written in different forms",
+   "cases": "Within one system. Pairs mixing decimal, fractional, mixed-unit and smaller-unit forms; the student chooses a common form (often the larger unit). Equivalent and non-equivalent pairs (1.8 kg vs 1,080 g). No calculator.",
+   "prior": [
+    {
+     "skill": "Using equivalence as evidence (Grade 4 topic, stage 3)",
+     "topic": "primary.measurement.convert-weight-lb-oz-kg-g",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "remainder-to-mixed",
+     "topic": "subgoal:remainder-to-mixed",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "fractional-lb",
+     "topic": "subgoal:fractional-lb",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "decimal-kg",
+     "topic": "subgoal:decimal-kg",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "decimal-lb-contrast",
+     "topic": "subgoal:decimal-lb-contrast",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.digit-match-validates-record"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "5.7",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "multistep-reverse",
+   "stage": 3,
+   "order": 29,
+   "title": "Use a smaller-to-larger conversion with a leftover, fraction or decimal result as a step in a multi-step problem",
+   "new_element": "Converting an intermediate or final result back to the larger unit within a multi-step plan",
+   "cases": "Same system only. A total or intermediate result is found in the smaller unit and the question asks for the larger unit: nine 8 oz cans = 72 oz = 4 lb 8 oz = 4 1/2 lb (9 x 8 is a basic fact); six 300 g packs = 1,800 g = 1.8 kg (6 x 3 hundreds by place value); a 1 kg bag after 250 g is used = 750 g = 0.75 kg. Other-step arithmetic limited to basic facts, multiples of 16, a fact times 10, 100 or 1,000, and mental addition or subtraction within 1,000. Unit relations may be shown on the item. No calculator.",
+   "prior": [
+    {
+     "skill": "Planning a conversion as one step (Grade 4 topic, stage 3)",
+     "topic": "primary.measurement.convert-weight-lb-oz-kg-g",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "remainder-to-mixed",
+     "topic": "subgoal:remainder-to-mixed",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "fractional-lb",
+     "topic": "subgoal:fractional-lb",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "decimal-kg",
+     "topic": "subgoal:decimal-kg",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a basic fact by 10, 100 or 1,000 (6 x 300 = 1,800)",
+     "topic": "primary.numbers.multiply-by-10-100-1000",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Mental subtraction within 1,000 (1,000 - 250)",
+     "topic": "primary.numbers.mental-subtraction-to-1000",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiplication facts for the other step (9 x 8)",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.customary-as-base-ten",
+    "mc.measurement-units.answer-in-unexpected-unit"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "5.7",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  }
+ ]
+}

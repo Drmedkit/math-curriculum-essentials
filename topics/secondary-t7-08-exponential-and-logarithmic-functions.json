@@ -1,0 +1,1153 @@
+{
+ "id": "secondary-t7-08-exponential-and-logarithmic-functions",
+ "title": "Exponential and logarithmic functions (logarithms as inverses of exponentials)",
+ "strand": "Functions & Trigonometry",
+ "grade": "HS",
+ "grade_note": "HS Algebra 2",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Explain that b^x (b > 0, b ≠ 1) is defined and positive for every real x, and that log_b x = y means b^y = x (for x > 0); convert between the two forms in both directions. Without a calculator, evaluate logarithms with integer, negative and simple fractional values (e.g., log_2 32, log_3(1/9), log_9 3, log_(1/2) 8) at 9 of 10 correct. Show the log as the inverse of b^x by swapping a table's inputs and outputs and reflecting over y = x, state the positive-argument and base restrictions as working rules, and simplify log_b(b^x) = x and b^(log_b x) = x, flagging undefined cases."
+  },
+  {
+   "stage": 2,
+   "text": "Read log as base 10 and ln as base e, and approximate logs with technology using LOG, LN or direct base entry, checking each value between consecutive integers. Sketch the parent graphs of y = b^x and y = log_b x for b > 1 and 0 < b < 1 (b = 2, 10, e, 1/2) with intercept, asymptote, domain, range and end behavior. Find the domain of log_b(mx + n), m ≠ 0. Solve exponential equations by a common base or by taking a logarithm (a·b^(ct) = d, a ≠ 0, c ≠ 0, with a real solution exactly when d/a > 0; exact and rounded answers), and solve single-log equations log_b(mx + n) = k, checking that the argument is positive. Texas/Florida: graph a·b^(x - c) + d and a·log_b(x - c) + d (b = 2, 10, e) and state how a, c and d move the asymptote, domain, range, intercepts and end behavior."
+  },
+  {
+   "stage": 3,
+   "text": "Justify why log_b x is defined only for x > 0 and only for b > 0, b ≠ 1, using the range and one-to-one property of b^x and counterexamples. In supplied models, interpret a logarithm as a number of growth periods or factors of b (time to reach a dollar target, doubling time, half-life), choose the first whole period that meets a target, rewrite an exponential with exponent laws to reveal the percent rate per chosen period (annual to monthly, e^(kt) = (e^k)^t), and use a supplied base-10 scale L = log_10(Q/Q0) to turn a difference in scale values into a ratio of quantities. Texas/Florida: solve and graph a logarithmic model in context (decibels, pH, y = a + b ln x) and state its domain, range and constraints in inequality, interval or set-builder notation."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSF-BF.B.5",
+   "HSF-LE.A.4",
+   "HSF-IF.C.7.e",
+   "HSF-IF.B.5",
+   "HSA-SSE.B.3.c",
+   "HSF-IF.C.8.b",
+   "HSA-CED.A.1",
+   "HSF-BF.B.4.b",
+   "HSF-BF.B.4.c"
+  ],
+  "teks": [
+   "2A.2A",
+   "2A.2B",
+   "2A.2C",
+   "2A.5A",
+   "2A.5C",
+   "2A.5D",
+   "2A.5E",
+   "2A.7I"
+  ],
+  "best": [
+   "MA.912.AR.5.1",
+   "MA.912.AR.5.2",
+   "MA.912.AR.5.5",
+   "MA.912.AR.5.6",
+   "MA.912.AR.5.7",
+   "MA.912.AR.5.8",
+   "MA.912.AR.5.9",
+   "MA.912.F.3.6",
+   "MA.912.F.3.7",
+   "MA.912.NSO.1.6"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t6-13-exponential-functions-and-growth-decay",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "exp-real-positive",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t6-13-exponential-functions-and-growth-decay",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "log-time-in-context",
+   "kind": "required",
+   "role": "component",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t6-03-radicals-and-rational-exponents",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "log-as-exponent",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t7-10-function-operations-and-composition",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "inverse-table-graph",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t5-32-functions-concept-and-representations",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "inverse-table-graph",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "affine-domain",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.calculator-reasoned-use",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "calculator-logs",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "exp-real-positive",
+   "stage": 1,
+   "order": 1,
+   "title": "Treat b^x (b > 0, b ≠ 1) as defined for every real input, with outputs that are always positive",
+   "new_element": "b^x as a function on all real inputs whose outputs are always positive",
+   "cases": "Tables for 2^x and (1/2)^x at x = -2, -1, -1/2, 0, 1/2, 1, 3/2, 2, using rational exponents as roots (2^(1/2) ≈ 1.41); irrational inputs (2^π) described informally as filling in the curve between rational inputs; no output is 0 or negative in either base regime; growth for b > 1 and decay for 0 < b < 1 recalled from t6-13 stage 1. No calculator.",
+   "prior": [
+    {
+     "skill": "Growth factor vs decay factor (b > 1 vs 0 < b < 1) and the ratio test for exponential change (L1, t6-13 stage 1 as rewritten)",
+     "topic": "secondary-t6-13-exponential-functions-and-growth-decay",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Evaluate positive-base powers with zero, negative and simple rational exponents (narrowed L2)",
+     "topic": "secondary-t6-03-radicals-and-rational-exponents",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.unattained-bound-treated-as-reached",
+    "mc.exponential-log.exponential-only-whole-inputs",
+    "mc.exponential-log.positive-base-exponential-can-output-negative"
+   ],
+   "standards": [
+    "HSF-IF.C.7.e",
+    "HSF-BF.B.5",
+    "2A.2A",
+    "MA.912.AR.5.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "log-as-exponent",
+   "stage": 1,
+   "order": 2,
+   "title": "Translate between exponential and logarithmic form: b^y = x <=> log_b x = y",
+   "new_element": "log notation log_b x names the exponent on b that gives x",
+   "cases": "Both directions. Positive-integer exponents first (2^5 = 32), then exponent 0 (7^0 = 1) and negative exponents (10^-2 = 0.01). Bases 2, 3, 5, 10 and 1/2. No calculator.",
+   "prior": [
+    {
+     "skill": "Evaluate positive-base powers with positive, zero and negative integer exponents (narrowed L2)",
+     "topic": "secondary-t6-03-radicals-and-rational-exponents",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "b^x defined for all real x with positive outputs",
+     "topic": "subgoal:exp-real-positive",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponential-log.log-as-arithmetic-on-base-and-argument",
+    "mc.exponential-log.log-conversion-permutes-number-roles"
+   ],
+   "standards": [
+    "HSF-BF.B.5",
+    "HSF-LE.A.4",
+    "2A.5C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "eval-integer-logs",
+   "stage": 1,
+   "order": 3,
+   "title": "Evaluate logarithms with integer values without a calculator by asking 'b to what power gives x?'",
+   "new_element": "exact evaluation of a log by recognizing a known integer power",
+   "cases": "Positive results (log_2 64, log_10 1000); log_b 1 = 0 and log_b b = 1; negative results (log_3(1/9), log_10 0.001); base between 0 and 1 (log_(1/2) 8 = -3, log_(1/2)(1/4) = 2). No calculator.",
+   "prior": [
+    {
+     "skill": "Convert between exponential and log form",
+     "topic": "subgoal:log-as-exponent",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Powers of 2, 3, 5, 10 and their reciprocals recalled quickly",
+     "topic": "secondary-t6-03-radicals-and-rational-exponents",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponential-log.log-never-negative",
+    "mc.exponential-log.fraction-argument-always-negative-log",
+    "mc.exponential-log.log-of-reciprocal-as-reciprocal"
+   ],
+   "standards": [
+    "HSF-BF.B.5",
+    "2A.5C",
+    "MA.912.NSO.1.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "eval-fractional-logs",
+   "stage": 1,
+   "order": 4,
+   "title": "Evaluate logarithms whose value is a simple fraction",
+   "new_element": "a log value can be a rational exponent (read a root or rational-power fact backwards)",
+   "cases": "log_9 3 = 1/2, log_8 2 = 1/3, log_4 8 = 3/2, log_27 9 = 2/3, log_4(1/2) = -1/2. No calculator; answers as exact fractions (equivalent forms accepted).",
+   "prior": [
+    {
+     "skill": "Evaluate integer-valued logs",
+     "topic": "subgoal:eval-integer-logs",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Rational exponents of perfect powers: b^(1/n) = nth root, b^(m/n) (narrowed L2)",
+     "topic": "secondary-t6-03-radicals-and-rational-exponents",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponential-log.logs-always-whole-numbers",
+    "mc.exponential-log.log-by-reverse-division"
+   ],
+   "standards": [
+    "HSF-BF.B.5",
+    "2A.5C",
+    "MA.912.NSO.1.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "inverse-table-graph",
+   "stage": 1,
+   "order": 5,
+   "title": "Model log_b as the inverse of b^x by swapping inputs and outputs in a table and reflecting the graph over y = x",
+   "new_element": "the log function is the exponential table/graph with inputs and outputs exchanged",
+   "cases": "Tables and paired points for bases 2 and 1/2, including (-2, 1/4) -> (1/4, -2); both graphs on the same axes with the line y = x; the notation f^(-1) for the log as the inverse of f(x) = b^x. No calculator.",
+   "prior": [
+    {
+     "skill": "Inverse as undoing f by reversing each input-output pair, written f^(-1) and distinct from the reciprocal 1/f (t7-10 Topic B, inverse functions, stage 1: inverse-reverse-pairs, inverse-notation)",
+     "topic": "secondary-t7-10-function-operations-and-composition",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Function as input-output mapping in tables and graphs, domain and range (restored L4)",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Plot and read ordered pairs in all four quadrants",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Convert between exponential and log form",
+     "topic": "subgoal:log-as-exponent",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.inverse-as-reciprocal",
+    "mc.functions-concept.inverse-by-coordinate-axis-reflection"
+   ],
+   "standards": [
+    "HSF-BF.B.5",
+    "HSF-BF.B.4.c",
+    "2A.2B",
+    "2A.2C",
+    "MA.912.F.3.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "positive-argument",
+   "stage": 1,
+   "order": 6,
+   "title": "State and use the rule that a real logarithm needs a positive argument",
+   "new_element": "the argument of a real logarithm must be positive (because b^y > 0)",
+   "cases": "Arguments above 1, equal to 1, and between 0 and 1 are all valid. The sign of the log depends on the base: for b > 1 the log is negative on (0, 1) and positive above 1 (log_2(1/4) = -2); for 0 < b < 1 it is positive on (0, 1) and negative above 1 (log_(1/2)(1/4) = 2, log_(1/2) 8 = -3). Arguments 0 and negative have no real log in either regime.",
+   "prior": [
+    {
+     "skill": "b^x is positive for every real x",
+     "topic": "subgoal:exp-real-positive",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Inverse table/graph swap",
+     "topic": "subgoal:inverse-table-graph",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponential-log.fraction-argument-always-negative-log",
+    "mc.exponential-log.argument-and-value-must-share-sign",
+    "mc.exponential-log.accepts-log-of-nonpositive"
+   ],
+   "standards": [
+    "HSF-BF.B.5",
+    "2A.2C",
+    "MA.912.AR.5.8"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "valid-base-rule",
+   "stage": 1,
+   "order": 7,
+   "title": "State and use the base restrictions b > 0, b ≠ 1 (with 0 < b < 1 allowed)",
+   "new_element": "the restriction on the base (b > 0, b ≠ 1) as a working rule (justified later in stage 3)",
+   "cases": "Classify bases 2, 1/2, 1, 0, -2, e; bases between 0 and 1 are valid.",
+   "prior": [
+    {
+     "skill": "Convert between exponential and log form",
+     "topic": "subgoal:log-as-exponent",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Positive-argument rule",
+     "topic": "subgoal:positive-argument",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponential-log.log-base-must-exceed-one",
+    "mc.exponential-log.invalid-log-base-accepted"
+   ],
+   "standards": [
+    "HSF-BF.B.5",
+    "2A.5D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "inverse-identities",
+   "stage": 1,
+   "order": 8,
+   "title": "Use the inverse identities log_b(b^x) = x for all real x and b^(log_b x) = x for x > 0",
+   "new_element": "the undo identities of log_b and b^x on their domains",
+   "cases": "Numeric (10^(log_10 7) = 7, log_3 3^5 = 5); algebraic (log_2 2^(3x-1) = 3x - 1); non-matching bases that do not simplify (log_2 3^x); undefined inner log (2^(log_2(-3))). Read as 'f^(-1) undoes f'; formal verification by composition is not required (optional composition content does not gate this sub-goal).",
+   "prior": [
+    {
+     "skill": "An inverse function undoes f: f^(-1)(f(x)) = x on the domain (t7-10 Topic B, inverse functions, stage 1; not the composition branch)",
+     "topic": "secondary-t7-10-function-operations-and-composition",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Convert between exponential and log form",
+     "topic": "subgoal:log-as-exponent",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Positive-argument rule",
+     "topic": "subgoal:positive-argument",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponential-log.accepts-log-of-nonpositive",
+    "mc.exponential-log.cancels-log-exp-unmatched-bases"
+   ],
+   "standards": [
+    "HSF-BF.B.5",
+    "HSF-BF.B.4.b",
+    "2A.2C",
+    "MA.912.F.3.7",
+    "MA.912.NSO.1.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "common-log",
+   "stage": 2,
+   "order": 9,
+   "title": "Read the common-log convention log x = log_10 x",
+   "new_element": "the convention that an unwritten base means 10",
+   "cases": "Exact powers of 10: log 1000, log 1, log 0.01; US calculator LOG key.",
+   "prior": [
+    {
+     "skill": "Evaluate integer-valued logs",
+     "topic": "subgoal:eval-integer-logs",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponential-log.ignores-defined-unwritten-log-base"
+   ],
+   "standards": [
+    "HSF-LE.A.4",
+    "2A.2A",
+    "MA.912.NSO.1.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "natural-log",
+   "stage": 2,
+   "order": 10,
+   "title": "Read ln x as log_e x, with e ≈ 2.718 as a fixed constant",
+   "new_element": "the natural logarithm (base e) and the constant e",
+   "cases": "ln 1, ln e, ln e^-2, e^(ln 5); no calculus definition of e.",
+   "prior": [
+    {
+     "skill": "Evaluate integer-valued logs",
+     "topic": "subgoal:eval-integer-logs",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Inverse identities",
+     "topic": "subgoal:inverse-identities",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.f-of-x-as-multiplication",
+    "mc.exponential-log.e-treated-as-variable"
+   ],
+   "standards": [
+    "HSF-LE.A.4",
+    "2A.2A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "calculator-logs",
+   "stage": 2,
+   "order": 11,
+   "title": "Approximate logarithms with technology using direct base entry, and check the magnitude by bracketing between consecutive integers",
+   "new_element": "log-specific calculator entry with an integer-bracket sanity check",
+   "cases": "log 7, ln 10, log 500 (between 2 and 3), log_2 20 (between 4 and 5) and log_1.04 1.6 ≈ 11.98 (between 11 and 12, checked by 1.04^12 ≈ 1.60), entered with LOG, LN or a direct base-entry function (TI-84 logBASE, Desmos log_b). No quotient-of-logs entry: change of base is deferred to t8-12. Keep the exact form and write ≈ for rounded values. Bracket step is no-calculator; evaluation step is calculator.",
+   "prior": [
+    {
+     "skill": "Enter grouped expressions and round; distinguish exact from approximate",
+     "topic": "primary.numbers.calculator-reasoned-use",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Common-log convention",
+     "topic": "subgoal:common-log",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Natural-log convention",
+     "topic": "subgoal:natural-log",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate integer-valued logs (for the bracket)",
+     "topic": "subgoal:eval-integer-logs",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponential-log.misreads-log-and-ln-base",
+    "mc.exponential-log.base-b-log-entered-as-mixed-arithmetic",
+    "mc.exponential-log.log-base-and-argument-swapped",
+    "mc.exponential-log.interpolates-log-scale-linearly"
+   ],
+   "standards": [
+    "HSF-LE.A.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "graph-exponential",
+   "stage": 2,
+   "order": 12,
+   "title": "Sketch exponential parent graphs y = b^x from a table",
+   "new_element": "a complete parent-graph sketch of b^x with all key features coordinated",
+   "cases": "b > 1 (2, 10, e) and 0 < b < 1 (1/2): intercept (0, 1), horizontal asymptote y = 0, range y > 0, end behavior in both directions. No transformations here (see shift-exp-log-graphs).",
+   "prior": [
+    {
+     "skill": "Exponential growth vs decay factor (L1, t6-13 stage 1)",
+     "topic": "secondary-t6-13-exponential-functions-and-growth-decay",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "b^x on all real inputs, positive outputs",
+     "topic": "subgoal:exp-real-positive",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Evaluate simple powers",
+     "topic": "secondary-t6-03-radicals-and-rational-exponents",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Plot ordered pairs",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.unattained-bound-treated-as-reached",
+    "mc.exponential-log.positive-base-exponential-can-output-negative"
+   ],
+   "standards": [
+    "HSF-IF.C.7.e",
+    "2A.2A",
+    "MA.912.AR.5.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "graph-log",
+   "stage": 2,
+   "order": 13,
+   "title": "Graph y = log_b x from the exponential graph and state its key features, including end behavior, for both base regimes",
+   "new_element": "graph and key features of the log parent function (vertical asymptote, domain x > 0, end behavior by base regime)",
+   "cases": "Both: x-intercept (1, 0), vertical asymptote x = 0, domain x > 0, range all reals. b > 1 (2, 10, e): increasing; negative on (0, 1), positive on (1, ∞); y -> -∞ as x -> 0+ and y -> +∞ (slowly, without bound) as x -> +∞. 0 < b < 1 (1/2): decreasing; positive on (0, 1), negative on (1, ∞); y -> +∞ as x -> 0+ and y -> -∞ as x -> +∞.",
+   "prior": [
+    {
+     "skill": "Exponential parent graphs",
+     "topic": "subgoal:graph-exponential",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Inverse table/graph swap",
+     "topic": "subgoal:inverse-table-graph",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate integer-valued logs",
+     "topic": "subgoal:eval-integer-logs",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponential-log.log-graph-levels-off",
+    "mc.exponential-log.log-graph-copies-exp-asymptote",
+    "mc.exponential-log.accepts-log-of-nonpositive",
+    "mc.exponential-log.log-base-below-one-treated-as-increasing"
+   ],
+   "standards": [
+    "HSF-IF.C.7.e",
+    "HSF-IF.B.5",
+    "2A.2A",
+    "2A.2C",
+    "MA.912.AR.5.8"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "affine-domain",
+   "stage": 2,
+   "order": 14,
+   "title": "Find the domain of a log with an affine argument, log_b(mx + n) with m ≠ 0",
+   "new_element": "apply the positive-argument rule to an expression by solving mx + n > 0",
+   "cases": "Positive and negative m (ln(x - 3): x > 3; ln(5 - 2x): x < 5/2); boundary excluded; constant arguments (m = 0) are outside this sub-goal's scope. No products, quotients or quadratic arguments. Answers as inequalities (interval notation accepted).",
+   "prior": [
+    {
+     "skill": "Positive-argument rule",
+     "topic": "subgoal:positive-argument",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Solve strict linear inequalities, including a negative coefficient (restored direct link from t5-19 stage 2)",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponential-log.log-argument-zero-allowed",
+    "mc.quadratic-polynomial.wrong-sign-zero-factor",
+    "mc.functions-concept.domain-wrong-under-transformation",
+    "mc.linear-equations.no-reversal-for-negative"
+   ],
+   "standards": [
+    "HSF-IF.B.5",
+    "MA.912.AR.5.8",
+    "2A.2A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "common-base-equations",
+   "stage": 2,
+   "order": 15,
+   "title": "Solve exponential equations by rewriting both sides with a common base and equating exponents",
+   "new_element": "equate exponents once the bases match (one-to-one property of b^x)",
+   "cases": "Same base (2^(x+1) = 32); related bases (9^x = 27, 4^(x-1) = 1/8, (1/2)^x = 8); linear exponents leading to one- or two-step linear equations; negative and fractional answers. No calculator.",
+   "prior": [
+    {
+     "skill": "Rewrite numbers as powers of a common base with exponent laws (HSA-SSE.B.3.c, HSN-RN.A.2)",
+     "topic": "secondary-t6-03-radicals-and-rational-exponents",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solve one- and two-step linear equations (restored direct link from t5-19 stage 2)",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "b^x is strictly increasing or decreasing",
+     "topic": "subgoal:graph-exponential",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponential-log.log-by-dividing-base",
+    "mc.exponential-log.equates-exponents-unmatched-bases",
+    "mc.exponents-roots.power-as-base-times-exponent"
+   ],
+   "standards": [
+    "HSA-CED.A.1",
+    "2A.5D",
+    "MA.912.AR.5.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "solve-by-log",
+   "stage": 2,
+   "order": 16,
+   "title": "Solve a·b^(ct) = d (a ≠ 0, c ≠ 0, b > 0, b ≠ 1) by isolating the power, writing the solution as a logarithm, and evaluating it",
+   "new_element": "take a log to bring the unknown down from the exponent",
+   "cases": "a = 1 (2^x = 20); a > 0 (3·2^x = 48, 500(1.04)^t = 800, t ≈ 11.98); a < 0 (-2·2^t = -8 gives t = 2); c ≠ 1 (e^(0.05t) = 3, 3·2^(2t) = 15); a real solution exists exactly when d/a > 0 (no solution for 3·2^(2t) = -15 or -2·2^t = 8). Bases 2, 10, e per HSF-LE.A.4; other positive bases (1.04) evaluated by direct base entry, not change of base. a = 0 and c = 0 are outside scope. Exact form is no-calculator; rounded form is calculator.",
+   "prior": [
+    {
+     "skill": "Convert between exponential and log form",
+     "topic": "subgoal:log-as-exponent",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Calculator evaluation of logs with direct base entry",
+     "topic": "subgoal:calculator-logs",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Isolate a factor and solve linear equations (restored direct link from t5-19 stage 2)",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Positive-argument rule (applied to d/a)",
+     "topic": "subgoal:positive-argument",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponential-log.no-solution-from-negative-side",
+    "mc.exponential-log.forgets-exponent-coefficient",
+    "mc.exponential-log.constant-factor-as-constant-amount",
+    "mc.properties.exponent-applied-beyond-base"
+   ],
+   "standards": [
+    "HSF-LE.A.4",
+    "HSA-CED.A.1",
+    "2A.5D",
+    "MA.912.AR.5.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "single-log-equations",
+   "stage": 2,
+   "order": 17,
+   "title": "Solve single-log equations log_b(mx + n) = k (m ≠ 0, b > 0, b ≠ 1) by converting to exponential form and checking the argument",
+   "new_element": "convert a log equation to exponential form to solve for the argument",
+   "cases": "log_2 x = 5; log_3(x - 4) = 2; log_2(3x - 1) = -1; ln(2x) = 1 (x = e/2); log_(1/2)(x + 1) = -3; a single log isolated by one linear step first. Every answer checked against the original argument (reasonableness of the solution).",
+   "prior": [
+    {
+     "skill": "Convert between exponential and log form",
+     "topic": "subgoal:log-as-exponent",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Domain of an affine argument",
+     "topic": "subgoal:affine-domain",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate b^k for negative and simple fractional k",
+     "topic": "secondary-t6-03-radicals-and-rational-exponents",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solve one- and two-step linear equations and check by substitution (restored direct link from t5-19 stage 2)",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.f-of-x-as-multiplication",
+    "mc.exponential-log.writes-power-as-product"
+   ],
+   "standards": [
+    "HSA-CED.A.1",
+    "2A.5D",
+    "2A.5E",
+    "MA.912.AR.5.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "shift-exp-log-graphs",
+   "stage": 2,
+   "order": 18,
+   "title": "Graph b^(x - c) + d and log_b(x - c) + d (b = 2, 10, e) by shifting anchor points and the asymptote",
+   "new_element": "horizontal and vertical shifts move the asymptote (y = d or x = c), the domain/range and the anchor points",
+   "cases": "Exponential anchors (0, 1), (1, b) move to (c, 1 + d), (1 + c, b + d), asymptote y = d, range y > d; log anchors (1, 0), (b, 1) move to (1 + c, d), (b + c, 1 + d), asymptote x = c, domain x > c. Specific positive and negative c and d (y = 2^(x+1) - 3, y = log_2(x - 1) + 2, y = ln(x + 2)). Parent graph always drawn for comparison.",
+   "prior": [
+    {
+     "skill": "Exponential parent graphs",
+     "topic": "subgoal:graph-exponential",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Log parent graphs and key features",
+     "topic": "subgoal:graph-log",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Domain of an affine argument (x - c > 0)",
+     "topic": "subgoal:affine-domain",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Plot ordered pairs",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.landmarks-not-tracked",
+    "mc.quadratic-polynomial.wrong-sign-zero-factor"
+   ],
+   "standards": [
+    "2A.5A",
+    "MA.912.AR.5.6",
+    "MA.912.AR.5.8"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "transform-exp-log-graphs",
+   "stage": 2,
+   "order": 19,
+   "title": "Graph a·b^(x - c) + d and a·log_b(x - c) + d with specific positive and negative a, c, d and state all key-feature changes",
+   "new_element": "the vertical factor a (stretch, compression, reflection for a < 0) combined with shifts, and its effect on range, intercepts and end behavior",
+   "cases": "b = 2, 10, e. Asymptote y = d or x = c unchanged by a; for a < 0 the exponential's range becomes y < d and the log's direction reverses. Intercepts found exactly where possible: y-intercept a·b^(-c) + d; x-intercept of the exponential exists only when -d/a > 0 (solve by log); x-intercept of the log is x = c + b^(-d/a). End behavior at both ends. Examples: y = -3·e^(x-1) + 6 (asymptote y = 6, range y < 6, x-intercept 1 + ln 2), y = -2·log(x + 3) + 1 (x-intercept 10^0.5 - 3 ≈ 0.16), y = 0.5·2^x - 4. Calculator for rounded intercepts.",
+   "prior": [
+    {
+     "skill": "Shifted exponential and log graphs",
+     "topic": "subgoal:shift-exp-log-graphs",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Solve a·b^(ct) = d with logs, including the d/a > 0 existence test",
+     "topic": "subgoal:solve-by-log",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Solve single-log equations",
+     "topic": "subgoal:single-log-equations",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.every-transformed-exponential-has-an-x-intercept",
+    "mc.exponential-log.vertical-scale-changes-exponential-asymptote",
+    "mc.functions-concept.reflection-preserves-range-direction"
+   ],
+   "standards": [
+    "2A.5A",
+    "MA.912.AR.5.6",
+    "MA.912.AR.5.8"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "justify-domain-range",
+   "stage": 3,
+   "order": 20,
+   "title": "Justify the domain (x > 0) and range (all reals) of log_b x from the range and domain of b^x",
+   "new_element": "domain-of-inverse = range-of-original argument applied to logs",
+   "cases": "Both base regimes; explain why log(-100) and log 0 are undefined while log_2(1/2) = -1 is negative and log_(1/2)(1/2) = 1 is positive.",
+   "prior": [
+    {
+     "skill": "Inverse table/graph swap",
+     "topic": "subgoal:inverse-table-graph",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Log parent graph features",
+     "topic": "subgoal:graph-log",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Domain and range of a function (HSF-IF.B.5)",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponential-log.argument-and-value-must-share-sign"
+   ],
+   "standards": [
+    "HSF-BF.B.5",
+    "HSF-IF.B.5",
+    "2A.2C",
+    "MA.912.F.3.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "justify-nonpositive-base",
+   "stage": 3,
+   "order": 21,
+   "title": "Justify excluding zero and negative bases with counterexamples",
+   "new_element": "refute an alleged all-real-domain exponential with one failing input",
+   "cases": "Base 0 fails at negative exponents (0^-1); base -2 fails at x = 1/2 ((-2)^(1/2) not real) and alternates in sign, so it is not a real function on all real inputs. The counterexample move is modeled in-topic.",
+   "prior": [
+    {
+     "skill": "Base-restriction rule",
+     "topic": "subgoal:valid-base-rule",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Even roots of negative numbers are not real; rational exponents as roots",
+     "topic": "secondary-t6-03-radicals-and-rational-exponents",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponential-log.negative-base-valid-from-one-positive-power",
+    "mc.exponents-roots.negative-base-powers-never-defined"
+   ],
+   "standards": [
+    "HSF-BF.B.5",
+    "2A.5D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "justify-base-one",
+   "stage": 3,
+   "order": 22,
+   "title": "Justify b ≠ 1 and the uniqueness of log values from the one-to-one property of b^x",
+   "new_element": "one-to-one (strict monotonicity) argument for invertibility and the base-1 exclusion",
+   "cases": "Strictly increasing b^x for b > 1; strictly decreasing for 0 < b < 1 (still one-to-one, so invertible); 1^x constant, so log_1 2 has no value and log_1 1 has no unique value.",
+   "prior": [
+    {
+     "skill": "Inverse as reversing each input-output pair (t7-10 Topic B stage 1); the one-to-one condition itself is taught in this sub-goal",
+     "topic": "secondary-t7-10-function-operations-and-composition",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Exponential parent graphs",
+     "topic": "subgoal:graph-exponential",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Base-restriction rule",
+     "topic": "subgoal:valid-base-rule",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponential-log.positive-log-base-one-accepted",
+    "mc.functions-concept.decreasing-not-invertible"
+   ],
+   "standards": [
+    "HSF-BF.B.5",
+    "HSF-BF.B.4.c",
+    "2A.2C",
+    "MA.912.F.3.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "log-time-in-context",
+   "stage": 3,
+   "order": 23,
+   "title": "Solve and interpret a target-time problem in a supplied exponential model with a logarithm",
+   "new_element": "interpret the unknown exponent (the log) as elapsed time or number of growth periods",
+   "cases": "Every task supplies the model, defines its parameters and states the admissible time inputs: A(t) = 2000(1.04)^t (dollars, t in years) to reach $3,000; A(t) = 1500e^(0.03t) (continuous growth, t ≥ 0 real); half-life N(t) = 80(1/2)^(t/5730) (grams, t in years); doubling time in P(t) = 100·2^(t/3); interpret log_2 7 as the number of doublings. Constructing a model from a verbal description is deferred to t8-12. Calculator items.",
+   "prior": [
+    {
+     "skill": "Solve a·b^(ct) = d with logs",
+     "topic": "subgoal:solve-by-log",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Interpret a given model's initial value and growth or decay factor and percent rate (t6-13 stage 2, parameter/model work)",
+     "topic": "secondary-t6-13-exponential-functions-and-growth-decay",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponential-log.solved-exponent-as-final-amount",
+    "mc.exponential-log.constant-factor-as-constant-amount",
+    "mc.exponential-log.factor-confused-with-rate"
+   ],
+   "standards": [
+    "HSF-LE.A.4",
+    "HSA-CED.A.1",
+    "2A.5D",
+    "MA.912.AR.5.2",
+    "MA.912.AR.5.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "discrete-threshold",
+   "stage": 3,
+   "order": 24,
+   "title": "Restrict a log solution to a discrete model: first completed period that meets a target",
+   "new_element": "restrict a real log solution to the model's admissible (whole-period) inputs",
+   "cases": "Supplied annual-compounding model A(t) = 2000(1.04)^t with t restricted to whole years: t ≈ 10.34 means the balance first exceeds the target after 11 full years (A(10) ≈ $2,960.49, A(11) ≈ $3,078.91); check neighboring periods; contrast with a supplied continuous model where t ≈ 10.34 is itself admissible.",
+   "prior": [
+    {
+     "skill": "Target-time problem in context",
+     "topic": "subgoal:log-time-in-context",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate powers and compare values",
+     "topic": "secondary-t6-03-radicals-and-rational-exponents",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.rounds-nearest-when-context-needs-direction"
+   ],
+   "standards": [
+    "HSF-IF.B.5",
+    "MA.912.AR.5.2",
+    "MA.912.AR.5.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "rate-per-period",
+   "stage": 3,
+   "order": 25,
+   "title": "Reveal the percent rate per chosen unit interval by rewriting an exponential with exponent laws",
+   "new_element": "rational-exponent rewrites that change the period of a growth or decay rate",
+   "cases": "b^t = (b^(1/n))^(nt) for a per-subperiod rate (annual 1.08^t = (1.08^(1/12))^(12t) ≈ 1.00643^(12t), about 0.64% per month); A·b^(ct + d) = (A·b^d)(b^c)^t with fractional c (200·2^(t/3 + 1) = 400·(2^(1/3))^t ≈ 400(1.26)^t, about 26% per unit); e^(kt) = (e^k)^t (e^(0.05t) ≈ 1.0513^t, about 5.13% per year; 50e^(-0.2t) ≈ 50(0.8187)^t, about -18.13% per year); half-life (1/2)^(t/5730) as a per-year factor. Compute the equivalent factor and interpret 100(factor - 1)% as the signed percent change per unit in context. Exact rewrite is no-calculator; factor values are calculator.",
+   "prior": [
+    {
+     "skill": "Power of a power and product of powers with rational exponents (L2)",
+     "topic": "secondary-t6-03-radicals-and-rational-exponents",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Growth or decay factor and percent rate of a given model (t6-13 stage 2)",
+     "topic": "secondary-t6-13-exponential-functions-and-growth-decay",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "The constant e and e^x",
+     "topic": "subgoal:natural-log",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Enter grouped expressions and round (b^(1/12), e^0.05)",
+     "topic": "primary.numbers.calculator-reasoned-use",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponential-log.divides-effective-rate-by-subperiod-count",
+    "mc.percent.percent-of-read-as-percent-change",
+    "mc.integers.records-negative-quantity-unsigned"
+   ],
+   "standards": [
+    "HSA-SSE.B.3.c",
+    "HSF-IF.C.8.b",
+    "MA.912.AR.5.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "log-scale-meaning",
+   "stage": 3,
+   "order": 26,
+   "title": "Use a supplied base-10 scale L = log_10(Q/Q0) to turn a difference in scale values into a ratio of quantities",
+   "new_element": "the difference of two log-scale values is the log of the ratio of the quantities, so the ratio is 10^(difference)",
+   "cases": "A magnitude scale supplied as M = log_10(A/A0), A = measured wave amplitude: from A = A0·10^M derive A2/A1 = 10^(M2 - M1); M = 7 vs M = 5 gives a ratio of 100; non-integer differences (10^0.5 ≈ 3.16); log_10 as the number of factors of 10 (order of magnitude). Say 'magnitude', not 'Richter scale'.",
+   "prior": [
+    {
+     "skill": "Convert between exponential and log form",
+     "topic": "subgoal:log-as-exponent",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Common-log convention",
+     "topic": "subgoal:common-log",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Quotient of powers with the same base, b^m / b^n = b^(m-n), including rational exponents",
+     "topic": "secondary-t6-03-radicals-and-rational-exponents",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Interpret the log as a count of factors of b",
+     "topic": "subgoal:log-time-in-context",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponential-log.log-scale-as-linear",
+    "mc.exponential-log.log-scale-reading-quotient-as-quantity-ratio"
+   ],
+   "standards": [
+    "HSF-BF.B.5",
+    "HSF-LE.A.4",
+    "MA.912.AR.5.9"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "log-model-in-context",
+   "stage": 3,
+   "order": 27,
+   "title": "Solve and graph a logarithmic model in context and state its domain, range and constraints",
+   "new_element": "a logarithmic function as a graphed contextual model",
+   "cases": "Supplied models only: decibels L = 10·log(I/I0) (solve L = 110 for I = 10^11·I0; L > 85 gives I > 10^8.5·I0); pH = -log[H+] ([H+] = 10^(-pH)); y = a + b·ln x for learning or growth curves (b > 0). Answer input/output questions with single-log equations (no log laws), graph the model on its contextual domain, and interpret the intercept, vertical asymptote, slowing increase and end behavior. Threshold constraints use the monotonic direction of the log. Domain, range and constraints stated in inequality, interval and set-builder notation. Calculator items.",
+   "prior": [
+    {
+     "skill": "Transformed log graphs (a·log_b(x - c) + d)",
+     "topic": "subgoal:transform-exp-log-graphs",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Solve single-log equations",
+     "topic": "subgoal:single-log-equations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Base-10 scale differences as ratios",
+     "topic": "subgoal:log-scale-meaning",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Calculator evaluation of logs and powers",
+     "topic": "subgoal:calculator-logs",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Write domain and range in inequality, interval and set-builder notation (P14: interval notation sub-goal in the function-notation owner)",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponential-log.accepts-log-of-nonpositive",
+    "mc.exponential-log.ph-sign-ignored",
+    "mc.exponential-log.ten-decibels-as-doubling"
+   ],
+   "standards": [
+    "MA.912.AR.5.9",
+    "HSF-IF.C.7.e",
+    "2A.7I"
+   ],
+   "scope": "state"
+  }
+ ]
+}

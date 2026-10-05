@@ -1,0 +1,1467 @@
+{
+ "id": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+ "title": "Quadratic functions: graphs and key features",
+ "strand": "Functions & Trigonometry",
+ "grade": "HS",
+ "grade_note": "HS Algebra 1 (integrated pathway tag: Mathematics II; TEKS also Grade 8 Advanced Algebra I, 8A; stage 3 rewriting is often revisited in Algebra 2)",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Given the graph of a quadratic function and a matching table, identify the vertex and whether it is a maximum or a minimum, write the axis of symmetry as x = h, and read the zeros (two, one or none), keeping each zero separate from its x-intercept point. Use mirror points to explain why the axis lies halfway between the zeros."
+  },
+  {
+   "stage": 2,
+   "text": "Sketch by hand a quadratic function given in vertex form a(x - h)^2 + k, factored form a(x - p)(x - q) or standard form ax^2 + bx + c, labelling the vertex, axis, y-intercept, a symmetric pair of points and the zeros: exact zeros from factored form or from vertex form by square roots; for standard form, the number of real zeros from the vertex plus estimated zeros, unless an equivalent form is supplied. Describe the effect on the graph of the parent f(x) = x^2 of replacing f(x) by af(x), f(x) + d, f(x - c) and f(bx) for specific values. State the domain and range as inequalities, the intervals of increase and decrease, and where the function is positive or negative. Check harder cases with graphing technology, choosing a suitable viewing window."
+  },
+  {
+   "stage": 3,
+   "text": "Rewrite a quadratic function (by factoring or completing the square) into the form that reveals a requested feature, and write a quadratic function from its vertex and another point or from its real zeros and another point, expressing it in standard form; justify the choice of form and explain why that form reveals the feature, interpret the feature in a context with units and a feasible domain, and compare features of two quadratics given in different representations."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSF-IF.B.4",
+   "HSF-IF.B.5",
+   "HSF-IF.C.7.a",
+   "HSA-APR.B.3",
+   "HSF-IF.C.8.a",
+   "HSA-SSE.B.3.a",
+   "HSA-SSE.B.3.b",
+   "HSF-IF.C.9",
+   "HSF-BF.B.3",
+   "HSA-REI.B.4.b"
+  ],
+  "teks": [
+   "A.6A",
+   "A.6B",
+   "A.6C",
+   "A.7A",
+   "A.7B",
+   "A.7C",
+   "8A.6A",
+   "8A.6B",
+   "8A.6C",
+   "8A.7A",
+   "8A.7B",
+   "8A.7C",
+   "2A.4D"
+  ],
+  "best": [
+   "MA.912.AR.3.4",
+   "MA.912.AR.3.5",
+   "MA.912.AR.3.6",
+   "MA.912.AR.3.7",
+   "MA.912.AR.3.8",
+   "MA.912.F.1.1",
+   "MA.912.F.1.6",
+   "MA.912.F.2.1"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t5-32-functions-concept-and-representations",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "table-to-parabola",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t6-05-factoring-polynomials",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "factor-to-reveal-zeros",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "table-to-parabola",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.geometry.recognize-symmetry-lines",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "axis-of-symmetry",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "vertex-form-read",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-28-square-roots-and-cube-roots",
+   "from_stage": 3,
+   "to_stage": 2,
+   "to_subgoal": "zeros-by-square-roots",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-12-solving-quadratic-equations",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "complete-square-to-vertex",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-02-reasoning-with-units-and-quantities",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "interpret-context",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "table-to-parabola",
+   "stage": 1,
+   "order": 1,
+   "title": "Build the parabola from a table of y = x^2 and y = -x^2",
+   "new_element": "The U-shaped curve of a quadratic, built from its input-output table",
+   "cases": "Preceded by the short entry fluency check on signed squares ((-3)^2 vs -3^2) and signed fractions; load-risk sub-goal. Integer x from -3 to 3, then half-integers near the vertex to show the rounded bottom. Use y = x^2, y = -x^2 and y = x^2 + c, and contrast with a linear rule. Only graphs of y = f(x), never sideways parabolas.",
+   "prior": [
+    {
+     "skill": "Evaluate squares of signed numbers, e.g. (-3)^2 vs -3^2",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Plot ordered pairs in all four quadrants",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "A graph as the set of points (x, f(x)); different inputs may share an output",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.integers.even-power-of-negative-negative",
+    "mc.functions-concept.straight-segments-for-curve"
+   ],
+   "standards": [
+    "HSF-IF.C.7.a",
+    "A.7A",
+    "8A.7A",
+    "MA.912.AR.3.7",
+    "MA.912.F.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "vertex-extremum",
+   "stage": 1,
+   "order": 2,
+   "title": "Identify the vertex as the maximum or minimum point",
+   "new_element": "The vertex as the turning point where f reaches its maximum or minimum value",
+   "cases": "Vertex at the origin, on an axis, and off both axes. Opening up and opening down. Vertex not on a grid point (estimate it). Coordinates within -10 to 10.",
+   "prior": [
+    {
+     "skill": "earlier sub-goal table-to-parabola",
+     "topic": "subgoal:table-to-parabola",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read coordinates and compare signed values on a graph",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.parabola-centered-on-y-axis",
+    "mc.quadratic-polynomial.ignores-sign-of-a",
+    "mc.quadratic-polynomial.vertex-single-coordinate"
+   ],
+   "standards": [
+    "HSF-IF.B.4",
+    "HSF-IF.C.7.a",
+    "A.7A",
+    "8A.7A",
+    "MA.912.AR.3.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "axis-of-symmetry",
+   "stage": 1,
+   "order": 3,
+   "title": "Name the axis of symmetry as the vertical line x = h",
+   "new_element": "The axis of symmetry as the mirror line with equation x = h through the vertex",
+   "cases": "h positive, negative and zero, then non-integer h (x = 1.5). Use graphs and the matching table entries.",
+   "prior": [
+    {
+     "skill": "Line symmetry: a mirror line, with a point and its image at equal distances from it",
+     "topic": "primary.geometry.recognize-symmetry-lines",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "earlier sub-goal vertex-extremum",
+     "topic": "subgoal:vertex-extremum",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.parabola-centered-on-y-axis",
+    "mc.quadratic-polynomial.vertex-location-as-axis-description"
+   ],
+   "standards": [
+    "HSF-IF.C.7.a",
+    "A.7A",
+    "8A.7A",
+    "MA.912.AR.3.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "zeros-from-graph",
+   "stage": 1,
+   "order": 4,
+   "title": "Read real zeros from a graph, with the 0, 1 and 2 zero cases",
+   "new_element": "Zeros as the inputs where f(x) = 0, which can number two, one or none",
+   "cases": "Two distinct zeros, one repeated zero (vertex on the x-axis), no real zeros, a zero at the origin, and zeros between grid lines (estimate them). Keep the zero r separate from the intercept point (r, 0).",
+   "prior": [
+    {
+     "skill": "Read f(a) from a graph and find the inputs where f(x) = c",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read coordinates on the axes",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "earlier sub-goal vertex-extremum",
+     "topic": "subgoal:vertex-extremum",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.n-real-zeros",
+    "mc.linear-functions.intercept-zero-swap"
+   ],
+   "standards": [
+    "HSF-IF.B.4",
+    "HSF-IF.C.7.a",
+    "A.7A",
+    "8A.7A",
+    "MA.912.AR.3.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "mirror-points",
+   "stage": 1,
+   "order": 5,
+   "title": "Use symmetry: find mirror points and place the axis midway between a mirror pair",
+   "new_element": "Mirror-point reasoning: symmetric points are equally far from the axis, so the axis is at their midpoint (p + q)/2",
+   "cases": "Mirror of a given point across x = h. Axis from two zeros of opposite sign, from two zeros of the same sign, and with a non-integer midpoint. Mirror of the y-intercept (read from the graph) across x = h.",
+   "prior": [
+    {
+     "skill": "Horizontal distance between points with the same y-coordinate",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Average/midpoint of two signed numbers",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "earlier sub-goal axis-of-symmetry",
+     "topic": "subgoal:axis-of-symmetry",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "earlier sub-goal zeros-from-graph",
+     "topic": "subgoal:zeros-from-graph",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.midpoint-as-half-difference"
+   ],
+   "standards": [
+    "HSF-IF.C.7.a",
+    "A.7A",
+    "8A.7A",
+    "MA.912.AR.3.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "vertex-form-read",
+   "stage": 2,
+   "order": 6,
+   "title": "Vertex form: read the vertex and axis from a(x - h)^2 + k",
+   "new_element": "Vertex form shows the vertex (h, k): the input that makes the squared factor zero, including the sign flip",
+   "cases": "h > 0, h < 0 (x + 3), h = 0, k = 0, a = 1 first; integer h and k, then halves.",
+   "prior": [
+    {
+     "skill": "Solve a one-step linear equation such as x + 3 = 0",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate expressions of the form a(x - h)^2 + k",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "earlier sub-goal axis-of-symmetry",
+     "topic": "subgoal:axis-of-symmetry",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.wrong-sign-zero-factor"
+   ],
+   "standards": [
+    "HSF-IF.C.7.a",
+    "HSF-IF.C.8.a",
+    "A.7A",
+    "8A.7A",
+    "MA.912.AR.3.6",
+    "MA.912.AR.3.7",
+    "2A.4D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sign-of-a",
+   "stage": 2,
+   "order": 7,
+   "title": "Sign of a: opening direction and max vs min (vertex form)",
+   "new_element": "The sign of the leading coefficient sets the opening direction and so whether the vertex is a maximum or a minimum",
+   "cases": "Vertex form only: a = 1 and a = -1, then other positive and negative a. Include a negative k with a positive a. The sign of a is revisited in factored form (factored-form-zeros, factored-form-vertex) and standard form (standard-form-axis, complete-sketch) after those forms are introduced.",
+   "prior": [
+    {
+     "skill": "earlier sub-goal vertex-form-read",
+     "topic": "subgoal:vertex-form-read",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "earlier sub-goal vertex-extremum",
+     "topic": "subgoal:vertex-extremum",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.opening-from-vertex-height"
+   ],
+   "standards": [
+    "HSF-IF.C.7.a",
+    "HSF-BF.B.3",
+    "A.7A",
+    "A.7C",
+    "8A.7A",
+    "8A.7C",
+    "MA.912.AR.3.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "magnitude-of-a",
+   "stage": 2,
+   "order": 8,
+   "title": "Size of a: vertical offsets from the vertex (stretch)",
+   "new_element": "The point d units from the vertex is a·d^2 above or below it, so a larger |a| gives a narrower parabola",
+   "cases": "a = ±1/2, ±1, ±2, ±3; horizontal offsets d = 1 and 2; compare graphs on the same axes and scale.",
+   "prior": [
+    {
+     "skill": "earlier sub-goal vertex-form-read",
+     "topic": "subgoal:vertex-form-read",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "earlier sub-goal sign-of-a",
+     "topic": "subgoal:sign-of-a",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Small multiplication facts used in squares and products",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.bigger-a-wider",
+    "mc.functions-concept.vertical-scaling-moves-zero-anchors",
+    "mc.quadratic-polynomial.a-as-constant-slope"
+   ],
+   "standards": [
+    "HSF-IF.C.7.a",
+    "HSF-BF.B.3",
+    "A.7C",
+    "8A.7C",
+    "MA.912.AR.3.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "parent-transformations",
+   "stage": 2,
+   "order": 9,
+   "title": "Describe af(x), f(x) + d and f(x - c) as transformations of the parent f(x) = x^2",
+   "new_element": "Parent-function transformation language: af(x), f(x) + d and f(x - c) named as vertical stretch/compression/reflection, vertical shift and horizontal shift of y = x^2, with point mappings (x, y) -> (x, ay), (x, y + d), (x + c, y)",
+   "cases": "One change at a time for specific values: a = 2, 1/2, -1, -3; d = 4 and -3; c = 3 and c = -2 (f(x + 2) shifts left). Map the parent points (0, 0), (±1, 1), (±2, 4) and graph the image. Then combine: af(x - c) + d is the vertex form a(x - h)^2 + k with h = c and k = d. Use equations, graphs and tables.",
+   "prior": [
+    {
+     "skill": "earlier sub-goal vertex-form-read",
+     "topic": "subgoal:vertex-form-read",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "earlier sub-goal sign-of-a",
+     "topic": "subgoal:sign-of-a",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "earlier sub-goal magnitude-of-a",
+     "topic": "subgoal:magnitude-of-a",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Function notation: f(x - c) and f(x) + d as the output of f at a changed input, or a changed output",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Plot and translate points in all four quadrants",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.inside-outside-confusion",
+    "mc.quadratic-polynomial.wrong-sign-zero-factor",
+    "mc.functions-concept.negative-factor-as-shift"
+   ],
+   "standards": [
+    "HSF-BF.B.3",
+    "A.7C",
+    "8A.7C",
+    "MA.912.F.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "horizontal-scale-fbx",
+   "stage": 2,
+   "order": 10,
+   "title": "Describe f(bx): horizontal scaling of the parent by 1/|b|",
+   "new_element": "f(bx) for the quadratic parent: a horizontal scale by the factor 1/|b| (point (x, y) -> (x/b, y)), which for f(x) = x^2 gives b^2 x^2, the same graph as a vertical stretch by b^2",
+   "cases": "b = 2, 3, 1/2, -1 and -2. Map parent points by the point mapping, then expand f(bx) = (bx)^2 = b^2 x^2 and compare with the vertical-stretch graph. f(-x) = x^2: the reflection across the y-axis leaves the parabola unchanged because the parent is symmetric about x = 0. Compare g(x) = f(2x) and h(x) = 2f(x) on the same axes.",
+   "prior": [
+    {
+     "skill": "earlier sub-goal parent-transformations",
+     "topic": "subgoal:parent-transformations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Power of a product: (bx)^2 = b^2 x^2",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "earlier sub-goal axis-of-symmetry",
+     "topic": "subgoal:axis-of-symmetry",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.reflection-axis-swap",
+    "mc.functions-concept.horizontal-scale-not-reciprocal"
+   ],
+   "standards": [
+    "HSF-BF.B.3",
+    "A.7C",
+    "8A.7C",
+    "MA.912.F.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "zero-count-from-vertex",
+   "stage": 2,
+   "order": 11,
+   "title": "Count the real zeros from the vertex and the opening direction",
+   "new_element": "The number of real zeros follows from where the vertex lies relative to the x-axis and which way the parabola opens (the signs of a and k)",
+   "cases": "Vertex form with k > 0, k = 0 and k < 0 for both signs of a. Later reused with a vertex found from another form (k = f(h)). Predict first, then check on a graph.",
+   "prior": [
+    {
+     "skill": "earlier sub-goal sign-of-a",
+     "topic": "subgoal:sign-of-a",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "earlier sub-goal vertex-form-read",
+     "topic": "subgoal:vertex-form-read",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "earlier sub-goal zeros-from-graph",
+     "topic": "subgoal:zeros-from-graph",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.n-real-zeros",
+    "mc.quadratic-polynomial.negative-vertex-height-forces-two-zeros"
+   ],
+   "standards": [
+    "HSF-IF.B.4",
+    "HSF-IF.C.7.a",
+    "A.7A",
+    "8A.7A",
+    "MA.912.AR.3.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "zeros-by-square-roots",
+   "stage": 2,
+   "order": 12,
+   "title": "Exact zeros from vertex form: solve a(x - h)^2 + k = 0 by square roots",
+   "new_element": "Solving a(x - h)^2 + k = 0 by isolating the square and splitting x - h = ±√q into two linear equations whose solutions are the zeros",
+   "cases": "Isolate the square to get (x - h)^2 = q, then split x - h = √q or x - h = -√q into two linear equations. Perfect-square q; irrational q (exact radical, then a decimal estimate placed on the sketch); q = 0 (one repeated zero); q < 0 (no real zeros, matching the count predicted from a and k). Exact zeros are accepted in any equivalent exact form (e.g. 1 ± √2); simplest radical form is not required.",
+   "prior": [
+    {
+     "skill": "Isolate a squared expression treated as one unknown (two-step), and solve x - h = c",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Distinguish the principal root √q from the two solutions ±√q of x^2 = q; estimate non-exact roots",
+     "topic": "secondary-t5-28-square-roots-and-cube-roots",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "earlier sub-goal zero-count-from-vertex",
+     "topic": "subgoal:zero-count-from-vertex",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "earlier sub-goal vertex-form-read",
+     "topic": "subgoal:vertex-form-read",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.principal-root-as-plus-minus",
+    "mc.quadratic-polynomial.forgets-to-add-h",
+    "mc.systems.non-real-roots-as-points",
+    "mc.quadratic-polynomial.only-positive-root"
+   ],
+   "standards": [
+    "HSA-REI.B.4.b",
+    "HSF-IF.C.7.a",
+    "A.7A",
+    "8A.7A",
+    "MA.912.AR.3.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "factored-form-zeros",
+   "stage": 2,
+   "order": 13,
+   "title": "Factored form: read the zeros from a(x - p)(x - q)",
+   "new_element": "Zeros from linear factors: the product is zero exactly when one factor is zero (zero product reasoning, A-APR.B.3 quadratic case)",
+   "cases": "p and q of opposite signs and of the same sign; repeated factor a(x - p)^2; a factor x; negative a (revisit opening direction); nonmonic factors such as (2x - 3) and (2x + 3)(x - 4).",
+   "prior": [
+    {
+     "skill": "Solve linear factor equations such as 2x + 3 = 0",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "earlier sub-goal zeros-from-graph",
+     "topic": "subgoal:zeros-from-graph",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.zero-of-bx-c-as-c",
+    "mc.quadratic-polynomial.outside-coefficient-multiplies-zeros",
+    "mc.quadratic-polynomial.wrong-sign-zero-factor"
+   ],
+   "standards": [
+    "HSA-APR.B.3",
+    "HSF-IF.C.7.a",
+    "A.7B",
+    "8A.7B",
+    "MA.912.AR.3.6",
+    "MA.912.AR.3.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "factored-form-vertex",
+   "stage": 2,
+   "order": 14,
+   "title": "Factored form: axis from the midpoint of the zeros, then the vertex by substitution",
+   "new_element": "Locating the vertex from factored form: the axis at the midpoint of the zeros, then the vertex y-value as f(midpoint)",
+   "cases": "Integer midpoint, half-integer midpoint, repeated factor (the vertex is the zero), negative a.",
+   "prior": [
+    {
+     "skill": "earlier sub-goal factored-form-zeros",
+     "topic": "subgoal:factored-form-zeros",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "earlier sub-goal mirror-points",
+     "topic": "subgoal:mirror-points",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate a product of binomials at a signed input",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.factored-vertex-height-a-or-zero",
+    "mc.quadratic-polynomial.wrong-sign-zero-factor"
+   ],
+   "standards": [
+    "HSF-IF.C.7.a",
+    "HSF-IF.C.8.a",
+    "A.7A",
+    "8A.7A",
+    "MA.912.AR.3.6",
+    "MA.912.AR.3.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "y-intercept-f0",
+   "stage": 2,
+   "order": 15,
+   "title": "Find the y-intercept as f(0) in any form",
+   "new_element": "The y-intercept is the output at input 0, which is c in standard form but not k in vertex form",
+   "cases": "Standard form (read c), vertex form and factored form (evaluate); b = 0, c = 0, negative c, a repeated zero at the origin.",
+   "prior": [
+    {
+     "skill": "Evaluate a function at a given input",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read coordinates on the y-axis",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.visible-constant-as-feature",
+    "mc.quadratic-polynomial.standard-constant-as-vertex-height"
+   ],
+   "standards": [
+    "HSF-IF.B.4",
+    "HSF-IF.C.7.a",
+    "A.7A",
+    "8A.7A",
+    "MA.912.AR.3.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "standard-form-axis",
+   "stage": 2,
+   "order": 16,
+   "title": "Standard form: axis x = -b/(2a) from the symmetric pair at height c, then the vertex",
+   "new_element": "The axis formula x = -b/(2a), justified (for b ≠ 0) as the midpoint of the two inputs where f(x) = c",
+   "cases": "b ≠ 0 first: derive the axis from the distinct mirror pair (0, c) and (-b/a, c), which come from f(x) = c, i.e. x(ax + b) = 0. Then b = 0 separately: f(-d) = f(d) for every d, so the axis is x = 0 (the formula also gives 0, but not by the midpoint-of-a-pair argument). Negative b; a not 1; fractional -b/(2a); negative a (revisit opening direction). Load-risk sub-goal: repeat the signed-fraction part of the entry check briefly before it.",
+   "prior": [
+    {
+     "skill": "Signed fraction arithmetic, e.g. -b/(2a) with negative b",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "earlier sub-goal mirror-points",
+     "topic": "subgoal:mirror-points",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "earlier sub-goal factored-form-zeros",
+     "topic": "subgoal:factored-form-zeros",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "earlier sub-goal y-intercept-f0",
+     "topic": "subgoal:y-intercept-f0",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.vertex-single-coordinate",
+    "mc.quadratic-polynomial.vertex-formula-misremembered"
+   ],
+   "standards": [
+    "HSF-IF.C.7.a",
+    "A.7A",
+    "8A.7A",
+    "MA.912.AR.3.6",
+    "MA.912.AR.3.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "graphing-technology",
+   "stage": 2,
+   "order": 17,
+   "title": "Graph a quadratic with technology and choose a viewing window",
+   "new_element": "A technology graph checked against predicted features: entering f and choosing a window that shows the vertex, all real zeros and the y-intercept",
+   "cases": "Desmos or a graphing calculator. Enter the function with correct syntax for squares and negative signs (-x^2 vs (-x)^2). A default window that hides the vertex or an intercept; set the window from the predicted vertex, zero count and y-intercept; trace or tap to read a vertex or zero to one decimal.",
+   "prior": [
+    {
+     "skill": "earlier sub-goal zero-count-from-vertex",
+     "topic": "subgoal:zero-count-from-vertex",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "earlier sub-goal standard-form-axis",
+     "topic": "subgoal:standard-form-axis",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "earlier sub-goal y-intercept-f0",
+     "topic": "subgoal:y-intercept-f0",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "earlier sub-goal zeros-from-graph",
+     "topic": "subgoal:zeros-from-graph",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.graph-window-assumed-complete",
+    "mc.exponents-roots.confuses-negative-power-notation"
+   ],
+   "standards": [
+    "HSF-IF.C.7.a",
+    "A.7A",
+    "8A.7A",
+    "MA.912.AR.3.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "complete-sketch",
+   "stage": 2,
+   "order": 18,
+   "title": "A complete labelled sketch from any form, checked with technology",
+   "new_element": "Combining all key features into one consistent, smooth sketch",
+   "cases": "Mixed forms, both orientations, all three real-zero counts. Factored form gives exact zeros directly and vertex form by square roots. Standard-form items either supply an equivalent vertex or factored form, or ask for the zero count (from a and k = f(h)) with zeros estimated from the sketch or a technology graph; exact zeros from standard form alone wait for stage 3 (factoring, completing the square). Familiar coefficients by hand; awkward coefficients checked with technology.",
+   "prior": [
+    {
+     "skill": "earlier sub-goal magnitude-of-a",
+     "topic": "subgoal:magnitude-of-a",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "earlier sub-goal factored-form-vertex",
+     "topic": "subgoal:factored-form-vertex",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "earlier sub-goal standard-form-axis",
+     "topic": "subgoal:standard-form-axis",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "earlier sub-goal zero-count-from-vertex",
+     "topic": "subgoal:zero-count-from-vertex",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "earlier sub-goal zeros-by-square-roots",
+     "topic": "subgoal:zeros-by-square-roots",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "earlier sub-goal y-intercept-f0",
+     "topic": "subgoal:y-intercept-f0",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "earlier sub-goal graphing-technology",
+     "topic": "subgoal:graphing-technology",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Plot points and choose a readable scale",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.graph-window-assumed-complete",
+    "mc.functions-concept.straight-segments-for-curve",
+    "mc.quadratic-polynomial.sketch-only-shown-features"
+   ],
+   "standards": [
+    "HSF-IF.B.4",
+    "HSF-IF.C.7.a",
+    "A.7A",
+    "8A.7A",
+    "MA.912.AR.3.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "domain-range",
+   "stage": 2,
+   "order": 19,
+   "title": "Domain and range from the vertex",
+   "new_element": "The range of a quadratic is bounded by its extreme value, which is attained",
+   "cases": "Start with a short entry check of domain and range read from non-quadratic graphs. Then quadratics: domain all real numbers; opening up and opening down; range written as an inclusive inequality (y ≥ k or y ≤ k). Interval notation is not required here; it is owned by the function-notation topic.",
+   "prior": [
+    {
+     "skill": "earlier sub-goal sign-of-a",
+     "topic": "subgoal:sign-of-a",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "earlier sub-goal vertex-form-read",
+     "topic": "subgoal:vertex-form-read",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Inputs and outputs of a function read from a graph (domain and range as sets of inputs and outputs are not certified by any ancestor, so check them at entry)",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Write a set of values with an inclusive inequality",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.domain-range-swap",
+    "mc.quadratic-polynomial.range-excludes-extreme",
+    "mc.quadratic-polynomial.range-bound-uses-h"
+   ],
+   "standards": [
+    "HSF-IF.B.5",
+    "A.6A",
+    "8A.6A",
+    "MA.912.AR.3.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "rising-falling",
+   "stage": 2,
+   "order": 20,
+   "title": "Read where a graph rises and falls, left to right",
+   "new_element": "Increasing and decreasing as outputs going up or down as the input increases, read left to right",
+   "cases": "Qualitative graphs first (straight, curved and piecewise), then parabolas. Compare outputs at two inputs. Include a graph that rises while lying below the x-axis.",
+   "prior": [
+    {
+     "skill": "Read f(a) from a graph and compare outputs",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read coordinates and compare signed values",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.sign-vs-direction",
+    "mc.functions-concept.reads-graph-right-to-left"
+   ],
+   "standards": [
+    "HSF-IF.B.4",
+    "MA.912.AR.3.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "increase-decrease",
+   "stage": 2,
+   "order": 21,
+   "title": "Intervals of increase and decrease split at the vertex",
+   "new_element": "The vertex splits the domain into one interval where f decreases and one where it increases",
+   "cases": "Both orientations; intervals written as x < h and x > h; graphs lying entirely below the x-axis.",
+   "prior": [
+    {
+     "skill": "earlier sub-goal rising-falling",
+     "topic": "subgoal:rising-falling",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "earlier sub-goal sign-of-a",
+     "topic": "subgoal:sign-of-a",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "earlier sub-goal vertex-form-read",
+     "topic": "subgoal:vertex-form-read",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.sign-vs-direction",
+    "mc.functions-concept.reads-graph-right-to-left"
+   ],
+   "standards": [
+    "HSF-IF.B.4",
+    "HSF-IF.C.7.a",
+    "MA.912.AR.3.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "positive-negative-intervals",
+   "stage": 2,
+   "order": 22,
+   "title": "Intervals where a quadratic is positive or negative",
+   "new_element": "The real zeros split the sign behavior, and the sign does not change at a repeated zero",
+   "cases": "Two, one and no real zeros; both orientations; strict sign intervals exclude the zeros; a repeated zero where the sign does not change.",
+   "prior": [
+    {
+     "skill": "earlier sub-goal complete-sketch",
+     "topic": "subgoal:complete-sketch",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Write input intervals with inequalities",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.sign-flips-every-zero"
+   ],
+   "standards": [
+    "HSF-IF.B.4",
+    "MA.912.AR.3.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "equivalence-of-forms",
+   "stage": 3,
+   "order": 23,
+   "title": "Show that two forms define the same function by expanding",
+   "new_element": "One quadratic function can have several equivalent expressions, all equal for every input",
+   "cases": "Vertex form to standard form; factored form to standard form; a not 1. One graph, three expressions. This expansion step is reused when constructed vertex and factored forms are rewritten in standard form.",
+   "prior": [
+    {
+     "skill": "Expand binomial products and squares, e.g. (x - 3)^2 = x^2 - 6x + 9",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Equivalent expressions have equal values for every input",
+     "topic": "secondary-t5-18-expressions-expand-and-factor",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.examples-as-proof",
+    "mc.functions-concept.function-distributes-over-sum"
+   ],
+   "standards": [
+    "HSF-IF.C.8.a",
+    "HSA-SSE.B.3.a",
+    "HSA-SSE.B.3.b",
+    "A.6B",
+    "8A.6B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "vertex-form-from-point",
+   "stage": 3,
+   "order": 24,
+   "title": "Write a quadratic in vertex form from its vertex and one other point",
+   "new_element": "Determining the parameter a from one extra point: substitute (h, k) into f(x) = a(x - h)^2 + k, substitute a second point with x != h, and solve the resulting linear equation for a",
+   "cases": "Integer, fractional and negative a. The vertex and point given as coordinates, read from a graph, taken from a table (check the rule against every row) or described in words in a context (an arch, a ball's path in feet, a profit curve in dollars), then interpret a in that context. Check both given points, then expand to standard form ax^2 + bx + c. Recognize insufficient givens: a second point with x = h, or the vertex alone. Exact construction from given points is not regression; fitting a model to noisy data belongs to the statistics topic.",
+   "prior": [
+    {
+     "skill": "earlier sub-goal vertex-form-read",
+     "topic": "subgoal:vertex-form-read",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solve a linear equation such as 5 = 4a - 3 for a, including fractional solutions",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "earlier sub-goal equivalence-of-forms",
+     "topic": "subgoal:equivalence-of-forms",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "earlier sub-goal vertex-extremum",
+     "topic": "subgoal:vertex-extremum",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.assumes-a-is-1",
+    "mc.quadratic-polynomial.a-without-subtracting-k",
+    "mc.quadratic-polynomial.wrong-sign-zero-factor",
+    "mc.quadratic-polynomial.vertex-form-point-in-hk"
+   ],
+   "standards": [
+    "A.6B",
+    "8A.6B",
+    "MA.912.AR.3.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "factored-form-from-zeros",
+   "stage": 3,
+   "order": 25,
+   "title": "Write a quadratic from its real zeros and one other point",
+   "new_element": "Building factored form from zeros (reversing the zero-product relationship): zeros p and q give f(x) = a(x - p)(x - q), and one more point fixes a",
+   "cases": "Zeros of opposite and of the same sign; a double zero, f(x) = a(x - p)^2; fractional zeros (x - 1/2, or the equivalent factor 2x - 1 with a adjusted). The zeros given as numbers, as the real solutions of the related equation, or read from a graph; a fixed by the y-intercept, the vertex or another graph point. Expand to standard form when asked. Explain why the zeros alone give a family of functions a(x - p)(x - q) with a != 0, and sketch two members of the family.",
+   "prior": [
+    {
+     "skill": "earlier sub-goal factored-form-zeros",
+     "topic": "subgoal:factored-form-zeros",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solve a linear equation such as -6 = -3a for a",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "earlier sub-goal equivalence-of-forms",
+     "topic": "subgoal:equivalence-of-forms",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "earlier sub-goal vertex-form-from-point (same substitute-and-solve-for-a move)",
+     "topic": "subgoal:vertex-form-from-point",
+     "level": "accurate",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.assumes-a-is-1",
+    "mc.quadratic-polynomial.wrong-sign-zero-factor"
+   ],
+   "standards": [
+    "A.6C",
+    "8A.6C",
+    "MA.912.AR.3.5",
+    "MA.912.AR.3.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "factor-to-reveal-zeros",
+   "stage": 3,
+   "order": 26,
+   "title": "Factor standard form to reveal the zeros",
+   "new_element": "Factoring used on purpose to produce the form that shows the zeros",
+   "cases": "a = 1; GCF first; a not 1; difference of squares; not factorable over the integers (switch to square roots or technology).",
+   "prior": [
+    {
+     "skill": "Factor quadratic trinomials, GCF and difference of squares",
+     "topic": "secondary-t6-05-factoring-polynomials",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "earlier sub-goal factored-form-zeros",
+     "topic": "subgoal:factored-form-zeros",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.method-not-chosen-from-numbers"
+   ],
+   "standards": [
+    "HSA-SSE.B.3.a",
+    "HSF-IF.C.8.a",
+    "A.7B",
+    "8A.7B",
+    "MA.912.AR.3.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "complete-square-to-vertex",
+   "stage": 3,
+   "order": 27,
+   "title": "Complete the square to reveal the maximum or minimum",
+   "new_element": "Completing the square used on purpose to produce vertex form and state the extreme value",
+   "cases": "a = 1 with even b; odd b (fractions); a not 1 (factor out a first).",
+   "prior": [
+    {
+     "skill": "Complete the square on x^2 + bx + c and ax^2 + bx + c",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "earlier sub-goal vertex-form-read",
+     "topic": "subgoal:vertex-form-read",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.cs-unbalanced",
+    "mc.quadratic-polynomial.wrong-sign-zero-factor"
+   ],
+   "standards": [
+    "HSA-SSE.B.3.b",
+    "HSF-IF.C.8.a",
+    "MA.912.AR.3.6",
+    "2A.4D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "choose-form",
+   "stage": 3,
+   "order": 28,
+   "title": "Choose the form that reveals a requested feature and justify the choice",
+   "new_element": "Choosing a form on purpose: factored form for zeros, vertex form for the extreme value and axis, standard form for the y-intercept",
+   "cases": "All three forms supplied (timed selection); one form supplied and the feature needs a conversion (untimed); a quadratic with no real linear factorization.",
+   "prior": [
+    {
+     "skill": "earlier sub-goal factor-to-reveal-zeros",
+     "topic": "subgoal:factor-to-reveal-zeros",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "earlier sub-goal complete-square-to-vertex",
+     "topic": "subgoal:complete-square-to-vertex",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "earlier sub-goal equivalence-of-forms",
+     "topic": "subgoal:equivalence-of-forms",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "earlier sub-goal y-intercept-f0",
+     "topic": "subgoal:y-intercept-f0",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.method-not-chosen-from-numbers"
+   ],
+   "standards": [
+    "HSF-IF.C.8.a",
+    "HSA-SSE.B.3.a",
+    "HSA-SSE.B.3.b",
+    "MA.912.AR.3.6",
+    "2A.4D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "justify-zeros",
+   "stage": 3,
+   "order": 29,
+   "title": "Explain why factored form reveals the zeros",
+   "new_element": "An argument that the zeros are exactly the factor zeros, in both directions",
+   "cases": "Nonzero outside coefficient; distinct and repeated factors; nonmonic linear factors.",
+   "prior": [
+    {
+     "skill": "earlier sub-goal factored-form-zeros",
+     "topic": "subgoal:factored-form-zeros",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.zeros-by-notation-only",
+    "mc.quadratic-polynomial.all-factors-zero"
+   ],
+   "standards": [
+    "HSA-APR.B.3",
+    "HSF-IF.C.8.a",
+    "A.7B",
+    "8A.7B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "justify-extremum",
+   "stage": 3,
+   "order": 30,
+   "title": "Explain the extreme value using the fact that squares are never negative",
+   "new_element": "A bound-and-attainment argument: (x - h)^2 ≥ 0, so f never passes k and equals k only at x = h",
+   "cases": "a(x - h)^2 + k with positive and negative a; the equality condition x = h.",
+   "prior": [
+    {
+     "skill": "Multiplying an inequality by a negative number reverses it",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "earlier sub-goal sign-of-a",
+     "topic": "subgoal:sign-of-a",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "earlier sub-goal vertex-form-read",
+     "topic": "subgoal:vertex-form-read",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.ignores-sign-of-a"
+   ],
+   "standards": [
+    "HSF-IF.C.8.a",
+    "HSA-SSE.B.3.b"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "justify-symmetry",
+   "stage": 3,
+   "order": 31,
+   "title": "Explain the axis of symmetry with equal outputs at equal offsets",
+   "new_element": "An equal-offset argument that proves symmetry for every input, not just one pair",
+   "cases": "Numerical h, a and k with a general offset d, then f(h + d) = f(h - d) in general.",
+   "prior": [
+    {
+     "skill": "earlier sub-goal mirror-points",
+     "topic": "subgoal:mirror-points",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Substitute and simplify expressions with squares",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "HSF-IF.C.7.a",
+    "HSF-IF.C.8.a"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "interpret-context",
+   "stage": 3,
+   "order": 32,
+   "title": "Interpret the vertex and zeros in context, with units and a feasible domain",
+   "new_element": "The meaning in context, with units, of the vertex and zeros, limited by the feasible domain",
+   "cases": "A projectile h(t) = -16t^2 + v0·t + h0 in feet; the maximum area of a fenced pen in square feet; maximum revenue in dollars; a negative zero outside the domain; a vertex outside a stated domain, where the optimum is at an endpoint found from the direction of increase or decrease and by evaluating the endpoints.",
+   "prior": [
+    {
+     "skill": "Interpret a supplied quantity and its unit (feet, seconds, dollars, square feet)",
+     "topic": "secondary-t6-02-reasoning-with-units-and-quantities",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "earlier sub-goal choose-form",
+     "topic": "subgoal:choose-form",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "earlier sub-goal domain-range",
+     "topic": "subgoal:domain-range",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "earlier sub-goal increase-decrease",
+     "topic": "subgoal:increase-decrease",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "earlier sub-goal vertex-extremum",
+     "topic": "subgoal:vertex-extremum",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate a function at an endpoint of an interval",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.context-domain-all-reals",
+    "mc.functions-concept.reports-wrong-coordinate",
+    "mc.functions-concept.infeasible-vertex-as-optimum"
+   ],
+   "standards": [
+    "HSF-IF.B.4",
+    "HSF-IF.B.5",
+    "HSF-IF.C.8.a",
+    "MA.912.AR.3.6",
+    "MA.912.AR.3.8"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "compare-representations",
+   "stage": 3,
+   "order": 33,
+   "title": "Compare key features of two quadratics given in different representations",
+   "new_element": "Comparing a feature across representations by extracting it from each one",
+   "cases": "Equation vs graph; table vs equation; verbal description vs graph; compare maxima, zeros or axes.",
+   "prior": [
+    {
+     "skill": "Compare functions given in tables, graphs and formulas",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "earlier sub-goal vertex-extremum",
+     "topic": "subgoal:vertex-extremum",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "earlier sub-goal vertex-form-read",
+     "topic": "subgoal:vertex-form-read",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.compares-parameters-instead-of-extrema"
+   ],
+   "standards": [
+    "HSF-IF.C.9",
+    "MA.912.F.1.6"
+   ],
+   "scope": "core"
+  }
+ ]
+}

@@ -1,0 +1,592 @@
+{
+ "id": "primary.patterns.number-sequence-addition-pattern",
+ "title": "Number patterns: add or subtract the same number",
+ "strand": "Data & Patterns",
+ "grade": "3",
+ "grade_note": "3",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Find the jump between each pair of neighboring numbers in a pattern (whole numbers within 100) and decide whether the same number is added every time; if it is, state the rule (for example, 'add 7'), and if not, name a jump that is different."
+  },
+  {
+   "stage": 2,
+   "text": "For whole-number patterns within 100 that add the same positive number (1-10, or 10, 20 or 30) each time, generate the next three terms from a given start and rule, extend a pattern after finding its rule, and fill one or two missing numbers in the middle or at the start."
+  },
+  {
+   "stage": 3,
+   "text": "Check a proposed add-rule against every pair of neighboring numbers, reject it by naming a pair that breaks it, and find and fix a single wrong number; explain that a list that passes every check fits the rule but does not by itself force the next number; use an add-the-same-number pattern to answer and check a question about a real situation (for example, saving $5 each week). Identify and extend patterns that subtract the same number (95, 88, 81, ...), name the number in a given position (for example, the 6th), and create a pattern from a chosen start and an add or subtract rule that a partner can identify and extend."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "3.OA.D.9",
+   "4.OA.C.5",
+   "2.NBT.A.2"
+  ],
+  "teks": [],
+  "best": [
+   "MA.3.AR.3.3"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.numbers.addition-to-100",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "extend-given-rule",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.subtraction-to-100",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "find-jump",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "neighbor-pairs",
+   "stage": 1,
+   "order": 1,
+   "title": "Identify every pair of neighboring numbers in a pattern",
+   "new_element": "'Neighboring' (consecutive) refers to position in the list, not to counting numbers one apart",
+   "cases": "Lists of 3-5 whole numbers within 20, then within 100, read left to right. Neighboring numbers can differ by more than 1 (3, 7, 11). Overlapping pairs: (2,5), (5,8), (8,11).",
+   "prior": [
+    {
+     "skill": "Read and compare whole numbers within 100",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "fluent",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.consecutive-means-one-apart",
+    "mc.sequences-series.disjoint-pairs-as-all-neighbors"
+   ],
+   "standards": [
+    "3.OA.D.9",
+    "MA.3.AR.3.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "find-jump",
+   "stage": 1,
+   "order": 2,
+   "title": "Find the jump between two neighboring numbers and write it as +n",
+   "new_element": "The change from one term to the next, shown as a '+n' jump",
+   "cases": "(a) jumps 1-10 within 20; (b) jumps 1-10 within 100 without crossing a ten; (c) crossing a ten (27 to 34); (d) decade jumps of 10, 20 and 30 within 100 (35 to 65). Number line with jump arrows first, then arrows over bare numbers, then the equation a + __ = b. Supported entry: number line or recorded count-up allowed in (a)-(c) before fading.",
+   "prior": [
+    {
+     "skill": "Find a difference within 100 for single-digit and decade (10, 20, 30) jumps by counting up, decomposing or using a known fact; number line or other support allowed at entry",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Identify neighboring pairs",
+     "topic": "subgoal:neighbor-pairs",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.count.counts-points-not-intervals",
+    "mc.linear-functions.output-value-as-change"
+   ],
+   "standards": [
+    "3.OA.D.9",
+    "2.NBT.A.2",
+    "MA.3.AR.3.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "judge-constant",
+   "stage": 1,
+   "order": 3,
+   "title": "Decide whether every jump in a pattern is the same",
+   "new_element": "Constancy: a pattern adds the same number only if every displayed jump is equal",
+   "cases": "Patterns of 4-6 terms within 100. Constant patterns mixed with non-examples (at least 40% of items): one unequal jump late in the list (3, 6, 9, 13), growing jumps (1, 2, 4, 7, 11), doubling (2, 4, 8, 16), alternating jumps (+2, +3, +2, +3).",
+   "prior": [
+    {
+     "skill": "Find the jump between neighbors",
+     "topic": "subgoal:find-jump",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Compare two whole numbers for equality",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "fluent",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.checks-only-some-given-cases",
+    "mc.linear-functions.illusion-of-linearity"
+   ],
+   "standards": [
+    "3.OA.D.9",
+    "MA.3.AR.3.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "state-rule",
+   "stage": 1,
+   "order": 4,
+   "title": "State the rule 'add n' for a constant pattern",
+   "new_element": "A constant jump becomes a rule ('add n') that describes the whole pattern",
+   "cases": "Constant patterns within 100 with steps 1-10, 20 or 30 (starting values that are not multiples of the step: 6, 10, 14; 5, 35, 65, 95). For a non-constant list, say that no fixed add-the-same-number rule fits every shown pair (the list may still follow some other pattern).",
+   "prior": [
+    {
+     "skill": "Decide constancy",
+     "topic": "subgoal:judge-constant",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.illusion-of-linearity",
+    "mc.sequences-series.unequal-steps-no-rule",
+    "mc.sequences-series.isolated-value-as-pattern-rule"
+   ],
+   "standards": [
+    "3.OA.D.9",
+    "MA.3.AR.3.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "extend-given-rule",
+   "stage": 2,
+   "order": 5,
+   "title": "Generate terms from a given start and add-rule",
+   "new_element": "Apply the rule again and again to the most recent term (recursive generation)",
+   "cases": "4.OA.C.5 format (rule and starting number given), terms within 100, steps 1-10 and decades 10, 20, 30, with start values chosen so all generated terms stay within 100. Start values of zero and non-zero, including starts that are not multiples of the step. No crossing a ten first, then crossing a ten. Generate 3 terms.",
+   "prior": [
+    {
+     "skill": "Add a one-digit or decade step to a 2-digit number, including crossing a ten, with a place-value strategy",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Meaning of an 'add n' rule",
+     "topic": "subgoal:state-rule",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.add-sub.drops-composed-ten",
+    "mc.sequences-series.applies-step-to-first-term",
+    "mc.sequences-series.familiar-count-replaces-rule"
+   ],
+   "standards": [
+    "4.OA.C.5",
+    "2.NBT.A.2",
+    "MA.3.AR.3.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "extend-inferred",
+   "stage": 2,
+   "order": 6,
+   "title": "Find the rule from the shown terms, then extend the pattern",
+   "new_element": "Take the step from the displayed evidence before continuing (inference plus generation)",
+   "cases": "3-4 consecutive known terms within 100, then 1-3 blanks at the end, all terms within 100. The task states that one fixed add-rule governs the pattern. Steps 1-10 and decades 10, 20, 30, crossing a ten (27, 34, 41, __, __).",
+   "prior": [
+    {
+     "skill": "State the rule",
+     "topic": "subgoal:state-rule",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Generate terms from a rule",
+     "topic": "subgoal:extend-given-rule",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Find differences within 100",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.checks-only-some-given-cases",
+    "mc.count.skip-count-step-drifts"
+   ],
+   "standards": [
+    "3.OA.D.9",
+    "MA.3.AR.3.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "fill-interior",
+   "stage": 2,
+   "order": 7,
+   "title": "Fill missing numbers inside a pattern",
+   "new_element": "Each blank holds its own position, so the gap across a blank spans two or more jumps",
+   "cases": "One interior blank with a complete neighboring pair elsewhere (12, 17, __, 27, 32). A blank next to the first term (12, __, 22, 27). Two consecutive interior blanks when the rule is given or can be read from a complete pair (rule add 4: 3, __, __, 15). Steps 1-10 and 10, 20, 30, all terms within 100. Excluded: blank runs with no complete pair and no given rule (4, __, __, 13), which need the gap split into equal parts (division); these may only appear later as optional enrichment after primary.numbers.division-facts.",
+   "prior": [
+    {
+     "skill": "Infer the rule and extend",
+     "topic": "subgoal:extend-inferred",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Neighboring pairs by position",
+     "topic": "subgoal:neighbor-pairs",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.unchecked-sequence-guess",
+    "mc.linear-functions.ignores-input-step"
+   ],
+   "standards": [
+    "MA.3.AR.3.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "recover-first-term",
+   "stage": 2,
+   "order": 8,
+   "title": "Find a missing first term by undoing the step",
+   "new_element": "Moving left in an add-pattern means subtracting the step (inverse step)",
+   "cases": "Increasing patterns within 0-100 with a positive step of 1-10 or 10, 20, 30. One blank at the start (__, 15, 21, 27). Crossing a ten backward (__, 32, 39 gives 25). Two blanks at the start (__, __, 40, 50, 60). No negative numbers; the rule is still an add-rule (decreasing 'subtract n' rules come in extend-subtract-rule).",
+   "prior": [
+    {
+     "skill": "Subtract a one-digit or decade step within 100, including crossing a ten",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Addition and subtraction as inverses (missing part)",
+     "topic": "primary.numbers.number-bonds",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Blanks as positions",
+     "topic": "subgoal:fill-interior",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.add-sub.omits-required-column-exchange",
+    "mc.sequences-series.forward-op-when-backward"
+   ],
+   "standards": [
+    "MA.3.AR.3.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "audit-every-pair",
+   "stage": 3,
+   "order": 9,
+   "title": "Check a proposed rule against every neighboring pair",
+   "new_element": "A systematic, complete audit of a rule someone else proposed: one recorded check for each pair",
+   "cases": "Complete lists of 4-6 terms within 100. Rules that fit, and rules that fail at the beginning, middle or end (at least one failure in the last third). Endpoint trap: 3, 7, 12, 15 with 'add 4', where the endpoints are exactly three 4s apart. One separate written check per pair (7 + 4 = 11, not 12); no chained equalities.",
+   "prior": [
+    {
+     "skill": "Decide constancy",
+     "topic": "subgoal:judge-constant",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Add a step within 100",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Find differences within 100",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.checks-only-some-given-cases"
+   ],
+   "standards": [
+    "3.OA.D.9",
+    "MA.3.AR.3.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "counterexample",
+   "stage": 3,
+   "order": 10,
+   "title": "Reject a rule by naming the pair that breaks it",
+   "new_element": "One failing pair disproves a claim about every pair (counterexample)",
+   "cases": "Use audits already completed, so the arithmetic is not new. Items where the rule passes several times and fails once; peer claims such as 'two out of three is enough'. The needed logic is taught here in plain language (no gate on a logic topic).",
+   "prior": [
+    {
+     "skill": "Complete audit",
+     "topic": "subgoal:audit-every-pair",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.counterexample-as-exception"
+   ],
+   "standards": [
+    "3.OA.D.9",
+    "MA.3.AR.3.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "repair-wrong-term",
+   "stage": 3,
+   "order": 11,
+   "title": "Find and fix a single wrong number in a pattern",
+   "new_element": "A wrong term breaks every displayed jump it touches: two jumps for an interior term, one for a first or last term",
+   "cases": "Exactly one number is wrong, and either the intended rule is supplied or the list has at least 5 terms so that only one single-number repair makes every jump equal. Taught in order: (a) one wrong interior term (6, 10, 14, 19, 22, 26), which breaks the two jumps it touches; then (b) a wrong last term (6, 10, 14, 18, 23) or a wrong first term (5, 10, 14, 18, 22), each of which breaks only the one displayed jump it touches. Terms within 100, steps 1-10 or 10, 20, 30.",
+   "prior": [
+    {
+     "skill": "Name the failing pair",
+     "topic": "subgoal:counterexample",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Fill a missing interior term",
+     "topic": "subgoal:fill-interior",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Recover a first term by undoing the step (for the wrong-first-term case)",
+     "topic": "subgoal:recover-first-term",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.endpoint-error-must-break-two-jumps",
+    "mc.sequences-series.fixes-neighbor-of-wrong-term"
+   ],
+   "standards": [
+    "MA.3.AR.3.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "limit-conclusion",
+   "stage": 3,
+   "order": 12,
+   "title": "Say what a passed check does and does not prove",
+   "new_element": "Finite evidence supports a rule but does not force future terms unless the rule is stated to continue",
+   "cases": "Short lists that pass every check. Plain language, no formal logic. Contrast 'the rule fits every shown pair' with 'the next number must be...', which holds only if the rule is promised to continue.",
+   "prior": [
+    {
+     "skill": "Complete audit",
+     "topic": "subgoal:audit-every-pair",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Generate terms from a rule",
+     "topic": "subgoal:extend-given-rule",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.few-terms-fix-unique-rule"
+   ],
+   "standards": [
+    "3.OA.D.9",
+    "4.OA.C.5",
+    "MA.3.AR.3.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "apply-context",
+   "stage": 3,
+   "order": 13,
+   "title": "Use an add-the-same-number pattern in a real situation",
+   "new_element": "Map a situation onto a start value and a fixed step per event",
+   "cases": "Whole-dollar savings ($12 to start, $5 each week), counters added each round, a plant growing 2 inches a week, seat numbers. Predict the amount 3-6 events ahead, and check a recorded list against the stated rule. Include one non-constant context as a non-example. Whole numbers within 100, US units only, no cents or elapsed time. Each item states whether the first listed number is the starting amount (before any event) or the amount after the first event.",
+   "prior": [
+    {
+     "skill": "Generate terms from a rule",
+     "topic": "subgoal:extend-given-rule",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Complete audit",
+     "topic": "subgoal:audit-every-pair",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Counterexample justification",
+     "topic": "subgoal:counterexample",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.repeated-growth-added-once",
+    "mc.sequences-series.initial-amount-counted-as-first-elapsed-period",
+    "mc.sequences-series.repeated-step-not-iterated"
+   ],
+   "standards": [
+    "4.OA.C.5",
+    "MA.3.AR.3.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "extend-subtract-rule",
+   "stage": 3,
+   "order": 14,
+   "title": "Identify and extend patterns that subtract the same number",
+   "new_element": "A constant decrease is described by a 'subtract n' rule, applied to the latest term to continue the pattern to the right",
+   "cases": "Decreasing whole-number patterns starting at or below 100, steps 1-10 and 10, 20, 30, every term 0 or more (items end before a term would go below 0). Sequence: judge whether every jump down is the same (mixed with add-patterns and non-constant decreasing lists as non-examples); state the rule ('subtract 7'); extend 2-3 terms from shown terms (95, 88, 81, __, __); generate from a given start and subtract-rule (start 60, subtract 8). No crossing a ten first, then crossing a ten backward (81 -> 74). Number line with leftward jump arrows first, then bare numbers.",
+   "prior": [
+    {
+     "skill": "Subtract a one-digit or decade step within 100, including crossing a ten",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Moving left in an add-pattern means subtracting the step",
+     "topic": "subgoal:recover-first-term",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Infer a rule from shown terms and extend",
+     "topic": "subgoal:extend-inferred",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Decide whether every jump is the same",
+     "topic": "subgoal:judge-constant",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.subtraction-pattern-ignores-nonnegative-term-requirement",
+    "mc.linear-functions.drops-slope-sign"
+   ],
+   "standards": [
+    "MA.3.AR.3.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "nth-term-ordinal",
+   "stage": 3,
+   "order": 15,
+   "title": "Find the number in a given position (1st, 2nd, ... 6th)",
+   "new_element": "A term's ordinal position (1st, 2nd, ... 10th) is separate from its value, and the nth term is reached after n - 1 jumps from the 1st term",
+   "cases": "Positions up to the 10th, all terms within 100. Ordinal words (first to tenth) and position labels taught inline with position cards under each term. Add patterns, subtract patterns and skip-count patterns (6, 12, 18, ...): 'what is the 6th number?' answered by listing or tabulating terms by position, not by a formula. Context version: Ava gets 6 cards each day; 6, 12, 18, ... are her cards at the end of day 1, 2, 3; how many at the end of the 6th day? (36). Distractor items where the position number and the value differ sharply.",
+   "prior": [
+    {
+     "skill": "Position of a term in the list",
+     "topic": "subgoal:neighbor-pairs",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Generate terms from a rule",
+     "topic": "subgoal:extend-given-rule",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Extend a subtract-pattern",
+     "topic": "subgoal:extend-subtract-rule",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Map a situation to a start and step per event",
+     "topic": "subgoal:apply-context",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.position-value-confusion",
+    "mc.sequences-series.n-steps-for-nth-term"
+   ],
+   "standards": [
+    "MA.3.AR.3.3",
+    "2.NBT.A.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "create-pattern",
+   "stage": 3,
+   "order": 16,
+   "title": "Create a pattern from a start and a rule, and trade it with a partner",
+   "new_element": "The student acts as rule-setter: choosing a start and an add or subtract rule so that all terms stay whole numbers from 0 to 100",
+   "cases": "Student chooses a start (0-100) and a rule (add or subtract 1-10, 10, 20 or 30), writes the first 5 terms, and checks every jump. A partner (or, on the platform, a peer response or system-generated answer to evaluate) identifies the rule and extends 2 terms; the creator checks the partner's answer with an every-pair audit. Includes a planning prompt: will a subtract-rule from this start stay at 0 or above for 5 terms? Multiply and divide rules are not created here; they are added in topic 190 (number-sequence-multiplication-pattern), which reviews and extends this sub-goal.",
+   "prior": [
+    {
+     "skill": "Generate terms from a rule",
+     "topic": "subgoal:extend-given-rule",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Extend a subtract-pattern",
+     "topic": "subgoal:extend-subtract-rule",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Check a rule against every pair",
+     "topic": "subgoal:audit-every-pair",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.subtraction-pattern-ignores-nonnegative-term-requirement",
+    "mc.sequences-series.chosen-additive-rule-not-maintained",
+    "mc.sequences-series.familiar-count-replaces-rule"
+   ],
+   "standards": [
+    "MA.3.AR.3.3"
+   ],
+   "scope": "state"
+  }
+ ]
+}

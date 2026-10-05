@@ -1,0 +1,680 @@
+{
+ "id": "primary.geometry.tessellation-pattern",
+ "title": "Tessellations: cover a plane without gaps or overlaps",
+ "strand": "Geometry",
+ "grade": "3",
+ "grade_note": "3",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Decide whether an arrangement of shapes covers a region with no gaps and no overlaps (shapes may touch along sides and at corners), and explain that a tessellation is a covering that can be continued in every direction to cover the whole plane."
+  },
+  {
+   "stage": 2,
+   "text": "Using copies of a given tile (squares, rectangles, triangles, pattern blocks), join copies along matching sides, sliding them and turning them where needed, to build a repeating patch of at least 12 tiles with no gaps or overlaps. Mark a part that repeats, and show how the patch continues horizontally and vertically."
+  },
+  {
+   "stage": 3,
+   "text": "Explain whether the way chosen tiles fit together keeps covering the plane. Point to a gap or overlap that makes an arrangement fail. Use the corners meeting at a point as a necessary check: if they do not close up, that arrangement fails; if they do, still show how units and rows keep fitting. Explain that one failed arrangement does not prove the shape can never tile."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "K.G.B.6",
+   "1.G.A.2",
+   "2.G.A.2",
+   "3.MD.C.5.b"
+  ],
+  "teks": [
+   "1.6F",
+   "2.8D"
+  ],
+  "best": [
+   "MA.K.GR.1.5",
+   "MA.1.GR.1.3",
+   "MA.3.GR.2.1"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.geometry.2d-shape-properties-sides-angles",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "s1-boundary",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.geometry.recognize-2d-shapes-basic",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "s1-boundary",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.measurement.area-unit-squares",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "s1-both",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.patterns.shape-pattern-recognize-continue",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "s2-row",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.geometry.rotate-quarter-half-turns",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "s2-turn-fit",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.geometry.recognize-more-2d-shapes",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "s2-offset",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "s1-boundary",
+   "stage": 1,
+   "order": 1,
+   "title": "Tell a flat shape's inside from its boundary (sides and corners)",
+   "new_element": "The interior of a flat shape as distinct from its boundary (sides and corners)",
+   "cases": "Square, rectangle, triangle and a supplied hexagon tile. Trace the boundary with a finger, shade the inside, and sort dots that lie inside, on a side, at a corner or outside. Pencil outlines count as the boundary line, not as a strip.",
+   "prior": [
+    {
+     "skill": "Identify the sides and corners of a polygon tile",
+     "topic": "primary.geometry.2d-shape-properties-sides-angles",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize squares, rectangles and triangles",
+     "topic": "primary.geometry.recognize-2d-shapes-basic",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.boundary-point-counted-as-interior",
+    "mc.area-perimeter.misjudges-gaps-at-region-edge"
+   ],
+   "standards": [
+    "3.MD.C.5.b"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-gap",
+   "stage": 1,
+   "order": 2,
+   "title": "Find a gap inside a target region",
+   "new_element": "A gap as an uncovered part of the target region",
+   "cases": "4-9 square tiles in a marked rectangular frame. Compare full coverage with one missing tile and with a narrow gap inside. Include one complete display. Space outside the frame is not a gap.",
+   "prior": [
+    {
+     "skill": "Tell inside from boundary",
+     "topic": "subgoal:s1-boundary",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize squares and rectangles",
+     "topic": "primary.geometry.recognize-2d-shapes-basic",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.accepts-gaps-or-overlaps-in-covering",
+    "mc.area-perimeter.counts-outside-space-as-a-coverage-gap"
+   ],
+   "standards": [
+    "3.MD.C.5.b",
+    "MA.3.GR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-overlap",
+   "stage": 1,
+   "order": 3,
+   "title": "Tell overlap (shared inside) from allowed edge or corner contact",
+   "new_element": "Overlap as a shared interior region; touching boundaries are allowed",
+   "cases": "Pairs of outlined or transparent tiles that are separated, touching along a side, touching at a corner, or partly on top of each other. Judge overlap separately from coverage.",
+   "prior": [
+    {
+     "skill": "Tell inside from boundary",
+     "topic": "subgoal:s1-boundary",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.checks-gaps-but-ignores-overlaps",
+    "mc.area-perimeter.misjudges-gaps-at-region-edge"
+   ],
+   "standards": [
+    "3.MD.C.5.b",
+    "MA.3.GR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-both",
+   "stage": 1,
+   "order": 4,
+   "title": "Judge a covering by both conditions together: no gaps AND no overlaps",
+   "new_element": "The two-condition covering criterion applied to one arrangement",
+   "cases": "Ready-made patches of 4-12 tiles: valid, gap only, overlap only, both defects. Square tiles first, then familiar polygons. Circles packed in a box as a non-example.",
+   "prior": [
+    {
+     "skill": "Find a gap",
+     "topic": "subgoal:s1-gap",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize overlap vs boundary contact",
+     "topic": "subgoal:s1-overlap",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.one-condition-enough-for-tiling",
+    "mc.area-perimeter.accepts-gaps-or-overlaps-in-covering"
+   ],
+   "standards": [
+    "3.MD.C.5.b",
+    "MA.3.GR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-plane",
+   "stage": 1,
+   "order": 5,
+   "title": "Tell 'fills this frame' from 'tiles the plane'",
+   "new_element": "The plane as a flat surface that continues in every direction beyond the shown patch",
+   "cases": "A filled puzzle outline that cannot continue. A square-grid patch with arrows showing it continues. A hexagon tiling with half-hexagons cut off at the paper edge. Tape on extra paper; no formal treatment of infinity.",
+   "prior": [
+    {
+     "skill": "Judge a covering by both conditions",
+     "topic": "subgoal:s1-both",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.clipped-edge-tiles-count-as-gaps",
+    "mc.transformations.local-fit-proves-tiling"
+   ],
+   "standards": [
+    "3.MD.C.5.b"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-join",
+   "stage": 2,
+   "order": 6,
+   "title": "Join two copies of a tile along a whole matching side",
+   "new_element": "Matching sides by direct comparison to join two tiles edge to edge",
+   "cases": "All tiles are supplied already in the orientation needed, so every join is made by sliding only (turning is taught in s2-turn-fit). Two squares. Two 2-by-1 rectangles both lying flat: slide long side to long side (one above the other) and short side to short side (end to end). Long-to-short non-example: one rectangle supplied lying flat and a second supplied standing up; slide the standing one against the flat one's long side so part of the long side is left uncovered. Two equilateral triangles supplied in opposite orientations (one pointing up, one pointing down), slid together along a slanted side. Compare sides directly by laying them against each other.",
+   "prior": [
+    {
+     "skill": "Judge a covering by both conditions",
+     "topic": "subgoal:s1-both",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Identify the sides of a polygon tile",
+     "topic": "primary.geometry.2d-shape-properties-sides-angles",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.joins-unequal-sides"
+   ],
+   "standards": [
+    "K.G.B.6",
+    "1.G.A.2",
+    "1.6F",
+    "MA.K.GR.1.5",
+    "MA.1.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-row",
+   "stage": 2,
+   "order": 7,
+   "title": "Repeat one tile along a row by sliding copies with an exact fit",
+   "new_element": "Iterating one tile by a fixed sliding rule",
+   "cases": "Same-size squares, then same-size rectangles in one fixed orientation, 4-6 copies. Color does not matter.",
+   "prior": [
+    {
+     "skill": "Join two tiles along a matching side",
+     "topic": "subgoal:s2-join",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Judge a covering by both conditions",
+     "topic": "subgoal:s1-both",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.repeating-pattern-is-tiling"
+   ],
+   "standards": [
+    "2.G.A.2",
+    "1.G.A.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-grid",
+   "stage": 2,
+   "order": 8,
+   "title": "Stack fitted rows straight on top of each other into an aligned patch",
+   "new_element": "Repeating fitted rows in a second direction",
+   "cases": "Square grid; 2-by-1 rectangles all in the same orientation with columns lined up. At least 3 rows by 4 columns, then extend on all four sides. No counting totals or area.",
+   "prior": [
+    {
+     "skill": "Repeat a tile along a row",
+     "topic": "subgoal:s2-row",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Plane continues beyond the patch",
+     "topic": "subgoal:s1-plane",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.one-strip-tiles-the-plane"
+   ],
+   "standards": [
+    "2.G.A.2",
+    "3.MD.C.5.b"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-offset",
+   "stage": 2,
+   "order": 9,
+   "title": "Shift rows against each other: brick, parallelogram and hexagon rows",
+   "new_element": "An offset between successive rows, so sides meet only partly and corners can touch the middle of a side",
+   "cases": "Brick pattern of 2-by-1 rectangles with rows shifted by half a brick; squares with rows shifted by any amount; rows of parallelograms stacked into slanted columns; rows of regular hexagons that nest into each other (all copies slid, none turned). Supplied shapes are introduced locally as given tiles; naming is not assessed. Corners may now meet the middle of another tile's side.",
+   "prior": [
+    {
+     "skill": "Build an aligned patch",
+     "topic": "subgoal:s2-grid",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.row-offset-construction-leaves-slivers",
+    "mc.transformations.only-aligned-grids-tile"
+   ],
+   "standards": [
+    "1.G.A.2",
+    "K.G.B.6",
+    "1.6F",
+    "MA.1.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-turn-fit",
+   "stage": 2,
+   "order": 10,
+   "title": "Turn a copy until its side fits the matching side of a partner",
+   "new_element": "Changing a copy's orientation (turning it) so that a side fits its match",
+   "cases": "Pairs only, each supplied with both copies in the same orientation so that a turn is needed: two congruent right triangles, two scalene triangles, two equilateral triangles (both pointing up; turn one to point down), two pattern-block trapezoids. Physical tiles; turn one copy until a side lies exactly along the partner's matching side. No named turn amounts or rotation centers.",
+   "prior": [
+    {
+     "skill": "Join two tiles along a matching side",
+     "topic": "subgoal:s2-join",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.pieces-cannot-be-turned"
+   ],
+   "standards": [
+    "K.G.B.6",
+    "1.G.A.2",
+    "1.6F",
+    "MA.K.GR.1.5",
+    "MA.1.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-composite",
+   "stage": 2,
+   "order": 11,
+   "title": "Treat a fitted pair of tiles as one reusable composite unit",
+   "new_element": "A composite shape as a reusable tile",
+   "cases": "Two congruent right triangles forming a rectangle. Two scalene triangles forming a parallelogram. Two trapezoids forming a hexagon. Use an outline first, then remove it.",
+   "prior": [
+    {
+     "skill": "Turn a copy to fit a partner",
+     "topic": "subgoal:s2-turn-fit",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.pieces-cannot-be-turned",
+    "mc.transformations.repeating-unit-misunderstood"
+   ],
+   "standards": [
+    "1.G.A.2",
+    "K.G.B.6",
+    "1.6F",
+    "2.8D",
+    "MA.K.GR.1.5",
+    "MA.1.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-composite-tile",
+   "stage": 2,
+   "order": 12,
+   "title": "Tile the plane by repeating the composite unit",
+   "new_element": "Iterating a composite unit to build a tiling of a single tile that needs turned copies",
+   "cases": "Two-triangle rectangles in a grid; two-scalene-triangle parallelograms in slanted rows (a tiling by the scalene triangle); trapezoid-pair hexagons in nested rows (a tiling by the trapezoid).",
+   "prior": [
+    {
+     "skill": "Composite unit",
+     "topic": "subgoal:s2-composite",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Shift rows (parallelogram and hexagon rows)",
+     "topic": "subgoal:s2-offset",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.pieces-cannot-be-turned"
+   ],
+   "standards": [
+    "1.G.A.2",
+    "1.6F",
+    "MA.1.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-repeat-unit",
+   "stage": 2,
+   "order": 13,
+   "title": "Find, mark and extend a repeating unit of a given multi-tile tiling",
+   "new_element": "Reading a given tiling as copies of one multi-tile unit",
+   "cases": "Brick wall; the scalene-triangle tiling; hexagons plus triangles and an octagon-and-square floor, each with one unit partly outlined as a hint. Accept any valid unit that covers the plane when slid. Finding the smallest unit is an optional challenge.",
+   "prior": [
+    {
+     "skill": "Tile by repeating a composite unit",
+     "topic": "subgoal:s2-composite-tile",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Shift rows",
+     "topic": "subgoal:s2-offset",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.tile-placement-drifts-without-repeat-rule",
+    "mc.sequences-series.only-one-valid-repeat-unit"
+   ],
+   "standards": [
+    "1.G.A.2",
+    "MA.1.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-cut-slide",
+   "stage": 2,
+   "order": 14,
+   "title": "Optional extension (grades 4-5): design a tile by cut-and-slide to the opposite side",
+   "new_element": "Translation-preserving tile modification (cut from one side, slide to the opposite side)",
+   "cases": "Start from a square or rectangle. Make one cut that does not cross itself, from one corner to the next along one side. Tape the piece, without turning it, onto the opposite side at the matching position. Then do the same for the other pair of sides. Tiling by turning modified sides (as in some Escher designs) and moving the piece to an adjacent side are not studied here. Nothing later in the topic depends on this sub-goal.",
+   "prior": [
+    {
+     "skill": "Build an aligned patch by sliding",
+     "topic": "subgoal:s2-grid",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.one-failed-attempt-impossible",
+    "mc.transformations.moved-cut-piece-in-slide-pattern"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "s3-defect",
+   "stage": 3,
+   "order": 15,
+   "title": "Use a located gap or overlap as evidence that an arrangement fails",
+   "new_element": "A located defect as the reason for rejecting an arrangement",
+   "cases": "Square, rectangle and triangle patches with a gap or overlap inside. A wallpaper of repeating squares separated by thin empty strips.",
+   "prior": [
+    {
+     "skill": "Judge a covering by both conditions",
+     "topic": "subgoal:s1-both",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Plane continues beyond the patch",
+     "topic": "subgoal:s1-plane",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.tiling-accepted-from-decorative-appearance"
+   ],
+   "standards": [
+    "3.MD.C.5.b",
+    "MA.3.GR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-continue",
+   "stage": 3,
+   "order": 16,
+   "title": "Explain why a repeating arrangement can keep going: fit inside the unit, joins between units, joins between rows",
+   "new_element": "A repeatable extension rule as positive evidence of covering the plane",
+   "cases": "Aligned squares, brick rectangles, the two-triangle rectangle unit. Check fit inside the unit and the joins to the next unit and next row.",
+   "prior": [
+    {
+     "skill": "Find and extend a repeating unit",
+     "topic": "subgoal:s2-repeat-unit",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Located defect as evidence",
+     "topic": "subgoal:s3-defect",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "3.MD.C.5.b",
+    "1.G.A.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-one-vs-all",
+   "stage": 3,
+   "order": 17,
+   "title": "Tell 'this arrangement fails' from 'this shape can never tile'",
+   "new_element": "The difference between a claim about one arrangement and a claim about every arrangement (one success disproves 'cannot tile')",
+   "cases": "Misplaced squares, rectangles or right triangles that can be rearranged into a learned tiling. A scalene triangle that fails when only slid but works with turned copies. No general impossibility proofs. The logic is taught inline here (no link to a logic topic).",
+   "prior": [
+    {
+     "skill": "Located defect as evidence",
+     "topic": "subgoal:s3-defect",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Explain continuation",
+     "topic": "subgoal:s3-continue",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Tile by repeating a composite unit (turned copies)",
+     "topic": "subgoal:s2-composite-tile",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.examples-as-proof",
+    "mc.reasoning-language.one-failed-attempt-impossible"
+   ],
+   "standards": [
+    "3.MD.C.5.b"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-corners-point",
+   "stage": 3,
+   "order": 18,
+   "title": "Check whether the corners meeting at one point close up: a local check every tiling must pass",
+   "new_element": "Closure of the corners around a point as a local necessary condition (failure there rejects that arrangement; success does not yet prove a tiling)",
+   "cases": "Pattern blocks around a dot: 4 squares, 6 triangles, 3 hexagons, hexagon+hexagon+triangle+triangle, and a corner that meets the middle of another tile's side. Regular pentagons placed corner to corner: 3 leave a gap and a 4th overlaps, so this corner arrangement at this dot fails. Closing up is necessary but not enough: a tiling claim still needs a repeatable construction (s3-continue). No degree numbers and no claim about every possible pentagon arrangement.",
+   "prior": [
+    {
+     "skill": "Tile with turned copies",
+     "topic": "subgoal:s2-composite-tile",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Identify the corners of a polygon tile",
+     "topic": "primary.geometry.2d-shape-properties-sides-angles",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Located defect as evidence",
+     "topic": "subgoal:s3-defect",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Explain continuation",
+     "topic": "subgoal:s3-continue",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "One arrangement vs every arrangement",
+     "topic": "subgoal:s3-one-vs-all",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.one-failed-attempt-impossible",
+    "mc.transformations.whole-tile-check-replaces-corner-check",
+    "mc.transformations.tiling-judged-by-whole-shapes"
+   ],
+   "standards": [
+    "1.G.A.2",
+    "3.MD.C.5.b"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-edges",
+   "stage": 3,
+   "order": 19,
+   "title": "Corners that close at one point are not enough: sides must also line up so the pattern continues",
+   "new_element": "Necessary vs sufficient: corner fit at one point does not guarantee that an arrangement continues",
+   "cases": "Regular octagons kept in the usual floor arrangement with each square hole filled by ONE smaller square (half the octagon's side): the corners close at the dot (two octagon corners and one square corner) but gaps remain along the sides, so this arrangement fails. Follow-up: four small squares do fill each hole, so the two sizes can tile another way. A patch that works at one corner but fails one row later.",
+   "prior": [
+    {
+     "skill": "Corner check at a point",
+     "topic": "subgoal:s3-corners-point",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Explain continuation",
+     "topic": "subgoal:s3-continue",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "One arrangement vs every arrangement",
+     "topic": "subgoal:s3-one-vs-all",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.one-failed-attempt-impossible",
+    "mc.transformations.local-fit-proves-tiling"
+   ],
+   "standards": [
+    "3.MD.C.5.b"
+   ],
+   "scope": "core"
+  }
+ ]
+}

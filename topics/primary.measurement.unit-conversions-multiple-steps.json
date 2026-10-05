@@ -1,0 +1,890 @@
+{
+ "id": "primary.measurement.unit-conversions-multiple-steps",
+ "title": "Multi-step unit conversions",
+ "strand": "Measurement",
+ "grade": "5",
+ "grade_note": "5",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Find the combined conversion factor between two units in the same system that are connected through in-between units (for example gallon to cup, kilometer to centimeter, minute to week) by multiplying the step factors from a supplied equivalence chart, and explain with a diagram or table why the factors multiply and why converting step by step gives the same result."
+  },
+  {
+   "stage": 2,
+   "text": "Convert measurements across two or more unit steps within one system, in both directions, labeling the units at each step: customary (3 gal = 48 c; 50 c = 3 gal 2 c = 3 2/16 gal; 2 1/4 gal = 36 c) and metric (2.5 km = 250,000 cm; 45,000 cm = 0.45 km), with whole-number, mixed-unit, fraction and decimal measures."
+  },
+  {
+   "stage": 3,
+   "text": "Check a multi-step conversion three ways (direction by unit size, total factor rebuilt from known equivalences, arithmetic by converting back) and use multi-step conversions of length, mass, liquid volume and time, with whole-number, fraction and decimal measures, to solve real-world multi-step problems with units tracked at every step."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "5.MD.A.1",
+   "4.MD.A.1",
+   "5.NBT.A.2",
+   "4.NBT.A.2",
+   "4.NF.B.4",
+   "5.NF.B.3",
+   "3.OA.B.5"
+  ],
+  "teks": [
+   "5.7A"
+  ],
+  "best": [
+   "MA.5.M.1.1"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.measurement.metric-prefixes",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "route-through-intermediate-units",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.divide-by-10-100-1000",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "reverse-whole-results",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.multiply-by-10-100-1000",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "compose-two-factors",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.multiplication-facts-1-10",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "compose-two-factors",
+   "kind": "required",
+   "role": "component",
+   "level": "automatic"
+  },
+  {
+   "topic": "primary.numbers.number-sense-to-1000000",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "compose-two-factors",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.multiply-1-by-2-3-digits",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "customary-larger-to-smaller",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.partial-quotients-division",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "customary-remainder-mixed-units",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.measurement.convert-length-simple",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "customary-larger-to-smaller",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.fractions.mixed-numbers-improper-fractions-understand",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "customary-remainder-as-fraction",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.fractions.fraction-of-quantity",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "customary-fraction-input",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.measurement.convert-duration-hours-minutes",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "route-through-intermediate-units",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "route-through-intermediate-units",
+   "stage": 1,
+   "order": 1,
+   "title": "Name the route between two units through in-between units and the step factor on each link",
+   "new_element": "Selecting an intermediate-unit route between non-adjacent units",
+   "cases": "Metric ladders: km-m-cm-mm, kg-g-mg, L-mL. Customary ladders: yd-ft-in; liquid volume gal-qt-pt-c-fl oz (1 c = 8 fl oz, written 'fluid ounces'). Time ladder: seconds-minutes-hours-days-weeks (60, 60, 24, 7). A supplied equivalence chart is allowed on every item (P19, B.E.S.T. expects no memorization); recall of the common ladders (gal-qt-pt-c, km-m-cm, min-h-day) is encouraged but not gated. Include one irrelevant-attribute distractor (lb-oz weight in a capacity item) and the km -> m -> cm chart where two arrows hide factors of 1,000 and 100. Student-facing wording: 'convert through in-between units'.",
+   "prior": [
+    {
+     "skill": "Metric prefix relationships (kilo = 1,000, centi = 1/100, milli = 1/1,000 of the base unit)",
+     "topic": "primary.measurement.metric-prefixes",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Customary capacity equivalences (1 gal = 4 qt, 1 qt = 2 pt, 1 pt = 2 c)",
+     "topic": "primary.measurement.capacity-units-cups-pints-quarts-gallons-ml",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Customary length equivalences (1 yd = 3 ft, 1 ft = 12 in)",
+     "topic": "primary.measurement.length-units-in-ft-yd-cm-m",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Units mi, mm, km and their relation to m and ft",
+     "topic": "primary.measurement.length-units-mi-mm-km",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "One-step time conversion (1 h = 60 min, 1 min = 60 s); equivalences are supplied, so this is a foundation, not a gate",
+     "topic": "primary.measurement.convert-duration-hours-minutes",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.converts-between-incompatible-attributes",
+    "mc.measurement-units.base-prefix-factor-as-between-unit-factor"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "4.MD.A.1",
+    "5.7A",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "compose-two-factors",
+   "stage": 1,
+   "order": 2,
+   "title": "Explain why two successive conversion factors multiply",
+   "new_element": "Multiplicative composition of two conversion factors",
+   "cases": "Customary first: 1 gal = 4 qt and 1 qt = 4 c give 16 c, not 8. Then metric: 1 km = 1,000 m and 1 m = 100 cm give 100,000 cm (read and written as a six-digit numeral). Time: 1 h = 60 min and 1 min = 60 s give 3,600 s (6 x 6 = 36, then x 100). Use a nested equal-groups diagram or a chained two-column table, starting from one source unit.",
+   "prior": [
+    {
+     "skill": "Route and step factors",
+     "topic": "subgoal:route-through-intermediate-units",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "One-digit multiplication facts (4 x 4, 4 x 2, 2 x 2, 6 x 6)",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply by 10, 100 and 1,000 (1,000 x 100; 36 x 100)",
+     "topic": "primary.numbers.multiply-by-10-100-1000",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read and write whole numbers up to 1,000,000 (100,000; 1,000,000)",
+     "topic": "primary.numbers.number-sense-to-1000000",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "A one-step conversion factor as 'times as many' (1 lb is 16 times as heavy as 1 oz)",
+     "topic": "primary.measurement.convert-weight-lb-oz-kg-g",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.adds-chain-factors",
+    "mc.measurement-units.skips-step-in-multistep-conversion"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "5.NBT.A.2",
+    "4.NBT.A.2",
+    "5.7A",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "compose-three-or-more-factors",
+   "stage": 1,
+   "order": 3,
+   "title": "Extend factor composition to three or more links",
+   "new_element": "Composing a third conversion link",
+   "cases": "gal -> qt -> pt -> c (4 x 2 x 2 = 16), compared with the two-link route gal -> qt -> c; gal -> c -> fl oz (16 x 8 = 128 fl oz). km -> m -> cm -> mm (1,000 x 100 x 10 = 1,000,000). kg -> g -> mg (1,000 x 1,000 = 1,000,000) as a two-link metric contrast. Time ladder with equivalences supplied: minutes in a day (60 x 24 = 1,440, computed as 6 x 24 = 144, then x 10) and minutes in a week (60 x 24 x 7 = 10,080, computed by place value: 1,000 x 7 + 440 x 7 = 7,000 + 3,080). Seconds in a day (3,600 x 24) is an extension, not assessed (two-digit by two-digit). No factor or result exceeds 1,000,000. No calculator.",
+   "prior": [
+    {
+     "skill": "Two-factor composition",
+     "topic": "subgoal:compose-two-factors",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "One-digit multiplication facts",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply by 10, 100 and 1,000",
+     "topic": "primary.numbers.multiply-by-10-100-1000",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read and write 1,000,000",
+     "topic": "primary.numbers.number-sense-to-1000000",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Two- or three-digit by one-digit multiplication for time and fl oz factors (6 x 24, 16 x 8, 44 x 7)",
+     "topic": "primary.numbers.multiply-1-by-2-3-digits",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Column addition of the place-value parts (7,000 + 3,080)",
+     "topic": "primary.numbers.column-addition",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.repeats-factor-in-conversion-chain",
+    "mc.measurement-units.omits-middle-conversion-factor"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "5.NBT.A.2",
+    "4.NBT.A.2",
+    "5.7A",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "chained-equals-combined",
+   "stage": 1,
+   "order": 4,
+   "title": "Show that a step-by-step conversion and a conversion with the combined factor give the same result",
+   "new_element": "Equivalence of chained and combined conversion (regrouping factors, associativity)",
+   "cases": "Starting values chosen so that every product is a one-digit fact or a power-of-ten product: 2 qt -> 4 pt -> 8 c compared with 2 x 4 = 8 c; 3 qt -> 6 pt -> 12 c compared with 3 x 4 = 12 c; 2 gal -> 8 qt -> 16 pt compared with 2 x 8 = 16 pt; 2 km -> 2,000 m -> 200,000 cm compared with 2 x 100,000. Explained as regrouping factors: (3 x 2) x 2 = 3 x (2 x 2). The associative property is explicitly assessed here (P30). Applying x16 or x36 to a measure (3 gal = 48 c) waits for stage 2; if shown here, the intermediate and final quantities are supplied and the student only explains why they agree.",
+   "prior": [
+    {
+     "skill": "Three-link composition",
+     "topic": "subgoal:compose-three-or-more-factors",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "One-digit multiplication facts",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply by 10, 100 and 1,000",
+     "topic": "primary.numbers.multiply-by-10-100-1000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.distrusts-combined-factor"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "3.OA.B.5",
+    "5.7A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "customary-larger-to-smaller",
+   "stage": 2,
+   "order": 5,
+   "title": "Convert customary measures from a larger to a smaller unit across several steps (whole numbers)",
+   "new_element": "Scaling a given measure by a non-decimal combined factor",
+   "cases": "gal -> c (x16), gal -> pt (x8), yd -> in (x36, built as 3 x 12), with starting values 1-9. Assessed yd -> in items for starting values 4-9 use the combined factor x36 (one-digit by two-digit); the chained route yd -> ft -> in is shown only for starting values 1-3 (3 yd -> 9 ft -> 108 in), because larger values would need two-digit by two-digit products (7 yd -> 21 ft -> 21 x 12). Chained gal -> qt -> pt -> c stays within one-digit by two-digit products for 1-9. Show the labeled intermediate quantities or the combined factor. Include planted 'add zeros' errors (5 gal = 500 c) in error-analysis items. mi -> ft (x5,280) and two-digit starting values are extension, not assessed. Customary-before-metric order is an optional teaching choice. No calculator.",
+   "prior": [
+    {
+     "skill": "Chained vs combined equivalence",
+     "topic": "subgoal:chained-equals-combined",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Two-digit by one-digit multiplication (7 x 36, 9 x 16, 3 x 12)",
+     "topic": "primary.numbers.multiply-1-by-2-3-digits",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "One-step customary length conversion (yd -> ft -> in, x12 for up to 9 ft)",
+     "topic": "primary.measurement.convert-length-simple",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Customary capacity equivalences",
+     "topic": "primary.measurement.capacity-units-cups-pints-quarts-gallons-ml",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.customary-factors-must-be-powers-of-ten",
+    "mc.ratio-rate.stops-at-unit-rate"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "4.MD.A.1",
+    "5.7A",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "metric-larger-to-smaller",
+   "stage": 2,
+   "order": 6,
+   "title": "Convert metric measures from a larger to a smaller unit across several steps (whole numbers)",
+   "new_element": "Combined power-of-ten factor applied to a measure",
+   "cases": "km -> cm and m -> mm with starting values 1-9 (results at most 900,000). km -> mm and kg -> mg only for 1 km and 1 kg (1,000,000), so no result exceeds 1,000,000. L -> mL as a one-step contrast. Write the combined factor (1,000 x 100 = 100,000) and check it against the actual factors, not the number of arrows on the chart. Can be taught before, after or alongside the customary sub-goal. No calculator.",
+   "prior": [
+    {
+     "skill": "Chained vs combined equivalence",
+     "topic": "subgoal:chained-equals-combined",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply by 10, 100 and 1,000 (patterns in zeros)",
+     "topic": "primary.numbers.multiply-by-10-100-1000",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Metric ladders and step factors",
+     "topic": "subgoal:route-through-intermediate-units",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read and write whole numbers up to 1,000,000 (300,000 cm)",
+     "topic": "primary.numbers.number-sense-to-1000000",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.appends-zeros-without-unit-factor",
+    "mc.measurement-units.counts-arrows-in-chain"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "5.NBT.A.2",
+    "4.NBT.A.2",
+    "5.7A",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "reverse-whole-results",
+   "stage": 2,
+   "order": 7,
+   "title": "Convert from a smaller to a larger unit by dividing by the combined factor (whole-number results)",
+   "new_element": "Reversed direction: dividing by the combined factor",
+   "cases": "Customary: results are 1-9 of the larger unit, so each division is the inverse of a product already made fluent in customary-larger-to-smaller: 48 c = 3 gal (16 x 3 = 48), 72 in = 2 yd (36 x 2 = 72), 56 pt = 7 gal (8 x 7 = 56). Step-by-step division only where every quotient is a division fact: 16 c -> 8 pt -> 4 qt -> 1 gal, 16 pt -> 8 qt -> 2 gal. Metric: 200,000 cm = 2 km, 600,000 mm = 600 m, 1,000,000 mg = 1 kg. All intermediate and final results are whole numbers. No calculator.",
+   "prior": [
+    {
+     "skill": "Customary larger-to-smaller conversion (multiples of 16, 8 and 36)",
+     "topic": "subgoal:customary-larger-to-smaller",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Metric larger-to-smaller conversion",
+     "topic": "subgoal:metric-larger-to-smaller",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Divide by 10, 100 and 1,000",
+     "topic": "primary.numbers.divide-by-10-100-1000",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Division as the inverse of multiplication (48 / 16 = ? as 16 x ? = 48); division facts for single steps (8 / 4)",
+     "topic": "primary.numbers.division-facts",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "A bigger unit gives a smaller count for the same quantity",
+     "topic": "primary.measurement.length-units-in-ft-yd-cm-m",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.wrong-direction-for-quantity"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "5.NBT.A.2",
+    "5.7A",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "metric-decimal-measures",
+   "stage": 2,
+   "order": 8,
+   "title": "Convert metric measures with decimal inputs or outputs across several steps",
+   "new_element": "Decimal place-value scaling across a metric chain",
+   "cases": "Required cases stay within tenths and hundredths, in both directions through the base unit: 2.5 km = 250,000 cm, 0.25 km = 25,000 cm, 45,000 cm = 0.45 km (45,000 / 100 = 450 m, 450 / 1,000 = 0.45 km), 5 cm = 0.05 m (the 5.MD.A.1 example), 750 g = 0.75 kg, 2.5 L = 2,500 mL. Combined factors are applied as successive steps of 10, 100 or 1,000. Extension, not assessed: thousandths results such as 5 mm = 0.005 m or 2,000 mg = 0.002 kg, which need a thousandths place-value bridge (5.NBT.A.3); ten-thousandths (2,500 mg = 0.0025 kg) are beyond Grade 5 and excluded. No calculator.",
+   "prior": [
+    {
+     "skill": "Reverse conversion with whole-number results",
+     "topic": "subgoal:reverse-whole-results",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Divide by 10, 100 and 1,000 with results less than one (to hundredths)",
+     "topic": "primary.numbers.divide-by-10-100-1000",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply decimals (tenths, hundredths) by 10, 100 and 1,000",
+     "topic": "primary.numbers.multiply-by-10-100-1000",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Decimal place value to hundredths",
+     "topic": "primary.numbers.decimals-place-value",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.appends-zero-to-multiply-by-ten",
+    "mc.measurement-units.counts-arrows-in-chain"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "5.NBT.A.2",
+    "5.7A",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "customary-remainder-mixed-units",
+   "stage": 2,
+   "order": 9,
+   "title": "Convert from smaller to larger units when the factor does not divide evenly, giving the answer in mixed units",
+   "new_element": "Remainder expressed as the smaller unit in a mixed-unit answer",
+   "cases": "50 c = 3 gal 2 c (16 x 3 = 48, 2 left), 100 in = 2 yd 28 in (36 x 2 = 72, 28 left), 30 pt = 3 gal 6 pt; time contrast 100 h = 4 days 4 h (24 x 4 = 96). Whole-number part at most 9. Exact cases are mixed in as a contrast. Also regrouping between mixed units (2 gal 20 c = 3 gal 4 c). Answers may be in mixed units or as a mixed number of the larger unit when the question does not state a form (P26).",
+   "prior": [
+    {
+     "skill": "Reverse conversion with whole-number results",
+     "topic": "subgoal:reverse-whole-results",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Whole-number division with a remainder: largest multiple of the factor, then the amount left (50 / 16 = 3 R 2)",
+     "topic": "primary.numbers.partial-quotients-division",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.skips-step-in-multistep-conversion",
+    "mc.measurement-units.decimal-part-as-smaller-unit"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "5.7A",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "customary-remainder-as-fraction",
+   "stage": 2,
+   "order": 10,
+   "title": "Name a customary remainder as a fraction of the larger unit",
+   "new_element": "A remainder named as a fraction of the larger unit (fractional output)",
+   "cases": "From a mixed-unit result: 2 c = 2/16 gal, so 50 c = 3 2/16 gal; 28 in = 28/36 yd, so 100 in = 2 28/36 yd; 6 pt = 6/8 gal. Simplest form (3 1/8 gal) is optional and never required (P26). Part-whole reasoning: the larger unit is the whole, split into factor-many equal parts.",
+   "prior": [
+    {
+     "skill": "Mixed-unit answers",
+     "topic": "subgoal:customary-remainder-mixed-units",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "A fraction as equal parts of a whole (2 of 16 equal parts)",
+     "topic": "primary.fractions.fraction-as-part-of-whole",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Mixed-number meaning and notation (3 2/16 = 3 + 2/16)",
+     "topic": "primary.fractions.mixed-numbers-improper-fractions-understand",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.fraction-denominator-counts-intermediate-units",
+    "mc.measurement-units.decimal-part-as-smaller-unit"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "5.NF.B.3",
+    "5.7A",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "customary-fraction-input",
+   "stage": 2,
+   "order": 11,
+   "title": "Convert a benchmark-fraction customary measure to a smaller unit",
+   "new_element": "Scaling a fractional measure by the combined factor (fractional input)",
+   "cases": "Benchmark fractions of the larger unit, larger to smaller: 1/2 gal = 8 c, 1/4 gal = 4 c, 3/4 gal = 12 c, 1/2 yd = 18 in, 1/3 yd = 12 in; time: 1/2 day = 12 h, 1/4 h = 15 min. Computed as a fraction of the combined factor (1/4 of 16). Customary measures are written as fractions (P24). Decimal customary forms that need decimal multiplication (1.5 gal = 24 c; 12 c = 0.75 gal) are extension content, with 5.NBT.B.7.",
+   "prior": [
+    {
+     "skill": "Customary larger-to-smaller conversion",
+     "topic": "subgoal:customary-larger-to-smaller",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Benchmark fraction of a whole-number quantity (1/4 of 16 = 4, 3/4 of 16 = 12, 1/3 of 36 = 12, 1/2 of 24 = 12)",
+     "topic": "primary.fractions.fraction-of-quantity",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Fractional output in the reverse direction",
+     "topic": "subgoal:customary-remainder-as-fraction",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.fraction-ops.conversion-factor-misapplied-to-fraction-parts",
+    "mc.measurement-units.fraction-kept-in-smaller-unit"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "4.NF.B.4",
+    "5.7A",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "customary-mixed-number-input",
+   "stage": 2,
+   "order": 12,
+   "title": "Convert a mixed-number customary measure to a smaller unit",
+   "new_element": "Decomposing a mixed-number measure and combining the converted whole and fractional parts",
+   "cases": "2 1/4 gal = 32 c + 4 c = 36 c, 1 1/2 yd = 36 in + 18 in = 54 in, 3 1/2 gal = 56 c, 9 1/2 yd = 324 in + 18 in = 342 in; time: 3 1/2 days = 72 h + 12 h = 84 h. Whole part at most 9 and benchmark fraction part, so both contributions use already-fluent or accurate skills; sums may reach three digits.",
+   "prior": [
+    {
+     "skill": "Fractional-input conversion",
+     "topic": "subgoal:customary-fraction-input",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Customary larger-to-smaller conversion",
+     "topic": "subgoal:customary-larger-to-smaller",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Mixed-number meaning (2 1/4 = 2 + 1/4)",
+     "topic": "primary.fractions.mixed-numbers-improper-fractions-understand",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Add the converted whole and fractional parts, including three-digit sums (32 + 4, 324 + 18)",
+     "topic": "primary.numbers.column-addition",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.drops-whole-part",
+    "mc.decimals.operates-on-whole-part-only"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "4.NF.B.4",
+    "5.7A",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "direction-check-unit-size",
+   "stage": 3,
+   "order": 13,
+   "title": "Check the direction and rough size of a conversion with unit-size reasoning",
+   "new_element": "Reasonableness check of direction and magnitude by unit size",
+   "cases": "Error-analysis items in both systems and both directions, including inputs below 1 and one deliberately wrong worked example. The rule: a bigger unit gives a smaller number, and the physical quantity stays the same. Estimates use benchmark sizes and bounds, not formal rounding (P28): a gallon is a large milk jug, a km is a 10-15 minute walk, a week is less than 10,000 minutes? (it is more: about 7 x 1,500).",
+   "prior": [
+    {
+     "skill": "Conversion in both directions",
+     "topic": "subgoal:reverse-whole-results",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Unit-size vs count relationship",
+     "topic": "primary.measurement.length-units-in-ft-yd-cm-m",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Benchmark sizes of capacity units",
+     "topic": "primary.measurement.capacity-recognize-estimate",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Benchmark sizes of weight and mass units",
+     "topic": "primary.measurement.weight-mass-recognize-estimate",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.accepts-result-without-size-check",
+    "mc.measurement-units.inverse-unit-size-count"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "5.7A",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "verify-total-factor",
+   "stage": 3,
+   "order": 14,
+   "title": "Verify a claimed total factor by rebuilding it from independently known equivalences",
+   "new_element": "Independent verification of the total factor",
+   "cases": "Claims to check: 1 gal = 32 c (wrong), 1 gal = 8 c (missing factor), 1 km = 100,000 cm (right), 1 yd = 36 in (right), 1 km = 10,000 cm (one zero short), 1 day = 1,440 min (right). Use a different valid route or the supplied equivalence chart.",
+   "prior": [
+    {
+     "skill": "Chained vs combined equivalence",
+     "topic": "subgoal:chained-equals-combined",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Unit ladders and step factors",
+     "topic": "subgoal:route-through-intermediate-units",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Direction check",
+     "topic": "subgoal:direction-check-unit-size",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.one-sided-bound-check"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "5.7A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "inverse-check-and-limit",
+   "stage": 3,
+   "order": 15,
+   "title": "Use a round-trip conversion to check arithmetic, and explain what it cannot catch",
+   "new_element": "A round-trip check as a test of arithmetic, not of the factor",
+   "cases": "Round trips with verified factors: 48 c -> 3 gal -> 48 c. Contrast an arithmetic slip, which the round trip catches, with a wrong factor used both ways (3 gal x 8 = 24 c, 24 / 8 = 3 gal), which the round trip does not catch.",
+   "prior": [
+    {
+     "skill": "Conversion in both directions",
+     "topic": "subgoal:reverse-whole-results",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Factor verification",
+     "topic": "subgoal:verify-total-factor",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multiplication and division as inverse operations",
+     "topic": "primary.numbers.division-facts",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.round-trip-proves-factor"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "5.7A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "conversion-in-context",
+   "stage": 3,
+   "order": 16,
+   "title": "Use a multi-step conversion as one step in a real-world multi-step problem",
+   "new_element": "Embedding a multi-step conversion as a step in a larger problem",
+   "cases": "Every assessed problem needs a conversion through at least one intermediate unit, the equivalences are supplied, and the requested answer form is stated in the question. Units are written at every step. Three case types, each assessed. (1) Subtraction after a common unit: a dispenser holds 3 gal and 20 c are served; how many cups are left? (48 - 20 = 28 c). A strip is 1 m long; after 400 mm is cut off, how many millimeters remain? (m -> cm -> mm, 1,000 - 400 = 600 mm). (2) Combination: 1 gal + 3 qt + 5 c; how many cups in all? (16 + 12 + 5 = 33 c). (3) Grouping with a leftover, answered as whole groups plus a leftover in the smaller unit: 3 c of milk per batch from 1 gal (5 batches, 1 c left); a 2 yd ribbon cut into 9-inch pieces (8 pieces). Time and liquid volume (B.E.S.T. MA.5.M.1.1): a camp lasts 3 1/2 days; how many hours? (84 h); a science timer runs all week; how many minutes is that? (10,080 min); a 1/2 gal jug poured into 1 c glasses (8 glasses). Fraction and decimal measures: 2 1/4 gal of punch minus 10 c served (36 - 10 = 26 c); a 2.5 L bottle poured into 500 mL cups (2,500 mL, 5 cups); 0.5 gal read as 1/2 gal (8 c). Customary decimals limited to 0.5, 0.25 and 0.75 read as benchmark fractions; other decimal customary measures stay extension. Whole-number customary first, then metric, then fraction and decimal measures. No calculator.",
+   "prior": [
+    {
+     "skill": "Customary larger-to-smaller conversion",
+     "topic": "subgoal:customary-larger-to-smaller",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Metric larger-to-smaller conversion",
+     "topic": "subgoal:metric-larger-to-smaller",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Conversion in both directions",
+     "topic": "subgoal:reverse-whole-results",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Mixed-unit answers and remainders",
+     "topic": "subgoal:customary-remainder-mixed-units",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Mixed-number and fraction inputs (3 1/2 days, 2 1/4 gal)",
+     "topic": "subgoal:customary-mixed-number-input",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Metric decimal measures (2.5 L = 2,500 mL)",
+     "topic": "subgoal:metric-decimal-measures",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Time-ladder factors (minutes in a day and a week)",
+     "topic": "subgoal:compose-three-or-more-factors",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Direction check",
+     "topic": "subgoal:direction-check-unit-size",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Interpret a familiar one-step measurement word problem (4.MD.A.2 type), identify the requested quantity and choose the operation once quantities share a unit",
+     "topic": "primary.measurement.convert-weight-lb-oz-kg-g",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Decimal-fraction benchmarks (0.5 = 1/2, 0.25 = 1/4, 0.75 = 3/4)",
+     "topic": "primary.numbers.decimals-place-value",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Add whole numbers, including three- and four-digit sums (16 + 12 + 5, 72 + 12)",
+     "topic": "primary.numbers.column-addition",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract whole numbers within 1,000 (48 - 20, 1,000 - 400)",
+     "topic": "primary.numbers.mental-subtraction-to-1000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.arithmetic-on-unconverted-unit-numerals",
+    "mc.measurement-units.converts-wrong-quantity",
+    "mc.measurement-units.answer-in-unexpected-unit"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "5.7A",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  }
+ ]
+}

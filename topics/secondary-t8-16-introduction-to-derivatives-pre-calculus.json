@@ -1,0 +1,750 @@
+{
+ "id": "secondary-t8-16-introduction-to-derivatives-pre-calculus",
+ "title": "Introduction to derivatives (calculus preview)",
+ "strand": "Functions & Trigonometry",
+ "grade": "HS",
+ "grade_note": "12 (stage 1 Precalculus-compatible, AP Precalculus 1.2-1.3; stages 2-3 Calculus: AP Calculus AB/BC Unit 2, Florida Calculus MA.912.C.2-C.3)",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Understand: compute the average rate of change of a non-linear function over an interval as the slope of a secant line, with units, from a formula, table or graph; estimate the instantaneous rate at an interior point from average rates over intervals shrinking from both sides; explain why the tangent-line slope is the limit of the secant-line slopes; and recognize and name points with no finite limit (corner, cusp, vertical tangent, discontinuity). Criterion: at least 4 of 5 correct per item type."
+  },
+  {
+   "stage": 2,
+   "text": "Perform: use the definition f'(a) = lim_{h->0} [f(a+h) - f(a)]/h at interior points to (a) estimate f'(a) numerically from nearby difference quotients on both sides, stated as an approximation, and (b) find f'(a) and f'(x) exactly for constant, linear and quadratic functions, simplifying for h != 0 before letting h -> 0. Criterion: at least 90% correct on two checks one week apart."
+  },
+  {
+   "stage": 3,
+   "text": "Justify & apply: given a graph or a context function and a value of f'(a), justify the sign of the tangent slope (increasing or decreasing at a), state its units as output units per input unit, and write a sentence interpreting f'(a) as the rate at which the output is changing at input a; explain what f(a), and f'(a) = 0, cannot tell you; show that differentiability at a implies continuity at a and decide whether a piecewise function is differentiable at its join. Criterion: at least 4 of 5 correct with written reasons."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSF-IF.B.6",
+   "HSF-IF.B.4",
+   "HSF-IF.A.2",
+   "HSA-APR.A.1",
+   "HSA-SSE.A.2",
+   "HSN-Q.A.1"
+  ],
+  "teks": [],
+  "best": [
+   "MA.912.F.1.3",
+   "MA.912.F.1.4",
+   "MA.912.C.2.1",
+   "MA.912.C.2.2",
+   "MA.912.C.2.3",
+   "MA.912.C.2.9",
+   "MA.912.C.3.1",
+   "MA.912.C.3.2",
+   "MA.912.C.3.3",
+   "MA.912.C.3.6",
+   "MA.912.C.3.8",
+   "MA.912.C.3.9",
+   "MA.912.C.3.10"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t8-15-limits-intuitive-and-algebraic",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "instantaneous-rate-as-limit",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t6-09-linear-functions-and-slope",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "nonlinear-average-rate",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t8-15-limits-intuitive-and-algebraic",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "dq-linear-exact",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-15-limits-intuitive-and-algebraic",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "differentiability-continuity",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-34-function-families-overview",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "nonlinear-average-rate",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "nonlinear-average-rate",
+   "stage": 1,
+   "order": 1,
+   "title": "Bridge: compute and interpret the average rate of change of a non-linear function over [a, b], with units",
+   "new_element": "Average rate of change [f(b) - f(a)]/(b - a) for a non-linear function, computed from formula, table and graph and stated with units (review and extension of F-IF.B.6, which no ancestor on this topic's path assesses)",
+   "cases": "Diagnostic entry probe first (diagnoses only, does not gate): 5 average-rate items (formula, table, graph); students who meet the criterion move on after a short confirmation set. Then: quadratic, cubic and exponential functions; formulas with integer values, tables, graphs with non-unit axis scales; positive, negative and zero rates; interval widths 1 to 5; contrast with the constant rate of a linear function; one context with units (height in ft vs. time in s). No calculator.",
+   "prior": [
+    {
+     "skill": "Signed slope Delta y / Delta x through two points with a consistent subtraction order",
+     "topic": "secondary-t6-09-linear-functions-and-slope",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate a function at given inputs from formula, table and graph",
+     "topic": "secondary-t7-21-function-notation-and-analysis-advanced",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.nonlinear-rate-constant",
+    "mc.linear-functions.averages-outputs-for-rate",
+    "mc.linear-functions.ignores-input-step",
+    "mc.linear-functions.output-value-as-change"
+   ],
+   "standards": [
+    "HSF-IF.B.6",
+    "MA.912.F.1.3",
+    "MA.912.C.3.8"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "secant-slope-as-arc",
+   "stage": 1,
+   "order": 2,
+   "title": "Average rate of change over [a, b] as the slope of the secant line, with units",
+   "new_element": "Secant line as the picture of an average rate of change",
+   "cases": "Entry probe on the slope component: 3 signed two-point slopes on scaled axes, scored separately from the average-rate items of the bridge; a miss, or a correct answer reached only by counting grid squares on a scaled axis, triggers targeted practice and a recheck on fresh items before teaching (80% threshold provisional). Then: quadratic and cubic functions given by formula, table and graph; secant lines that rise, fall and are horizontal; interval widths of 1 to 5; axes with non-unit scales; one context (height in ft vs. time in s). Always write 'secant line' in full and contrast it once with sec(x). No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:nonlinear-average-rate",
+     "topic": "subgoal:nonlinear-average-rate",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signed slope through two points read as a rate on scaled axes",
+     "topic": "secondary-t6-09-linear-functions-and-slope",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.misjudges-interval-value",
+    "mc.linear-functions.averages-outputs-for-rate",
+    "mc.linear-functions.ignores-input-step",
+    "mc.calculus.secant-line-vs-secant-function"
+   ],
+   "standards": [
+    "HSF-IF.B.6",
+    "MA.912.F.1.3",
+    "MA.912.F.1.4",
+    "MA.912.C.3.8"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "increment-h-notation",
+   "stage": 1,
+   "order": 3,
+   "title": "Write an average rate with a variable increment h: [f(a+h) - f(a)]/h for positive and negative h",
+   "new_element": "Variable-increment (h) representation of an interval rate, on both sides of a",
+   "cases": "Entry probe on function evaluation: 5 items at signed and decimal inputs, including f(2 - 0.1) style inputs, scored per error type (sign, substitution, order of operations); any error type below 80% (provisional) or solved with an inefficient strategy triggers targeted practice and a recheck on fresh items before teaching. Then: fixed numerical a between -3 and 3 (inside the domain); linear and quadratic f; h > 0 and h < 0; identify both input values. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:secant-slope-as-arc",
+     "topic": "subgoal:secant-slope-as-arc",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read and evaluate function notation at signed and decimal inputs",
+     "topic": "secondary-t7-21-function-notation-and-analysis-advanced",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.increment-must-be-positive",
+    "mc.linear-functions.inconsistent-subtraction-order",
+    "mc.functions-concept.shifted-input-added-to-output"
+   ],
+   "standards": [
+    "HSF-IF.A.2",
+    "HSF-IF.B.6",
+    "MA.912.F.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "shrinking-interval-table",
+   "stage": 1,
+   "order": 4,
+   "title": "Compute a table of average rates for h = +/-0.1, +/-0.01, +/-0.001",
+   "new_element": "A sequence of intervals shrinking toward a from both sides",
+   "cases": "Entry probe on signed decimal arithmetic: 6 calculator items (negative numerator, negative denominator, both), scored separately for subtraction and for division signs; a component below 80% (provisional) triggers targeted practice and a recheck before teaching. Then: polynomial functions whose results are exact decimals; a context (position in ft vs. time in s); right-hand (h > 0) and left-hand (h < 0) columns side by side. Calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:increment-h-notation",
+     "topic": "subgoal:increment-h-notation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Decimal differences and quotients (calculator allowed)",
+     "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Sign rules for subtracting and dividing negative rational numbers",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.increment-must-be-positive",
+    "mc.calculus.derivative-interval-must-contain-origin"
+   ],
+   "standards": [
+    "HSF-IF.B.6",
+    "MA.912.F.1.4",
+    "MA.912.C.3.8"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "instantaneous-rate-as-limit",
+   "stage": 1,
+   "order": 5,
+   "title": "State the instantaneous rate of change as the value the average rates approach (a two-sided limit)",
+   "new_element": "Instantaneous rate of change as the limit of average rates",
+   "cases": "Interior points of the domain only; limit is an integer (x^2 at 3 gives 6); limit is a non-obvious decimal (2^x at 0, about 0.693); left-hand and right-hand columns approach the same number (the two-sided check is taught here from the table columns); the quotient is undefined at h = 0. Calculator for 2^x items; supplied tables otherwise.",
+   "prior": [
+    {
+     "skill": "subgoal:shrinking-interval-table",
+     "topic": "subgoal:shrinking-interval-table",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Intuitive meaning of a limit: the value approached, distinct from the value at the point",
+     "topic": "secondary-t8-15-limits-intuitive-and-algebraic",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.zero-over-zero-means-dne",
+    "mc.calculus.limit-must-be-reached",
+    "mc.calculus.last-table-value-is-the-limit"
+   ],
+   "standards": [
+    "MA.912.C.2.2",
+    "MA.912.C.3.8"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "tangent-as-limit-of-secants",
+   "stage": 1,
+   "order": 6,
+   "title": "Describe the tangent line as the limiting position of secant lines and estimate its slope from a graph",
+   "new_element": "Tangent line as the limit of secant lines (slope = instantaneous rate)",
+   "cases": "Smooth curves at rising, falling and turning points (horizontal tangents included); a tangent that crosses the curve (y = x^3 at 0); a tangent that meets the curve again elsewhere (y = 3x - 2 and y = x^3); scaled axes. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:instantaneous-rate-as-limit",
+     "topic": "subgoal:instantaneous-rate-as-limit",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Signed slope from a scaled graph, independent of graph height",
+     "topic": "secondary-t6-09-linear-functions-and-slope",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.tangent-never-crosses-curve",
+    "mc.linear-functions.slope-as-height"
+   ],
+   "standards": [
+    "MA.912.C.2.1",
+    "MA.912.C.2.2",
+    "MA.912.C.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "rate-fails-to-exist",
+   "stage": 1,
+   "order": 7,
+   "title": "Recognize when no instantaneous rate (finite tangent slope) exists at an interior point: corner, cusp, vertical tangent, discontinuity",
+   "new_element": "Failure of the finite two-sided limit of the difference quotient (left and right behavior disagree, or grows without bound), so no instantaneous rate",
+   "cases": "Interior points only; endpoints of a domain (sqrt x at 0) are set aside and not classified. Corner: f(x) = |x| at 0 (left column -1, right column 1). Vertical tangent: f(x) = x^(1/3) at 0, f continuous and the quotients grow without bound with the same sign on both sides (100, 10000, ... for h = +/-0.001, +/-0.000001); named as the vertical tangent line x = 0 with undefined slope, so f'(0) does not exist. Cusp: f(x) = x^(2/3) at 0, quotients grow without bound with opposite signs (10 for h = 0.001, -10 for h = -0.001). Discontinuity: a jump or hole read from the graph, where secant lines from one side become arbitrarily steep. Contrast with a smooth point where both columns agree. The left/right comparison is taught here from the shrinking-interval table columns. Quotient tables are supplied or computed on a calculator; the implicit-curve case is taught in 'Implicit, inverse and logarithmic differentiation'.",
+   "prior": [
+    {
+     "skill": "subgoal:instantaneous-rate-as-limit",
+     "topic": "subgoal:instantaneous-rate-as-limit",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal:tangent-as-limit-of-secants",
+     "topic": "subgoal:tangent-as-limit-of-secants",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal:shrinking-interval-table",
+     "topic": "subgoal:shrinking-interval-table",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.point-value-selects-limit",
+    "mc.calculus.vertical-tangent-not-recognized",
+    "mc.calculus.continuous-implies-differentiable",
+    "mc.calculus.cusp-vs-vertical-tangent",
+    "mc.calculus.infinity-as-a-number"
+   ],
+   "standards": [
+    "MA.912.C.2.9",
+    "MA.912.C.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "derivative-definition-notation",
+   "stage": 2,
+   "order": 8,
+   "title": "Read and write f'(a) = lim_{h->0} [f(a+h) - f(a)]/h and connect each part to the secant-line picture",
+   "new_element": "Derivative notation f'(a) and its limit definition",
+   "cases": "Entry probe on function notation: 5 items evaluating and reading f(a+h) with a numerical a, scored separately for substitution and for reading; a component below 80% (provisional) or solved with an inefficient strategy triggers targeted practice and a recheck on fresh items before teaching. Then: numerical a at an interior point of the domain, so inputs on both sides exist; the derivative defined only where this two-sided limit is finite; endpoint conventions deferred; label Delta x = h and Delta y = f(a+h) - f(a) on a graph; the term 'difference quotient'; notation f'(a) first, dy/dx introduced after. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:tangent-as-limit-of-secants",
+     "topic": "subgoal:tangent-as-limit-of-secants",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal:increment-h-notation",
+     "topic": "subgoal:increment-h-notation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Function notation (F-IF.A.2)",
+     "topic": "secondary-t7-21-function-notation-and-analysis-advanced",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.divides-by-f-of-h",
+    "mc.functions-concept.f-of-x-as-multiplication",
+    "mc.calculus.derivative-notation-detached-from-tables"
+   ],
+   "standards": [
+    "HSF-IF.A.2",
+    "MA.912.C.2.1",
+    "MA.912.F.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "numerical-derivative-estimate",
+   "stage": 2,
+   "order": 9,
+   "title": "Estimate f'(a) efficiently from nearby difference quotients on both sides and report it as an approximation",
+   "new_element": "Numerical estimate of a derivative value, labeled as approximate",
+   "cases": "Interior points only, with inputs on both sides of a inside the domain; tables, or formulas evaluated on a calculator; exact small decimals first; non-polynomial functions (2^x; sqrt x at a > 0, e.g. a = 4) where no exact algebra is available. Calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:derivative-definition-notation",
+     "topic": "subgoal:derivative-definition-notation",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal:shrinking-interval-table",
+     "topic": "subgoal:shrinking-interval-table",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Decimal differences and quotients (calculator allowed)",
+     "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Sign rules for subtracting and dividing negative rational numbers",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.single-step-size-as-proof",
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "MA.912.C.2.1",
+    "MA.912.C.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "dq-linear-exact",
+   "stage": 2,
+   "order": 10,
+   "title": "Find f'(a) exactly from the definition for constant and linear functions",
+   "new_element": "Simplifying the difference quotient symbolically (cancel h for h != 0) before letting h -> 0",
+   "cases": "Entry probe: 5 items substituting a compound input a+h into a function with parentheses kept, scored separately for parentheses, sign and combining; a component below 80% (provisional) or an inefficient strategy triggers targeted practice and a recheck on fresh items before teaching. Then: f(x) = mx + b, including m = 0 and negative m; integer or simple fractional coefficients; h cancels directly. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:derivative-definition-notation",
+     "topic": "subgoal:derivative-definition-notation",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Substitute a compound input a+h into a function, keeping parentheses",
+     "topic": "secondary-t7-21-function-notation-and-analysis-advanced",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Limit of an expression after cancelling a common factor (removable 0/0 form)",
+     "topic": "secondary-t8-15-limits-intuitive-and-algebraic",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.constant-function-has-no-derivative",
+    "mc.linear-functions.slope-as-height",
+    "mc.calculus.difference-quotient-stopped-at-zero-over-zero"
+   ],
+   "standards": [
+    "MA.912.C.2.1",
+    "MA.912.C.2.3",
+    "MA.912.F.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "dq-quadratic-exact",
+   "stage": 2,
+   "order": 11,
+   "title": "Find f'(a) exactly from the definition for quadratic functions",
+   "new_element": "Binomial expansion and distribution of subtraction inside the difference quotient",
+   "cases": "Entry probe: 5 items expanding (a+h)^2 and A(a+h)^2, distributing a subtraction over a polynomial, and factoring out a common factor h, each of the three components scored separately so a pooled score cannot hide a persistent sign or factoring error; a component below 80% (provisional) or an inefficient strategy triggers targeted practice and a recheck on fresh items before teaching. Then: x^2 first, then f(x) = Ax^2 + Bx + C with A != 0 and integer coefficients of magnitude up to 5; vary the sign of A and the evaluation point x = a (positive, negative and 0) independently; A = 0 revisited only as a comparison with the linear case; fractional coefficients only after integer cases succeed. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:dq-linear-exact",
+     "topic": "subgoal:dq-linear-exact",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Expand (a+h)^2, distribute subtraction, combine like terms",
+     "topic": "secondary-t7-02-polynomial-operations-and-identities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Factor out a common factor h and simplify for h != 0",
+     "topic": "secondary-t7-06-rational-expressions-and-equations",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.false-equalities-in-limit-work",
+    "mc.integers.distribute-negative-first-term-only",
+    "mc.functions-concept.function-distributes-over-sum",
+    "mc.rational-radical.cancels-terms-not-factors"
+   ],
+   "standards": [
+    "HSA-APR.A.1",
+    "HSA-SSE.A.2",
+    "MA.912.C.2.1",
+    "MA.912.F.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "derivative-function",
+   "stage": 2,
+   "order": 12,
+   "title": "Find the derivative function f'(x) from the definition and distinguish f'(x), f'(a) and f(a)",
+   "new_element": "Derivative as a function of the input x",
+   "cases": "constant -> 0, mx + b -> m, x^2 -> 2x, Ax^2 + Bx + C (A != 0); stretch case x^3 -> 3x^2; compare f'(x) values with tangent slopes on the graph; equivalent forms of f'(x) accepted. No power, sum or constant-multiple rules here (taught in v2.extension.derivative-techniques). No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:dq-quadratic-exact",
+     "topic": "subgoal:dq-quadratic-exact",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Function as an input-output rule",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.derivative-function-vs-value",
+    "mc.linear-functions.slope-as-height"
+   ],
+   "standards": [
+    "MA.912.C.2.1",
+    "MA.912.C.3.1",
+    "MA.912.C.3.6",
+    "MA.912.F.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sign-of-derivative",
+   "stage": 3,
+   "order": 13,
+   "title": "Justify the sign of f'(a) from the tangent's direction: positive means increasing at a, negative means decreasing, zero means a horizontal tangent",
+   "new_element": "Link between the sign of the tangent slope and local increase or decrease",
+   "cases": "Graphs and contexts; positive f(a) with negative f'(a) and negative f(a) with positive f'(a); sign at a point without claiming monotonicity on a whole interval. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:derivative-function",
+     "topic": "subgoal:derivative-function",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Increasing and decreasing intervals read from a graph (F-IF.B.4)",
+     "topic": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.sign-vs-direction"
+   ],
+   "standards": [
+    "HSF-IF.B.4",
+    "MA.912.C.2.2",
+    "MA.912.C.3.3",
+    "MA.912.C.3.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "zero-derivative-limits",
+   "stage": 3,
+   "order": 14,
+   "title": "Explain what f'(a) = 0 does and does not establish",
+   "new_element": "Limits of the conclusions that can be drawn from a zero derivative",
+   "cases": "Local minimum (x^2 at 0), local maximum, stationary crossing (x^3 at 0), constant function; contrast with a corner where f'(a) does not exist (|x| at 0). No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:sign-of-derivative",
+     "topic": "subgoal:sign-of-derivative",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:rate-fails-to-exist",
+     "topic": "subgoal:rate-fails-to-exist",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Turning points of polynomial graphs",
+     "topic": "secondary-t7-04-polynomial-functions-graphing-and-behavior",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.zero-derivative-means-extremum",
+    "mc.functions-concept.local-global-claim-scope",
+    "mc.calculus.zero-confused-with-undefined"
+   ],
+   "standards": [
+    "HSF-IF.B.4",
+    "MA.912.C.3.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "differentiability-continuity",
+   "stage": 3,
+   "order": 15,
+   "title": "Show that differentiability at a implies continuity at a, and decide differentiability of a piecewise function at its join",
+   "new_element": "The one-way implication 'differentiable at a implies continuous at a' (with its contrapositive and a failed converse) used as a test at a join",
+   "cases": "Argument from the definition: f(a+h) - f(a) = [(f(a+h) - f(a))/h] * h -> f'(a) * 0 = 0, so f(a+h) -> f(a). Contrapositive: no derivative at a jump or a hole. Converse disproved with continuous counterexamples: corner |x|, cusp x^(2/3), vertical tangent x^(1/3) at 0. Piecewise functions built from linear and quadratic pieces: check continuity at the join first, then compute both one-sided difference quotients exactly and compare (both pieces having the same slope value is not enough when there is a jump). Logic of implication, contrapositive and counterexample taught inline. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:rate-fails-to-exist",
+     "topic": "subgoal:rate-fails-to-exist",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal:dq-quadratic-exact",
+     "topic": "subgoal:dq-quadratic-exact",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Continuity at a point defined by limits; one-sided limits",
+     "topic": "secondary-t8-15-limits-intuitive-and-algebraic",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Limit of a product (limit laws)",
+     "topic": "secondary-t8-15-limits-intuitive-and-algebraic",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.continuous-implies-differentiable",
+    "mc.calculus.matching-slopes-across-jump",
+    "mc.calculus.not-differentiable-implies-not-continuous"
+   ],
+   "standards": [
+    "MA.912.C.2.9"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "derivative-units",
+   "stage": 3,
+   "order": 16,
+   "title": "State and justify the units of f'(a) as output units per input unit, from the difference quotient",
+   "new_element": "Units of the derivative, carried over from the units of the quotient",
+   "cases": "Entry probe: 5 unit-rate items naming output-per-input units (e.g. $ per item, ft per s), scored separately for naming and for order (output over input); a component below 80% (provisional) triggers targeted practice and a recheck before teaching. Then: position in ft vs. time in s (ft/s); cost in dollars vs. items ($ per item, continuous model stated in the item); temperature in degrees F vs. minutes or hours; volume in gallons vs. minutes; customary units first, metric second; no unit conversion. No calculator.",
+   "prior": [
+    {
+     "skill": "Rate units as output quantity per input quantity",
+     "topic": "secondary-t5-02-unit-rates-and-ratio-tables",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:derivative-definition-notation",
+     "topic": "subgoal:derivative-definition-notation",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.rate-without-per-unit",
+    "mc.ratio-rate.reverses-rate-quantities"
+   ],
+   "standards": [
+    "HSN-Q.A.1",
+    "MA.912.C.3.8",
+    "MA.912.C.3.9"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "contextual-interpretation",
+   "stage": 3,
+   "order": 17,
+   "title": "Interpret f'(a) in context as an instantaneous rate: point, sign, magnitude and units",
+   "new_element": "Contextual meaning of f'(a) as the instantaneous rate at which the output is changing at input a",
+   "cases": "Entry probe: 5 items naming the input and output quantities of a context function; below 80% (provisional) triggers targeted practice and a recheck. Then: positive and negative derivatives; time inputs (instantaneous velocity for a signed derivative of position, with speed reserved for its magnitude; temperature per hour) and non-time inputs (marginal cost with a continuous model stated; temperature vs. depth); paired f(a) and f'(a) statements; exact supplied derivative values; elapsed numerical time, not clock times, in the data. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:derivative-units",
+     "topic": "subgoal:derivative-units",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:sign-of-derivative",
+     "topic": "subgoal:sign-of-derivative",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Identify input and output quantities in a contextual function",
+     "topic": "secondary-t5-11-dependent-and-independent-variables",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.magnitude-can-be-negative",
+    "mc.linear-functions.slope-as-height"
+   ],
+   "standards": [
+    "MA.912.C.2.2",
+    "MA.912.C.3.8",
+    "MA.912.C.3.9",
+    "MA.912.C.3.10"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "tangent-line-estimate",
+   "stage": 3,
+   "order": 18,
+   "title": "Optional extension: estimate a nearby value with the tangent line, f(a + Delta x) ~ f(a) + f'(a) Delta x, and explain why the estimate is not guaranteed",
+   "new_element": "Local linear (tangent-line) approximation and its local validity",
+   "cases": "Small Delta x (0.1, 0.5) before larger Delta x; concave-up and concave-down graphs showing over- and underestimates; context items where only f(a) and f'(a) are supplied, so the accuracy of the estimate cannot be guaranteed; aligned with AP Calculus Topic 4.6 (local linearity); the core tangent-line equation is owned by the derivative-applications topic. Calculator allowed.",
+   "prior": [
+    {
+     "skill": "subgoal:contextual-interpretation",
+     "topic": "subgoal:contextual-interpretation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:tangent-as-limit-of-secants",
+     "topic": "subgoal:tangent-as-limit-of-secants",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.tangent-estimate-good-at-any-distance",
+    "mc.quadratic-polynomial.approximation-as-exact"
+   ],
+   "standards": [
+    "MA.912.C.3.2"
+   ],
+   "scope": "extension"
+  }
+ ]
+}

@@ -1,0 +1,900 @@
+{
+ "id": "secondary-t8-09-matrices-operations-and-applications",
+ "title": "Matrices: representation, operations and properties",
+ "strand": "Algebra & Modeling",
+ "grade": "HS",
+ "grade_note": "High school, advanced (+) content (CCSSM N-VM.C.6-10); commonly Algebra II or Precalculus depending on pathway; B.E.S.T. MA.912.NSO.4 (grades 9-12). Integrated-pathway tag: Mathematics III/IV (course mapping parked, P31).",
+ "scope": "extension",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Given a matrix of up to 3 x 3, a labeled data table or a small network, state the dimensions as rows x columns, locate and interpret a specified entry a_ij, and decide whether two matrices are equal. Represent the table, or the network (using the stated adjacency convention), as a matrix with labeled rows and columns, and explain what a given entry means; at least 4 of 5 items correct, retained after one week."
+  },
+  {
+   "stage": 2,
+   "text": "Add, subtract, scalar-multiply and multiply matrices of compatible dimensions by hand (up to 3 x 3), predicting whether each sum or product is defined and its dimensions. Recognize the zero and identity matrices and state the results of A + O, AI and IA with their dimensions; at least 9 of 10 computations correct, retained after one week."
+  },
+  {
+   "stage": 3,
+   "text": "Show with a counterexample that AB is not equal to BA in general (but not never) and justify regrouping with associativity without reordering factors. In contexts, choose the operation (sum, difference, scalar multiple or product in the meaningful order) after checking labels and units, and interpret the result's entries (inventory, revenue in $, payoffs) and the entries of A^2 for a network as counts of two-step walks; at least 4 of 5 tasks correct with a written justification."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSN-VM.C.6",
+   "HSN-VM.C.7",
+   "HSN-VM.C.8",
+   "HSN-VM.C.9",
+   "HSN-VM.C.10",
+   "HSN-VM.C.11",
+   "HSN-VM.C.12"
+  ],
+  "teks": [],
+  "best": [
+   "MA.912.NSO.4.1",
+   "MA.912.NSO.4.3",
+   "MA.912.NSO.4.2",
+   "MA.912.NSO.4.4",
+   "MA.912.LT.2.1",
+   "MA.912.LT.2.2"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t5-17-operations-with-rational-numbers",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "add-matrices",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-01-real-number-properties-and-classification",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "associativity",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "v2.extension.logical-reasoning",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "counterexample-principle",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "dims",
+   "stage": 1,
+   "order": 1,
+   "title": "State matrix dimensions as rows x columns",
+   "new_element": "The m x n (rows by columns) dimension convention",
+   "cases": "Square (2x2, 3x3), non-square (2x3, 3x1, 1x4); single-row and single-column matrices; read aloud as 'm by n'. Items: no calculator.",
+   "prior": [
+    {
+     "skill": "Read rows and columns of a numerical table",
+     "topic": "primary.data.read-table-simple",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.only-square-arrays-are-matrices",
+    "mc.advanced-algebra.rows-and-columns-swapped"
+   ],
+   "standards": [
+    "HSN-VM.C.6",
+    "MA.912.NSO.4.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "entry-index",
+   "stage": 1,
+   "order": 2,
+   "title": "Locate and interpret the entry a_ij (row first, then column)",
+   "new_element": "Row-first index notation a_ij",
+   "cases": "Matrices up to 3x3; asymmetric examples with zero and negative entries; asking for both a_ij and a_ji. Items: no calculator.",
+   "prior": [
+    {
+     "skill": "State dimensions",
+     "topic": "subgoal:dims",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Order matters in an ordered pair (x, y)",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.rows-and-columns-swapped"
+   ],
+   "standards": [
+    "HSN-VM.C.6",
+    "MA.912.NSO.4.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "matrix-equality",
+   "stage": 1,
+   "order": 3,
+   "title": "Decide whether two matrices are equal",
+   "new_element": "Matrix equality: same dimensions and equal corresponding entries",
+   "cases": "Same dimensions with matching or permuted entries; different dimensions holding the same numbers. Items: no calculator.",
+   "prior": [
+    {
+     "skill": "Locate entries",
+     "topic": "subgoal:entry-index",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Equality as same value",
+     "topic": "secondary-t5-10-one-step-equations-and-inequalities",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.matrix-equality-ignores-position"
+   ],
+   "standards": [
+    "HSN-VM.C.6",
+    "MA.912.NSO.4.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "data-matrix",
+   "stage": 1,
+   "order": 4,
+   "title": "Represent a labeled numerical table as a matrix and interpret an entry",
+   "new_element": "A matrix as an ordered model of data in which the row and column labels carry meaning",
+   "cases": "First, labeled tables: stores x items (counts; prices in $ where money is involved), class x quiz scores. Then a game payoff table, after the row-player payoff convention has been stated explicitly. Items: no calculator.",
+   "prior": [
+    {
+     "skill": "Locate entries",
+     "topic": "subgoal:entry-index",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read a two-way table by row and column labels",
+     "topic": "primary.data.read-table-simple",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.data-matrix-labels-lost"
+   ],
+   "standards": [
+    "HSN-VM.C.6",
+    "MA.912.NSO.4.1",
+    "MA.912.NSO.4.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "network-matrix",
+   "stage": 1,
+   "order": 5,
+   "title": "Encode a small directed or undirected network as an adjacency matrix",
+   "new_element": "The adjacency-matrix convention (entry = number of direct links from row vertex to column vertex)",
+   "cases": "Undirected 3-4 node networks (symmetric matrix); directed networks with the convention row = from, column = to stated before encoding; no self-loops (zero diagonal); decoding a given matrix back to a diagram. Items: no calculator.",
+   "prior": [
+    {
+     "skill": "Labeled data matrix",
+     "topic": "subgoal:data-matrix",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Locate entries",
+     "topic": "subgoal:entry-index",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.undirected-matrix-asymmetric",
+    "mc.advanced-algebra.rows-and-columns-swapped"
+   ],
+   "standards": [
+    "HSN-VM.C.6",
+    "MA.912.NSO.4.1",
+    "MA.912.LT.2.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "add-matrices",
+   "stage": 2,
+   "order": 6,
+   "title": "Add matrices entry by entry when the dimensions match",
+   "new_element": "Entrywise addition with the same-dimension condition",
+   "cases": "1x2, 2x2, 2x3; signed integer entries from -9 to 9; undefined cases (2x2 + 2x3; 1x4 + 2x2). Items: no calculator.",
+   "prior": [
+    {
+     "skill": "Locate entries",
+     "topic": "subgoal:entry-index",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signed-number addition",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.matrix-add-mismatched-dimensions",
+    "mc.advanced-algebra.matrix-add-by-equal-entry-count"
+   ],
+   "standards": [
+    "HSN-VM.C.8",
+    "MA.912.NSO.4.1",
+    "MA.912.NSO.4.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "subtract-matrices",
+   "stage": 2,
+   "order": 7,
+   "title": "Subtract matrices entry by entry",
+   "new_element": "Entrywise subtraction",
+   "cases": "Same dimensions up to 2x3; negative subtrahends; zero entries; familiar fractions after integers. Items: no calculator.",
+   "prior": [
+    {
+     "skill": "Matrix addition",
+     "topic": "subgoal:add-matrices",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signed-number subtraction",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.operation-on-some-entries-only",
+    "mc.integers.subtract-negative-as-positive"
+   ],
+   "standards": [
+    "HSN-VM.C.8",
+    "MA.912.NSO.4.1",
+    "MA.912.NSO.4.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "scalar-multiply",
+   "stage": 2,
+   "order": 8,
+   "title": "Multiply a matrix by a scalar",
+   "new_element": "Scalar times matrix (every entry is scaled)",
+   "cases": "Scalars 0, -1, -3, 1/2 and 1.08 (an 8% sales-tax factor on a price matrix in $); matrices up to 2x3. Items: no calculator, except the 1.08 sales-tax item (calculator allowed).",
+   "prior": [
+    {
+     "skill": "Locate entries",
+     "topic": "subgoal:entry-index",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signed rational multiplication",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.adds-scalar-instead-of-multiplying",
+    "mc.advanced-algebra.operation-on-some-entries-only"
+   ],
+   "standards": [
+    "HSN-VM.C.7",
+    "MA.912.NSO.4.1",
+    "MA.912.NSO.4.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "product-compatibility",
+   "stage": 2,
+   "order": 9,
+   "title": "Decide whether AB is defined and predict its dimensions",
+   "new_element": "The inner-dimension compatibility rule and the resulting product shape",
+   "cases": "(m x n)(n x p) with m, n, p from 1 to 4; defined both ways, one way only, or neither; 2x3 times 3x2 gives 2x2, but 3x2 times 2x3 gives 3x3. Items: no calculator.",
+   "prior": [
+    {
+     "skill": "State dimensions",
+     "topic": "subgoal:dims",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.matrix-product-dimensions-wrong",
+    "mc.advanced-algebra.matrix-products-always-square"
+   ],
+   "standards": [
+    "HSN-VM.C.8",
+    "MA.912.NSO.4.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "row-column-entry",
+   "stage": 2,
+   "order": 10,
+   "title": "Compute one product entry as a row-column sum of products",
+   "new_element": "The row-column (dot product) rule for one product entry",
+   "cases": "Rows and columns of length 2, then 3; integer entries from -5 to 5; a context such as a quantities row times a price column in $ giving total cost. Items: no calculator.",
+   "prior": [
+    {
+     "skill": "Locate entries",
+     "topic": "subgoal:entry-index",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Product compatibility",
+     "topic": "subgoal:product-compatibility",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Short signed sums of products with correct precedence",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "One-digit multiplication facts (brief readiness check at entry; targeted review for students who are not automatic)",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.dot-product-as-vector",
+    "mc.advanced-algebra.row-times-row"
+   ],
+   "standards": [
+    "HSN-VM.C.8",
+    "MA.912.NSO.4.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "full-product",
+   "stage": 2,
+   "order": 11,
+   "title": "Compute a full matrix product, including matrix times column vector",
+   "new_element": "Iterating the row-column rule over every (i, j) position of the output",
+   "cases": "2x2 times 2x2; 2x3 times 3x2; matrix times column vector; positive entries, then negatives, then zero entries. Items: no calculator.",
+   "prior": [
+    {
+     "skill": "Row-column entry",
+     "topic": "subgoal:row-column-entry",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Product compatibility",
+     "topic": "subgoal:product-compatibility",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.matrix-multiplication-entrywise",
+    "mc.advanced-algebra.rows-and-columns-swapped"
+   ],
+   "standards": [
+    "HSN-VM.C.8",
+    "MA.912.NSO.4.3",
+    "MA.912.NSO.4.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "zero-matrix",
+   "stage": 2,
+   "order": 12,
+   "title": "Identify the zero matrix of a given shape as the additive identity",
+   "new_element": "The shape-dependent additive zero matrix",
+   "cases": "Square and rectangular up to 2x3; A + O = A and A - A = O. Items: no calculator.",
+   "prior": [
+    {
+     "skill": "Matrix addition",
+     "topic": "subgoal:add-matrices",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "0 as additive identity; additive inverse",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.zero-matrix-dimensions-irrelevant",
+    "mc.advanced-algebra.zero-matrix-shape"
+   ],
+   "standards": [
+    "HSN-VM.C.10",
+    "MA.912.NSO.4.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "identity-matrix",
+   "stage": 2,
+   "order": 13,
+   "title": "Explain the identity matrix I and why AI = IA = A",
+   "new_element": "The diagonal multiplicative identity matrix",
+   "cases": "I_2 and I_3; for an m x n matrix A, A I_n = A and I_m A = A; why I must match the dimensions. Items: no calculator.",
+   "prior": [
+    {
+     "skill": "Full product",
+     "topic": "subgoal:full-product",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Matrix equality",
+     "topic": "subgoal:matrix-equality",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "1 as multiplicative identity",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.identity-as-all-ones"
+   ],
+   "standards": [
+    "HSN-VM.C.10",
+    "MA.912.NSO.4.3",
+    "MA.912.NSO.4.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "zero-product",
+   "stage": 2,
+   "order": 14,
+   "title": "Multiply by a zero matrix (AO = O, OA = O) and state the dimensions of the result",
+   "new_element": "The multiplicative behavior of the zero matrix, with its shape set by product compatibility",
+   "cases": "Square cases; rectangular cases where A is 2x3, so A O_(3x2) = O_(2x2) and O_(1x2) A = O_(1x3); undefined products with a wrongly shaped O; side-by-side comparison with the roles of 0 and 1 for numbers. Items: no calculator.",
+   "prior": [
+    {
+     "skill": "Zero matrix",
+     "topic": "subgoal:zero-matrix",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Identity matrix",
+     "topic": "subgoal:identity-matrix",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Full product",
+     "topic": "subgoal:full-product",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Product compatibility",
+     "topic": "subgoal:product-compatibility",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.matrix-product-copies-first-factor-shape",
+    "mc.advanced-algebra.zero-matrix-shape"
+   ],
+   "standards": [
+    "HSN-VM.C.10"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "counterexample-principle",
+   "stage": 3,
+   "order": 15,
+   "title": "Use one counterexample to refute a universal claim, without over-concluding",
+   "new_element": "The logic of counterexamples: one failure refutes 'always', but does not establish 'never'",
+   "cases": "Number claims first: a - b = b - a; (a + b)^2 = a^2 + b^2; claims that hold for some values but not all (a - b = b - a holds when a = b). Items: no calculator.",
+   "prior": [
+    {
+     "skill": "Test whether two expressions are equivalent by substituting values",
+     "topic": "secondary-t5-18-expressions-expand-and-factor",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Commutative property of number operations",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.examples-as-proof",
+    "mc.reasoning-language.not-always-means-never"
+   ],
+   "standards": [
+    "HSN-VM.C.9",
+    "MA.912.NSO.4.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "non-commutativity",
+   "stage": 3,
+   "order": 16,
+   "title": "Use a counterexample to show that matrix multiplication is not commutative in general",
+   "new_element": "Non-commutativity as a property of the operation (AB ≠ BA in general, but not never)",
+   "cases": "BA undefined; BA a different size; same size with different entries; commuting pairs (A with I, scalar multiples of I, A with A^2). Items: no calculator.",
+   "prior": [
+    {
+     "skill": "Full product",
+     "topic": "subgoal:full-product",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Matrix equality",
+     "topic": "subgoal:matrix-equality",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Counterexample logic",
+     "topic": "subgoal:counterexample-principle",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Commutative property of number multiplication",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.matrix-product-order-ignored",
+    "mc.advanced-algebra.ab-never-equals-ba"
+   ],
+   "standards": [
+    "HSN-VM.C.9",
+    "MA.912.NSO.4.3",
+    "MA.912.NSO.4.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "associativity",
+   "stage": 3,
+   "order": 17,
+   "title": "Justify regrouping with associativity without changing factor order",
+   "new_element": "Matrix associativity",
+   "cases": "(AB)C = A(BC) checked numerically with small 2x2 matrices; C a column vector; regroupings with I; contrast with an illegal reordering such as (AB)C = A(CB). Items: no calculator.",
+   "prior": [
+    {
+     "skill": "Full product",
+     "topic": "subgoal:full-product",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Non-commutativity",
+     "topic": "subgoal:non-commutativity",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Identity matrix",
+     "topic": "subgoal:identity-matrix",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Associative property of numbers",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.properties.associativity-allows-reordering"
+   ],
+   "standards": [
+    "HSN-VM.C.9",
+    "MA.912.NSO.4.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "distributivity",
+   "stage": 3,
+   "order": 18,
+   "title": "Apply distributivity while preserving the order of multiplication",
+   "new_element": "Order-preserving matrix distributivity",
+   "cases": "A(B + C) = AB + AC and (A + B)C = AC + BC with 2x2 examples; then, last, the binomial square (A + B)^2 = A^2 + AB + BA + B^2, which equals A^2 + 2AB + B^2 only when AB = BA. Items: no calculator.",
+   "prior": [
+    {
+     "skill": "Matrix addition",
+     "topic": "subgoal:add-matrices",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Full product",
+     "topic": "subgoal:full-product",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Non-commutativity",
+     "topic": "subgoal:non-commutativity",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Distributive property",
+     "topic": "secondary-t5-18-expressions-expand-and-factor",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.matrix-product-order-ignored"
+   ],
+   "standards": [
+    "HSN-VM.C.9"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "interpret-product-in-context",
+   "stage": 3,
+   "order": 19,
+   "title": "Choose and interpret matrix operations in context (sum, difference, scalar multiple, product) by checking row and column labels and units",
+   "new_element": "Choosing the matrix operation and product order from what the row and column labels and units mean, and interpreting the resulting entries",
+   "cases": "Combine two compatible inventory or sales matrices by addition (two months, two stores); find changes or remaining quantities by subtraction (stock minus sales, February minus January); scale prices in $ by a factor (sales tax 1.08); find totals by multiplication: a quantity matrix times a price matrix in $ (QP versus PQ, chosen by dimensions and labels); scaling a payoff matrix; a mismatch case (same dimensions but rows listed in a different store order, or different units) that must be aligned before adding or subtracting. Items: no calculator for whole-number contexts; calculator allowed for money items with tax.",
+   "prior": [
+    {
+     "skill": "Data as a labeled matrix",
+     "topic": "subgoal:data-matrix",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Matrix addition",
+     "topic": "subgoal:add-matrices",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Matrix subtraction",
+     "topic": "subgoal:subtract-matrices",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Scalar multiplication",
+     "topic": "subgoal:scalar-multiply",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Full product",
+     "topic": "subgoal:full-product",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Product compatibility",
+     "topic": "subgoal:product-compatibility",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.matrix-operation-by-dimensions-only",
+    "mc.reasoning-language.bare-number-without-meaning"
+   ],
+   "standards": [
+    "HSN-VM.C.6",
+    "HSN-VM.C.7",
+    "HSN-VM.C.8",
+    "MA.912.NSO.4.1",
+    "MA.912.NSO.4.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "adjacency-square",
+   "stage": 3,
+   "order": 20,
+   "title": "Interpret the entries of A^2 for an adjacency matrix as counts of two-step walks",
+   "new_element": "(A^2)_ij as the number of two-step walks from vertex i to vertex j",
+   "cases": "Define a two-step walk first: an ordered sequence of two links, each followed in an allowed direction, that may revisit a vertex or return to the start. Undirected, then directed networks; diagonal entries (returns to the start); justify why the row-column sum counts the intermediate vertices. Items: no calculator.",
+   "prior": [
+    {
+     "skill": "Adjacency-matrix convention",
+     "topic": "subgoal:network-matrix",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Full product",
+     "topic": "subgoal:full-product",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Interpreting product entries through labels",
+     "topic": "subgoal:interpret-product-in-context",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.adjacency-powers-exclude-closed-walks",
+    "mc.advanced-algebra.matrix-multiplication-entrywise"
+   ],
+   "standards": [
+    "HSN-VM.C.6",
+    "HSN-VM.C.8",
+    "MA.912.NSO.4.3",
+    "MA.912.LT.2.1",
+    "MA.912.LT.2.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "matrix-vector-image",
+   "stage": 3,
+   "order": 21,
+   "title": "Multiply a column vector by a matrix to get its image vector, and read the columns as images of the unit vectors",
+   "new_element": "A matrix as a function on vectors: Av is the image of the column vector v (an m-vector when A is m x n), Av is a combination of the columns of A weighted by the entries of v, and A times each unit vector returns a column of A",
+   "cases": "v regarded as an n x 1 matrix; 2x2 matrices on 2-vectors, 3x3 on 3-vectors, and non-square cases (2x3 on a 3-vector gives a 2-vector; 3x2 on a 2-vector gives a 3-vector); incompatible pairs rejected (a 2x2 matrix times a 3-vector). Av = x(column 1) + y(column 2) checked against the row-column rule; A[[1],[0]] and A[[0],[1]] read off as the columns. One numerical check each of A(v + w) = Av + Aw and A(cv) = c(Av). Column vectors connected to the component form <a, b> of 2D vectors. Integer and simple fraction entries. Items: no calculator.",
+   "prior": [
+    {
+     "skill": "Full product, including matrix times column vector",
+     "topic": "subgoal:full-product",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Product compatibility and dimensions of the result",
+     "topic": "subgoal:product-compatibility",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Component-wise vector addition and scalar multiples (sub-goals component-addition, scalar-multiple-components)",
+     "topic": "secondary-t8-08-vectors-2d",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.matrix-vector-output-keeps-input-length",
+    "mc.advanced-algebra.matrix-multiplication-entrywise",
+    "mc.advanced-algebra.column-vector-on-left",
+    "mc.advanced-algebra.unit-vector-images-from-rows"
+   ],
+   "standards": [
+    "HSN-VM.C.11"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "matrix-plane-transformation",
+   "stage": 3,
+   "order": 22,
+   "title": "Use a 2x2 matrix as a transformation of the plane: apply it to a figure, recognize it, and build it from the images of (1, 0) and (0, 1)",
+   "new_element": "The 2x2 matrix whose columns are the images of (1, 0) and (0, 1) is the transformation; multiplying every point (each vertex as a column vector) by it maps the whole figure",
+   "cases": "Apply a matrix to the vertices of the unit square and of a triangle, and plot preimage and image. Recognize and build the matrices for reflections in the x-axis, the y-axis and y = x; rotations of 90°, 180° and 270° about the origin; dilations kI (k = 2, 1/2); one-direction stretches [[k,0],[0,1]]; horizontal shears [[1,k],[0,1]]; and a projection onto an axis (the figure collapses). Connect each matrix to its Grade 8 coordinate rule ((x, y) -> (-y, x) for 90° counterclockwise). The origin is always fixed, so no 2x2 matrix represents a translation; lines map to lines. Tell rigid from non-rigid images by comparing side lengths. Integer entries. Items: no calculator.",
+   "prior": [
+    {
+     "skill": "Image of a column vector; columns as images of the unit vectors",
+     "topic": "subgoal:matrix-vector-image",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Coordinate rules for reflections in the axes and rotations about the origin (sub-goals coord-reflect-axes, coord-rotate-90)",
+     "topic": "secondary-t5-34-transformations-translations-reflections-rotations",
+     "level": "accurate",
+     "role": "transfer"
+    },
+    {
+     "skill": "Coordinate rules for reflections in other lines such as y = x (sub-goal line-reflection-rules)",
+     "topic": "secondary-t6-18-transformations-in-geometry",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.matrix-transformation-keeps-shape",
+    "mc.advanced-algebra.2x2-matrix-translates",
+    "mc.advanced-algebra.unit-vector-images-from-rows"
+   ],
+   "standards": [
+    "HSN-VM.C.12"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "product-as-composition",
+   "stage": 3,
+   "order": 23,
+   "title": "Interpret a matrix product as a composition of plane transformations, with the first transformation on the right",
+   "new_element": "Composing matrix transformations corresponds to the product: B(Av) = (BA)v, so BA means 'apply A first, then B'",
+   "cases": "Rotate then reflect versus reflect then rotate, giving different products (non-commutativity seen geometrically); two 90° rotations give the 180° matrix; a reflection applied twice gives I; a dilation kI commutes with every 2x2 matrix. Each product is checked by tracking one vertex through both steps. Uses associativity to justify B(Av) = (BA)v. Integer entries. Items: no calculator.",
+   "prior": [
+    {
+     "skill": "2x2 matrices as plane transformations",
+     "topic": "subgoal:matrix-plane-transformation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Matrix associativity",
+     "topic": "subgoal:associativity",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Matrix multiplication is not commutative in general",
+     "topic": "subgoal:non-commutativity",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Composition as image of the image, read in the right order (sub-goals compose-image-of-image, composition-notation)",
+     "topic": "secondary-t6-18-transformations-in-geometry",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.composition-order-as-named",
+    "mc.transformations.order-of-motions-never-matters"
+   ],
+   "standards": [
+    "HSN-VM.C.12"
+   ],
+   "scope": "extension"
+  }
+ ]
+}

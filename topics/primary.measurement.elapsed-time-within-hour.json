@@ -1,0 +1,655 @@
+{
+ "id": "primary.measurement.elapsed-time-within-hour",
+ "title": "Elapsed time within the same clock hour",
+ "strand": "Measurement",
+ "grade": "3",
+ "grade_note": "3",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Given two clock times in the same hour, tell which are moments (start, end) and which is an amount of time, and show the elapsed time in minutes in two ways: as the part of the clock the minute hand sweeps and as a jump on a timeline. Mastery: at least 9 of 10 moment/duration classifications and at least 5 of 6 timelines correct (cutoffs provisional, to calibrate in pilot)."
+  },
+  {
+   "stage": 2,
+   "text": "Find the number of minutes between two digital times on the same day with the same a.m./p.m. label. The times are either in the same clock hour or the interval ends exactly at the following o'clock (e.g. 10:40 to 11:00, never across noon or midnight), with minute values 00-59. Use an efficient strategy (subtract the minute fields, or count up in sensible jumps to a friendly number) rather than counting every minute. Mastery: at least 9 of 10 varied items correct, with a parallel set retained after 7-14 days (provisional cutoffs)."
+  },
+  {
+   "stage": 3,
+   "text": "Find elapsed minutes when the endpoints are shown on analog clocks read to the minute. Add and subtract the durations of separate events, renaming totals over 60 minutes as 1 hour and some minutes. Solve one-step word problems in the same clock hour (or ending exactly at the following o'clock) where the elapsed time, end time or start time is unknown: label each given quantity as a clock time or a duration, answer in the right form (h:mm or minutes), and justify with a labeled timeline or the check start + elapsed = end. Mastery: at least 4 of 5 justified problems per structure (provisional)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "3.MD.A.1"
+  ],
+  "teks": [
+   "3.7C"
+  ],
+  "best": [
+   "MA.3.M.2.2"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.measurement.telling-time-five-minute-steps",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "moment-vs-duration",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.subtraction-to-100",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "minute-difference-5s",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.measurement.telling-time-to-the-minute",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "analog-minute-endpoints",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.addition-to-100",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "find-end-time",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "moment-vs-duration",
+   "stage": 1,
+   "order": 1,
+   "title": "Tell a clock time (moment) apart from an amount of time (duration)",
+   "new_element": "Distinction between a time point and a duration",
+   "cases": "Paired statements ('Recess starts at 10:15' vs 'Recess lasts 20 minutes'); clock times shown on analog and digital displays on the 5-minute grid; card sort 'clock time' / 'how long'; introduce start and end as the two endpoint roles. This is the conceptual core of the original stage 3, moved forward.",
+   "prior": [
+    {
+     "skill": "Interpret supplied clock-time statements and 5-minute clock readings (reading only, not setting clocks)",
+     "topic": "primary.measurement.telling-time-five-minute-steps",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.time.clock-time-vs-duration"
+   ],
+   "standards": [
+    "3.MD.A.1",
+    "3.7C",
+    "MA.3.M.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "analog-sweep-5min",
+   "stage": 1,
+   "order": 2,
+   "title": "Show elapsed time as the minute hand's sweep and count it in 5-minute jumps",
+   "new_element": "Elapsed time as the part of the clock face the minute hand sweeps",
+   "cases": "Both endpoints on multiples of 5 in the same hour; durations 5-55 minutes; half past / quarter after / quarter to (till) as endpoints; shade the swept sector. Scaffold endpoint reading where needed, e.g. with a labeled minute ring.",
+   "prior": [
+    {
+     "skill": "Moment vs duration",
+     "topic": "subgoal:moment-vs-duration",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read analog endpoint times on the 5-minute grid (scaffolding allowed)",
+     "topic": "primary.measurement.telling-time-five-minute-steps",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Skip-count by 5s to 60",
+     "topic": "primary.numbers.multiplication-facts-2-5-10-introduction",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "One hour = 60 minutes; the minute hand makes one full turn per hour",
+     "topic": "primary.measurement.telling-time-five-minute-steps",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.count.counts-points-not-intervals",
+    "mc.measurement-units.end-reading-as-length"
+   ],
+   "standards": [
+    "3.MD.A.1",
+    "3.7C",
+    "MA.3.M.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "read-digital-any-minute",
+   "stage": 1,
+   "order": 3,
+   "title": "Read and write digital times with any minute field 00-59 as 'minutes after the hour'",
+   "new_element": "The digital minute field as any whole number of minutes 00-59 after the hour, including leading zeros",
+   "cases": "Short bridge (skippable on a passed pre-check). Extends the familiar 5-minute digital format (3:05, 3:40) to every minute field: 3:07, 10:12, 9:56, 6:00, 2:09 vs 2:19 vs 2:90 (not a time). Say a time in words and write it as h:mm with a two-digit minute field; order several same-hour digital times; place them on a 1-minute strip. Digital displays only; analog reading to the minute comes in stage 3 (analog-minute-endpoints).",
+   "prior": [
+    {
+     "skill": "Tell and write digital times on the 5-minute grid, including a leading-zero minute field (3:05)",
+     "topic": "primary.measurement.telling-time-five-minute-steps",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read, write and order two-digit numbers 00-59",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.time.compares-unpadded-minute-strings",
+    "mc.place-value.reads-digit-by-digit",
+    "mc.time.digital-minutes-field-leading-zero",
+    "mc.time.single-digit-minutes-left-aligned"
+   ],
+   "standards": [
+    "3.MD.A.1",
+    "MA.3.M.2.1",
+    "2.9G"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "timeline-interval",
+   "stage": 1,
+   "order": 4,
+   "title": "Represent the interval as a jump on a linear timeline",
+   "new_element": "Elapsed time as the length (spaces, not marks) between two points on a timeline",
+   "cases": "Timeline 2:00-3:00 marked in 5s with the same endpoints as the sweep; then short gaps on a 1-minute timeline (10:12 to 10:15); a nonzero starting minute; identical endpoints (zero minutes); one jump vs several 5- or 10-minute jumps.",
+   "prior": [
+    {
+     "skill": "Analog sweep model",
+     "topic": "subgoal:analog-sweep-5min",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Interpret digital labels with any minute field",
+     "topic": "subgoal:read-digital-any-minute",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Locate whole numbers on a number line and show differences as jumps",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.count.counts-points-not-intervals",
+    "mc.measurement-units.end-reading-as-length",
+    "mc.time.clock-time-vs-duration"
+   ],
+   "standards": [
+    "3.MD.A.1",
+    "3.7C",
+    "MA.3.M.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "minute-difference-5s",
+   "stage": 2,
+   "order": 5,
+   "title": "Compute minutes between same-hour digital times on the 5-minute grid",
+   "new_element": "Subtracting the minute fields (or counting up) as a shortcut for the sweep/jump",
+   "cases": "Digital h:mm, same hour and same a.m./p.m., minutes are multiples of 5; differences 5-55, including ones that are not multiples of 10 and ones that already cross a ten (7:15 to 7:50 gives 50 - 15: decompose a ten, or count up 5 to 7:20 and then 30); subtract end minutes minus start minutes, or count up in 5s/10s. No calculator.",
+   "prior": [
+    {
+     "skill": "Timeline interval model",
+     "topic": "subgoal:timeline-interval",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Subtract or count up within 60, including decomposing a ten (50 - 15)",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read digital endpoint times (5-minute times are a subset)",
+     "topic": "subgoal:read-digital-any-minute",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.properties.subtraction-division-commutative",
+    "mc.time.reads-digital-time-as-one-number"
+   ],
+   "standards": [
+    "3.MD.A.1",
+    "3.7C",
+    "MA.3.M.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "minute-difference-any-minute",
+   "stage": 2,
+   "order": 6,
+   "title": "Extend to endpoints at any minute where the end's ones digit is at least the start's",
+   "new_element": "Endpoints at any minute rather than on the 5-minute grid",
+   "cases": "Minute values 00-59 with leading zeros (3:05 to 3:09, 2:12 to 2:35, 9:56 to 9:59, 6:00 to 6:23, 3:01 to 3:59); end later than start; the ones digit of the end minute is at least the ones digit of the start minute, so the fields subtract place by place.",
+   "prior": [
+    {
+     "skill": "Minute-field difference method on the 5-minute grid",
+     "topic": "subgoal:minute-difference-5s",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read digital times to the minute, including :00-:09",
+     "topic": "subgoal:read-digital-any-minute",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.always-uses-lower-scale-label",
+    "mc.measurement-units.end-reading-as-length"
+   ],
+   "standards": [
+    "3.MD.A.1",
+    "3.7C",
+    "MA.3.M.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "minute-difference-regroup",
+   "stage": 2,
+   "order": 7,
+   "title": "Extend familiar subtraction strategies to arbitrary-minute endpoints where the end's ones digit is smaller",
+   "new_element": "Arbitrary-minute pairs whose ones digits force decomposing a ten or bridging through a decade",
+   "cases": "4:18 to 4:42, 4:07 to 4:52, 3:09 to 3:31, 3:08 to 3:30; contrast case 3:01 to 3:59 (no decomposition needed). Strategies: decompose a ten; count up to the next multiple of 10, then tens, then ones; or compensate. Whether a 'bridge' step appears depends on the strategy, so the case split is defined by the ones digits. The 5-grid version (50 - 15) was met at order 5; this generalizes it to any ones digits.",
+   "prior": [
+    {
+     "skill": "Any-minute differences where the ones digits subtract directly",
+     "topic": "subgoal:minute-difference-any-minute",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract within 60 with decomposition or an efficient missing-addend strategy",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.add-sub.smaller-from-larger",
+    "mc.count.single-unit-count-on-off-by-one"
+   ],
+   "standards": [
+    "3.MD.A.1",
+    "3.7C",
+    "MA.3.M.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "end-on-the-hour",
+   "stage": 2,
+   "order": 8,
+   "title": "Intervals that end exactly at the following o'clock",
+   "new_element": "An o'clock end time read as minute 60 of the start hour",
+   "cases": "6:35 to 7:00, 6:48 to 7:00, 10:40 to 11:00, 2:59 to 3:00; contrast with 6:00 to 6:35. The end :00 is read as minute 60 of the start hour; nothing goes past the o'clock. Never noon or midnight (no 11:xx to 12:00), so a.m./p.m. never changes.",
+   "prior": [
+    {
+     "skill": "Same-hour minute differences including decomposition cases",
+     "topic": "subgoal:minute-difference-regroup",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract from 60 or count up to 60 (60 - 35)",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "One hour = 60 minutes",
+     "topic": "primary.measurement.telling-time-five-minute-steps",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.time.hour-label-change-counted-as-hour",
+    "mc.time.subtracts-minute-fields-across-hour"
+   ],
+   "standards": [
+    "3.MD.A.1",
+    "3.7C",
+    "MA.3.M.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "analog-minute-endpoints",
+   "stage": 3,
+   "order": 9,
+   "title": "Find elapsed minutes when endpoints are shown on analog clocks to the minute",
+   "new_element": "Reading the endpoints from analog clocks to the minute inside the calculation",
+   "cases": "Analog/digital mixed pairs and analog/analog pairs in the same hour (and an analog end exactly at the following o'clock), arbitrary minutes, with the hour hand correctly between numerals; record the two readings separately so reading errors and interval errors are scored apart. Reading only: no clock setting. Placed at the start of stage 3 so the stage-2 digital core is not gated on analog minute reading.",
+   "prior": [
+    {
+     "skill": "Same-hour minute differences including decomposition cases",
+     "topic": "subgoal:minute-difference-regroup",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "O'clock end read as minute 60",
+     "topic": "subgoal:end-on-the-hour",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read (not set) analog clocks to the nearest minute",
+     "topic": "primary.measurement.telling-time-to-the-minute",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.time.names-the-coming-hour",
+    "mc.time.minute-numeral-read-as-minutes"
+   ],
+   "standards": [
+    "3.MD.A.1",
+    "MA.3.M.2.1",
+    "MA.3.M.2.2",
+    "3.7C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "story-unknown-position",
+   "stage": 3,
+   "order": 10,
+   "title": "Identify start, change and result, and which one is unknown, in one-step add/subtract stories",
+   "new_element": "Start/change/result structure with the unknown in any position (2.OA.A.1 situation types), reviewed as a readiness bridge",
+   "cases": "Review bridge for a skill owned by the addition/subtraction topics (P18). Opens with a 6-item pre-check; students who score at least 5 of 6 go straight to the next sub-goal. Non-time contexts (stickers, pages read) within 100: add-to and take-from stories with result-, change- and start-unknown, plus one compare story (how many more). Match each story to a tape diagram or an equation with a box for the unknown. No computation is assessed here.",
+   "prior": [
+    {
+     "skill": "Meaning of addition and subtraction equations for joining, separating and comparing stories (equation with a box; no computation assessed)",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Subtraction as taking from and as finding a difference",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.add-sub.every-subtraction-story-is-result-unknown",
+    "mc.reasoning-language.keyword-operation-choice"
+   ],
+   "standards": [
+    "2.OA.A.1",
+    "MA.2.AR.1.1",
+    "2.4C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "add-subtract-durations",
+   "stage": 3,
+   "order": 11,
+   "title": "Add and subtract time intervals in minutes (durations of separate events)",
+   "new_element": "Combining or comparing the durations of separate events without clock times, with totals over 60 minutes renamed as 1 hour and some minutes",
+   "cases": "Durations only, no clock times: 15 min + 30 min = 45 min; 20 min + 25 min + 10 min; compare 50 min and 35 min (15 min longer); a missing interval in a 60-minute practice (25 min warm-up + ? = 60 min); totals over 60 (45 min + 30 min = 75 min = 1 hour 15 minutes). Modeled as labeled segments on a number line or timeline, or as a bar model; the answer is stated as a duration. Both '75 minutes' and '1 hour 15 minutes' are accepted unless the item asks for a form. No calculator.",
+   "prior": [
+    {
+     "skill": "Moment vs duration",
+     "topic": "subgoal:moment-vs-duration",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Timeline interval model (labeled segments)",
+     "topic": "subgoal:timeline-interval",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Story structure with the unknown in any position, including compare",
+     "topic": "subgoal:story-unknown-position",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Add within 100 (sums of two or three durations)",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract within 100, including from 60",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "One hour = 60 minutes",
+     "topic": "primary.measurement.telling-time-five-minute-steps",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.add-sub.adds-in-compare-problems",
+    "mc.time.keeps-total-minutes-after-extracting-hours",
+    "mc.time.clock-time-vs-duration"
+   ],
+   "standards": [
+    "3.7C",
+    "3.MD.A.1",
+    "MA.3.M.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "label-roles",
+   "stage": 3,
+   "order": 12,
+   "title": "Label start time, end time and elapsed time in a story and mark the unknown",
+   "new_element": "Mapping the quantities in a time story onto the start/end/elapsed roles",
+   "cases": "All three structures (end unknown, elapsed unknown, start unknown) and stories with all three given; same clock hour or ending at the following o'clock; endpoints given as digital times or analog clock pictures. Start with wording in time order and no distractors. Add reordered wording and distractor numbers (number of children) only after the start/change/result pre-check or bridge has been passed.",
+   "prior": [
+    {
+     "skill": "Moment vs duration",
+     "topic": "subgoal:moment-vs-duration",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Start/change/result structure with the unknown in any position",
+     "topic": "subgoal:story-unknown-position",
+     "level": "accurate",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.calculation-without-quantity-roles",
+    "mc.time.story-times-by-surface-cues",
+    "mc.time.clock-time-vs-duration"
+   ],
+   "standards": [
+    "3.MD.A.1",
+    "3.7C",
+    "MA.3.M.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "solve-justify-elapsed",
+   "stage": 3,
+   "order": 13,
+   "title": "Solve an elapsed-unknown word problem and justify it",
+   "new_element": "Justifying an elapsed-time answer (inverse check and error explanation)",
+   "cases": "Start and end given, duration unknown, arbitrary minutes 00-59, including an end exactly at the following o'clock and some endpoints shown on analog clocks; justify with a labeled timeline or the check start + elapsed = end; critique a worked error ('Sam says 9:20 to 9:55 is 55 minutes').",
+   "prior": [
+    {
+     "skill": "Role labeling",
+     "topic": "subgoal:label-roles",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Same-hour minute differences",
+     "topic": "subgoal:minute-difference-regroup",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "O'clock end read as minute 60",
+     "topic": "subgoal:end-on-the-hour",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Elapsed minutes from analog endpoints",
+     "topic": "subgoal:analog-minute-endpoints",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Timeline interval model",
+     "topic": "subgoal:timeline-interval",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Add within 60 for the inverse check (start minutes + elapsed = end minutes)",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.bare-number-without-meaning",
+    "mc.time.clock-time-vs-duration"
+   ],
+   "standards": [
+    "3.MD.A.1",
+    "3.7C",
+    "MA.3.M.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "find-end-time",
+   "stage": 3,
+   "order": 14,
+   "title": "Find an unknown end time within the hour (count forward)",
+   "new_element": "Computing an unknown end time from a start time and a duration",
+   "cases": "First a start on a multiple of 5 with a multiple-of-5 duration, then any start minute with any positive whole-minute duration. Constraint: start minute + duration <= 59, so the answer stays in the hour, or = 60, so it lands exactly on the following o'clock and is written as the next hour with :00 (6:35 + 25 minutes = 7:00). Never noon or midnight.",
+   "prior": [
+    {
+     "skill": "Role labeling",
+     "topic": "subgoal:label-roles",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Add within 60 by adding on to a friendly number",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "O'clock boundary read as minute 60",
+     "topic": "subgoal:end-on-the-hour",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Timeline interval model",
+     "topic": "subgoal:timeline-interval",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.time.clock-time-vs-duration",
+    "mc.measurement-units.leftover-too-large",
+    "mc.time.omits-hour-from-clock-time"
+   ],
+   "standards": [
+    "3.MD.A.1",
+    "3.7C",
+    "MA.3.M.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "find-start-time",
+   "stage": 3,
+   "order": 15,
+   "title": "Find an unknown start time within the hour (count backward)",
+   "new_element": "Computing an unknown start time by counting backward",
+   "cases": "First an end on a multiple of 5, then any end minute; any positive whole-minute duration with duration <= end-minute value, where an o'clock end counts as minute 60 of the previous hour (ended 7:00 after 25 minutes gives 6:35), so the start never falls in an earlier hour; wording with 'later'/'after' that pulls students the wrong way.",
+   "prior": [
+    {
+     "skill": "Finding an unknown end time",
+     "topic": "subgoal:find-end-time",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Subtract within 60",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "O'clock end read as minute 60",
+     "topic": "subgoal:end-on-the-hour",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.keyword-operation-choice",
+    "mc.time.moves-forward-when-asked-earlier"
+   ],
+   "standards": [
+    "3.MD.A.1",
+    "3.7C",
+    "MA.3.M.2.2"
+   ],
+   "scope": "core"
+  }
+ ]
+}

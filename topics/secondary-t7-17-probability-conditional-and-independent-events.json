@@ -1,0 +1,1207 @@
+{
+ "id": "secondary-t7-17-probability-conditional-and-independent-events",
+ "title": "Probability: conditional and independent events",
+ "strand": "Statistics & Probability",
+ "grade": "HS",
+ "grade_note": "HS Geometry (grade 10; CCSSM Appendix A traditional pathway; integrated-pathway tag: Mathematics II; many districts teach it in Algebra 2)",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Describe events in a displayed compound sample space (list, dice grid, tree, Venn diagram or two-way table) as intersections ('and'), unions ('or') and complements ('not'); given a condition stated in words, identify the outcomes that remain (the reduced sample space) and explain why those outcomes, not the whole sample space, become the new whole (denominator) for P(A|B). Mastery: at least 9 of 10 identification items correct and a correct explanation on 4 of 5 reduced-space items."
+  },
+  {
+   "stage": 2,
+   "text": "Construct two-way frequency and relative-frequency tables from categorical data and calculate P(A|B) by counting, from two-way tables and from given probabilities using P(A and B)/P(B) with P(B) > 0, including draws without replacement; decide whether two events are independent by checking P(A|B) = P(A) (when P(B) > 0) or P(A and B) = P(A)·P(B), showing the comparison; in the Texas and Florida pathways, compute P(A and B) with the general multiplication rule. Mastery: at least 9 of 10 computation and classification items correct."
+  },
+  {
+   "stage": 3,
+   "text": "Classify pairs of events as independent or dependent and as mutually exclusive (disjoint) or overlapping, justifying each with probabilities (including why mutually exclusive events with nonzero probabilities are dependent); apply the addition rule P(A or B) = P(A) + P(B) - P(A and B); qualify independence conclusions drawn from sample data; and explain conditional probability and independence in everyday contexts, distinguishing P(A|B) from P(B|A). Mastery: at least 3 of 4 rubric points on each of two contexts and at least 4 of 5 classification items correct."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSS-CP.A.1",
+   "HSS-CP.A.2",
+   "HSS-CP.A.3",
+   "HSS-CP.A.4",
+   "HSS-CP.A.5",
+   "HSS-CP.B.6",
+   "HSS-CP.B.7",
+   "HSS-CP.B.8",
+   "HSS-ID.B.5",
+   "8.SP.A.4",
+   "7.SP.A.2",
+   "7.SP.C.8.b"
+  ],
+  "teks": [
+   "G.13C",
+   "G.13D",
+   "G.13E"
+  ],
+  "best": [
+   "MA.912.DP.4.1",
+   "MA.912.DP.4.2",
+   "MA.912.DP.4.3",
+   "MA.912.DP.4.4",
+   "MA.912.DP.4.5",
+   "MA.912.DP.4.6",
+   "MA.912.DP.4.7",
+   "MA.912.DP.4.8",
+   "MA.912.DP.3.1",
+   "MA.912.DP.3.2",
+   "MA.912.DP.3.3",
+   "MA.912.DP.3.5",
+   "MA.912.DP.1.1",
+   "MA.912.DP.1.2",
+   "MA.912.LT.4.4",
+   "MA.912.LT.5.3",
+   "MA.912.LT.5.4",
+   "MA.912.LT.5.5"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t5-24-probability-concepts",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "compound-sample-space",
+   "kind": "required",
+   "role": "foundation",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-24-probability-concepts",
+   "from_stage": 3,
+   "to_stage": 1,
+   "to_subgoal": "renormalize-new-whole",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t7-16-probability-counting-permutations-and-combinations",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "count-conditional",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.ratios.what-percentage-is-this",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "table-conditional",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-04-dividing-fractions-by-fractions",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "formula-conditional",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "formula-conditional",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-25-sampling-and-comparative-inferences",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "sample-proportion-variation",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "addition-rule",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "compound-sample-space",
+   "stage": 1,
+   "order": 1,
+   "title": "Read a displayed compound sample space",
+   "new_element": "A compound sample space: each grid cell or complete tree path is one ordered outcome of a two-stage experiment",
+   "cases": "Supplied 6x6 dice grids, organized lists (coin and spinner) and two-stage tree diagrams, with up to 36 outcomes. Students read each cell or complete path as one ordered outcome and count the outcomes. Construction from scratch is limited to two-stage experiments with at most 4 x 6 outcomes. Bridge sub-goal: the Probability concepts goals guarantee an explicit single-experiment sample space and simple probabilities, not compound representations (7.SP.C.8). No calculator.",
+   "prior": [
+    {
+     "skill": "Connect probability to an explicit sample space and calculate simple probabilities (Probability concepts, stages 1-2)",
+     "topic": "secondary-t5-24-probability-concepts",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.branch-labels-as-complete-outcomes",
+    "mc.probability.ordered-outcomes-merged"
+   ],
+   "standards": [
+    "HSS-CP.A.1",
+    "7.SP.C.8.b",
+    "MA.912.DP.4.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "event-intersection",
+   "stage": 1,
+   "order": 2,
+   "title": "Identify the outcomes in 'A and B'",
+   "new_element": "Intersection 'A and B' as the outcomes that belong to both events",
+   "cases": "Lists, 6x6 dice grids, labeled Venn diagrams and ordinary-language event descriptions, with spaces of up to 36 outcomes. Include an empty intersection. Connect 'A and B' to the symbol A ∩ B. Bridge sub-goal for S-CP.A.1 (resolution 290-Q3), because no catalog topic teaches event intersection. No calculator.",
+   "prior": [
+    {
+     "skill": "Read a displayed compound sample space",
+     "topic": "subgoal:compound-sample-space",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.intersection-count-as-sum",
+    "mc.probability.and-or-confusion"
+   ],
+   "standards": [
+    "HSS-CP.A.1",
+    "MA.912.DP.4.1",
+    "MA.912.LT.4.4",
+    "MA.912.LT.5.4",
+    "MA.912.LT.5.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "event-union",
+   "stage": 1,
+   "order": 3,
+   "title": "Identify the outcomes in 'A or B'",
+   "new_element": "Union 'A or B' (inclusive) as the outcomes in at least one of the events",
+   "cases": "The same representations as event-intersection, with union items mixed with intersection items. 'Or' is inclusive, and shared outcomes are listed once. Connect 'A or B' to the symbol A ∪ B. Outcome identification only; the probability rule for 'or' is taught later in addition-rule (stage 3). No calculator.",
+   "prior": [
+    {
+     "skill": "Identify the outcomes in 'A and B'",
+     "topic": "subgoal:event-intersection",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.double-counts-overlap",
+    "mc.probability.or-read-as-exclusive"
+   ],
+   "standards": [
+    "HSS-CP.A.1",
+    "MA.912.DP.4.1",
+    "MA.912.LT.4.4",
+    "MA.912.LT.5.4",
+    "MA.912.LT.5.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "event-complement",
+   "stage": 1,
+   "order": 4,
+   "title": "Identify the outcomes in 'not A'",
+   "new_element": "Complement 'not A' as the outcomes of the sample space that are outside A",
+   "cases": "Lists, 6x6 dice grids and Venn diagrams only (the two-way-table complement case is taught and assessed in two-way-table-structure, after table structure is introduced). The complement is always taken relative to the stated sample space; use 'not A' with the complement notation of the adopted textbook (A' or A^c). Counting only. No calculator.",
+   "prior": [
+    {
+     "skill": "Read a displayed compound sample space",
+     "topic": "subgoal:compound-sample-space",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.partial-complement"
+   ],
+   "standards": [
+    "HSS-CP.A.1",
+    "MA.912.DP.4.1",
+    "MA.912.LT.4.4",
+    "MA.912.LT.5.4",
+    "MA.912.LT.5.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "two-way-table-structure",
+   "stage": 1,
+   "order": 5,
+   "title": "Read joint cells and margins of a two-way frequency table",
+   "new_element": "Two-way table structure: joint cells are intersections, and the margins are single-category totals",
+   "cases": "Supplied 2x2 and 2x3 count tables (totals 20 to 200) about school-survey categories. Locate a joint cell as an intersection ('grade 10 and bus rider'), a row or column total as a single category, and the grand total; check that cells sum to margins; fill one missing cell or margin; read the complement of a category as the other row(s) or column(s), or as grand total minus that margin ('not grade 10'). Bridge sub-goal: no catalog topic's goals include two-way tables. No calculator.",
+   "prior": [
+    {
+     "skill": "Read a simple table",
+     "topic": "primary.data.read-table-simple",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Identify the outcomes in 'A and B'",
+     "topic": "subgoal:event-intersection",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Identify the outcomes in 'not A'",
+     "topic": "subgoal:event-complement",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.total-cell-as-joint-cell",
+    "mc.data-displays.total-for-one-category",
+    "mc.probability.partial-complement"
+   ],
+   "standards": [
+    "HSS-CP.A.4",
+    "HSS-ID.B.5",
+    "MA.912.DP.3.1",
+    "MA.912.DP.1.2",
+    "MA.912.DP.4.1",
+    "MA.912.DP.4.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "restrict-sample-space",
+   "stage": 1,
+   "order": 6,
+   "title": "Restrict the sample space to a condition",
+   "new_element": "Conditioning as restriction to a reference subset (the reduced sample space)",
+   "cases": "(a) a single die or spinner ('the roll is greater than 3'); (b) a displayed 6x6 grid ('the sum is 8'); (c) one row or column of a two-way count table; (d) one branch of a displayed tree. Conditions are worded as 'given', 'among', 'of those who' or 'known to be'. No calculation yet. No calculator.",
+   "prior": [
+    {
+     "skill": "Read a displayed compound sample space",
+     "topic": "subgoal:compound-sample-space",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read joint cells and margins of a two-way frequency table",
+     "topic": "subgoal:two-way-table-structure",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.condition-not-made-new-whole"
+   ],
+   "standards": [
+    "HSS-CP.A.3",
+    "HSS-CP.B.6",
+    "MA.912.DP.4.3",
+    "G.13D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "conditional-notation",
+   "stage": 1,
+   "order": 7,
+   "title": "Read and write P(A|B)",
+   "new_element": "Ordered conditional notation P(A|B), with the event after the bar as the condition",
+   "cases": "Two named events. Translate in both directions between P(A|B) and verbal statements ('the probability of A given B', 'of the B's, what fraction are A'). No calculation. No calculator.",
+   "prior": [
+    {
+     "skill": "Restrict the sample space to a condition",
+     "topic": "subgoal:restrict-sample-space",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.conditional-bar-read-as-division",
+    "mc.probability.confusion-of-the-inverse"
+   ],
+   "standards": [
+    "HSS-CP.A.3",
+    "MA.912.DP.4.3",
+    "G.13D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "renormalize-new-whole",
+   "stage": 1,
+   "order": 8,
+   "title": "Explain why the condition becomes the new whole",
+   "new_element": "Renormalization: the conditioning event's probability becomes the new whole",
+   "cases": "Count models and weighted diagrams with a positive-probability condition. Relative weights are kept, not equalized, and the retained probabilities rescale to sum to 1. No calculator.",
+   "prior": [
+    {
+     "skill": "Restrict the sample space to a condition",
+     "topic": "subgoal:restrict-sample-space",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize unequal likelihoods: uniform versus weighted probability models (Probability concepts, stage 3)",
+     "topic": "secondary-t5-24-probability-concepts",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.equiprobability-bias",
+    "mc.probability.condition-not-made-new-whole"
+   ],
+   "standards": [
+    "HSS-CP.A.3",
+    "HSS-CP.B.6",
+    "MA.912.DP.4.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "zero-probability-condition",
+   "stage": 1,
+   "order": 9,
+   "title": "Tell an impossible condition from a zero answer",
+   "new_element": "P(A|B) requires P(B) > 0",
+   "cases": "Finite models. Compare a condition with P(B) = 0 (the conditional probability is undefined) with a possible condition that contains no favorable outcomes (the answer is 0). No calculator.",
+   "prior": [
+    {
+     "skill": "Read and write P(A|B)",
+     "topic": "subgoal:conditional-notation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Identify the outcomes in 'A and B', including an empty intersection",
+     "topic": "subgoal:event-intersection",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.zero-denominator-conditional-is-zero"
+   ],
+   "standards": [
+    "HSS-CP.A.3",
+    "MA.912.DP.4.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "count-conditional",
+   "stage": 2,
+   "order": 10,
+   "title": "Compute P(A|B) by counting in the reduced space",
+   "new_element": "Conditional counting ratio n(A and B) / n(B)",
+   "cases": "Equally likely models (dice, spinners, labeled counters, cards with the deck facts stated or a non-gambling alternative) with 4 to 36 outcomes. Answers include 0, 1 and proper fractions, given as a fraction, decimal or percent; any equivalent form is accepted. Optional larger spaces can be counted with the counting principle. No calculator.",
+   "prior": [
+    {
+     "skill": "Restrict the sample space to a condition",
+     "topic": "subgoal:restrict-sample-space",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read and write P(A|B)",
+     "topic": "subgoal:conditional-notation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Identify the outcomes in 'A and B'",
+     "topic": "subgoal:event-intersection",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Probability as favorable/total in a uniform model (7.SP.C.7.a; Probability concepts, stage 2), verified at entry",
+     "topic": "secondary-t5-24-probability-concepts",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Write and simplify a fraction",
+     "topic": "primary.fractions.equivalent-fractions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.condition-not-made-new-whole"
+   ],
+   "standards": [
+    "HSS-CP.B.6",
+    "HSS-CP.A.3",
+    "MA.912.DP.4.3",
+    "G.13D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "table-conditional",
+   "stage": 2,
+   "order": 11,
+   "title": "Compute conditional probabilities from a two-way table",
+   "new_element": "Mapping the conditioning event to the matching table margin (row or column total)",
+   "cases": "Start with 2x2 tables, then 2x3. Count totals of 20 to 200. Alternate between row and column conditions. Report answers as fractions, decimals or row/column percents (equivalent forms accepted). Use US school-survey contexts. Calculator allowed only for percent conversion of totals above 100.",
+   "prior": [
+    {
+     "skill": "Compute P(A|B) by counting in the reduced space",
+     "topic": "subgoal:count-conditional",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read joint cells and margins of a two-way frequency table",
+     "topic": "subgoal:two-way-table-structure",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Express a part of a whole as a percent",
+     "topic": "primary.ratios.what-percentage-is-this",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.condition-not-made-new-whole",
+    "mc.probability.reuses-denominator-when-condition-changes"
+   ],
+   "standards": [
+    "HSS-CP.A.4",
+    "HSS-CP.B.6",
+    "HSS-ID.B.5",
+    "MA.912.DP.4.3",
+    "MA.912.DP.4.5",
+    "MA.912.DP.3.3",
+    "MA.912.DP.3.5",
+    "MA.912.DP.1.2",
+    "G.13D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "build-two-way-table",
+   "stage": 2,
+   "order": 12,
+   "title": "Construct a two-way frequency table from categorical data",
+   "new_element": "Cross-classifying paired categorical observations into joint cells (the construction part of S-CP.A.4)",
+   "cases": "Raw records of 10 to 60 individuals, each classified on two categorical variables (grade and transport, sport and season preference), given as a list or tally sheet. Build the 2x2 or 2x3 table with margins and grand total, then use it for one conditional probability. US school-survey data. No calculator.",
+   "prior": [
+    {
+     "skill": "Read joint cells and margins of a two-way frequency table",
+     "topic": "subgoal:two-way-table-structure",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Compute conditional probabilities from a two-way table",
+     "topic": "subgoal:table-conditional",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.one-item-two-cells",
+    "mc.data-displays.marginal-tallies-replace-joint-classification"
+   ],
+   "standards": [
+    "HSS-CP.A.4",
+    "8.SP.A.4",
+    "HSS-ID.B.5",
+    "MA.912.DP.3.1",
+    "MA.912.DP.1.1",
+    "G.13D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "relative-frequency-summaries",
+   "stage": 2,
+   "order": 13,
+   "title": "Build and interpret relative-frequency summaries of a two-way table",
+   "new_element": "Joint, marginal and conditional relative frequencies, distinguished by their reference whole (grand total versus row or column total)",
+   "cases": "(a) From a 2x2 or 2x3 count table, build the joint relative frequency table (each cell / grand total) and read the marginal relative frequencies (each margin / grand total). (b) Build row or column conditional relative frequencies and contrast them with joint and marginal ones; name the reference whole of each value, interpret each kind in context, and say which kind answers a given question. (c) Florida pathway case (MA.912.DP.3.2): complete a two-way relative frequency table from given marginal and conditional relative frequencies. (d) Compare conditional distributions across rows or columns, including in a supplied segmented bar graph, to recognize a possible association or trend, stated without claiming cause. Calculator allowed for the divisions.",
+   "prior": [
+    {
+     "skill": "Read joint cells and margins of a two-way frequency table",
+     "topic": "subgoal:two-way-table-structure",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Compute conditional probabilities from a two-way table",
+     "topic": "subgoal:table-conditional",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Express a part of a whole as a percent",
+     "topic": "primary.ratios.what-percentage-is-this",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Convert and compare fractions, decimals and percents",
+     "topic": "primary.ratios.convert-percentage-fraction-decimal",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.condition-not-made-new-whole",
+    "mc.statistics.correlation-implies-causation"
+   ],
+   "standards": [
+    "HSS-ID.B.5",
+    "8.SP.A.4",
+    "HSS-CP.A.4",
+    "MA.912.DP.3.2",
+    "MA.912.DP.3.3",
+    "MA.912.DP.4.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "reverse-conditional",
+   "stage": 2,
+   "order": 14,
+   "title": "Compare P(A|B) with P(B|A)",
+   "new_element": "Asymmetry of conditioning: P(A|B) and P(B|A) have different denominators",
+   "cases": "(a) both directions computed from the same table; (b) verbally reversed phrasings ('percent of smokers with lung cancer' versus 'percent of lung-cancer patients who smoke'); (c) conditioning groups of very different sizes; (d) an equal-size case where the two values happen to agree. No calculator.",
+   "prior": [
+    {
+     "skill": "Compute conditional probabilities from a two-way table",
+     "topic": "subgoal:table-conditional",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read and write P(A|B)",
+     "topic": "subgoal:conditional-notation",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.confusion-of-the-inverse"
+   ],
+   "standards": [
+    "HSS-CP.A.5",
+    "HSS-CP.A.3",
+    "MA.912.DP.4.6",
+    "MA.912.DP.3.3",
+    "G.13D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "formula-conditional",
+   "stage": 2,
+   "order": 15,
+   "title": "Compute P(A|B) = P(A and B) / P(B) from given probabilities",
+   "new_element": "Ratio-of-probabilities formula for conditional probability",
+   "cases": "(a) decimals; (b) fractions; (c) percents; (d) P(B) read from a Venn diagram labeled with probabilities; (e) a relative-frequency table; (f) a weighted model where P(A and B) is a sum of supplied weights. Include zero-denominator items that must be rejected. No calculator, except calculator allowed for multi-digit decimal division items (marked).",
+   "prior": [
+    {
+     "skill": "Compute P(A|B) by counting in the reduced space",
+     "topic": "subgoal:count-conditional",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Explain why the condition becomes the new whole",
+     "topic": "subgoal:renormalize-new-whole",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Tell an impossible condition from a zero answer",
+     "topic": "subgoal:zero-probability-condition",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Divide a fraction by a fraction (6.NS.A.1)",
+     "topic": "secondary-t5-04-dividing-fractions-by-fractions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Divide and multiply simple decimals (6.NS.B.3)",
+     "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.equiprobability-bias",
+    "mc.probability.assumes-independence-by-default",
+    "mc.probability.confusion-of-the-inverse"
+   ],
+   "standards": [
+    "HSS-CP.A.3",
+    "HSS-CP.B.6",
+    "MA.912.DP.4.3",
+    "MA.912.DP.3.3",
+    "G.13D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "independence-conditional-test",
+   "stage": 2,
+   "order": 16,
+   "title": "Decide independence by comparing a conditional probability with the unconditional one",
+   "new_element": "Independence as unchanged probability: P(A|B) = P(A) when P(B) > 0, equivalently P(B|A) = P(B) when P(A) > 0",
+   "cases": "(a) theoretical models (a heart and a face card are independent; a heart and a red card are not); (b) two-way tables with exactly equal conditional proportions; (c) supplied before-and-after probabilities; (d) the symmetric check P(B|A) = P(B). Every condition used has positive probability. Explain why one valid equality is enough: it forces P(A and B) = P(A)P(B), which forces the other equality whenever its condition has positive probability. Comparisons may need a conversion between forms (12/40 versus 0.3). No calculator.",
+   "prior": [
+    {
+     "skill": "Compute P(A|B) from given probabilities",
+     "topic": "subgoal:formula-conditional",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Compute conditional probabilities from a two-way table",
+     "topic": "subgoal:table-conditional",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Tell an impossible condition from a zero answer",
+     "topic": "subgoal:zero-probability-condition",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Convert and compare fractions, decimals and percents",
+     "topic": "primary.ratios.convert-percentage-fraction-decimal",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.independence-judged-without-proportions",
+    "mc.probability.independence-from-one-cell-count"
+   ],
+   "standards": [
+    "HSS-CP.A.3",
+    "HSS-CP.A.4",
+    "MA.912.DP.4.4",
+    "G.13C",
+    "G.13E"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "independence-product-test",
+   "stage": 2,
+   "order": 17,
+   "title": "Decide independence with the product test",
+   "new_element": "Product criterion P(A and B) = P(A) * P(B) as the general definition of independence, equivalent to the conditional criterion when P(B) > 0",
+   "cases": "(a) all three probabilities given; (b) one probability first found from a Venn diagram or table; (c) independent and dependent pairs with similar-looking numbers; (d) the product used forward to find P(A and B) only when independence is given. Prove that the product test is equivalent to the conditional test when P(B) > 0 (divide both sides by P(B)), and note that the product test, unlike the conditional test, still applies when an event has probability 0 (developed in zero-probability-exception). No calculator.",
+   "prior": [
+    {
+     "skill": "Decide independence by comparing a conditional probability with the unconditional one",
+     "topic": "subgoal:independence-conditional-test",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a fraction by a fraction (5.NF.B.4), already required before Dividing fractions by fractions",
+     "topic": "primary.fractions.multiply-fraction-by-fraction",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply simple decimals",
+     "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.assumes-independence-by-default",
+    "mc.probability.circular-independence-product-test"
+   ],
+   "standards": [
+    "HSS-CP.A.2",
+    "MA.912.DP.4.2",
+    "MA.912.DP.4.5",
+    "G.13C",
+    "G.13E"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "replacement-effect",
+   "stage": 2,
+   "order": 18,
+   "title": "Compare draws with and without replacement",
+   "new_element": "Sampling without replacement changes the remaining composition, and so can change the conditional probability of a later draw",
+   "cases": "Two random draws from 4 to 10 distinguishable objects, with the replacement procedure stated. For specified nontrivial same-category events (first red, second red), compare P(second | first) with P(second) under both procedures and decide dependence by that calculation, not from the procedure alone. Optional enrichment: a derived event pair that stays independent without replacement (first card a heart, second card an ace: 1/13 either way). No calculator.",
+   "prior": [
+    {
+     "skill": "Compute P(A|B) by counting in the reduced space",
+     "topic": "subgoal:count-conditional",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Decide independence by comparing a conditional probability with the unconditional one",
+     "topic": "subgoal:independence-conditional-test",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read a displayed compound sample space (two-stage tree)",
+     "topic": "subgoal:compound-sample-space",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.assumes-independence-by-default",
+    "mc.probability.without-replacement-always-dependent",
+    "mc.probability.different-draw-results-assumed-exclusive"
+   ],
+   "standards": [
+    "HSS-CP.A.2",
+    "HSS-CP.A.3",
+    "G.13C",
+    "MA.912.DP.4.8"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "general-multiplication-rule",
+   "stage": 2,
+   "order": 19,
+   "title": "Use the general multiplication rule on two-stage trees",
+   "new_element": "General multiplication rule P(A and B) = P(A) * P(B|A) with conditional branch probabilities",
+   "cases": "(a) two draws with replacement (branches unchanged); (b) two draws without replacement (second-stage branches updated), in uniform probability models. Required in the Texas (G.13C: probability of two events occurring together with or without replacement) and Florida (MA.912.DP.4.8) pathways; in the CCSSM pathway it is the optional (+) standard HSS-CP.B.8. It gates no core sub-goal. No calculator.",
+   "prior": [
+    {
+     "skill": "Compare draws with and without replacement",
+     "topic": "subgoal:replacement-effect",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Compute P(A|B) from given probabilities",
+     "topic": "subgoal:formula-conditional",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a fraction by a fraction",
+     "topic": "primary.fractions.multiply-fraction-by-fraction",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read a displayed compound sample space (two-stage tree)",
+     "topic": "subgoal:compound-sample-space",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.adds-stage-counts",
+    "mc.probability.assumes-independence-by-default"
+   ],
+   "standards": [
+    "HSS-CP.B.8",
+    "G.13C",
+    "MA.912.DP.4.8",
+    "MA.912.DP.3.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "multiplication-rule-given-probabilities",
+   "stage": 2,
+   "order": 20,
+   "title": "Apply the multiplication rule to events given as probabilities or percents",
+   "new_element": "Choosing P(A)P(B|A) or P(A)P(B) after first judging whether the events are independent, for non-uniform events given as probabilities or percents",
+   "cases": "(a) screening tests (P(condition) and P(positive | condition) given as percents); (b) multi-stage processes (a part passes two inspections; a bus is late given rain); (c) events stated or shown to be independent (two free throws by a 70% shooter when independence is given) so the product P(A)P(B) applies; (d) three-stage trees. Students first decide and state whether the events are independent, with a reason from the data or context, then choose the form, compute, and interpret the product in context (also as an expected count out of 1,000). Florida pathway requirement (MA.912.DP.4.8); in the CCSSM pathway these are optional (+) S-CP.B.8 extension cases. Calculator allowed.",
+   "prior": [
+    {
+     "skill": "Use the general multiplication rule on two-stage trees",
+     "topic": "subgoal:general-multiplication-rule",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Decide independence by comparing a conditional probability with the unconditional one",
+     "topic": "subgoal:independence-conditional-test",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Convert and compare fractions, decimals and percents",
+     "topic": "primary.ratios.convert-percentage-fraction-decimal",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply simple decimals",
+     "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.assumes-independence-by-default",
+    "mc.probability.confusion-of-the-inverse"
+   ],
+   "standards": [
+    "MA.912.DP.4.8",
+    "HSS-CP.B.8",
+    "G.13E",
+    "MA.912.DP.3.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "mutually-exclusive-definition",
+   "stage": 3,
+   "order": 21,
+   "title": "Recognize mutually exclusive (disjoint) events",
+   "new_element": "Mutually exclusive means an empty intersection, so P(A and B) = 0",
+   "cases": "Lists, Venn diagrams and ordinary-language events from the same experiment, with every outcome of positive probability at first. Include disjoint events that are not exhaustive. Teach 'mutually exclusive' and 'disjoint' as synonyms (stated once in the topic conventions). No calculator.",
+   "prior": [
+    {
+     "skill": "Identify the outcomes in 'A and B', including an empty intersection",
+     "topic": "subgoal:event-intersection",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.misreads-mutually-exclusive",
+    "mc.probability.mutual-exclusivity-as-unequal-probabilities"
+   ],
+   "standards": [
+    "HSS-CP.A.1",
+    "HSS-CP.B.7",
+    "MA.912.DP.4.7",
+    "MA.912.LT.5.3",
+    "MA.912.LT.5.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "addition-rule",
+   "stage": 3,
+   "order": 22,
+   "title": "Apply the addition rule P(A or B) = P(A) + P(B) - P(A and B)",
+   "new_element": "The general addition rule for probabilities",
+   "cases": "(a) a two-way table ('a randomly chosen student plays a sport or is in band'); (b) a Venn diagram labeled with counts or probabilities; (c) a compound sample space (two dice: 'sum is 8 or doubles'); (d) given probabilities. Explain that subtracting P(A and B) removes the double-counted overlap; use the special case P(A) + P(B) only when A and B are mutually exclusive; solve for a missing term (find P(A and B) from P(A), P(B) and P(A or B)); check that the result is at most 1; interpret the result in context as the probability that at least one of the events occurs. No calculator.",
+   "prior": [
+    {
+     "skill": "Identify the outcomes in 'A or B'",
+     "topic": "subgoal:event-union",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Identify the outcomes in 'A and B'",
+     "topic": "subgoal:event-intersection",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize mutually exclusive (disjoint) events",
+     "topic": "subgoal:mutually-exclusive-definition",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read joint cells and margins of a two-way frequency table",
+     "topic": "subgoal:two-way-table-structure",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Probability as favorable/total in a uniform model (Probability concepts, stage 2)",
+     "topic": "secondary-t5-24-probability-concepts",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Solve a one-step equation for an unknown (missing-term items only)",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.double-counts-overlap",
+    "mc.probability.multiplies-for-or",
+    "mc.probability.subtracts-overlap-for-disjoint-events"
+   ],
+   "standards": [
+    "HSS-CP.B.7",
+    "MA.912.DP.4.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "exclusive-implies-dependent",
+   "stage": 3,
+   "order": 23,
+   "title": "Justify why disjoint events with positive probabilities are dependent",
+   "new_element": "General argument that disjointness with positive probabilities forces dependence",
+   "cases": "Concrete numeric examples first, then a general argument under P(A) > 0 and P(B) > 0 using both tests (P(A and B) = 0 but P(A)P(B) > 0, and P(A|B) = 0 but P(A) > 0). The logic is taught in-topic. No calculator.",
+   "prior": [
+    {
+     "skill": "Recognize mutually exclusive events",
+     "topic": "subgoal:mutually-exclusive-definition",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Decide independence with the product test",
+     "topic": "subgoal:independence-product-test",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Decide independence by comparing a conditional probability with the unconditional one",
+     "topic": "subgoal:independence-conditional-test",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.disjointness-decides-independence"
+   ],
+   "standards": [
+    "HSS-CP.A.2",
+    "MA.912.DP.4.2",
+    "MA.912.DP.4.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "overlap-vs-independence",
+   "stage": 3,
+   "order": 24,
+   "title": "Classify event pairs: overlap does not decide independence",
+   "new_element": "Independence as proportional overlap, not the presence or absence of overlap",
+   "cases": "(a) disjoint circles; (b) overlapping and independent (P(A and B) = P(A)P(B)); (c) overlapping and dependent; (d) one event inside the other. Use Venn diagrams labeled with probabilities and uniform spaces of 6 to 12 outcomes. Classify each pair as independent or dependent and as mutually exclusive or overlapping, and use counterexamples (taught in-topic). No calculator.",
+   "prior": [
+    {
+     "skill": "Justify why disjoint events with positive probabilities are dependent",
+     "topic": "subgoal:exclusive-implies-dependent",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Decide independence with the product test",
+     "topic": "subgoal:independence-product-test",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Compute P(A|B) by counting in the reduced space",
+     "topic": "subgoal:count-conditional",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.disjointness-decides-independence",
+    "mc.probability.independent-or-exclusive-assumed-exhaustive"
+   ],
+   "standards": [
+    "HSS-CP.A.2",
+    "MA.912.DP.4.4",
+    "MA.912.LT.5.5",
+    "G.13E"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "zero-probability-exception",
+   "stage": 3,
+   "order": 25,
+   "title": "Qualify the distinction for the empty event",
+   "new_element": "Degenerate exception: the empty event is disjoint from and independent of every event",
+   "cases": "Finite models only, with the empty event (an impossible description such as 'roll 7' on a die) as the example. Every elementary outcome in the models used has positive probability, so an event has probability 0 only if it is empty. Do not generalize to 'any event of probability 0': in a model with nonempty zero-weight events, such an event is independent of every event but is not disjoint from itself, so P(A and B) = 0 must be kept apart from an empty intersection. No continuous probability. A brief qualification, not a main focus. No calculator.",
+   "prior": [
+    {
+     "skill": "Tell an impossible condition from a zero answer",
+     "topic": "subgoal:zero-probability-condition",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Justify why disjoint events with positive probabilities are dependent",
+     "topic": "subgoal:exclusive-implies-dependent",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Decide independence with the product test",
+     "topic": "subgoal:independence-product-test",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.exclusive-and-independent-always-incompatible"
+   ],
+   "standards": [
+    "HSS-CP.A.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sample-proportion-variation",
+   "stage": 3,
+   "order": 26,
+   "title": "Recognize that sample proportions vary from sample to sample",
+   "new_element": "Sampling variability of a proportion: repeated random samples from one population give different sample proportions that cluster around the population value",
+   "cases": "Supplied dot plots or tables of 10 to 30 simulated random samples of the same size (50 or 100) from a population with a known proportion. Read the typical spread; judge whether one observed sample proportion is unusual; see that two groups with the same population proportion can still show different sample proportions. Bridge sub-goal: the linked Sampling stage guarantees only the sample-versus-population distinction. No formal margin of error; running a simulation is optional. Calculator allowed.",
+   "prior": [
+    {
+     "skill": "Distinguish a sample from a population (Sampling and comparative inferences, stage 1)",
+     "topic": "secondary-t5-25-sampling-and-comparative-inferences",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Recognize chance variation (Probability concepts, stage 3)",
+     "topic": "secondary-t5-24-probability-concepts",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Build and interpret relative-frequency summaries of a two-way table",
+     "topic": "subgoal:relative-frequency-summaries",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.sample-should-mirror-population"
+   ],
+   "standards": [
+    "7.SP.A.2",
+    "HSS-CP.A.4",
+    "MA.912.DP.4.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "empirical-independence-limits",
+   "stage": 3,
+   "order": 27,
+   "title": "Qualify independence conclusions from sample data",
+   "new_element": "Limits of empirical independence conclusions: sample proportions only estimate population probabilities",
+   "cases": "Two-way tables of survey data (counts of 50 to 200) whose conditional proportions are close but not equal. Distinguish the displayed group from a larger population. Make a stated-tolerance judgment of 'approximately independent'. No formal hypothesis test. Calculator allowed.",
+   "prior": [
+    {
+     "skill": "Compute conditional probabilities from a two-way table",
+     "topic": "subgoal:table-conditional",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Decide independence by comparing a conditional probability with the unconditional one",
+     "topic": "subgoal:independence-conditional-test",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize that sample proportions vary from sample to sample",
+     "topic": "subgoal:sample-proportion-variation",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.any-sample-difference-is-real",
+    "mc.statistics.sample-statistic-as-exact-parameter"
+   ],
+   "standards": [
+    "HSS-CP.A.4",
+    "MA.912.DP.4.5",
+    "MA.912.DP.3.1",
+    "G.13E"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "conditional-in-context",
+   "stage": 3,
+   "order": 28,
+   "title": "Apply conditional probability and independence to everyday questions",
+   "new_element": "Selecting the conditional comparison that answers a contextual question and stating the result as a claim about the situation (S-CP.A.5)",
+   "cases": "An integration and application goal; every table is supplied complete. (a) medical screening with the expected-count table for 1,000 people given (sensitivity versus P(condition | positive)); (b) sports: is a free throw independent of the previous shot, from a supplied table; (c) a survey or news claim with its table; (d) optional enrichment: conditioning on a later event (P(first ball white | second ball white)). Building the expected-count table from percents is out of scope here (the Florida-pathway product from percents is in multiplication-rule-given-probabilities). Calculator allowed.",
+   "prior": [
+    {
+     "skill": "Compare P(A|B) with P(B|A)",
+     "topic": "subgoal:reverse-conditional",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Compute conditional probabilities from a two-way table",
+     "topic": "subgoal:table-conditional",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Decide independence by comparing a conditional probability with the unconditional one",
+     "topic": "subgoal:independence-conditional-test",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read and write P(A|B)",
+     "topic": "subgoal:conditional-notation",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.later-event-cannot-condition-earlier",
+    "mc.probability.confusion-of-the-inverse"
+   ],
+   "standards": [
+    "HSS-CP.A.5",
+    "MA.912.DP.4.6",
+    "MA.912.DP.4.3",
+    "MA.912.DP.3.5",
+    "MA.912.DP.3.1",
+    "G.13D",
+    "G.13E"
+   ],
+   "scope": "core"
+  }
+ ]
+}

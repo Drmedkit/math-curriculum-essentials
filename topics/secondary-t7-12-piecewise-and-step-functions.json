@@ -1,0 +1,1002 @@
+{
+ "id": "secondary-t7-12-piecewise-and-step-functions",
+ "title": "Piecewise and step functions",
+ "strand": "Functions & Trigonometry",
+ "grade": "HS",
+ "grade_note": "HS Algebra 1",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Read function notation: f names the function and f(a) is its output at input a; evaluate f(a) for a single-rule function. Given a piecewise rule in cases notation (2-3 pieces), identify which rule applies to a given input, including inputs exactly at a breakpoint, explain why the pieces together define one function (one output for each input), and recognize a step function as a piecewise function with constant pieces. Mastery: at least 4 of 5 explanations and at least 9 of 10 piece selections correct (provisional, to calibrate in pilot)."
+  },
+  {
+   "stage": 2,
+   "text": "For functions with 2-3 constant or linear pieces and for step functions: evaluate at any input, including breakpoints and inputs outside the domain; graph each piece only over its interval with correct open and closed endpoints; and write the rule in cases notation from a labeled graph or from a tiered context (parking, shipping, data plans, pay), choosing a continuous or whole-number domain. Evaluating, graphing, writing, per-started-unit vs per-completed-unit steps and domain choice are assessed separately, each at the accuracy stated in its sub-goal (provisional, to calibrate in pilot)."
+  },
+  {
+   "stage": 3,
+   "text": "Check that a piecewise definition covers its declared domain and gives one output per input; justify each endpoint marker from the condition and the computed value and repair errors; justify the choice of < or <= at a threshold from the wording of a real-world context and interpret the jump (size, direction and units). State-scope (Florida B.E.S.T. MA.912.AR.9.10): graph and solve piecewise models with quadratic, exponential or reciprocal pieces and state their domain, range, intercepts, asymptotes and end behavior with constraints in context. Mastery: at least 4 of 5 justified answers per item type (provisional, to calibrate in pilot)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSF-IF.C.7.b",
+   "HSF-IF.A.1",
+   "HSF-IF.A.2",
+   "HSF-IF.B.5",
+   "HSF-BF.A.1.a",
+   "HSF-IF.B.4"
+  ],
+  "teks": [
+   "P.2F",
+   "P.2I",
+   "P.2L",
+   "P.2M",
+   "A.12A",
+   "A.12B"
+  ],
+  "best": [
+   "MA.912.AR.9.10",
+   "MA.912.F.1.2"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t5-32-functions-concept-and-representations",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "one-function-many-rules",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t6-07-solving-linear-equations-and-inequalities-algebra-i",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "pick-piece",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-33-linear-functions-and-slope-intercept-form",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "restrict-branch-graph",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-33-linear-functions-and-slope-intercept-form",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "write-from-graph",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "nonlinear-piece-graphs",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-13-exponential-functions-and-growth-decay",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "nonlinear-piece-graphs",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "read-function-notation",
+   "stage": 1,
+   "order": 1,
+   "title": "Read and evaluate function notation for a single-rule function",
+   "new_element": "Function notation: f names the function; f(x) denotes its output at input x, and f(a) denotes its output at the specified input a (F-IF.A.1, F-IF.A.2)",
+   "cases": "Single-rule linear and constant functions (f(x) = 3x - 4, g(x) = 5); read f(a) as 'the output at input a'; evaluate at positive, negative and decimal inputs; read a statement f(5) = 11 as the point (5, 11); contrast f(x) with the product f·x. No calculator.",
+   "prior": [
+    {
+     "skill": "Function as exactly one output for each input (8.F.A.1)",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Evaluate an expression at a specific value of the variable (6.EE.A.2.c)",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signed rational arithmetic",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.f-of-x-as-multiplication",
+    "mc.functions-concept.function-distributes-over-sum"
+   ],
+   "standards": [
+    "HSF-IF.A.2",
+    "HSF-IF.A.1",
+    "A.12B",
+    "MA.912.F.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "pick-piece",
+   "stage": 1,
+   "order": 2,
+   "title": "Select the applicable piece for an interior input",
+   "new_element": "Cases notation: each rule is paired with an input condition, and the rule is chosen by testing the input against that condition",
+   "cases": "2 pieces, then 3; conditions written as x < a, a <= x < b, x >= b; integer inputs first, then negative and decimal inputs that lie strictly inside one interval. No calculator.",
+   "prior": [
+    {
+     "skill": "Test whether a number satisfies a simple or compound inequality (e.g. -2 <= x < 3), including negative and decimal numbers",
+     "topic": "secondary-t6-07-solving-linear-equations-and-inequalities-algebra-i",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Order and compare negative rationals and decimals (is -2.5 < -2?)",
+     "topic": "secondary-t5-07-negative-numbers-and-the-number-line",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read f(x) and f(a) notation",
+     "topic": "subgoal:read-function-notation",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.ignores-piece-conditions",
+    "mc.functions-concept.intervals-in-y-values",
+    "mc.functions-concept.uses-several-pieces-for-one-input"
+   ],
+   "standards": [
+    "HSF-IF.C.7.b",
+    "HSF-IF.A.2",
+    "MA.912.AR.9.10"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "boundary-ownership",
+   "stage": 1,
+   "order": 3,
+   "title": "Decide which piece owns an input exactly at a breakpoint",
+   "new_element": "Endpoint ownership at a breakpoint, decided by strict vs non-strict inequality",
+   "cases": "Breakpoint owned by the left piece (x <= a) or by the right piece (x >= a); one-sided and double inequalities; breakpoint items mixed with interior items and nearby decimals (1.9, 2, 2.1)",
+   "prior": [
+    {
+     "skill": "Select the applicable piece for an interior input",
+     "topic": "subgoal:pick-piece",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Meaning of < vs <= (and > vs >=) at the boundary value",
+     "topic": "secondary-t6-07-solving-linear-equations-and-inequalities-algebra-i",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.breakpoint-always-second-piece",
+    "mc.functions-concept.uses-several-pieces-for-one-input",
+    "mc.functions-concept.breakpoint-always-undefined"
+   ],
+   "standards": [
+    "HSF-IF.C.7.b",
+    "P.2M",
+    "MA.912.AR.9.10"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "one-function-many-rules",
+   "stage": 1,
+   "order": 4,
+   "title": "Explain why several restricted rules define one function",
+   "new_element": "One function represented by several rules, each restricted to its own part of the domain",
+   "cases": "Constant and linear pieces; boundary heights that match or differ; many inputs sharing one output; valid, non-overlapping conditions only",
+   "prior": [
+    {
+     "skill": "Function as exactly one output for each input in the domain, including constant and many-to-one functions",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Decide which piece owns a breakpoint",
+     "topic": "subgoal:boundary-ownership",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.function-prototype-too-narrow",
+    "mc.functions-concept.function-must-be-connected"
+   ],
+   "standards": [
+    "HSF-IF.A.1",
+    "A.12A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "step-as-constant-pieces",
+   "stage": 1,
+   "order": 5,
+   "title": "Recognize a step function as a piecewise function with constant pieces",
+   "new_element": "Step function as the piecewise-constant special case",
+   "cases": "2-4 constant pieces; unequal interval widths and step heights; increasing and decreasing steps; contrast with piecewise-linear functions that have sloped pieces",
+   "prior": [
+    {
+     "skill": "One function from several restricted rules",
+     "topic": "subgoal:one-function-many-rules",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Constant function y = c is a function",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.constant-rule-not-function",
+    "mc.functions-concept.step-function-prototype",
+    "mc.functions-concept.step-heights-must-rise-equally"
+   ],
+   "standards": [
+    "HSF-IF.C.7.b",
+    "P.2F"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "evaluate-interior",
+   "stage": 2,
+   "order": 6,
+   "title": "Evaluate a piecewise function at an interior input",
+   "new_element": "Evaluating the selected piece to produce f(a)",
+   "cases": "2-3 constant or linear pieces; inputs from -10 to 10; integer arithmetic first, then halves and terminating decimals. No calculator.",
+   "prior": [
+    {
+     "skill": "Select the applicable piece",
+     "topic": "subgoal:pick-piece",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read and evaluate f(a) for a single-rule function",
+     "topic": "subgoal:read-function-notation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Substitute a value into a linear expression and evaluate with order of operations (6.EE.A.2.c)",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signed rational arithmetic (negatives, halves, terminating decimals)",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.uses-several-pieces-for-one-input",
+    "mc.functions-concept.chooses-easiest-piece"
+   ],
+   "standards": [
+    "HSF-IF.A.2",
+    "HSF-IF.C.7.b",
+    "A.12B",
+    "MA.912.F.1.2",
+    "MA.912.AR.9.10"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "evaluate-boundary-domain",
+   "stage": 2,
+   "order": 7,
+   "title": "Evaluate at a breakpoint, or report that an input is outside the domain",
+   "new_element": "Reporting 'undefined' when no piece owns the input",
+   "cases": "Left-closed and right-closed joins; an isolated point defined on its own (x = a row); excluded breakpoints; three-piece rules with negative breakpoints. No calculator.",
+   "prior": [
+    {
+     "skill": "Evaluate at an interior input",
+     "topic": "subgoal:evaluate-interior",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Breakpoint ownership",
+     "topic": "subgoal:boundary-ownership",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.undefined-input-gives-zero",
+    "mc.functions-concept.averages-piece-values-at-a-breakpoint",
+    "mc.functions-concept.breakpoint-piece-chosen-by-appearance"
+   ],
+   "standards": [
+    "HSF-IF.A.2",
+    "HSF-IF.C.7.b",
+    "MA.912.AR.9.10"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "endpoint-dots",
+   "stage": 2,
+   "order": 8,
+   "title": "Read and mark open and closed endpoint dots on a graph",
+   "new_element": "The open/closed dot convention on a coordinate graph",
+   "cases": "Jump with one closed and one open dot at the same x; continuous corner; continuous join where one branch includes the point and the other approaches it with an excluded endpoint (the point stays filled); isolated point; a piece ending at an open dot with nothing else at that x; arrows for unbounded pieces",
+   "prior": [
+    {
+     "skill": "Evaluate at a breakpoint",
+     "topic": "subgoal:evaluate-boundary-domain",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Open vs closed circles for inequalities on a number line",
+     "topic": "secondary-t5-10-one-step-equations-and-inequalities",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Plot and read ordered pairs in all four quadrants",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.endpoint-dot-fill-rule",
+    "mc.functions-concept.shared-join-requires-both-pieces",
+    "mc.functions-concept.open-dot-counted-as-point"
+   ],
+   "standards": [
+    "HSF-IF.C.7.b",
+    "P.2F",
+    "MA.912.AR.9.10"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "restrict-branch-graph",
+   "stage": 2,
+   "order": 9,
+   "title": "Graph one linear or constant piece only over its interval",
+   "new_element": "Restricting a line's graph to an input interval (segment or ray)",
+   "cases": "One piece at a time; bounded segments and rays; constant and sloped pieces; coordinates from -10 to 10. No calculator.",
+   "prior": [
+    {
+     "skill": "Graph y = mx + b and y = c in all four quadrants",
+     "topic": "secondary-t5-33-linear-functions-and-slope-intercept-form",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Select the applicable piece",
+     "topic": "subgoal:pick-piece",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.graphs-beyond-restricted-interval",
+    "mc.functions-concept.intervals-in-y-values"
+   ],
+   "standards": [
+    "HSF-IF.C.7.b",
+    "P.2F"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "assemble-piecewise-graph",
+   "stage": 2,
+   "order": 10,
+   "title": "Graph a complete piecewise-linear function from its rule",
+   "new_element": "Assembling restricted pieces into one graph, with no connecting segments at jumps",
+   "cases": "2 pieces, then 3; continuous joins and jumps; intentionally excluded inputs. No calculator.",
+   "prior": [
+    {
+     "skill": "Restrict a piece to its interval",
+     "topic": "subgoal:restrict-branch-graph",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Open/closed endpoint dots",
+     "topic": "subgoal:endpoint-dots",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "One function from several rules",
+     "topic": "subgoal:one-function-many-rules",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.connects-across-jump-or-asymptote",
+    "mc.functions-concept.endpoint-dot-fill-rule"
+   ],
+   "standards": [
+    "HSF-IF.C.7.b",
+    "P.2F",
+    "P.2I",
+    "MA.912.AR.9.10"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "threshold-language",
+   "stage": 2,
+   "order": 11,
+   "title": "Translate context threshold phrases into piece conditions",
+   "new_element": "Mapping threshold wording to strict or non-strict conditions",
+   "cases": "'less than', 'under', 'up to', 'up to and including', 'over', 'more than', 'at least', 'or more', 'not over', 'each hour or part of an hour'; one threshold, then two; an explicit zero-input policy",
+   "prior": [
+    {
+     "skill": "Write a one-variable inequality for a verbal constraint (6.EE.B.8)",
+     "topic": "secondary-t5-10-one-step-equations-and-inequalities",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Write an inequality for a verbal constraint in context (7.EE.B.4b)",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Breakpoint ownership",
+     "topic": "subgoal:boundary-ownership",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.piece-conditions-leave-gap",
+    "mc.linear-equations.bound-phrase-strictness-wrong"
+   ],
+   "standards": [
+    "HSF-BF.A.1.a",
+    "HSF-IF.C.7.b",
+    "MA.912.AR.9.10"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "step-graph-context",
+   "stage": 2,
+   "order": 12,
+   "title": "Evaluate and graph a step function from a uniform 'per unit or part of a unit' charge",
+   "new_element": "A staircase generated by a per-started-unit ('or part of') rule, with steps closed on the right: (n - 1) < t <= n",
+   "cases": "One uniform charge per started unit only (each hour or part of an hour, each ounce or part); bounded domain such as 0 < t <= 6; inputs just below, exactly at and just above whole units; 3-6 steps. No calculator.",
+   "prior": [
+    {
+     "skill": "Assemble a piecewise graph",
+     "topic": "subgoal:assemble-piecewise-graph",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Step function as constant pieces",
+     "topic": "subgoal:step-as-constant-pieces",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Threshold phrases (including 'or part of') into conditions",
+     "topic": "subgoal:threshold-language",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Interpret a remainder in context by rounding the quotient up to the next whole unit (4.OA.A.3)",
+     "topic": "primary.numbers.partial-quotients-division",
+     "level": "accurate",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.rounds-nearest-when-context-needs-direction",
+    "mc.functions-concept.connects-across-jump-or-asymptote",
+    "mc.functions-concept.endpoint-dot-fill-rule"
+   ],
+   "standards": [
+    "HSF-IF.C.7.b",
+    "HSF-BF.A.1.a",
+    "P.2F",
+    "P.2I",
+    "MA.912.AR.9.10"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "completed-unit-steps",
+   "stage": 2,
+   "order": 13,
+   "title": "Contrast per-completed-unit charging with per-started-unit charging",
+   "new_element": "The per-completed-unit rule, with steps closed on the left: n <= t < n + 1",
+   "cases": "Pay or points per completed unit (partial units not counted); the same context written both ways; inputs exactly at whole units; bounded domains such as 0 <= t < 5",
+   "prior": [
+    {
+     "skill": "Per-started-unit step functions",
+     "topic": "subgoal:step-graph-context",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Threshold phrases into conditions",
+     "topic": "subgoal:threshold-language",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.floor-ceiling-step-confusion",
+    "mc.functions-concept.floor-steps-closed-on-right"
+   ],
+   "standards": [
+    "HSF-IF.C.7.b",
+    "HSF-BF.A.1.a",
+    "P.2F",
+    "MA.912.AR.9.10"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "greatest-integer-extension",
+   "stage": 2,
+   "order": 14,
+   "title": "Optional extension: greatest integer (floor) function",
+   "new_element": "Floor notation as a named step function",
+   "cases": "Positive non-integers, integers and negative non-integers; simple shifts such as floor(x) + 1; notations [[x]], floor(x), int(x)",
+   "prior": [
+    {
+     "skill": "Per-completed-unit (left-closed) step functions",
+     "topic": "subgoal:completed-unit-steps",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Order negative rationals",
+     "topic": "secondary-t5-07-negative-numbers-and-the-number-line",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.floor-as-truncation"
+   ],
+   "standards": [
+    "HSF-IF.C.7.b",
+    "P.2F"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "intervals-from-graph",
+   "stage": 2,
+   "order": 15,
+   "title": "Recover each piece's input condition from a graph",
+   "new_element": "Deriving a piece's inequality condition from its endpoint markers",
+   "cases": "Open and closed endpoints; bounded segments and rays; horizontal and sloped pieces; jumps (the filled dot fixes which piece owns the breakpoint) vs continuous joins (a single filled point, which either piece may own); inequality form required, interval notation accepted as a secondary form",
+   "prior": [
+    {
+     "skill": "Open/closed endpoint dots",
+     "topic": "subgoal:endpoint-dots",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read ordered pairs",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.intervals-in-y-values",
+    "mc.functions-concept.continuous-join-has-unique-piece-owner",
+    "mc.functions-concept.shared-join-requires-both-pieces",
+    "mc.linear-equations.ignores-boundary-inclusion"
+   ],
+   "standards": [
+    "HSF-IF.C.7.b",
+    "HSF-IF.B.5",
+    "P.2I"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "write-from-graph",
+   "stage": 2,
+   "order": 16,
+   "title": "Write a piecewise rule from a graph",
+   "new_element": "Encoding recovered piece formulas together with their conditions in cases notation",
+   "cases": "2-3 constant or linear pieces; labeled points that determine each line; slopes with denominator 1, 2 or 3; continuous and jump cases. No calculator.",
+   "prior": [
+    {
+     "skill": "Recover input conditions from a graph",
+     "topic": "subgoal:intervals-from-graph",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Write a linear function from a graph or two points (8.F.B.4)",
+     "topic": "secondary-t5-33-linear-functions-and-slope-intercept-form",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.piece-conditions-leave-gap",
+    "mc.linear-equations.endpoint-style-convention",
+    "mc.linear-functions.slope-across-pieces"
+   ],
+   "standards": [
+    "HSF-IF.C.7.b",
+    "HSF-BF.A.1.a",
+    "MA.912.AR.9.10"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "context-model",
+   "stage": 2,
+   "order": 17,
+   "title": "Write a piecewise or step function from a verbal context",
+   "new_element": "Modeling a later tier with the amount above the threshold, e.g. 30 + 8(g - 5)",
+   "cases": "Flat tier charges first; then a flat fee up to a threshold plus a per-unit charge above it; 2-3 tiers; pure step tables (postage by the ounce); later, a first unit priced differently from each additional unit or part (e.g. $1.00 for the first ounce, $0.25 for each additional ounce or part). No calculator.",
+   "prior": [
+    {
+     "skill": "Threshold phrases into conditions",
+     "topic": "subgoal:threshold-language",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Per-started-unit step functions",
+     "topic": "subgoal:step-graph-context",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Write a piecewise rule from a graph",
+     "topic": "subgoal:write-from-graph",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Write a linear function from a rate and an initial value (8.F.B.4)",
+     "topic": "secondary-t5-33-linear-functions-and-slope-intercept-form",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.tier-rate-on-whole-amount",
+    "mc.functions-concept.initial-units-counted-again-at-additional-rate",
+    "mc.linear-equations.bound-phrase-direction-reversed"
+   ],
+   "standards": [
+    "HSF-BF.A.1.a",
+    "HSF-IF.C.7.b",
+    "MA.912.AR.9.10"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "count-domain",
+   "stage": 2,
+   "order": 18,
+   "title": "Choose a continuous or whole-number domain from context and graph count domains as isolated points",
+   "new_element": "A whole-number (count) domain, shown on the graph as isolated points instead of segments (HSF-IF.B.5)",
+   "cases": "Continuous quantities first, using time and weight; counts (tickets, people, items); the same tiered price used with each domain type; bounded count domains such as {1, 2, ..., 8}; money amounts as inputs only with a stated convention: whole cents (nonnegative multiples of $0.01) or an explicitly stated continuous approximation, with the graph drawn consistently with that choice",
+   "prior": [
+    {
+     "skill": "Write a piecewise model from context",
+     "topic": "subgoal:context-model",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Assemble a piecewise graph",
+     "topic": "subgoal:assemble-piecewise-graph",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Plot ordered pairs",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.continuous-quantity-as-whole-only",
+    "mc.functions-concept.discrete-quantity-allows-fractions",
+    "mc.functions-concept.cent-amount-domain-as-continuous"
+   ],
+   "standards": [
+    "HSF-IF.B.5",
+    "MA.912.AR.9.10"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "coverage-audit",
+   "stage": 3,
+   "order": 19,
+   "title": "Check that the pieces cover the whole declared domain",
+   "new_element": "Coverage test: every input in the declared domain belongs to some piece",
+   "cases": "Missing breakpoint (x < 2 and x > 2); missing interval; intentional domain exclusion; the same rule under different declared domains",
+   "prior": [
+    {
+     "skill": "Report undefined when no piece owns an input",
+     "topic": "subgoal:evaluate-boundary-domain",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Recover input conditions",
+     "topic": "subgoal:intervals-from-graph",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.piece-conditions-leave-gap",
+    "mc.functions-concept.function-must-be-connected"
+   ],
+   "standards": [
+    "HSF-IF.A.1",
+    "HSF-IF.B.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "overlap-audit",
+   "stage": 3,
+   "order": 20,
+   "title": "Check that overlapping conditions do not give conflicting outputs",
+   "new_element": "Overlap test: overlapping pieces must agree on the shared inputs",
+   "cases": "Overlap at a single breakpoint with equal vs unequal outputs; then short overlapping intervals",
+   "prior": [
+    {
+     "skill": "Evaluate at a breakpoint",
+     "topic": "subgoal:evaluate-boundary-domain",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Function definition (one output per input)",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.repeated-identical-pair-not-function"
+   ],
+   "standards": [
+    "HSF-IF.A.1",
+    "A.12A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "repair-endpoint-errors",
+   "stage": 3,
+   "order": 21,
+   "title": "Justify and repair endpoint errors between a rule and its graph",
+   "new_element": "Justifying each endpoint marker from the condition and the computed value",
+   "cases": "One error at a time: wrong marker, wrong piece value, missing endpoint, invented connecting segment; constant and linear pieces",
+   "prior": [
+    {
+     "skill": "Open/closed endpoint dots",
+     "topic": "subgoal:endpoint-dots",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Coverage check",
+     "topic": "subgoal:coverage-audit",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Overlap check",
+     "topic": "subgoal:overlap-audit",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.breakpoint-piece-chosen-by-appearance"
+   ],
+   "standards": [
+    "HSF-IF.C.7.b",
+    "P.2F",
+    "P.2M"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "threshold-decision-context",
+   "stage": 3,
+   "order": 22,
+   "title": "Justify endpoint choices from context wording and interpret the jump",
+   "new_element": "Context-based justification of endpoint inclusion and of what the jump means (its size, direction and units)",
+   "cases": "'Orders over $50' vs '$50 or more'; postage 'not over 1 oz'; just below, exactly at and just above a threshold; describe the change across the threshold with units and name it a jump (jump discontinuity), contrasted with a single excluded input; continuous vs whole-number domain (number of tickets); money inputs follow the stated whole-cent or continuous-approximation convention",
+   "prior": [
+    {
+     "skill": "Write a piecewise model from context",
+     "topic": "subgoal:context-model",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Threshold phrases into conditions",
+     "topic": "subgoal:threshold-language",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Choose continuous vs whole-number domain and graph form",
+     "topic": "subgoal:count-domain",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Repair endpoint errors",
+     "topic": "subgoal:repair-endpoint-errors",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.breakpoint-wrong-piece",
+    "mc.functions-concept.jump-described-without-size",
+    "mc.functions-concept.rounds-input-before-piece",
+    "mc.functions-concept.discrete-quantity-allows-fractions"
+   ],
+   "standards": [
+    "HSF-IF.B.4",
+    "HSF-IF.B.5",
+    "HSF-BF.A.1.a",
+    "P.2L",
+    "P.2M",
+    "MA.912.AR.9.10"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "nonlinear-piece-graphs",
+   "stage": 3,
+   "order": 23,
+   "title": "Graph and solve piecewise models with quadratic, exponential or reciprocal pieces",
+   "new_element": "Restricting a nonlinear graph (parabola, exponential curve, reciprocal branch) to an input interval and solving f(x) = c piece by piece, keeping only solutions inside each piece's interval",
+   "cases": "2 pieces with one nonlinear piece first, then two nonlinear pieces; quadratic pieces in vertex or factored form; exponential pieces a·b^x; reciprocal pieces k/x on an interval that excludes 0, plotted from a table of values; endpoint ownership at each breakpoint; contextual input/output questions (find f(a); find every x with f(x) = c). Calculator and graphing technology allowed; endpoints checked by hand.",
+   "prior": [
+    {
+     "skill": "Assemble a piecewise graph with correct endpoint markers",
+     "topic": "subgoal:assemble-piecewise-graph",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate at breakpoints and report inputs outside the domain",
+     "topic": "subgoal:evaluate-boundary-domain",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Graph a quadratic function from vertex or factored form",
+     "topic": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Graph an exponential function y = a·b^x",
+     "topic": "secondary-t6-13-exponential-functions-and-growth-decay",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Signed rational arithmetic for tables of k/x",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.graphs-beyond-restricted-interval",
+    "mc.functions-concept.context-domain-all-reals"
+   ],
+   "standards": [
+    "MA.912.AR.9.10",
+    "P.2F"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "nonlinear-piecewise-key-features",
+   "stage": 3,
+   "order": 24,
+   "title": "State and interpret key features of piecewise functions with nonlinear pieces",
+   "new_element": "Key-feature analysis of piecewise functions with nonlinear pieces: domain, range, intercepts, asymptotes and end behavior assembled piece by piece, with constraints in context",
+   "cases": "Domain and range as unions of what each restricted piece contributes (open endpoints excluded); x- and y-intercepts that count only if they lie in the piece's interval; horizontal asymptote of an exponential piece on an unbounded ray; vertical and horizontal asymptotes of a reciprocal piece; end behavior on each unbounded ray; inequality notation required, interval or set-builder notation accepted; contextual constraints (time >= 0, capacity limits) and what the features mean in context. Calculator and graphing technology allowed for checking.",
+   "prior": [
+    {
+     "skill": "Graph and solve piecewise models with nonlinear pieces",
+     "topic": "subgoal:nonlinear-piece-graphs",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Recover input conditions from a graph",
+     "topic": "subgoal:intervals-from-graph",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Domain and range of a quadratic from its vertex",
+     "topic": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Exponential decay toward a constant value (long-run behavior)",
+     "topic": "secondary-t6-13-exponential-functions-and-growth-decay",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.range-copied-from-parent",
+    "mc.functions-concept.open-dot-counted-as-point",
+    "mc.functions-concept.context-domain-all-reals"
+   ],
+   "standards": [
+    "MA.912.AR.9.10",
+    "P.2I"
+   ],
+   "scope": "state"
+  }
+ ]
+}

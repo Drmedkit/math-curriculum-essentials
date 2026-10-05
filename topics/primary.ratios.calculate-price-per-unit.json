@@ -1,0 +1,1075 @@
+{
+ "id": "primary.ratios.calculate-price-per-unit",
+ "title": "Calculate and use unit price ($/lb, $/oz, $/fl oz, $/gal, $/item)",
+ "strand": "Ratios & Percentages",
+ "grade": "6",
+ "grade_note": "6",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Explain a unit-price label ($/lb, $/oz, $/fl oz, $/item), including tags shown to a tenth of a cent ($0.137/oz = 13.7 cents per oz), as the cost of exactly one named unit and, without calculating, predict whether a decimal measured quantity below or above 1 (e.g., 0.6 lb or 2.5 lb) costs less or more than the unit price and which operation finds that cost; at least 4 of 5 labels and 9 of 10 operation choices correct (provisional, to calibrate in pilot)."
+  },
+  {
+   "stage": 2,
+   "text": "Without a calculator, calculate a unit price as total cost / quantity (whole counts and decimal measured quantities to hundredths, including quantities below 1) and a total cost as unit price x quantity, first with results exact to the cent, then rounding a computed amount to the nearest cent or tenth of a cent; chain the two steps to find the price of another quantity, with at least 9 of 10 items correct and units labeled (provisional, to calibrate in pilot)."
+  },
+  {
+   "stage": 3,
+   "text": "Decide which of two or three offers (packages, or US promotions such as '2 for $5', 'buy two, get one free' and '$1 off') is the better buy by converting to a common unit (oz/lb, qt/gal, fl oz with a given equivalence, per item), keeping enough precision that rounding does not hide a difference (round only the payable amount; multiply before dividing when the rate does not terminate), and justify the choice in writing with each unit price and a bounds estimate, meeting the rubric on at least 3 of 4 integrated tasks (provisional, to calibrate in pilot)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "6.RP.A.2",
+   "6.RP.A.3.b",
+   "6.RP.A.3.d",
+   "6.NS.B.3",
+   "5.NBT.A.3.a",
+   "5.NBT.A.3.b",
+   "5.NBT.A.4",
+   "5.NF.B.5.b",
+   "5.MD.A.1"
+  ],
+  "teks": [
+   "6.3B",
+   "6.3E",
+   "6.4B",
+   "6.4D",
+   "6.4H",
+   "6.5A",
+   "7.4B",
+   "7.4D",
+   "7.13F",
+   "5.2A",
+   "5.2B",
+   "5.2C",
+   "5.3A",
+   "5.7A"
+  ],
+  "best": [
+   "MA.6.AR.3.2",
+   "MA.6.AR.3.5",
+   "MA.6.NSO.2.1",
+   "MA.6.NSO.2.3",
+   "MA.5.NSO.1.2",
+   "MA.5.NSO.1.4",
+   "MA.5.NSO.1.5",
+   "MA.5.FR.2.3",
+   "MA.5.M.1.1",
+   "MA.5.M.2.1"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.ratios.unit-price-amount-per-dollar",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "read-unit-price-label",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.ratios.unit-price-amount-per-dollar",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "unit-price-whole-count",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.decimal-division-simple",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "unit-price-whole-count",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.decimal-multiplication-simple",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "total-cost-from-unit-price",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "unit-price-decimal-above-1",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.decimal-multiplication-advanced",
+   "from_stage": 3,
+   "to_stage": 1,
+   "to_subgoal": "predict-cost-direction",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.numbers.round-decimals",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "round-money-result",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.measurement.convert-weight-lb-oz-kg-g",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "convert-to-common-unit",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.measurement.convert-capacity-decimals",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "convert-to-common-unit",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.decimals-place-value",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "fractional-cent-unit-price",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.measurement.money-decimals-dollars-cents",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "read-unit-price-label",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.measurement.money-decimals-dollars-cents",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "coupon-promotion",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "read-unit-price-label",
+   "stage": 1,
+   "order": 1,
+   "title": "Read a unit-price label as the cost of exactly one named unit",
+   "new_element": "Unit price as the price of exactly one stated unit, distinct from the package price",
+   "cases": "Labels per lb, per oz, per fl oz (read only as a named volume unit, no conversions) and per item; unit prices in ordinary dollars and cents from $0.10 to $20.00 (no tenths of a cent yet); the label shown next to a separate package (register) price; whole-number package sizes first; pre-tax shelf prices. Calculator: none needed (no calculation).",
+   "prior": [
+    {
+     "skill": "Meaning of a per-unit amount vs the reverse direction (whole-number contexts)",
+     "topic": "primary.ratios.unit-price-amount-per-dollar",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read and write money in dollars-and-cents decimal notation (two cents digits)",
+     "topic": "primary.measurement.money-decimals-dollars-cents",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.compares-unlike-units-or-things",
+    "mc.linear-functions.rate-without-per-unit"
+   ],
+   "standards": [
+    "6.RP.A.2",
+    "6.RP.A.3.b",
+    "6.4D",
+    "MA.6.AR.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "fractional-cent-unit-price",
+   "stage": 1,
+   "order": 2,
+   "title": "Read and compare unit prices written to the thousandth of a dollar (tenths of a cent)",
+   "new_element": "The thousandths place of a dollar rate as a tenth of a cent",
+   "cases": "Tags written as $0.137/oz and as 13.7 cents per oz, then as 13.1 cents; converting between the two forms; comparing rates with unequal decimal lengths ($0.212 vs $0.22 vs $0.2, $0.137 vs $0.14); noting that such a rate is a calculation value, not a cash amount, and that a shelf tag may itself be rounded to the cent or tenth of a cent. Calculator: no.",
+   "prior": [
+    {
+     "skill": "Unit price as the cost of one named unit",
+     "topic": "subgoal:read-unit-price-label",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Tenths and hundredths as smaller units; compare decimals to hundredths with unequal lengths",
+     "topic": "primary.numbers.decimals-place-value",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Dollars-and-cents notation (100 cents = $1)",
+     "topic": "primary.measurement.money-decimals-dollars-cents",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.money-only-two-places",
+    "mc.decimals.dollar-to-cent-conversion-deletes-written-point",
+    "mc.decimals.more-fractional-positions-means-greater",
+    "mc.decimals.shorter-is-larger"
+   ],
+   "standards": [
+    "5.NBT.A.3.a",
+    "5.NBT.A.3.b",
+    "6.RP.A.3.b",
+    "5.2A",
+    "5.2B",
+    "MA.5.NSO.1.2",
+    "MA.5.NSO.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "decimal-quantity-same-rate",
+   "stage": 1,
+   "order": 3,
+   "title": "Explain that the same unit price holds for decimal measured quantities",
+   "new_element": "Extension of the 'per one unit' meaning to decimal measured quantities below and above 1",
+   "cases": "Supplied matched cost-quantity values in a table or double number line for 0.25, 0.5, 0.75, 1.5 and 2.5 lb or gal; item counts stay whole numbers. Calculator: no.",
+   "prior": [
+    {
+     "skill": "Unit price as the cost of one named unit",
+     "topic": "subgoal:read-unit-price-label",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Decimal place value and magnitude (0.5 lb is half a pound, not five pounds)",
+     "topic": "primary.numbers.decimals-place-value",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.reads-decimal-as-whole-number",
+    "mc.ratio-rate.unit-rate-inapplicable-to-fractional-quantities"
+   ],
+   "standards": [
+    "6.RP.A.2",
+    "6.RP.A.3.b",
+    "6.4D",
+    "6.5A",
+    "MA.6.AR.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "predict-cost-direction",
+   "stage": 1,
+   "order": 4,
+   "title": "Predict whether a decimal quantity costs more or less than the unit price, and choose multiplication",
+   "new_element": "Multiplying a unit price by a factor below 1 gives a smaller cost (operation choice with subunit quantities)",
+   "cases": "Quantities 0.25-0.9 (below 1), exactly 1, and 1.1-5.0 (above 1); deli and produce in lb, gas in gal; matched story pairs with whole-number vs below-1 quantities; operation choice only, no calculation. Calculator: none needed.",
+   "prior": [
+    {
+     "skill": "Same rate for decimal measured quantities",
+     "topic": "subgoal:decimal-quantity-same-rate",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Explain why multiplying by a factor below 1 makes a value smaller (multiplication as scaling)",
+     "topic": "primary.numbers.decimal-multiplication-advanced",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.switches-operation-below-one"
+   ],
+   "standards": [
+    "5.NF.B.5.b",
+    "6.RP.A.3.b",
+    "6.3B",
+    "MA.5.FR.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "unit-price-whole-count",
+   "stage": 2,
+   "order": 5,
+   "title": "Calculate a unit price as total cost divided by a whole-number quantity",
+   "new_element": "The computation unit price = total cost / quantity, in that order",
+   "cases": "Counts and whole-number lb/gal from 2 to 24; total costs up to $100; only quotients that terminate exactly at the cent ($4.50 / 6 = $0.75, $7.20 / 8 = $0.90); no rounding yet. Calculator: no.",
+   "prior": [
+    {
+     "skill": "Unit price as the cost of one named unit",
+     "topic": "subgoal:read-unit-price-label",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Divide a decimal (money amount) by a whole number, terminating quotient",
+     "topic": "primary.numbers.decimal-division-simple",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Find a whole-number unit price and amount per dollar",
+     "topic": "primary.ratios.unit-price-amount-per-dollar",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Single-digit multiplication products (inherited entry check, not a new link; owner: Multiplication facts 1-10)",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Related division facts within 100 (inherited entry check, not a new link; 3.OA.C.7)",
+     "topic": "primary.numbers.division-facts",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.rate-larger-over-smaller",
+    "mc.ratio-rate.unit-rate-division-reversed"
+   ],
+   "standards": [
+    "6.RP.A.3.b",
+    "6.NS.B.3",
+    "6.4D",
+    "7.4B",
+    "6.3E",
+    "MA.6.AR.3.2",
+    "MA.6.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "unit-price-decimal-above-1",
+   "stage": 2,
+   "order": 6,
+   "title": "Calculate a unit price when the measured quantity is a decimal greater than 1",
+   "new_element": "A decimal measured quantity as the divisor in unit pricing",
+   "cases": "Quantities 1.25-10 lb or gal with one or two decimal places; total costs up to $100; unit prices exact to the cent; no rounding yet. Calculator: no.",
+   "prior": [
+    {
+     "skill": "Unit price = total cost / whole-number quantity",
+     "topic": "subgoal:unit-price-whole-count",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Same rate for decimal measured quantities",
+     "topic": "subgoal:decimal-quantity-same-rate",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Divide by a decimal divisor (6.NS.B.3)",
+     "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.operates-on-whole-part-only",
+    "mc.decimals.quotient-decimal-scale-not-preserved"
+   ],
+   "standards": [
+    "6.RP.A.3.b",
+    "6.NS.B.3",
+    "7.4B",
+    "6.3E",
+    "MA.6.AR.3.2",
+    "MA.6.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "unit-price-decimal-below-1",
+   "stage": 2,
+   "order": 7,
+   "title": "Calculate a unit price when the measured quantity is below 1",
+   "new_element": "Unitizing from a subunit quantity: the unit price is larger than the package price",
+   "cases": "Quantities 0.1-0.9 lb or gal, including 0.25, 0.6 and 0.75; unit prices exact to the cent (no rounding yet); each item asks why the unit price is larger than the package price. Calculator: no.",
+   "prior": [
+    {
+     "skill": "Unit price with a decimal divisor above 1",
+     "topic": "subgoal:unit-price-decimal-above-1",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Effect of scaling by a factor below 1",
+     "topic": "subgoal:predict-cost-direction",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Divide by a decimal divisor less than 1",
+     "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.mult-bigger-div-smaller",
+    "mc.decimals.quotient-decimal-scale-not-preserved"
+   ],
+   "standards": [
+    "6.RP.A.3.b",
+    "6.NS.B.3",
+    "7.4B",
+    "6.3E",
+    "MA.6.AR.3.2",
+    "MA.6.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "total-cost-from-unit-price",
+   "stage": 2,
+   "order": 8,
+   "title": "Find a total cost from a given unit price and quantity",
+   "new_element": "Total cost = unit price x quantity",
+   "cases": "Unit prices up to $20; whole-number counts, then decimal quantities 0.25-12.5 including below 1 (gas $3.48/gal x 12.5 gal = $43.50, deli $8.00/lb x 0.75 lb = $6.00, apples $3.20/lb x 0.75 lb = $2.40); only products exact to the cent at this point. Calculator: no.",
+   "prior": [
+    {
+     "skill": "Operation choice with quantities below 1",
+     "topic": "subgoal:predict-cost-direction",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Multiply a decimal by a whole number",
+     "topic": "primary.numbers.decimal-multiplication-simple",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a decimal by a decimal (6.NS.B.3)",
+     "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Single-digit multiplication products (inherited entry check, not a new link; owner: Multiplication facts 1-10)",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.switches-operation-below-one",
+    "mc.decimals.product-decimal-scale-not-preserved"
+   ],
+   "standards": [
+    "6.RP.A.3.b",
+    "6.NS.B.3",
+    "6.3E",
+    "6.5A",
+    "MA.6.AR.3.5",
+    "MA.6.NSO.2.1",
+    "MA.5.M.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "round-money-result",
+   "stage": 2,
+   "order": 9,
+   "title": "Round a computed price to a stated place: the cent, then the tenth of a cent",
+   "new_element": "Rounding a computed money amount to a stated place, including continuing a non-terminating division one guard digit past that place",
+   "cases": "Products with three or four decimal places (bananas $0.59/lb x 0.8 lb = $0.472, about $0.47); quotients carried one place beyond the target place (to the thousandths for the cent, to the ten-thousandths for the tenth of a cent) and then rounded, including non-terminating ones ($4.79 / 6 = 0.798..., about $0.80, or $0.798 to the tenth of a cent); the rounded value is marked 'about'; payable totals always to the cent; round half up. Entry probe (P04): one division continued to the fourth decimal place, with short targeted practice if it fails. Calculator: no.",
+   "prior": [
+    {
+     "skill": "Round decimals to tenths or hundredths",
+     "topic": "primary.numbers.round-decimals",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Thousandths of a dollar as tenths of a cent",
+     "topic": "subgoal:fractional-cent-unit-price",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Unit price = total cost / quantity",
+     "topic": "subgoal:unit-price-whole-count",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Total cost = unit price x quantity",
+     "topic": "subgoal:total-cost-from-unit-price",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Continue a standard-algorithm quotient past the hundredths (proposed entry check, not verified source coverage)",
+     "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.truncates-instead-of-rounding",
+    "mc.money.cent-not-smallest-unit"
+   ],
+   "standards": [
+    "5.NBT.A.4",
+    "6.NS.B.3",
+    "5.2C",
+    "6.3E",
+    "MA.5.NSO.1.5",
+    "MA.6.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "two-step-scaling",
+   "stage": 2,
+   "order": 10,
+   "title": "Go from the price of one quantity to the price of another (divide, then multiply)",
+   "new_element": "Chaining the unit-price computation with scaling in one two-step task",
+   "cases": "Constant price, no fees; source and target quantities 0.25-10 lb/gal or whole counts; target smaller and larger than the source; intermediate unit price exact (terminating, to the cent) and labeled; only the final payable amount may need rounding to the cent; non-terminating intermediate rates are left to stage 3; a double number line or ratio table allowed as a check. Calculator: no.",
+   "prior": [
+    {
+     "skill": "Unit price with decimal quantities below 1",
+     "topic": "subgoal:unit-price-decimal-below-1",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Total cost from unit price",
+     "topic": "subgoal:total-cost-from-unit-price",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Round a final payable amount to the cent",
+     "topic": "subgoal:round-money-result",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.additive-keep-difference"
+   ],
+   "standards": [
+    "6.RP.A.3.b",
+    "6.4B",
+    "6.5A",
+    "7.4D",
+    "MA.6.AR.3.5",
+    "MA.6.NSO.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "lower-unit-price-criterion",
+   "stage": 3,
+   "order": 11,
+   "title": "Explain why the lower unit price is the better price for comparable goods",
+   "new_element": "Lower $/unit as the decision criterion (the cost for the same amount is lower)",
+   "cases": "Two supplied unit prices in the same unit and the same $/unit orientation; equal product quality; include exact equal rates and prices with different decimal lengths ($1.8 vs $1.65, $0.212 vs $0.22); one review contrast: an offer stated as an amount per dollar (lb per $) is recognized as the reverse orientation, where higher is better (recalled from the unit-price-amount-per-dollar topic, not computed here). Calculator: none needed.",
+   "prior": [
+    {
+     "skill": "Unit price as the cost of one named unit",
+     "topic": "subgoal:read-unit-price-label",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Compare dollar rates to the thousandth (tenths of a cent), unequal decimal lengths",
+     "topic": "subgoal:fractional-cent-unit-price",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Amount per dollar as the reverse rate (review only)",
+     "topic": "primary.ratios.unit-price-amount-per-dollar",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.more-fractional-positions-means-greater",
+    "mc.ratio-rate.always-prefers-lower-rate",
+    "mc.ratio-rate.compares-by-one-quantity",
+    "mc.ratio-rate.judges-rate-by-number-size"
+   ],
+   "standards": [
+    "6.RP.A.2",
+    "6.RP.A.3.b",
+    "6.4B",
+    "MA.6.AR.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "compare-packages-same-unit",
+   "stage": 3,
+   "order": 12,
+   "title": "Compare package offers in the same unit by computing both unit prices",
+   "new_element": "Deriving two unit prices as evidence for a package comparison",
+   "cases": "Two or three packages measured in the same unit (both oz, both lb, both per item); costs up to $100; unit prices rounded to the tenth of a cent where needed, but only with offers whose order survives that rounding (ambiguous rounded comparisons wait for rounding-hides-difference); include a larger package that is the worse deal and an exact tie ($3.00 for 12 oz vs $4.00 for 16 oz). Calculator: allowed for the division after one no-calculator item; each item marked.",
+   "prior": [
+    {
+     "skill": "Unit price = cost / count",
+     "topic": "subgoal:unit-price-whole-count",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Unit price with decimal quantities",
+     "topic": "subgoal:unit-price-decimal-below-1",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Round a computed rate to the tenth of a cent",
+     "topic": "subgoal:round-money-result",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Lower unit price as criterion",
+     "topic": "subgoal:lower-unit-price-criterion",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.compares-by-one-quantity"
+   ],
+   "standards": [
+    "6.RP.A.3.b",
+    "6.4B",
+    "7.4B",
+    "7.4D",
+    "MA.6.AR.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "convert-to-common-unit",
+   "stage": 3,
+   "order": 13,
+   "title": "Convert offers to a common unit before comparing",
+   "new_element": "A unit conversion carried out inside a price comparison",
+   "cases": "One within-system conversion per item, with the equivalence printed on the item: oz and lb (16 oz = 1 lb), then qt and US gal (4 qt = 1 gal) and pt/qt, including decimal amounts (1.5 gal = 6 qt, 1.5 lb = 24 oz); per item vs per pack; metric ($/kg vs $/100 g, $/L vs $/mL) as a second context; no fluid ounces yet (next sub-goal); no cross-system or weight-to-volume conversions; order of the offers survives rounding to the tenth of a cent. Calculator: allowed, marked per item.",
+   "prior": [
+    {
+     "skill": "Compare package offers in the same unit",
+     "topic": "subgoal:compare-packages-same-unit",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Convert weight within a system (16 oz = 1 lb)",
+     "topic": "primary.measurement.convert-weight-lb-oz-kg-g",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Convert customary capacity with decimals (1.5 gal = 6 qt) and metric capacity",
+     "topic": "primary.measurement.convert-capacity-decimals",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a unit price by a conversion factor",
+     "topic": "subgoal:total-cost-from-unit-price",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.customary-as-base-ten",
+    "mc.reasoning-language.compares-unlike-units-or-things",
+    "mc.measurement-units.rate-converted-wrong-direction"
+   ],
+   "standards": [
+    "6.RP.A.3.d",
+    "5.MD.A.1",
+    "6.RP.A.3.b",
+    "6.4H",
+    "5.7A",
+    "MA.6.AR.3.5",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "fluid-ounce-comparisons",
+   "stage": 3,
+   "order": 14,
+   "title": "Compare liquid offers priced per fl oz using a supplied equivalence, keeping fl oz separate from oz",
+   "new_element": "The fluid ounce as a volume unit distinct from the weight ounce",
+   "cases": "Supplied equivalences 8 fl oz = 1 cup, 32 fl oz = 1 qt, 128 fl oz = 1 US gal; $/fl oz vs $/qt or $/gal for the same beverage; order of the offers survives rounding; non-example: the same product (honey, yogurt) described once by net weight in oz and once by volume in fl oz, which cannot be compared without extra information such as density. Calculator: allowed, marked per item.",
+   "prior": [
+    {
+     "skill": "Convert offers to a common unit before comparing",
+     "topic": "subgoal:convert-to-common-unit",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Multiply a unit price by a conversion factor",
+     "topic": "subgoal:total-cost-from-unit-price",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.conflates-units-sharing-a-name",
+    "mc.measurement-units.wrong-factor-for-unit-pair"
+   ],
+   "standards": [
+    "6.RP.A.3.d",
+    "5.MD.A.1",
+    "6.RP.A.3.b",
+    "6.4H",
+    "5.7A",
+    "MA.6.AR.3.5",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "round-at-the-end",
+   "stage": 3,
+   "order": 15,
+   "title": "Keep intermediate unit-price precision and round only the final payable amount",
+   "new_element": "Choosing the rounding point in a multistep price calculation",
+   "cases": "Intermediate unit prices that terminate at the thousandths or ten-thousandths ($16.02 / 5 = $3.204/lb); final totals rounded to the nearest cent; a fractional-cent rate treated as a calculation value, not a cash amount; non-terminating rates are the next sub-goal. Calculator: no.",
+   "prior": [
+    {
+     "skill": "Two-step divide-then-multiply",
+     "topic": "subgoal:two-step-scaling",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Round a computed amount to the cent or tenth of a cent",
+     "topic": "subgoal:round-money-result",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.money-only-two-places"
+   ],
+   "standards": [
+    "6.RP.A.3.b",
+    "6.NS.B.3",
+    "7.4D",
+    "6.3E",
+    "MA.6.NSO.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "scale-before-dividing",
+   "stage": 3,
+   "order": 16,
+   "title": "When the unit price does not terminate, multiply the package cost first and divide last",
+   "new_element": "Computing cost x (target quantity) / (source quantity) so a non-terminating rate is never rounded before the final step",
+   "cases": "Non-terminating rates ($1.99 for 3 lb, $4.79 for 6 lb); target quantities whole or decimal; compare the result with the rate rounded to the cent and to the tenth of a cent, which can give a wrong final cent; the final quotient is carried to the thousandths (guard digit) and rounded to the cent; items avoid exact half-cent results; a ratio table showing the same scaling is the justification. Calculator: no.",
+   "prior": [
+    {
+     "skill": "Round only the final payable amount",
+     "topic": "subgoal:round-at-the-end",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Two-step divide-then-multiply",
+     "topic": "subgoal:two-step-scaling",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Round a quotient using a guard digit",
+     "topic": "subgoal:round-money-result",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply and divide multi-digit decimals (6.NS.B.3)",
+     "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.few-extra-rate-digits-guarantee-cent",
+    "mc.decimals.intermediate-precision-always-invalid"
+   ],
+   "standards": [
+    "6.RP.A.3.b",
+    "6.NS.B.3",
+    "6.5A",
+    "7.4D",
+    "6.3E",
+    "MA.6.AR.3.5",
+    "MA.6.NSO.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "rounding-hides-difference",
+   "stage": 3,
+   "order": 17,
+   "title": "Choose a precision that keeps a comparison valid (rounded ties are not exact ties)",
+   "new_element": "Loss of comparison information through rounding, and choosing a precision that avoids it",
+   "cases": "Offers that differ at the cent level; offers that tie at the cent but differ at the tenth of a cent; offers that tie even at the tenth of a cent but are not equal ($3.99 for 12 oz vs $5.00 for 15 oz, both about $0.333/oz); an exact rate computed from package data vs a rounded shelf-label rate (tags may show the nearest cent or the nearest tenth of a cent); tasks giving only rounded shelf labels (insufficient information); deciding 'practically the same'. Calculator: allowed, marked per item; the displayed digits must be reported.",
+   "prior": [
+    {
+     "skill": "Compare package offers in the same unit",
+     "topic": "subgoal:compare-packages-same-unit",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Round only at the end",
+     "topic": "subgoal:round-at-the-end",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Scale before dividing for non-terminating rates",
+     "topic": "subgoal:scale-before-dividing",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Compare dollar rates to the thousandth",
+     "topic": "subgoal:fractional-cent-unit-price",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.rounded-value-treated-as-exact",
+    "mc.estimation.equal-after-rounding-means-equal"
+   ],
+   "standards": [
+    "6.RP.A.3.b",
+    "5.NBT.A.4",
+    "6.4B",
+    "5.2C",
+    "MA.6.AR.3.5",
+    "MA.5.NSO.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "bundle-price-promotion",
+   "stage": 3,
+   "order": 18,
+   "title": "Find the per-item price of a multi-buy bundle ('2 for $5')",
+   "new_element": "A multi-buy price read as the package cost for a stated count",
+   "cases": "'2 for $5', '3 for $10', '4 for $6'; the bundle count and whether the full count must be bought are stated; per-item price compared with the regular single price; non-terminating per-item prices rounded to the cent; pre-tax shelf prices. Calculator: no.",
+   "prior": [
+    {
+     "skill": "Compare package offers in the same unit",
+     "topic": "subgoal:compare-packages-same-unit",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Unit price = cost / count",
+     "topic": "subgoal:unit-price-whole-count",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Round a computed amount to the cent",
+     "topic": "subgoal:round-money-result",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.promotion-guarantees-lower-unit-price",
+    "mc.ratio-rate.confuses-rate-with-total"
+   ],
+   "standards": [
+    "6.RP.A.3.b",
+    "7.4D",
+    "6.4B",
+    "MA.6.AR.3.5",
+    "MA.5.M.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "free-item-promotion",
+   "stage": 3,
+   "order": 19,
+   "title": "Find the per-item price of a 'buy two, get one free' offer",
+   "new_element": "A free item changes the quantity received, not the amount paid",
+   "cases": "'Buy two, get one free' and 'buy one, get one free' (BOGO), with the qualifying purchase stated (take 3 items, pay for 2; take 2, pay for 1); cost of the paid items computed first, then divided by all items received; compared against a regular-priced pack; pre-tax prices. Calculator: no.",
+   "prior": [
+    {
+     "skill": "Per-item price of a bundle",
+     "topic": "subgoal:bundle-price-promotion",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Total cost = unit price x quantity",
+     "topic": "subgoal:total-cost-from-unit-price",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Unit price = cost / count, rounded to the cent",
+     "topic": "subgoal:round-money-result",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.promotion-guarantees-lower-unit-price",
+    "mc.ratio-rate.excludes-free-items-from-unit-price",
+    "mc.ratio-rate.deal-applied-at-wrong-level"
+   ],
+   "standards": [
+    "6.RP.A.3.b",
+    "7.4D",
+    "6.4B",
+    "MA.6.AR.3.5",
+    "MA.5.M.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "coupon-promotion",
+   "stage": 3,
+   "order": 20,
+   "title": "Find the unit price after a fixed-dollar coupon ('$1 off')",
+   "new_element": "A coupon changes the cost paid, not the quantity",
+   "cases": "'$1 off' or '$0.50 off' one package, with the qualifying purchase stated; adjusted package cost = price minus coupon, then divided by the unchanged quantity; the coupon can change which package is the better buy; no percent discounts (those belong to the discount topic); no rebates (owned by the offers-comparison topic); pre-tax prices. Calculator: allowed for the division, marked per item.",
+   "prior": [
+    {
+     "skill": "Subtract money amounts in decimal notation",
+     "topic": "primary.measurement.money-decimals-dollars-cents",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Unit price with whole and decimal quantities",
+     "topic": "subgoal:unit-price-decimal-below-1",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Free item changes the quantity (contrast case)",
+     "topic": "subgoal:free-item-promotion",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Round a computed rate to the tenth of a cent",
+     "topic": "subgoal:round-money-result",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.coupon-share-as-discounted-unit-price",
+    "mc.ratio-rate.deal-applied-at-wrong-level"
+   ],
+   "standards": [
+    "6.RP.A.3.b",
+    "7.4D",
+    "7.13F",
+    "MA.6.AR.3.5",
+    "MA.6.NSO.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "justify-better-buy",
+   "stage": 3,
+   "order": 21,
+   "title": "Write a complete justification of the better buy with an estimation check",
+   "new_element": "A reasonableness check by benchmark bounds inside a written justification that names both unit prices",
+   "cases": "Integrated tasks: a common unit, unit-price calculations, the comparison, a precision decision and a promotion where relevant; comparable goods, pre-tax prices; the estimate bounds each unit price with compatible numbers ($2.99 is a little under $3 for 1.5 lb, so a little under $2/lb) rather than formal rounding; non-mathematical factors (waste, storage, need) may be mentioned. Calculator: allowed for computation, estimate written without it.",
+   "prior": [
+    {
+     "skill": "Convert to a common unit",
+     "topic": "subgoal:convert-to-common-unit",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Fluid ounce vs weight ounce",
+     "topic": "subgoal:fluid-ounce-comparisons",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Precision that keeps the comparison valid",
+     "topic": "subgoal:rounding-hides-difference",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Effective unit price after a coupon (last promotion step)",
+     "topic": "subgoal:coupon-promotion",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Benchmark and compatible numbers for a bounds estimate",
+     "topic": "primary.numbers.round-decimals",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.ignores-context-benchmark",
+    "mc.reasoning-language.reason-not-linked-to-task"
+   ],
+   "standards": [
+    "6.RP.A.3.b",
+    "6.RP.A.3.d",
+    "6.4B",
+    "7.4D",
+    "5.3A",
+    "MA.6.AR.3.5",
+    "MA.6.NSO.2.3"
+   ],
+   "scope": "core"
+  }
+ ]
+}

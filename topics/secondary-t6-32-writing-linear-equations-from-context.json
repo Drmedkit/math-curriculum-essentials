@@ -1,0 +1,815 @@
+{
+ "id": "secondary-t6-32-writing-linear-equations-from-context",
+ "title": "Modeling contexts with linear equations and inequalities",
+ "strand": "Functions & Trigonometry",
+ "grade": "HS",
+ "grade_note": "Algebra 1 (HS) for the complete topic; secondary integrated-pathway tag: Integrated Math I. Content grade tags: Grade 7 roots (7.EE.B.4a-b: target equations, 'start + rate x' inequalities, whole-number interpretation in simple forms: s2-target-equation, s2-threshold-inequality, s3-discrete-continuous, s3-boundary-direction); Grade 8 (8.F.B.4: stage 1 and s2-define-variables to s2-back-solve-start); Algebra 1 (A-CED.A.3, F-IF.B.5, N-Q.A.1: s2-unit-check, s3-context-bounds, s3-feasible-set, s3-exact-no-solution, s3-validity-justify).",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Given a context in words or a table, decide whether the relationship is linear (constant change per unit of input), and identify and explain the rate of change and the initial value (the output when the input is 0), each with its unit. Distinguish linear from nonlinear relationships and, within linear relationships, proportional relationships (initial value 0) from those with a nonzero initial value, using an example and a nonexample (provisional benchmark: at least 7 of 8 mixed classifications correct, each with a valid rate explanation)."
+  },
+  {
+   "stage": 2,
+   "text": "Define each variable as a quantity with its unit and the meaning of input 0, then write a linear equation y = mx + b from a description, a table or two data points (including decreasing situations), and check it by units and with a data point. In separately assessed tasks, impose an exact target or an 'at least / at most' threshold to write a one-variable equation or inequality (provisional benchmark: at least 90% correct, untimed)."
+  },
+  {
+   "stage": 3,
+   "text": "State which input and output values make sense in the situation (bounds, endpoint inclusion, whole numbers or continuous), combine them with the algebraic solution to find the feasible values, choose whole-number boundaries in the direction the constraint requires (checking the excluded neighbor), reject exact conditions with no whole-number solution, and justify in writing, with units, the interval on which the linear model is valid (provisional benchmark: rubric met on at least 3 of 4 new contexts)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "8.F.B.4",
+   "8.F.A.3",
+   "7.EE.B.4.a",
+   "7.EE.B.4.b",
+   "HSF-LE.A.1.b",
+   "HSF-LE.A.2",
+   "HSF-LE.B.5",
+   "HSA-CED.A.1",
+   "HSA-CED.A.2",
+   "HSA-CED.A.3",
+   "HSF-IF.B.5",
+   "HSN-Q.A.1",
+   "HSN-Q.A.2"
+  ],
+  "teks": [
+   "7.7",
+   "7.10A",
+   "7.10B",
+   "7.11B",
+   "8.4C",
+   "8.5B",
+   "8.5F",
+   "8.5H",
+   "8.5I",
+   "A.2A",
+   "A.2B",
+   "A.2C",
+   "A.3B",
+   "A.3C",
+   "A.5B",
+   "8A.2C"
+  ],
+  "best": [
+   "MA.7.AR.2.2",
+   "MA.8.AR.3.1",
+   "MA.8.AR.3.2",
+   "MA.8.AR.3.3",
+   "MA.8.AR.3.5",
+   "MA.8.F.1.2",
+   "MA.912.AR.1.1",
+   "MA.912.AR.2.1",
+   "MA.912.AR.2.2",
+   "MA.912.AR.2.5",
+   "MA.912.AR.2.6",
+   "MA.912.F.1.3",
+   "MA.912.F.1.6",
+   "MA.912.F.1.8"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t6-09-linear-functions-and-slope",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "s2-rate-from-two-points",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-06-creating-equations-and-inequalities",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "s2-define-variables",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t6-02-reasoning-with-units-and-quantities",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "s2-unit-check",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "s1-linear-criterion",
+   "stage": 1,
+   "order": 1,
+   "title": "Decide whether a context is linear by checking for constant change per unit of input",
+   "new_element": "Constant change per unit of input, used as the test for whether a context is linear",
+   "cases": "Verbal descriptions (a fixed amount per unit vs percent growth vs speeding up) and small tables (inputs 0-10, outputs within 100). Equal input steps first, then unequal steps (x = 0, 2, 5, 6). Include a constant case (m = 0) and nonlinear nonexamples (exponential, accelerating). No calculator.",
+   "prior": [
+    {
+     "skill": "Linear vs nonlinear functions: equal changes in output for equal changes in input (8.F.A.3)",
+     "topic": "secondary-t5-33-linear-functions-and-slope-intercept-form",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Unit rate as output units per one input unit",
+     "topic": "secondary-t5-02-unit-rates-and-ratio-tables",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Subtract and divide whole numbers and familiar decimals to compare changes per interval (6.NS.B.3 'fluently')",
+     "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.illusion-of-linearity",
+    "mc.linear-functions.starting-amount-implies-linear",
+    "mc.linear-functions.ignores-input-step"
+   ],
+   "standards": [
+    "HSF-LE.A.1.b",
+    "8.F.A.3",
+    "MA.8.F.1.2",
+    "MA.912.F.1.6",
+    "MA.912.F.1.8"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-initial-value",
+   "stage": 1,
+   "order": 2,
+   "title": "Identify the initial value as the output when the input is zero",
+   "new_element": "Initial value means the output at input 0, not the first number mentioned or the first table row",
+   "cases": "Start stated directly ('a $25 fee'). Start given as an amount at t = 0 ('a 12-gallon tank that drains'). A table whose first row is at x = 1, with equal steps (extend back one step). A zero initial value as a contrast case. No calculator.",
+   "prior": [
+    {
+     "skill": "Input-output relationship; reading a function's output for a given input",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Constant change as the linearity test",
+     "topic": "subgoal:s1-linear-criterion",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.first-output-as-intercept"
+   ],
+   "standards": [
+    "8.F.B.4",
+    "HSF-LE.B.5",
+    "8.4C",
+    "A.3C",
+    "MA.8.AR.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-proportional-contrast",
+   "stage": 1,
+   "order": 3,
+   "title": "Tell a proportional relationship apart from a linear one with a nonzero initial value",
+   "new_element": "Proportionality is the special case of a linear relationship with initial value 0",
+   "cases": "Matched constant-rate contexts, with initial value 0 and with initial values of 5-25. Doubling-test items. Include a zero-rate constant relationship. No calculator.",
+   "prior": [
+    {
+     "skill": "Proportional relationship y = kx; deciding whether two quantities are proportional (7.RP.A.2)",
+     "topic": "secondary-t5-16-proportional-relationships",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Initial value as the output at input 0",
+     "topic": "subgoal:s1-initial-value",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.scales-non-proportional"
+   ],
+   "standards": [
+    "8.F.B.4",
+    "8.5F",
+    "8.5H",
+    "MA.8.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-interpret-rate-units",
+   "stage": 1,
+   "order": 4,
+   "title": "Interpret the rate and the initial value in words, each with its unit",
+   "new_element": "A compound rate unit attached to the rate of change in a context",
+   "cases": "Positive rates and negative rates (draining, paying off). Compound rate units: dollars per hour, degrees F per minute, gallons per minute, miles per gallon. Every model is given with its variables defined in words (quantity and unit). No calculator.",
+   "prior": [
+    {
+     "skill": "Unit rate with compound units, including non-whole rates such as $0.35 per minute (7.RP.A.2b)",
+     "topic": "secondary-t5-02-unit-rates-and-ratio-tables",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Initial value as the output at input 0",
+     "topic": "subgoal:s1-initial-value",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.rate-without-per-unit",
+    "mc.linear-functions.reassigns-start-without-coordinate-adjustment"
+   ],
+   "standards": [
+    "8.F.B.4",
+    "HSF-LE.B.5",
+    "HSN-Q.A.1",
+    "8.4C",
+    "A.3B",
+    "MA.8.AR.3.5",
+    "MA.912.AR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-define-variables",
+   "stage": 2,
+   "order": 5,
+   "title": "Define the input and output variables as quantities with units and a stated meaning for input 0",
+   "new_element": "An explicit contextual definition of each model variable: the quantity, its unit, and what 0 means",
+   "cases": "Cost vs hours, volume vs elapsed minutes, earnings vs items sold. The input is mentioned first in some texts and second in others. Elapsed time is measured from a stated event, not clock time.",
+   "prior": [
+    {
+     "skill": "Dependent vs independent variable (6.EE.C.9)",
+     "topic": "secondary-t5-11-dependent-and-independent-variables",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "A variable as a number that stands for a quantity, not a label (6.EE.A.2)",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Rate and initial value with units",
+     "topic": "subgoal:s1-interpret-rate-units",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.expressions.letter-as-object-label",
+    "mc.functions-concept.roles-by-surface-cue"
+   ],
+   "standards": [
+    "HSN-Q.A.2",
+    "HSA-CED.A.2",
+    "8.F.B.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-equation-given-parameters",
+   "stage": 2,
+   "order": 6,
+   "title": "Write y = mx + b from a description that states the rate and the initial value",
+   "new_element": "Assembling a fixed amount plus rate x input into a two-variable linear equation",
+   "cases": "Positive whole-number rates, then decimal and money rates. The initial value is stated before or after the rate in the text. b = 0 included. Accept b + mx as equivalent. US customary units first, then one metric case. No calculator.",
+   "prior": [
+    {
+     "skill": "Write an expression from words: 'per', 'each', 'plus a fee', 'less than' (6.EE.A.2a, 7.EE.B.4)",
+     "topic": "secondary-t5-41-writing-and-interpreting-expressions-from-context",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Decimal and money arithmetic (6.NS.B.3 'fluently')",
+     "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Variables defined with units",
+     "topic": "subgoal:s2-define-variables",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.expressions.writes-operations-in-word-order",
+    "mc.linear-functions.multiplies-fee-by-input",
+    "mc.linear-functions.swaps-m-and-b"
+   ],
+   "standards": [
+    "8.F.B.4",
+    "HSA-CED.A.2",
+    "HSF-LE.A.2",
+    "7.7",
+    "8.5B",
+    "8.5I",
+    "A.2C",
+    "MA.8.AR.3.3",
+    "MA.912.AR.2.2",
+    "8A.2C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-negative-rate",
+   "stage": 2,
+   "order": 7,
+   "title": "Write equations for decreasing contexts with a negative rate",
+   "new_element": "The sign of the rate is set by the direction of change",
+   "cases": "Draining tank, gift-card balance, burning candle, distance remaining. The loss rate is stated as a positive word ('drains 3 gallons per minute'). Nonnegative initial amounts up to 100. No calculator.",
+   "prior": [
+    {
+     "skill": "Signed-number and decimal arithmetic (7.NS.A.1-3)",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate a short expression such as 50 - 4.25c by substituting a value for the variable (6.EE.A.2.c)",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Writing y = mx + b from given parameters",
+     "topic": "subgoal:s2-equation-given-parameters",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.negative-start-for-decrease",
+    "mc.linear-functions.drops-slope-sign"
+   ],
+   "standards": [
+    "8.F.B.4",
+    "HSA-CED.A.2",
+    "8.5I",
+    "A.2C",
+    "MA.8.AR.3.3",
+    "MA.912.AR.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-rate-from-two-points",
+   "stage": 2,
+   "order": 8,
+   "title": "Find the rate in context from two data points or from a change over a nonunit interval",
+   "new_element": "Contextual transfer of slope: pulling two (input, output) pairs from words or a table in the right input/output order, and reading the computed slope as a per-unit rate with its unit (the numerical slope calculation is a prerequisite)",
+   "cases": "Changes over intervals of 2-10 input units; two points stated in words; table rows that do not start at 0. Positive and negative changes. Integer and simple decimal rates. In the first cases the initial value is still given explicitly. No calculator.",
+   "prior": [
+    {
+     "skill": "Numerical slope (rate of change) from two input-output pairs or a table (narrowed L1 slice)",
+     "topic": "secondary-t6-09-linear-functions-and-slope",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Unit rate meaning",
+     "topic": "secondary-t5-02-unit-rates-and-ratio-tables",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Negative rate for decreasing contexts",
+     "topic": "subgoal:s2-negative-rate",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.slope-as-y-over-x",
+    "mc.linear-functions.ignores-input-step"
+   ],
+   "standards": [
+    "8.F.B.4",
+    "HSF-LE.A.2",
+    "8.4C",
+    "A.2B",
+    "A.3B",
+    "MA.8.AR.3.2",
+    "MA.912.F.1.3",
+    "8A.2C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-back-solve-start",
+   "stage": 2,
+   "order": 9,
+   "title": "Recover an unstated initial value from the rate and one point at a nonzero input",
+   "new_element": "Recovering the initial value in context by undoing the accumulated change from a known point (b = y - m x), and interpreting the result as the output at input 0",
+   "cases": "One point plus a given rate; two points in words ('after 3 hours $185, after 5 hours $265'); a table that does not start at 0. Positive rates first, then decreasing contexts. No calculator.",
+   "prior": [
+    {
+     "skill": "Solve px + q = r with rational numbers (7.EE.B.4a 'fluently')",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate an expression by substitution to check a point (6.EE.A.2.c)",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Rate from two points in context",
+     "topic": "subgoal:s2-rate-from-two-points",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Initial value as the output at input 0",
+     "topic": "subgoal:s1-initial-value",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.first-output-as-intercept"
+   ],
+   "standards": [
+    "8.F.B.4",
+    "HSF-LE.A.2",
+    "HSA-CED.A.2",
+    "8.5I",
+    "A.2B",
+    "A.2C",
+    "MA.8.AR.3.3",
+    "MA.912.AR.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-unit-check",
+   "stage": 2,
+   "order": 10,
+   "title": "Check an equation by units and by substituting a known data point",
+   "new_element": "Dimensional consistency of the rate x input term and the initial value, used as a check on the whole equation",
+   "cases": "Unit check (dollars per mile x miles = dollars); point check; finding the error in a planted wrong equation. Consistent units only: mixed-unit cases (minutes vs hours) are excluded from this topic and belong after 'Rate problems and unit conversions' (secondary-t5-42). No calculator.",
+   "prior": [
+    {
+     "skill": "Rate units: (units of y per unit of x) x (units of x) = units of y (6.RP.A.2-3)",
+     "topic": "secondary-t5-02-unit-rates-and-ratio-tables",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Substitute a value for a variable and evaluate a short expression such as 3.50 + 2.25m (6.EE.A.2.c)",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Conventional order of operations inside that evaluation (supporting component)",
+     "topic": "primary.numbers.order-of-operations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Writing y = mx + b from given parameters",
+     "topic": "subgoal:s2-equation-given-parameters",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.units-as-decoration"
+   ],
+   "standards": [
+    "HSN-Q.A.1",
+    "HSA-CED.A.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-target-equation",
+   "stage": 2,
+   "order": 11,
+   "title": "Turn the two-variable model into a one-variable equation for an exact target",
+   "new_element": "Imposing an exact target value on the output of a relationship",
+   "cases": "Exact cost, exact amount remaining, exact earnings. The models are already written, and targets are within 200. Assessed separately from solving. No calculator.",
+   "prior": [
+    {
+     "skill": "An equation as a statement that two values are equal; solving linear equations",
+     "topic": "secondary-t5-30-solving-linear-equations",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Writing y = mx + b from given parameters",
+     "topic": "subgoal:s2-equation-given-parameters",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.formula-as-answer"
+   ],
+   "standards": [
+    "HSA-CED.A.1",
+    "7.EE.B.4.a",
+    "7.10A",
+    "MA.7.AR.2.2",
+    "MA.912.AR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-threshold-inequality",
+   "stage": 2,
+   "order": 12,
+   "title": "Write a one-variable inequality for a threshold on the model's output",
+   "new_element": "Translating a constraint phrase on the output into an inequality symbol",
+   "cases": "'at least', 'at most', 'no more than', 'more than', 'exceeds', 'fewer than', 'does not exceed'. Strict and inclusive cases; increasing and decreasing models; budget limits ('can spend at most $40'). One input variable only: 'start + rate x compared with a target'. No calculator.",
+   "prior": [
+    {
+     "skill": "Inequality symbols, whether equality is included, and translating constraint language (6.EE.B.8, 7.EE.B.4b)",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Exact target equation from a model",
+     "topic": "subgoal:s2-target-equation",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.bound-phrase-strictness-wrong",
+    "mc.linear-equations.bound-phrase-direction-reversed",
+    "mc.linear-equations.equation-for-a-bound",
+    "mc.linear-equations.bound-symbol-from-keyword-alone"
+   ],
+   "standards": [
+    "HSA-CED.A.1",
+    "7.EE.B.4.b",
+    "7.10A",
+    "MA.912.AR.2.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-discrete-continuous",
+   "stage": 3,
+   "order": 13,
+   "title": "Decide from the meaning of the input quantity whether its values are discrete (whole numbers) or continuous",
+   "new_element": "The context determines whether the allowed inputs are whole numbers or a continuous interval",
+   "cases": "Counts (tickets, coffees, boxes) vs measures (minutes, gallons). Billing rules stated explicitly (hours billed in whole hours). Money contexts alone do not decide discreteness. No calculator.",
+   "prior": [
+    {
+     "skill": "Variables defined as quantities with units",
+     "topic": "subgoal:s2-define-variables",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "A function as an input-output rule with a set of allowed inputs (informal domain, 8.F.A.1)",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.continuous-quantity-as-whole-only",
+    "mc.functions-concept.discrete-quantity-allows-fractions"
+   ],
+   "standards": [
+    "HSF-IF.B.5",
+    "HSA-CED.A.3",
+    "7.EE.B.4.b",
+    "A.2A",
+    "MA.912.AR.2.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-context-bounds",
+   "stage": 3,
+   "order": 14,
+   "title": "Express a contextual lower or upper bound on the input or output as an inequality",
+   "new_element": "Translating a physical or operating limit into a bound on the model's domain or range",
+   "cases": "Lower bound only (t >= 0); both bounds (the tank empties at t = 4); output bounds (seats <= 300); endpoint inclusion; cases where negative values are meaningful (temperature). No calculator.",
+   "prior": [
+    {
+     "skill": "Function domain idea (informal)",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Solve px + q = r to find where the model reaches a limit (7.EE.B.4a 'fluently')",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Decreasing models",
+     "topic": "subgoal:s2-negative-rate",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Writing inequalities from constraint language",
+     "topic": "subgoal:s2-threshold-inequality",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.rejects-valid-context-solutions",
+    "mc.functions-concept.context-domain-all-reals"
+   ],
+   "standards": [
+    "HSF-IF.B.5",
+    "HSA-CED.A.3",
+    "A.2A",
+    "MA.912.AR.2.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-feasible-set",
+   "stage": 3,
+   "order": 15,
+   "title": "Combine an algebraic solution with all contextual restrictions to get the feasible set",
+   "new_element": "A value is feasible only if it satisfies every restriction at once",
+   "cases": "Continuous intervals first. A budget inequality plus a duration or inventory bound. Overlapping, disjoint (empty-set) and single-value feasible sets, shown on a number line and as a compound inequality. One input variable only, no two-variable systems. No calculator.",
+   "prior": [
+    {
+     "skill": "Solve two-step inequalities px + q > r, including reversing the symbol for a negative coefficient (7.EE.B.4b)",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Compare rational numbers and order boundaries on a number line",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Contextual bounds as inequalities",
+     "topic": "subgoal:s3-context-bounds",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.context-domain-all-reals"
+   ],
+   "standards": [
+    "HSA-CED.A.3",
+    "7.EE.B.4.b",
+    "7.10B",
+    "A.5B",
+    "MA.912.AR.2.5",
+    "MA.912.AR.2.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-boundary-direction",
+   "stage": 3,
+   "order": 16,
+   "title": "Choose the whole-number boundary in the direction the constraint requires",
+   "new_element": "The rounding direction is set by the inequality, not by the nearest whole number",
+   "cases": "'Enough' means the least whole number above (16.67 sales -> 17). 'Afford' means the greatest whole number below (9.4 coffees -> 9). Exact-integer boundaries; strict inequalities at an integer boundary (3s > 48 gives s = 17, not 16). Values below 100. Calculator allowed for the division step; the boundary decision is the assessed part.",
+   "prior": [
+    {
+     "skill": "Locate a decimal between neighboring whole numbers",
+     "topic": "primary.numbers.decimals-place-value",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Discrete vs continuous inputs",
+     "topic": "subgoal:s3-discrete-continuous",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Feasible set from all restrictions",
+     "topic": "subgoal:s3-feasible-set",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Threshold inequality from context",
+     "topic": "subgoal:s2-threshold-inequality",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.drops-remainder",
+    "mc.estimation.rounds-nearest-when-context-needs-direction"
+   ],
+   "standards": [
+    "7.EE.B.4.b",
+    "HSA-CED.A.3",
+    "7.11B",
+    "A.2A",
+    "MA.912.AR.2.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-exact-no-solution",
+   "stage": 3,
+   "order": 17,
+   "title": "Reject a non-integer solution to an exact equation when the input must be a whole number",
+   "new_element": "An exact condition on a discrete input can have no feasible solution, and rounding does not create one",
+   "cases": "Exact spending, exact production, exact counts. Solutions that are fractional, negative, or past an inventory bound. Output values that cannot be reached by any whole-number input. Contrast each case with the matching threshold problem. Calculator allowed for the division step.",
+   "prior": [
+    {
+     "skill": "Exact target equation from a model",
+     "topic": "subgoal:s2-target-equation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Directional whole-number boundary for thresholds",
+     "topic": "subgoal:s3-boundary-direction",
+     "level": "fluent",
+     "role": "transfer"
+    },
+    {
+     "skill": "Solve px + q = r (7.EE.B.4a 'fluently')",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.rounds-non-integer-exact-solution"
+   ],
+   "standards": [
+    "HSA-CED.A.3",
+    "7.EE.B.4.a",
+    "7.11B",
+    "MA.912.AR.2.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-validity-justify",
+   "stage": 3,
+   "order": 18,
+   "title": "Justify in writing the interval on which the linear model is valid, with units and context",
+   "new_element": "A written viability argument: the constant-rate assumption holds only on a contextual interval",
+   "cases": "A tank until it is empty; a fixed rate until a stated price change; a resource until it runs out; extrapolation far past the data (a 30-year projection). Stopping rules are supplied. No calculator.",
+   "prior": [
+    {
+     "skill": "Constant rate as the linearity criterion",
+     "topic": "subgoal:s1-linear-criterion",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Contextual bounds",
+     "topic": "subgoal:s3-context-bounds",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Feasible set",
+     "topic": "subgoal:s3-feasible-set",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.extrapolates-model",
+    "mc.functions-concept.context-domain-all-reals"
+   ],
+   "standards": [
+    "HSF-IF.B.5",
+    "HSA-CED.A.3",
+    "HSF-LE.B.5",
+    "A.2A",
+    "MA.912.AR.2.5"
+   ],
+   "scope": "core"
+  }
+ ]
+}

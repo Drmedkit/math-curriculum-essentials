@@ -1,0 +1,996 @@
+{
+ "id": "primary.measurement.convert-duration-hours-minutes",
+ "title": "Convert durations: hours, minutes and seconds",
+ "strand": "Measurement",
+ "grade": "4",
+ "grade_note": "4",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Explain that a duration is an amount of time measured in minutes and hours; show with a clock face or time strip that 1 hour = 60 minutes (and 1/2 h = 30 min, 1/4 h = 15 min, 3/4 h = 45 min); explain that changing the unit does not change the duration; and predict, with a reason, whether the number gets greater or smaller when one duration is rewritten in the other unit (at least 9 of 10 items)."
+  },
+  {
+   "stage": 2,
+   "text": "Convert durations of up to 10 hours between hours and minutes in both directions: whole hours to minutes (n x 60 as n x 6 tens), hours and minutes to total minutes (2 h 15 min = 135 min), minutes to whole hours, and minutes to hours and leftover minutes (135 min = 2 h 15 min); convert benchmark fractional hours (2 1/4 h) to minutes and write 15/30/45 leftover minutes as a fraction of an hour; convert between minutes and seconds (4 min 15 s = 255 s, 200 s = 3 min 20 s, 1/2 min = 30 s) and from hours to seconds through minutes (1 h = 3,600 s)."
+  },
+  {
+   "stage": 3,
+   "text": "For durations, explain the difference between h:mm notation and decimal hours (1.5 h = 1:30, not 1:50; 1.30 h = 1 h 18 min), justify whether two expressions show the same duration by converting both to minutes, and use the right form in a context such as a timesheet, form entry or race-time comparison (no pay in the core). Decimal hours are limited to tenths and .25/.50/.75."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "4.MD.A.1",
+   "4.MD.A.2",
+   "5.MD.A.1"
+  ],
+  "teks": [
+   "4.8A",
+   "4.8B",
+   "4.8C",
+   "5.7"
+  ],
+  "best": [
+   "MA.4.M.1.2",
+   "MA.4.M.2.1",
+   "MA.5.M.1.1"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.numbers.number-sense-to-100",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "hour-is-60-minutes",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.multiplication-facts-1-10",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "sixty-as-six-tens",
+   "kind": "required",
+   "role": "component",
+   "level": "automatic"
+  },
+  {
+   "topic": "primary.numbers.division-facts",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "multiples-of-60-to-hours",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.fractions.fraction-as-part-of-whole",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "benchmark-fractions-of-hour",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.number-sense-to-1000",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "same-duration-new-number",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.mental-addition-to-1000",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "mixed-units-to-minutes",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.mental-subtraction-to-1000",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "minutes-to-hours-and-minutes",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.fractions.mixed-numbers-improper-fractions-understand",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "fractional-hours-to-minutes",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.fractions.fraction-decimal-simple",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "decimal-hours-to-minutes-benchmarks",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "duration-units",
+   "stage": 1,
+   "order": 1,
+   "title": "Duration as an amount of time, measured in minutes and hours",
+   "new_element": "Duration (how long something lasts) as a measurable amount, with the minute and the hour as its units",
+   "cases": "A sand timer or classroom timer counting whole minutes; 'how long' questions (a song lasts about 3 minutes, a movie about 2 hours) set against 'what time' questions ('at 3:00' vs 'for 3 hours'); sorting everyday events by whether minutes or hours is the sensible unit. No clock reading and no elapsed-time subtraction. Students who have done elapsed-time-within-hour can reuse it; it is recommended, not required.",
+   "prior": [
+    {
+     "skill": "Count whole minutes on a timer, up to 60",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.time.clock-time-vs-duration",
+    "mc.measurement-units.labels-mean-different-dimensions"
+   ],
+   "standards": [
+    "4.MD.A.1",
+    "4.8A",
+    "MA.4.M.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "hour-is-60-minutes",
+   "stage": 1,
+   "order": 2,
+   "title": "Model and know 1 hour = 60 minutes",
+   "new_element": "The equivalence 1 hour = 60 minutes: one hour is a single unit made of 60 one-minute units",
+   "cases": "Clock face with 60 minute marks grouped in twelve 5-minute groups; a duration strip or time number line 0-60 labeled both '1 hour' and '60 minutes'; the statement 'an hour is 60 times as long as a minute'; probe against the base-ten intrusion 1 h = 100 min.",
+   "prior": [
+    {
+     "skill": "Duration as an amount measured in minutes and hours",
+     "topic": "subgoal:duration-units",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read and build 60 as a quantity (6 tens)",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Skip-count by 5s (12 fives make 60)",
+     "topic": "primary.numbers.multiplication-facts-2-5-10-introduction",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.time.hour-and-equivalent-minutes-counted-separately",
+    "mc.measurement-units.minutes-to-hours-by-dividing-by-100"
+   ],
+   "standards": [
+    "4.MD.A.1",
+    "4.8A",
+    "MA.4.M.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "benchmark-fractions-of-hour",
+   "stage": 1,
+   "order": 3,
+   "title": "Half, quarter and three-quarter hour in minutes",
+   "new_element": "Unit fractions of the hour expressed as minutes (30, 15, 45)",
+   "cases": "Partition the clock face (the hour) into 2 and then 4 equal parts; each quarter holds 3 five-minute groups = 15 min, a half holds 6 = 30 min, three quarters hold 9 = 45 min. 'Half an hour', 'quarter of an hour' and 'three quarters of an hour' as duration language. No counting by 15s is assumed; 15, 30 and 45 are derived from the partition and 5 x n facts.",
+   "prior": [
+    {
+     "skill": "1 h = 60 min",
+     "topic": "subgoal:hour-is-60-minutes",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Partition a whole into halves and fourths and name the parts (3.NF.A.1)",
+     "topic": "primary.fractions.fraction-as-part-of-whole",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "5 x n facts for counting five-minute groups (3 x 5 = 15, 6 x 5 = 30, 9 x 5 = 45)",
+     "topic": "primary.numbers.multiplication-facts-2-5-10-introduction",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.minutes-to-hours-by-dividing-by-100"
+   ],
+   "standards": [
+    "4.MD.A.1",
+    "4.MD.A.2",
+    "4.8B",
+    "MA.4.M.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "same-duration-new-number",
+   "stage": 1,
+   "order": 4,
+   "title": "Changing the unit keeps the duration the same",
+   "new_element": "Invariance: the duration stays the same when its unit changes; only the number changes",
+   "cases": "Durations of 1-3 whole hours shown with both labels already given (the minute label is supplied, not computed); a video labeled '2 hours' and then '120 minutes'; one example with the labels reversed.",
+   "prior": [
+    {
+     "skill": "1 h = 60 min",
+     "topic": "subgoal:hour-is-60-minutes",
+     "level": "automatic",
+     "role": "foundation"
+    },
+    {
+     "skill": "Equal-groups meaning of multiplication (2 groups of 60)",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read and compare three-digit numbers up to 600 (120, 180)",
+     "topic": "primary.numbers.number-sense-to-1000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.conversion-changes-amount"
+   ],
+   "standards": [
+    "4.MD.A.1",
+    "4.8A",
+    "MA.4.M.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "predict-conversion-direction",
+   "stage": 1,
+   "order": 5,
+   "title": "Predict the direction of a conversion",
+   "new_element": "Direction of conversion from relative unit size: rewriting one duration in minutes gives a greater number, in hours a smaller one",
+   "cases": "One fixed positive duration rewritten in the other unit, without computing: will the number be greater or smaller? (3 h written in minutes: greater than 3; 150 min written in hours: smaller than 150). Zero stays zero (0 h = 0 min). The rule with a reason: a smaller unit needs more of them. Comparisons of two different durations (3 h vs 150 min) wait until after whole-hours-to-minutes.",
+   "prior": [
+    {
+     "skill": "Same duration, different number",
+     "topic": "subgoal:same-duration-new-number",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "1 h = 60 min",
+     "topic": "subgoal:hour-is-60-minutes",
+     "level": "automatic",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read and compare three-digit numbers up to 600",
+     "topic": "primary.numbers.number-sense-to-1000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.inverse-unit-size-count",
+    "mc.measurement-units.wrong-direction-for-quantity"
+   ],
+   "standards": [
+    "4.MD.A.1",
+    "5.MD.A.1",
+    "4.8A",
+    "4.8B",
+    "MA.4.M.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sixty-as-six-tens",
+   "stage": 2,
+   "order": 6,
+   "title": "Multiply a one-digit number by 60 using tens",
+   "new_element": "The place-value bridge: n x 60 = (n x 6) tens",
+   "cases": "n x 60 for n = 0-10 as n x 6 tens (7 x 60 = 42 tens = 420); reading the result back as tens (420 = 42 tens = 7 groups of 6 tens); 0 x 60 and 10 x 60. Whole numbers only; no decimals and no other powers of ten.",
+   "prior": [
+    {
+     "skill": "6 x n facts (3.OA.C.7 'know from memory')",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Tens to hundreds: 42 tens = 420 (2.NBT.A.1)",
+     "topic": "primary.numbers.number-sense-to-1000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.appends-zero-for-each-factor",
+    "mc.mul-div.miscounts-zeros-in-product"
+   ],
+   "standards": [
+    "3.NBT.A.3",
+    "4.MD.A.1",
+    "MA.3.NSO.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "whole-hours-to-minutes",
+   "stage": 2,
+   "order": 7,
+   "title": "Whole hours to minutes (n x 60)",
+   "new_element": "The hours-to-minutes procedure: multiply the number of hours by 60 (table or equation)",
+   "cases": "0-10 hours; a two-column table (0, 0), (1, 60), (2, 120) ... (10, 600); written equations; comparing two different durations after converting (3 h vs 150 min: 180 > 150). Optional, not assessed: 24 h = 1,440 min.",
+   "prior": [
+    {
+     "skill": "1 h = 60 min",
+     "topic": "subgoal:hour-is-60-minutes",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Direction rule",
+     "topic": "subgoal:predict-conversion-direction",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "n x 60 as n x 6 tens",
+     "topic": "subgoal:sixty-as-six-tens",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read and write three-digit results up to 600",
+     "topic": "primary.numbers.number-sense-to-1000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.adds-conversion-factor",
+    "mc.measurement-units.wrong-direction-for-quantity",
+    "mc.measurement-units.minutes-to-hours-by-dividing-by-100"
+   ],
+   "standards": [
+    "4.MD.A.1",
+    "4.MD.A.2",
+    "4.8B",
+    "MA.4.M.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "mixed-units-to-minutes",
+   "stage": 2,
+   "order": 8,
+   "title": "Hours and minutes to total minutes",
+   "new_element": "Composing a mixed-unit duration: convert the hours, then add the leftover minutes",
+   "cases": "0-9 hours plus 0-59 minutes; leftover minutes under 10 (1 h 5 min = 65 min); zero hours; zero minutes; totals that cross a ten or a hundred (2 h 45 min = 165 min)",
+   "prior": [
+    {
+     "skill": "Whole hours to minutes",
+     "topic": "subgoal:whole-hours-to-minutes",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add a two-digit number to a multiple of 60 within 600 (3.NBT.A.2)",
+     "topic": "primary.numbers.mental-addition-to-1000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.drops-whole-part",
+    "mc.measurement-units.multiplies-leftover-too",
+    "mc.measurement-units.mixed-units-as-digits"
+   ],
+   "standards": [
+    "4.MD.A.1",
+    "4.MD.A.2",
+    "4.8B",
+    "4.8C",
+    "MA.4.M.1.2",
+    "MA.4.M.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "multiples-of-60-to-hours",
+   "stage": 2,
+   "order": 9,
+   "title": "Exact multiples of 60 minutes to whole hours",
+   "new_element": "Reverse direction: minutes to hours as counting groups of 60 (quotative division by 60)",
+   "cases": "0-600 minutes in multiples of 60; reading the table backwards; 'how many 60s are in 300?' via 30 tens = 5 x 6 tens; checking by converting back",
+   "prior": [
+    {
+     "skill": "Whole hours to minutes",
+     "topic": "subgoal:whole-hours-to-minutes",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Direction rule",
+     "topic": "subgoal:predict-conversion-direction",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Division and missing-factor facts with 6 (42 / 6 = 7)",
+     "topic": "primary.numbers.division-facts",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "n x 60 as n x 6 tens, read in reverse (420 = 42 tens = 7 x 6 tens)",
+     "topic": "subgoal:sixty-as-six-tens",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.wrong-direction-for-quantity",
+    "mc.measurement-units.minutes-to-hours-by-dividing-by-100"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "4.8B",
+    "MA.4.M.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "minutes-to-hours-and-minutes",
+   "stage": 2,
+   "order": 10,
+   "title": "Minutes to hours and leftover minutes",
+   "new_element": "Reading the remainder after taking out whole groups of 60 as leftover minutes",
+   "cases": "61-599 minutes; the contrasts 59/60/61 and 119/120/121 minutes; remainder 0 (a check against the previous sub-goal); remainder under 10 (125 min = 2 h 5 min); the answer must have 0-59 minutes",
+   "prior": [
+    {
+     "skill": "Exact multiples of 60 to hours",
+     "topic": "subgoal:multiples-of-60-to-hours",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract the nearest lower multiple of 60 from a number below 600 (135 - 120)",
+     "topic": "primary.numbers.mental-subtraction-to-1000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.leftover-too-large",
+    "mc.measurement-units.splits-final-two-digits-into-smaller-units",
+    "mc.measurement-units.decimal-part-as-smaller-unit"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "4.MD.A.2",
+    "4.8B",
+    "4.8C",
+    "MA.4.M.1.2",
+    "MA.4.M.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "fractional-hours-to-minutes",
+   "stage": 2,
+   "order": 11,
+   "title": "Fractional hours to minutes",
+   "new_element": "Converting a duration given as a mixed number of hours (whole hours plus a benchmark fraction)",
+   "cases": "1/2, 1/4 and 3/4 of an hour, alone or with 1-9 whole hours (2 1/4 h = 2 h + 1/4 h = 135 min, 1 1/2 h = 90 min). The mixed number is first read aloud as whole hours plus a part of an hour. Thirds and tenths are left for stage 3; improper fractions are not used. Answers in h + min or in total minutes are both accepted when the item does not name a form.",
+   "prior": [
+    {
+     "skill": "Benchmark fractions of an hour",
+     "topic": "subgoal:benchmark-fractions-of-hour",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Hours and minutes to total minutes",
+     "topic": "subgoal:mixed-units-to-minutes",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Meaning of mixed-number notation: 2 1/4 = 2 wholes and 1/4 of a whole",
+     "topic": "primary.fractions.mixed-numbers-improper-fractions-understand",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.fractions-concept.misreads-mixed-number-notation",
+    "mc.measurement-units.fraction-kept-in-smaller-unit",
+    "mc.measurement-units.fraction-digits-as-smaller-unit-count",
+    "mc.measurement-units.minutes-to-hours-by-dividing-by-100"
+   ],
+   "standards": [
+    "4.MD.A.2",
+    "4.8B",
+    "MA.4.M.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "minutes-as-fraction-of-hour",
+   "stage": 2,
+   "order": 12,
+   "title": "Benchmark leftover minutes as a fraction of an hour",
+   "new_element": "Reverse of the hour benchmarks: 30, 15 or 45 leftover minutes written as 1/2, 1/4 or 3/4 of an hour (the hour is the whole)",
+   "cases": "Leftover minutes of 30, 15 and 45 only, alone or after 0-9 whole hours: 30 min = 1/2 h, 15 min = 1/4 h, 45 min = 3/4 h, 90 min = 1 1/2 h, 135 min = 2 1/4 h. The hour is always named as the whole. Equivalent forms (30/60 h, 2/4 h) are accepted as correct. Other leftovers are handled in leftover-minutes-as-sixtieths.",
+   "prior": [
+    {
+     "skill": "Minutes to hours and leftover minutes",
+     "topic": "subgoal:minutes-to-hours-and-minutes",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Benchmark fractions of an hour",
+     "topic": "subgoal:benchmark-fractions-of-hour",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "A count of equal parts written as a fraction of a named whole",
+     "topic": "primary.fractions.fraction-as-part-of-whole",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Meaning of mixed-number notation (whole units plus a fractional unit)",
+     "topic": "primary.fractions.mixed-numbers-improper-fractions-understand",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.time.clock-colon-as-decimal-point",
+    "mc.reasoning-language.bare-number-without-meaning"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "4.MD.A.2",
+    "4.8B",
+    "MA.4.M.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "minutes-and-seconds",
+   "stage": 2,
+   "order": 13,
+   "title": "Minutes and seconds (1 min = 60 s)",
+   "new_element": "The equivalence 1 minute = 60 seconds, with the hour-minute procedures (x 60, groups of 60, leftover, benchmark fractions) transferred to minutes and seconds",
+   "cases": "Model 1 minute = 60 seconds on a stopwatch dial or a 60-second strip (the same 60-to-1 structure as the hour). Whole minutes to seconds, 0-9 min (5 min = 300 s); minutes and seconds to total seconds (4 min 15 s = 255 s); seconds back to minutes and seconds up to 599 s (200 s = 3 min 20 s), with 0-59 seconds left over; simple fractional minutes 1/2 min = 30 s, 1/4 min = 15 s, 3/4 min = 45 s, 1 1/2 min = 90 s. Contexts: microwave times, races, song lengths, written in words (\"3 min 20 s\"), not as m:ss displays. No calculator.",
+   "prior": [
+    {
+     "skill": "1 h = 60 min model: 60 equal smaller units make one larger unit",
+     "topic": "subgoal:hour-is-60-minutes",
+     "level": "understood",
+     "role": "transfer"
+    },
+    {
+     "skill": "n x 60 as n x 6 tens",
+     "topic": "subgoal:sixty-as-six-tens",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Hours and minutes to total minutes",
+     "topic": "subgoal:mixed-units-to-minutes",
+     "level": "accurate",
+     "role": "transfer"
+    },
+    {
+     "skill": "Minutes to hours and leftover minutes",
+     "topic": "subgoal:minutes-to-hours-and-minutes",
+     "level": "accurate",
+     "role": "transfer"
+    },
+    {
+     "skill": "Fractional hours to minutes (1/2, 1/4, 3/4 of 60)",
+     "topic": "subgoal:fractional-hours-to-minutes",
+     "level": "accurate",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.splits-final-two-digits-into-smaller-units",
+    "mc.measurement-units.mixed-units-as-digits",
+    "mc.measurement-units.minutes-to-hours-by-dividing-by-100"
+   ],
+   "standards": [
+    "4.MD.A.1",
+    "4.MD.A.2",
+    "4.8B",
+    "MA.4.M.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "hours-to-seconds",
+   "stage": 2,
+   "order": 14,
+   "title": "Hours to seconds through minutes",
+   "new_element": "Chaining two conversions (hours to minutes to seconds), giving 1 h = 3,600 s",
+   "cases": "Derive 1 h = 60 min = 60 x 60 s = 3,600 s (60 groups of 60 = 36 hundreds). Then 2 h = 7,200 s; 1/2 h = 30 min = 1,800 s; 1/4 h = 15 min = 900 s; 10 min = 600 s; and the reverse 3,600 s = 60 min = 1 h. Always through minutes, with both steps shown. Whole hours 1-2 and benchmark fractions only. No calculator.",
+   "prior": [
+    {
+     "skill": "Whole hours to minutes",
+     "topic": "subgoal:whole-hours-to-minutes",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Minutes to seconds",
+     "topic": "subgoal:minutes-and-seconds",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "n x 60 as n x 6 tens, extended to 60 x 60 = 36 hundreds",
+     "topic": "subgoal:sixty-as-six-tens",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read and write multiples of 100 beyond 1,000 as hundreds (36 hundreds = 3,600)",
+     "topic": "primary.numbers.number-sense-to-1000",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.skips-step-in-multistep-conversion",
+    "mc.mul-div.miscounts-zeros-in-product",
+    "mc.measurement-units.minutes-to-hours-by-dividing-by-100"
+   ],
+   "standards": [
+    "4.MD.A.1",
+    "5.MD.A.1",
+    "4.8B",
+    "5.7",
+    "MA.4.M.1.2",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "leftover-minutes-as-sixtieths",
+   "stage": 2,
+   "order": 15,
+   "title": "Any leftover minutes as sixtieths of an hour",
+   "new_element": "A non-benchmark leftover of r minutes written as r/60 of an hour (one minute = 1/60 h)",
+   "cases": "Leftovers other than 15/30/45 written as r/60 of an hour: 95 min = 1 35/60 h, 20 min = 20/60 h, 10 min = 10/60 h. Unsimplified fractions with denominator 60 are accepted. Practice and discussion only; not assessed.",
+   "prior": [
+    {
+     "skill": "Benchmark leftover minutes as a fraction of an hour",
+     "topic": "subgoal:minutes-as-fraction-of-hour",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "A count of equal parts written as a fraction of a named whole",
+     "topic": "primary.fractions.fraction-as-part-of-whole",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Meaning of mixed-number notation (whole units plus a fractional unit)",
+     "topic": "primary.fractions.mixed-numbers-improper-fractions-understand",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.time.clock-colon-as-decimal-point"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "5.7",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "hmm-duration-notation",
+   "stage": 3,
+   "order": 16,
+   "title": "Read and write durations in h:mm",
+   "new_element": "Colon notation for a duration (h:mm), where the minutes field never goes past 59",
+   "cases": "0-9 hours with a minutes field of 00-59; 0:05, 1:05, 1:50, 2:00; rejecting 1:75 or 0:90; displays labeled 'Duration (h:mm)', distinguished from time of day and from m:ss timers",
+   "prior": [
+    {
+     "skill": "Minutes to hours and leftover minutes",
+     "topic": "subgoal:minutes-to-hours-and-minutes",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Hours and minutes to total minutes",
+     "topic": "subgoal:mixed-units-to-minutes",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.leftover-too-large",
+    "mc.time.clock-time-vs-duration",
+    "mc.time.digital-minutes-field-leading-zero"
+   ],
+   "standards": [
+    "4.MD.A.2",
+    "5.MD.A.1",
+    "4.8C",
+    "5.7",
+    "MA.4.M.2.1",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "decimal-hours-to-minutes-benchmarks",
+   "stage": 3,
+   "order": 17,
+   "title": "Benchmark decimal hours to h:mm",
+   "new_element": "The decimal part of an hour read as a fraction of the 60-minute hour",
+   "cases": ".5, .25, .75 and .0 only, with a whole part of 0-9: 1.5 h = 1 h 30 min = 1:30; 2.25 h = 2:15; 0.75 h = 0:45",
+   "prior": [
+    {
+     "skill": "Benchmark fractions of an hour",
+     "topic": "subgoal:benchmark-fractions-of-hour",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "h:mm duration notation",
+     "topic": "subgoal:hmm-duration-notation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Decimal-fraction benchmarks 0.5 = 1/2, 0.25 = 1/4, 0.75 = 3/4 (4.NF.C.6)",
+     "topic": "primary.fractions.fraction-decimal-simple",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.decimal-part-as-smaller-unit"
+   ],
+   "standards": [
+    "4.MD.A.2",
+    "5.MD.A.1",
+    "5.7",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "minutes-to-decimal-hours-benchmarks",
+   "stage": 3,
+   "order": 18,
+   "title": "Benchmark minutes to decimal hours",
+   "new_element": "Reverse direction: leftover minutes written as a decimal fraction of an hour",
+   "cases": "Leftover minutes of 15, 30 and 45 with 0-9 whole hours (2 h 45 min = 2.75 h; 1:30 = 1.5 h); reading a calculator result such as 150 / 60 = 2.5 as 2 h 30 min",
+   "prior": [
+    {
+     "skill": "Benchmark decimal hours to h:mm",
+     "topic": "subgoal:decimal-hours-to-minutes-benchmarks",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Leftover minutes as a fraction of an hour",
+     "topic": "subgoal:minutes-as-fraction-of-hour",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Benchmark fraction-decimal equivalents",
+     "topic": "primary.fractions.fraction-decimal-simple",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.decimal-part-as-smaller-unit"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "5.7",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "tenths-of-an-hour",
+   "stage": 3,
+   "order": 19,
+   "title": "Tenths of an hour (0.1 h = 6 min)",
+   "new_element": "The tenth-of-an-hour unit: 0.1 h = 1/10 of 60 = 6 minutes",
+   "cases": "Derive 0.1 h = 1/10 of 60 min = 60 / 10 = 6 min, then tenths only (0.1-0.9 h) by counting six-minute groups: 1.4 h = 1 h 24 min (4 x 6); 18 min = 0.3 h (18 / 6); 1.3 h = 1.30 h = 1 h 18 min. Optional and not assessed, items marked \"calculator\" (x 60): hundredths that give whole minutes, i.e. multiples of 0.05 h (0.05 h = 3 min, 0.35 h = 21 min). Hundredths that give fractional minutes (0.01 h = 0.6 min) are excluded unless fractional minutes are taught separately.",
+   "prior": [
+    {
+     "skill": "Benchmark decimal hours to h:mm",
+     "topic": "subgoal:decimal-hours-to-minutes-benchmarks",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Tenths as decimal fractions, 0.1 = 1/10 and 0.3 = 0.30 (4.NF.C.6)",
+     "topic": "primary.fractions.fraction-decimal-simple",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Division facts 60 / 10 = 6 and n / 6 (18 / 6 = 3)",
+     "topic": "primary.numbers.division-facts",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "6 x n facts",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.decimal-part-as-smaller-unit"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "5.7",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "justify-equal-durations",
+   "stage": 3,
+   "order": 20,
+   "title": "Justify whether h:mm and decimal-hour expressions are equal",
+   "new_element": "An argument that compares two notations by converting both to a common unit",
+   "cases": "Equal and unequal pairs, with decimals limited to tenths and .25/.50/.75: 1:30 vs 1.50 h (equal); 1:30 vs 1.30 h (not equal, 90 vs 78 min); 2:00 vs 2.00 h; 2.5 h vs 2 h 40 min; 3.30 h vs 3 h 30 min (198 vs 210 min). Evidence must use a common unit (minutes).",
+   "prior": [
+    {
+     "skill": "h:mm duration notation",
+     "topic": "subgoal:hmm-duration-notation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Benchmark decimal hours to h:mm",
+     "topic": "subgoal:decimal-hours-to-minutes-benchmarks",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Tenths of an hour",
+     "topic": "subgoal:tenths-of-an-hour",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Hours and minutes to total minutes",
+     "topic": "subgoal:mixed-units-to-minutes",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.decimal-part-as-smaller-unit",
+    "mc.exponents-roots.decimal-scientific-forms-incompatible"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "5.7",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "apply-notation-in-context",
+   "stage": 3,
+   "order": 21,
+   "title": "Use the right notation in a real-world context",
+   "new_element": "Choosing and converting to the representation that the context asks for",
+   "cases": "Timesheets or forms that ask for \"hours (decimal)\" or \"h:mm\" (practice log, volunteer-hours form, time-worked entry without pay); comparing race or practice times; correcting a wrong entry. Durations within 0-9 hours; decimals limited to tenths and .25/.50/.75. No pay calculations in the core (see pay-for-time-worked, extension). No midnight crossings and no new arithmetic.",
+   "prior": [
+    {
+     "skill": "Justify equal durations across notations",
+     "topic": "subgoal:justify-equal-durations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Benchmark minutes to decimal hours",
+     "topic": "subgoal:minutes-to-decimal-hours-benchmarks",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.decimal-part-as-smaller-unit"
+   ],
+   "standards": [
+    "4.MD.A.2",
+    "5.MD.A.1",
+    "4.8C",
+    "5.7",
+    "MA.4.M.2.1",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "pay-for-time-worked",
+   "stage": 3,
+   "order": 22,
+   "title": "Pay for time worked (extension)",
+   "new_element": "Hourly pay: total pay = whole hours x rate + the same fraction of the rate for the part of an hour",
+   "cases": "Hourly pay in $ for durations of whole hours plus a half or quarter hour, given as h:mm or decimal hours (2:30 = 2.5 h; 3.25 h = 3 h 15 min). Whole-dollar rates from $2 to $10 per hour; for quarter hours the rate is a multiple of $4 and for half hours a multiple of $2, so pay is a whole number of dollars ($8/h for 2 h 15 min = $16 + $2 = $18). Pay = whole hours x rate plus the same fraction of the rate. Contexts: dog walking, babysitting, a timesheet. No calculator.",
+   "prior": [
+    {
+     "skill": "Use the right notation in a timesheet context",
+     "topic": "subgoal:apply-notation-in-context",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Benchmark decimal hours to h:mm",
+     "topic": "subgoal:decimal-hours-to-minutes-benchmarks",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiplication facts up to 10 x 10",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Division facts for half or a quarter of the rate (8 / 4 = 2)",
+     "topic": "primary.numbers.division-facts",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.combine-mismatched-units",
+    "mc.measurement-units.decimal-part-as-smaller-unit"
+   ],
+   "standards": [
+    "4.MD.A.2",
+    "4.8C",
+    "MA.4.M.2.1"
+   ],
+   "scope": "extension"
+  }
+ ]
+}

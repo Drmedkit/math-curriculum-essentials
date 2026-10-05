@@ -1,0 +1,921 @@
+{
+ "id": "primary.ratios.calculate-sales-tax",
+ "title": "Calculate sales tax, totals, and pre-tax prices",
+ "strand": "Ratios & Percentages",
+ "grade": "7",
+ "grade_note": "7",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "On a receipt or price tag, identify the pre-tax price (subtotal), the tax rate, the tax amount and the total. Explain that total = pre-tax price + tax, and show on a tape diagram or double number line that the pre-tax price is 100% for the given rate. Correct on at least 4 of 5 varied receipts (provisional cutoff, to calibrate in pilot); no calculator."
+  },
+  {
+   "stage": 2,
+   "text": "Given an explicit sales tax rate (a whole or decimal percent such as 6% or 8.25%) and either one fully taxable pre-tax price or a multi-item purchase whose tax-exempt items are stated, calculate the tax on the taxable amount, rounded once to the nearest cent, and the total. Label both, and check the tax between a lower and an upper benchmark (e.g. 5% and 10% for a 7% rate). Exact-cent cases come first and are done without a calculator; cases that need rounding use a basic calculator. At least 9 of 10 tax-and-total pairs correct (provisional cutoff, to calibrate in pilot)."
+  },
+  {
+   "stage": 3,
+   "text": "(a) Work backward from exact (unrounded) amounts: find the tax rate from a receipt (tax / pre-tax price), the pre-tax price from the tax amount (tax / rate), and the pre-tax price from the total (total / (1 + r)), checking each forward. (b) Explain with a diagram and with B + rB = (1 + r)B why the pre-tax price is the 100% base, and why subtracting r% of the total does not give the pre-tax price. (c) With tax rounded to the cent, treat a backward answer as a candidate: for price-from-total, check the candidate and its neighboring cents to decide uniqueness; for price-from-tax, search outward to the first failing price on each side before claiming the full range; for a rate, report the approximate quotient and forward-check a supplied candidate rate. Find the most expensive pre-tax price a budget allows, and compare purchase options by their tax-inclusive totals."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "7.RP.A.3",
+   "6.RP.A.3.c",
+   "7.EE.A.2",
+   "7.EE.B.3",
+   "6.NS.B.3",
+   "5.NBT.A.1"
+  ],
+  "teks": [
+   "7.13A",
+   "7.4D",
+   "6.5B",
+   "6.5C",
+   "6A.4B",
+   "5.10A"
+  ],
+  "best": [
+   "MA.7.AR.3.1",
+   "MA.6.AR.3.4",
+   "MA.7.NSO.1.2",
+   "MA.6.NSO.2.1",
+   "MA.912.FL.1.1"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.measurement.money-decimals-dollars-cents",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "identify-quantities",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.ratios.percent-of-quantity",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "tax-whole-rate",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.decimal-arithmetic",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "total-two-step",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.round-decimals",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "round-to-cent",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.decimal-multiplication-advanced",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "decimal-rate",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.calculator-reasoned-use",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "round-to-cent",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "rate-from-receipt",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.ratios.what-percentage-is-this",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "rate-from-receipt",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-09-algebraic-expressions",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "total-multiplier",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.ratios.find-original-from-percentage",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "price-from-tax",
+   "kind": "required",
+   "role": "component",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.ratios.find-original-from-percentage",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "price-from-tax",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "identify-quantities",
+   "stage": 1,
+   "order": 1,
+   "title": "Name pre-tax price (subtotal), tax amount and total on a receipt; total = subtotal + tax",
+   "new_element": "The additive structure of a sales-tax transaction: total = pre-tax price + tax amount, with the marked price excluding tax",
+   "cases": "[no calculator] Single taxable item; simple receipts with subtotal/tax/total lines, with the entries in different orders; verbal purchase descriptions; amounts $1-$1,000. The US marked/shelf price is BEFORE tax. Includes defining sales tax as a charge added at the register (TEKS 5.10A). No rate calculation.",
+   "prior": [
+    {
+     "skill": "Read dollar-and-cent decimal notation ($12.40, $0.85, $40.00)",
+     "topic": "primary.measurement.money-decimals-dollars-cents",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Additive part-part-whole relationship",
+     "topic": "primary.numbers.number-bonds",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.shelf-price-includes-sales-tax",
+    "mc.percent.change-reported-as-final-amount"
+   ],
+   "standards": [
+    "7.RP.A.3",
+    "5.10A",
+    "7.13A",
+    "6A.4B",
+    "MA.7.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "rate-vs-amount",
+   "stage": 1,
+   "order": 2,
+   "title": "Distinguish the tax rate (%) from the tax amount ($)",
+   "new_element": "The tax rate is a percent (per $100 of price), not a dollar amount",
+   "cases": "[no calculator] Receipts and descriptions that show both a rate (5%, 7%, 8.25%) and an amount; distractors where the rate number looks like a dollar amount (7% vs $7).",
+   "prior": [
+    {
+     "skill": "identify-quantities",
+     "topic": "subgoal:identify-quantities",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Percent as a rate per 100",
+     "topic": "primary.ratios.percentage-concept-introduction",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.adds-or-subtracts-percent-numeral",
+    "mc.percent.percent-as-fixed-amount"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "7.RP.A.3",
+    "5.10A",
+    "7.13A",
+    "6A.4B",
+    "MA.7.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "pretax-is-100",
+   "stage": 1,
+   "order": 3,
+   "title": "Show the pre-tax price as the whole (100%) on a tape diagram or double number line",
+   "new_element": "The pre-tax price is the reference whole (100%) for the tax rate",
+   "cases": "[no calculator] Whole-number rates 5%-10%, prices that are multiples of $10 or $20; label both the percent scale and the dollar scale, including where the total (e.g. 105%) sits.",
+   "prior": [
+    {
+     "skill": "Percent of a whole on a tape diagram / double number line",
+     "topic": "primary.ratios.percentage-concept-introduction",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "rate-vs-amount",
+     "topic": "subgoal:rate-vs-amount",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.new-or-estimate-as-base"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "7.RP.A.3",
+    "6.5B",
+    "7.13A",
+    "6A.4B",
+    "MA.6.AR.3.4",
+    "MA.7.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "tax-whole-rate",
+   "stage": 2,
+   "order": 4,
+   "title": "Calculate the tax amount for a whole-number rate on a friendly price",
+   "new_element": "Applying percent-of-a-quantity to the pre-tax price to get the tax amount",
+   "cases": "[no calculator] Whole-number rates 5%-10%; non-integer rates such as 7.5% excluded; prices $20-$200 in whole dollars or simple cents; products exact to the cent, no rounding. Usable on its own as a grade-6 percent-of application (6.RP.A.3.c).",
+   "prior": [
+    {
+     "skill": "Find a percent of a given whole",
+     "topic": "primary.ratios.percent-of-quantity",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "pretax-is-100",
+     "topic": "subgoal:pretax-is-100",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.percent-numeral-without-dividing-by-100",
+    "mc.decimals.dollars-cents-point-misplaced",
+    "mc.percent.reads-p-percent-as-one-pth"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "7.RP.A.3",
+    "6.5B",
+    "7.13A",
+    "6A.4B",
+    "MA.6.AR.3.4",
+    "MA.7.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "total-two-step",
+   "stage": 2,
+   "order": 5,
+   "title": "Compute the total = pre-tax price + tax amount (two-step)",
+   "new_element": "Coordinating the tax calculation and the addition as one two-step procedure",
+   "cases": "[no calculator] Same ranges as tax-whole-rate; prices with cents (e.g. $18.75); addition with and without regrouping; include a 0% rate.",
+   "prior": [
+    {
+     "skill": "tax-whole-rate",
+     "topic": "subgoal:tax-whole-rate",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add dollar-and-cent amounts with regrouping",
+     "topic": "primary.numbers.decimal-arithmetic",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.adds-or-subtracts-percent-numeral",
+    "mc.percent.change-reported-as-final-amount",
+    "mc.percent.wrong-direction-of-change"
+   ],
+   "standards": [
+    "7.RP.A.3",
+    "7.EE.B.3",
+    "7.4D",
+    "7.13A",
+    "6A.4B",
+    "MA.7.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "extend-place-value",
+   "stage": 2,
+   "order": 6,
+   "title": "Extend decimal place value beyond hundredths to the hundred-thousandths",
+   "new_element": "Places past hundredths (thousandths, ten-thousandths, hundred-thousandths), each 1/10 of the place to its left, built by repeated division by 10",
+   "cases": "[no calculator] Place-value chart extended one place at a time (0.01 / 10 = 0.001, 0.001 / 10 = 0.0001, ...); read and write 0.0825, 0.08875, 0.005, 0.075; compare such decimals with 0.08 and 0.09; name the hundredths and thousandths digits of a calculator display such as 1.649175. Entry probe: a student who passes the probe goes straight to convert-decimal-percent (targeted practice only on a miss).",
+   "prior": [
+    {
+     "skill": "Decimal place value (tenths, hundredths) and the 1/10 relationship between adjacent places",
+     "topic": "primary.numbers.decimals-place-value",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.names-wrong-place-unit",
+    "mc.decimals.more-fractional-positions-means-greater"
+   ],
+   "standards": [
+    "5.NBT.A.1",
+    "6.NS.B.3",
+    "7.RP.A.3",
+    "7.13A",
+    "MA.6.NSO.2.1",
+    "MA.7.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "convert-decimal-percent",
+   "stage": 2,
+   "order": 7,
+   "title": "Convert a non-integer percent rate (6.25%, 7.5%, 8.875%) to its decimal multiplier",
+   "new_element": "Dividing a percent that already has decimal digits by 100 (8.25% = 0.0825), checked against the neighboring whole percents",
+   "cases": "[no calculator] Conversion only, with no tax context. Rates with 1-3 decimal places (7.5%, 6.25%, 8.25%, 8.875%) mixed with whole rates (6%, 10%) and a rate below 1% (0.5%). Write the decimal and say whether it lies between the decimals for the neighboring whole percents (0.08 < 0.0825 < 0.09).",
+   "prior": [
+    {
+     "skill": "Convert whole-number percents to decimals (shift two places)",
+     "topic": "primary.ratios.convert-percentage-fraction-decimal",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "extend-place-value",
+     "topic": "subgoal:extend-place-value",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "rate-vs-amount",
+     "topic": "subgoal:rate-vs-amount",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.dollars-cents-point-misplaced"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "7.RP.A.3",
+    "7.EE.B.3",
+    "6.5C",
+    "7.13A",
+    "MA.7.NSO.1.2",
+    "MA.7.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "decimal-rate",
+   "stage": 2,
+   "order": 8,
+   "title": "Compute the tax with a non-integer US rate (multi-place decimal multiplier), exact-cent products",
+   "new_element": "Computing the tax with a multi-place decimal multiplier that comes from a non-integer rate",
+   "cases": "[no calculator] Rates with 1-3 decimal places. Prices chosen so the product is exact to the cent ($24 at 7.5% = $1.80, $80 at 8.25% = $6.60, $60 at 8.25% = $4.95, $40 at 6.25% = $2.50). Written decimal-by-decimal multiplication by hand. Calculator products that need rounding come in round-to-cent.",
+   "prior": [
+    {
+     "skill": "convert-decimal-percent",
+     "topic": "subgoal:convert-decimal-percent",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a decimal by a decimal (price x rate decimal), placing the decimal point",
+     "topic": "primary.numbers.decimal-multiplication-advanced",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "tax-whole-rate",
+     "topic": "subgoal:tax-whole-rate",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.product-decimal-scale-not-preserved",
+    "mc.percent.percent-numeral-without-dividing-by-100"
+   ],
+   "standards": [
+    "6.NS.B.3",
+    "7.RP.A.3",
+    "7.EE.B.3",
+    "7.13A",
+    "6A.4B",
+    "MA.6.NSO.2.1",
+    "MA.7.AR.3.1",
+    "MA.912.FL.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "round-to-cent",
+   "stage": 2,
+   "order": 9,
+   "title": "Round the computed tax once to the nearest cent, then add it to get the total",
+   "new_element": "Choosing the rounding point in a money calculation (round the tax once, before adding)",
+   "cases": "[calculator] Products with 3+ decimal places, computed with a basic calculator; round-up, round-down and exact half-cent cases (classroom rule: half rounds up, e.g. $10.50 at 7% = 0.735 -> $0.74); the supplied rate stays unrounded.",
+   "prior": [
+    {
+     "skill": "Round decimals to hundredths",
+     "topic": "primary.numbers.round-decimals",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Enter a multiplication on a calculator correctly and test the display against an estimate",
+     "topic": "primary.numbers.calculator-reasoned-use",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "decimal-rate",
+     "topic": "subgoal:decimal-rate",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "total-two-step",
+     "topic": "subgoal:total-two-step",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.more-digits-more-accurate",
+    "mc.decimals.truncates-instead-of-rounding",
+    "mc.decimals.intermediate-precision-always-invalid"
+   ],
+   "standards": [
+    "7.RP.A.3",
+    "7.EE.B.3",
+    "7.13A",
+    "6A.4B",
+    "MA.7.AR.3.1",
+    "MA.912.FL.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "benchmark-check",
+   "stage": 2,
+   "order": 10,
+   "title": "Check a tax result against a lower and an upper benchmark bound",
+   "new_element": "Using a lower and an upper benchmark bound to accept or reject a tax result",
+   "cases": "[no calculator for the bounds] Rates 0%-10%. Bracket the rate between benchmarks: 5% and 10% for a 7% rate, and 8 x 1% and 9 x 1% for 8.25%. Given worked answers, some correct, some 10x too large and some 10x too small. Allow rounding tolerance of a cent.",
+   "prior": [
+    {
+     "skill": "Benchmark percents 10% and 1%, and 5% as half of 10%",
+     "topic": "primary.ratios.calculate-benchmark-percents",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "tax-whole-rate (whole-rate taxes as bounds)",
+     "topic": "subgoal:tax-whole-rate",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "round-to-cent",
+     "topic": "subgoal:round-to-cent",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.trusts-calculator-display",
+    "mc.estimation.one-sided-bound-check"
+   ],
+   "standards": [
+    "7.EE.B.3",
+    "7.RP.A.3",
+    "7.13A",
+    "MA.7.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "taxable-subtotal",
+   "stage": 2,
+   "order": 11,
+   "title": "Multi-item purchase: tax the taxable subtotal, excluding items stated as tax-exempt",
+   "new_element": "The taxable subtotal (not each item, not exempt items) as the base",
+   "cases": "[calculator allowed] 2-4 items; all taxable vs some stated exempt (e.g. groceries); tax on the subtotal, not item by item; exemptions always stated in the problem. Included in the stage-2 goal.",
+   "prior": [
+    {
+     "skill": "round-to-cent",
+     "topic": "subgoal:round-to-cent",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Column addition of several money amounts",
+     "topic": "primary.numbers.decimal-arithmetic",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.tax-rate-as-flat-per-item-charge",
+    "mc.finance.taxes-exempt-items"
+   ],
+   "standards": [
+    "7.RP.A.3",
+    "7.EE.B.3",
+    "7.4D",
+    "7.13A",
+    "6A.4B",
+    "MA.7.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "rate-from-receipt",
+   "stage": 3,
+   "order": 12,
+   "title": "Work backward to the tax rate from a receipt with exact tax (rate = tax / pre-tax price)",
+   "new_element": "Finding the rate in the inverse direction, dividing the tax by the pre-tax base",
+   "cases": "[no calculator for whole-rate answers; calculator allowed for non-integer rates] Exact, unrounded tax amounts only (tax = rate x taxable amount exactly); one fully taxable item or a supplied taxable subtotal. Given price and tax, or given price and total (subtract first, including subtraction across zeros such as $40.23 - $37.25 = $2.98). Rates that come out whole (8%) and non-integer ($3.55 on $56.80 = 6.25%). Framed as finding the local rate from a receipt. Rounded receipt tax is handled in rounded-receipt-check.",
+   "prior": [
+    {
+     "skill": "Find what percent a part is of a whole",
+     "topic": "primary.ratios.what-percentage-is-this",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Divide by a decimal divisor (2.98 / 37.25)",
+     "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract dollar-and-cent amounts, including across zeros",
+     "topic": "primary.numbers.decimal-arithmetic",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "pretax-is-100",
+     "topic": "subgoal:pretax-is-100",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "total-two-step",
+     "topic": "subgoal:total-two-step",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.new-or-estimate-as-base"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "7.RP.A.3",
+    "6.5B",
+    "7.4D",
+    "7.13A",
+    "MA.6.AR.3.4",
+    "MA.7.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "price-from-tax",
+   "stage": 3,
+   "order": 13,
+   "title": "Work backward to the pre-tax price from an exact tax amount and the rate",
+   "new_element": "Recognizing the tax amount as the known part and the pre-tax price as the unknown whole in a tax context, recovered as tax / rate (extends the whole-from-part-and-percent method to decimal rates)",
+   "cases": "[no calculator for whole rates; calculator allowed for divisors such as 0.0625] Exact (unrounded) tax amounts and positive rates only; a single fully taxable item. Use a ratio table, a tape diagram or division by the rate decimal; the equation 0.06p = 3.60 may be shown as an optional comparison. Whole-dollar answers first, then cent answers ($3.55 at 6.25% gives $56.80). A rounded receipt tax can fit many prices, so it is excluded here and handled in rounded-receipt-check.",
+   "prior": [
+    {
+     "skill": "See a given amount as a percent of an unknown whole (whole = 100%)",
+     "topic": "primary.ratios.find-original-from-percentage",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "tax-whole-rate",
+     "topic": "subgoal:tax-whole-rate",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "convert-decimal-percent",
+     "topic": "subgoal:convert-decimal-percent",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Divide by a decimal divisor (3.60 / 0.06, 3.55 / 0.0625)",
+     "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.multiplies-by-rate-when-dividing-needed"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "7.RP.A.3",
+    "6.5B",
+    "7.13A",
+    "MA.6.AR.3.4",
+    "MA.7.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "total-multiplier",
+   "stage": 3,
+   "order": 14,
+   "title": "Explain and use the total multiplier: total = (1 + r) x price, so 8% tax gives 1.08",
+   "new_element": "1 + r as the tax-inclusive multiplier (the total is more than 100% of the price)",
+   "cases": "[no calculator for whole rates; calculator allowed for decimal rates] Whole and non-integer rates; compare with the two-step method on the same item. Both representations are required: the tape diagram 100% + 8% = 108% and the expression B + 0.08B = 1.08B. Placed directly before price-from-total (resolution 83-Q2); stage 2 uses only the two-step method.",
+   "prior": [
+    {
+     "skill": "Equivalent expressions: combine B + 0.08B into 1.08B by the distributive property (source stage 3)",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "pretax-is-100",
+     "topic": "subgoal:pretax-is-100",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "total-two-step",
+     "topic": "subgoal:total-two-step",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "convert-decimal-percent",
+     "topic": "subgoal:convert-decimal-percent",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.change-reported-as-final-amount",
+    "mc.fractions-concept.fraction-must-be-less-than-one",
+    "mc.percent.appends-rate-digits-after-one"
+   ],
+   "standards": [
+    "7.EE.A.2",
+    "7.RP.A.3",
+    "7.4D",
+    "7.13A",
+    "MA.7.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "price-from-total",
+   "stage": 3,
+   "order": 15,
+   "title": "Work backward to the pre-tax price from an exact total and the rate (total / (1 + r)) and check forward",
+   "new_element": "Undoing the total multiplier by division",
+   "cases": "[no calculator for whole-dollar answers at whole rates; calculator for divisors such as 1.0625] Totals built from exact (unrounded) tax. Whole-dollar prices first ($54 at 8%), then cent prices ($60.35 at 6.25% gives $56.80); rates 0%-10%. The arithmetic form (54 / 1.08) is the taught method; the equation form 1.08p = 54 is shown only as an optional comparison (7.EE.B.4.a), not required (resolution 83-Q3). Framed as a torn receipt or a budget.",
+   "prior": [
+    {
+     "skill": "total-multiplier",
+     "topic": "subgoal:total-multiplier",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Divide by a non-integer decimal divisor such as 1.08",
+     "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Enter a division on a calculator correctly and test it against an estimate",
+     "topic": "primary.numbers.calculator-reasoned-use",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "total-two-step (forward check)",
+     "topic": "subgoal:total-two-step",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.divides-by-rate-to-undo-change",
+    "mc.percent.adds-or-subtracts-percent-numeral",
+    "mc.percent.opposite-percent-to-undo-change"
+   ],
+   "standards": [
+    "7.RP.A.3",
+    "7.EE.A.2",
+    "7.EE.B.3",
+    "7.4D",
+    "7.13A",
+    "MA.7.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "explain-subtract-fails",
+   "stage": 3,
+   "order": 16,
+   "title": "Justify why subtracting r% of the total does not undo an r% tax",
+   "new_element": "A written argument about the change of reference whole in an attempted inverse",
+   "cases": "[no calculator] Critique a worked error; argue with a tape diagram (8% of a larger whole is larger) or with p + 0.08p = 1.08p; test with a concrete number.",
+   "prior": [
+    {
+     "skill": "pretax-is-100",
+     "topic": "subgoal:pretax-is-100",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "total-multiplier",
+     "topic": "subgoal:total-multiplier",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "price-from-total",
+     "topic": "subgoal:price-from-total",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.adds-successive-percent-changes"
+   ],
+   "standards": [
+    "7.EE.A.2",
+    "7.RP.A.3",
+    "7.4D",
+    "MA.7.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "rounded-receipt-check",
+   "stage": 3,
+   "order": 17,
+   "title": "Work backward from a receipt with rounded tax: the answer is a candidate, confirmed by forward checks",
+   "new_element": "A backward answer from rounded tax is only a candidate (possibly one of several), confirmed by forward checks with the rounding rule",
+   "cases": "[calculator] Known rate (cases a, b) and the half-up rule from round-to-cent; constructed consistent receipts. Each case has its own procedure. (a) Price from a total: the quotient gives a cent candidate; check it forward with rounded tax, then check both neighboring cents to decide whether the price is unique ($21.64 at 8.25%: $19.99 gives $21.64, $19.98 gives $21.63, $20.00 gives $21.65, so $19.99 is the only price). (b) Price from a rounded tax amount: many prices fit; to claim the complete range, step outward from the quotient cent by cent on each side until a price fails ($3.60 at 6%: $59.91 gives $3.59 and $60.09 gives $3.61, so every price from $59.92 to $60.08 fits). (c) Rate from a rounded receipt: report the quotient as an approximate rate ($1.65 / $19.99 = 8.254...%), then forward-check supplied candidate rates (8%, 8.25%, 8.5%) to find which reproduce the receipt (only 8.25% gives $1.65).",
+   "prior": [
+    {
+     "skill": "round-to-cent",
+     "topic": "subgoal:round-to-cent",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "price-from-total",
+     "topic": "subgoal:price-from-total",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "price-from-tax",
+     "topic": "subgoal:price-from-tax",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "rate-from-receipt",
+     "topic": "subgoal:rate-from-receipt",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.rounded-value-treated-as-exact",
+    "mc.reasoning-language.checked-candidates-prove-completeness"
+   ],
+   "standards": [
+    "7.EE.B.3",
+    "7.RP.A.3",
+    "7.13A",
+    "MA.7.AR.3.1",
+    "MA.912.FL.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "budget-max-price",
+   "stage": 3,
+   "order": 18,
+   "title": "Find the most expensive pre-tax price a budget allows when the tax is rounded to the cent",
+   "new_element": "Establishing the maximum affordable cent price by testing candidates forward until the next cent exceeds the budget",
+   "cases": "[calculator] Single taxable item; stated rate; half-up rounding of the tax. Start from budget / (1 + r) truncated to the cent as a safe candidate. Compute its rounded tax and total, then step up one cent at a time while the total stays within budget. The maximum is established when the next cent goes over, because the total never decreases as the price rises. Include cases where the truncated quotient is already the maximum ($30 at 6%: $28.30, since $28.31 gives $30.01) and cases where one more cent still fits ($50 at 8.25%: $46.19).",
+   "prior": [
+    {
+     "skill": "price-from-total",
+     "topic": "subgoal:price-from-total",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "round-to-cent",
+     "topic": "subgoal:round-to-cent",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "rounded-receipt-check",
+     "topic": "subgoal:rounded-receipt-check",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.fixed-rounding-rule-for-rounded-tax-boundary"
+   ],
+   "standards": [
+    "7.EE.B.3",
+    "7.RP.A.3",
+    "7.4D",
+    "7.13A",
+    "MA.7.AR.3.1",
+    "MA.912.FL.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "compare-totals",
+   "stage": 3,
+   "order": 19,
+   "title": "Compare purchase options by tax-inclusive totals under two stated rates",
+   "new_element": "Comparing purchase options by tax-inclusive totals rather than by shelf prices or rates alone",
+   "cases": "[calculator] Two stores or states with different stated (hypothetical) rates (one may be 0%); shelf prices that disagree with the totals in at least half the items; whole and non-integer rates; totals rounded to the cent.",
+   "prior": [
+    {
+     "skill": "round-to-cent",
+     "topic": "subgoal:round-to-cent",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "decimal-rate",
+     "topic": "subgoal:decimal-rate",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "total-two-step",
+     "topic": "subgoal:total-two-step",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.pretax-price-only-choice",
+    "mc.finance.sales-tax-rate-only-choice"
+   ],
+   "standards": [
+    "7.RP.A.3",
+    "7.EE.B.3",
+    "7.4D",
+    "7.13A",
+    "MA.7.AR.3.1",
+    "MA.912.FL.1.1"
+   ],
+   "scope": "core"
+  }
+ ]
+}

@@ -1,0 +1,674 @@
+{
+ "id": "primary.ratios.calculate-simple-interest",
+ "title": "Calculate simple interest",
+ "strand": "Ratios & Percentages",
+ "grade": "7",
+ "grade_note": "7",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "In a savings situation or a one-year loan repaid at year end, identify the principal (in dollars), the annual interest rate (in %) and the time (in years), and explain that one year's interest is that percent of the original principal."
+  },
+  {
+   "stage": 2,
+   "text": "Given a principal and an annual simple-interest rate (including rates such as 2.5% or 3.5%), calculate and separately label the interest for one year and the ending savings balance or amount owed, assuming no other transactions, rounding interest to the nearest cent when needed."
+  },
+  {
+   "stage": 3,
+   "text": "Use a year-by-year table to explain why simple interest adds the same amount every year, then apply I = P x r x t with whole years and with months written as a fraction of a year to find total interest and the ending balance or amount owed for savings and loans. Using a supplied 2-3 year table with interest credited once a year, explain why compound interest is calculated on the latest balance, why both rules give equal balances after year 1 and why the gap then grows, and decide which rule favors a saver and which a borrower."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "7.RP.A.3",
+   "6.RP.A.3.c",
+   "7.EE.A.2",
+   "7.EE.B.3",
+   "HSF-LE.A.1.c"
+  ],
+  "teks": [
+   "7.4D",
+   "7.13E",
+   "8.12A",
+   "8.12D",
+   "7A.4A",
+   "7A.4B"
+  ],
+  "best": [
+   "MA.7.AR.3.1",
+   "MA.912.FL.3.1"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.ratios.percent-of-quantity",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "interest-friendly",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.decimal-arithmetic",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "new-balance",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.measurement.money-decimals-dollars-cents",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "identify-principal",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.round-decimals",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "round-to-cent",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.decimal-multiplication-advanced",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "interest-decimal-rates",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.ratios.understand-rates",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "match-rate-period",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.data.read-table-simple",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "simple-multi-year",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.ratios.calculate-percentage-change",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "compound-year-by-year",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.fractions.fraction-decimal-percentage-extend",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "interest-decimal-rates",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "identify-principal",
+   "stage": 1,
+   "order": 1,
+   "title": "Identify the principal as the starting amount that earns interest",
+   "new_element": "Principal as the original reference amount (the 100% base)",
+   "cases": "Savings situations with one starting deposit of $100-$10,000 and no later transactions; whole-dollar amounts first, then amounts with cents; a labeled starting-amount diagram; include contexts where the ending savings balance is also given. No calculator (no computation).",
+   "prior": [
+    {
+     "skill": "Read dollar-and-cent notation ($1,250.00) and tell money amounts apart from percents and durations",
+     "topic": "primary.measurement.money-decimals-dollars-cents",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Decimal place value to hundredths",
+     "topic": "primary.numbers.decimals-place-value",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.principal-misidentified-as-interest-or-ending-balance"
+   ],
+   "standards": [
+    "7.RP.A.3",
+    "7.4D",
+    "MA.7.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "rate-as-percent-of-principal",
+   "stage": 1,
+   "order": 2,
+   "title": "Interpret the interest rate as a percent of the principal",
+   "new_element": "Interest rate as a percent applied to the principal (r per $100 of principal)",
+   "cases": "One-year examples; rates 1%, 5%, 10%, then 2.5% and 0.5%; per-$100 representation; contrast the rate (%) with the dollar interest; principals other than $100. No calculator.",
+   "prior": [
+    {
+     "skill": "Percent as a rate per 100 of a reference whole",
+     "topic": "primary.ratios.percentage-concept-introduction",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Benchmark percents of an amount (10%, 1%)",
+     "topic": "primary.ratios.calculate-benchmark-percents",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Principal as the reference amount",
+     "topic": "subgoal:identify-principal",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.percent-as-fixed-amount"
+   ],
+   "standards": [
+    "7.RP.A.3",
+    "6.RP.A.3.c",
+    "7.4D",
+    "MA.7.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "match-rate-period",
+   "stage": 1,
+   "order": 3,
+   "title": "Check that the time period matches the annual rate",
+   "new_element": "Matching the rate's time unit (per year) to the duration of the deposit or loan",
+   "cases": "Rates always stated 'per year'; one-year duration; annual vs monthly wording used only to spot a mismatch; no partial-year calculations in this stage (they come in fractional-years). No calculator.",
+   "prior": [
+    {
+     "skill": "Rate language: 'per' as a quantity per unit (per year)",
+     "topic": "primary.ratios.understand-rates",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Rate as a percent of the principal",
+     "topic": "subgoal:rate-as-percent-of-principal",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.combine-mismatched-units"
+   ],
+   "standards": [
+    "7.RP.A.3",
+    "7.4D",
+    "MA.7.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "savings-and-loan-contexts",
+   "stage": 1,
+   "order": 4,
+   "title": "Identify principal, annual rate and one-year duration in a simple loan context",
+   "new_element": "Loan context: the principal is the amount borrowed and interest is an amount owed by the borrower, not earned by a saver",
+   "cases": "Hypothetical one-year loans with no interim repayments, repaid in full (principal plus interest) at the end of the year; amounts $100-$10,000; rate always per year. First loan contexts with no extra numbers, side by side with the matching savings context (interest earned vs interest owed). Only after that, add one genuinely irrelevant number that does not change principal, rate or time (price of an unrelated purchase, the borrower's age, an account number). No monthly payments, monthly deposits or other transactions. Contexts: savings accounts, CDs, car or student loans. No calculator.",
+   "prior": [
+    {
+     "skill": "Principal, rate and period identified in savings contexts",
+     "topic": "subgoal:match-rate-period",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.principal-misidentified-as-interest-or-ending-balance",
+    "mc.finance.borrower-receives-interest",
+    "mc.percent.percent-as-fixed-amount"
+   ],
+   "standards": [
+    "7.RP.A.3",
+    "7.4D",
+    "MA.7.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "interest-friendly",
+   "stage": 2,
+   "order": 5,
+   "title": "Calculate one year of interest with whole-number rates and round principals",
+   "new_element": "Interest for one year = rate x principal",
+   "cases": "Rates 2%, 4%, 5%, 10%, 25%; principals $200, $600, $1,500; tape diagram or double number line first, then P x r; interest only, no balance. No calculator.",
+   "prior": [
+    {
+     "skill": "Calculate a percent of a given whole",
+     "topic": "primary.ratios.percent-of-quantity",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Rate as a percent of the principal",
+     "topic": "subgoal:rate-as-percent-of-principal",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Identify quantities in savings and loan contexts",
+     "topic": "subgoal:savings-and-loan-contexts",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.adds-or-subtracts-percent-numeral",
+    "mc.percent.percent-as-fixed-amount"
+   ],
+   "standards": [
+    "7.RP.A.3",
+    "6.RP.A.3.c",
+    "7.4D",
+    "7.13E",
+    "7A.4A",
+    "MA.7.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "interest-decimal-rates",
+   "stage": 2,
+   "order": 6,
+   "title": "Calculate interest with non-integer rates and principals with cents",
+   "new_element": "Converting a non-integer or small percent to a decimal multiplier (3.5% = 0.035, 0.8% = 0.008) inside an interest calculation",
+   "cases": "Curated principal-rate pairs that give exact cents (rounding comes in round-to-cent): $1,250 at 3.5% ($43.75); $1,250 at 2.5% ($31.25); $840.40 at 2.5% ($21.01); $2,400 at 0.8% ($19.20); $1,250 at 0.8% ($10.00); $840.50 at 12% ($100.86); $1,200 at 3.5% ($42.00). Pairs that give fractions of a cent are reserved for round-to-cent. Items marked 'no calculator' (by hand) or 'calculator' (when the calculator is the intended tool); the percent-to-decimal conversion step is always assessed without a calculator.",
+   "prior": [
+    {
+     "skill": "One year of interest as rate x principal",
+     "topic": "subgoal:interest-friendly",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Convert whole-number percents to decimals (used inside percent-of)",
+     "topic": "primary.ratios.convert-percentage-fraction-decimal",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multi-digit decimal multiplication with correct decimal-point placement (1,250 x 0.035)",
+     "topic": "primary.numbers.decimal-multiplication-advanced",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.dollars-cents-point-misplaced"
+   ],
+   "standards": [
+    "7.RP.A.3",
+    "7.EE.B.3",
+    "7.4D",
+    "7.13E",
+    "7A.4A",
+    "MA.7.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "new-balance",
+   "stage": 2,
+   "order": 7,
+   "title": "Calculate and label the ending savings balance or amount owed as principal plus interest",
+   "new_element": "Ending balance (or amount owed) = principal + interest",
+   "cases": "Reuse the curated exact-cent pairs from interest-decimal-rates ($1,250 + $43.75 = $1,293.75; $840.50 + $100.86 = $941.36; $840.40 + $21.01 = $861.41); decimal addition with and without regrouping and with unequal decimal lengths; savings (ending savings balance) and one-year loans repaid at year end (amount owed, i.e. outstanding loan balance); no deposits, withdrawals, interim repayments, fees or tax; interest and balance labeled separately. Items marked 'calculator' or 'no calculator'.",
+   "prior": [
+    {
+     "skill": "One year of interest with decimal rates",
+     "topic": "subgoal:interest-decimal-rates",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add decimal money amounts with correct place-value alignment",
+     "topic": "primary.numbers.decimal-arithmetic",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.adds-or-subtracts-percent-numeral",
+    "mc.percent.change-reported-as-final-amount"
+   ],
+   "standards": [
+    "7.RP.A.3",
+    "7.EE.B.3",
+    "7.4D",
+    "7.13E",
+    "7A.4A",
+    "MA.7.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "balance-multiplier",
+   "stage": 2,
+   "order": 8,
+   "title": "Find the new balance in one step with the multiplier (1 + r)",
+   "new_element": "New balance = (1 + r) x principal (percent increase as one multiplication)",
+   "cases": "Exact-cent pairs: $800 at 6% ($848), $1,250 at 4% ($1,300), $1,200 at 2.5% ($1,230); compare P + I with P x 1.06; choose the correct expression from 800 x 0.06, 800 x 1.6, 800 x 1.06, 800 + 6. No calculator for expression choice.",
+   "prior": [
+    {
+     "skill": "New balance as principal plus interest",
+     "topic": "subgoal:new-balance",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Percent to decimal conversion",
+     "topic": "subgoal:interest-decimal-rates",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.change-reported-as-final-amount",
+    "mc.percent.appends-rate-digits-after-one"
+   ],
+   "standards": [
+    "7.EE.A.2",
+    "7.RP.A.3",
+    "7.4D",
+    "MA.7.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "round-to-cent",
+   "stage": 2,
+   "order": 9,
+   "title": "Round interest to the nearest cent with a stated rule before crediting it",
+   "new_element": "A stated rounding convention for crediting interest in cents",
+   "cases": "Products with fractions of a cent: $123.45 at 3% ($3.7035 -> $3.70); $840.50 at 2.25% ($18.91125 -> $18.91); half-cent case $250.50 at 3% ($7.515 -> $7.52); keep the rate exact, compute the interest, round to the nearest cent (halves up, as the stated rule), then add to the principal. Calculator allowed for the product; rounding step assessed by hand.",
+   "prior": [
+    {
+     "skill": "Round a decimal to the nearest hundredth",
+     "topic": "primary.numbers.round-decimals",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Interest and new balance",
+     "topic": "subgoal:new-balance",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.truncates-instead-of-rounding",
+    "mc.decimals.intermediate-precision-always-invalid",
+    "mc.estimation.inconsistent-rounding-of-linked-amounts"
+   ],
+   "standards": [
+    "7.RP.A.3",
+    "7.EE.B.3",
+    "7.13E",
+    "MA.7.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "justify-reasonableness",
+   "stage": 3,
+   "order": 10,
+   "title": "Justify the base and check whether a one-year calculation is reasonable",
+   "new_element": "Error analysis: validating an interest calculation against a benchmark-percent estimate and the correct base",
+   "cases": "Worked solutions with missing labels or planted errors (rate used as dollars, interest on the end balance, misplaced decimal point); principals $100-$10,000; rates below 10%; benchmark-bound estimate (10%, 1%) as the check, not formal rounding. No calculator.",
+   "prior": [
+    {
+     "skill": "Benchmark percents for estimation",
+     "topic": "primary.ratios.calculate-benchmark-percents",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Interest and new balance",
+     "topic": "subgoal:new-balance",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.new-or-estimate-as-base",
+    "mc.reasoning-language.given-quantities-interchangeable-in-calculations"
+   ],
+   "standards": [
+    "7.EE.B.3",
+    "7.RP.A.3",
+    "7.4D",
+    "MA.7.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "simple-multi-year",
+   "stage": 3,
+   "order": 11,
+   "title": "Extend simple interest over 2-3 years in a year-by-year table",
+   "new_element": "Simple interest stays fixed on the original principal in every year (the same amount is added each year)",
+   "cases": "2-3 years; rate unchanged; interest credited once a year; no transactions; curated pairs reused later for compounding so every entry is exact cents: $1,000 or $200 at 10%; $400, $800 or $2,000 at 5%; supplied table with columns year, interest, balance; students notice that total interest = yearly interest x number of years (formalized in simple-interest-formula). No calculator.",
+   "prior": [
+    {
+     "skill": "Interest and new balance for one year",
+     "topic": "subgoal:new-balance",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Reason about the correct base",
+     "topic": "subgoal:justify-reasonableness",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Read and coordinate corresponding entries (same row, different columns) in a labeled year / interest / balance table",
+     "topic": "primary.data.read-table-simple",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.compounds-simple-interest",
+    "mc.finance.omits-time-in-simple-interest"
+   ],
+   "standards": [
+    "7.RP.A.3",
+    "7.13E",
+    "8.12D",
+    "7A.4B",
+    "MA.7.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "simple-interest-formula",
+   "stage": 3,
+   "order": 12,
+   "title": "Calculate simple interest for several whole years with I = P x r x t",
+   "new_element": "The simple-interest formula I = P x r x t (t in whole years), generalized from the table, with ending amount = P + I",
+   "cases": "First derive the formula from the simple-multi-year tables (yearly interest P x r repeated t times); then t = 2 to 10 whole years; principals $200-$10,000; rates including 2.5% and 3.5%; curated exact-cent pairs (e.g. $1,500 at 4% for 3 years = $180; $2,500 at 3.5% for 4 years = $350; $800 at 2.5% for 6 years = $120); savings and loans repaid in one payment at the end; compare total interest for two loan lengths or two rates (cost of credit); report interest and ending balance or total amount owed separately. Solving for P, r or t is not in scope. Items marked 'calculator' or 'no calculator'.",
+   "prior": [
+    {
+     "skill": "Simple interest stays on the original principal each year (table)",
+     "topic": "subgoal:simple-multi-year",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "One year of interest with decimal rates",
+     "topic": "subgoal:interest-decimal-rates",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "New balance as principal plus interest",
+     "topic": "subgoal:new-balance",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.omits-time-in-simple-interest",
+    "mc.percent.change-reported-as-final-amount"
+   ],
+   "standards": [
+    "7.RP.A.3",
+    "7.EE.B.3",
+    "7.4D",
+    "7.13E",
+    "8.12A",
+    "7A.4A",
+    "7A.4B",
+    "MA.7.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "fractional-years",
+   "stage": 3,
+   "order": 13,
+   "title": "Use a time in months as a fraction of a year in I = P x r x t",
+   "new_element": "Expressing a duration in months as a fraction or decimal of a year (t = months / 12) so it matches the annual rate",
+   "cases": "6 months = 1/2 = 0.5; 3 months = 1/4; 9 months = 3/4; 18 months = 1.5; 30 months = 2.5; curated exact-cent pairs ($2,400 at 5% for 6 months = $60; $1,200 at 3% for 9 months = $27; $800 at 4.5% for 18 months = $54); savings and loans; contrast with the error t = 6; no day counts and no 360/365-day conventions; t written as a fraction or a decimal (both accepted). Items marked 'calculator' or 'no calculator'.",
+   "prior": [
+    {
+     "skill": "Match the rate's time unit to the duration",
+     "topic": "subgoal:match-rate-period",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Simple interest with I = P x r x t for whole years",
+     "topic": "subgoal:simple-interest-formula",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Convert simple fractions to decimals (1/4 = 0.25, 3/4 = 0.75)",
+     "topic": "primary.ratios.convert-percentage-fraction-decimal",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multi-digit decimal multiplication (x 0.5, x 0.75, x 1.5)",
+     "topic": "primary.numbers.decimal-multiplication-advanced",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.combine-mismatched-units"
+   ],
+   "standards": [
+    "7.RP.A.3",
+    "7.EE.B.3",
+    "7.4D",
+    "7.13E",
+    "7A.4B",
+    "MA.7.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "compound-year-by-year",
+   "stage": 3,
+   "order": 14,
+   "title": "Calculate annual compound interest year by year for 2-3 years",
+   "new_element": "The updated balance becomes the next year's interest base (interest earns interest)",
+   "cases": "The same curated pairs as simple-multi-year with only the rule changed, all giving exact cents every year without rounding: $1,000 at 10% ($1,100; $1,210; $1,331), $200 at 10% ($220; $242; $266.20), $400 at 5% ($420; $441; $463.05), $800 at 5% ($840; $882; $926.10), $2,000 at 5% ($2,100; $2,205; $2,315.25). Not $100 or $1,000 at 5% for 3 years (fractions of a cent). Interest credited once a year and left in the account; supplied table; no exponent notation, no monthly compounding, no variable rates, no general procedure. Calculator allowed.",
+   "prior": [
+    {
+     "skill": "Simple interest over several years in a table",
+     "topic": "subgoal:simple-multi-year",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Calculate a percent of a given whole",
+     "topic": "primary.ratios.percent-of-quantity",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "New balance as principal plus interest",
+     "topic": "subgoal:new-balance",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.adds-successive-percent-changes"
+   ],
+   "standards": [
+    "7.13E",
+    "8.12D",
+    "7A.4B",
+    "HSF-LE.A.1.c",
+    "MA.912.FL.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "compare-simple-compound",
+   "stage": 3,
+   "order": 15,
+   "title": "Distinguish simple from compound interest using evidence from 2-3 years",
+   "new_element": "Comparison argument: a constant added amount vs interest on interest (a gap that is zero after year 1 and then widens)",
+   "cases": "Same curated principal and annual rate under both rules; year-1 balances equal; gap after 2 and 3 years only (e.g. $2,000 at 5%: $0, $5, $15.25); a case with only year-1 data (not enough information); saver vs borrower view; brief conceptual comparison, no extension to longer periods or a general procedure. Calculator allowed.",
+   "prior": [
+    {
+     "skill": "Simple interest over several years",
+     "topic": "subgoal:simple-multi-year",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Compound interest year by year",
+     "topic": "subgoal:compound-year-by-year",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.compound-always-better-even-borrowing",
+    "mc.finance.simple-and-compound-differ-after-one-year",
+    "mc.finance.compound-simple-gap-stays-small"
+   ],
+   "standards": [
+    "7.13E",
+    "8.12D",
+    "7A.4B",
+    "HSF-LE.A.1.c",
+    "MA.912.FL.3.1"
+   ],
+   "scope": "core"
+  }
+ ]
+}

@@ -1,0 +1,1069 @@
+{
+ "id": "secondary-t7-16-probability-counting-permutations-and-combinations",
+ "title": "Probability: counting, permutations, and combinations",
+ "strand": "Statistics & Probability",
+ "grade": "HS",
+ "grade_note": "HS. (+) relative to the CCSSM college- and career-ready core (HSS-CP.B.9; Appendix A traditional pathway, Geometry Unit 6). Required in Texas (Geometry G.13A) and Florida (MA.912.DP.4.9, MA.912.DP.4.10). Grade 7 floor (7.SP.C.8, TEKS 7.6A, MA.8.DP.2.1): lists, tables, trees and the product rule only.",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Given a selection situation, build an organized list or tree of a small case so that each outcome appears exactly once, use it to decide whether order matters (swap test) and whether an option may be chosen again (reuse test), and classify the situation as ordered with repetition, permutation, combination, or unordered with repetition (the last by listing small cases only). Measured by complete, duplicate-free lists in at least 4 of 5 small experiments and at least 85% correct classifications, each with a swap/reuse reason, on 12 mixed items (cutoffs provisional, to calibrate in pilot)."
+  },
+  {
+   "stage": 2,
+   "text": "Count outcomes with the addition principle and the Fundamental Counting Principle, n^r, P(n,r) and C(n,r), including selections from separate groups, restricted positions and 'at least one' via the complement, and compute probabilities of compound events with matching ordered or unordered counts in numerator and denominator. By hand (no calculator) only when each multiplication step is (a number with at most 3 digits) x (a one-digit factor) or (a number with at most 4 digits) x 10 by place value; each division has a dividend of at most four digits and a one-digit divisor with an exact quotient (division by r! as successive one-digit divisions); and sums or differences of whole numbers up to 10,000 use the standard algorithm. All other arithmetic is done on a calculator after the counting expression is set up and labeled. Measured by at least 9 of 10 correct on mixed method-choice items with a one-sentence structural reason (cutoffs provisional, to calibrate in pilot)."
+  },
+  {
+   "stage": 3,
+   "text": "Audit a proposed count: exhibit a specific outcome that is counted twice, an impossible outcome that is counted, or a valid outcome that is missing; explain which factor or step causes the error and repair the count. Then verify the repaired count by an exhaustive list of the actual problem, an independent second method, or an argument that every counted outcome is valid, counted once, and that every valid outcome is counted; smaller cases and bounds serve only as plausibility checks. Measured by rubric on at least 4 of 5 audit tasks including an unfamiliar context (cutoffs provisional, to calibrate in pilot)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSS-CP.B.9",
+   "7.SP.C.8.a",
+   "7.SP.C.8.b"
+  ],
+  "teks": [
+   "G.13A",
+   "7.6A",
+   "7.6I"
+  ],
+  "best": [
+   "MA.912.DP.4.9",
+   "MA.912.DP.4.10",
+   "MA.912.DP.4.1",
+   "MA.8.DP.2.1"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.numbers.multiplication-facts-1-10",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "product-principle",
+   "kind": "required",
+   "role": "component",
+   "level": "automatic"
+  },
+  {
+   "topic": "primary.numbers.division-facts",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "combinations-as-division",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-24-probability-concepts",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "enumerate-compound-outcomes",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t5-24-probability-concepts",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "probability-from-counts",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.multiply-1-by-2-3-digits",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "product-principle",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.long-division",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "combinations-as-division",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.squares-powers",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "ordered-with-repetition",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-09-algebraic-expressions",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "permutation-formula",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.column-subtraction",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "complement-counting",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "v2.extension.logical-reasoning",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "overlap-repair",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.fractions.simplify-fractions",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "probability-from-counts",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "enumerate-compound-outcomes",
+   "stage": 1,
+   "order": 1,
+   "title": "Build an organized list or tree diagram of a small set of compound outcomes so that each outcome appears exactly once",
+   "new_element": "Systematic enumeration: fix earlier choices and vary later ones, so the list is complete and has no duplicates",
+   "cases": "Two- and three-step experiments with 2-4 options per step (coin and spinner, shirt and pants, 2-letter codes from A, B, C). Tree diagram versus systematic list (fix the first choice, run through the second). Tables for two-step outcomes. At most about 30 outcomes.",
+   "prior": [
+    {
+     "skill": "Sample space as the set of outcomes; what one outcome records",
+     "topic": "secondary-t5-24-probability-concepts",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read a simple table",
+     "topic": "primary.data.read-table-simple",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.incomplete-sample-space",
+    "mc.probability.branch-labels-as-complete-outcomes"
+   ],
+   "standards": [
+    "7.SP.C.8.a",
+    "7.SP.C.8.b",
+    "7.6A",
+    "MA.8.DP.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "swap-test-order",
+   "stage": 1,
+   "order": 2,
+   "title": "Decide whether exchanging positions changes the outcome (does order matter?), justified with a small listed case",
+   "new_element": "Swap test: outcome equivalence under reordering",
+   "cases": "Choose 2 or 3 from 3-5 named items. Roles (president/VP, 1st/2nd place, seats in a row) versus no roles (committee, pizza toppings, card hand). Include 'chosen one after another' contexts where only the final group is recorded. Ordered list of 2 from 4 (12 pairs) versus unordered list (6 pairs).",
+   "prior": [
+    {
+     "skill": "Sample space as the set of outcomes; what one outcome records",
+     "topic": "secondary-t5-24-probability-concepts",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Systematic enumeration of small compound outcomes",
+     "topic": "subgoal:enumerate-compound-outcomes",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.chooses-method-by-key-words",
+    "mc.probability.counts-orders-as-different"
+   ],
+   "standards": [
+    "HSS-CP.B.9",
+    "G.13A",
+    "MA.912.DP.4.10"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "reuse-test-repetition",
+   "stage": 1,
+   "order": 3,
+   "title": "Decide whether an option is still available after it has been selected (repetition / replacement)",
+   "new_element": "Reuse test: whether the same option can appear twice",
+   "cases": "PIN digits (repeat allowed) versus distinct digits. Letter codes versus people on a committee. Drawing with versus without replacement. Ordered selections of length 2-3 from 2-5 options.",
+   "prior": [
+    {
+     "skill": "Swap test for order",
+     "topic": "subgoal:swap-test-order",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Systematic enumeration of small compound outcomes",
+     "topic": "subgoal:enumerate-compound-outcomes",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.reuses-person-across-exclusive-roles",
+    "mc.probability.misjudges-repetition",
+    "mc.probability.replacement-conflated-with-order"
+   ],
+   "standards": [
+    "HSS-CP.B.9",
+    "G.13A",
+    "MA.912.DP.4.10"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "represent-unordered-repetition",
+   "stage": 1,
+   "order": 4,
+   "title": "List small unordered selections when repeated types are allowed, recorded by type counts",
+   "new_element": "Recording an unordered selection by the multiplicity of each type",
+   "cases": "Choose 2-3 items from 2-3 types with unlimited supply (ice-cream scoops, coins by type). Use sorted lists or type-count records. Contrast distinct physical items with repeated types. No general formula.",
+   "prior": [
+    {
+     "skill": "Swap test",
+     "topic": "subgoal:swap-test-order",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Reuse test",
+     "topic": "subgoal:reuse-test-repetition",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Systematic enumeration",
+     "topic": "subgoal:enumerate-compound-outcomes",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.counts-orders-as-different",
+    "mc.probability.misjudges-repetition"
+   ],
+   "standards": [
+    "HSS-CP.B.9",
+    "G.13A"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "classify-2x2",
+   "stage": 1,
+   "order": 5,
+   "title": "Classify a counting situation as ordered/unordered x repetition/no repetition and name the count type",
+   "new_element": "Coordinating the swap test and the reuse test into one classification",
+   "cases": "Ordered with repetition (n^r), ordered without (permutation), unordered without (combination), unordered with repetition (list small cases only). Disguised wording: a 'combination lock' is an ordered sequence with repetition; handshakes are unordered; 'selected one at a time' with no roles.",
+   "prior": [
+    {
+     "skill": "Swap test",
+     "topic": "subgoal:swap-test-order",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Reuse test",
+     "topic": "subgoal:reuse-test-repetition",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Unordered selections with repeated types",
+     "topic": "subgoal:represent-unordered-repetition",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.chooses-method-by-key-words"
+   ],
+   "standards": [
+    "HSS-CP.B.9",
+    "G.13A",
+    "MA.912.DP.4.10"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "product-principle",
+   "stage": 2,
+   "order": 6,
+   "title": "Multiplication principle (Fundamental Counting Principle) for successive choices",
+   "new_element": "Count of a uniform tree = product of the branch counts per stage",
+   "cases": "2 stages (shirts x pants), then 3+ stages (menu with appetizer, entree and dessert). Stage sizes 2-10 are evaluated by hand under the node's arithmetic policy (each step is a number with at most 3 digits times a one-digit factor, or a number with at most 4 digits times 10 by place value); items tagged 'no calculator'. Larger stage sizes are set up as a labeled product and evaluated on a calculator (items tagged 'calculator'). Tree first, then a slot diagram. Each factor is labeled with what it counts. Note that equal branch counts are what matter, not probabilistic independence.",
+   "prior": [
+    {
+     "skill": "Single-digit multiplication facts (factors 1-10)",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a number of at most 3 digits by a one-digit factor",
+     "topic": "primary.numbers.multiply-1-by-2-3-digits",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Tree diagrams and organized lists of compound outcomes",
+     "topic": "subgoal:enumerate-compound-outcomes",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.adds-stage-counts",
+    "mc.probability.multiplies-only-some-stages"
+   ],
+   "standards": [
+    "7.SP.C.8.b",
+    "HSS-CP.B.9",
+    "G.13A",
+    "MA.912.DP.4.9"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sum-principle",
+   "stage": 2,
+   "order": 7,
+   "title": "Addition principle for mutually exclusive alternatives",
+   "new_element": "Count over disjoint cases = sum of the case counts",
+   "cases": "Exactly one item from disjoint groups (one hot OR one cold entree). Splitting into cases by a feature, with the product principle inside each case: codes of length 2 or 3 from 5 symbols (25 + 125), or from digits (100 + 1000), with sums by the standard algorithm ('no calculator'). Letter codes (26^2 + 26^3) are set up by hand and evaluated on a calculator ('calculator'). Contrast with 'one hot AND one cold'.",
+   "prior": [
+    {
+     "skill": "Multiplication principle",
+     "topic": "subgoal:product-principle",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multi-digit whole-number addition (standard algorithm, 4.NBT.B.4); ancestor through the multiplication, powers and long-division links, no new edge",
+     "topic": "primary.numbers.column-addition",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.double-counts-overlap",
+    "mc.probability.multiplies-alternatives-instead-of-adding"
+   ],
+   "standards": [
+    "HSS-CP.B.9",
+    "G.13A",
+    "MA.912.DP.4.9"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "ordered-with-repetition",
+   "stage": 2,
+   "order": 8,
+   "title": "Count ordered sequences with repetition allowed as n^r",
+   "new_element": "Constant stage size written as the power n^r",
+   "cases": "PINs (10^4), true/false answer keys (2^n), alphabet sizes 2-26 and lengths 1-4. By hand for n <= 10 and r <= 4: 9^4 = 729 x 9 (3 digits x one digit) and 10^4 = 1000 x 10 (x10 by place value, explicitly allowed up to 10,000). Letter codes (26^3) are evaluated on a calculator after setup. Distinguish codes (leading zero allowed) from numerals. Every item is tagged 'calculator' or 'no calculator'.",
+   "prior": [
+    {
+     "skill": "Multiplication principle",
+     "topic": "subgoal:product-principle",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Reuse test",
+     "topic": "subgoal:reuse-test-repetition",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Interpret and evaluate whole-number powers",
+     "topic": "primary.numbers.squares-powers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.multiplies-n-by-r",
+    "mc.probability.swaps-n-and-r",
+    "mc.probability.misjudges-repetition"
+   ],
+   "standards": [
+    "HSS-CP.B.9",
+    "G.13A",
+    "MA.912.DP.4.9"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "ordered-without-repetition",
+   "stage": 2,
+   "order": 9,
+   "title": "Count ordered selections without repetition by a falling product, including arranging all n items",
+   "new_element": "Stage size decreases by one after each choice",
+   "cases": "Partial selections (3 officers from 8 = 336; P(10,4) = 5040) and full arrangements (line up 5 people = 120), evaluated by hand when each step stays within the arithmetic policy (running product of at most 3 digits x a one-digit factor, or x10 by place value). Larger n (e.g. 12 runners) is set up as a falling product and evaluated on a calculator. Recognize zero outcomes when r > n. Items tagged 'calculator' or 'no calculator'.",
+   "prior": [
+    {
+     "skill": "Multiplication principle",
+     "topic": "subgoal:product-principle",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Reuse test",
+     "topic": "subgoal:reuse-test-repetition",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a running product of at most 3 digits by a one-digit factor",
+     "topic": "primary.numbers.multiply-1-by-2-3-digits",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.multiplies-n-by-r",
+    "mc.probability.uses-n-factorial-for-partial-arrangement",
+    "mc.probability.keeps-all-slot-choices-without-replacement"
+   ],
+   "standards": [
+    "HSS-CP.B.9",
+    "G.13A",
+    "MA.912.DP.4.10"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "factorial-notation",
+   "stage": 2,
+   "order": 10,
+   "title": "Interpret factorial notation as the number of arrangements of n objects, including 0! = 1",
+   "new_element": "Factorial notation as a compact form of the full falling product",
+   "cases": "n! for 0 <= n <= 7 expanded and evaluated by hand (7! = 720 x 7 = 5040). 8! and above are written in factorial or expanded form and evaluated on a calculator. 1! and 0! as one arrangement; large factorial values are not memorized. Items tagged 'calculator' or 'no calculator'.",
+   "prior": [
+    {
+     "skill": "Falling products",
+     "topic": "subgoal:ordered-without-repetition",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.factorial-read-as-square",
+    "mc.probability.empty-selection-counted-as-zero"
+   ],
+   "standards": [
+    "HSS-CP.B.9",
+    "G.13A",
+    "MA.912.DP.4.10"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "permutation-formula",
+   "stage": 2,
+   "order": 11,
+   "title": "Write and evaluate P(n,r) = n!/(n-r)! by cancelling the common factorial tail",
+   "new_element": "The falling product written as a factorial quotient (permutation formula)",
+   "cases": "0 <= r <= n, including r = 0, r = 1 and r = n (nPn = n!/0!). The (n-r)! tail is cancelled here (no simplify-fractions prerequisite). After cancelling, evaluate by hand when the remaining falling product is within the arithmetic policy (P(7,3), P(10,4)). Otherwise use TI-84 nPr (MATH > PRB) after setup. Notations P(n,r) and nPr.",
+   "prior": [
+    {
+     "skill": "Falling products",
+     "topic": "subgoal:ordered-without-repetition",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Factorial notation",
+     "topic": "subgoal:factorial-notation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Substitute whole numbers into a formula and keep denominator grouping",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.extra-selection-factorial-in-permutations",
+    "mc.probability.empty-selection-counted-as-zero"
+   ],
+   "standards": [
+    "HSS-CP.B.9",
+    "G.13A",
+    "MA.912.DP.4.10"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "combinations-as-division",
+   "stage": 2,
+   "order": 12,
+   "title": "Count unordered selections of distinct objects by dividing the ordered count by the r! orders of each group",
+   "new_element": "Removing a uniform overcount by dividing by the size of each equivalence class (r!)",
+   "cases": "Handshakes among n people (C(n,2)); committees of 2, 3 or 4 from 3-10 people. List ABC, ACB, BAC, BCA, CAB, CBA as one group to see the r! overcount. The division by r! is carried out as successive division by one-digit factors with dividends of at most four digits (5040 / 24 = 5040 / 4 / 3 / 2 = 210). This is justified because the r! orders of a group arise stage by stage (product principle), so each factor removes one stage of overcount. Only exact quotients in the policy range are assessed by hand.",
+   "prior": [
+    {
+     "skill": "Swap test",
+     "topic": "subgoal:swap-test-order",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Falling products",
+     "topic": "subgoal:ordered-without-repetition",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Factorial notation",
+     "topic": "subgoal:factorial-notation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Division facts",
+     "topic": "primary.numbers.division-facts",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Exact division of up to four-digit dividends by a one-digit divisor",
+     "topic": "primary.numbers.long-division",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.divides-ordered-count-by-selection-size",
+    "mc.probability.ordered-outcomes-merged",
+    "mc.probability.counts-orders-as-different"
+   ],
+   "standards": [
+    "HSS-CP.B.9",
+    "G.13A",
+    "MA.912.DP.4.10"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "combination-formula",
+   "stage": 2,
+   "order": 13,
+   "title": "Write and evaluate C(n,r) = n!/(r!(n-r)!) by cancelling the (n-r)! tail and dividing by r!",
+   "new_element": "Closed combination formula",
+   "cases": "0 <= r <= n. By hand when the cancelled product and the successive one-digit divisions (dividends of at most four digits) stay within the arithmetic policy (C(10,3) = 720 / 3 / 2 = 120; C(10,4) = 210). Otherwise use calculator nCr after setup. Notations C(n,r), nCr and binomial-coefficient notation. Items tagged 'calculator' or 'no calculator'.",
+   "prior": [
+    {
+     "skill": "Combinations as division by r!",
+     "topic": "subgoal:combinations-as-division",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Permutation formula with factorial cancellation",
+     "topic": "subgoal:permutation-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Substitute into a grouped formula",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Exact division by a one-digit divisor",
+     "topic": "primary.numbers.long-division",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.counts-orders-as-different",
+    "mc.probability.multiplies-out-factorials",
+    "mc.probability.combination-denominator-missing-factorial"
+   ],
+   "standards": [
+    "HSS-CP.B.9",
+    "G.13A",
+    "MA.912.DP.4.10"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "combination-symmetry",
+   "stage": 2,
+   "order": 14,
+   "title": "Explain and use the symmetry C(n,r) = C(n,n-r) as a computational shortcut",
+   "new_element": "Complement correspondence: choosing r to include is the same as choosing n - r to leave out",
+   "cases": "Correspondence between the chosen group and the left-out group (choose 2 to sit out = choose 18 to play). Shortcut cases C(20,18) = C(20,2) = 20 / 2 x 19 = 190, C(12,10), C(n,n) = C(n,0) = 1.",
+   "prior": [
+    {
+     "skill": "Combination formula",
+     "topic": "subgoal:combination-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Swap test (what one unordered outcome is)",
+     "topic": "subgoal:swap-test-order",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.expects-complement-choose-larger",
+    "mc.probability.identity-seen-as-coincidence"
+   ],
+   "standards": [
+    "HSS-CP.B.9",
+    "G.13A",
+    "MA.912.DP.4.10"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "multi-group-selections",
+   "stage": 2,
+   "order": 15,
+   "title": "Count selections drawn from separate groups as a product of combinations (and of combinations with permutations)",
+   "new_element": "Each group treated as a separate stage of the product principle",
+   "cases": "2 seniors from 5 AND 3 juniors from 6 = C(5,2)*C(6,3) = 200. Choose 3 of 8 runners, then order them on a podium (56 x 6). Card hands with a fixed suit pattern (calculator for the final product).",
+   "prior": [
+    {
+     "skill": "Multiplication principle",
+     "topic": "subgoal:product-principle",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Combination formula",
+     "topic": "subgoal:combination-formula",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.adds-stage-counts",
+    "mc.probability.pools-separate-groups"
+   ],
+   "standards": [
+    "HSS-CP.B.9",
+    "G.13A",
+    "MA.912.DP.4.9",
+    "MA.912.DP.4.10"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "restricted-positions-first",
+   "stage": 2,
+   "order": 16,
+   "title": "Handle a restriction by filling the most constrained position first, splitting into cases when needed",
+   "new_element": "Ordering the stages so the most constrained stage is filled first",
+   "cases": "Arrangements with A first; no leading zero; even 3-digit numbers with distinct digits (case split on whether the last digit is 0: 72 + 256 = 328).",
+   "prior": [
+    {
+     "skill": "Falling products",
+     "topic": "subgoal:ordered-without-repetition",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Addition principle for disjoint cases",
+     "topic": "subgoal:sum-principle",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.fills-positions-ignoring-restriction"
+   ],
+   "standards": [
+    "HSS-CP.B.9",
+    "G.13A",
+    "MA.912.DP.4.9"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "complement-counting",
+   "stage": 2,
+   "order": 17,
+   "title": "Count 'at least one' and 'not all' situations as total minus the complement",
+   "new_element": "Count = total - count of the complement",
+   "cases": "Committees with at least one girl = total - all-boys (C(9,3) - C(5,3) = 84 - 10). Codes with at least one repeated digit = 10^4 - 10*9*8*7 = 10000 - 5040, done by standard-algorithm subtraction ('no calculator'; supplied by the column-subtraction link). Differences beyond 10,000 or beyond the policy are done on a calculator.",
+   "prior": [
+    {
+     "skill": "Combination formula",
+     "topic": "subgoal:combination-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Ordered counts with and without repetition",
+     "topic": "subgoal:ordered-with-repetition",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multi-digit whole-number subtraction (standard algorithm, 4.NBT.B.4); supplied by the new stage-2 link to complement-counting",
+     "topic": "primary.numbers.column-subtraction",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.at-least-one-constructive-overcount"
+   ],
+   "standards": [
+    "HSS-CP.B.9",
+    "G.13A",
+    "MA.912.DP.4.1",
+    "MA.912.DP.4.9"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "choose-method-mixed",
+   "stage": 2,
+   "order": 18,
+   "title": "Choose the counting method from the structure of a task in interleaved problem sets",
+   "new_element": "Selecting among the full repertoire of counting methods from task structure rather than keywords",
+   "cases": "Interleave disjoint alternatives, successive choices, n^r, P(n,r) and C(n,r); small unordered-with-repetition tasks are solved by listing. Paired items with the same numbers but different structure (committee vs officers from 5: 10 vs 20).",
+   "prior": [
+    {
+     "skill": "2x2 classification",
+     "topic": "subgoal:classify-2x2",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Addition principle",
+     "topic": "subgoal:sum-principle",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "n^r",
+     "topic": "subgoal:ordered-with-repetition",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Permutation formula",
+     "topic": "subgoal:permutation-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Combination formula",
+     "topic": "subgoal:combination-formula",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.chooses-method-by-key-words"
+   ],
+   "standards": [
+    "HSS-CP.B.9",
+    "G.13A",
+    "MA.912.DP.4.9",
+    "MA.912.DP.4.10"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "probability-from-counts",
+   "stage": 2,
+   "order": 19,
+   "title": "Compute a compound-event probability from counts, using the same outcome model (ordered or unordered) in numerator and denominator",
+   "new_element": "Matching the counting model of the favorable and total counts",
+   "cases": "Both cards hearts: C(13,2)/C(52,2) = (13*12)/(52*51). The products are set up by hand and evaluated on a calculator ('calculator'). Committee probabilities; a bag of 3 red and 2 blue tokens; lottery (Powerball-style) odds. Check that outcomes are equally likely. Answer forms: any equivalent fraction (unsimplified is acceptable), or a calculator decimal rounded as the item states; simplest form is not required. Keyed answers accept all equivalent forms.",
+   "prior": [
+    {
+     "skill": "Simple theoretical probability as favorable / total equally likely outcomes",
+     "topic": "secondary-t5-24-probability-concepts",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Combination formula",
+     "topic": "subgoal:combination-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Permutation formula",
+     "topic": "subgoal:permutation-formula",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.equiprobability-bias",
+    "mc.probability.ordered-numerator-unordered-denominator"
+   ],
+   "standards": [
+    "HSS-CP.B.9",
+    "7.SP.C.8.a",
+    "G.13A",
+    "7.6I",
+    "MA.912.DP.4.9",
+    "MA.912.DP.4.10"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "audit-impossible-choices",
+   "stage": 3,
+   "order": 20,
+   "title": "Audit a count for impossible choices: exhibit one counted outcome that the context forbids and repair the count",
+   "new_element": "Validity check: find one counted outcome that is not allowed",
+   "cases": "Leading zero in a '3-digit' number; same person in two roles; k > n; a violated restriction; a probability above 1 or a count above the n^r ceiling.",
+   "prior": [
+    {
+     "skill": "Restricted positions first",
+     "topic": "subgoal:restricted-positions-first",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Choose the counting method",
+     "topic": "subgoal:choose-method-mixed",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.trusts-count-without-audit",
+    "mc.probability.fills-positions-ignoring-restriction"
+   ],
+   "standards": [
+    "HSS-CP.B.9",
+    "G.13A",
+    "MA.912.DP.4.9"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "audit-double-counting",
+   "stage": 3,
+   "order": 21,
+   "title": "Audit a counting process for double counting: find one outcome produced by two different paths",
+   "new_element": "Exactly-once check: exhibit one outcome generated by two paths",
+   "cases": "Constructive 'pick one special, then the rest' overcounts; counting pairs of pairs; handshakes counted from each person's side and never halved. All cases use linear (non-circular) selections and arrangements.",
+   "prior": [
+    {
+     "skill": "Complement counting",
+     "topic": "subgoal:complement-counting",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Combinations as division by r!",
+     "topic": "subgoal:combinations-as-division",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Choose the counting method",
+     "topic": "subgoal:choose-method-mixed",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.trusts-count-without-audit"
+   ],
+   "standards": [
+    "HSS-CP.B.9",
+    "G.13A",
+    "MA.912.DP.4.9"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "overlap-repair",
+   "stage": 3,
+   "order": 22,
+   "title": "Repair a sum that double counts two overlapping cases by subtracting the overlap",
+   "new_element": "Subtracting the overlap counted in both cases (two-set inclusion-exclusion)",
+   "cases": "Two overlapping finite categories with the intersection given or countable (members in chess or soccer; numbers 1-30 divisible by 2 or 3). Two sets only; Venn diagram. The needed set language (and, inclusive or, both) is taught inline here; logical reasoning is only a non-blocking recommendation.",
+   "prior": [
+    {
+     "skill": "Addition principle for disjoint cases",
+     "topic": "subgoal:sum-principle",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multi-digit whole-number subtraction (standard algorithm, 4.NBT.B.4); supplied by the new stage-2 link to complement-counting",
+     "topic": "primary.numbers.column-subtraction",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.double-counts-overlap"
+   ],
+   "standards": [
+    "HSS-CP.B.9",
+    "G.13A",
+    "MA.912.DP.4.1",
+    "MA.912.DP.4.9"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "uniform-overcount-check",
+   "stage": 3,
+   "order": 23,
+   "title": "Check whether dividing by r! removes overcount uniformly (every outcome counted the same number of times)",
+   "new_element": "Checking that every outcome has the same overcount multiplicity before dividing",
+   "cases": "Distinct objects (uniform: valid) versus unordered selections with repeated types (AA is counted once in 3^2, AB twice: invalid).",
+   "prior": [
+    {
+     "skill": "Unordered selections with repeated types",
+     "topic": "subgoal:represent-unordered-repetition",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Combinations as division by r!",
+     "topic": "subgoal:combinations-as-division",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.divides-by-r-factorial-with-repeats"
+   ],
+   "standards": [
+    "HSS-CP.B.9",
+    "G.13A"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "completeness-check",
+   "stage": 3,
+   "order": 24,
+   "title": "Check that every valid outcome is counted (no omissions)",
+   "new_element": "Establishing that every valid outcome is counted at least once",
+   "cases": "Small lists of 3-10 outcomes with one missing; factor-based arguments that skip a case (e.g. forgetting length-2 codes in a 'length 2 or 3' count).",
+   "prior": [
+    {
+     "skill": "Audit impossible choices",
+     "topic": "subgoal:audit-impossible-choices",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Audit double counting",
+     "topic": "subgoal:audit-double-counting",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Systematic enumeration",
+     "topic": "subgoal:enumerate-compound-outcomes",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.add-sub.valid-examples-imply-complete-list"
+   ],
+   "standards": [
+    "HSS-CP.B.9",
+    "G.13A",
+    "MA.912.DP.4.9"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "verify-count",
+   "stage": 3,
+   "order": 25,
+   "title": "Verify a count with an exhaustive list of the actual problem, an independent second method, or a structural argument, and treat smaller cases and bounds only as plausibility checks",
+   "new_element": "Distinguishing verification of the actual count from plausibility checks that can only expose errors",
+   "cases": "Verification: list the actual problem exhaustively when it is small (C(5,3)); count the same problem directly and by complement; argue that every counted outcome is valid, counted once, and that every valid outcome is counted (each committee corresponds to exactly 3! ordered slates). Plausibility checks that can expose errors but do not prove a count: a scaled-down case (n = 4) and the bounds C(n,r) <= P(n,r) <= n^r (benchmark bounds, no formal rounding).",
+   "prior": [
+    {
+     "skill": "Systematic enumeration",
+     "topic": "subgoal:enumerate-compound-outcomes",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Combination formula",
+     "topic": "subgoal:combination-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Complement counting as an independent method",
+     "topic": "subgoal:complement-counting",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Audit double counting",
+     "topic": "subgoal:audit-double-counting",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Completeness check",
+     "topic": "subgoal:completeness-check",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.mean-check-by-bounds-only",
+    "mc.probability.trusts-count-without-audit",
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "HSS-CP.B.9",
+    "G.13A",
+    "MA.912.DP.4.9",
+    "MA.912.DP.4.10"
+   ],
+   "scope": "state"
+  }
+ ]
+}

@@ -1,0 +1,769 @@
+{
+ "id": "primary.numbers.long-division",
+ "title": "Long division",
+ "strand": "Numbers & Operations",
+ "grade": "4",
+ "grade_note": "4",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Explain each step of long division of a whole number (up to 4 digits) by a one-digit divisor 1-9 as sharing base-ten units: say what each quotient digit counts, how a leftover is traded for ten of the next smaller unit, why the algorithm starts at the largest place (leftovers pass down without redoing finished quotient digits), what each partial dividend is worth (the 23 in 534 ÷ 3 is 23 tens), and why the final remainder is smaller than the divisor. Show it with blocks, drawings or $100/$10/$1 bills; correct on at least 4 of 5 modeled items."
+  },
+  {
+   "stage": 2,
+   "text": "Divide whole numbers up to 9,999 by a one-digit divisor (1-9) with the long-division algorithm in the US bracket layout, giving a whole-number quotient and a remainder smaller than the divisor, including dividends whose first digit is smaller than the divisor and quotients with internal, consecutive and final zeros (624 ÷ 3 = 208; 2,400 ÷ 6 = 400). Reach at least 90% correct on a mixed set, again after one week (cutoffs provisional, to calibrate in pilot)."
+  },
+  {
+   "stage": 3,
+   "text": "Check a division result by showing dividend = divisor x quotient + remainder with whole numbers and 0 <= remainder < divisor; write the quotient with the remainder as a fractional part of the divisor (857 ÷ 4 = 214 1/4) and explain where the fraction comes from; judge whether the quotient's size is reasonable by estimating with bounds or compatible numbers; and, when a check fails, trace the written steps to find and correct the wrong one."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "4.NBT.B.6",
+   "6.NS.B.2"
+  ],
+  "teks": [
+   "4.4E",
+   "4.4F",
+   "4.4G"
+  ],
+  "best": [
+   "MA.4.NSO.2.4"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.numbers.partial-quotients-division",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "remainder-less-than-divisor",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.numbers.division-facts",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "remainder-less-than-divisor",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.multiplication-facts-1-10",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "run-cycle-independently",
+   "kind": "required",
+   "role": "component",
+   "level": "automatic"
+  },
+  {
+   "topic": "primary.numbers.subtraction-to-100",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "run-cycle-independently",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.number-sense-to-10000",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "run-cycle-independently",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.multiply-1-by-2-3-digits",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "check-reconstruct",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.column-addition",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "check-reconstruct",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "remainder-less-than-divisor",
+   "stage": 1,
+   "order": 1,
+   "title": "Entry diagnostic, then one-step division with remainder: greatest multiple, remainder smaller than the divisor",
+   "new_element": "A valid remainder is what is left after the greatest possible number of complete equal shares, so it is always smaller than the divisor",
+   "cases": "Opens with a short diagnostic (4-6 items) on greatest-fitting-multiple-with-remainder for n < 10 x d, d = 2-9 (29 ÷ 4, 50 ÷ 7, 5 ÷ 7): find the greatest multiple of d not above n and the leftover by any strategy. Students who miss it are taught it here first with objects or sharing drawings (make as many complete equal shares as possible, then count what is left); students who pass go straight on. Main cases: only the partial dividends that occur inside one-digit long division, totals n with 0 <= n < 10 x d, so the quotient is a single digit 0-9. Exact and non-exact cases (29 ÷ 4: 7 R 1; 50 ÷ 7: 7 R 1; 63 ÷ 9: 9 R 0; 5 ÷ 7: 0 R 5). Objects or sharing drawings first, then the equation 29 = 4 x 7 + 1. Totals that give a 2-digit quotient (89 ÷ 2) are excluded. All items no calculator.",
+   "prior": [
+    {
+     "skill": "Find the greatest multiple of a one-digit divisor not above a number below 10 x the divisor, and the leftover, by any strategy (helpful prior experience from partial quotients; taught here when the diagnostic shows it is missing)",
+     "topic": "primary.numbers.partial-quotients-division",
+     "level": "understood",
+     "role": "transfer"
+    },
+    {
+     "skill": "Division facts within 100 (direct link)",
+     "topic": "primary.numbers.division-facts",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract within 100",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.remainder-not-less-than-divisor"
+   ],
+   "standards": [
+    "4.NBT.B.6",
+    "4.4F",
+    "MA.4.NSO.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "digit-counts-place-units",
+   "stage": 1,
+   "order": 2,
+   "title": "Each quotient digit counts units of one place (no trades)",
+   "new_element": "Each quotient digit counts how many units of one place (hundreds, tens, ones) go to each share",
+   "cases": "2- and 3-digit dividends where every digit divides exactly: 84 ÷ 2 = 42, 684 ÷ 2 = 342, 936 ÷ 3 = 312, with base-ten blocks or drawings and expanded equations (684 = 600 + 80 + 4)",
+   "prior": [
+    {
+     "skill": "Represent 3-digit numbers with base-ten blocks or drawings",
+     "topic": "primary.numbers.number-sense-to-1000",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Division facts",
+     "topic": "primary.numbers.division-facts",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Division with remainder and its meaning",
+     "topic": "subgoal:remainder-less-than-divisor",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.digit-face-value"
+   ],
+   "standards": [
+    "4.NBT.B.6",
+    "4.4E",
+    "MA.4.NSO.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "trade-leftover-units",
+   "stage": 1,
+   "order": 3,
+   "title": "Trade leftover units for ten of the next smaller unit and keep sharing",
+   "new_element": "A leftover (partial remainder) is renamed as ten times as many units of the next smaller place and combined with that place",
+   "cases": "One tens-to-ones trade first (72 ÷ 3 = 24). Then leftover hundreds (534 ÷ 3 = 178: 2 hundreds become 20 tens). Then repeated trades and a final remainder in ones (535 ÷ 3: quotient 178, remainder 1; 535 = 3 x 178 + 1).",
+   "prior": [
+    {
+     "skill": "Unbundle place-value units (1 hundred = 10 tens, 1 ten = 10 ones)",
+     "topic": "primary.numbers.number-sense-to-10000",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Place-unit shares",
+     "topic": "subgoal:digit-counts-place-units",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract within 100",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.divides-digit-by-digit-dropping-leftovers",
+    "mc.measurement-units.relabels-without-converting"
+   ],
+   "standards": [
+    "4.NBT.B.6",
+    "4.4E",
+    "MA.4.NSO.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "largest-place-first",
+   "stage": 1,
+   "order": 4,
+   "title": "Explain why the algorithm starts with the largest place",
+   "new_element": "Starting at the largest place lets each leftover be traded down into the next smaller place, so every quotient digit is finished once and never revisited; this is a choice for efficiency and organization, not a mathematical necessity",
+   "cases": "Share 534 among 3 twice: once starting with the hundreds, once starting with the ones. Starting with the ones also reaches 178, but leftover hundreds and tens later force re-sharing of places already done. Use $534 with $100/$10/$1 bills.",
+   "prior": [
+    {
+     "skill": "Trading leftover units",
+     "topic": "subgoal:trade-leftover-units",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.ones-first-division-believed-impossible",
+    "mc.mul-div.starts-division-with-ones"
+   ],
+   "standards": [
+    "4.NBT.B.6",
+    "4.4F",
+    "MA.4.NSO.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "record-bracket-layout",
+   "stage": 1,
+   "order": 5,
+   "title": "Record the sharing in the US long-division layout",
+   "new_element": "The written layout: each quotient digit sits above the place being shared, with the product and subtraction written under it",
+   "cases": "Already-modeled examples (936 ÷ 3, 72 ÷ 3) written in the bracket layout: divisor outside, dividend inside, each quotient digit above its place, product and subtraction aligned by place",
+   "prior": [
+    {
+     "skill": "Start from the largest place",
+     "topic": "subgoal:largest-place-first",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Multiplication facts 1-10",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract within 100",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.quotient-placement-follows-empty-space"
+   ],
+   "standards": [
+    "4.NBT.B.6",
+    "6.NS.B.2",
+    "4.4F",
+    "MA.4.NSO.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "bring-down-meaning",
+   "stage": 1,
+   "order": 6,
+   "title": "Explain 'bring down' as traded units plus the next digit",
+   "new_element": "Each partial dividend after a bring-down is the traded units plus the next digit, valued in units of that place",
+   "cases": "534 ÷ 3: the 23 means 23 tens (20 traded + 3), then 24 ones. 72 ÷ 3: the 12 means 12 ones. Include one item with a final remainder (535 ÷ 3: 178 R 1).",
+   "prior": [
+    {
+     "skill": "Trading leftover units",
+     "topic": "subgoal:trade-leftover-units",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Written layout",
+     "topic": "subgoal:record-bracket-layout",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.partial-dividend-always-counted-in-ones"
+   ],
+   "standards": [
+    "4.NBT.B.6",
+    "6.NS.B.2",
+    "4.4F",
+    "MA.4.NSO.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "run-cycle-independently",
+   "stage": 2,
+   "order": 7,
+   "title": "Run the divide-multiply-subtract-bring down cycle without a model",
+   "new_element": "Executing the full cycle independently in writing, without blocks or drawings",
+   "cases": "2- to 4-digit dividends, divisors 2-9, first digit at least the divisor, no quotient zeros, exact answers. Start without trades (846 ÷ 2 = 423), then with repeated trades (738 ÷ 6 = 123, 754 ÷ 2 = 377). No calculator.",
+   "prior": [
+    {
+     "skill": "Meaning of bring-down",
+     "topic": "subgoal:bring-down-meaning",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Greatest multiple with remainder for partial dividends below 10 x divisor",
+     "topic": "subgoal:remainder-less-than-divisor",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiplication facts from memory",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract a product from a 2-digit partial dividend",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Name place units, rename a leftover as ten of the next smaller unit, and read numbers with zero placeholders through thousands, without models (readiness check via new link)",
+     "topic": "primary.numbers.number-sense-to-10000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.brings-down-two-digits-for-one-quotient-place",
+    "mc.quadratic-polynomial.residual-not-compensated",
+    "mc.mul-div.loses-the-division-cycle"
+   ],
+   "standards": [
+    "4.NBT.B.6",
+    "6.NS.B.2",
+    "4.4F",
+    "MA.4.NSO.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "first-digit-smaller",
+   "stage": 2,
+   "order": 8,
+   "title": "Leading dividend digit smaller than the divisor: choose the starting place",
+   "new_element": "The first nonzero quotient digit goes above the first place where the leading digits, read as units of that place, are at least the divisor; if the whole dividend is smaller than the divisor, the quotient is 0 and the remainder is the dividend",
+   "cases": "264 ÷ 8 = 33, 156 ÷ 3 = 52, 2,345 ÷ 5 = 469. Also a whole dividend smaller than the divisor (5 ÷ 7: quotient 0, remainder 5; 5 = 7 x 0 + 5). A leading 0 written above a skipped place (052) is accepted as harmless.",
+   "prior": [
+    {
+     "skill": "Independent cycle",
+     "topic": "subgoal:run-cycle-independently",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Place-unit meaning of quotient digits",
+     "topic": "subgoal:digit-counts-place-units",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.misplaces-quotient-digits"
+   ],
+   "standards": [
+    "4.NBT.B.6",
+    "6.NS.B.2",
+    "4.4F",
+    "MA.4.NSO.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "final-remainder",
+   "stage": 2,
+   "order": 9,
+   "title": "Stop after the ones place and record the final remainder",
+   "new_element": "The leftover after the ones place is recorded separately as the remainder, not as another digit",
+   "cases": "Dividends to 9,999, divisors 2-9, no quotient zeros yet: 857 ÷ 4: 214 R 1; 975 ÷ 7: 139 R 2; 157 ÷ 3: 52 R 1",
+   "prior": [
+    {
+     "skill": "Starting place",
+     "topic": "subgoal:first-digit-smaller",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Remainder smaller than the divisor",
+     "topic": "subgoal:remainder-less-than-divisor",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.drops-remainder",
+    "mc.mul-div.remainder-as-decimal-digits"
+   ],
+   "standards": [
+    "4.NBT.B.6",
+    "6.NS.B.2",
+    "4.4F",
+    "MA.4.NSO.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "zero-in-dividend",
+   "stage": 2,
+   "order": 10,
+   "title": "Process a zero digit in the dividend",
+   "new_element": "A zero dividend digit adds no new units to the renamed partial remainder, and does not by itself make a quotient zero",
+   "cases": "Dividend zeros that combine with a carried partial remainder and give no quotient zero: 105 ÷ 3 = 35, 704 ÷ 4 = 176, 3,072 ÷ 8 = 384",
+   "prior": [
+    {
+     "skill": "Final remainder",
+     "topic": "subgoal:final-remainder",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Trading leftover units",
+     "topic": "subgoal:trade-leftover-units",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Rename adjacent units and read zero placeholders efficiently",
+     "topic": "primary.numbers.number-sense-to-10000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.mishandles-dividend-zero",
+    "mc.mul-div.skips-zero-dividend-positions"
+   ],
+   "standards": [
+    "4.NBT.B.6",
+    "6.NS.B.2",
+    "4.4F",
+    "MA.4.NSO.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "quotient-zero-empty-partial",
+   "stage": 2,
+   "order": 11,
+   "title": "Internal quotient zero when the partial dividend is zero",
+   "new_element": "When the partial dividend is 0, that place gets a written 0 in the quotient",
+   "cases": "3- and 4-digit dividends with exactly one internal zero that comes from an empty (zero) partial dividend, exact results: 609 ÷ 3 = 203, 6,093 ÷ 3 = 2,031, 8,048 ÷ 4 = 2,012",
+   "prior": [
+    {
+     "skill": "Zero digit in the dividend",
+     "topic": "subgoal:zero-in-dividend",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Zero as a placeholder in written numbers",
+     "topic": "primary.numbers.number-sense-to-10000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.omits-quotient-zero"
+   ],
+   "standards": [
+    "4.NBT.B.6",
+    "6.NS.B.2",
+    "4.4F",
+    "MA.4.NSO.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "quotient-zero-small-partial",
+   "stage": 2,
+   "order": 12,
+   "title": "Internal quotient zero when the partial dividend is positive but smaller than the divisor",
+   "new_element": "A positive amount too small to give each share one unit of the current place also produces a quotient 0 (then bring down the next digit)",
+   "cases": "624 ÷ 3 = 208, 615 ÷ 3 = 205, 4,218 ÷ 6 = 703, 815 ÷ 4: 203 R 3; partial dividend from 1 to divisor - 1",
+   "prior": [
+    {
+     "skill": "Quotient zero for an empty partial dividend",
+     "topic": "subgoal:quotient-zero-empty-partial",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Starting place and place alignment of quotient digits",
+     "topic": "subgoal:first-digit-smaller",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.omits-quotient-zero"
+   ],
+   "standards": [
+    "4.NBT.B.6",
+    "6.NS.B.2",
+    "4.4F",
+    "MA.4.NSO.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "final-quotient-zeros",
+   "stage": 2,
+   "order": 13,
+   "title": "Keep final quotient zeros, with or without a remainder",
+   "new_element": "Every dividend place after the starting place gets a quotient digit, through the ones place, even when it is 0",
+   "cases": "2,400 ÷ 6 = 400, 1,500 ÷ 5 = 300, 631 ÷ 3: 210 R 1, 842 ÷ 4: 210 R 2",
+   "prior": [
+    {
+     "skill": "Internal quotient zeros",
+     "topic": "subgoal:quotient-zero-small-partial",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Final remainder",
+     "topic": "subgoal:final-remainder",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.remainder-replaces-final-quotient-zero",
+    "mc.decimals.stops-at-zero-partial-remainder"
+   ],
+   "standards": [
+    "4.NBT.B.6",
+    "6.NS.B.2",
+    "4.4F",
+    "MA.4.NSO.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "consecutive-zeros-mixed",
+   "stage": 2,
+   "order": 14,
+   "title": "Consecutive quotient zeros and mixed practice of all cases",
+   "new_element": "Each of several zero-share places needs its own quotient 0",
+   "cases": "Consecutive zeros: 6,009 ÷ 3 = 2,003, 8,004 ÷ 4 = 2,001, 2,016 ÷ 2 = 1,008 (one zero from an empty and one from a too-small partial dividend). Then mixed review of all earlier stage-2 cases, labeled as such (e.g. 3,020 ÷ 5 = 604, a single internal zero), with 3- and 4-digit dividends and divisors 1-9 (never 0). No calculator.",
+   "prior": [
+    {
+     "skill": "Final quotient zeros",
+     "topic": "subgoal:final-quotient-zeros",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Internal quotient zeros from empty and too-small partial dividends",
+     "topic": "subgoal:quotient-zero-small-partial",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.omits-quotient-zero"
+   ],
+   "standards": [
+    "4.NBT.B.6",
+    "6.NS.B.2",
+    "4.4F",
+    "MA.4.NSO.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "check-reconstruct",
+   "stage": 3,
+   "order": 15,
+   "title": "Check by rebuilding the dividend: divisor x quotient + remainder",
+   "new_element": "The reconstruction equation dividend = divisor x quotient + remainder",
+   "cases": "Given results first, then the student's own. No remainder (624 = 3 x 208), with a remainder (830 = 4 x 207 + 2), quotients with zeros, 4-digit dividends. Always written as an equation, never with R inside it.",
+   "prior": [
+    {
+     "skill": "Multiply a 2- to 4-digit number by a one-digit number (via repointed L3)",
+     "topic": "primary.numbers.multiply-1-by-2-3-digits",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add a remainder of 0-8 to a product up to 9,999, including crossing a ten, hundred or thousand, by any efficient method (narrow check, via new link)",
+     "topic": "primary.numbers.column-addition",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Final remainder",
+     "topic": "subgoal:final-remainder",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.check-forgets-remainder"
+   ],
+   "standards": [
+    "4.NBT.B.6",
+    "4.4F",
+    "MA.4.NSO.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "check-remainder-bound",
+   "stage": 3,
+   "order": 16,
+   "title": "A check passes only if quotient and remainder are whole numbers and 0 <= remainder < divisor",
+   "new_element": "The complete validity condition: dividend = divisor x quotient + remainder, with quotient and remainder whole numbers and 0 <= remainder < divisor; the equation alone does not prove the division is finished",
+   "cases": "Proposed results that satisfy the equation but have an oversized remainder (347 ÷ 5 answered as 68 R 7; 157 ÷ 3 answered as 51 R 4), next to correct and wrong results. A remainder is explained as a nonnegative leftover (what is left over, so never less than 0); no negative-number work is needed.",
+   "prior": [
+    {
+     "skill": "Reconstruction check",
+     "topic": "subgoal:check-reconstruct",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Remainder smaller than the divisor",
+     "topic": "subgoal:remainder-less-than-divisor",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.remainder-not-less-than-divisor"
+   ],
+   "standards": [
+    "4.NBT.B.6",
+    "4.4F",
+    "MA.4.NSO.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "remainder-as-fraction",
+   "stage": 3,
+   "order": 17,
+   "title": "Write the quotient with the remainder as a fractional part of the divisor",
+   "new_element": "The leftover r is shared into the divisor's d equal parts, so each share gets r/d more and the quotient can be written q r/d (857 ÷ 4 = 214 1/4)",
+   "cases": "Dividends up to four digits, divisors 2-9, after the student's own long division: 857 ÷ 4: quotient 214, remainder 1, so 857 ÷ 4 = 214 1/4; 27 ÷ 5: quotient 5, remainder 2, so 27 ÷ 5 = 5 2/5; 975 ÷ 7 = 139 2/7. Model first with a sharing drawing (1 leftover dollar cut into 4 equal parts, each friend gets 1/4 more), then check with d x q + r = dividend (4 x 214 + 1 = 857). R never appears inside an equation; the mixed number does. Equivalent non-simplified forms are accepted (27 ÷ 6 = 4 3/6, also 4 1/2). Exact quotients (r = 0) included as contrast. No calculator.",
+   "prior": [
+    {
+     "skill": "Final remainder",
+     "topic": "subgoal:final-remainder",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Reconstruction check with remainder bound",
+     "topic": "subgoal:check-remainder-bound",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read and write a fraction r/d as r parts of size 1/d of one whole, and a whole number plus a fraction as a mixed number (3.NF.A.1, 4.NF.B.3; source topic id to be resolved)",
+     "topic": "primary.fractions.mixed-numbers-improper-fractions-understand",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.remainder-as-decimal-digits",
+    "mc.fractions-concept.remainder-denominator-reassigned"
+   ],
+   "standards": [
+    "MA.4.NSO.2.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "estimate-quotient-size",
+   "stage": 3,
+   "order": 18,
+   "title": "Judge whether a quotient's size is reasonable by estimating",
+   "new_element": "Estimating the quotient's size from the leading partial dividend and a one-digit x multiple-of-10/100/1,000 product (bounds or compatible numbers), and using it as a reasonableness check",
+   "cases": "3,612 ÷ 6 is about 600 (6 x 600 = 3,600, a compatible number); 4,218 ÷ 6: 42 hundreds ÷ 6 = 7 hundreds, so about 700; 264 ÷ 8 is between 30 and 40 (8 x 30 = 240, 8 x 40 = 320). Compare the estimate with a given or own answer. Bounds and compatible numbers, not formal rounding rules.",
+   "prior": [
+    {
+     "skill": "One digit times a multiple of 10, 100 or 1,000 (6 x 600 = 3,600); narrow scaled-product check (covered by the repointed L3 source)",
+     "topic": "primary.numbers.multiply-1-by-2-3-digits",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Starting place",
+     "topic": "subgoal:first-digit-smaller",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Place-unit meaning of quotient digits",
+     "topic": "subgoal:digit-counts-place-units",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.accepts-result-without-size-check"
+   ],
+   "standards": [
+    "4.NBT.B.6",
+    "4.4G",
+    "MA.4.NSO.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "locate-error-from-check",
+   "stage": 3,
+   "order": 19,
+   "title": "Use a failed check to find and fix the wrong step",
+   "new_element": "Treating a failed check as a signal, then tracing the written solution place by place to find and correct the actual faulty step",
+   "cases": "Buggy worked solutions supplied with every written step and the quotient placement shown: missing quotient zero (624 ÷ 3 answered as 28; 3 x 28 = 84, not 624), wrong fact, bring-down error, oversized remainder",
+   "prior": [
+    {
+     "skill": "Full check with remainder bound",
+     "topic": "subgoal:check-remainder-bound",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "All stage-2 cases of the algorithm",
+     "topic": "subgoal:consecutive-zeros-mixed",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.check-by-repeating-same-steps",
+    "mc.reasoning-language.guesses-error-from-mismatch-size"
+   ],
+   "standards": [
+    "4.NBT.B.6",
+    "4.4F",
+    "MA.4.NSO.2.4"
+   ],
+   "scope": "core"
+  }
+ ]
+}

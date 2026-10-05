@@ -1,0 +1,732 @@
+{
+ "id": "secondary-t8-03-inverse-trigonometric-functions",
+ "title": "Inverse trigonometric functions",
+ "strand": "Functions & Trigonometry",
+ "grade": "HS",
+ "grade_note": "Precalculus",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Using supplied graphs of y = sin x, cos x and tan x or the unit circle, explain why sine and cosine (on all reals) and tangent (on all reals except π/2 + kπ) repeat outputs and so need a one-to-one restricted domain to have an inverse function. State the standard restrictions [-π/2, π/2], [0, π] and (-π/2, π/2) and the resulting domain and range of arcsin (sin⁻¹), arccos (cos⁻¹) and arctan (tan⁻¹), read sin⁻¹ as an inverse and not a reciprocal, sketch each inverse as the reflection of its restricted piece in y = x, and read inverse values from its graph or a table."
+  },
+  {
+   "stage": 2,
+   "text": "Evaluate arcsin, arccos and arctan as principal angles: first decide whether the input is admissible; give exact values without a calculator for special unit-circle inputs, including negative inputs and the axis endpoints; give approximate values with a calculator after naming the intended degree or radian unit; and explain why positive ratios in right-triangle and positive-slope contexts always give acute principal angles."
+  },
+  {
+   "stage": 3,
+   "text": "Explain why an inverse trigonometric function returns one principal angle while sin θ = c or cos θ = c with |c| ≤ 1, or tan θ = c with any real c, has infinitely many solutions. Locate one other solution of a special-value equation on the unit circle by symmetry and explain why the inverse cannot return it. Justify when arcsin(sin x), arccos(cos x) and arctan(tan x) give back x. Given a context with a supplied isolated equation and supplied candidate angles within one revolution, select the angle that answers the question and justify the choice."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSF-TF.B.6",
+   "HSF-BF.B.4.d",
+   "HSF-BF.B.4.c",
+   "HSF-TF.B.7"
+  ],
+  "teks": [
+   "P.2E",
+   "P.2F",
+   "P.2H",
+   "P.2I",
+   "P.4E",
+   "P.5N"
+  ],
+  "best": [
+   "MA.912.F.3.6",
+   "MA.912.F.3.7",
+   "MA.912.F.3.9",
+   "MA.912.T.1.2",
+   "MA.912.T.2.4",
+   "MA.912.T.3.3"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+   "from_stage": 3,
+   "to_stage": 1,
+   "to_subgoal": "trig-graph-reading",
+   "kind": "required",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "exact-values-nonneg",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t7-10-function-operations-and-composition",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "no-inverse-on-reals",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t6-23-right-triangle-trigonometry",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "ratio-to-principal-angle",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "trig-graph-reading",
+   "stage": 1,
+   "order": 1,
+   "title": "Read the parent sine, cosine and tangent graphs as plotted unit-circle values",
+   "new_element": "The shapes of the parent graphs y = sin x, cos x, tan x as pictures of unit-circle values (monotone pieces, range, tangent's excluded inputs)",
+   "cases": "Supplied graphs of y = sin x and y = cos x on [-2π, 2π], and of y = tan x with dashed asymptotes at x = π/2 + kπ. Plot a few unit-circle values to check each shape. Mark where each function increases or decreases, its range, its period, output values that repeat, and (tangent) the inputs where there is no point. No amplitude, period or phase parameters: those stay in Graphing trigonometric functions. All items: no calculator.",
+   "prior": [
+    {
+     "skill": "Signs, periodicity and undefined values of sin, cos, tan on the unit circle (unit-circle stage 3; stages 1-2 come with it)",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Describe from a graph where a function increases or decreases (8.F.B.5)",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.rational-radical.vertical-asymptote-allows-finite-point",
+    "mc.functions-concept.connects-across-jump-or-asymptote"
+   ],
+   "standards": [
+    "HSF-IF.B.4",
+    "HSF-IF.C.7.e",
+    "P.2I",
+    "MA.912.T.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "no-inverse-on-reals",
+   "stage": 1,
+   "order": 2,
+   "title": "Explain why sine, cosine and tangent on their natural domains have no inverse function",
+   "new_element": "Horizontal-line test applied to a periodic function (repeated outputs mean no inverse)",
+   "cases": "Sine and cosine on all reals, with c in [-1, 1]. Tangent on all reals except π/2 + kπ, with any real c. Count the solutions of sin x = c on a finite window such as [0, 4π]. Use supplied graphs or the unit circle. Repeated outputs are the cause; tangent's excluded inputs are a separate domain fact and do not make it one-to-one. No calculator, except one item that shows the single calculator output for contrast.",
+   "prior": [
+    {
+     "skill": "Inverse function as an input/output swap; one-to-one and the horizontal line test (inverse part only)",
+     "topic": "secondary-t7-10-function-operations-and-composition",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Repeated outputs and monotone pieces on the parent graphs",
+     "topic": "subgoal:trig-graph-reading",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Unit-circle definitions: sin and cos for all real (radian) inputs, tan for all reals except π/2 + kπ",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.asymptotes-block-tangent-inverse",
+    "mc.trig-functions.calculator-answer-means-inverse-exists"
+   ],
+   "standards": [
+    "HSF-TF.B.6",
+    "HSF-BF.B.4.d",
+    "P.2E",
+    "P.2H",
+    "MA.912.F.3.6"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "restriction-criteria",
+   "stage": 1,
+   "order": 3,
+   "title": "Judge candidate restricted domains against the criteria",
+   "new_element": "Criteria for a convention-based restricted domain (monotone, full range, near 0)",
+   "cases": "Sine on [0, π], [-π/2, π/2], [π/2, 3π/2] and a bounded interval with repeated outputs. Criteria: always increasing or always decreasing, covers the whole range, and by convention contains the acute angles near 0. [π/2, 3π/2] passes the first two criteria and fails only the convention. No calculator.",
+   "prior": [
+    {
+     "skill": "Why the unrestricted functions have no inverse",
+     "topic": "subgoal:no-inverse-on-reals",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Restricting x^2 to x ≥ 0 to make it invertible (HSF-BF.B.4.d)",
+     "topic": "secondary-t7-10-function-operations-and-composition",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.branch-restriction-purpose",
+    "mc.trig-functions.sine-restricted-to-0-pi"
+   ],
+   "standards": [
+    "HSF-TF.B.6",
+    "HSF-BF.B.4.d",
+    "P.2E",
+    "P.2H",
+    "MA.912.F.3.6"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "arcsin-branch",
+   "stage": 1,
+   "order": 4,
+   "title": "Construct the inverse sine branch and its domain and range",
+   "new_element": "The principal branch of inverse sine (restricted domain becomes the range)",
+   "cases": "Sine restricted to [-π/2, π/2]. arcsin has domain [-1, 1] and range [-π/2, π/2]. Endpoints included; negative angles. Radians; no calculator.",
+   "prior": [
+    {
+     "skill": "Criteria for a restricted domain",
+     "topic": "subgoal:restriction-criteria",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Inverse swaps domain and range",
+     "topic": "secondary-t7-10-function-operations-and-composition",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Interval notation with closed/open endpoints",
+     "topic": "secondary-t7-10-function-operations-and-composition",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.inverse-domain-not-swapped"
+   ],
+   "standards": [
+    "HSF-TF.B.6",
+    "HSF-BF.B.4.d",
+    "P.2H",
+    "P.2I"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "arccos-branch",
+   "stage": 1,
+   "order": 5,
+   "title": "Construct the inverse cosine branch",
+   "new_element": "The principal branch of inverse cosine (a different interval than sine)",
+   "cases": "Cosine restricted to [0, π], where it decreases. arccos has domain [-1, 1] and range [0, π]. Explain why sine's interval [-π/2, π/2] fails for cosine. Radians; no calculator.",
+   "prior": [
+    {
+     "skill": "Principal branch of inverse sine (domain, range, construction)",
+     "topic": "subgoal:arcsin-branch",
+     "level": "fluent",
+     "role": "transfer"
+    },
+    {
+     "skill": "Cosine graph: decreasing on [0, π], range [-1, 1], repeated outputs on [-π/2, π/2]",
+     "topic": "subgoal:trig-graph-reading",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.arcsin-range-for-all-inverses"
+   ],
+   "standards": [
+    "HSF-TF.B.6",
+    "HSF-BF.B.4.d",
+    "P.2H",
+    "P.2I"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "arctan-branch",
+   "stage": 1,
+   "order": 6,
+   "title": "Construct the inverse tangent branch",
+   "new_element": "The principal branch of inverse tangent (open interval, all-real domain)",
+   "cases": "Tangent restricted to the open interval (-π/2, π/2), where it is defined and increasing. arctan has domain all reals and range strictly between -π/2 and π/2. Include inputs greater than 1. Radians; no calculator.",
+   "prior": [
+    {
+     "skill": "Principal branch of inverse sine (domain, range, construction)",
+     "topic": "subgoal:arcsin-branch",
+     "level": "fluent",
+     "role": "transfer"
+    },
+    {
+     "skill": "Tangent graph: increasing between the asymptotes x = ±π/2; no point at π/2 + kπ",
+     "topic": "subgoal:trig-graph-reading",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.unattained-bound-treated-as-reached",
+    "mc.trig-functions.inverse-trig-share-domain"
+   ],
+   "standards": [
+    "HSF-TF.B.6",
+    "HSF-BF.B.4.d",
+    "P.2I"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "inverse-notation",
+   "stage": 1,
+   "order": 7,
+   "title": "Read sin⁻¹ notation as an inverse, not a reciprocal",
+   "new_element": "Inverse-function meaning of the superscript -1 in trig notation",
+   "cases": "arcsin x and sin⁻¹ x (likewise for cos and tan) contrasted with (sin x)⁻¹ = 1/sin x = csc x; calculator keys labeled sin⁻¹, cos⁻¹, tan⁻¹. Translation items: no calculator.",
+   "prior": [
+    {
+     "skill": "Inverse sine branch",
+     "topic": "subgoal:arcsin-branch",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Inverse cosine branch",
+     "topic": "subgoal:arccos-branch",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Inverse tangent branch",
+     "topic": "subgoal:arctan-branch",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Reciprocal meaning of x⁻¹",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.inverse-as-reciprocal"
+   ],
+   "standards": [
+    "HSF-TF.B.6",
+    "P.2E",
+    "MA.912.F.3.7"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "inverse-graphs",
+   "stage": 1,
+   "order": 8,
+   "title": "Sketch arcsin, arccos and arctan by reflecting the restricted piece, and read inverse values from a graph or table",
+   "new_element": "Inverse-trig graphs as reflections of the restricted pieces in y = x",
+   "cases": "Key points (-1, -π/2), (0, 0), (1, π/2) for arcsin; (-1, π), (0, π/2), (1, 0) for arccos; horizontal asymptotes y = ±π/2 for arctan. Read inverse values from the sketched graph and from a table of sin x, cos x or tan x on the restricted interval (HSF-BF.B.4.c). No calculator.",
+   "prior": [
+    {
+     "skill": "Inverse sine branch (domain and range)",
+     "topic": "subgoal:arcsin-branch",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Inverse cosine branch (domain and range)",
+     "topic": "subgoal:arccos-branch",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Inverse tangent branch (domain and range)",
+     "topic": "subgoal:arctan-branch",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Graph of an inverse as a reflection in y = x; reading inverse values from a graph or table",
+     "topic": "secondary-t7-10-function-operations-and-composition",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.arccos-increasing",
+    "mc.trig-functions.inverse-graph-whole-wave"
+   ],
+   "standards": [
+    "HSF-BF.B.4.c",
+    "HSF-TF.B.6",
+    "P.2F",
+    "P.2H",
+    "P.2I",
+    "MA.912.F.3.7"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "domain-check",
+   "stage": 2,
+   "order": 9,
+   "title": "Check whether an inverse value exists over the reals",
+   "new_element": "Admissibility check of the input before evaluating",
+   "cases": "arcsin and arccos with inputs below -1, at ±1, inside [-1, 1] and above 1, including radicals such as √3/2 vs √3; arctan of any real. Decide before calculating: no calculator.",
+   "prior": [
+    {
+     "skill": "Domain of arcsin",
+     "topic": "subgoal:arcsin-branch",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Domain of arccos",
+     "topic": "subgoal:arccos-branch",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Domain of arctan",
+     "topic": "subgoal:arctan-branch",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Compare signed fractions and familiar radicals with -1, 0 and 1",
+     "topic": "secondary-t5-28-square-roots-and-cube-roots",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.inverse-trig-share-domain",
+    "mc.trig-functions.calculator-error-means-user-mistake"
+   ],
+   "standards": [
+    "HSF-TF.B.6",
+    "P.2H",
+    "P.2I"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "exact-values-nonneg",
+   "stage": 2,
+   "order": 10,
+   "title": "Exact inverse values at special non-negative inputs",
+   "new_element": "Reverse lookup of the special-angle table inside a principal branch",
+   "cases": "Function-specific input sets. arcsin and arccos: 0, 1/2, √2/2, √3/2, 1. arctan: 0, √3/3, 1, √3. Answers in radians and, in separate items, in degrees. Equivalent exact forms are accepted (√3/3 or 1/√3; π/6 or 30° when degrees are asked). Inadmissible inputs such as arcsin(√3) appear only in domain-check items, and non-special inputs such as arctan(1/2) appear only in calculator items. All items: no calculator.",
+   "prior": [
+    {
+     "skill": "Exact sin, cos, tan of 0, π/6, π/4, π/3, π/2 (forward values)",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Degree-radian conversion for familiar angles",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Admissibility check of the input",
+     "topic": "subgoal:domain-check",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.any-matching-angle-as-inverse-output"
+   ],
+   "standards": [
+    "HSF-TF.B.6",
+    "HSF-TF.B.7",
+    "P.5N"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "exact-values-negative",
+   "stage": 2,
+   "order": 11,
+   "title": "Exact inverse values at negative inputs",
+   "new_element": "Negative-argument quadrant rule per inverse function",
+   "cases": "Inputs strictly between -1 and 0: arcsin of -1/2, -√2/2, -√3/2 and arctan of -√3/3, -1, -√3 give quadrant IV angles (between -π/2 and 0); arccos of -1/2, -√2/2, -√3/2 gives quadrant II angles (between π/2 and π) via arccos(-x) = π - arccos x. Axis endpoints taught separately, not as quadrant cases: arcsin(-1) = -π/2 (negative y-axis) and arccos(-1) = π (negative x-axis). arctan never reaches ±π/2. Mixed with positive items. All items: no calculator.",
+   "prior": [
+    {
+     "skill": "Exact inverse values at special non-negative inputs",
+     "topic": "subgoal:exact-values-nonneg",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signs of sin, cos, tan by quadrant and reference angles",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.arccos-treated-as-odd",
+    "mc.trig-functions.quadrantal-angle-in-a-quadrant"
+   ],
+   "standards": [
+    "HSF-TF.B.6",
+    "HSF-TF.B.7",
+    "P.5N"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "calculator-principal-values",
+   "stage": 2,
+   "order": 12,
+   "title": "Approximate principal values with technology in the right mode",
+   "new_element": "Mode-aware inverse-trig calculator procedure",
+   "cases": "arcsin(0.3), arccos(-0.72), arctan(5), arctan(1/2). Name the intended angle unit and set degree or radian mode before calculating. Round only at the final requested precision. arcsin(1.2) gives an error. All items: calculator.",
+   "prior": [
+    {
+     "skill": "Admissibility check of the input",
+     "topic": "subgoal:domain-check",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Degree-radian conversion",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Calculator entry of negatives, fractions, parentheses",
+     "topic": "primary.numbers.calculator-reasoned-use",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.bare-angle-number-read-as-degrees"
+   ],
+   "standards": [
+    "HSF-TF.B.7",
+    "P.5N"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "ratio-to-principal-angle",
+   "stage": 2,
+   "order": 13,
+   "title": "Connect right-triangle angle-finding to the principal branches",
+   "new_element": "Positive ratios give acute principal values, so the principal branches contain every right-triangle angle",
+   "cases": "Retrieval items: right triangle with two known sides, angle of elevation, ramp (feet); choosing the ratio is review from Right triangle trigonometry. A line with positive slope m, with its acute angle with the positive x-axis explicitly defined as θ = arctan m. For each answer, explain why it lies in (0°, 90°). Negative ratios, negative slopes and the inclination convention [0°, 180°) are excluded. Items: calculator.",
+   "prior": [
+    {
+     "skill": "Calculate sides and angles with an appropriate ratio, and check the calculator's degree mode (right-triangle trig stages 2-3, retrieved)",
+     "topic": "secondary-t6-23-right-triangle-trigonometry",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Mode-aware inverse-trig calculator procedure",
+     "topic": "subgoal:calculator-principal-values",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Range of arcsin",
+     "topic": "subgoal:arcsin-branch",
+     "level": "fluent",
+     "role": "foundation"
+    },
+    {
+     "skill": "Range of arccos",
+     "topic": "subgoal:arccos-branch",
+     "level": "fluent",
+     "role": "foundation"
+    },
+    {
+     "skill": "Range of arctan",
+     "topic": "subgoal:arctan-branch",
+     "level": "fluent",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.negative-inverse-output-as-triangle-angle",
+    "mc.trig-functions.inverse-key-unrelated"
+   ],
+   "standards": [
+    "HSF-TF.B.7",
+    "HSG-SRT.C.8",
+    "P.4E",
+    "MA.912.T.1.2",
+    "MA.912.F.3.9"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "output-vs-solution-set",
+   "stage": 3,
+   "order": 14,
+   "title": "Distinguish one inverse output from an equation's solution set",
+   "new_element": "Principal value (single output) vs. solution set of sin θ = c",
+   "cases": "Candidate angles are given first: the principal output, another angle in one revolution, coterminal angles. Radians and degrees in separate items. All three functions. No calculator.",
+   "prior": [
+    {
+     "skill": "Exact inverse values at negative and non-negative inputs",
+     "topic": "subgoal:exact-values-negative",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Forward evaluation of sin, cos, tan at any special angle",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.inverse-output-is-all-matching-angles"
+   ],
+   "standards": [
+    "HSF-TF.B.6",
+    "HSF-TF.B.7",
+    "P.5N"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "companion-angle",
+   "stage": 3,
+   "order": 15,
+   "title": "Locate an out-of-branch angle with the same value on the unit circle",
+   "new_element": "A second angle with the same sine, cosine or tangent, found by a unit-circle symmetry, lies outside the principal branch",
+   "cases": "Special values only, unit circle supplied. sin θ = 1/2: π/6 (principal) and 5π/6 by reflection in the y-axis. cos θ = 1/2: π/3 and -π/3 (or 5π/3) by reflection in the x-axis. tan θ = 1: π/4 and 5π/4 by a half-turn. Coterminal copies ±2π. Illustrative only: no complete-solution procedure, interval filtering or general-solution notation, which are taught in Solving trigonometric equations. No calculator.",
+   "prior": [
+    {
+     "skill": "Principal value vs. solution set",
+     "topic": "subgoal:output-vs-solution-set",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Reference angles and quadrant signs",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Periodicity of sin, cos (2π) and tan (π)",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.coterminal-as-second-solution",
+    "mc.trig-functions.inverse-output-outside-principal-range"
+   ],
+   "standards": [
+    "HSF-TF.B.7",
+    "HSF-TF.A.4",
+    "P.5N",
+    "MA.912.T.2.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "composition-branch",
+   "stage": 3,
+   "order": 16,
+   "title": "Justify when inverse and forward functions cancel",
+   "new_element": "Branch-dependent cancellation in trig composition",
+   "cases": "arcsin(sin π/6), arcsin(sin 5π/6), arccos(cos(-π/3)), arctan(tan 3π/4); contrast with sin(arcsin x) = x for x in [-1, 1]. No calculator.",
+   "prior": [
+    {
+     "skill": "Out-of-branch companion angle by symmetry",
+     "topic": "subgoal:companion-angle",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Exact inverse values at negative inputs",
+     "topic": "subgoal:exact-values-negative",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate nested function expressions from the inside out",
+     "topic": "secondary-t7-10-function-operations-and-composition",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.inverse-always-cancels"
+   ],
+   "standards": [
+    "HSF-TF.B.6",
+    "P.2E",
+    "MA.912.F.3.7"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "context-selection",
+   "stage": 3,
+   "order": 17,
+   "title": "Decide whether the principal value or another angle answers a contextual question",
+   "new_element": "Using contextual constraints to select between the principal value and another supplied angle",
+   "cases": "The trig equation is supplied already isolated (e.g. sin θ = 0.4), the setting stays within one revolution (0° ≤ θ < 360° or 0 ≤ θ < 2π, or a stated part of it), and the candidate angles are supplied as values or marked on a supplied graph or unit circle (e.g. about 23.6° and 156.4°). The student selects and justifies; generating the second non-special angle is not assessed here. Contexts: ramp or elevation, where only the acute principal angle makes sense; a rotating marker, where the required angle is the non-principal one (e.g. on the descending half). Tasks that need several periods, an arbitrary interval or generating all solutions are routed to Solving trigonometric equations. Items: calculator allowed.",
+   "prior": [
+    {
+     "skill": "Out-of-branch companion angle by symmetry",
+     "topic": "subgoal:companion-angle",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Positive ratios give acute principal values",
+     "topic": "subgoal:ratio-to-principal-angle",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Mode-aware inverse-trig calculator procedure",
+     "topic": "subgoal:calculator-principal-values",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.leaves-angle-outside-range",
+    "mc.trig-functions.principal-value-as-context-answer"
+   ],
+   "standards": [
+    "HSF-TF.B.7",
+    "P.5N",
+    "MA.912.T.3.3",
+    "MA.912.F.3.9"
+   ],
+   "scope": "state"
+  }
+ ]
+}

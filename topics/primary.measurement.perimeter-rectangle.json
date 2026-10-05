@@ -1,0 +1,623 @@
+{
+ "id": "primary.measurement.perimeter-rectangle",
+ "title": "Perimeter of a rectangle",
+ "strand": "Measurement",
+ "grade": "3",
+ "grade_note": "3",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Trace the complete boundary of a rectangle or square, measure it by placing or counting unit lengths once around it (not the squares, dots or corners), and explain why adding the four side lengths gives the same total, answering in a length unit."
+  },
+  {
+   "stage": 2,
+   "text": "Given whole-number side lengths in one unit (perimeter at most 100), find the perimeter of a rectangle or square by adding all four sides and by adding length and width and then doubling, including diagrams where only the length and width are labeled; always write a linear unit. Correct on at least 9 of 10 mixed items (cutoff provisional, to calibrate in pilot)."
+  },
+  {
+   "stage": 3,
+   "text": "On the same rectangle, show what is counted for perimeter (boundary, linear units) and for area (unit squares, square units); choose the measure a real-world situation needs and solve it; show by listing or building rectangles that rectangles with the same perimeter can have different areas and the reverse, and find the greatest and least. Grade 4 part (4.MD.A.3, TEKS 4.5C): write add-then-double as 2 × (length + width), explain from a drawing why it equals the four-side sum and 2 × length + 2 × width, and find a square's perimeter as 4 × side."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "3.MD.D.8",
+   "4.MD.A.3"
+  ],
+  "teks": [
+   "3.7B",
+   "4.5C",
+   "4.5D"
+  ],
+  "best": [
+   "MA.2.GR.2.1",
+   "MA.2.GR.2.2",
+   "MA.4.GR.2.1",
+   "MA.4.GR.2.2"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.measurement.length-units-in-ft-yd-cm-m",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "count-unit-intervals",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.numbers.addition-to-100",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "perimeter-four-labeled",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.geometry.2d-shape-properties-sides-angles",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "trace-boundary",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.measurement.area-unit-squares",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "boundary-vs-region",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.multiplication-facts-2-5-10-introduction",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "formula-notation",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "trace-boundary",
+   "stage": 1,
+   "order": 1,
+   "title": "Identify perimeter as one complete trip around the boundary",
+   "new_element": "Perimeter as the length of the complete closed boundary, distinct from the interior region",
+   "cases": "Physical outlines (desk top, picture frame, door) and drawings; horizontal and rotated rectangles; squares included as rectangles; boundary vs shaded interior; no numbers yet. Also serves as the Grade 2 entry for the Florida edition (MA.2.GR.2.1).",
+   "prior": [
+    {
+     "skill": "Recognize a rectangle (including rotated rectangles and squares) and identify its four sides as a closed path",
+     "topic": "primary.geometry.2d-shape-properties-sides-angles",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Recognize rectangles and squares in any orientation",
+     "topic": "primary.geometry.recognize-2d-shapes-basic",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.sums-a-selected-subset-of-boundary-sides",
+    "mc.area-perimeter.one-side-is-the-perimeter",
+    "mc.area-perimeter.thinks-area-and-perimeter-are-the-same-attribute"
+   ],
+   "standards": [
+    "3.MD.D.8",
+    "MA.2.GR.2.1",
+    "3.7B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "count-unit-intervals",
+   "stage": 1,
+   "order": 2,
+   "title": "Measure the perimeter by placing and counting unit lengths once around",
+   "new_element": "Unit iteration applied to a closed path (place or count unit segments, not squares, dots or corners)",
+   "cases": "Concrete opening: place equal unit segments (sticks, straws, grid edges) end to end around a rectangle's whole boundary with no gaps or overlaps, including at the corners, then count them to find the perimeter. Then: rectangles with every boundary unit premarked and no interior grid (sides 1-5, perimeter at most 20). Then: rectangles on square grid and dot grid where the interior squares are visible as distractors (e.g. 4 by 3). Answers given as 'units', then in a familiar standard unit (in, ft or cm), one unit per item. Also serves as the Grade 2 entry for the Florida edition (MA.2.GR.2.1).",
+   "prior": [
+    {
+     "skill": "Perimeter as the complete closed boundary",
+     "topic": "subgoal:trace-boundary",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Length as equal units placed end to end with no gaps or overlaps; a standard unit names the total",
+     "topic": "primary.measurement.length-units-in-ft-yd-cm-m",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Count length units, not tick marks or endpoints",
+     "topic": "primary.measurement.measure-length-ruler",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Count accurately through 20",
+     "topic": "primary.numbers.number-sense-to-20",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.confuses-area-with-perimeter",
+    "mc.area-perimeter.counts-squares-or-points-not-unit-lengths",
+    "mc.area-perimeter.perimeter-as-side-or-corner-count",
+    "mc.area-perimeter.loses-track-around-the-boundary",
+    "mc.measurement-units.gaps-or-overlaps-iterating"
+   ],
+   "standards": [
+    "3.MD.D.8",
+    "MA.2.GR.2.1",
+    "3.7B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "four-sides-sum",
+   "stage": 1,
+   "order": 3,
+   "title": "Explain why adding the four side lengths gives the whole boundary",
+   "new_element": "Decomposing the perimeter into four side lengths whose sum is the total",
+   "cases": "All four sides labeled; sides 1-5 units (sum at most 20), one unit throughout; four colored strips cut to the side lengths and joined end to end into one straight strip, so the student sees that joining lengths in the same unit is addition (the 2.MD.B.5 connection is built here, not assumed); total checked against the unit count from count-unit-intervals; one rotated example",
+   "prior": [
+    {
+     "skill": "Counting unit lengths around a closed path (unit iteration)",
+     "topic": "subgoal:count-unit-intervals",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Add small whole numbers (sums within 20)",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.side-addition-is-an-arbitrary-perimeter-rule",
+    "mc.area-perimeter.adds-extra-length-for-corners",
+    "mc.measurement-units.adds-lengths-without-matching-units"
+   ],
+   "standards": [
+    "3.MD.D.8",
+    "3.7B",
+    "MA.2.GR.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "perimeter-four-labeled",
+   "stage": 2,
+   "order": 4,
+   "title": "Calculate the perimeter from four labeled sides",
+   "new_element": "Fluent numerical evaluation of the four-side sum with a linear unit (no grid)",
+   "cases": "Whole-number sides, first 1-5 and then up to 20; perimeter at most 100, so every partial sum stays within 100; sums with and without crossing a ten; chaining the four addends and grouping them (pair equal sides, or make a ten first) is taught and checked here, citing 2.NBT.B.6 (add up to four two-digit numbers), because the prerequisite only guarantees fluent two-addend addition within 100; one familiar customary or metric unit per item; no calculator",
+   "prior": [
+    {
+     "skill": "Perimeter as the sum of four side lengths",
+     "topic": "subgoal:four-sides-sum",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Add within 100, including crossing a ten (2.NBT.B.5)",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.confuses-area-with-perimeter",
+    "mc.area-perimeter.loses-track-around-the-boundary",
+    "mc.measurement-units.omits-unit",
+    "mc.measurement-units.wrong-unit-dimension"
+   ],
+   "standards": [
+    "3.MD.D.8",
+    "2.NBT.B.6",
+    "3.7B",
+    "MA.2.GR.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "supply-opposite-sides",
+   "stage": 2,
+   "order": 5,
+   "title": "Supply the unlabeled sides from 'opposite sides are equal'",
+   "new_element": "Using the equality of a rectangle's opposite sides (all sides of a square) to complete the side lengths",
+   "cases": "Rectangles with two adjacent sides labeled, in varied orientations and label positions; squares with one labeled side (all four equal); diagrams marked 'not to scale'; first checked by counting on grid paper, then without the grid. If the geometry topic's stage 2 is confirmed to teach opposite-side equality, this becomes a short entry check plus targeted practice.",
+   "prior": [
+    {
+     "skill": "Sides as properties of a rectangle",
+     "topic": "primary.geometry.2d-shape-properties-sides-angles",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Counting unit lengths on a grid to check equal sides",
+     "topic": "subgoal:count-unit-intervals",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.does-not-deduce-unlabeled-lengths",
+    "mc.area-perimeter.perimeter-is-only-some-sides"
+   ],
+   "standards": [
+    "3.MD.D.8",
+    "3.7B",
+    "MA.4.GR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "perimeter-two-labeled",
+   "stage": 2,
+   "order": 6,
+   "title": "Calculate the perimeter when only length and width are labeled",
+   "new_element": "Finding the perimeter from two labeled dimensions (complete the sides, then add all four)",
+   "cases": "Same number range as perimeter-four-labeled; varied orientation and label positions; squares with one label; not-to-scale diagrams; short word problems (garden bed, picture frame) with dimensions given in words; no calculator",
+   "prior": [
+    {
+     "skill": "Four-side perimeter computation",
+     "topic": "subgoal:perimeter-four-labeled",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Supplying the opposite sides",
+     "topic": "subgoal:supply-opposite-sides",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.perimeter-is-only-some-sides"
+   ],
+   "standards": [
+    "3.MD.D.8",
+    "3.7B",
+    "4.5D",
+    "MA.4.GR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "half-perimeter-double",
+   "stage": 2,
+   "order": 7,
+   "title": "Find the perimeter as length plus width, then double",
+   "new_element": "The half-perimeter structure: l + w is halfway around, and the two halves are equal",
+   "cases": "Sides 1-20, l + w at most 50, perimeter at most 100; start with color-coded pairs of adjacent sides (two equal paths from one corner to the opposite corner), then take the coloring away; doubling done by adding the sum to itself, written (length + width) + (length + width); no multiplication sign yet; no calculator",
+   "prior": [
+    {
+     "skill": "Perimeter from two labeled dimensions",
+     "topic": "subgoal:perimeter-two-labeled",
+     "level": "fluent",
+     "role": "foundation"
+    },
+    {
+     "skill": "Doubling a number with a result within 100 by adding it to itself",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.doubles-only-length-in-rectangle-perimeter"
+   ],
+   "standards": [
+    "3.MD.D.8",
+    "4.5D",
+    "MA.4.GR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "boundary-vs-region",
+   "stage": 3,
+   "order": 8,
+   "title": "Show what is counted for perimeter and for area on the same rectangle",
+   "new_element": "Coordinating the two attributes on one figure (boundary length vs covered region)",
+   "cases": "Rectangles tiled with unit squares, sides 1-5; boundary trace laid over the tiles; start with cases where the two numbers differ (5 by 3: 16 units for the perimeter, 15 square units for the area)",
+   "prior": [
+    {
+     "skill": "Counting unit lengths around the boundary",
+     "topic": "subgoal:count-unit-intervals",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Perimeter from two labeled dimensions",
+     "topic": "subgoal:perimeter-two-labeled",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Area as unit squares covering a region; find it by counting squares (3.MD.C.5-6)",
+     "topic": "primary.measurement.area-unit-squares",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.thinks-area-and-perimeter-are-the-same-attribute"
+   ],
+   "standards": [
+    "3.MD.D.8",
+    "3.MD.C.5",
+    "4.5D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "linear-vs-square-units",
+   "stage": 3,
+   "order": 9,
+   "title": "Use linear and square units to tell the measures apart, even when the numbers match",
+   "new_element": "Measurement units as what tells two numerically equal measures apart",
+   "cases": "One length unit and its matching square unit per item, customary or metric (in and sq in, ft and sq ft, cm and sq cm); 'sq ft' and 'ft²' notation side by side; the 4-by-4 square (16 units and 16 square units) as a deliberate trap; with a fixed unit, rectangles where the perimeter's number is greater than the area's number (1 by 5: 12 units vs 5 square units) and where it is smaller (6 by 6: 24 units vs 36 square units); only the numbers are compared, and statements such as 'the perimeter is larger than the area' are explicitly rejected because a length and an area cannot be compared; teacher note: the same 4 ft square is 16 ft and 16 sq ft, but 192 in and 2,304 sq in, so the numerical relation depends on the unit",
+   "prior": [
+    {
+     "skill": "Boundary vs region on the same rectangle",
+     "topic": "subgoal:boundary-vs-region",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Square units for area",
+     "topic": "primary.measurement.area-unit-squares",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.compares-area-and-perimeter-numbers",
+    "mc.measurement-units.wrong-unit-dimension"
+   ],
+   "standards": [
+    "3.MD.D.8",
+    "4.5D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "choose-attribute-context",
+   "stage": 3,
+   "order": 10,
+   "title": "Decide from a real-world situation whether perimeter or area is asked, and solve it",
+   "new_element": "Mapping a practical purpose to the attribute it needs",
+   "cases": "Fence, border trim, ribbon, picture frame, baseboard (perimeter) vs carpet, tiles, sod, paper cover (area); whole-number sides 1-10 with a grid available for area; one-step only (no prices, gates or waste); no calculator",
+   "prior": [
+    {
+     "skill": "Linear vs square units",
+     "topic": "subgoal:linear-vs-square-units",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Perimeter from two labeled dimensions",
+     "topic": "subgoal:perimeter-two-labeled",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Find area by counting unit squares",
+     "topic": "primary.measurement.area-unit-squares",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.keyword-operation-choice"
+   ],
+   "standards": [
+    "3.MD.D.8",
+    "4.MD.A.3",
+    "4.5D",
+    "MA.4.GR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "same-perimeter-different-area",
+   "stage": 3,
+   "order": 11,
+   "title": "Show that rectangles with the same perimeter can have different areas",
+   "new_element": "Perimeter does not determine area: varying the shape at a fixed perimeter changes the area",
+   "cases": "Fixed perimeter with whole-number sides, built with a loop of string or sticks on a geoboard or grid: P = 20 gives l + w = 10 (half-perimeter), so 1 × 9, 2 × 8, 3 × 7, 4 × 6, 5 × 5; area of each found by counting or building unit squares (at most 25 square units); results organized in a table (length, width, perimeter, area); find the greatest area (the square) and least area (the long thin one); then fencing problems in words ('Ava has 16 ft of fence for a rectangular garden. Which garden gives the most room?'), with units; perimeters at most 24 so half-perimeter pairs stay within basic sums; no multiplication facts required",
+   "prior": [
+    {
+     "skill": "Half-perimeter structure (l + w is halfway around)",
+     "topic": "subgoal:half-perimeter-double",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Choosing perimeter vs area for a context",
+     "topic": "subgoal:choose-attribute-context",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Find area by counting unit squares on small tiled rectangles",
+     "topic": "primary.measurement.area-unit-squares",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.area-and-perimeter-change-together",
+    "mc.area-perimeter.compares-area-by-one-dimension"
+   ],
+   "standards": [
+    "3.MD.D.8",
+    "MA.4.GR.2.2",
+    "4.5D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "same-area-different-perimeter",
+   "stage": 3,
+   "order": 12,
+   "title": "Show that rectangles with the same area can have different perimeters",
+   "new_element": "Area does not determine perimeter: rearranging the same unit squares into different rectangles changes the perimeter",
+   "cases": "Fixed number of unit squares rearranged into every whole-number rectangle (12 tiles: 1 × 12, 2 × 6, 3 × 4; 24 sq ft: 1 × 24, 2 × 12, 3 × 8, 4 × 6), found by building, not by recall of factor pairs; perimeter of each from two labeled dimensions (at most 50); results in a table; find the greatest and least perimeter; explain why equal area does not force equal perimeter; tiling and border problems in words ('24 square tiles for a patio; which arrangement needs the least edging?'), with units in word form; 1 × n and n × 1 counted as the same rectangle",
+   "prior": [
+    {
+     "skill": "Perimeter does not determine area (fixed-perimeter table)",
+     "topic": "subgoal:same-perimeter-different-area",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Perimeter from two labeled dimensions",
+     "topic": "subgoal:perimeter-two-labeled",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Area as a count of unit squares; build rectangles from a given number of squares",
+     "topic": "primary.measurement.area-unit-squares",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.area-and-perimeter-change-together"
+   ],
+   "standards": [
+    "3.MD.D.8",
+    "MA.4.GR.2.2",
+    "4.5D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "formula-notation",
+   "stage": 3,
+   "order": 13,
+   "title": "Read and evaluate 2 × (length + width) as notation for add-then-double",
+   "new_element": "Parentheses marking the adjacent-side sum as the quantity to double",
+   "cases": "Grade 4 part (4.MD.A.3, TEKS 4.5C); after the Grade 3 core of this stage. Numerical expressions and words first, e.g. 2 × (7 + 4) built from the drawing; '2 ×' read as two equal groups of (length + width); then letter notation such as P = 2 × (l + w) is allowed when the student explains each letter and term from a drawing and numerical reasoning, never as rote substitution into a memorized formula; write the multiplication sign (2 × l), not the Grade 6 convention 2l (Texas edition may show 2l alongside 2 × l, read as '2 times l'); same number range; no nested parentheses, fractional sides or unit conversion; no calculator",
+   "prior": [
+    {
+     "skill": "Add-then-double method",
+     "topic": "subgoal:half-perimeter-double",
+     "level": "fluent",
+     "role": "foundation"
+    },
+    {
+     "skill": "Multiplication as equal groups; '2 ×' as two equal groups (3.OA.A.1)",
+     "topic": "primary.numbers.multiplication-facts-2-5-10-introduction",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Doubling within 100",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.properties.partial-distribution"
+   ],
+   "standards": [
+    "4.MD.A.3",
+    "4.5C",
+    "MA.4.GR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "equivalent-expressions",
+   "stage": 3,
+   "order": 14,
+   "title": "Explain why the perimeter expressions give the same value",
+   "new_element": "Equivalence of the perimeter expressions as rearrangements of the same four sides",
+   "cases": "Grade 4 part. Main task numerical and diagram-based: a color-coded grid picture of the boundary and a numerical check on 2-3 rectangles, e.g. 8 + 3 + 8 + 3 vs 2 × 8 + 2 × 3 vs 2 × (8 + 3), each term pointed to on the drawing. Only after that, the general statement in words or letters (l + w + l + w, 2 × l + 2 × w, 2 × (l + w)); Texas edition also shows the TEKS forms l + w + l + w and 2l + 2w. Rectangles only; the square case is in square-four-sides. Any correct equivalent expression is accepted as an answer.",
+   "prior": [
+    {
+     "skill": "Evaluating 2 × (l + w)",
+     "topic": "subgoal:formula-notation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiplication as equal groups; '2 ×' as two equal groups (3.OA.A.1)",
+     "topic": "primary.numbers.multiplication-facts-2-5-10-introduction",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.sees-perimeter-rule-as-arbitrary",
+    "mc.properties.rewriting-changes-value"
+   ],
+   "standards": [
+    "4.MD.A.3",
+    "4.5C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "square-four-sides",
+   "stage": 3,
+   "order": 15,
+   "title": "Find a square's perimeter as four equal sides (4 × side)",
+   "new_element": "The four equal sides of a square seen as four equal groups, written 4 × side",
+   "cases": "Grade 4 part, short. Squares with one labeled side, 1-10 first, then up to 20 (perimeter at most 80); four equal strips shown as four equal groups of the side length; 4 × side computed by repeated addition or by doubling twice (no recall of ×4 facts required); checked against side + side + side + side; one non-square rectangle as a contrast where 4 × side does not apply; Texas edition also shows the TEKS form 4s",
+   "prior": [
+    {
+     "skill": "Perimeter expressions as rearrangements of the same four sides",
+     "topic": "subgoal:equivalent-expressions",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "All four sides of a square are equal",
+     "topic": "subgoal:supply-opposite-sides",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multiplication as equal groups (a × b as a groups of b) (3.OA.A.1)",
+     "topic": "primary.numbers.multiplication-facts-2-5-10-introduction",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Doubling within 100",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.confuses-area-with-perimeter",
+    "mc.area-perimeter.uses-square-rule-for-any-rectangle"
+   ],
+   "standards": [
+    "4.MD.A.3",
+    "4.5C"
+   ],
+   "scope": "core"
+  }
+ ]
+}

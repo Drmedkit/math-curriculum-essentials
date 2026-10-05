@@ -1,0 +1,1264 @@
+{
+ "id": "secondary-t7-18-statistical-inference-normal-distribution",
+ "title": "The normal distribution as a data model (normal curves, z-scores, areas)",
+ "strand": "Statistics & Probability",
+ "grade": "HS",
+ "grade_note": "HS: Algebra 2 (traditional pathway); integrated-pathway tag: Mathematics III. AP reference (extension only): AP Statistics Unit 2, Topic 2.11 'The Normal Distribution' (CED effective fall 2026)",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Explain a normal (bell-shaped) curve as a smooth model of a density-scaled distribution: symmetric and single-peaked, with total area 1, where the area over an interval estimates the proportion of values (and the probability for a randomly chosen individual, written P(a < X < b)); a single exact value has zero area. The mean (mu) sets its location and the standard deviation (sigma > 0) sets its width. Sketch N(mu, sigma) with mu +/- 1, 2 and 3 sigma marked."
+  },
+  {
+   "stage": 2,
+   "text": "For a stated normal model, or one specified from a suitable data set's mean and SD, use the 68-95-99.7 rule, z-scores (z = (x - mu)/sigma) and one table or technology convention to find the percent of a population below, above, between or outside given values, choosing the region from the wording. Report answers in context as estimated percents or counts. (Optional AP-level extension: find the value that cuts off a given percent.)"
+  },
+  {
+   "stage": 3,
+   "text": "Decide from a data display, outliers, natural bounds and the observed share within 1 and 2 SD whether a normal model is reasonable. When using the model, label its results as estimates, keep them separate from counts and statistics observed in the data, and explain differences caused by sample-to-sample variation, selection bias, poor fit or numerical rounding."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "S-ID.A.4",
+   "S-IC.A.2"
+  ],
+  "teks": [],
+  "best": [
+   "MA.912.DP.2.2",
+   "MA.912.DP.2.3"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t6-15-statistics-summarizing-and-interpreting-data-algebra-i",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "density-histogram",
+   "kind": "required",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-24-probability-concepts",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "event-notation",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t5-17-operations-with-rational-numbers",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "density-histogram",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-09-algebraic-expressions",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "z-compute",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.ratios.convert-percentage-fraction-decimal",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "density-histogram",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-25-sampling-and-comparative-inferences",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "population-percent-interpretation",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t5-25-sampling-and-comparative-inferences",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "model-data-discrepancy",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.numbers.round-decimals",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "left-tail-area",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-10-one-step-equations-and-inequalities",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "event-notation",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.measurement.area-rectangle-formula",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "density-histogram",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.ratios.what-percentage-is-this",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "judge-normal-fit",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "density-histogram",
+   "stage": 1,
+   "order": 1,
+   "title": "A density-scaled histogram: bar area, not bar height, is the proportion",
+   "new_element": "The density scale: height = relative frequency / bin width, so bar area = relative frequency and total area = 1",
+   "cases": "No calculator. Start with a supplied histogram (e.g., heights of 500 students in inches, 2-in bins) drawn twice: once with relative frequency on the vertical axis and once on a density scale (relative frequency per inch). Check that each density bar's area (bin width x height) equals the bin's relative frequency, and that the bar areas add to 1. Then show one unequal-width bin case, where the two scales give different pictures and only the density scale keeps area = proportion. Students verify supplied bars; they do not construct density histograms from raw data.",
+   "prior": [
+    {
+     "skill": "Read a relative-frequency histogram (bar height = proportion of values in the bin; spread read horizontally)",
+     "topic": "secondary-t6-15-statistics-summarizing-and-interpreting-data-algebra-i",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Area of a rectangle = width x height; areas of adjacent regions add",
+     "topic": "primary.measurement.area-rectangle-formula",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply and divide decimals (width x density, relative frequency / width)",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Convert a decimal proportion to a percent",
+     "topic": "primary.ratios.convert-percentage-fraction-decimal",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.density-height-as-probability",
+    "mc.data-displays.relative-frequency-as-count"
+   ],
+   "standards": [
+    "S-ID.A.4",
+    "MA.912.DP.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "density-curve-area",
+   "stage": 1,
+   "order": 2,
+   "title": "A smooth density curve is a model whose areas approximate proportions",
+   "new_element": "Area over an interval under a density-curve model approximates the proportion of values (total area 1); curve height is not a proportion or probability",
+   "cases": "No calculator. Overlay a candidate smooth curve (total area 1) on the supplied density-scaled histogram. Compare the curve's area over an interval with the observed proportion from the bars over the same interval (close, not equal). Shade intervals at the center and in the tails. Contrast the curve's height with the area over an interval. The curve is a chosen model, not something produced by narrowing the bins of the same data set (narrow bins on 500 values give a spiky histogram). No integration.",
+   "prior": [
+    {
+     "skill": "Density-scaled histogram: bar area = relative frequency, total area 1",
+     "topic": "subgoal:density-histogram",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Convert a decimal proportion to a percent",
+     "topic": "primary.ratios.convert-percentage-fraction-decimal",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.density-curve-from-narrowing-bins",
+    "mc.probability.ev-as-guaranteed-outcome",
+    "mc.statistics.density-height-as-probability"
+   ],
+   "standards": [
+    "S-ID.A.4",
+    "MA.912.DP.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "event-notation",
+   "stage": 1,
+   "order": 3,
+   "title": "Random-variable and event notation for model areas",
+   "new_element": "P(event) notation for a continuous random variable X, read as a shaded model area",
+   "cases": "No calculator. X stands for the value of a randomly selected individual from the modeled population. Read and write P(X < a), P(X > a), P(a < X < b) in words and as shaded regions; the area is both the population proportion and the probability that one randomly chosen individual falls in the region. Translate between words ('less than 62 in'), inequality, shaded sketch and P(...) notation.",
+   "prior": [
+    {
+     "skill": "Area under a density-curve model = proportion",
+     "topic": "subgoal:density-curve-area",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Probability of a chance event as a number from 0 to 1 / long-run relative frequency",
+     "topic": "secondary-t5-24-probability-concepts",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read inequalities as number-line regions",
+     "topic": "secondary-t5-10-one-step-equations-and-inequalities",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.random-variable-as-fixed-unknown",
+    "mc.probability.event-inequality-as-probability-inequality"
+   ],
+   "standards": [
+    "S-ID.A.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "point-vs-interval",
+   "stage": 1,
+   "order": 4,
+   "title": "A single exact value has zero area in a continuous model",
+   "new_element": "Singleton events in a continuous model have zero area",
+   "cases": "No calculator. Compare P(X = a), P(X < a) and P(X <= a). Show that < versus <= does not change a continuous area. Contrast an exact value with a measurement recorded to the nearest unit (69.5 <= X < 70.5).",
+   "prior": [
+    {
+     "skill": "P(...) event notation for a continuous X",
+     "topic": "subgoal:event-notation",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Area under a density-curve model = proportion",
+     "topic": "subgoal:density-curve-area",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read inequalities as number-line regions",
+     "topic": "secondary-t5-10-one-step-equations-and-inequalities",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.assigns-positive-mass-to-continuous-points"
+   ],
+   "standards": [
+    "S-ID.A.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "normal-shape",
+   "stage": 1,
+   "order": 5,
+   "title": "Defining shape of the normal family",
+   "new_element": "The defining shape features of the normal family",
+   "cases": "No calculator. Compare normal curves with skewed, uniform and symmetric bimodal curves. Features: symmetric, single peak, mean = median at the center, tails that taper and never touch the axis. Visual resemblance makes a candidate model; it does not prove normality. Name the colloquial 'bell curve' and separate the statistical meaning of 'normal' from 'typical'.",
+   "prior": [
+    {
+     "skill": "Describe a distribution's shape (symmetric, skewed, unimodal, bimodal)",
+     "topic": "secondary-t6-15-statistics-summarizing-and-interpreting-data-algebra-i",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Area under a density-curve model = proportion",
+     "topic": "subgoal:density-curve-area",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.symmetry-or-hump-implies-normal",
+    "mc.statistics.normal-means-typical"
+   ],
+   "standards": [
+    "S-ID.A.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "mean-as-location",
+   "stage": 1,
+   "order": 6,
+   "title": "The mean locates the curve",
+   "new_element": "Mu as the location (translation) parameter",
+   "cases": "No calculator. Hold SD fixed and change the mean, including negative, zero and positive means on a common axis (e.g., mean daily high 68 F vs 75 F, both SD 4 F). Match curves to their means.",
+   "prior": [
+    {
+     "skill": "Interpret the mean as the balance point / center of a distribution",
+     "topic": "primary.data.interpret-mean",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Shape features of the normal family (symmetric about its center)",
+     "topic": "subgoal:normal-shape",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.larger-mean-increases-normal-height-or-width"
+   ],
+   "standards": [
+    "S-ID.A.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sd-as-scale",
+   "stage": 1,
+   "order": 7,
+   "title": "The standard deviation sets the width",
+   "new_element": "Sigma as the scale parameter under the constant-area constraint",
+   "cases": "No calculator. Same mean with sigma = 0.5, 2, 4 (or 2, 4, 8) on identical axes. Sigma > 0. A wider curve must be lower because total area stays 1. Optional extension case (scope extension, not assessed for mastery): read sigma off a drawn curve from the inflection points at mu +/- sigma.",
+   "prior": [
+    {
+     "skill": "Interpret SD as a typical distance from the mean; larger SD = more horizontal spread",
+     "topic": "secondary-t6-15-statistics-summarizing-and-interpreting-data-algebra-i",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Total area under a density curve is 1",
+     "topic": "subgoal:density-curve-area",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Mu as the location parameter",
+     "topic": "subgoal:mean-as-location",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.larger-sd-means-taller-or-more-data",
+    "mc.statistics.sd-can-be-negative"
+   ],
+   "standards": [
+    "S-ID.A.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sketch-sd-axis",
+   "stage": 1,
+   "order": 8,
+   "title": "Sketch N(mu, sigma) with an axis scaled in SD steps",
+   "new_element": "An axis scaled in standard-deviation steps",
+   "cases": "No calculator. Integer parameters first (mu = 100, sigma = 15), then decimals (newborn weight mu = 7.5 lb, sigma = 1.1 lb). Mark mu +/- 1, 2, 3 sigma. US customary units. State explicitly that the second parameter of N(mu, sigma) is the SD, not the variance.",
+   "prior": [
+    {
+     "skill": "Add, subtract and multiply decimals (mu +/- k*sigma)",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Sigma as the scale parameter",
+     "topic": "subgoal:sd-as-scale",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.unequal-scale-steps",
+    "mc.statistics.sd-marked-as-endpoint"
+   ],
+   "standards": [
+    "S-ID.A.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "population-percent-interpretation",
+   "stage": 2,
+   "order": 9,
+   "title": "Report a supplied model area as an estimated population percent or count",
+   "new_element": "A contextual population-percentage (and count) statement from a model area",
+   "cases": "No calculator (friendly areas and N). Areas are supplied (no lookup yet). Measurement contexts with a stated model; below, above, between and outside regions; answer as a percent and as a count out of N (N x proportion), with a model qualifier ('about', 'the model estimates'). Taught here so that every later benchmark and lookup task can report in context. Percent and decimal forms are both accepted when they are equivalent.",
+   "prior": [
+    {
+     "skill": "P(...) event notation read as a model area",
+     "topic": "subgoal:event-notation",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Decimal-percent conversion",
+     "topic": "primary.ratios.convert-percentage-fraction-decimal",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Find a fraction (decimal part) of a quantity: N x proportion",
+     "topic": "primary.fractions.fraction-of-quantity",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Distinguish a population from a sample",
+     "topic": "secondary-t5-25-sampling-and-comparative-inferences",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.appends-percent-sign-to-unscaled-value",
+    "mc.probability.ev-as-guaranteed-outcome"
+   ],
+   "standards": [
+    "S-ID.A.4",
+    "MA.912.DP.2.2",
+    "MA.912.DP.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "empirical-rule",
+   "stage": 2,
+   "order": 10,
+   "title": "Empirical rule: the central 68-95-99.7 benchmarks",
+   "new_element": "The 68-95-99.7 benchmark areas for the central 1-, 2- and 3-SD intervals",
+   "cases": "No calculator. Only the central intervals mu +/- 1, 2, 3 sigma, shaded on the SD-scaled sketch, reported as percent and count. The model does not rule out values beyond 3 SD. Halves, tails and bands come in the next sub-goals.",
+   "prior": [
+    {
+     "skill": "Sketch N(mu, sigma) with an SD-scaled axis",
+     "topic": "subgoal:sketch-sd-axis",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Area under a density-curve model = proportion",
+     "topic": "subgoal:density-curve-area",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Report a model area as a population percent and count",
+     "topic": "subgoal:population-percent-interpretation",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.normal-benchmark-attached-to-wrong-distance",
+    "mc.statistics.all-data-within-3-sd"
+   ],
+   "standards": [
+    "S-ID.A.4",
+    "MA.912.DP.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "benchmark-halves",
+   "stage": 2,
+   "order": 11,
+   "title": "Halve a central benchmark region by symmetry",
+   "new_element": "Partitioning a central region into two equal halves by symmetry about mu",
+   "cases": "No calculator. mu to mu + sigma = 34%, mu to mu + 2 sigma = 47.5%, mu - 3 sigma to mu = 49.85%; left and right halves; 50% on each side of mu.",
+   "prior": [
+    {
+     "skill": "68-95-99.7 central benchmarks",
+     "topic": "subgoal:empirical-rule",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Symmetry of the normal curve about mu",
+     "topic": "subgoal:normal-shape",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.one-sided-band-uses-central-percent"
+   ],
+   "standards": [
+    "S-ID.A.4",
+    "MA.912.DP.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "benchmark-tails-complement",
+   "stage": 2,
+   "order": 12,
+   "title": "Benchmark tails by complement",
+   "new_element": "A tail area as the complement of a central region (from total area 1)",
+   "cases": "No calculator. Outside a central region = 100% minus the region; one tail = half of that by symmetry: above mu + 2 sigma = (100 - 95)/2 = 2.5%; below mu - sigma = 16%; above mu + 3 sigma = 0.15%.",
+   "prior": [
+    {
+     "skill": "Symmetric halves of central benchmark regions",
+     "topic": "subgoal:benchmark-halves",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Total area under a density curve is 1",
+     "topic": "subgoal:density-curve-area",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.tail-as-half-central-percent",
+    "mc.statistics.central-benchmark-misassigned-to-tail"
+   ],
+   "standards": [
+    "S-ID.A.4",
+    "MA.912.DP.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "benchmark-band-difference",
+   "stage": 2,
+   "order": 13,
+   "title": "Benchmark bands by difference, then whole-SD integration items",
+   "new_element": "A band area as the difference of two nested central regions",
+   "cases": "No calculator. Band between 1 and 2 SD on one side = (95 - 68)/2 = 13.5%; between 2 and 3 SD = 2.35%. Then integration items with no new idea: asymmetric whole-SD intervals built by adding adjacent known pieces (mu - sigma to mu + 2 sigma = 34 + 47.5 = 81.5%) and converted to a count of N.",
+   "prior": [
+    {
+     "skill": "Benchmark tails by complement",
+     "topic": "subgoal:benchmark-tails-complement",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Symmetric halves of central benchmark regions",
+     "topic": "subgoal:benchmark-halves",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Percent of a model area to a count of N",
+     "topic": "subgoal:population-percent-interpretation",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Decimal subtraction and halving",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.every-normal-interval-centered-at-mean",
+    "mc.statistics.one-sided-band-uses-central-percent"
+   ],
+   "standards": [
+    "S-ID.A.4",
+    "MA.912.DP.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "z-meaning",
+   "stage": 2,
+   "order": 14,
+   "title": "A z-score is a signed distance in SDs",
+   "new_element": "The meaning of a standardized score (z-score)",
+   "cases": "No calculator. Marked number lines with integer z from -3 to 3, then half-SD distances. Reverse reading: 'z = -1.5 means 1.5 SD below the mean'. z is dimensionless. Use the US wording 'z-score (standardized score)'.",
+   "prior": [
+    {
+     "skill": "Sketch N(mu, sigma) with an SD-scaled axis",
+     "topic": "subgoal:sketch-sd-axis",
+     "level": "fluent",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read signed distances on a number line",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.z-score-meaning",
+    "mc.statistics.z-score-read-as-percent"
+   ],
+   "standards": [
+    "S-ID.A.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "z-compute",
+   "stage": 2,
+   "order": 15,
+   "title": "Calculate z = (x - mu)/sigma",
+   "new_element": "The standardization calculation",
+   "cases": "Integer cases no calculator; decimal cases calculator allowed. x below, at and above mu; integer inputs first, then decimals; |z| <= 3 first, then values beyond 3 so no bound is implied. Round z to 2 decimal places when a table is used.",
+   "prior": [
+    {
+     "skill": "Meaning of a z-score as a signed distance in SDs",
+     "topic": "subgoal:z-meaning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Substitute into a formula and evaluate a grouped numerator before dividing (fraction bar as grouping symbol)",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signed decimal subtraction and division by a positive decimal",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.properties.ignores-grouping-symbols",
+    "mc.statistics.variance-for-sd",
+    "mc.integers.drops-sign-of-computed-result",
+    "mc.statistics.residual-sign-errors"
+   ],
+   "standards": [
+    "S-ID.A.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "z-compare",
+   "stage": 2,
+   "order": 16,
+   "title": "Compare values from different distributions with z",
+   "new_element": "z as a scale-free measure of relative standing",
+   "cases": "Calculator allowed. Two tests with different means and SDs, including the case where the higher raw score has the lower z.",
+   "prior": [
+    {
+     "skill": "Calculate z = (x - mu)/sigma",
+     "topic": "subgoal:z-compute",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Compare signed decimals",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.standardize-without-scaling",
+    "mc.statistics.compares-raw-not-standardized"
+   ],
+   "standards": [
+    "S-ID.A.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "standardize-event",
+   "stage": 2,
+   "order": 17,
+   "title": "Rewrite a normal event on the standard normal scale",
+   "new_element": "Probability-preserving standardization to the standard normal model",
+   "cases": "Calculator allowed. Standardize one or two endpoints, keeping their order. A normal variable becomes standard normal Z with mean 0 and SD 1, and the probability is unchanged.",
+   "prior": [
+    {
+     "skill": "Calculate z = (x - mu)/sigma",
+     "topic": "subgoal:z-compute",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "P(...) event notation",
+     "topic": "subgoal:event-notation",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Area under a density-curve model = proportion",
+     "topic": "subgoal:density-curve-area",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read interval inequalities",
+     "topic": "secondary-t5-10-one-step-equations-and-inequalities",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.standardizing-changes-probability",
+    "mc.statistics.standardize-without-scaling"
+   ],
+   "standards": [
+    "S-ID.A.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "left-tail-area",
+   "stage": 2,
+   "order": 18,
+   "title": "Find a left-tail (cumulative) area",
+   "new_element": "A cumulative-left normal-area lookup procedure (one tool convention)",
+   "cases": "Calculator or table. Teach one convention first: a cumulative-left z-table (AP Table A style, heading labeled) or one technology command (TI-84 normalcdf, Desmos normaldist, Google Sheets/Excel NORM.DIST with TRUE). Negative, zero and positive z. Sketch and shade first. Reasonableness check by benchmark bounds, not formal rounding: e.g., z = -1.4 lies between -2 and -1, so the area must lie between 0.025 and 0.16. Report as a decimal rounded to 4 places, a percent and a count; table and technology answers within the stated tolerance are both accepted. Add the second tool only once the first is secure.",
+   "prior": [
+    {
+     "skill": "Standardize a normal event to Z",
+     "topic": "subgoal:standardize-event",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Calculate z = (x - mu)/sigma",
+     "topic": "subgoal:z-compute",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Report a model area as a population percent and count",
+     "topic": "subgoal:population-percent-interpretation",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Benchmark tail areas (2.5%, 16%) used as bounds for a reasonableness check",
+     "topic": "subgoal:benchmark-tails-complement",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Round decimals to a stated precision",
+     "topic": "primary.numbers.round-decimals",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Decimal-percent conversion",
+     "topic": "primary.ratios.convert-percentage-fraction-decimal",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.misreads-tool-area-output",
+    "mc.statistics.density-height-as-probability",
+    "mc.statistics.normal-tool-arguments-misassigned"
+   ],
+   "standards": [
+    "S-ID.A.4",
+    "MA.912.DP.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "right-tail-complement",
+   "stage": 2,
+   "order": 19,
+   "title": "Right-tail area by complement of a tool output",
+   "new_element": "Applying the complement to a tool-reported cumulative area (1 - F(a)) for a right tail",
+   "cases": "Calculator or table. Thresholds below, at and above the mean; 'more than', 'at least' wording; 1 - F(a). Begin with a supplied cumulative value, then require the lookup.",
+   "prior": [
+    {
+     "skill": "Cumulative-left normal-area lookup",
+     "topic": "subgoal:left-tail-area",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Complement from total area 1",
+     "topic": "subgoal:benchmark-tails-complement",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Decimal subtraction",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.left-tail-default"
+   ],
+   "standards": [
+    "S-ID.A.4",
+    "MA.912.DP.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "between-area",
+   "stage": 2,
+   "order": 20,
+   "title": "Area between two values",
+   "new_element": "Area of a bounded interval as the difference of two cumulative tool outputs",
+   "cases": "Calculator or table. Both bounds below the mean, both above, or straddling it; unequal distances from the mean. F(b) - F(a) with a < b.",
+   "prior": [
+    {
+     "skill": "Cumulative-left normal-area lookup",
+     "topic": "subgoal:left-tail-area",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Area as a difference of nested regions",
+     "topic": "subgoal:benchmark-band-difference",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Order endpoints on a number line",
+     "topic": "secondary-t5-10-one-step-equations-and-inequalities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Decimal subtraction",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.between-area-from-cumulatives",
+    "mc.calculus.ftc-subtraction-reversed",
+    "mc.statistics.every-normal-interval-centered-at-mean"
+   ],
+   "standards": [
+    "S-ID.A.4",
+    "MA.912.DP.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "outside-area",
+   "stage": 2,
+   "order": 21,
+   "title": "Area outside an interval",
+   "new_element": "An outside-interval event as two tails",
+   "cases": "Calculator or table. Symmetric and asymmetric outside regions, as the complement of the inside or as the sum of two tails. Double one tail only when symmetry justifies it.",
+   "prior": [
+    {
+     "skill": "Right-tail area by complement",
+     "topic": "subgoal:right-tail-complement",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Area between two values",
+     "topic": "subgoal:between-area",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.doubles-one-tail"
+   ],
+   "standards": [
+    "S-ID.A.4",
+    "MA.912.DP.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "specify-model-from-summaries",
+   "stage": 2,
+   "order": 22,
+   "title": "Use a data set's mean and SD as the model's parameters",
+   "new_element": "Data summaries as estimated normal-model parameters",
+   "cases": "No calculator. Given a context judged suitable and a sample mean and sample SD, use them as estimates of mu and sigma (S-ID.A.4 'use the mean and standard deviation of a data set to fit it to a normal distribution'). State the model as N(mu, sigma) with units and an estimation qualifier. No curve-fitting optimization and no hand computation of SD. Placed before the cumulative mixed assessment so that assessment can include the full data-to-model-to-percentage task.",
+   "prior": [
+    {
+     "skill": "Read a supplied sample mean and SD from a statistical summary",
+     "topic": "secondary-t6-15-statistics-summarizing-and-interpreting-data-algebra-i",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Distinguish a population from a sample",
+     "topic": "secondary-t5-25-sampling-and-comparative-inferences",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Sigma as the scale parameter (SD, not variance)",
+     "topic": "subgoal:sd-as-scale",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.variance-for-sd",
+    "mc.statistics.sample-statistic-as-exact-parameter"
+   ],
+   "standards": [
+    "S-ID.A.4",
+    "MA.912.DP.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "mixed-event-selection",
+   "stage": 2,
+   "order": 23,
+   "title": "Choose the region from context in mixed problems (cumulative application)",
+   "new_element": "Selecting the region type and procedure from contextual wording when problem types are mixed",
+   "cases": "Calculator or table. Interleaved context problems (below, above, between, outside; 'at least', 'no more than', 'more than', 'within'). Most items give a stated model; the assessment also includes integrated items that supply suitable data summaries (sample mean, SD, a roughly symmetric single-peaked histogram), where students specify the candidate model, decide the region and procedure, sketch, compute, and report a percent and a count interpreted as a model estimate. This is the cumulative stage-2 application assessment covering the full S-ID.A.4 task (fit from mean and SD, then estimate a population percentage).",
+   "prior": [
+    {
+     "skill": "Left-tail lookup",
+     "topic": "subgoal:left-tail-area",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Right-tail by complement",
+     "topic": "subgoal:right-tail-complement",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Area between two values",
+     "topic": "subgoal:between-area",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Area outside an interval",
+     "topic": "subgoal:outside-area",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Report a model area as a population percent and count",
+     "topic": "subgoal:population-percent-interpretation",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Specify a normal model from a data set's mean and SD",
+     "topic": "subgoal:specify-model-from-summaries",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.left-tail-default",
+    "mc.reasoning-language.model-as-truth"
+   ],
+   "standards": [
+    "S-ID.A.4",
+    "MA.912.DP.2.2",
+    "MA.912.DP.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "inverse-normal",
+   "stage": 2,
+   "order": 24,
+   "title": "Extension (optional, AP-level): from a percentile or tail area to a value",
+   "new_element": "Reverse direction: from area to z to value",
+   "cases": "Calculator or table. Optional extension, not part of stage-2 mastery or the S-ID.A.4 core; never required by core content. Percentiles below 50 (negative z) and above 50; 'top k%' cutoffs (top 10% = 90th percentile); middle-95% cut points. invNorm/NORM.INV or a table read backwards, then x = mu + z*sigma taught directly from the z-meaning (no equation solving).",
+   "prior": [
+    {
+     "skill": "Left-tail lookup",
+     "topic": "subgoal:left-tail-area",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Right-tail by complement",
+     "topic": "subgoal:right-tail-complement",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "x is z SDs from mu",
+     "topic": "subgoal:z-meaning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Evaluate mu + z*sigma with signed decimals",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.left-tail-default",
+    "mc.statistics.inverse-normal-formula-error",
+    "mc.statistics.area-used-as-z"
+   ],
+   "standards": [
+    "S-ID.A.4"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "judge-normal-fit",
+   "stage": 3,
+   "order": 25,
+   "title": "Judge whether a normal model is appropriate",
+   "new_element": "An evidence-based check of model suitability against data features",
+   "cases": "Calculator allowed. Approximately normal data (heights) versus right skew (incomes, wait times bounded at 0), bimodal data (mixed adults and children), influential outliers, coarse discrete outcomes, small samples. Check the histogram shape, outliers (1.5 x IQR fence convention unless the item states otherwise), natural bounds, and the observed % within 1 and 2 SD against 68/95. A histogram alone cannot prove normality, and a large n does not make skewed data normal. Normal probability plots only as an optional AP-level extension case (scope extension, outside the stage-3 mastery gate).",
+   "prior": [
+    {
+     "skill": "Identify skew, outliers, gaps and bounds in a data display",
+     "topic": "secondary-t6-15-statistics-summarizing-and-interpreting-data-algebra-i",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "68-95-99.7 central benchmarks",
+     "topic": "subgoal:empirical-rule",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Specify a normal model from a data set's mean and SD",
+     "topic": "subgoal:specify-model-from-summaries",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Find what percent a count is of a total (observed share)",
+     "topic": "primary.ratios.what-percentage-is-this",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.any-data-is-normal",
+    "mc.statistics.normal-fit-as-law"
+   ],
+   "standards": [
+    "S-ID.A.4",
+    "MA.912.DP.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "z-does-not-normalize",
+   "stage": 3,
+   "order": 26,
+   "title": "Standardizing does not make data normal",
+   "new_element": "Standardization preserves the shape of a distribution; it does not establish normality",
+   "cases": "Calculator allowed. Standardize skewed or bimodal data. Separate the valid standardized distance from an unjustified normal-table percentile.",
+   "prior": [
+    {
+     "skill": "Standardize a normal event to Z",
+     "topic": "subgoal:standardize-event",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Judge whether a normal model is appropriate",
+     "topic": "subgoal:judge-normal-fit",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.standardizing-makes-normal"
+   ],
+   "standards": [
+    "S-ID.A.4",
+    "MA.912.DP.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "data-fact-vs-model-estimate",
+   "stage": 3,
+   "order": 27,
+   "title": "Separate facts about the data from model estimates",
+   "new_element": "The evidential status of a number: recorded-data fact versus model-based estimate",
+   "cases": "Calculator allowed. Observed share above a cutoff versus the model's estimate for the same cutoff, side by side. Discrete data where the model gives P(X = 80) = 0 but 12 students scored 80. Sample-to-population claims. 'Exact' means exact about the recorded data, not free of measurement error.",
+   "prior": [
+    {
+     "skill": "Report a model area as a population estimate",
+     "topic": "subgoal:population-percent-interpretation",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Specify a normal model from a data set's mean and SD",
+     "topic": "subgoal:specify-model-from-summaries",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Find what percent a count is of a total",
+     "topic": "primary.ratios.what-percentage-is-this",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Population versus sample",
+     "topic": "secondary-t5-25-sampling-and-comparative-inferences",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.model-as-truth",
+    "mc.statistics.sample-statistic-as-exact-parameter"
+   ],
+   "standards": [
+    "S-ID.A.4",
+    "MA.912.DP.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "repeated-sample-variation",
+   "stage": 3,
+   "order": 28,
+   "title": "Observed shares vary from sample to sample around the model value",
+   "new_element": "Sample-to-sample variation of an observed share around a fixed model value, larger for small samples",
+   "cases": "Calculator allowed. Supplied simulation output (or a class simulation tool): many random samples of n = 20 and of n = 200 drawn from a stated normal model; the observed share within 1 SD (or below the mean) is listed for each sample. Students see the shares scatter around 68% (or 50%), more widely for n = 20. Descriptive only; no sampling-distribution formulas and no CLT.",
+   "prior": [
+    {
+     "skill": "Data fact versus model estimate",
+     "topic": "subgoal:data-fact-vs-model-estimate",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Distinguish a sample from a population, each with its own variability",
+     "topic": "secondary-t5-25-sampling-and-comparative-inferences",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Find what percent a count is of a total",
+     "topic": "primary.ratios.what-percentage-is-this",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.margin-independent-of-n",
+    "mc.statistics.sample-should-mirror-population"
+   ],
+   "standards": [
+    "S-IC.A.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "model-data-discrepancy",
+   "stage": 3,
+   "order": 29,
+   "title": "Explain differences between data and model",
+   "new_element": "Interpreting model-data discrepancies as sampling variation, selection bias or poor fit",
+   "cases": "Calculator allowed. Finite-sample variation; small versus larger samples; tell random variation apart from selection bias and from a real mismatch in shape. One transfer case with a non-normal specified model and supplied simulation output (e.g., a fair-coin model: how often do 5 spins give 5 tails in a row across many simulated runs, and would one such result make you question the model?), so the S-IC.A.2 reasoning is not tied to normal models only. No hypothesis test and no fixed rejection threshold.",
+   "prior": [
+    {
+     "skill": "Data fact versus model estimate",
+     "topic": "subgoal:data-fact-vs-model-estimate",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Sample-to-sample variation of an observed share",
+     "topic": "subgoal:repeated-sample-variation",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Judge whether a normal model is appropriate",
+     "topic": "subgoal:judge-normal-fit",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Identify selection bias and the limits of a generalization",
+     "topic": "secondary-t5-25-sampling-and-comparative-inferences",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.expects-points-on-fitted-line",
+    "mc.statistics.close-agreement-proves-representative"
+   ],
+   "standards": [
+    "S-IC.A.2",
+    "S-ID.A.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "precision-vs-model-uncertainty",
+   "stage": 3,
+   "order": 30,
+   "title": "Numerical precision versus model uncertainty",
+   "new_element": "Numerical precision is distinct from modeling uncertainty",
+   "cases": "Calculator allowed. Rounded z-tables against calculator decimals; rounded empirical-rule percentages; estimated parameters; imperfect fit. Keep guard digits until the final answer, then report with sensible precision and hedging.",
+   "prior": [
+    {
+     "skill": "Cumulative-left normal-area lookup",
+     "topic": "subgoal:left-tail-area",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Data fact versus model estimate",
+     "topic": "subgoal:data-fact-vs-model-estimate",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Round decimals",
+     "topic": "primary.numbers.round-decimals",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.approximation-as-exact"
+   ],
+   "standards": [
+    "S-ID.A.4"
+   ],
+   "scope": "core"
+  }
+ ]
+}

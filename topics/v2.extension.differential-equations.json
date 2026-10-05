@@ -1,0 +1,869 @@
+{
+ "id": "v2.extension.differential-equations",
+ "title": "Modeling with differential equations: growth, decay, and cooling",
+ "strand": "Functions & Trigonometry",
+ "grade": "HS",
+ "grade_note": "AP Calculus AB/BC, Unit 7 topics 7.1-7.4 and 7.6-7.8 (grades 11-12); Florida B.E.S.T. Calculus MA.912.C.5.2-5.4. No CCSSM standard covers this topic; CCSSM codes are prerequisite/supporting connections only.",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Given a differential equation such as dP/dt = 0.02P or dT/dt = -0.1(T - 70), explain what it says about the rate of change at a given state and compute that rate with units. Write a differential equation from a verbal growth, decay or cooling rule. Explain what a solution and an initial condition are, find equilibrium solutions, construct a slope field, and trace the solution through a given initial point."
+  },
+  {
+   "stage": 2,
+   "text": "Solve dy/dt = ky and dy/dt = k(y - M) by separating variables, verify the solution by differentiating, and find the particular solution from an initial condition. Solve general separable equations dy/dx = g(x)h(y) with an initial condition, keeping equilibrium solutions lost by division and stating the valid interval. Find k from a second data point, find a doubling time, half-life or target time, and explain why the growth factor over a period Δt is e^(kΔt), not 1 + kΔt."
+  },
+  {
+   "stage": 3,
+   "text": "Justify an exact model: check separately that a solution satisfies the differential equation and the initial condition, check that the units of k and t fit (kt has no units), state one assumption of the model and a defensible limit on prediction, and use observed data with a tolerance to judge where the model stops being valid."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSF-LE.A.1.c",
+   "HSF-LE.B.5",
+   "HSF-BF.A.1.b",
+   "HSF-BF.B.5",
+   "HSF-LE.A.4",
+   "HSN-Q.A.1"
+  ],
+  "teks": [],
+  "best": [
+   "MA.912.C.5.2",
+   "MA.912.C.5.3",
+   "MA.912.C.5.4",
+   "MA.912.C.5.1",
+   "MA.912.C.3.10"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t6-13-exponential-functions-and-growth-decay",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "translate-proportional-rate",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t6-02-reasoning-with-units-and-quantities",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "read-de-rate",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "v2.extension.derivative-techniques",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "verify-by-differentiating",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "v2.extension.integral-calculus",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "integrate-separated",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t8-12-exponential-and-logarithmic-equations-advanced",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "explicit-family",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "read-de-rate",
+   "stage": 1,
+   "order": 1,
+   "title": "Read a differential equation as a rule giving the rate of an unknown function from its current state, and compute that rate with units",
+   "new_element": "A differential equation gives the derivative (rate) of an unknown function in terms of its current state",
+   "cases": "dP/dt = kP with k > 0 and k < 0; V' = -0.1V (gallons, minutes); a rate that depends on t only vs on y only; state units (people, gal) vs rate units (people per year, gal/min); a negative rate. 'State' introduced as 'the amount (population, temperature) at time t'. [no calculator]",
+   "prior": [
+    {
+     "skill": "Derivative as instantaneous rate of change, Leibniz notation dy/dt",
+     "topic": "secondary-t8-16-introduction-to-derivatives-pre-calculus",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Function notation and evaluating an expression at a given state",
+     "topic": "secondary-t7-21-function-notation-and-analysis-advanced",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Units of a quantity vs units of its rate",
+     "topic": "secondary-t6-02-reasoning-with-units-and-quantities",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.slope-as-height",
+    "mc.calculus.de-solved-for-a-number"
+   ],
+   "standards": [
+    "HSN-Q.A.1",
+    "MA.912.C.5.3",
+    "AP-CALC 7.1 (FUN-7.A)"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "translate-proportional-rate",
+   "stage": 1,
+   "order": 2,
+   "title": "Translate 'the rate is proportional to the amount' into dy/dt = ky and choose the sign of k",
+   "new_element": "Encoding a proportional rate law as a differential equation",
+   "cases": "Growth (k > 0), decay (k < 0), k = 0; continuous interest dA/dt = rA in dollars; contrast with a constant absolute rate (dy/dt = c); reading k as an instantaneous proportional rate with inverse-time units. [no calculator]",
+   "prior": [
+    {
+     "skill": "Rate of a DE at a state",
+     "topic": "subgoal:read-de-rate",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "'Proportional to' means 'equals a constant times'",
+     "topic": "secondary-t5-16-proportional-relationships",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Exponential growth and decay as change proportional to the current amount",
+     "topic": "secondary-t6-13-exponential-functions-and-growth-decay",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponential-log.drops-population-factor-from-proportional-rate",
+    "mc.exponential-log.constant-factor-as-constant-amount"
+   ],
+   "standards": [
+    "HSF-LE.A.1.c",
+    "MA.912.C.3.10",
+    "MA.912.C.5.3",
+    "AP-CALC 7.1 (FUN-7.A)"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "translate-equilibrium-rate",
+   "stage": 1,
+   "order": 3,
+   "title": "Translate 'the rate is proportional to the difference from an equilibrium value' into dy/dt = k(y - M)",
+   "new_element": "A rate law built on the difference from an equilibrium value",
+   "cases": "Newton's law of cooling (180°F coffee in a 70°F room, k < 0); warming toward room temperature (same k < 0); drug level with constant infusion; choosing the sign of k. [no calculator]",
+   "prior": [
+    {
+     "skill": "Proportional rate law dy/dt = ky",
+     "topic": "subgoal:translate-proportional-rate",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Writing and evaluating algebraic expressions such as -0.1(T - 70)",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponential-log.cooling-decays-to-zero",
+    "mc.calculus.cooling-sign-wrong"
+   ],
+   "standards": [
+    "HSF-BF.A.1.b",
+    "MA.912.C.3.10",
+    "AP-CALC 7.1 (FUN-7.A)"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "solution-meaning",
+   "stage": 1,
+   "order": 4,
+   "title": "Explain what it means for a whole function to solve a differential equation (derivatives supplied)",
+   "new_element": "A solution is a function that satisfies the equation for every t in an interval",
+   "cases": "y = e^(2t) and y = 3e^(2t) both solving y' = 2y; a candidate that fits at t = 0 only; constant solutions. Derivatives are supplied in this stage. [no calculator]",
+   "prior": [
+    {
+     "skill": "DE as a rate rule",
+     "topic": "subgoal:read-de-rate",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "A function as a whole input-output relationship; substituting expressions",
+     "topic": "secondary-t7-21-function-notation-and-analysis-advanced",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.exactly-one-solution",
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "MA.912.C.5.3",
+    "AP-CALC 7.2 (FUN-7.B)"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "initial-condition-meaning",
+   "stage": 1,
+   "order": 5,
+   "title": "Interpret an initial condition as picking one member of the solution family",
+   "new_element": "An initial condition selects a particular solution",
+   "cases": "y(0) = y0 and y(t0) = y0 with t0 ≠ 0; zero initial state; an explicitly defined time coordinate: elapsed time ('t hours after 9:00 a.m.', 't = years since 2020') or calendar year Y used consistently (P(2020) = 500). [no calculator]",
+   "prior": [
+    {
+     "skill": "Solution as a whole function, with a family of solutions",
+     "topic": "subgoal:solution-meaning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Reading y(t0) = y0 as a point on the graph",
+     "topic": "secondary-t7-21-function-notation-and-analysis-advanced",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.reassigns-start-without-coordinate-adjustment",
+    "mc.linear-functions.slope-as-height",
+    "mc.functions-concept.calendar-vs-elapsed-time"
+   ],
+   "standards": [
+    "MA.912.C.5.4",
+    "MA.912.C.5.1",
+    "AP-CALC 7.7 (FUN-7.E)"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "equilibrium-solutions",
+   "stage": 1,
+   "order": 6,
+   "title": "Find equilibrium (constant) solutions where the rate is 0 and describe how solutions behave above and below them",
+   "new_element": "An equilibrium solution is a constant solution where the rate is 0",
+   "cases": "y = 0 for dy/dt = ky (k ≠ 0); every constant is a solution when k = 0; T = 70 for the cooling DE; starting above vs below equilibrium. [no calculator]",
+   "prior": [
+    {
+     "skill": "Rate of a DE at a state",
+     "topic": "subgoal:read-de-rate",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Meaning of a solution",
+     "topic": "subgoal:solution-meaning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Initial condition as a starting point",
+     "topic": "subgoal:initial-condition-meaning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "A function increases where its derivative is positive and decreases where it is negative",
+     "topic": "secondary-t8-16-introduction-to-derivatives-pre-calculus",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.solution-crosses-equilibrium",
+    "mc.calculus.equilibrium-is-starting-value"
+   ],
+   "standards": [
+    "MA.912.C.5.4",
+    "AP-CALC 7.4 (FUN-7.C)"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "slope-field-construct",
+   "stage": 1,
+   "order": 7,
+   "title": "Construct a slope field from a DE at grid points and match a DE to its slope field",
+   "new_element": "A slope field as a picture of the rate rule at every point",
+   "cases": "dy/dt = 0.5y and dy/dt = -0.5(y - 4) on a small grid; matching a DE to one of three slope fields; slopes that depend on t only vs on y only; horizontal segments along an equilibrium. [no calculator]",
+   "prior": [
+    {
+     "skill": "Rate of a DE at a state",
+     "topic": "subgoal:read-de-rate",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Equilibrium and the sign of the rate",
+     "topic": "subgoal:equilibrium-solutions",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Drawing a short segment with a given slope through a point",
+     "topic": "secondary-t6-09-linear-functions-and-slope",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.slope-as-height",
+    "mc.calculus.autonomous-slopes-vary-horizontally"
+   ],
+   "standards": [
+    "MA.912.C.5.4",
+    "AP-CALC 7.3 (FUN-7.C)"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "solution-curve-trace",
+   "stage": 1,
+   "order": 8,
+   "title": "Trace the particular solution through a given initial point on a slope field and describe its long-run behavior",
+   "new_element": "A solution curve follows the field from the point fixed by the initial condition",
+   "cases": "Initial points above, on and below an equilibrium; dy/dt = 0.5y through (0, 1) and (0, -1); the cooling field through (0, 180) and (0, 40). [no calculator]",
+   "prior": [
+    {
+     "skill": "Slope field",
+     "topic": "subgoal:slope-field-construct",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Meaning of a solution",
+     "topic": "subgoal:solution-meaning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Initial condition selects one solution",
+     "topic": "subgoal:initial-condition-meaning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Solutions do not cross an equilibrium",
+     "topic": "subgoal:equilibrium-solutions",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.solution-crosses-equilibrium",
+    "mc.calculus.slope-field-curve-cuts-segments",
+    "mc.calculus.slope-field-initial-point-ignored"
+   ],
+   "standards": [
+    "MA.912.C.5.4",
+    "AP-CALC 7.4 (FUN-7.C)"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "verify-by-differentiating",
+   "stage": 2,
+   "order": 9,
+   "title": "Verify a proposed solution by differentiating it and substituting it into the DE",
+   "new_element": "Checking a candidate solution yourself by differentiating and substituting",
+   "cases": "y = Ce^(kt) for dy/dt = ky; T = 70 + Ce^(-0.1t) for dT/dt = -0.1(T - 70); a non-solution to reject (y = e^(2t) + 1 for y' = 2y). [no calculator]",
+   "prior": [
+    {
+     "skill": "Differentiating C and Ce^(kt) (chain rule with a linear inner function)",
+     "topic": "v2.extension.derivative-techniques",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Meaning of a solution",
+     "topic": "subgoal:solution-meaning",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.replaces-function-with-constant-in-differential-equation",
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "MA.912.C.5.3",
+    "MA.912.C.5.2",
+    "AP-CALC 7.2 (FUN-7.B)"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "separate-variables",
+   "stage": 2,
+   "order": 10,
+   "title": "Separate the variables in dy/dt = ky (and dy/dt = k(y - M)), noting the division restriction and keeping the equilibrium solution",
+   "new_element": "Separation of variables",
+   "cases": "dy/y = k dt for y ≠ 0; dy/(y - M) = k dt for y ≠ M; small positive and negative k. General separable equations dy/dx = g(x)h(y) follow in general-separable. [no calculator]",
+   "prior": [
+    {
+     "skill": "Equilibrium solutions",
+     "topic": "subgoal:equilibrium-solutions",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Rearranging equations symbolically and dividing under a stated nonzero condition",
+     "topic": "secondary-t6-07-solving-linear-equations-and-inequalities-algebra-i",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.omits-nonzero-divisor-condition"
+   ],
+   "standards": [
+    "MA.912.C.5.2",
+    "MA.912.C.5.3",
+    "AP-CALC 7.6 (FUN-7.D)"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "integrate-separated",
+   "stage": 2,
+   "order": 11,
+   "title": "Integrate both sides of the separated equation to get ln|y| = kt + C",
+   "new_element": "Applying antiderivatives to a separated differential equation",
+   "cases": "dy/y = k dt; dy/(y - M) = k dt; one arbitrary constant; the absolute value and the interval where y ≠ 0. [no calculator]",
+   "prior": [
+    {
+     "skill": "Separated form",
+     "topic": "subgoal:separate-variables",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Antiderivatives of 1/u and of constants (ln|u| + C)",
+     "topic": "v2.extension.integral-calculus",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.reverse-power-rule-at-minus-one",
+    "mc.calculus.drops-absolute-value-in-ln",
+    "mc.calculus.constant-of-integration-dropped",
+    "mc.calculus.operates-on-one-side-only"
+   ],
+   "standards": [
+    "MA.912.C.5.2",
+    "MA.912.C.5.3",
+    "AP-CALC 7.6 (FUN-7.D)"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "explicit-family",
+   "stage": 2,
+   "order": 12,
+   "title": "Convert ln|y| = kt + C into the explicit family y = Ae^(kt) (or y = M + Ae^(kt)), with A any real number",
+   "new_element": "Recovering the explicit exponential family from the implicit solution",
+   "cases": "Positive physical states first; then negative states and A = 0; explain why A can be any real number even though e^C > 0. Entry readiness check before this sub-goal: one base-e item such as 500e^(5k) = 650. [no calculator]",
+   "prior": [
+    {
+     "skill": "Implicit family ln|y| = kt + C",
+     "topic": "subgoal:integrate-separated",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Inverse relationship of ln and e^x; exponent laws (e^(kt + C) = e^C e^(kt))",
+     "topic": "secondary-t8-12-exponential-and-logarithmic-equations-advanced",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.constant-added-after-solving",
+    "mc.calculus.negative-solution-branch-lost"
+   ],
+   "standards": [
+    "MA.912.C.5.2",
+    "MA.912.C.5.3",
+    "HSF-BF.B.5",
+    "AP-CALC 7.6 (FUN-7.D)"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "particular-solution",
+   "stage": 2,
+   "order": 13,
+   "title": "Use an initial condition to find the particular solution and answer a question with it",
+   "new_element": "Finding the family's constant from an initial condition",
+   "cases": "y(0) = y0; y(t0) = y0 with t0 ≠ 0; growth, decay and cooling with one signed convention: T = M + (T0 - M)e^(k(t - t0)) with k < 0; equivalent time coordinates (t = years since 2020: P = 500e^(0.03t); calendar year Y: P = 500e^(0.03(Y - 2020))). [no calculator for the symbolic solution; calculator for evaluating a prediction]",
+   "prior": [
+    {
+     "skill": "Explicit family y = Ae^(kt)",
+     "topic": "subgoal:explicit-family",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Meaning of an initial condition",
+     "topic": "subgoal:initial-condition-meaning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Interpreting the initial value and decay in an exponential model",
+     "topic": "secondary-t6-13-exponential-functions-and-growth-decay",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.first-output-as-intercept",
+    "mc.functions-concept.calendar-vs-elapsed-time"
+   ],
+   "standards": [
+    "MA.912.C.5.3",
+    "MA.912.C.5.2",
+    "MA.912.C.5.1",
+    "HSF-LE.B.5",
+    "AP-CALC 7.7 (FUN-7.E)",
+    "AP-CALC 7.8 (FUN-7.F)"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "general-separable",
+   "stage": 2,
+   "order": 14,
+   "title": "Solve general separable equations dy/dx = g(x)h(y) with an initial condition, keeping lost equilibrium solutions and stating the valid interval",
+   "new_element": "Separation of variables for any product g(x)h(y), with an implicit or explicit solution and its interval of validity",
+   "cases": "dy/dx = x/y (y² = x² + C, choose the branch from the initial condition); dy/dx = xy^2 (equilibrium y = 0 lost by division; y = 2/(2 - x²) on -√2 < x < √2 for y(0) = 1); dy/dx = e^(x-y) (e^y = e^x + C, y = ln(e^x + C) where e^x + C > 0); implicit form accepted when an explicit form is not requested; check by differentiating the explicit solution and substituting; only antiderivatives already taught (powers, 1/u, e^u) are used. [no calculator]",
+   "prior": [
+    {
+     "skill": "Separating variables with a stated division restriction",
+     "topic": "subgoal:separate-variables",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Integrating both sides with one constant",
+     "topic": "subgoal:integrate-separated",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Finding the constant from an initial condition",
+     "topic": "subgoal:particular-solution",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Verifying a solution by differentiating and substituting",
+     "topic": "subgoal:verify-by-differentiating",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Antiderivatives of powers, 1/u and e^u with the constant of integration",
+     "topic": "v2.extension.integral-calculus",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Domain of an expression (square root, logarithm, denominator) and choosing the interval that contains the initial point",
+     "topic": "secondary-t7-21-function-notation-and-analysis-advanced",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.constant-added-after-solving",
+    "mc.linear-equations.omits-nonzero-divisor-condition",
+    "mc.calculus.solution-branch-chosen-without-conditions",
+    "mc.calculus.solution-interval-crosses-asymptote"
+   ],
+   "standards": [
+    "MA.912.C.5.2",
+    "MA.912.C.5.1",
+    "AP-CALC 7.6 (FUN-7.D)",
+    "AP-CALC 7.7 (FUN-7.E)"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "calibrate-k",
+   "stage": 2,
+   "order": 15,
+   "title": "Find the rate constant k from a second data point using natural logs",
+   "new_element": "Estimating the model parameter k from data",
+   "cases": "Growth: 500 to 650 in 5 years; decay: 80 mg to 50 mg in 3 hours (k < 0); cooling: solve 70 + 110e^(5k) = 150; answers with inverse-time units; exact form (k = ln(1.3)/5) or a decimal with stated rounding both accepted. [exact form: no calculator; decimal value: calculator]",
+   "prior": [
+    {
+     "skill": "Particular solution",
+     "topic": "subgoal:particular-solution",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solving base-e equations such as 500e^(5k) = 650 with ln",
+     "topic": "secondary-t8-12-exponential-and-logarithmic-equations-advanced",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponential-log.drops-population-factor-from-proportional-rate",
+    "mc.exponential-log.continuous-rate-equals-percent"
+   ],
+   "standards": [
+    "MA.912.C.5.3",
+    "HSF-LE.A.4",
+    "HSF-LE.B.5",
+    "AP-CALC 7.8 (FUN-7.F)"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "find-target-time",
+   "stage": 2,
+   "order": 16,
+   "title": "Solve the particular solution for time: doubling time, half-life, or the time to reach a target value",
+   "new_element": "Solving an exponential model for the time at which a target is reached",
+   "cases": "Doubling time ln 2/k; half-life with k < 0; time for coffee to reach 120°F; answers in context with units and a nonzero initial time; exact or decimal answers accepted. [exact form: no calculator; decimal value: calculator]",
+   "prior": [
+    {
+     "skill": "Particular solution",
+     "topic": "subgoal:particular-solution",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solving base-e equations with ln",
+     "topic": "secondary-t8-12-exponential-and-logarithmic-equations-advanced",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponential-log.half-life-depends-on-amount",
+    "mc.functions-concept.calendar-vs-elapsed-time"
+   ],
+   "standards": [
+    "MA.912.C.5.3",
+    "HSF-LE.A.4",
+    "AP-CALC 7.8 (FUN-7.F)"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "continuous-vs-period-rate",
+   "stage": 2,
+   "order": 17,
+   "title": "Compare the continuous rate k with the percent change over a finite period: the growth factor over Δt is e^(kΔt), not 1 + kΔt",
+   "new_element": "The growth factor over a period is e^(kΔt)",
+   "cases": "k = 0.2 per hour gives a factor e^0.2 ≈ 1.221 per hour (about 22.1%); k = ln 1.3 ≈ 0.262 per year means 30% a year; decay k = -0.1 per minute; contrast with y_n = y0(1 + r)^n. [calculator]",
+   "prior": [
+    {
+     "skill": "k as an instantaneous proportional rate",
+     "topic": "subgoal:translate-proportional-rate",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Exact exponential solution",
+     "topic": "subgoal:particular-solution",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "k found from data",
+     "topic": "subgoal:calibrate-k",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Growth factor and percent rate in an exponential model",
+     "topic": "secondary-t6-13-exponential-functions-and-growth-decay",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponential-log.continuous-rate-equals-percent"
+   ],
+   "standards": [
+    "HSF-LE.A.1.c",
+    "HSF-LE.B.5",
+    "MA.912.C.5.3",
+    "AP-CALC 7.8 (FUN-7.F)"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "audit-initial-condition",
+   "stage": 3,
+   "order": 18,
+   "title": "Check a candidate exact solution against the initial condition separately from the DE check",
+   "new_element": "A full initial value check needs two independent checks",
+   "cases": "Candidates that satisfy both, only the DE, only the initial condition, or neither; a nonzero initial time; a calendar-year model checked with a consistent time coordinate. [no calculator]",
+   "prior": [
+    {
+     "skill": "Verifying a solution by differentiating",
+     "topic": "subgoal:verify-by-differentiating",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Particular solution from an initial condition",
+     "topic": "subgoal:particular-solution",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.de-and-initial-condition-conflated",
+    "mc.systems.one-condition-enough"
+   ],
+   "standards": [
+    "MA.912.C.5.1",
+    "MA.912.C.5.3",
+    "AP-CALC 7.2 (FUN-7.B)",
+    "AP-CALC 7.7 (FUN-7.E)"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "audit-units-model",
+   "stage": 3,
+   "order": 19,
+   "title": "Check that the units of k and t in an exact model fit together (kt has no units)",
+   "new_element": "Unit consistency of k and t as a check on an exact model",
+   "cases": "k per hour with t given in minutes; k per year with t in months; state in people, gallons or °F; converting k instead of t. [calculator]",
+   "prior": [
+    {
+     "skill": "Particular solution",
+     "topic": "subgoal:particular-solution",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "k found from data, with units",
+     "topic": "subgoal:calibrate-k",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Rate units and time-unit conversion",
+     "topic": "secondary-t6-02-reasoning-with-units-and-quantities",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.rate-constant-units",
+    "mc.measurement-units.combine-mismatched-units"
+   ],
+   "standards": [
+    "HSN-Q.A.1",
+    "MA.912.C.5.3",
+    "AP-CALC 7.8 (FUN-7.F)"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "model-assumptions",
+   "stage": 3,
+   "order": 20,
+   "title": "State a model's assumptions and the time range where it is reasonable",
+   "new_element": "A model is valid only as far as its assumptions hold",
+   "cases": "Unbounded exponential growth vs limited resources (carrying capacity, named only; logistic models are BC 7.9 and not taught here); Newton cooling near equilibrium; extrapolating far beyond the data; nonnegative physical states. [calculator]",
+   "prior": [
+    {
+     "skill": "Translating a rate law (what the DE assumes)",
+     "topic": "subgoal:translate-proportional-rate",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Particular solution used for prediction",
+     "topic": "subgoal:particular-solution",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Long-run behavior of exponential growth and decay",
+     "topic": "secondary-t6-13-exponential-functions-and-growth-decay",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.extrapolates-without-limit"
+   ],
+   "standards": [
+    "MA.912.C.5.3",
+    "HSF-LE.B.5",
+    "AP-CALC 7.8 (FUN-7.F)"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "empirical-validity",
+   "stage": 3,
+   "order": 21,
+   "title": "Compare exact-model predictions with observed data and decide whether the model's assumptions need revising",
+   "new_element": "A correctly solved model can still disagree with reality: checking against data is different from checking the math",
+   "cases": "Small observation tables with a measurement tolerance; a correctly solved model that fits early data but not later data; a model that fits within tolerance; formal statistical inference is out of scope. [calculator]",
+   "prior": [
+    {
+     "skill": "Particular solution used for prediction",
+     "topic": "subgoal:particular-solution",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Model assumptions",
+     "topic": "subgoal:model-assumptions",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Comparing predictions with data using differences and a tolerance",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.model-mismatch-treated-as-computation-error"
+   ],
+   "standards": [
+    "MA.912.C.5.3",
+    "AP-CALC 7.8 (FUN-7.F)"
+   ],
+   "scope": "state"
+  }
+ ]
+}

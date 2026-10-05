@@ -1,0 +1,762 @@
+{
+ "id": "secondary-t5-35-congruence-via-transformations",
+ "title": "Congruence via transformations",
+ "strand": "Geometry",
+ "grade": "8",
+ "grade_note": "8",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Explain that two figures are congruent exactly when a sequence of translations, rotations and reflections maps one entirely onto the other. Use this with tracing paper or software to show that given pairs are congruent, including mirror images, and notice when a near-miss does not fit exactly. Rule out congruence by citing a difference in the collections of side lengths or angle measures."
+  },
+  {
+   "stage": 2,
+   "text": "Given two congruent figures, give an ordered sequence of rigid motions that maps one onto the other. Fully specify each step (translation amounts, line of reflection, rotation center, angle and direction) and verify the final image on every vertex. Also explain order dependence, accept alternative valid sequences, and write the reverse sequence. On a coordinate grid, use translations, reflections in the axes, and 90/180-degree rotations about the origin. With tracing paper or software, any line or center may be used."
+  },
+  {
+   "stage": 3,
+   "text": "Justify whether two figures are congruent, in US contexts (stencils in inches, resized logos, floor tiles). Either give a rigid-motion sequence, or show that the figures' collections of side lengths or angle measures differ, so that no correspondence and no rigid motion can match them. Explain, using distances, why a dilation with scale factor k not equal to 1 is not a rigid motion while k = 1 (the identity) is. Classify coordinate rules as rigid or not, and generalize in a summary table, backed by coordinate examples, which transformations preserve orientation and which preserve congruence."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "8.G.A.2",
+   "8.G.A.3",
+   "HSG-CO.A.2",
+   "HSG-CO.B.6",
+   "HSG-CO.A.5"
+  ],
+  "teks": [
+   "8.10A",
+   "8.10B",
+   "8.10C",
+   "8.3B",
+   "7A.12A",
+   "7A.12B",
+   "7A.12C",
+   "G.3C",
+   "G.6C"
+  ],
+  "best": [
+   "MA.8.GR.2.1",
+   "MA.8.GR.2.2",
+   "MA.912.GR.2.1",
+   "MA.912.GR.2.2",
+   "MA.912.GR.2.3",
+   "MA.912.GR.2.5",
+   "MA.912.GR.2.6"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t5-34-transformations-translations-reflections-rotations",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "congruence-definition",
+   "kind": "required",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-34-transformations-translations-reflections-rotations",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "specify-single-motion",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-36-dilations-and-similarity",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "dilation-not-rigid",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.geometry.similarity-congruence-understand",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "congruence-definition",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.geometry.measuring-angles",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "justify-congruence-claim",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.measurement.measure-length-ruler",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "justify-congruence-claim",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "congruence-definition",
+   "stage": 1,
+   "order": 1,
+   "title": "Decide congruence by superposing with rigid motions",
+   "new_element": "Congruence defined as the existence of a sequence of translations, rotations and reflections that maps one figure exactly onto the other",
+   "cases": "Pairs that differ by one translation, one rotation, or one reflection (mirror image, same size). Includes an unchanged or coincident copy, and a near-miss with one side slightly longer as a contrast. Polygons and asymmetric outlines, on and off a grid. Tools: tracing paper or software. No calculator.",
+   "prior": [
+    {
+     "skill": "Carry out a single translation, reflection or rotation with tracing paper, a grid or software",
+     "topic": "secondary-t5-34-transformations-translations-reflections-rotations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Rigid motions preserve lengths and angle measures (8.G.A.1a-b)",
+     "topic": "secondary-t5-34-transformations-translations-reflections-rotations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.turned-or-flipped-copy-not-congruent",
+    "mc.transformations.visual-resemblance-proves-congruence"
+   ],
+   "standards": [
+    "8.G.A.2",
+    "HSG-CO.B.6",
+    "G.6C",
+    "MA.912.GR.2.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "correspondence",
+   "stage": 1,
+   "order": 2,
+   "title": "Identify corresponding parts under a mapping",
+   "new_element": "Correspondence of vertices, sides and angles determined by where the mapping sends them",
+   "cases": "Prime notation given; image labeled with unrelated letters in a different order; reflected images where left and right swap; writing a congruence statement in matching vertex order (triangle ABC is congruent to triangle DEF).",
+   "prior": [
+    {
+     "skill": "Congruence as superposition by rigid motions",
+     "topic": "subgoal:congruence-definition",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Name the vertices, sides and angles of a polygon",
+     "topic": "primary.geometry.2d-shape-properties-sides-angles",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.statement-vertex-order-ignored",
+    "mc.transformations.matches-parts-by-position-or-letters"
+   ],
+   "standards": [
+    "8.G.A.2",
+    "HSG-CO.B.6",
+    "G.6C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "rule-out-by-invariant",
+   "stage": 1,
+   "order": 3,
+   "title": "Rule out congruence with a whole-figure invariant",
+   "new_element": "Using an invariant that no correspondence could match (different collections of side lengths or of angle measures) to prove that no rigid-motion sequence exists, as distinct from rejecting one proposed correspondence",
+   "cases": "Different collections of side lengths (2-by-6 versus 3-by-4 rectangle: same area 12; a pair with the same perimeter); the same side lengths but different angle measures (a square versus a non-square rhombus with the same side); a congruent pair with scrambled labels where AB and DE differ, for which the only valid conclusion is that the stated correspondence (or the ordered statement ABC congruent to DEF) is wrong, not that the figures are non-congruent. Lengths are labeled (1-12 units) or are horizontal or vertical segments counted on a grid. Angle measures are supplied; no protractor or ruler measuring is required.",
+   "prior": [
+    {
+     "skill": "Correspondence under a mapping",
+     "topic": "subgoal:correspondence",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Rigid motions preserve length and angle measure",
+     "topic": "secondary-t5-34-transformations-translations-reflections-rotations",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Find the length of a horizontal or vertical segment by counting grid units or from coordinates (6.NS.C.8)",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.visual-resemblance-proves-congruence",
+    "mc.transformations.equal-area-or-perimeter-proves-congruence",
+    "mc.transformations.failed-search-proves-impossible"
+   ],
+   "standards": [
+    "8.G.A.2",
+    "HSG-CO.B.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "vertex-orientation",
+   "stage": 2,
+   "order": 4,
+   "title": "Determine a figure's orientation",
+   "new_element": "Orientation: whether the vertex order A-B-C runs clockwise or counterclockwise, and that among the rigid motions only reflections reverse it",
+   "cases": "Scalene triangles and asymmetric quadrilaterals, labeled A-B-C(-D), on and off the coordinate plane. Compare the original with its image under a translation, a rotation (including 180 degrees), and a reflection in a vertical, horizontal or slanted line. Dilations are added to this comparison in stage 3 (transformation-properties-table), after the dilations topic stage 1, so this stage needs no dilation prerequisite.",
+   "prior": [
+    {
+     "skill": "Correspondence under a mapping",
+     "topic": "subgoal:correspondence",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Perform translations, reflections and rotations",
+     "topic": "secondary-t5-34-transformations-translations-reflections-rotations",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.rotation-or-dilation-reverses-orientation"
+   ],
+   "standards": [
+    "8.G.A.2",
+    "8.10A",
+    "7A.12A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "motion-type-by-orientation",
+   "stage": 2,
+   "order": 5,
+   "title": "Name the single motion type from orientation and side direction",
+   "new_element": "Two cues for naming a single rigid motion: vertex-order orientation (reversed means reflection) and the direction of a corresponding directed side, such as A->B versus A'->B' (orientation kept and every directed side pointing the same way means translation; orientation kept but directed sides turned means rotation). The diagnostic assumes the image comes from exactly one translation, reflection or rotation.",
+   "cases": "Translation; reflection in a vertical or horizontal line; 90-degree rotation; 180-degree rotation (corresponding sides stay parallel but point in opposite directions, so it is not a translation). Each item states that exactly one motion was used. Each answer is followed by a check: apply the named motion to one more vertex. Coordinates are integers from -10 to 10.",
+   "prior": [
+    {
+     "skill": "Determine and compare orientation",
+     "topic": "subgoal:vertex-orientation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Plot and read points in all four quadrants",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.parallel-sides-prove-translation",
+    "mc.transformations.rotation-and-reflection-confused"
+   ],
+   "standards": [
+    "8.G.A.2",
+    "MA.8.GR.2.1",
+    "8.10A",
+    "7A.12A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "specify-single-motion",
+   "stage": 2,
+   "order": 6,
+   "title": "Infer and fully specify a single rigid motion",
+   "new_element": "Inferring a motion from a figure and its image and giving every parameter (shift amounts; reflection line; rotation center, angle and direction)",
+   "cases": "Coordinate route (core grade 8 coordinate scope, Progressions p. 222; integer coordinates from -10 to 10): translations as horizontal and vertical shifts; reflections in the x-axis and the y-axis; 90- and 180-degree rotations about the origin, with the direction stated. Before this route, a 5-item entry diagnostic (negate a coordinate, shift across zero, apply (-y, x)); students who miss it practise the t5-34 coordinate items or work on the hands-on route. Hands-on route (tracing paper or software, also grade 8 content under 8.G.A.1-2, untimed): reflections in other grid lines (x = a, y = b), the line y = x and slanted lines, and rotation centers away from the origin.",
+   "prior": [
+    {
+     "skill": "Name the motion type from orientation and directed-side cues",
+     "topic": "subgoal:motion-type-by-orientation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Execute fully specified single motions efficiently in the representation used: with tracing paper or software on the hands-on route; on the coordinate route, the rules for translations (x + a, y + b), axis reflections and 90/180-degree rotations about the origin on small signed coordinates",
+     "topic": "secondary-t5-34-transformations-translations-reflections-rotations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Rotation angles 90/180/270 degrees and clockwise versus counterclockwise",
+     "topic": "primary.geometry.rotate-in-degrees",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.rotates-about-wrong-center",
+    "mc.transformations.names-motion-without-parameters",
+    "mc.transformations.reflect-negates-named-coordinate"
+   ],
+   "standards": [
+    "8.G.A.2",
+    "8.G.A.3",
+    "MA.8.GR.2.1",
+    "MA.912.GR.2.1",
+    "8.10C",
+    "7A.12C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "execute-given-sequence",
+   "stage": 2,
+   "order": 7,
+   "title": "Carry out a given two-motion sequence",
+   "new_element": "Composition through an intermediate image: the output of step 1 is the input of step 2",
+   "cases": "Translation followed by a rotation or reflection, and a reflection followed by a translation, with every step fully specified. Label intermediate vertices with primes and final vertices with double primes. Coordinate route within the core grade 8 cases (integers -10 to 10), or tracing paper.",
+   "prior": [
+    {
+     "skill": "Execute fully specified single motions efficiently in the representation used",
+     "topic": "secondary-t5-34-transformations-translations-reflections-rotations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Correspondence and prime labeling under a mapping",
+     "topic": "subgoal:correspondence",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.applies-sequence-steps-to-original"
+   ],
+   "standards": [
+    "8.G.A.2",
+    "8.G.A.3",
+    "MA.912.GR.2.5",
+    "G.3C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "order-dependence",
+   "stage": 2,
+   "order": 8,
+   "title": "Test whether the order of two motions matters",
+   "new_element": "Order dependence of a composition",
+   "cases": "Order matters: a translation with a nonzero component perpendicular to the mirror line, combined with that reflection (translate right, reflect across the y-axis). Order does not matter: two translations; a translation parallel to the mirror line (translate right, reflect across the x-axis). Do not claim that every pair of motions fails to commute, or that every translation-reflection pair does.",
+   "prior": [
+    {
+     "skill": "Carry out a given two-motion sequence",
+     "topic": "subgoal:execute-given-sequence",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.order-of-motions-always-matters",
+    "mc.transformations.order-of-motions-never-matters"
+   ],
+   "standards": [
+    "8.G.A.2",
+    "MA.912.GR.2.5",
+    "G.3C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "verify-whole-figure",
+   "stage": 2,
+   "order": 9,
+   "title": "Check that a proposed sequence maps the whole figure",
+   "new_element": "Verifying a proposed sequence by its effect on every vertex",
+   "cases": "Correct sequences; sequences that match only one side; wrong vertex correspondences. For polygons, check every vertex in boundary order.",
+   "prior": [
+    {
+     "skill": "Correspondence under a mapping",
+     "topic": "subgoal:correspondence",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Carry out a given sequence",
+     "topic": "subgoal:execute-given-sequence",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Infer and specify a single motion (for the repair step)",
+     "topic": "subgoal:specify-single-motion",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.partial-match-as-whole-mapping"
+   ],
+   "standards": [
+    "8.G.A.2",
+    "MA.912.GR.2.6",
+    "G.3C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "plan-sequence",
+   "stage": 2,
+   "order": 10,
+   "title": "Plan a sequence using a useful intermediate image",
+   "new_element": "Planning a useful intermediate image to reach a target",
+   "cases": "Asymmetric triangles and quadrilaterals. Include pairs that genuinely need two motions (a reflection followed by a nonzero translation parallel to its mirror line) and pairs where a single motion also works (a rotation followed by a translation is itself one rotation about another center); accept any valid sequence, including a valid single motion. Start with correspondences marked, then remove that support. The shortest sequence is not required. Coordinate or hands-on route.",
+   "prior": [
+    {
+     "skill": "Infer and specify a single motion (accurate on either route; coordinate fluency is not required)",
+     "topic": "subgoal:specify-single-motion",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Carry out a given two-motion sequence",
+     "topic": "subgoal:execute-given-sequence",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Order dependence",
+     "topic": "subgoal:order-dependence",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Verify a sequence on every vertex",
+     "topic": "subgoal:verify-whole-figure",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.sequence-must-have-one-step",
+    "mc.transformations.end-image-determines-one-motion",
+    "mc.transformations.ignores-vertex-labels-when-matching-images"
+   ],
+   "standards": [
+    "8.G.A.2",
+    "MA.912.GR.2.3",
+    "MA.912.GR.2.6",
+    "G.3C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "fix-mirror-placement",
+   "stage": 2,
+   "order": 11,
+   "title": "Finish with a reflection when the figure lands on the wrong side",
+   "new_element": "Resolving a leftover mirror-image placement by reflecting in the aligned side",
+   "cases": "Scalene triangles after two corresponding vertices have been aligned by a translation and a rotation, where the third vertex is the mirror image of its target across the aligned side. Tracing paper; no new coordinate reflection formulas.",
+   "prior": [
+    {
+     "skill": "Plan a sequence using an intermediate image",
+     "topic": "subgoal:plan-sequence",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Orientation is reversed only by reflections",
+     "topic": "subgoal:vertex-orientation",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Reflect a figure across a given line with tracing paper",
+     "topic": "secondary-t5-34-transformations-translations-reflections-rotations",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.two-matched-vertices-force-triangle-coincidence"
+   ],
+   "standards": [
+    "8.G.A.2",
+    "MA.912.GR.2.3",
+    "G.3C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "equivalent-sequences",
+   "stage": 2,
+   "order": 12,
+   "title": "Accept and compare different valid sequences",
+   "new_element": "Non-uniqueness of the sequence that shows a congruence",
+   "cases": "Two different sequences for the same pair; a 180-degree rotation versus reflections in two perpendicular lines through the center; a translation parallel to the mirror line applied before or after the reflection. Hands-on grade 8 work, untimed: rotation centers off the figure and slanted reflection lines, checked with tracing paper.",
+   "prior": [
+    {
+     "skill": "Verify a sequence on the whole figure",
+     "topic": "subgoal:verify-whole-figure",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Plan a sequence",
+     "topic": "subgoal:plan-sequence",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.end-image-determines-one-motion"
+   ],
+   "standards": [
+    "8.G.A.2",
+    "MA.912.GR.2.3",
+    "G.3C",
+    "HSG-CO.A.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "reverse-sequence",
+   "stage": 2,
+   "order": 13,
+   "title": "Reverse a sequence to map the image back",
+   "new_element": "The inverse sequence: a sequence taking figure A to figure B yields one taking B back to A (reverse the order, invert each step)",
+   "cases": "Two-step sequences of a translation with a reflection or rotation. Undo by reversing the step order and inverting each step: a translation by the opposite shift, a rotation by the same angle about the same center in the opposite direction, and a reflection by the same reflection (it is its own inverse). Verify the return mapping on every vertex.",
+   "prior": [
+    {
+     "skill": "Carry out a given two-motion sequence",
+     "topic": "subgoal:execute-given-sequence",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Order dependence",
+     "topic": "subgoal:order-dependence",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Verify a sequence on every vertex",
+     "topic": "subgoal:verify-whole-figure",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.undoes-sequence-wrongly",
+    "mc.coordinate-geometry.return-reverses-order-only",
+    "mc.transformations.undoes-sequence-by-repeating-it"
+   ],
+   "standards": [
+    "8.G.A.2",
+    "MA.912.GR.2.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "dilation-not-rigid",
+   "stage": 3,
+   "order": 14,
+   "title": "Explain why a non-unit dilation is not a rigid motion",
+   "new_element": "Distance preservation as the criterion that separates rigid motions from dilations with k not equal to 1",
+   "cases": "Positive scale factors 2 and 3, then 1/2 only. Center at the origin and elsewhere. Angles are preserved while distances change. Image lengths are supplied where the arithmetic is not the point; otherwise lengths are whole numbers that multiply cleanly by 1/2, 2 or 3.",
+   "prior": [
+    {
+     "skill": "Dilation with a center and a positive scale factor: lengths multiply by k, angles stay the same",
+     "topic": "secondary-t5-36-dilations-and-similarity",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Rule out congruence with a whole-figure invariant",
+     "topic": "subgoal:rule-out-by-invariant",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.size-change-confused-with-rigid-motion",
+    "mc.transformations.calls-any-move-a-translation",
+    "mc.transformations.equal-angles-prove-congruence"
+   ],
+   "standards": [
+    "8.G.A.3",
+    "HSG-CO.A.2",
+    "MA.8.GR.2.2",
+    "MA.912.GR.2.2",
+    "8.10A",
+    "8.10B",
+    "8.3B",
+    "7A.12A",
+    "7A.12B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "identity-dilation",
+   "stage": 3,
+   "order": 15,
+   "title": "Recognize the scale-factor-1 dilation as a rigid motion",
+   "new_element": "The overlap of dilations and rigid motions at k = 1 (the identity)",
+   "cases": "k = 1 contrasted with k = 1/2 and k = 2. Distinguish 'a fixed center point' from 'every distance preserved'.",
+   "prior": [
+    {
+     "skill": "A non-unit dilation is not a rigid motion",
+     "topic": "subgoal:dilation-not-rigid",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.dilation-and-rigid-motion-disjoint"
+   ],
+   "standards": [
+    "HSG-CO.A.2",
+    "MA.8.GR.2.2",
+    "MA.912.GR.2.2",
+    "8.10A",
+    "8.10B",
+    "7A.12A",
+    "7A.12B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "transformation-properties-table",
+   "stage": 3,
+   "order": 16,
+   "title": "Generalize which transformations preserve orientation and congruence",
+   "new_element": "A generalization across all four transformation types, recorded in one summary table justified with coordinate examples: only reflections reverse orientation (translations, rotations and dilations with k > 0 keep it), and only rigid motions and the k = 1 dilation preserve congruence",
+   "cases": "One scalene triangle on the coordinate plane (integer coordinates -10 to 10) under a translation, a reflection in an axis, a 90- or 180-degree rotation about the origin, and dilations about the origin with k = 2, k = 1/2 and k = 1. Image coordinates are supplied for the dilations. For each row record: orientation kept or reversed; side lengths kept or changed (horizontal or vertical sides counted, others supplied); angle measures kept (supplied); congruent yes or no. Students then state the two generalizations and cite a row as evidence for each. Positive scale factors only.",
+   "prior": [
+    {
+     "skill": "Determine and compare orientation",
+     "topic": "subgoal:vertex-orientation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "A non-unit dilation is not a rigid motion",
+     "topic": "subgoal:dilation-not-rigid",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "The k = 1 dilation is the identity and a rigid motion",
+     "topic": "subgoal:identity-dilation",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Dilation with a center and a positive scale factor: lengths multiply by k, angles stay the same",
+     "topic": "secondary-t5-36-dilations-and-similarity",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.size-changes-shape-or-counts",
+    "mc.transformations.rotation-or-dilation-reverses-orientation",
+    "mc.transformations.preserved-orientation-proves-congruence"
+   ],
+   "standards": [
+    "7A.12A",
+    "8.10A",
+    "7A.12B",
+    "8.10B"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "rule-length-test",
+   "stage": 3,
+   "order": 17,
+   "title": "Classify a coordinate rule as rigid or not",
+   "new_element": "The asymmetry of evidence for a coordinate rule: one segment whose length changes disproves rigidity, while unchanged test segments do not prove it; rigidity is justified by identifying the rule as a known translation, reflection or rotation and invoking its preservation properties",
+   "cases": "(x+3, y-1); (-x, y); (-y, x); (2x, 2y); (0.5x, 0.5y); (2x, y), a horizontal stretch that is neither a rigid motion nor a dilation and that leaves the vertical segment from (0,0) to (0,1) unchanged. Test segments are horizontal or vertical and measured by counting, because the Pythagorean theorem is not a prerequisite. The counterexample logic is taught here, not gated on a logic topic.",
+   "prior": [
+    {
+     "skill": "Distance as the criterion",
+     "topic": "subgoal:dilation-not-rigid",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Recognize the coordinate rules for translations, axis reflections and 90/180-degree rotations about the origin as those motions",
+     "topic": "secondary-t5-34-transformations-translations-reflections-rotations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Translations, reflections and rotations preserve every length and angle (8.G.A.1)",
+     "topic": "secondary-t5-34-transformations-translations-reflections-rotations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.examples-as-proof",
+    "mc.transformations.stretched-copy-is-enlargement",
+    "mc.transformations.coordinate-sign-change-means-nonrigid"
+   ],
+   "standards": [
+    "8.G.A.3",
+    "HSG-CO.A.2",
+    "MA.912.GR.2.2",
+    "8.10B",
+    "7A.12B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "justify-congruence-claim",
+   "stage": 3,
+   "order": 18,
+   "title": "Justify a congruence claim, including resizing contexts",
+   "new_element": "Written justification of the form 'claim + transformation evidence + reason', including that later rigid motions cannot undo a size change",
+   "cases": "Congruent (a sequence exists); not congruent because a dilation with k not equal to 1 (1/2, 2 or 3) is involved; not congruent because the collections of side lengths or angle measures differ. Contexts: a stencil that must fit an exact outline (inches), a logo resized and then rotated, floor tiles, quilt patterns. Include one unchanged-size case. Lengths and angle measures are labeled or supplied; no unit conversion and no measuring required.",
+   "prior": [
+    {
+     "skill": "Plan a sequence",
+     "topic": "subgoal:plan-sequence",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Rule out congruence with a whole-figure invariant",
+     "topic": "subgoal:rule-out-by-invariant",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Non-unit dilations are not rigid; k = 1 is",
+     "topic": "subgoal:identity-dilation",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.rigid-motion-can-undo-resizing",
+    "mc.transformations.omits-invariant-obstruction",
+    "mc.transformations.failed-search-proves-impossible"
+   ],
+   "standards": [
+    "8.G.A.2",
+    "HSG-CO.B.6",
+    "MA.912.GR.2.6",
+    "8.10B",
+    "7A.12B"
+   ],
+   "scope": "core"
+  }
+ ]
+}

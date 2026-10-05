@@ -1,0 +1,725 @@
+{
+ "id": "primary.numbers.estimation-basic",
+ "title": "Estimating Sums and Differences",
+ "strand": "Numbers & Operations",
+ "grade": "3",
+ "grade_note": "3",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Explain the difference between an estimate and an exact answer (an estimate is a number deliberately chosen close to the exact answer, identified by how it was obtained, not by whether it looks round), label estimates with 'about' instead of '=', and decide whether a question asks for approximate information or an exact count or amount (whole numbers within 1,000). Pass: at least 4 of 5 correct with a reason on each task, untimed."
+  },
+  {
+   "stage": 2,
+   "text": "Estimate sums and nonnegative differences of whole numbers within 1,000 (with both the exact and the rounded sums at most 1,000) by first rounding each number to the specified nearest ten or hundred, then adding or subtracting the rounded numbers mentally, and labeling the result as an estimate; for Texas (TEKS 3.4B), also estimate with compatible numbers and compare that estimate with the rounding estimate and the exact answer. Pass: at least 9 of 10 mixed rounding estimates correct, done mentally, with the operands rounded first."
+  },
+  {
+   "stage": 3,
+   "text": "Explain, separately for sums and differences, how the direction and size of each rounding change make the estimate greater than, less than, or equal to the exact answer (including why rounding the number being subtracted up makes the estimate smaller); use an estimate to judge whether a computed or reported answer is reasonable without treating closeness as proof; and decide whether the available estimate and error information settle a question with a stated limit (budget, capacity) or the estimate must be corrected or the exact amount computed. Pass: at least 5 of 6 justified decisions per task, untimed."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "3.OA.D.8",
+   "3.NBT.A.1",
+   "3.NBT.A.2"
+  ],
+  "teks": [
+   "3.4B",
+   "3.4A",
+   "3.1B"
+  ],
+  "best": [
+   "MA.3.NSO.2.1",
+   "MA.3.NSO.1.4",
+   "MA.K12.MTR.6.1"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.numbers.round-to-tens-hundreds",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "est-sum-round-first",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.mental-addition-to-1000",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "est-sum-round-first",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.mental-subtraction-to-1000",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "est-diff-round-first",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.mental-subtraction-to-1000",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "subtrahend-change-effect",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "est-vs-exact",
+   "stage": 1,
+   "order": 1,
+   "title": "Tell an estimate from an exact answer by the method that produced it",
+   "new_element": "Concept: an estimate is a value chosen on purpose to be close to the exact answer. Whether a number is an estimate depends on how it was obtained, not on whether it looks round.",
+   "cases": "Numbers within 1,000 (start within 100). Pairs such as 'Ben counted exactly 398' vs 'about 400'. Include an exact answer that is a round number (exactly 30) and an estimate that happens to equal the exact value. Show the exact point and the nearby round number on a number line. Estimate words: about, around, roughly, close to. Exact words: exactly, in all. Results are supplied, so no computation is needed. No calculator.",
+   "prior": [
+    {
+     "skill": "Place a three-digit number between consecutive hundreds and tens (2.NBT.A.1, number line 2.MD.B.6)",
+     "topic": "primary.numbers.number-sense-to-1000",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Compare whole numbers (closer to / farther from)",
+     "topic": "primary.numbers.number-sense-to-1000",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.estimate-must-be-exact",
+    "mc.estimation.all-guesses-equally-valid",
+    "mc.estimation.labels-round-number-results-as-estimates"
+   ],
+   "standards": [
+    "3.OA.D.8",
+    "3.4B",
+    "MA.3.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "when-estimate-suffices",
+   "stage": 1,
+   "order": 2,
+   "title": "Decide whether a question asks for approximate information or an exact count or amount",
+   "new_element": "Criterion: the purpose of the question decides whether approximate information is enough or an exact count or amount is needed.",
+   "cases": "Contexts with counts or whole-dollar amounts. Approximate-information requests: 'About how many students ride buses?', 'Roughly how many people came to the fair?'. Exact accounting: 'How much change do I get?', 'How many tickets do we print for 23 students?', 'How many chairs do we set out?'. Include a question with no word 'about' that still only asks for approximate information. Affordability questions appear only with an ample margin (prices far below the budget, e.g. a $7 book and a $9 game with $50). Borderline affordability decisions are deferred to stage 3 (estimate-settles-question). No computation is required.",
+   "prior": [
+    {
+     "skill": "Estimate vs exact answer",
+     "topic": "subgoal:est-vs-exact",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.exact-calculation-always-best",
+    "mc.estimation.estimation-requires-about"
+   ],
+   "standards": [
+    "3.OA.D.8",
+    "3.1B",
+    "MA.3.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "label-approx",
+   "stage": 1,
+   "order": 3,
+   "title": "Write an estimate as 'about', not with the equal sign",
+   "new_element": "Write down an approximation without claiming false equality.",
+   "cases": "Write 'about 80' or '50 + 30 = 80, so 47 + 32 is about 80'. Keep = for equal values only. If the symbol for approximately equal is shown, introduce it explicitly as new notation.",
+   "prior": [
+    {
+     "skill": "Estimate vs exact answer",
+     "topic": "subgoal:est-vs-exact",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Equal sign means 'the same value' (1.OA.D.7)",
+     "topic": "primary.numbers.addition-to-10",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.rounded-value-treated-as-exact"
+   ],
+   "standards": [
+    "3.OA.D.8",
+    "3.4B",
+    "MA.3.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "est-sum-round-first",
+   "stage": 2,
+   "order": 4,
+   "title": "Estimate a two-digit sum by rounding each addend to the nearest ten first",
+   "new_element": "The round-then-compute procedure: replace each addend by its rounded value, then add the rounded numbers.",
+   "cases": "Two-digit + two-digit, nearest ten (38 + 54 -> 40 + 50). Include rounding down, rounding up, half-way values (35 -> 40) and operands that are already multiples of ten. Include an item where round-first and compute-then-round give different answers (24 + 34: 20 + 30 = 50 vs 58 -> 60). No calculator.",
+   "prior": [
+    {
+     "skill": "Round two-digit numbers to the nearest ten, including half-way cases",
+     "topic": "primary.numbers.round-to-tens-hundreds",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Mentally add multiples of ten",
+     "topic": "primary.numbers.mental-addition-to-1000",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Labeling an estimate with 'about'",
+     "topic": "subgoal:label-approx",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.rounds-only-one-number",
+    "mc.estimation.computes-exactly-then-rounds",
+    "mc.estimation.rounds-finer-than-required"
+   ],
+   "standards": [
+    "3.OA.D.8",
+    "3.NBT.A.1",
+    "3.NBT.A.2",
+    "3.4B",
+    "MA.3.NSO.1.4",
+    "MA.3.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "est-diff-round-first",
+   "stage": 2,
+   "order": 5,
+   "title": "Estimate a two-digit difference by rounding both numbers to the nearest ten, keeping their order",
+   "new_element": "Applying round-then-compute to subtraction while keeping the minuend and subtrahend in order.",
+   "cases": "Two-digit operands, with the minuend at least as large as the subtrahend: 82 - 37 -> 80 - 40. Include both numbers rounding to the same ten (estimate 0) and rounded subtraction that crosses a ten-boundary. No calculator.",
+   "prior": [
+    {
+     "skill": "Round-then-compute for sums",
+     "topic": "subgoal:est-sum-round-first",
+     "level": "fluent",
+     "role": "foundation"
+    },
+    {
+     "skill": "Mentally subtract multiples of ten",
+     "topic": "primary.numbers.mental-subtraction-to-1000",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Round two-digit numbers to the nearest ten",
+     "topic": "primary.numbers.round-to-tens-hundreds",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.properties.subtraction-division-commutative",
+    "mc.add-sub.smaller-from-larger",
+    "mc.estimation.computes-exactly-then-rounds"
+   ],
+   "standards": [
+    "3.OA.D.8",
+    "3.NBT.A.1",
+    "3.NBT.A.2",
+    "3.4B",
+    "MA.3.NSO.1.4",
+    "MA.3.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "est-3digit-nearest-hundred",
+   "stage": 2,
+   "order": 6,
+   "title": "Estimate three-digit sums and differences by rounding to the nearest hundred",
+   "new_element": "Transfer of the round-then-compute procedure to hundreds (leftmost place), keeping the hundreds unit.",
+   "cases": "Operands within 1,000, nonnegative differences, and both the exact sum and the rounded sum at most 1,000 (filter out items such as 550 + 450, whose rounded sum 600 + 500 = 1,100 leaves the range). Include half-way values (250, 350), operands whose hundred stays the same, internal zeros (403), and an operand rounding up to 1,000 (960 + 30 -> 1,000 + 0). Mix sums and differences: 349 + 349 -> 600; 512 - 289 -> 200. No calculator.",
+   "prior": [
+    {
+     "skill": "Round-then-compute for two-digit sums",
+     "topic": "subgoal:est-sum-round-first",
+     "level": "fluent",
+     "role": "foundation"
+    },
+    {
+     "skill": "Round-then-compute for two-digit differences",
+     "topic": "subgoal:est-diff-round-first",
+     "level": "fluent",
+     "role": "foundation"
+    },
+    {
+     "skill": "Round three-digit numbers to the nearest hundred",
+     "topic": "primary.numbers.round-to-tens-hundreds",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Mentally add multiples of 100 within 1,000",
+     "topic": "primary.numbers.mental-addition-to-1000",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Mentally subtract multiples of 100 within 1,000",
+     "topic": "primary.numbers.mental-subtraction-to-1000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.rounds-only-one-number",
+    "mc.estimation.computes-exactly-then-rounds",
+    "mc.place-value.reports-digit-instead-of-value"
+   ],
+   "standards": [
+    "3.OA.D.8",
+    "3.NBT.A.1",
+    "3.NBT.A.2",
+    "3.4B",
+    "MA.3.NSO.1.4",
+    "MA.3.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "est-3digit-nearest-ten",
+   "stage": 2,
+   "order": 7,
+   "title": "Estimate three-digit sums and differences by rounding to the nearest ten (middle place)",
+   "new_element": "Using the specified middle-place precision (nearest ten) for three-digit operands instead of the leftmost place by default.",
+   "cases": "Same range as the previous sub-goal: operands within 1,000, nonnegative differences, and both exact and rounded sums at most 1,000. Include rounding across a hundred (398 -> 400), internal zeros, a rounded sum that composes a hundred (448 + 267 -> 450 + 270 = 720; 260 + 350 -> 610), and a rounded difference that decomposes a hundred (400 - 180). Numerical contrast item (kept here, without a purpose judgment): 451 - 449 is 500 - 400 = 100 when rounded to the nearest hundred, but 450 - 450 = 0 when rounded to the nearest ten (exact 2), so the specified place changes the estimate. Students only carry out the specified rounding; no item asks which precision is better. No calculator.",
+   "prior": [
+    {
+     "skill": "Three-digit estimation to the nearest hundred",
+     "topic": "subgoal:est-3digit-nearest-hundred",
+     "level": "fluent",
+     "role": "foundation"
+    },
+    {
+     "skill": "Round three-digit numbers to the nearest ten, including across a hundred",
+     "topic": "primary.numbers.round-to-tens-hundreds",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Mentally add multiples of ten within 1,000, composing a hundred",
+     "topic": "primary.numbers.mental-addition-to-1000",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Mentally subtract multiples of ten within 1,000, decomposing a hundred",
+     "topic": "primary.numbers.mental-subtraction-to-1000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.add-sub.round-hundred-subtraction-error",
+    "mc.place-value.rounds-to-wrong-place"
+   ],
+   "standards": [
+    "3.OA.D.8",
+    "3.NBT.A.1",
+    "3.NBT.A.2",
+    "3.4B",
+    "MA.3.NSO.1.4",
+    "MA.3.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "est-compatible-numbers",
+   "stage": 2,
+   "order": 8,
+   "title": "Estimate sums and differences with compatible numbers and compare with the rounding estimate",
+   "new_element": "Replace the operands with nearby numbers that combine easily in your head (248 + 127 is about 250 + 125; 523 - 198 is about 525 - 200; 76 + 26 is about 75 + 25), then compare the result with the rounding estimate and the exact answer.",
+   "cases": "Operands within 1,000, nonnegative differences, exact and estimated sums at most 1,000. Friendly pairs built from 25, 50, 75, 125, 250, 500 and from making a ten or hundred (76 + 26 -> 75 + 25 = 100, exact 102). Include items where the compatible estimate happens to equal the exact answer (248 + 127 -> 375; 523 - 198 -> 325) and items where it does not (326 + 147 -> 325 + 150 = 475, exact 473). Each item shows or asks for the rounding estimate to a named place (326 + 147 to the nearest hundred: 300 + 100 = 400) and the exact answer, and asks which estimate is closer and why. Several compatible choices can be valid; any choice whose numbers are near the operands and combine easily is accepted. No calculator.",
+   "prior": [
+    {
+     "skill": "Three-digit estimation to the nearest ten",
+     "topic": "subgoal:est-3digit-nearest-ten",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Label an estimate with 'about'",
+     "topic": "subgoal:label-approx",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Mentally add within 1,000 with friendly numbers (250 + 125, 75 + 25)",
+     "topic": "primary.numbers.mental-addition-to-1000",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Mentally subtract within 1,000 with friendly numbers (525 - 200)",
+     "topic": "primary.numbers.mental-subtraction-to-1000",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.only-one-correct-estimate",
+    "mc.estimation.accepts-distant-separate-compatible-replacements",
+    "mc.estimation.estimate-vs-exact-judged-by-look"
+   ],
+   "standards": [
+    "3.4B"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "quantify-rounding-change",
+   "stage": 3,
+   "order": 9,
+   "title": "Describe the direction and size of each operand's rounding change",
+   "new_element": "Seeing a rounding replacement as a change with a direction and a size.",
+   "cases": "Nearest-ten changes of at most 5 and nearest-hundred changes of at most 50. Include increases, decreases and zero change. Use words ('3 more', '2 less'); no signed-number notation.",
+   "prior": [
+    {
+     "skill": "Three-digit estimation to the nearest ten",
+     "topic": "subgoal:est-3digit-nearest-ten",
+     "level": "fluent",
+     "role": "foundation"
+    },
+    {
+     "skill": "Find small differences mentally (e.g. 47 to 50, 312 to 300)",
+     "topic": "primary.numbers.mental-subtraction-to-1000",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Compare whole numbers within 1,000 (2.NBT.A.4)",
+     "topic": "primary.numbers.number-sense-to-1000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.reports-direction-instead-of-change-size"
+   ],
+   "standards": [
+    "3.OA.D.8",
+    "3.NBT.A.1",
+    "3.4B",
+    "MA.3.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "addend-change-effect",
+   "stage": 3,
+   "order": 10,
+   "title": "Explain how changing one addend changes the sum",
+   "new_element": "A sum changes by the same amount, in the same direction, as a changed addend.",
+   "cases": "Keep one addend fixed, preferably already a multiple of ten or hundred, and increase or decrease the other. Compare 47 + 30 with 50 + 30 without computing both. Compensation strategies from mental addition (47 + 30 via 50 + 30 - 3) are useful prior experience, but the direction-and-amount rule is taught explicitly here.",
+   "prior": [
+    {
+     "skill": "Quantified rounding change",
+     "topic": "subgoal:quantify-rounding-change",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Meaning of addition as putting together or adding to (1.OA.A.1, 2.OA.A.1)",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Compare whole numbers within 1,000",
+     "topic": "primary.numbers.number-sense-to-1000",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.estimate-always-lower",
+    "mc.estimation.addend-change-has-no-predictable-effect"
+   ],
+   "standards": [
+    "3.OA.D.8",
+    "3.NBT.A.2",
+    "3.4B",
+    "MA.3.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "net-sum-error",
+   "stage": 3,
+   "order": 11,
+   "title": "Combine the two addend changes to say whether a sum estimate is greater than, less than, or equal to the exact sum",
+   "new_element": "Netting two addend changes to find the direction and size of the estimate's error.",
+   "cases": "Both rounded up (overestimate); both rounded down (underestimate); one unchanged; opposite changes of unequal size (+3 and -12 gives net down; +11 and -4 gives net up); opposite changes of equal size (estimate is exact). Introduce the words overestimate and underestimate.",
+   "prior": [
+    {
+     "skill": "Effect of one addend change",
+     "topic": "subgoal:addend-change-effect",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Quantified rounding change",
+     "topic": "subgoal:quantify-rounding-change",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Add and subtract small whole numbers mentally (e.g. 12 - 11, 3 + 4) (2.OA.B.2, 2.NBT.B.5)",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Compare whole numbers",
+     "topic": "primary.numbers.number-sense-to-1000",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.opposite-roundings-cancel",
+    "mc.estimation.uses-larger-operand-to-judge-estimate-direction",
+    "mc.estimation.estimate-cannot-equal-exact-answer"
+   ],
+   "standards": [
+    "3.OA.D.8",
+    "3.NBT.A.2",
+    "3.4B",
+    "MA.3.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "minuend-change-effect",
+   "stage": 3,
+   "order": 12,
+   "title": "Explain how changing the minuend (starting amount) changes the difference",
+   "new_element": "A difference changes in the same direction, and by the same amount, as its minuend.",
+   "cases": "Keep the subtrahend fixed and increase or decrease the minuend. Results stay nonnegative. Compare 67 - 20 with 70 - 20.",
+   "prior": [
+    {
+     "skill": "Quantified rounding change",
+     "topic": "subgoal:quantify-rounding-change",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Roles of the starting amount and the amount subtracted (take-away and comparison meanings)",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.larger-minuend-smaller-difference"
+   ],
+   "standards": [
+    "3.OA.D.8",
+    "3.NBT.A.2",
+    "3.4B",
+    "MA.3.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "subtrahend-change-effect",
+   "stage": 3,
+   "order": 13,
+   "title": "Explain why increasing the subtrahend decreases the difference",
+   "new_element": "Inverse effect: a difference changes in the opposite direction to its subtrahend.",
+   "cases": "Keep the minuend fixed and increase or decrease the amount subtracted. Include rounding the subtrahend up (70 - 28 vs 70 - 30) and down. Model with take-away (taking 2 more away leaves 2 less) and with comparison on a number line. Compensation reasoning from mental subtraction (recommended, not required) is useful prior experience, but the inverse rule is taught and assessed explicitly here.",
+   "prior": [
+    {
+     "skill": "Effect of a minuend change",
+     "topic": "subgoal:minuend-change-effect",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Take-away and comparison meanings of subtraction (1.OA.A.1, 2.OA.A.1)",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.rounding-up-always-overestimates"
+   ],
+   "standards": [
+    "3.OA.D.8",
+    "3.NBT.A.2",
+    "3.4B",
+    "MA.3.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "net-diff-error",
+   "stage": 3,
+   "order": 14,
+   "title": "Combine both operand changes to say whether a difference estimate is greater than, less than, or equal to the exact difference",
+   "new_element": "Netting the opposite-acting effects of the two subtraction operand changes.",
+   "cases": "Minuend rounded up and subtrahend rounded down (both effects raise the estimate); minuend down and subtrahend up (both lower it); both rounded in the same direction (the effects oppose, and the result can be high, low or exact depending on the sizes); an estimate of 0 for a positive exact difference.",
+   "prior": [
+    {
+     "skill": "Effect of a minuend change",
+     "topic": "subgoal:minuend-change-effect",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Effect of a subtrahend change",
+     "topic": "subgoal:subtrahend-change-effect",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Quantified rounding change",
+     "topic": "subgoal:quantify-rounding-change",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Add and subtract small whole numbers mentally (e.g. 12 + 11, 5 - 3) (2.OA.B.2, 2.NBT.B.5)",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.rounding-up-always-overestimates",
+    "mc.estimation.direction-from-one-rounding-only"
+   ],
+   "standards": [
+    "3.OA.D.8",
+    "3.NBT.A.2",
+    "3.4B",
+    "MA.3.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "reasonableness-check",
+   "stage": 3,
+   "order": 15,
+   "title": "Use an estimate to judge whether a computed or reported answer is reasonable, knowing that plausibility is not proof",
+   "new_element": "Comparing an answer with an estimate to accept or reject it, without treating closeness as proof of exactness.",
+   "cases": "Three kinds of items, mixed: correct answers (classify as plausible); clearly unreasonable answers, e.g. a place-value error (438 + 375 = 71013, column sums written without regrouping) or a smaller-from-larger digit error (512 - 289 = 377); and nearby incorrect answers that an estimate cannot catch (248 + 326 = 570). Any valid estimate counts as justification (rounding to a named place, or compatible numbers in Texas content); a finer estimate may be used when a coarse one cannot decide. Familiar one-step count or whole-dollar contexts; if measurement is used, familiar grade-appropriate units with whole numbers and no conversions. No calculator. This topic owns the skill; column addition and column subtraction reuse it.",
+   "prior": [
+    {
+     "skill": "Three-digit estimation to the nearest hundred",
+     "topic": "subgoal:est-3digit-nearest-hundred",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Three-digit estimation to the nearest ten",
+     "topic": "subgoal:est-3digit-nearest-ten",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Direction of the estimate's error (sums)",
+     "topic": "subgoal:net-sum-error",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Represent one-step add/subtract word problems (2.OA.A.1)",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.accepts-result-without-size-check",
+    "mc.estimation.estimate-agreement-proves-exact",
+    "mc.estimation.rejects-answer-not-equal-to-estimate",
+    "mc.estimation.close-estimate-always-good-enough"
+   ],
+   "standards": [
+    "3.OA.D.8",
+    "3.NBT.A.2",
+    "3.4A",
+    "3.4B",
+    "3.1B",
+    "MA.3.NSO.2.1",
+    "MA.K12.MTR.6.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "estimate-settles-question",
+   "stage": 3,
+   "order": 16,
+   "title": "Decide whether the estimate and its error information settle a yes/no question with a stated limit",
+   "new_element": "Criterion: a threshold question is settled only when the available error information (the direction of each rounding change, and its size when needed) establishes on which side of the limit the exact amount lies, with an amount exactly equal to the limit counting as enough; when the estimate alone cannot decide, correct it with the known rounding changes or compute exactly.",
+   "cases": "Budget and capacity questions with whole dollars or counts; exact and rounded sums at most 1,000. Ample margin with a known error direction: $7 + $9 with $20 (10 + 10 = 20, both rounded up, so the exact cost is at most $20: enough). Borderline: $24 + $24 with $45 (20 + 20 = 40, both rounded down, so the exact cost is more than $40 and might exceed $45: the estimate alone cannot decide; correct it, 40 + 4 + 4 = 48, or add exactly: $48, not enough). Equality case: $35 + $15 with $50 (40 + 20 = 60 is over the limit but both were rounded up by 5; 60 - 5 - 5 = 50, exactly the limit: enough). Estimate far over the limit with both rounded down ($62 + $71 with $100: 60 + 70 = 130, exact even more: settled, not enough). Capacity with opposite changes (43 + 38 students, 90 seats: 40 + 40 = 80, net change 1 down, so 81: fits). No precision-choice items without a stated limit; the 451 - 449 numerical contrast stays in stage 2. No calculator.",
+   "prior": [
+    {
+     "skill": "Approximate information vs exact accounting",
+     "topic": "subgoal:when-estimate-suffices",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Direction and size of a sum estimate's error",
+     "topic": "subgoal:net-sum-error",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Quantified rounding change",
+     "topic": "subgoal:quantify-rounding-change",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Three-digit estimation to the nearest ten",
+     "topic": "subgoal:est-3digit-nearest-ten",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.nearest-estimate-treated-as-bound",
+    "mc.estimation.exact-answer-always-needed"
+   ],
+   "standards": [
+    "3.OA.D.8",
+    "3.4B",
+    "3.1B",
+    "MA.3.NSO.2.1",
+    "MA.K12.MTR.6.1"
+   ],
+   "scope": "core"
+  }
+ ]
+}

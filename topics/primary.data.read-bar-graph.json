@@ -1,0 +1,752 @@
+{
+ "id": "primary.data.read-bar-graph",
+ "title": "Read a bar graph (single-unit scale)",
+ "strand": "Data & Patterns",
+ "grade": "2",
+ "grade_note": "2",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Given a bar graph with a single-unit scale, sort data into categories and count them, name the graph's categories and what is counted, explain how a bar's length from 0 shows a count, and explain why equal spaces on the scale must stand for equal steps (at least 4 of 5 graphs correct, untimed)."
+  },
+  {
+   "stage": 2,
+   "text": "Read whole-number values (single-unit scale, up to 4 categories, values within 20) from vertical and horizontal bar graphs, including zero bars, and from tally charts, one-way tables and picture graphs with a key of 1. Use the values to find most, least and equal; how many more or fewer; how many in all; and a missing part marked '?'. Pose questions a graph can answer and write and solve a one-step word problem from a graph with an equation."
+  },
+  {
+   "stage": 3,
+   "text": "Decide whether a statement about a bar graph is shown by the graph, contradicted by it, or cannot be told from it (such as a reason why something happened, or a claim about people or times that were not counted). Support each decision with values from the graph, and explain that a reason the graph does not show could still be true."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "2.MD.D.10",
+   "1.MD.C.4",
+   "MP3"
+  ],
+  "teks": [
+   "1.8A",
+   "1.8C",
+   "2.10A",
+   "2.10C",
+   "2.10D"
+  ],
+  "best": [
+   "MA.1.DP.1.1",
+   "MA.1.DP.1.2",
+   "MA.2.DP.1.2"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.numbers.number-sense-to-100",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "bar-length-from-zero",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.subtraction-to-10",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "how-many-more",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.subtraction-across-ten",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "how-many-more",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.addition-across-ten",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "combined-total",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.addition-to-100",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "solve-across-representations",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.subtraction-to-100",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "solve-across-representations",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "sort-count",
+   "stage": 1,
+   "order": 1,
+   "title": "Sort observations into categories and count each category",
+   "new_element": "Data can be organized as categories, each with its own count",
+   "cases": "Picture cards or objects (up to 20 in all, 2-4 categories, each count within 10), one category per object. Then a list that is already sorted. Use it as a short diagnostic warm-up and skip it when a student already does this reliably.",
+   "prior": [
+    {
+     "skill": "Count a collection within 20",
+     "topic": "primary.numbers.number-sense-to-20",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.total-for-one-category",
+    "mc.data-displays.item-in-two-categories"
+   ],
+   "standards": [
+    "2.MD.D.10",
+    "1.MD.C.4",
+    "1.8A",
+    "MA.1.DP.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "cat-labels",
+   "stage": 1,
+   "order": 2,
+   "title": "Identify the categories and the graph title (what the bars are about)",
+   "new_element": "The category axis names groups; it is not a number scale",
+   "cases": "Vertical graphs with 2-4 familiar word-named categories. Then numeral-named categories (e.g., 'Bus 2', or 0, 1, 2, 3 pets). Identification only: no values are read in this sub-goal.",
+   "prior": [
+    {
+     "skill": "Data sorted into categories, each with its own count",
+     "topic": "subgoal:sort-count",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.label-number-as-quantity"
+   ],
+   "standards": [
+    "2.MD.D.10",
+    "MA.2.DP.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "counted-unit",
+   "stage": 1,
+   "order": 3,
+   "title": "Identify what is counted from the title and the count-axis label",
+   "new_element": "The count-axis label says what each counted thing is",
+   "cases": "Familiar counts only: students, votes, books, pets. Separate the category name (favorite pet) from the counted thing (students). Measured quantities (inches of snow, dollars raised) are not part of this pathway; they come later, with familiar US units.",
+   "prior": [
+    {
+     "skill": "Identify categories on a bar graph",
+     "topic": "subgoal:cat-labels",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "A count is the number of specified objects",
+     "topic": "primary.numbers.number-sense-to-10",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.misidentifies-what-is-counted",
+    "mc.data-displays.category-as-counted-quantity"
+   ],
+   "standards": [
+    "2.MD.D.10",
+    "MA.2.DP.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "bar-length-from-zero",
+   "stage": 1,
+   "order": 4,
+   "title": "Explain how a bar's length from 0 shows a count",
+   "new_element": "A bar shows a count by its length measured from 0",
+   "cases": "Single-unit vertical bars, counts 0-10. Match a stack of unit squares or counters to a solid bar. Common zero baseline, equal bar widths. Contrast case: find where 0 is before reading, and do not count the bottom line as 1.",
+   "prior": [
+    {
+     "skill": "Identify what is counted",
+     "topic": "subgoal:counted-unit",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read and compare whole numbers within 100 (numerals on the scale)",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.count.counts-points-not-intervals",
+    "mc.data-displays.number-of-categories-as-total",
+    "mc.data-displays.bar-width-as-independent-variable"
+   ],
+   "standards": [
+    "2.MD.D.10",
+    "2.10A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "equal-increments",
+   "stage": 1,
+   "order": 5,
+   "title": "Explain why equal spaces on the scale must stand for equal steps, and find a label that breaks the pattern",
+   "new_element": "Equal spaces on the count axis must stand for equal steps",
+   "cases": "Single-unit scales labeled by 1s, 0-10 or 0-20, equally spaced. Contrast with an axis whose consecutive labels skip a number on equal spaces (0, 1, 2, 3, 5, 6). The baseline is handled in bar-length-from-zero. Critique of distorted bar lengths is left to later topics.",
+   "prior": [
+    {
+     "skill": "Bar length from 0 shows a count",
+     "topic": "subgoal:bar-length-from-zero",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Say the counting sequence and compare numerals",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.unequal-scale-steps"
+   ],
+   "standards": [
+    "2.MD.D.10"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "read-unit-bar",
+   "stage": 2,
+   "order": 6,
+   "title": "Read the value of a bar that ends on a gridline, single-unit scale",
+   "new_element": "Coordinate category, bar end, and scale value to read a value",
+   "cases": "2-4 categories, values within 20, every tick labeled, bars end on ticks, zero baseline. Vertical bars.",
+   "prior": [
+    {
+     "skill": "Bar length from 0 shows a count",
+     "topic": "subgoal:bar-length-from-zero",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Equal steps on the scale",
+     "topic": "subgoal:equal-increments",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read numerals to 100",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.count.counts-points-not-intervals",
+    "mc.data-displays.line-slip"
+   ],
+   "standards": [
+    "2.MD.D.10",
+    "2.10A",
+    "MA.2.DP.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "read-zero-bar",
+   "stage": 2,
+   "order": 7,
+   "title": "Read a labeled category whose bar has length zero",
+   "new_element": "In a complete graph, a labeled category with no bar has the value 0",
+   "cases": "In a complete graph, a category label with no bar next to nonzero bars. Contrast with a category that is not on the graph at all. Convention used throughout the topic: no bar on a labeled category means 0; an unknown value is always marked with '?' or a cover, never left blank.",
+   "prior": [
+    {
+     "skill": "Read single-unit bar values",
+     "topic": "subgoal:read-unit-bar",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Zero as 'none counted'",
+     "topic": "primary.numbers.number-sense-to-10",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.count.empty-set-has-no-number",
+    "mc.data-displays.missing-data-as-zero"
+   ],
+   "standards": [
+    "2.MD.D.10",
+    "MA.2.DP.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "read-horizontal",
+   "stage": 2,
+   "order": 8,
+   "title": "Read horizontal bar graphs (single-unit scale)",
+   "new_element": "Transfer the reading procedure to horizontal orientation",
+   "cases": "Same single-unit scales and values within 20 as before. Only the orientation changes: categories on the vertical axis, scale along the bottom. Include zero bars.",
+   "prior": [
+    {
+     "skill": "Read single-unit bar values",
+     "topic": "subgoal:read-unit-bar",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read zero bars",
+     "topic": "subgoal:read-zero-bar",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.numeric-axis-must-be-vertical",
+    "mc.data-displays.bar-width-as-quantity"
+   ],
+   "standards": [
+    "2.MD.D.10",
+    "MA.2.DP.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "compare-order",
+   "stage": 2,
+   "order": 9,
+   "title": "Compare categories without computing: most, least, equal, and ordering all categories",
+   "new_element": "Use bar values to order categories and find ties",
+   "cases": "Clearly different bars, then bars that differ by one. Ties for most or least. Zero bars. Unsorted categories. Both orientations. Single-unit scale, values within 20, up to 4 categories.",
+   "prior": [
+    {
+     "skill": "Read bar values in both orientations",
+     "topic": "subgoal:read-horizontal",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read zero bars",
+     "topic": "subgoal:read-zero-bar",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Compare whole numbers, including equality",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.bar-width-as-quantity",
+    "mc.data-displays.names-one-of-tied",
+    "mc.data-displays.first-listed-as-most"
+   ],
+   "standards": [
+    "2.MD.D.10",
+    "MA.2.DP.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "how-many-more",
+   "stage": 2,
+   "order": 10,
+   "title": "Solve one-step 'how many more / how many fewer' problems from two bars",
+   "new_element": "A comparison question is answered by the difference between two bar values",
+   "cases": "Single-unit scale. Entry items: both values within 10, or a teen value minus a one-digit value (e.g., 12 - 7). Other within-20 differences (e.g., 15 - 12) only with the graph as a scaffold: count the squares between the two bar ends (number-line difference, Progressions pp. 77-78). Wording with 'more', 'fewer', and 'less'. Include equal values and zero bars. No calculator.",
+   "prior": [
+    {
+     "skill": "Compare and order categories",
+     "topic": "subgoal:compare-order",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract within 10 efficiently",
+     "topic": "primary.numbers.subtraction-to-10",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract a one-digit number from a teen number efficiently",
+     "topic": "primary.numbers.subtraction-across-ten",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.add-sub.adds-from-more-keyword",
+    "mc.add-sub.compare-answer-is-either-given-amount"
+   ],
+   "standards": [
+    "2.MD.D.10",
+    "2.10C",
+    "MA.2.DP.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "combined-total",
+   "stage": 2,
+   "order": 11,
+   "title": "Find how many in all for chosen categories, or for the whole survey",
+   "new_element": "Add the values of the requested bars only",
+   "cases": "Two disjoint categories, then all categories ('How many children answered?'). One response per person. Entry totals within 20, built from steps within 10 or one-digit plus one-digit across ten; every intermediate sum stays in that range. Other within-20 steps are scaffolded by counting on along the scale. No calculator.",
+   "prior": [
+    {
+     "skill": "Read single-unit bar values",
+     "topic": "subgoal:read-unit-bar",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add within 10 efficiently",
+     "topic": "primary.numbers.addition-to-10",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add two one-digit numbers across ten efficiently",
+     "topic": "primary.numbers.addition-across-ten",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.adds-all-categories",
+    "mc.data-displays.number-of-categories-as-total"
+   ],
+   "standards": [
+    "2.MD.D.10",
+    "2.10C",
+    "MA.2.DP.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "missing-part",
+   "stage": 2,
+   "order": 12,
+   "title": "Find a bar marked '?' from a known total (take-apart)",
+   "new_element": "Find an unknown part from a known total and the other bars",
+   "cases": "One bar is covered or marked with '?' (never just left out, see read-zero-bar), and the total is given. Entry values within 20, with steps inside the supported range (within 10, or a teen minus a one-digit number). No calculator.",
+   "prior": [
+    {
+     "skill": "Total of bars",
+     "topic": "subgoal:combined-total",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract a one-digit number from a teen number efficiently",
+     "topic": "primary.numbers.subtraction-across-ten",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.add-sub.missing-part-answers-whole-or-shown-part",
+    "mc.data-displays.invents-values-not-in-display"
+   ],
+   "standards": [
+    "2.MD.D.10",
+    "MA.2.DP.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "read-tally-table",
+   "stage": 2,
+   "order": 13,
+   "title": "Read tally charts (groups of five plus leftover marks) and one-way tables",
+   "new_element": "A tally group of four marks crossed by a fifth stands for 5; count the groups by fives, then count on the leftover marks",
+   "cases": "Tally charts with 2-4 categories, entry values within 20 (at most 3 full groups plus leftovers; counting 5, 10, 15, 20 is taught here with the groups, then counting on). Contrast: counting every mark one by one versus by groups; a category with no marks means 0. Then the same data as a one-way table (category, number) and as a picture graph with a key of 1, to show they give the same values. Tallies above 20 come with the within-100 items in solve-across-representations.",
+   "prior": [
+    {
+     "skill": "Read single-unit bar values, including zero",
+     "topic": "subgoal:read-zero-bar",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Count on from a given number within 100",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.tally-crossing-mark-ignored",
+    "mc.data-displays.tally-crossing-mark-counted-twice",
+    "mc.statistics.label-number-as-quantity"
+   ],
+   "standards": [
+    "MA.2.DP.1.2",
+    "1.8A",
+    "MA.1.DP.1.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "solve-across-representations",
+   "stage": 2,
+   "order": 14,
+   "title": "Solve how-many-more, how-many-in-all and missing-part problems from tally charts, tables, picture graphs and bar graphs",
+   "new_element": "The same question types are answered from any of the four displays by first reading the needed values from that display",
+   "cases": "Tally chart, one-way table, picture graph with a key of 1, or bar graph, in horizontal and vertical layouts; one-step and two-step questions (combine two categories, then compare to a third). Entry items keep sums and differences inside the across-ten range of how-many-more and combined-total (Resolution 172-Q3). Florida-range items (sums and related differences within 100, e.g. 34 + 27, 61 - 34) are a later review set, offered after Addition and Subtraction within 100 are complete (recommended link, not a gate). No calculator.",
+   "prior": [
+    {
+     "skill": "Read tally charts and one-way tables",
+     "topic": "subgoal:read-tally-table",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "How many more / fewer from two values",
+     "topic": "subgoal:how-many-more",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "How many in all for chosen categories",
+     "topic": "subgoal:combined-total",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Find a missing part from a total",
+     "topic": "subgoal:missing-part",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Add and subtract within 100 (review set only)",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "accurate",
+     "role": "transfer"
+    },
+    {
+     "skill": "Subtract within 100 (review set only)",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "accurate",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.add-sub.adds-in-compare-problems",
+    "mc.data-displays.adds-all-categories",
+    "mc.place-value.bundle-counted-as-one",
+    "mc.data-displays.line-slip"
+   ],
+   "standards": [
+    "MA.2.DP.1.2",
+    "2.MD.D.10"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "pose-questions",
+   "stage": 2,
+   "order": 15,
+   "title": "Pose questions a graph can answer, answer a partner's questions, and state one supported conclusion",
+   "new_element": "Generate questions that the graph's values can answer (most, how many in a category, how many in all, how many more or fewer)",
+   "cases": "Grade 1 entry level: a picture graph with a key of 1 or a bar-type graph with up to three categories, values within 10 (sums and differences within the across-ten range). Students write or say questions, swap with a partner, answer the partner's questions, and check them against the graph. Contrast questions the graph cannot answer ('Why do they like cats?'). End with one conclusion stated with the values that support it ('More chose cats than dogs, 7 and 4').",
+   "prior": [
+    {
+     "skill": "Compare and order categories",
+     "topic": "subgoal:compare-order",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "How many more / fewer",
+     "topic": "subgoal:how-many-more",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "How many in all",
+     "topic": "subgoal:combined-total",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.conclusion-without-values",
+    "mc.statistics.asks-questions-data-cannot-answer"
+   ],
+   "standards": [
+    "1.8C",
+    "1.MD.C.4",
+    "MA.1.DP.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "write-solve-question",
+   "stage": 2,
+   "order": 16,
+   "title": "Write and solve a one-step word problem from a graph",
+   "new_element": "Turn graph values into a one-step word problem and the equation that solves it",
+   "cases": "From a picture graph with a key of 1 or a single-unit bar graph: write a 'how many more/fewer' or 'how many in all' word problem, name the categories it uses, solve it with an equation using a symbol for the unknown (e.g., 12 - 7 = ?), check the answer against the graph, then swap with a partner and solve theirs. Values within 20, entry arithmetic range as in how-many-more and combined-total. No calculator.",
+   "prior": [
+    {
+     "skill": "Pose questions a graph can answer",
+     "topic": "subgoal:pose-questions",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "How many more / fewer",
+     "topic": "subgoal:how-many-more",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "How many in all",
+     "topic": "subgoal:combined-total",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Write an addition or subtraction equation for a one-step situation",
+     "topic": "primary.numbers.subtraction-to-10",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.story-wrong-structure",
+    "mc.data-displays.unsupported-observations-added-to-display"
+   ],
+   "standards": [
+    "2.10C",
+    "2.MD.D.10"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "evaluate-descriptive-claim",
+   "stage": 3,
+   "order": 17,
+   "title": "Judge whether a descriptive claim is supported or contradicted, citing bar values",
+   "new_element": "Check a claim against the graph and cite values as evidence",
+   "cases": "Claims about direct values, most/least/equal, additive comparison ('3 more'), and totals. Include true claims and claims contradicted by the values. Single-unit graphs, values within 20, population and occasion fixed. Arithmetic limits are inherited from stage 2: a comparison claim needs only a difference within 10 or a teen minus a one-digit number; a total claim needs only sums within 20 built from steps within 10 or one-digit plus one-digit across ten, including every intermediate sum (so bars 12, 8, 7 never carry a three-bar total claim). Other within-20 calculations keep the graph scaffold (count squares between bar ends, count on along the scale). Claims needing broader arithmetic go to Draw conclusions from graphs. No 'twice / half as many' claims (multiplicative comparison is Grade 4, 4.OA.A.1).",
+   "prior": [
+    {
+     "skill": "Compare and order categories",
+     "topic": "subgoal:compare-order",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "How many more/fewer",
+     "topic": "subgoal:how-many-more",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Total of chosen bars",
+     "topic": "subgoal:combined-total",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.conclusion-without-values",
+    "mc.reasoning-language.accepts-answer-that-looks-right"
+   ],
+   "standards": [
+    "2.10D",
+    "MP3",
+    "2.MD.D.10"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "cause-not-shown",
+   "stage": 3,
+   "order": 18,
+   "title": "Explain why a 'because' reason is not shown by the graph, even if it might be true",
+   "new_element": "A graph shows a difference, not the reason for it",
+   "cases": "One-variable category counts with everyday 'because' statements. Separate 'not shown' from 'false'. No formal correlation or experiment vocabulary. This is a topic-specific reasoning goal (MP3; TEKS 2.10D), not 2.MD.D.10 content (Dutch-origin content kept in core per P16).",
+   "prior": [
+    {
+     "skill": "Judge descriptive claims with cited values",
+     "topic": "subgoal:evaluate-descriptive-claim",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.unsupported-claim-called-false",
+    "mc.statistics.true-claim-rejected-for-missing-reason",
+    "mc.statistics.correlation-implies-causation"
+   ],
+   "standards": [
+    "MP3",
+    "2.10D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "beyond-the-data",
+   "stage": 3,
+   "order": 19,
+   "title": "Recognize claims about people or times the graph did not count",
+   "new_element": "A graph only tells about the group and time that were counted",
+   "cases": "Claims about another class, the whole school, or next year, made from one class's survey. Mixed with supported, contradicted, and 'because' claims. A topic-specific reasoning goal (MP3; TEKS 2.10D), not 2.MD.D.10 content.",
+   "prior": [
+    {
+     "skill": "Reasons not shown by the graph",
+     "topic": "subgoal:cause-not-shown",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "What (and whom) the graph counted",
+     "topic": "subgoal:counted-unit",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.generalizes-beyond-sampled-group"
+   ],
+   "standards": [
+    "MP3",
+    "2.10D"
+   ],
+   "scope": "core"
+  }
+ ]
+}

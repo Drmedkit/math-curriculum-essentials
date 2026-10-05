@@ -1,0 +1,922 @@
+{
+ "id": "us.functions.applications-of-derivatives-motion-related-rates-linearizati",
+ "title": "Applications of derivatives: motion, related rates, linearization and L'Hopital's rule",
+ "strand": "Functions & Trigonometry",
+ "grade": "HS",
+ "grade_note": "AP Calculus AB/BC (grades 11-12) or college Calculus I; Florida B.E.S.T. Calculus course. Beyond CCSSM. Maps to AP CED Unit 4 (4.1-4.7). Taught after Differentiation rules (318) and before Antiderivatives and definite integrals (319).",
+ "scope": "extension",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Explain, with units, why velocity is the derivative of position and acceleration the derivative of velocity, why speed is |v| and the particle speeds up exactly when v and a have the same sign; explain why quantities linked by an equation have rates linked through the chain rule; explain why the tangent line L(x) = f(a) + f'(a)(x - a) approximates a differentiable f near a; and explain from those tangent lines why a 0/0 quotient's limit can be found from f'/g' and not from the derivative of the quotient."
+  },
+  {
+   "stage": 2,
+   "text": "Without a calculator unless an item is marked otherwise: from a position formula, table or graph, find velocity, speed and acceleration, the times the particle is at rest, the intervals of motion in each direction, the direction changes, the intervals of speeding up and slowing down, and total distance vs displacement; write a tangent line and use it to approximate a nearby value, judging over- or underestimate from the sign of f''; solve related-rates problems by modeling, differentiating with respect to t and only then substituting the instant's values; and evaluate 0/0, infinity/infinity, 0·infinity, infinity - infinity, 1^infinity, 0^0 and infinity^0 limits with L'Hopital's rule, rewriting first where needed."
+  },
+  {
+   "stage": 3,
+   "text": "Check L'Hopital's hypotheses in writing and reject or repair invalid uses; interpret first and second derivatives in motion and non-motion contexts with sign, units and the instant they refer to; justify a contextual tangent-line estimate as an over- or underestimate by citing concavity; and audit a related-rates solution for values substituted too early, missing chain-rule factors, and sign, unit or reasonableness errors."
+  }
+ ],
+ "standards": {
+  "ccss": [],
+  "teks": [],
+  "best": [
+   "MA.912.C.1.8",
+   "MA.912.C.3.2",
+   "MA.912.C.3.8",
+   "MA.912.C.3.9",
+   "MA.912.C.3.10"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "v2.extension.derivative-techniques",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "motion-successive-derivatives",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "v2.extension.derivative-techniques",
+   "from_stage": 3,
+   "to_stage": 2,
+   "to_subgoal": "motion-from-formula",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-16-introduction-to-derivatives-pre-calculus",
+   "from_stage": 3,
+   "to_stage": 1,
+   "to_subgoal": "motion-successive-derivatives",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t8-15-limits-intuitive-and-algebraic",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "lhopital-meaning",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-15-limits-intuitive-and-algebraic",
+   "from_stage": 3,
+   "to_stage": 2,
+   "to_subgoal": "lhopital-infinity-over-infinity",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t8-10-rational-functions-graphing-and-analysis",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "lhopital-infinity-over-infinity",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t8-12-exponential-and-logarithmic-equations-advanced",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "lhopital-indeterminate-powers",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-30-surface-area-and-volume-of-prisms-cylinders-pyramids-cones-spheres",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "related-rates-model",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-38-pythagorean-theorem",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "related-rates-model",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-22-similarity-criteria-and-applications",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "related-rates-eliminate-variable",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-23-right-triangle-trigonometry",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "related-rates-model",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t7-06-rational-expressions-and-equations",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "lhopital-rewrite-products-differences",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "motion-successive-derivatives",
+   "stage": 1,
+   "order": 1,
+   "title": "Treat velocity as the derivative of position and acceleration as the derivative of velocity (the second derivative of position), with units",
+   "new_element": "The second derivative s''(t) = v'(t) = a(t) as the rate of change of velocity, with compound units (m/s², ft/s²)",
+   "cases": "Polynomial position functions of degree up to 3; one sinusoidal case s(t) = A sin(bt) in radians; one exponential case; notations s'(t), v(t), a(t), s''(t), d²s/dt²; units in meters/feet and seconds; value at a given instant and as a function",
+   "prior": [
+    {
+     "skill": "Differentiate power, polynomial, sine/cosine and exponential functions with the rules",
+     "topic": "v2.extension.derivative-techniques",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Units of f'(a) as output units per input unit",
+     "topic": "secondary-t8-16-introduction-to-derivatives-pre-calculus",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.slope-as-y-over-x",
+    "mc.linear-functions.rate-without-per-unit"
+   ],
+   "standards": [
+    "MA.912.C.3.8",
+    "MA.912.C.3.9"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "velocity-speed-direction",
+   "stage": 1,
+   "order": 2,
+   "title": "Read the direction of motion from the sign of velocity, speed as |v(t)|, and 'at rest' as v(t) = 0 at that instant",
+   "new_element": "Speed as the absolute value of velocity; direction from the sign of velocity relative to a stated positive direction",
+   "cases": "v positive, negative and zero; horizontal motion (positive = right) and vertical motion (positive = up); values given by formula, table and velocity graph",
+   "prior": [
+    {
+     "skill": "Velocity as the derivative of position",
+     "topic": "subgoal:motion-successive-derivatives",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Sign of a derivative means increasing or decreasing",
+     "topic": "secondary-t8-16-introduction-to-derivatives-pre-calculus",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Absolute value of a number as distance from 0",
+     "topic": "secondary-t7-13-absolute-value-functions-and-equations",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.magnitude-can-be-negative",
+    "mc.functions-concept.negative-velocity-means-slowing"
+   ],
+   "standards": [
+    "MA.912.C.3.8",
+    "MA.912.C.3.9"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "speeding-up-sign-rule",
+   "stage": 1,
+   "order": 3,
+   "title": "Decide whether a particle is speeding up or slowing down at an instant by comparing the signs of velocity and acceleration",
+   "new_element": "Sign-agreement rule: speed increases when v and a have the same sign and decreases when they have opposite signs",
+   "cases": "All four sign combinations; a = 0 or v = 0 at the instant (no conclusion from the rule at that instant); velocity graph below the axis moving away from it (speeding up with a < 0)",
+   "prior": [
+    {
+     "skill": "Speed as |v| and direction from the sign of v",
+     "topic": "subgoal:velocity-speed-direction",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Acceleration as the derivative of velocity",
+     "topic": "subgoal:motion-successive-derivatives",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.speeding-up-from-acceleration-sign"
+   ],
+   "standards": [
+    "MA.912.C.3.8",
+    "MA.912.C.3.9"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "linked-rates-meaning",
+   "stage": 1,
+   "order": 4,
+   "title": "Explain why quantities linked by an equation have linked rates, by differentiating the equation with respect to time",
+   "new_element": "Rates of quantities linked by an equation are related through the chain rule (dA/dt = dA/dr · dr/dt)",
+   "cases": "Circle area A = πr² with dr/dt; cube volume V = s³; square side and diagonal; numerical check: compare ΔA/Δt for r from 5 to 5.01 with 2πr·dr/dt",
+   "prior": [
+    {
+     "skill": "Chain rule as rates multiplying through an intermediate variable",
+     "topic": "v2.extension.derivative-techniques",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Area and volume formulas of circles and cubes",
+     "topic": "secondary-t6-30-surface-area-and-volume-of-prisms-cylinders-pyramids-cones-spheres",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.linked-rates-equal",
+    "mc.calculus.dependent-variable-missing-chain-factor"
+   ],
+   "standards": [
+    "MA.912.C.3.10"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "local-linearity-meaning",
+   "stage": 1,
+   "order": 5,
+   "title": "Explain local linearity: near x = a the tangent line L(x) = f(a) + f'(a)(x - a) stays close to the curve, and the error grows as x moves away",
+   "new_element": "The tangent line as the local linear model (linearization) of a differentiable function",
+   "cases": "Zooming in on a graph; table of f(x) and L(x) for x = a ± 0.1, ± 0.5, ± 2; a corner point (|x| at 0) where no linearization exists",
+   "prior": [
+    {
+     "skill": "Tangent line as the limit of secants and the tangent-line estimate f(a + Δx) ≈ f(a) + f'(a)Δx",
+     "topic": "secondary-t8-16-introduction-to-derivatives-pre-calculus",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Derivatives from the rules",
+     "topic": "v2.extension.derivative-techniques",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.approximation-as-exact",
+    "mc.calculus.tangent-estimate-good-at-any-distance"
+   ],
+   "standards": [
+    "MA.912.C.3.2"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "lhopital-meaning",
+   "stage": 1,
+   "order": 6,
+   "title": "Explain from local linearity why, for a 0/0 form, the limit of f(x)/g(x) can be found from the derivatives f' and g'",
+   "new_element": "L'Hopital's rule as a ratio of tangent-line approximations: f(x)/g(x) ≈ f'(a)(x - a) / (g'(a)(x - a)) near a when f(a) = g(a) = 0",
+   "cases": "f(a) = g(a) = 0 with f'(a), g'(a) nonzero; ln x/(x - 1) at 1; sin x / x at 0 with a table check; contrast with the derivative of the quotient",
+   "prior": [
+    {
+     "skill": "Local linearity of a differentiable function",
+     "topic": "subgoal:local-linearity-meaning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Classify a substitution result as a number, 0/k, k/0 or 0/0",
+     "topic": "secondary-t8-15-limits-intuitive-and-algebraic",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Derivatives of ln x, sin x and polynomials",
+     "topic": "v2.extension.derivative-techniques",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.lhopital-as-quotient-rule"
+   ],
+   "standards": [
+    "MA.912.C.1.8"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "motion-from-formula",
+   "stage": 2,
+   "order": 7,
+   "title": "From a position formula, find when the particle is at rest, the intervals of motion in each direction, and where it changes direction",
+   "new_element": "A direction change happens where v changes sign, not at every zero of v",
+   "cases": "Cubic positions on [0, T]; a double zero of v (v(t) = 3(t - 1)²: at rest, no direction change); a sinusoidal position on [0, 2π]; closed time intervals with endpoints",
+   "prior": [
+    {
+     "skill": "Sign of a factored expression on intervals between zeros",
+     "topic": "v2.extension.derivative-techniques",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Solve f'(x) = 0 for candidates",
+     "topic": "v2.extension.derivative-techniques",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Direction from the sign of v",
+     "topic": "subgoal:velocity-speed-direction",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.sign-flips-every-zero"
+   ],
+   "standards": [
+    "MA.912.C.3.9"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "motion-from-table-graph",
+   "stage": 2,
+   "order": 8,
+   "title": "Estimate velocity and acceleration from tables of position or velocity, and read them from position and velocity graphs",
+   "new_element": "Reading motion from data: average velocity over an interval as an estimate of instantaneous velocity, and acceleration as the slope of the velocity graph",
+   "cases": "Table of s(t) with unequal steps (average velocity, estimate at an interior time); table of v(t) (estimate a(t)); velocity graph: above or below the axis = direction, height = speed, slope = acceleration; piecewise-linear v-graph; telling a position graph from a velocity graph",
+   "prior": [
+    {
+     "skill": "Average rate of change and numerical derivative estimates from nearby values",
+     "topic": "secondary-t8-16-introduction-to-derivatives-pre-calculus",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Derivative values as slopes from a piecewise-linear graph",
+     "topic": "v2.extension.derivative-techniques",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Direction and speed from v",
+     "topic": "subgoal:velocity-speed-direction",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.second-derivative-sign-read-as-direction"
+   ],
+   "standards": [
+    "MA.912.C.3.8",
+    "MA.912.C.3.9"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "speeding-slowing-intervals",
+   "stage": 2,
+   "order": 9,
+   "title": "Find the time intervals on which a particle speeds up or slows down by combining sign charts of v and a",
+   "new_element": "A combined sign chart of v and a over the time intervals",
+   "cases": "Cubic position (v quadratic, a linear) where zeros of v and of a split the intervals; graphical version from a velocity graph; stated time domain",
+   "prior": [
+    {
+     "skill": "Sign-agreement rule at an instant",
+     "topic": "subgoal:speeding-up-sign-rule",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Sign chart of v from a position formula",
+     "topic": "subgoal:motion-from-formula",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.speeding-up-from-acceleration-sign"
+   ],
+   "standards": [
+    "MA.912.C.3.9"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "distance-vs-displacement",
+   "stage": 2,
+   "order": 10,
+   "title": "Find total distance traveled from a position formula by splitting at direction changes, and distinguish it from displacement",
+   "new_element": "Total distance as the sum of |Δs| over intervals of constant direction",
+   "cases": "One and two direction changes on [0, T]; no direction change (distance = |displacement|); negative displacement",
+   "prior": [
+    {
+     "skill": "Direction changes from the sign of v",
+     "topic": "subgoal:motion-from-formula",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Absolute value of a number",
+     "topic": "secondary-t7-13-absolute-value-functions-and-equations",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.net-change-as-total-area"
+   ],
+   "standards": [
+    "MA.912.C.3.9"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "tangent-line-approximation",
+   "stage": 2,
+   "order": 11,
+   "title": "Write the tangent-line equation at a point and use it to approximate a nearby value, from a formula or from given f(a) and f'(a)",
+   "new_element": "The linearization procedure: compute f(a) and f'(a), write L(x) = f(a) + f'(a)(x - a), and evaluate at x near a",
+   "cases": "Roots (∛8.3, √4.1), ln(1.1), sin(0.1) in radians, e^0.05; tables giving f(3) = 5, f'(3) = -2 to estimate f(3.2); negative Δx",
+   "prior": [
+    {
+     "skill": "Local linear model",
+     "topic": "subgoal:local-linearity-meaning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Derivatives from the rules, including chain rule for roots",
+     "topic": "v2.extension.derivative-techniques",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.linearization-uses-x-not-base-point",
+    "mc.calculus.linearization-uses-variable-height"
+   ],
+   "standards": [
+    "MA.912.C.3.2"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "over-under-from-concavity",
+   "stage": 2,
+   "order": 12,
+   "title": "Decide whether a tangent-line approximation is an overestimate or an underestimate from the sign of f'' between a and x",
+   "new_element": "Concavity decides the side: f'' > 0 (concave up) puts the tangent below the curve, so the estimate is under; f'' < 0 gives an overestimate",
+   "cases": "f'' from a formula; f' given as an increasing or decreasing graph; a table of f'' values; f'' changing sign between a and x (no conclusion)",
+   "prior": [
+    {
+     "skill": "Tangent-line approximation",
+     "topic": "subgoal:tangent-line-approximation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Second derivative as the derivative of the derivative (from acceleration)",
+     "topic": "subgoal:motion-successive-derivatives",
+     "level": "accurate",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.tangent-error-from-slope-not-concavity"
+   ],
+   "standards": [
+    "MA.912.C.3.2"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "related-rates-model",
+   "stage": 2,
+   "order": 13,
+   "title": "Set up a related-rates problem: label a diagram, name changing and constant quantities, state the given and wanted rates with signs and units, and write the equation that links them",
+   "new_element": "Translating a related-rates context into variables, rates and one linking equation, with a decreasing quantity given a negative rate",
+   "cases": "Sliding ladder (Pythagorean theorem); inflating sphere or balloon; two cars moving at right angles; shadow from a lamp post (similar triangles); cylinder tank; angle of elevation (tan θ = y/x); volume formulas from the reference sheet",
+   "prior": [
+    {
+     "skill": "Model a 2D situation with a right triangle and the Pythagorean theorem",
+     "topic": "secondary-t5-38-pythagorean-theorem",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Volume and surface-area formulas of cylinders, cones and spheres (reference sheet allowed)",
+     "topic": "secondary-t6-30-surface-area-and-volume-of-prisms-cylinders-pyramids-cones-spheres",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Tangent ratio in a right triangle",
+     "topic": "secondary-t6-23-right-triangle-trigonometry",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Linked rates through the chain rule",
+     "topic": "subgoal:linked-rates-meaning",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.changing-quantity-treated-as-constant"
+   ],
+   "standards": [
+    "MA.912.C.3.10"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "differentiate-wrt-time",
+   "stage": 2,
+   "order": 14,
+   "title": "Differentiate a relation between time-dependent quantities with respect to t, attaching the rate of each variable (implicit differentiation in t)",
+   "new_element": "Implicit differentiation with respect to time: d/dt of x² is 2x·dx/dt, and constants differentiate to 0",
+   "cases": "Sums of powers; products xy (product rule in t); a constant term; tan θ = y/x; V = (1/3)πr²h with r and h both changing",
+   "prior": [
+    {
+     "skill": "Execute the chain rule for one composition",
+     "topic": "v2.extension.derivative-techniques",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Execute the product rule",
+     "topic": "v2.extension.derivative-techniques",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Linked rates through the chain rule",
+     "topic": "subgoal:linked-rates-meaning",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.constant-term-given-nonzero-derivative",
+    "mc.calculus.dependent-variable-missing-chain-factor"
+   ],
+   "standards": [
+    "MA.912.C.3.10"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "related-rates-solve-at-instant",
+   "stage": 2,
+   "order": 15,
+   "title": "Solve a related-rates problem: substitute the instant's values only after differentiating, find any missing instant value from the original relation, and solve for the unknown rate with sign and units",
+   "new_element": "The order 'differentiate first, then substitute the instant's values', with a missing instant value taken from the original equation",
+   "cases": "Ladder (find y = 12 from x = 5); two cars at right angles; balloon (dV/dt given, find dr/dt); angle of elevation; answers with sign and units",
+   "prior": [
+    {
+     "skill": "Related-rates model",
+     "topic": "subgoal:related-rates-model",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Differentiate a relation with respect to t",
+     "topic": "subgoal:differentiate-wrt-time",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.changing-quantity-treated-as-constant"
+   ],
+   "standards": [
+    "MA.912.C.3.10"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "related-rates-eliminate-variable",
+   "stage": 2,
+   "order": 16,
+   "title": "Reduce a relation to one changing variable using a fixed ratio (similar triangles) before differentiating, as in a conical tank",
+   "new_element": "Eliminating a variable through a constant geometric ratio before differentiation",
+   "cases": "Inverted conical tank with r/h = R/H; shadow of a person walking away from a lamp post; trough with triangular ends; a contrast case where the ratio is not constant and cannot be used",
+   "prior": [
+    {
+     "skill": "Find a missing length from similar triangles, including variable expressions",
+     "topic": "secondary-t6-22-similarity-criteria-and-applications",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Cone volume V = (1/3)πr²h (reference sheet allowed)",
+     "topic": "secondary-t6-30-surface-area-and-volume-of-prisms-cylinders-pyramids-cones-spheres",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Solve a related-rates problem at an instant",
+     "topic": "subgoal:related-rates-solve-at-instant",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.changing-quantity-treated-as-constant"
+   ],
+   "standards": [
+    "MA.912.C.3.10"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "lhopital-zero-over-zero",
+   "stage": 2,
+   "order": 17,
+   "title": "Evaluate 0/0 limits with L'Hopital's rule, confirming the form before each application and repeating when the new quotient is again 0/0",
+   "new_element": "The L'Hopital procedure: check the form, differentiate numerator and denominator separately, re-check the form, repeat or substitute",
+   "cases": "sin x / x; (1 - cos x)/x² (twice); (e^x - 1 - x)/x² (twice); ln x/(x - 1); a polynomial 0/0 that also factors (compare with factor-and-cancel); a one-sided limit",
+   "prior": [
+    {
+     "skill": "Why the derivatives decide a 0/0 limit",
+     "topic": "subgoal:lhopital-meaning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Derivatives of polynomial, trig, exponential and log functions",
+     "topic": "v2.extension.derivative-techniques",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Classify a substitution result (0/0 or not)",
+     "topic": "secondary-t8-15-limits-intuitive-and-algebraic",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.lhopital-on-determinate-form"
+   ],
+   "standards": [
+    "MA.912.C.1.8"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "lhopital-infinity-over-infinity",
+   "stage": 2,
+   "order": 18,
+   "title": "Evaluate infinity/infinity limits with L'Hopital's rule, including x → ±∞, and use them to order the growth of ln x, powers of x and e^x",
+   "new_element": "The infinity/infinity form and the growth hierarchy ln x << x^p << e^x as x → ∞",
+   "cases": "ln x / x; ln x / √x; x²/e^x and x³/e^x (repeated); a rational function checked against the leading-term rule; a limit at a finite point with infinite numerator and denominator",
+   "prior": [
+    {
+     "skill": "End behavior and horizontal asymptotes in limit notation",
+     "topic": "secondary-t8-10-rational-functions-graphing-and-analysis",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Infinite one-sided limits",
+     "topic": "secondary-t8-15-limits-intuitive-and-algebraic",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "0/0 L'Hopital procedure",
+     "topic": "subgoal:lhopital-zero-over-zero",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.indeterminate-form-given-a-value"
+   ],
+   "standards": [
+    "MA.912.C.1.8"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "lhopital-rewrite-products-differences",
+   "stage": 2,
+   "order": 19,
+   "title": "Rewrite 0·infinity and infinity - infinity forms as one quotient (0/0 or infinity/infinity) before applying L'Hopital's rule",
+   "new_element": "Algebraic rewriting of a product or difference into an indeterminate quotient, choosing which factor goes to the denominator",
+   "cases": "x ln x as x → 0⁺ (as ln x / (1/x)); x e^(-x) as x → ∞; 1/x - 1/sin x as x → 0 (common denominator); a poor choice of rewrite that makes the quotient harder",
+   "prior": [
+    {
+     "skill": "Add and subtract rational expressions with unlike denominators",
+     "topic": "secondary-t7-06-rational-expressions-and-equations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "0/0 and infinity/infinity procedures",
+     "topic": "subgoal:lhopital-infinity-over-infinity",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.infinity-minus-infinity-form-equals-zero",
+    "mc.calculus.zero-times-infinity-form-equals-zero"
+   ],
+   "standards": [
+    "MA.912.C.1.8"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "lhopital-indeterminate-powers",
+   "stage": 2,
+   "order": 20,
+   "title": "Evaluate 1^infinity, 0^0 and infinity^0 limits by taking ln, finding the limit of the logarithm, and exponentiating back",
+   "new_element": "The log-transform method for indeterminate powers: lim ln y = L gives lim y = e^L",
+   "cases": "(1 + 1/x)^x → e; (1 + 2/x)^x → e²; x^x as x → 0⁺ → 1; x^(1/x) as x → ∞ → 1",
+   "prior": [
+    {
+     "skill": "Log power rule ln(M^p) = p ln M (M > 0) and e^(ln v) = v (v > 0)",
+     "topic": "secondary-t8-12-exponential-and-logarithmic-equations-advanced",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Continuity at a point (to move the limit through e^u)",
+     "topic": "secondary-t8-15-limits-intuitive-and-algebraic",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Rewrite products as quotients",
+     "topic": "subgoal:lhopital-rewrite-products-differences",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponential-log.log-limit-not-exponentiated",
+    "mc.calculus.one-to-infinity-form-equals-one"
+   ],
+   "standards": [
+    "MA.912.C.1.8"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "lhopital-hypotheses-audit",
+   "stage": 3,
+   "order": 21,
+   "title": "Check L'Hopital's hypotheses in writing before using the rule, and reject or repair invalid uses",
+   "new_element": "The hypothesis check as a justification: indeterminate form, f and g differentiable near a, g' ≠ 0 near a (except possibly at a), and lim f'/g' exists or is ±infinity",
+   "cases": "A non-indeterminate quotient where the rule gives a wrong value; a quotient-rule misuse; (x + sin x)/x as x → ∞, where f'/g' = 1 + cos x has no limit but the original limit is 1 (rule inconclusive, not 'limit does not exist'); an AP-style written justification",
+   "prior": [
+    {
+     "skill": "0/0 L'Hopital procedure",
+     "topic": "subgoal:lhopital-zero-over-zero",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "infinity/infinity L'Hopital procedure",
+     "topic": "subgoal:lhopital-infinity-over-infinity",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.lhopital-on-determinate-form",
+    "mc.calculus.failed-hypothesis-means-no-conclusion"
+   ],
+   "standards": [
+    "MA.912.C.1.8"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "rates-in-context-interpretation",
+   "stage": 3,
+   "order": 22,
+   "title": "Interpret first and second derivatives in motion and non-motion contexts, with sign, units and the instant they refer to",
+   "new_element": "Interpreting the second derivative in context as the rate of change of a rate, with compound units",
+   "cases": "a(t) in m/s²; tank volume V'(t) in gal/min and V''(t) in gal/min²; temperature in °F/hr and °F/hr²; population; 'the rate is decreasing' vs 'the amount is decreasing'",
+   "prior": [
+    {
+     "skill": "Interpret f'(a) in context: point, sign, magnitude and units",
+     "topic": "secondary-t8-16-introduction-to-derivatives-pre-calculus",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Speeding up and slowing down from v and a",
+     "topic": "subgoal:speeding-slowing-intervals",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.second-derivative-sign-read-as-direction"
+   ],
+   "standards": [
+    "MA.912.C.3.8",
+    "MA.912.C.3.9",
+    "MA.912.C.3.10"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "linearization-in-context",
+   "stage": 3,
+   "order": 23,
+   "title": "Use a tangent-line approximation in a context given by a table or formula, report it with units, and justify over- or underestimate in a sentence that cites concavity",
+   "new_element": "A justified contextual estimate: the estimate, its units, and the reason from the sign of the second derivative on the interval",
+   "cases": "Table of f and f' with given information about f''; graph of f'; estimating W(2.2) from W(2) and W'(2); concavity unknown or changing (no conclusion)",
+   "prior": [
+    {
+     "skill": "Over or under from concavity",
+     "topic": "subgoal:over-under-from-concavity",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Interpret derivatives in context with units",
+     "topic": "subgoal:rates-in-context-interpretation",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.tangent-error-from-slope-not-concavity"
+   ],
+   "standards": [
+    "MA.912.C.3.2"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "related-rates-audit",
+   "stage": 3,
+   "order": 24,
+   "title": "Audit a related-rates solution for values substituted too early, missing chain-rule factors, sign or unit errors, and check that the answer is reasonable",
+   "new_element": "Error audit and reasonableness check of a related-rates solution (sign fits the context, units, bound estimate)",
+   "cases": "Worked solutions with (a) early substitution of a changing quantity, (b) a missing dx/dt, (c) a positive rate for a draining tank, (d) wrong units; one fully correct solution to confirm; a bound check (P28)",
+   "prior": [
+    {
+     "skill": "Solve a related-rates problem at an instant",
+     "topic": "subgoal:related-rates-solve-at-instant",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Eliminate a variable with a fixed ratio",
+     "topic": "subgoal:related-rates-eliminate-variable",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.changing-quantity-treated-as-constant"
+   ],
+   "standards": [
+    "MA.912.C.3.10"
+   ],
+   "scope": "extension"
+  }
+ ]
+}

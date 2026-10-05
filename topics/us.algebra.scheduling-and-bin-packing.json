@@ -1,0 +1,707 @@
+{
+ "id": "us.algebra.scheduling-and-bin-packing",
+ "title": "Scheduling and bin packing",
+ "strand": "Algebra & Modeling",
+ "grade": "HS",
+ "grade_note": "HS Discrete Mathematics (grades 11-12; FL Discrete Mathematics Honors / Mathematics for College Liberal Arts). No CCSSM content standard and no TEKS expectation; Florida B.E.S.T. only (MA.912.LT.2.3, MA.912.LT.2.6).",
+ "scope": "extension",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Understand: given a project described in words or as a task table, list each task's duration and immediate predecessors, draw the precedence network, check whether a task order respects every precedence, and identify the critical path as the longest start-to-finish path, explaining that its length is the minimum completion time; given items and a bin capacity, decide whether a packing is valid and compute the lower bound ceil(total size / capacity), explaining that heuristics usually do well but are not guaranteed to be optimal."
+  },
+  {
+   "stage": 2,
+   "text": "Perform: for a project of up to about 10 tasks, compute earliest and latest start and finish times and the slack of every task, mark the critical path, draw a Gantt chart, and schedule the tasks on 2-3 workers by list processing with a given list, a decreasing-time list and a critical-path list; for up to about 12 items, pack bins with next fit, first fit and best fit and their decreasing versions, reporting the number of bins each uses."
+  },
+  {
+   "stage": 3,
+   "text": "Justify and apply: explain how delaying or shortening a critical or a slack task changes the completion time; compare a schedule or packing with its lower bound and certify optimality when the two match; give and check a counterexample that shows a scheduling or packing heuristic is not always optimal; and recommend a schedule or packing for a real project, stating its assumptions and one limitation."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "MP1",
+   "MP3",
+   "MP4",
+   "MP5"
+  ],
+  "teks": [],
+  "best": [
+   "MA.912.LT.2.3",
+   "MA.912.LT.2.6"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "v2.extension.reasoning-transfer",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "task-table",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "v2.extension.reasoning-transfer",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "recommend-plan",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "v2.extension.reasoning-transfer",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "heuristic-counterexample",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-09-matrices-operations-and-applications",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "precedence-network",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "task-table",
+   "stage": 1,
+   "order": 1,
+   "title": "Turn a project description into a task table with durations and immediate predecessors",
+   "new_element": "Precedence relation: a task cannot start until each of its immediate predecessors has finished",
+   "cases": "table given and read aloud; short project description in words (room painting, event setup, building a shed); tasks with no predecessor, one predecessor and two predecessors; a description that lists tasks out of order; a redundant (transitive) predecessor that must be left out of the immediate-predecessor list",
+   "prior": [
+    {
+     "skill": "List the givens as quantities with units and mark each relevant or irrelevant",
+     "topic": "v2.extension.reasoning-transfer",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "State which values the unknown can take in the context (constraints)",
+     "topic": "v2.extension.reasoning-transfer",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.tasks-in-one-fixed-order",
+    "mc.advanced-algebra.all-earlier-tasks-as-predecessors"
+   ],
+   "standards": [
+    "MA.912.LT.2.3",
+    "MP4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "precedence-network",
+   "stage": 1,
+   "order": 2,
+   "title": "Draw the precedence network of a project as a directed graph",
+   "new_element": "Activity-on-node network: one vertex per task (labeled with its duration), an arrow from each immediate predecessor, plus Start and Finish vertices",
+   "cases": "chain of tasks; one task with two successors (branching); one task with two predecessors (merging); a network supplied with a missing or extra arrow to correct; reading a task table back from a drawn network",
+   "prior": [
+    {
+     "skill": "Task table with immediate predecessors",
+     "topic": "subgoal:task-table",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.precedence-arrows-reversed",
+    "mc.advanced-algebra.all-earlier-tasks-as-predecessors"
+   ],
+   "standards": [
+    "MA.912.LT.2.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "precedence-check",
+   "stage": 1,
+   "order": 3,
+   "title": "Check whether a task order or schedule respects every precedence",
+   "new_element": "Validity check of an order against all precedence relations (each task appears after all its predecessors)",
+   "cases": "valid order; invalid order where a task comes before one of two predecessors; a timed schedule in which a task starts before a predecessor finishes; more than one valid order for the same project",
+   "prior": [
+    {
+     "skill": "Read a precedence network",
+     "topic": "subgoal:precedence-network",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.tasks-in-one-fixed-order",
+    "mc.advanced-algebra.precedence-check-first-only"
+   ],
+   "standards": [
+    "MA.912.LT.2.3",
+    "MP3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "critical-path-meaning",
+   "stage": 1,
+   "order": 4,
+   "title": "Find the critical path as the longest start-to-finish path and state the minimum completion time",
+   "new_element": "Critical path: the longest path through the network; its total duration is the shortest possible project time when enough workers are available",
+   "cases": "list all paths in a network with 2-4 paths; two paths of equal maximum length (two critical paths); decimal durations (0.5 h); contrast with the sum of all durations and with the shortest path",
+   "prior": [
+    {
+     "skill": "Read a precedence network",
+     "topic": "subgoal:precedence-network",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Add decimals",
+     "topic": "primary.numbers.decimal-arithmetic",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.completion-time-not-longest-path",
+    "mc.advanced-algebra.project-time-sums-all-tasks"
+   ],
+   "standards": [
+    "MA.912.LT.2.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "bin-packing-model",
+   "stage": 1,
+   "order": 5,
+   "title": "Model a situation as bin packing and check whether a packing is valid",
+   "new_element": "Bin packing model: indivisible items with sizes, identical bins with a fixed capacity, goal of using as few bins as possible",
+   "cases": "files on drives (GB), boxes in vans (lb), commercials in time slots (seconds), boards cut from stock lengths (ft); valid packing; packing with one over-full bin; an item larger than the capacity (no valid packing)",
+   "prior": [
+    {
+     "skill": "State constraints in the context",
+     "topic": "v2.extension.reasoning-transfer",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Add decimals",
+     "topic": "primary.numbers.decimal-arithmetic",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.divisibility-misjudged"
+   ],
+   "standards": [
+    "MA.912.LT.2.6",
+    "MP4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "bin-lower-bound",
+   "stage": 1,
+   "order": 6,
+   "title": "Compute a lower bound for the number of bins",
+   "new_element": "Lower bound ceil(total size / capacity), plus the rule that items larger than half the capacity each need their own bin",
+   "cases": "quotient just above a whole number (3.1 needs 4); quotient exactly whole; a set where the 'more than half' count gives a higher bound than the total (6, 6, 6 with capacity 10: bound 3, not 2)",
+   "prior": [
+    {
+     "skill": "Add one more group when everything must fit (round up the quotient)",
+     "topic": "primary.numbers.partial-quotients-division",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Bin packing model",
+     "topic": "subgoal:bin-packing-model",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.lower-bound-always-achievable",
+    "mc.estimation.rounds-nearest-when-context-needs-direction"
+   ],
+   "standards": [
+    "MA.912.LT.2.6"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "earliest-times",
+   "stage": 2,
+   "order": 7,
+   "title": "Compute earliest start and finish times with a forward pass",
+   "new_element": "Forward pass: earliest start = the largest earliest finish among the immediate predecessors; earliest finish = earliest start + duration",
+   "cases": "chain; merge with two predecessors of different finish times; three predecessors; project end time read from the Finish vertex; tasks given in a table rather than a drawing",
+   "prior": [
+    {
+     "skill": "Critical path meaning",
+     "topic": "subgoal:critical-path-meaning",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.merge-rule-wrong-in-passes",
+    "mc.advanced-algebra.minimum-predecessor-finish-at-merge"
+   ],
+   "standards": [
+    "MA.912.LT.2.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "latest-times",
+   "stage": 2,
+   "order": 8,
+   "title": "Compute latest start and finish times with a backward pass",
+   "new_element": "Backward pass: latest finish = the smallest latest start among the immediate successors; latest start = latest finish - duration",
+   "cases": "chain; branch with two successors; project deadline equal to the critical-path length; a deadline later than the critical-path length (every task gains slack)",
+   "prior": [
+    {
+     "skill": "Forward pass",
+     "topic": "subgoal:earliest-times",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.maximum-successor-start-in-backward-pass"
+   ],
+   "standards": [
+    "MA.912.LT.2.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "slack",
+   "stage": 2,
+   "order": 9,
+   "title": "Compute slack and mark the critical tasks",
+   "new_element": "Slack = latest start - earliest start; the zero-slack tasks form the critical path",
+   "cases": "one critical path; two critical paths; a task with slack whose successor also has slack (shared slack); confirm the zero-slack path matches the longest path found by listing",
+   "prior": [
+    {
+     "skill": "Forward pass",
+     "topic": "subgoal:earliest-times",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Backward pass",
+     "topic": "subgoal:latest-times",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.slack-gap-to-next-task",
+    "mc.advanced-algebra.slack-additive-along-chain"
+   ],
+   "standards": [
+    "MA.912.LT.2.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "gantt-chart",
+   "stage": 2,
+   "order": 10,
+   "title": "Draw and read a Gantt chart of a schedule",
+   "new_element": "Gantt chart: one horizontal bar per task (or per worker row) on a time axis, with slack shown as a float bar",
+   "cases": "earliest-start chart with one row per task; slack shown after the bar; chart with one row per worker; reading start, finish and idle time from a supplied chart; spreadsheet-drawn chart [calculator/technology allowed]",
+   "prior": [
+    {
+     "skill": "Earliest start and finish times",
+     "topic": "subgoal:earliest-times",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Slack",
+     "topic": "subgoal:slack",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.gantt-bar-length-as-finish",
+    "mc.advanced-algebra.gantt-bars-end-to-end"
+   ],
+   "standards": [
+    "MA.912.LT.2.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "list-processing",
+   "stage": 2,
+   "order": 11,
+   "title": "Schedule tasks on several workers with the list-processing algorithm",
+   "new_element": "List processing: whenever a worker is free, it takes the first ready task on the priority list; a worker stays idle only if no task is ready",
+   "cases": "independent tasks on 2 workers; tasks with precedences on 2 workers; 3 workers; a moment when a worker must stay idle; a list task that is skipped because it is not yet ready",
+   "prior": [
+    {
+     "skill": "Precedence check",
+     "topic": "subgoal:precedence-check",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Gantt chart (one row per worker)",
+     "topic": "subgoal:gantt-chart",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.list-processing-ready-rule",
+    "mc.advanced-algebra.list-processing-waits-for-blocked-priority-task"
+   ],
+   "standards": [
+    "MA.912.LT.2.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "critical-path-list",
+   "stage": 2,
+   "order": 12,
+   "title": "Build decreasing-time and critical-path priority lists and schedule with them",
+   "new_element": "Critical time of a task (longest path from the start of that task to Finish, including its own duration) as the ordering key of the critical-path list",
+   "cases": "decreasing-time list; critical-path list; a project where the two lists give different finish times; ties broken by the convention",
+   "prior": [
+    {
+     "skill": "List processing",
+     "topic": "subgoal:list-processing",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Backward pass (path lengths to Finish)",
+     "topic": "subgoal:latest-times",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.heuristic-always-optimal",
+    "mc.advanced-algebra.critical-time-own-duration"
+   ],
+   "standards": [
+    "MA.912.LT.2.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "next-fit",
+   "stage": 2,
+   "order": 13,
+   "title": "Pack items with next fit",
+   "new_element": "Next fit: put the item in the current bin if it fits, otherwise close that bin and open a new one (never return to earlier bins)",
+   "cases": "items that fill bins exactly; an item that would fit an earlier, closed bin; decimal sizes",
+   "prior": [
+    {
+     "skill": "Bin packing model",
+     "topic": "subgoal:bin-packing-model",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.first-fit-used-for-next-fit"
+   ],
+   "standards": [
+    "MA.912.LT.2.6"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "first-fit",
+   "stage": 2,
+   "order": 14,
+   "title": "Pack items with first fit",
+   "new_element": "First fit: put each item in the lowest-numbered open bin that has room, opening a new bin only if none has room",
+   "cases": "item placed in an earlier bin; several bins with room (choose the first); recording remaining capacity per bin; 9-12 items",
+   "prior": [
+    {
+     "skill": "Next fit",
+     "topic": "subgoal:next-fit",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.next-fit-first-fit-confused",
+    "mc.advanced-algebra.fit-into-emptiest-bin"
+   ],
+   "standards": [
+    "MA.912.LT.2.6"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "best-fit",
+   "stage": 2,
+   "order": 15,
+   "title": "Pack items with best fit",
+   "new_element": "Best fit: put each item in the open bin that will have the least room left after the item is added",
+   "cases": "best fit and first fit choose different bins; ties (lowest-numbered bin by convention); best fit versus the opposite 'most room' rule",
+   "prior": [
+    {
+     "skill": "First fit",
+     "topic": "subgoal:first-fit",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.fit-into-emptiest-bin"
+   ],
+   "standards": [
+    "MA.912.LT.2.6"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "decreasing-versions",
+   "stage": 2,
+   "order": 16,
+   "title": "Pack with the decreasing versions (next fit, first fit and best fit decreasing)",
+   "new_element": "Sort the items from largest to smallest before applying the packing rule",
+   "cases": "first fit decreasing; next fit decreasing; best fit decreasing; compare bin counts of the plain and decreasing versions on the same list",
+   "prior": [
+    {
+     "skill": "First fit",
+     "topic": "subgoal:first-fit",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Best fit",
+     "topic": "subgoal:best-fit",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.sorting-cannot-change-packing"
+   ],
+   "standards": [
+    "MA.912.LT.2.6"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "delay-effect",
+   "stage": 3,
+   "order": 17,
+   "title": "Explain how delaying or shortening a task changes the completion time",
+   "new_element": "Effect rule: a delay on a critical task delays the project by the same amount; a delay on a slack task changes nothing until it exceeds the slack; shortening a critical task can make another path critical",
+   "cases": "critical task delayed; slack task delayed less than its slack; slack task delayed more than its slack; critical task shortened beyond the gap to the next-longest path; a deadline question (can the project still finish by time T?)",
+   "prior": [
+    {
+     "skill": "Slack and critical tasks",
+     "topic": "subgoal:slack",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Forward pass",
+     "topic": "subgoal:earliest-times",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.task-change-transfers-to-project"
+   ],
+   "standards": [
+    "MA.912.LT.2.3",
+    "MP3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "schedule-lower-bound",
+   "stage": 3,
+   "order": 18,
+   "title": "Compare a multi-worker schedule with its lower bound and certify optimality",
+   "new_element": "Schedule lower bound: finish time is at least the larger of the critical-path length and (total task time / number of workers); a schedule that meets the bound is optimal",
+   "cases": "bound set by the critical path; bound set by total work; schedule meets the bound (optimal); schedule above the bound (not proven optimal or non-optimal from the bound alone)",
+   "prior": [
+    {
+     "skill": "Critical-path list scheduling",
+     "topic": "subgoal:critical-path-list",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Add one more group when everything must fit (rounding a quotient up in context)",
+     "topic": "primary.numbers.partial-quotients-division",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.lower-bound-always-achievable",
+    "mc.advanced-algebra.schedule-bound-ignores-workers"
+   ],
+   "standards": [
+    "MA.912.LT.2.3",
+    "MP3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "packing-optimality",
+   "stage": 3,
+   "order": 19,
+   "title": "Compare packings with the lower bound and decide whether a packing is optimal",
+   "new_element": "Optimality certificate for a packing: a packing that uses exactly the lower-bound number of bins is optimal; otherwise optimality needs an exhaustive check on a small case",
+   "cases": "heuristic meets the bound; heuristic above the bound but optimal (the 'more than half' items force it); comparing several heuristics on one list; exhaustive check for 5-6 items",
+   "prior": [
+    {
+     "skill": "Lower bound for bins",
+     "topic": "subgoal:bin-lower-bound",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Decreasing versions",
+     "topic": "subgoal:decreasing-versions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.heuristic-always-optimal",
+    "mc.advanced-algebra.lower-bound-always-achievable"
+   ],
+   "standards": [
+    "MA.912.LT.2.6",
+    "MP3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "heuristic-counterexample",
+   "stage": 3,
+   "order": 20,
+   "title": "Give and check a counterexample showing a heuristic is not always optimal",
+   "new_element": "Counterexample to a heuristic: one instance where the heuristic's result is worse than a result found another way",
+   "cases": "first fit decreasing beaten by a hand packing; decreasing-time list beaten by another list; a supplied claim ('FFD always gives the fewest bins') to refute; one counterexample refutes 'always' but does not show the heuristic is usually bad",
+   "prior": [
+    {
+     "skill": "Refute a general claim with one admissible counterexample",
+     "topic": "v2.extension.reasoning-transfer",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Packing optimality",
+     "topic": "subgoal:packing-optimality",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Schedule lower bound",
+     "topic": "subgoal:schedule-lower-bound",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.heuristic-always-optimal",
+    "mc.reasoning-language.not-always-means-never"
+   ],
+   "standards": [
+    "MA.912.LT.2.3",
+    "MA.912.LT.2.6",
+    "MP3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "recommend-plan",
+   "stage": 3,
+   "order": 21,
+   "title": "Recommend a schedule or packing for a real project and state its assumptions and a limitation",
+   "new_element": "Recommendation report: chosen method and result, evidence against the lower bound, stated assumptions (fixed durations, interchangeable workers, size measured in one dimension) and one limitation",
+   "cases": "construction or event setup with 2-3 crews; loading vans or trucks by weight; file storage on drives; filling commercial time slots; a large instance done with a spreadsheet [technology allowed]; a constraint the model ignores (volume as well as weight, a worker who can do only some tasks)",
+   "prior": [
+    {
+     "skill": "Explain a limitation by linking one assumption to its effect on the conclusion",
+     "topic": "v2.extension.reasoning-transfer",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Schedule lower bound",
+     "topic": "subgoal:schedule-lower-bound",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Packing optimality",
+     "topic": "subgoal:packing-optimality",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.ignores-context-benchmark"
+   ],
+   "standards": [
+    "MA.912.LT.2.3",
+    "MA.912.LT.2.6",
+    "MP4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "scheduling-anomalies",
+   "stage": 3,
+   "order": 22,
+   "title": "Optional: explain scheduling anomalies where more workers or shorter tasks give a later finish",
+   "new_element": "Scheduling anomaly: list processing with a fixed list can finish later after adding a worker, shortening tasks or removing a precedence",
+   "cases": "adding a worker (Graham's 9-task example); shortening every task by 1; explaining the cause from the Gantt charts",
+   "prior": [
+    {
+     "skill": "List processing",
+     "topic": "subgoal:list-processing",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Heuristic counterexample",
+     "topic": "subgoal:heuristic-counterexample",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.extra-workers-cannot-worsen-list-schedule"
+   ],
+   "standards": [
+    "MA.912.LT.2.3"
+   ],
+   "scope": "extension"
+  }
+ ]
+}

@@ -1,0 +1,973 @@
+{
+ "id": "secondary-t5-24-probability-concepts",
+ "title": "Probability concepts",
+ "strand": "Statistics & Probability",
+ "grade": "7",
+ "grade_note": "7",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "For a one-stage chance experiment: place events on the 0-1 probability scale (impossible, unlikely, as likely as not, likely, certain); list the complete sample space for what is recorded (by color, or by individual object when an equally likely object-level model is needed); identify the outcomes that make up an event described in words; and say whether the outcomes may be treated as equally likely, and why. Mastery: at least 4 of 5 correct with a reason on each item type (provisional, to calibrate in pilot)."
+  },
+  {
+   "stage": 2,
+   "text": "For one-stage chance experiments: calculate experimental probability from trial data (occurrences / total trials) first, then theoretical probability in a uniform model (favorable / total outcomes), as fractions; build a complete model whose probabilities sum to 1 and use it for complements; write and compare probabilities in P(event) notation as fractions, decimals and percents; and use a probability to predict the approximate number of occurrences in n trials, stated with 'about'. Mastery: about 90% correct on mixed sets, untimed (provisional, to calibrate in pilot)."
+  },
+  {
+   "stage": 3,
+   "text": "Find and explain event probabilities in non-uniform models (from the chance mechanism or from frequency data); explain why relative frequencies vary between batches and settle near the probability only over many trials, and why streaks do not change the next-trial probability in independent repetitions; compare a model with observed results against reference variation for the same number of trials and explain possible sources of a discrepancy; and (TEKS / B.E.S.T.) represent compound sample spaces with lists, tables and tree diagrams, find theoretical and experimental probabilities of compound and repeated-experiment events, design simulations, and predict counts in n trials. Mastery: at least 4 of 5 rubric-scored tasks acceptable (provisional, to calibrate in pilot)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "7.SP.C.5",
+   "7.SP.C.6",
+   "7.SP.C.7",
+   "7.SP.C.7.a",
+   "7.SP.C.7.b",
+   "7.SP.C.8.c"
+  ],
+  "teks": [
+   "7.6A",
+   "7.6B",
+   "7.6C",
+   "7.6D",
+   "7.6E",
+   "7.6H",
+   "7.6I",
+   "7A.6A",
+   "7A.6B",
+   "7A.6C",
+   "7A.6D",
+   "7A.6G",
+   "7A.6E",
+   "7A.6F"
+  ],
+  "best": [
+   "MA.7.DP.2.1",
+   "MA.7.DP.2.2",
+   "MA.7.DP.2.3",
+   "MA.7.DP.2.4",
+   "MA.8.DP.2.1",
+   "MA.8.DP.2.2",
+   "MA.8.DP.2.3"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.fractions.fraction-as-part-of-whole",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "probability-scale-0-1",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.fractions.fractions-on-number-line",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "probability-scale-0-1",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.data.read-table-simple",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "experimental-relative-frequency",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.addition-to-100",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "experimental-relative-frequency",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.fractions.add-subtract-like-denominators",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "complete-model-sums-to-1",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.fractions.fraction-of-quantity",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "predict-expected-count",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.ratios.convert-percentage-fraction-decimal",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "probability-notation-forms",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.fractions.compare-order",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "batch-variation",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-01-ratios-and-ratio-language",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "theoretical-uniform",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.ratios.percentage-concept-introduction",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "probability-scale-0-1",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.fractions.simplify-fractions",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "theoretical-uniform",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "probability-scale-0-1",
+   "stage": 1,
+   "order": 1,
+   "title": "Probability as a number from 0 to 1 that measures likelihood",
+   "new_element": "probability as a number from 0 to 1 that measures likelihood, not a guarantee about one outcome",
+   "cases": "Impossible (rolling a 7 on a number cube), certain (rolling a number less than 7), as likely as not (heads), and events near 0 or near 1. The values 0, 1/10, 1/2, 9/10 and 1 are placed on a 0-1 line with the words impossible / unlikely / as likely as not / likely / certain. Forecast items in percent are given with their equivalent supplied ('70% chance of rain, that is 70 out of 100'), so no percent conversion is assessed here (conversion is taught in probability-notation-forms). Decimal labels may appear next to the fractions but are not required. All items no calculator.",
+   "prior": [
+    {
+     "skill": "Fractions between 0 and 1 as points on a number line, including 0, 1/2 and 1",
+     "topic": "primary.fractions.fractions-on-number-line",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Fraction a/b as a share of a whole",
+     "topic": "primary.fractions.fraction-as-part-of-whole",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.single-outcome-judges-probability",
+    "mc.probability.equiprobability-bias"
+   ],
+   "standards": [
+    "7.SP.C.5",
+    "MA.7.DP.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sample-space-single-stage",
+   "stage": 1,
+   "order": 2,
+   "title": "List the complete sample space of a one-stage chance experiment, given what is recorded",
+   "new_element": "sample space as the exhaustive list of possible outcomes of one trial for the quantity being recorded",
+   "cases": "(a) Uniquely labeled outcomes: coin, number cube, spinner with equal sectors, choosing a student from a class list. (b) All six faces, even when only some have appeared so far. (c) A bag of 3 red and 1 blue: if the color is recorded, the sample space is {red, blue}; if the individual marble is recorded, it is {R1, R2, R3, B}. Both are valid lists, and the task states what is recorded. Whether the outcomes are equally likely is decided later, in equal-likelihood-assumption. 2-12 outcomes. No calculator.",
+   "prior": [
+    {
+     "skill": "List and count small sets of distinct objects without omissions or duplicates",
+     "topic": "primary.numbers.number-sense-to-20",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Probability scale",
+     "topic": "subgoal:probability-scale-0-1",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.incomplete-sample-space",
+    "mc.probability.mixes-description-levels"
+   ],
+   "standards": [
+    "7.SP.C.7",
+    "7.SP.C.7.a",
+    "7.6I",
+    "MA.7.DP.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "event-as-subset",
+   "stage": 1,
+   "order": 3,
+   "title": "Identify the outcomes that make up an event described in words",
+   "new_element": "event as a subset of the sample space",
+   "cases": "Number cube events: 'even', 'greater than 4', 'at most 2', 'not a 6', 'a multiple of 3'. Events with zero outcomes, one outcome, several outcomes and all outcomes. Bag-of-marbles events in the object-level sample space (R1, R2, R3, B). No union or intersection notation. No calculator.",
+   "prior": [
+    {
+     "skill": "Complete sample space",
+     "topic": "subgoal:sample-space-single-stage",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.count-reported-as-probability",
+    "mc.probability.event-must-be-single-outcome",
+    "mc.linear-equations.bound-phrase-strictness-wrong"
+   ],
+   "standards": [
+    "7.SP.C.7.a",
+    "7.6I"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "equal-likelihood-assumption",
+   "stage": 1,
+   "order": 4,
+   "title": "Decide whether the chance mechanism justifies treating the outcomes as equally likely",
+   "new_element": "equal likelihood as a model assumption that needs justification",
+   "cases": "Fair number cube; identical tickets mixed and drawn at random; spinner with equal sectors vs. a spinner with visibly unequal sectors; a tossed paper cup or thumbtack (cannot tell without data); a bag of 3 red and 1 blue, where the object-level outcomes {R1, R2, R3, B} are equally likely under random drawing but the color outcomes {red, blue} are not. Classify each as equally likely justified, unequal, or cannot tell without data. No calculator.",
+   "prior": [
+    {
+     "skill": "Complete sample space",
+     "topic": "subgoal:sample-space-single-stage",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Probability scale",
+     "topic": "subgoal:probability-scale-0-1",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.equiprobability-bias"
+   ],
+   "standards": [
+    "7.SP.C.7",
+    "7.SP.C.7.a",
+    "7.SP.C.7.b"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "experimental-relative-frequency",
+   "stage": 2,
+   "order": 5,
+   "title": "Experimental probability: relative frequency = occurrences / total trials",
+   "new_element": "relative frequency of observed trials as an estimate of probability",
+   "cases": "Taught before theoretical probability. The class's own trials (coin, cup, thumbtack) and given frequency or tally tables. Small n (10-20) and larger n (up to 100). Totals that must be found by adding category counts (12 upright and 18 other gives 30 trials). Zero successes and all successes. The answer is an estimate, given as a fraction (simplest form not required). A decimal or percent equivalent may be shown by the teacher but is not assessed here. No calculator.",
+   "prior": [
+    {
+     "skill": "Read a count from a simple table",
+     "topic": "primary.data.read-table-simple",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Add category counts to get the total number of trials (totals within 100)",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Form a part-to-total fraction of a set",
+     "topic": "primary.fractions.fraction-as-part-of-set",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Probability scale",
+     "topic": "subgoal:probability-scale-0-1",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.confuses-whole-with-other-part",
+    "mc.probability.relative-frequency-over-possible-outcomes",
+    "mc.statistics.sample-statistic-as-exact-parameter"
+   ],
+   "standards": [
+    "7.SP.C.6",
+    "7.SP.C.7.b",
+    "7.6I"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "theoretical-uniform",
+   "stage": 2,
+   "order": 6,
+   "title": "Theoretical probability in a uniform model: favorable outcomes / total outcomes",
+   "new_element": "probability as the ratio of favorable outcomes to total outcomes, valid when the outcomes are equally likely",
+   "cases": "Number cube, equal-sector spinner, bags or tickets of 2-20 objects, random choice of a student from a class (7.SP.C.7.a example). Events with 0, 1, several and all outcomes (P = 0 and P = 1). Repeated colors counted in the equally likely object-level sample space (R1, R2, R3, B1, B2 gives P(red) = 3/5). Answers are exact fractions; simplest form is not required. Odds appear only as a contrast. No calculator.",
+   "prior": [
+    {
+     "skill": "Identify the outcomes in an event",
+     "topic": "subgoal:event-as-subset",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Equal-likelihood check",
+     "topic": "subgoal:equal-likelihood-assumption",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Form a part-to-total fraction of a set",
+     "topic": "primary.fractions.fraction-as-part-of-set",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Experimental probability (contrast: estimate vs model value)",
+     "topic": "subgoal:experimental-relative-frequency",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.equiprobability-bias",
+    "mc.ratio-rate.confuses-whole-with-other-part"
+   ],
+   "standards": [
+    "7.SP.C.7",
+    "7.SP.C.7.a",
+    "7.6I",
+    "MA.7.DP.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "complete-model-sums-to-1",
+   "stage": 2,
+   "order": 7,
+   "title": "Build a complete probability model whose probabilities sum to 1",
+   "new_element": "a probability model assigns a probability to every outcome, and the probabilities total 1",
+   "cases": "Two to four exhaustive, non-overlapping outcomes. Uniform models (number cube: six values of 1/6) and empirical models from frequency tables (cup: 10, 30 and 10 out of 50 gives 10/50, 30/50 and 10/50), both roughly uniform and clearly non-uniform. All probabilities in one model share the denominator n, so the check is a like-denominator sum. A zero observed count stays an estimate, not proof that the outcome is impossible. No calculator.",
+   "prior": [
+    {
+     "skill": "Experimental probability",
+     "topic": "subgoal:experimental-relative-frequency",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Theoretical probability",
+     "topic": "subgoal:theoretical-uniform",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add fractions with like denominators",
+     "topic": "primary.fractions.add-subtract-like-denominators",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.probabilities-not-summing-to-one",
+    "mc.probability.equiprobability-bias"
+   ],
+   "standards": [
+    "7.SP.C.7",
+    "7.SP.C.7.a",
+    "7.SP.C.7.b",
+    "7A.6E"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "complement",
+   "stage": 2,
+   "order": 8,
+   "title": "Complement: P(not A) = 1 - P(A)",
+   "new_element": "complement rule",
+   "cases": "Number cube 'not a 6', spinner 'not red', P(A) given as a fraction (2/5 gives 3/5). Percent context items only with whole tens and the 'out of 100' form supplied (30% chance of rain, that is 30 out of 100, gives 70 out of 100 = 70%). Checked by counting the outcomes not in A. Students describe the relationship: the two probabilities always add to 1. Decimal complements and non-tens percents are left to probability-notation-forms. No calculator.",
+   "prior": [
+    {
+     "skill": "Probabilities in a complete model sum to 1",
+     "topic": "subgoal:complete-model-sums-to-1",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Theoretical probability",
+     "topic": "subgoal:theoretical-uniform",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract a fraction from 1 (like denominators)",
+     "topic": "primary.fractions.add-subtract-like-denominators",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Complements of tens to 100 (30 and 70 make 100)",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.equiprobability-bias",
+    "mc.probability.complement-subtracted-from-100"
+   ],
+   "standards": [
+    "7.SP.C.7",
+    "7.6E",
+    "7A.6E"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "probability-notation-forms",
+   "stage": 2,
+   "order": 9,
+   "title": "Write, read and compare probabilities in P(event) notation as fractions, decimals and percents",
+   "new_element": "P(event) notation with a probability written in fraction, decimal or percent form, and comparing or ordering events' probabilities given in mixed forms",
+   "cases": "Write and read P(rain) = 0.85 = 85% = 85/100; P(red) = 3/4 = 0.75 = 75%; P(not 6) = 5/6. Values near 0 read as highly unlikely and near 1 as highly likely (P = 0.03, P = 97%). Compare and order the probabilities of two to four chance events given in mixed forms (3/4, 0.7 and 72%) and say which event is more likely, by converting all to percents. Core comparison items use fractions with denominators 2, 4, 5, 10, 20, 25, 50 or 100, so every value is a whole-number percent and no decimal-place comparison beyond hundredths is needed; forms like 5/6 are written as a fraction only or with an 'about' percent supplied. Complements in decimal and percent form (P(rain) = 0.85 gives P(no rain) = 0.15). No calculator.",
+   "prior": [
+    {
+     "skill": "Convert between fractions, decimals and percents (hundredths)",
+     "topic": "primary.ratios.convert-percentage-fraction-decimal",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Probability scale",
+     "topic": "subgoal:probability-scale-0-1",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Complement rule",
+     "topic": "subgoal:complement",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Theoretical probability",
+     "topic": "subgoal:theoretical-uniform",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.compares-digits-across-forms",
+    "mc.probability.probability-outside-zero-one"
+   ],
+   "standards": [
+    "MA.7.DP.2.2",
+    "7.SP.C.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "predict-expected-count",
+   "stage": 2,
+   "order": 10,
+   "title": "Use a probability to predict the approximate number of occurrences in n trials",
+   "new_element": "scaling a probability to an approximate aggregate count over n trials",
+   "cases": "The 7.SP.C.6 example: a number cube rolled 600 times, so P(3 or 6) = 2/6 gives about 200. Probabilities 1/2, 1/4, 1/5, 1/6, 3/4 with n from 20 to 1,000 chosen for simple products. Also predictions from an experimental estimate (a cup landed upright 12 of 30 times; about how many in 300 tosses? about 120) and a qualitative comparison ('more than half the time'). Answers stated as 'about', never 'exactly'. Judging whether an observed count is unusual is not assessed here (it belongs to model-data-discrepancy). Repeated-experiment and compound events are in compound-predict-and-compare. No calculator.",
+   "prior": [
+    {
+     "skill": "Find a fraction of a whole-number quantity (one part first, then several parts)",
+     "topic": "primary.fractions.fraction-of-quantity",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Theoretical probability",
+     "topic": "subgoal:theoretical-uniform",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Experimental probability",
+     "topic": "subgoal:experimental-relative-frequency",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Probability scale (not a guarantee)",
+     "topic": "subgoal:probability-scale-0-1",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.ev-as-guaranteed-outcome",
+    "mc.probability.probability-as-expected-count"
+   ],
+   "standards": [
+    "7.SP.C.6",
+    "7.6C",
+    "7.6D",
+    "7.6H",
+    "7A.6F"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "event-probability-nonuniform",
+   "stage": 3,
+   "order": 11,
+   "title": "Find the probability of a multi-outcome event in a non-uniform model by adding outcome probabilities",
+   "new_element": "in a non-uniform model, the probability of an event is the sum of the probabilities of its disjoint outcomes, not favorable count / number of outcomes",
+   "cases": "Empirical models with four categories from one frequency table (a bottle flip: 20 upright, 50 side, 20 cap-down, 10 other out of 100; P(upright or cap-down) = 20/100 + 20/100). Given non-uniform models (a spinner with parts 1/2, 1/4 and 1/4 drawn as equal quarters, so no angle measure is needed). Contrast cases: an equal-sector spinner red, red, red, blue, where P(red) = 1/4 + 1/4 + 1/4 matches the grouped count 3/4, and a two-outcome experiment that is NOT 1/2-1/2. Only disjoint outcomes of one trial. No multistage experiments. No calculator.",
+   "prior": [
+    {
+     "skill": "Complete probability model",
+     "topic": "subgoal:complete-model-sums-to-1",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Identify the outcomes in an event",
+     "topic": "subgoal:event-as-subset",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Equal-likelihood check",
+     "topic": "subgoal:equal-likelihood-assumption",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Add fractions with like denominators",
+     "topic": "primary.fractions.add-subtract-like-denominators",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.equiprobability-bias"
+   ],
+   "standards": [
+    "7.SP.C.7",
+    "7.SP.C.7.b"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "batch-variation",
+   "stage": 3,
+   "order": 12,
+   "title": "Explain why relative frequencies vary between batches under the same model",
+   "new_element": "batch-to-batch variation of relative frequency under an unchanged probability model",
+   "cases": "Three to five batches of 10-50 trials of one fixed mechanism, with equal batch sizes first (compare counts directly), then unequal sizes compared with benchmarks (1/2), diagrams or supplied equivalent forms. Class groups' results compared. Given count tables and calculated proportions. No calculator.",
+   "prior": [
+    {
+     "skill": "Experimental probability",
+     "topic": "subgoal:experimental-relative-frequency",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Theoretical probability",
+     "topic": "subgoal:theoretical-uniform",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Compare fractions with different denominators using benchmarks or diagrams",
+     "topic": "primary.fractions.compare-order",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.sample-should-mirror-population"
+   ],
+   "standards": [
+    "7.SP.C.6",
+    "7.SP.C.7",
+    "7A.6F"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "long-run-stabilization",
+   "stage": 3,
+   "order": 13,
+   "title": "Long-run relative frequency: it settles near the probability as the number of trials grows",
+   "new_element": "effect of the number of trials on how far relative frequency varies from the probability, as a tendency rather than an exact or monotonic rule",
+   "cases": "Pooled class results (10 tosses per group vs. 300 pooled). Cumulative proportions after 10, 100 and 1,000 trials, including a temporary move away from the model value. Proportions, not absolute count differences, compared with the benchmark 1/2. Technology simulation after hands-on trials (simulation output is supplied; items no calculator).",
+   "prior": [
+    {
+     "skill": "Batch variation",
+     "topic": "subgoal:batch-variation",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Experimental probability",
+     "topic": "subgoal:experimental-relative-frequency",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Compare fractions with different denominators to a benchmark",
+     "topic": "primary.fractions.compare-order",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.long-run-convergence-misread",
+    "mc.probability.ev-as-guaranteed-outcome",
+    "mc.statistics.sample-should-mirror-population"
+   ],
+   "standards": [
+    "7.SP.C.6",
+    "MA.7.DP.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "no-due-outcomes",
+   "stage": 3,
+   "order": 14,
+   "title": "Explain why past results do not make an outcome 'due' in repeated independent trials",
+   "new_element": "informal independence of repeated trials: the mechanism, not the history, sets the next-trial probability",
+   "cases": "Repeated fair-coin tosses, or draws with replacement after remixing. Independence is stated and explained informally. Draws without replacement and the multiplication rule are excluded. No calculator.",
+   "prior": [
+    {
+     "skill": "Theoretical probability",
+     "topic": "subgoal:theoretical-uniform",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Long-run stabilization as a tendency",
+     "topic": "subgoal:long-run-stabilization",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.gamblers-fallacy"
+   ],
+   "standards": [
+    "7.SP.C.6",
+    "7.SP.C.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "model-data-discrepancy",
+   "stage": 3,
+   "order": 15,
+   "title": "Compare a model with observed results, using reference variation for the same number of trials, and explain a discrepancy",
+   "new_element": "judging agreement between a model and data by locating the observation within the variation the model produces for that number of trials",
+   "cases": "Each observation is compared with 20 or more simulated or class-generated reference batches of the SAME number of trials under the proposed model. Cube A: 7 sixes in 30 rolls, judged against reference batches of 30 fair rolls (7 or more sixes happens in about 22% of such batches, so not unusual). Cube B: 160 sixes in 600 rolls, judged against reference batches of 600 fair rolls (these typically fall between about 80 and 120; 160 lies outside all supplied batches). A thumbtack with 64 of 100 point up vs. the claim P = 1/2, judged against 100-toss reference batches. The expected count (about 5, about 100, about 50) is used only to describe the size of the discrepancy, never alone to judge how unusual it is. Possible sources: chance variation, a wrong or non-uniform model, a biased object, procedure or recording errors. Borderline cases (9 sixes in 30, which happens in about 5% of fair batches) accept qualified answers. No formal significance testing or fixed cutoff. Reference batches are supplied; items no calculator.",
+   "prior": [
+    {
+     "skill": "Predict an approximate count",
+     "topic": "subgoal:predict-expected-count",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Batch variation",
+     "topic": "subgoal:batch-variation",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Long-run stabilization",
+     "topic": "subgoal:long-run-stabilization",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Experimental probability",
+     "topic": "subgoal:experimental-relative-frequency",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.center-difference-ignores-spread",
+    "mc.statistics.sample-should-mirror-population",
+    "mc.probability.no-model-can-be-rejected"
+   ],
+   "standards": [
+    "7.SP.C.7",
+    "MA.7.DP.2.4",
+    "7A.6F"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "simulate-compound-event",
+   "stage": 3,
+   "order": 16,
+   "title": "Design and run a random-digit simulation to estimate the probability of a compound event",
+   "new_element": "A simulation of a compound event: assign random digits to stage outcomes in proportion to their probabilities, define one complete trial as a sequence of stages (possibly with a stopping rule), and use the relative frequency of successful trials to approximate the compound probability",
+   "cases": "Random digits 0-9 read in order from a supplied table or string, with probabilities that are whole tens of percent or tenths (20% prize: digits 0-1; 40% of donors type A: digits 0-3; 70% free-throw shooter: digits 0-6). Two trial types: a fixed number of stages ('3 free throws; success if at least one miss') and a run-until rule ('donors until the first type A; success if it takes at least 4 donors', the CCSS example). Mark where each trial starts and ends, tally success or failure per trial, run at least 20 trials by hand, pool class results or read supplied technology output for 200+ trials, and estimate the probability as successful trials / trials, stated as an estimate that becomes more reliable with more trials. This is the core compound sub-goal of the topic: no compound sample space or multiplication rule is needed (the exact value, such as 0.6^3 = 0.216 for the donor example, is teacher information only). Hand-run items no calculator; technology runs marked calculator.",
+   "prior": [
+    {
+     "skill": "Experimental probability as occurrences / total trials",
+     "topic": "subgoal:experimental-relative-frequency",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Theoretical probability in a uniform model (k of 10 equally likely digits gives k/10)",
+     "topic": "subgoal:theoretical-uniform",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Decide whether a chance device's outcomes are equally likely",
+     "topic": "subgoal:equal-likelihood-assumption",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Repeated draws are independent; no outcome is 'due'",
+     "topic": "subgoal:no-due-outcomes",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Relative frequency settles near the probability as trials grow",
+     "topic": "subgoal:long-run-stabilization",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "A percent as a number out of 100 (40% = 40 out of 100 = 4 out of 10)",
+     "topic": "primary.ratios.percentage-concept-introduction",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.simulation-trial-blocks-split-or-overlapped",
+    "mc.statistics.sample-statistic-as-exact-parameter",
+    "mc.probability.simulation-trial-misdefined",
+    "mc.probability.simulation-outcome-shares-mismatched"
+   ],
+   "standards": [
+    "7.SP.C.8.c"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "compound-sample-space",
+   "stage": 3,
+   "order": 17,
+   "title": "Represent the sample space of a two- or three-stage chance experiment with a list, a table and a tree diagram",
+   "new_element": "a compound outcome as an ordered combination of stage outcomes",
+   "cases": "Coin and number cube (12 outcomes), two spinners, two number cubes (6-by-6 table, 36 outcomes), a coin tossed 2, 3 or 4 times (4, 8, 16 outcomes), drawing two marbles or cards with replacement and without replacement (object labels R1, R2, B; without replacement the same object cannot appear twice). Each experiment shown as an organized list, a table (two stages) and a tree diagram, so each compound outcome appears exactly once; count the outcomes. Identify the outcomes that make up a compound event described in everyday language ('doubles', 'exactly one head', 'sum of 7', 'at least one blue'). Distinguish one trial (the whole two- or three-stage experiment) from its stages. No permutation or combination formulas. No calculator.",
+   "prior": [
+    {
+     "skill": "Complete sample space of one stage",
+     "topic": "subgoal:sample-space-single-stage",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Identify the outcomes in an event",
+     "topic": "subgoal:event-as-subset",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Draws with replacement as independent repetitions",
+     "topic": "subgoal:no-due-outcomes",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.reuses-object-without-replacement",
+    "mc.probability.incomplete-sample-space",
+    "mc.probability.ordered-outcomes-merged"
+   ],
+   "standards": [
+    "7.6A",
+    "7A.6A",
+    "MA.8.DP.2.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "compound-theoretical-probability",
+   "stage": 3,
+   "order": 18,
+   "title": "Theoretical probability of a compound or repeated-experiment event: favorable ordered outcomes / total",
+   "new_element": "counting the favorable complete ordered outcomes in an equally likely compound sample space and dividing by the total",
+   "cases": "Fair coins, number cubes and spinners, card or marble draws with replacement repeated twice, coins tossed up to 4 times, and two-stage experiments with different devices (coin and number cube). Examples: P(exactly one head in 3 tosses) = 3/8; P(sum of 7 with two number cubes) = 6/36; P(doubles) = 6/36; P(at least one head in 2 tosses) = 3/4. Each probability expressed as a fraction, a decimal and a percent (3/8 = 0.375 = 37.5%; 6/36 = 1/6, about 0.17 or about 17%, rounding stated). Contrast: the sums 2-12 or the head-counts 0-3 are not equally likely outcomes. No permutation or combination formulas. No calculator.",
+   "prior": [
+    {
+     "skill": "Compound sample space",
+     "topic": "subgoal:compound-sample-space",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Theoretical probability (uniform model)",
+     "topic": "subgoal:theoretical-uniform",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Equal-likelihood check",
+     "topic": "subgoal:equal-likelihood-assumption",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Probability in fraction, decimal and percent forms",
+     "topic": "subgoal:probability-notation-forms",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Convert fractions to decimals and percents, including rounding",
+     "topic": "primary.ratios.convert-percentage-fraction-decimal",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.equiprobability-bias"
+   ],
+   "standards": [
+    "7.6I",
+    "7.6D",
+    "MA.8.DP.2.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "design-simulation",
+   "stage": 3,
+   "order": 19,
+   "title": "Select and use a simulation to model a simple or compound real-world event",
+   "new_element": "modeling a real event with a chosen chance device",
+   "cases": "Choose and justify a chance device (coins, number cubes, spinners, cards, random digits, or a calculator/spreadsheet random-number generator) whose outcomes match the event probabilities: a 50% free-throw shooter with a coin; a 1/6 prize with a number cube; 40% of donors with type A blood with random digits 0-3 out of 0-9. Assign outcomes to results, define one complete trial (for example 'roll until a 6 appears', or 'two draws with replacement'), preserve replacement conditions, run and record at least 20 trials by hand and more with technology, and estimate the probability as occurrences / trials. Hand-run items no calculator; technology runs marked calculator.",
+   "prior": [
+    {
+     "skill": "Experimental probability",
+     "topic": "subgoal:experimental-relative-frequency",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Probability in fraction, decimal and percent forms",
+     "topic": "subgoal:probability-notation-forms",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Compound sample space (stages of one trial)",
+     "topic": "subgoal:compound-sample-space",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Equal-likelihood check of the device",
+     "topic": "subgoal:equal-likelihood-assumption",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.assumes-independence-by-default",
+    "mc.probability.simulation-trial-misdefined",
+    "mc.probability.simulation-outcome-shares-mismatched"
+   ],
+   "standards": [
+    "7.6B",
+    "7A.6B",
+    "MA.7.DP.2.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "compound-predict-and-compare",
+   "stage": 3,
+   "order": 20,
+   "title": "Compound-event probabilities from data, predictions in n trials, and comparison of experimental with theoretical results",
+   "new_element": "probabilities and predictions for compound events from sample spaces and data, with experimental and theoretical results compared",
+   "cases": "Find the experimental probability of a compound event from complete compound trials (class data or a simulation). Predict about how often a compound or repeated-experiment event occurs in n trials from either probability, set up as a proportion (P(exactly one head in 3 tosses) = 3/8, so about 3/8 of 50 trials, 150/8 = 18.75, about 19). Distinguish the repetitions within one trial (3 tosses) from the number of trials (50). State probabilities as fractions, decimals or percents in real-world problems. Compare experimental and theoretical results and explain differences by sampling variation and the number of trials. Merges the TEKS 7.6C/D/I compound prediction items with the B.E.S.T. MA.8.DP.2.3 widening of predict-expected-count. No calculator except technology simulation data, marked calculator.",
+   "prior": [
+    {
+     "skill": "Compound theoretical probability",
+     "topic": "subgoal:compound-theoretical-probability",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Simulation of a compound event",
+     "topic": "subgoal:design-simulation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Predict an approximate count",
+     "topic": "subgoal:predict-expected-count",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Batch variation and model-data comparison",
+     "topic": "subgoal:model-data-discrepancy",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.ev-as-guaranteed-outcome",
+    "mc.probability.prediction-scaled-wrong",
+    "mc.statistics.sample-should-mirror-population"
+   ],
+   "standards": [
+    "7.6C",
+    "7.6D",
+    "7.6I",
+    "7A.6C",
+    "7A.6D",
+    "7A.6G",
+    "MA.8.DP.2.3"
+   ],
+   "scope": "state"
+  }
+ ]
+}

@@ -1,0 +1,1095 @@
+{
+ "id": "secondary-t8-06-law-of-sines-and-law-of-cosines",
+ "title": "Law of Sines and Law of Cosines",
+ "strand": "Geometry",
+ "grade": "HS",
+ "grade_note": "Precalculus",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Extend sine and cosine to obtuse triangle angles. Derive the Law of Sines and the Law of Cosines from an altitude of an acute or obtuse triangle, and explain why the Law of Cosines becomes the Pythagorean theorem when C = 90°."
+  },
+  {
+   "stage": 2,
+   "text": "Solve a triangle from valid SSS, SAS, ASA or AAS data (data that form a triangle) by choosing the Law of Sines or the Law of Cosines, deciding between an inverse-sine value and its supplement (sides and angles to the nearest tenth, intermediate values unrounded), and find its area with K = ½ab sin C using the included angle."
+  },
+  {
+   "stage": 3,
+   "text": "For SSA data, determine and justify whether zero, one or two triangles exist, testing every candidate angle against the angle sum, and find every solution. Identify data that form no triangle. Apply the laws to surveying, navigation (quadrant and three-digit bearings, back-bearings) and resultant forces (head-to-tail force triangles), choosing the solution that fits the context."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSG-SRT.D.9",
+   "HSG-SRT.D.10",
+   "HSG-SRT.D.11"
+  ],
+  "teks": [
+   "P.4F",
+   "P.4G",
+   "P.4H",
+   "P.4K"
+  ],
+  "best": [
+   "MA.912.T.1.3",
+   "MA.912.T.1.4"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t6-23-right-triangle-trigonometry",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "derive-law-of-sines",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-37-angle-relationships-in-parallel-lines-and-triangles",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "sine-obtuse",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-12-area-of-polygons",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "area-sine-formula",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t6-20-properties-of-triangles",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "cosines-find-angle",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-06-creating-equations-and-inequalities",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "cosines-find-angle",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-19-triangle-congruence-sss-sas-asa-aas-hl",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "choose-method",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.geometry.compass-directions-rose",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "bearings-quadrant",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t8-08-vectors-2d",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "force-resultants",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t6-02-reasoning-with-units-and-quantities",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "plan-multistep-solve",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "label-opposite-pairs",
+   "stage": 1,
+   "order": 1,
+   "title": "Label a triangle by the opposite side-angle convention (side a opposite angle A)",
+   "new_element": "Opposite side-angle labeling convention (lowercase side opposite the uppercase angle)",
+   "cases": "Acute, right and obtuse triangles; rotated and reflected diagrams; vertices named other than A, B, C (e.g. triangle PQR); naming the included angle between two sides. Items: no calculator.",
+   "prior": [
+    {
+     "skill": "Name vertices, sides and angles of a triangle",
+     "topic": "secondary-t6-17-foundations-of-geometry-definitions-postulates-and-reasoning",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Classify angles as acute, right or obtuse",
+     "topic": "primary.geometry.angle-types",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.pairs-side-with-adjacent-angle"
+   ],
+   "standards": [
+    "HSG-SRT.D.10",
+    "HSG-SRT.D.11",
+    "P.4G",
+    "P.4H",
+    "MA.912.T.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sine-obtuse",
+   "stage": 1,
+   "order": 2,
+   "title": "Extend sine to right and obtuse triangle angles using sin(180° − θ) = sin θ",
+   "new_element": "Sine of an obtuse angle through supplementary-angle symmetry",
+   "cases": "0° < θ < 180°; sin 90° = 1; acute-obtuse supplementary pairs; explained with an exterior altitude or a coordinate diagram; range 0 < sin θ ≤ 1 inside a triangle. Taught in-topic with no unit-circle gate. Items: no calculator (sine of the acute angle given).",
+   "prior": [
+    {
+     "skill": "Sine of an acute angle as a right-triangle ratio",
+     "topic": "secondary-t6-23-right-triangle-trigonometry",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Supplementary (linear-pair) angles",
+     "topic": "secondary-t5-37-angle-relationships-in-parallel-lines-and-triangles",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.obtuse-sine-declared-negative-or-undefined"
+   ],
+   "standards": [
+    "HSG-SRT.D.10",
+    "P.4G",
+    "MA.912.T.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "cosine-obtuse",
+   "stage": 1,
+   "order": 3,
+   "title": "Extend cosine to right and obtuse triangle angles as a signed projection",
+   "new_element": "Signed cosine for obtuse angles",
+   "cases": "cos 90° = 0; cos(180° − θ) = −cos θ; acute (positive), right (zero) and obtuse (negative) cases; foot of the altitude inside, on, or outside the base. Taught in-topic with no unit-circle gate. Items: no calculator.",
+   "prior": [
+    {
+     "skill": "Cosine of an acute angle as a right-triangle ratio",
+     "topic": "secondary-t6-23-right-triangle-trigonometry",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Positive and negative directions on a number line or coordinate axis",
+     "topic": "secondary-t5-07-negative-numbers-and-the-number-line",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.reference-values-without-quadrant-sign"
+   ],
+   "standards": [
+    "HSG-SRT.D.10",
+    "P.4H",
+    "MA.912.T.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "derive-law-of-sines",
+   "stage": 1,
+   "order": 4,
+   "title": "Derive and state the Law of Sines by writing one altitude two ways (h = b sin A = a sin B)",
+   "new_element": "Law of Sines: equal side-to-sine ratios for opposite pairs",
+   "cases": "Acute triangle (altitude inside); obtuse triangle (altitude outside, uses sin(180° − θ) = sin θ); right triangle as a special case; all three ratios or their reciprocals. Items: no calculator.",
+   "prior": [
+    {
+     "skill": "Write a leg as hypotenuse × sine (h = b sin A)",
+     "topic": "secondary-t6-23-right-triangle-trigonometry",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Opposite-pair labeling",
+     "topic": "subgoal:label-opposite-pairs",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Sine of obtuse angles",
+     "topic": "subgoal:sine-obtuse",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Equivalent ratios as a relationship between quantities",
+     "topic": "primary.ratios.equivalent-ratios",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.right-triangles-trig.law-of-sines-only-acute",
+    "mc.right-triangles-trig.law-of-sines-with-angle-measures"
+   ],
+   "standards": [
+    "HSG-SRT.D.10",
+    "P.4G",
+    "MA.912.T.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "derive-law-of-cosines",
+   "stage": 1,
+   "order": 5,
+   "title": "Derive the Law of Cosines c² = a² + b² − 2ab cos C with a signed projection and the Pythagorean theorem",
+   "new_element": "Law of Cosines and its correction term −2ab cos C",
+   "cases": "Entry probe before the derivation: one symbolic Pythagorean equation (e.g. c² = (a − x)² + h²) and one binomial-square expansion, retaught on the spot if missed. Coordinate set-up with C = (0, 0), B = (a, 0), A = (x, h), x = b cos C, x² + h² = b²; x positive (acute C), zero (right C), negative (obtuse C). Items: no calculator for the derivation; the numerical probe uses exact values.",
+   "prior": [
+    {
+     "skill": "Pythagorean theorem with algebraic side lengths, e.g. c² = (a − x)² + h²",
+     "topic": "secondary-t5-38-pythagorean-theorem",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Expand a binomial square and combine like terms",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Write a projection as b cos C",
+     "topic": "secondary-t6-23-right-triangle-trigonometry",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signed cosine for obtuse angles",
+     "topic": "subgoal:cosine-obtuse",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.right-triangles-trig.law-of-cosines-grouping",
+    "mc.right-triangles-trig.law-of-cosines-drops-2"
+   ],
+   "standards": [
+    "HSG-SRT.D.10",
+    "P.4H",
+    "MA.912.T.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "cosines-generalizes-pythagoras",
+   "stage": 1,
+   "order": 6,
+   "title": "Interpret the Law of Cosines as a generalized Pythagorean theorem and predict c² from the angle type",
+   "new_element": "The sign of cos C decides whether c² is below, equal to, or above a² + b²",
+   "cases": "C < 90° (c² < a² + b²), C = 90° (equal), C > 90° (c² > a² + b²); prediction without computing; C must be the included angle. Items: no calculator.",
+   "prior": [
+    {
+     "skill": "Law of Cosines",
+     "topic": "subgoal:derive-law-of-cosines",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Signed cosine for obtuse angles",
+     "topic": "subgoal:cosine-obtuse",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.cosine-law-minus-always-makes-smaller"
+   ],
+   "standards": [
+    "HSG-SRT.D.10",
+    "P.4H",
+    "MA.912.T.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sines-find-side",
+   "stage": 2,
+   "order": 7,
+   "title": "Find a missing side from AAS or ASA data with the Law of Sines",
+   "new_element": "Solving the Law-of-Sines proportion for a side",
+   "cases": "AAS (opposite pair known); ASA (find the third angle first to create an opposite pair); acute and obtuse given angles; integer-degree angles, then decimals; varied units, consistent within each problem. Items: calculator (degree mode), formula reference allowed.",
+   "prior": [
+    {
+     "skill": "Law of Sines",
+     "topic": "subgoal:derive-law-of-sines",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Third angle from the 180° angle sum",
+     "topic": "secondary-t5-37-angle-relationships-in-parallel-lines-and-triangles",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Isolate an unknown in a trig ratio equation; degree-mode calculator sine",
+     "topic": "secondary-t6-23-right-triangle-trigonometry",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.pairs-side-with-adjacent-angle"
+   ],
+   "standards": [
+    "HSG-SRT.D.11",
+    "P.4G",
+    "MA.912.T.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "cosines-find-side",
+   "stage": 2,
+   "order": 8,
+   "title": "Find the third side from SAS data with the Law of Cosines",
+   "new_element": "Evaluating the Law of Cosines for a side",
+   "cases": "Acute, right and obtuse included angles (with an obtuse angle the term adds); exact radical or decimal answer both accepted unless the item asks for one form. Items: calculator (degree mode), formula reference allowed.",
+   "prior": [
+    {
+     "skill": "Predict c² from the angle type",
+     "topic": "subgoal:cosines-generalizes-pythagoras",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate signed expressions with parentheses and squares",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Take the positive square root for a length",
+     "topic": "secondary-t5-28-square-roots-and-cube-roots",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Degree-mode calculator cosine",
+     "topic": "secondary-t6-23-right-triangle-trigonometry",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.right-triangles-trig.law-of-cosines-grouping",
+    "mc.circles.r-squared-read-as-radius",
+    "mc.trig-functions.reference-values-without-quadrant-sign"
+   ],
+   "standards": [
+    "HSG-SRT.D.11",
+    "P.4H",
+    "MA.912.T.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "cosines-find-angle",
+   "stage": 2,
+   "order": 9,
+   "title": "Find an angle from SSS data: rearrange to cos C = (a² + b² − c²)/(2ab) and apply cos⁻¹",
+   "new_element": "Law of Cosines rearranged for the angle, with inverse cosine",
+   "cases": "Acute, right and obtuse results (negative cosine); find the angle opposite the longest side first, because it is the largest angle and the only one that can be obtuse; valid integer and decimal side triples. Items: calculator (degree mode), formula reference allowed.",
+   "prior": [
+    {
+     "skill": "Rearrange a formula for one variable (literal equation)",
+     "topic": "secondary-t6-06-creating-equations-and-inequalities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Inverse cosine in degree mode, not the reciprocal",
+     "topic": "secondary-t6-23-right-triangle-trigonometry",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Law of Cosines for a side",
+     "topic": "subgoal:cosines-find-side",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Largest side lies opposite the largest angle",
+     "topic": "secondary-t6-20-properties-of-triangles",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.right-triangles-trig.law-of-cosines-rearranged-wrongly",
+    "mc.trig-functions.reference-values-without-quadrant-sign"
+   ],
+   "standards": [
+    "HSG-SRT.D.11",
+    "P.4H",
+    "MA.912.T.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sines-find-angle",
+   "stage": 2,
+   "order": 10,
+   "title": "Find an angle with the Law of Sines and decide between the inverse-sine value and its supplement",
+   "new_element": "Inverse sine gives only the acute principal value; the supplement 180° − θ is the only other triangle angle with the same sine",
+   "cases": "Valid (non-SSA) data where an opposite pair is already known, e.g. after an SAS or SSS step; angle opposite a shorter side (must be acute, keep the sin⁻¹ value); angle opposite the longest side (may be obtuse: decide with the angle sum or use the Law of Cosines instead); principal-value point taught here: the calculator returns only a value between 0° and 90° for a positive sine, and sin⁻¹ means inverse sine, not 1/sin. Items: calculator (degree mode), formula reference allowed.",
+   "prior": [
+    {
+     "skill": "Law of Sines for a side",
+     "topic": "subgoal:sines-find-side",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "sin(180° − θ) = sin θ",
+     "topic": "subgoal:sine-obtuse",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Inverse sine on the calculator in degree mode",
+     "topic": "secondary-t6-23-right-triangle-trigonometry",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Largest side lies opposite the largest angle",
+     "topic": "secondary-t6-20-properties-of-triangles",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.principal-value-is-whole-solution-set"
+   ],
+   "standards": [
+    "HSG-SRT.D.11",
+    "P.4G",
+    "MA.912.T.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "area-sine-formula",
+   "stage": 2,
+   "order": 11,
+   "title": "Derive and use the area formula K = ½ab sin C (height h = b sin C) with the included angle",
+   "new_element": "Trigonometric area formula K = ½ab sin C",
+   "cases": "Derivation by drawing an auxiliary line from a vertex perpendicular to the opposite side; SAS given directly; obtuse included angle (exterior altitude, sine of the supplement); data that first need a solve to get an included angle; square units. Items: derivation no calculator; values with calculator (degree mode).",
+   "prior": [
+    {
+     "skill": "Triangle area K = ½bh with a perpendicular height",
+     "topic": "secondary-t5-12-area-of-polygons",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Write a height as b sin C",
+     "topic": "secondary-t6-23-right-triangle-trigonometry",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Sine of obtuse angles",
+     "topic": "subgoal:sine-obtuse",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Included-angle identification",
+     "topic": "subgoal:label-opposite-pairs",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.uses-slant-side-as-height",
+    "mc.right-triangles-trig.area-non-included-angle",
+    "mc.right-triangles-trig.area-with-cosine"
+   ],
+   "standards": [
+    "HSG-SRT.D.9",
+    "MA.912.T.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "choose-method",
+   "stage": 2,
+   "order": 12,
+   "title": "Choose the first method from the given data: SSS or SAS means Law of Cosines, ASA or AAS means Law of Sines",
+   "new_element": "Selection rule from data pattern to law",
+   "cases": "SSS, SAS, ASA, AAS; SSA flagged for stage-3 analysis; AAA is not enough for side lengths; right triangles (either law or right-triangle ratios); 'two sides and an angle' that is SAS vs SSA. Items: no calculator (choice and reason only).",
+   "prior": [
+    {
+     "skill": "Law of Sines for a side",
+     "topic": "subgoal:sines-find-side",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Law of Cosines for a side and an angle",
+     "topic": "subgoal:cosines-find-angle",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Admissible SSS/SAS/ASA/AAS data determine a unique triangle up to congruence; SSA is not a criterion",
+     "topic": "secondary-t6-19-triangle-congruence-sss-sas-asa-aas-hl",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Similar triangles can differ in size (AAA)",
+     "topic": "secondary-t6-22-similarity-criteria-and-applications",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.right-triangles-trig.law-of-sines-first",
+    "mc.transformations.equal-angles-prove-congruence"
+   ],
+   "standards": [
+    "HSG-SRT.D.11",
+    "P.4G",
+    "P.4H",
+    "MA.912.T.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "plan-multistep-solve",
+   "stage": 2,
+   "order": 13,
+   "title": "Solve a triangle from valid SSS, SAS, ASA or AAS data in several steps, in an order that avoids a hidden obtuse angle, carrying unrounded values",
+   "new_element": "Strategic step order in a multi-step triangle solve, with unrounded intermediates and rounding only at the end",
+   "cases": "SAS with an obtuse unknown angle; SSS; ASA/AAS; use the Law of Cosines for the largest angle, or the Law of Sines only for the smaller angles; carry unrounded values (calculator memory) and round only the reported answers (nearest tenth unless stated); assessed contrast item showing how early rounding shifts the result; units kept consistent and checked; finish with the area; check that the angles sum to 180°. Items: calculator (degree mode), formula reference allowed.",
+   "prior": [
+    {
+     "skill": "Method selection",
+     "topic": "subgoal:choose-method",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Largest side lies opposite the largest angle",
+     "topic": "secondary-t6-20-properties-of-triangles",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Law of Sines for an angle, with the principal value and its supplement",
+     "topic": "subgoal:sines-find-angle",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Area with K = ½ab sin C",
+     "topic": "subgoal:area-sine-formula",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.intermediate-precision-always-invalid",
+    "mc.trig-functions.principal-value-is-whole-solution-set"
+   ],
+   "standards": [
+    "HSG-SRT.D.11",
+    "P.4G",
+    "P.4H",
+    "MA.912.T.1.3",
+    "MA.912.T.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "no-triangle-data",
+   "stage": 3,
+   "order": 14,
+   "title": "Recognize data that form no triangle",
+   "new_element": "A sine or cosine value outside [−1, 1] means no triangle exists",
+   "cases": "SSS that violates the strict triangle inequality (the Law of Cosines then gives |cos C| > 1); degenerate SSS (a + b = c) counts as no triangle; two given angles whose sum is 180° or more; SSA with sin B > 1; calculator domain error checked against unrounded inputs. Any angle a computation produces must still pass the angle-sum check, which is applied to SSA candidates in ssa-validate-solve. Items: calculator.",
+   "prior": [
+    {
+     "skill": "Strict triangle inequality",
+     "topic": "secondary-t6-20-properties-of-triangles",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Range of sine in a triangle (0 < sin θ ≤ 1)",
+     "topic": "subgoal:sine-obtuse",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Law of Sines and Law of Cosines procedures",
+     "topic": "subgoal:plan-multistep-solve",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.calculator-error-means-user-mistake"
+   ],
+   "standards": [
+    "HSG-SRT.D.11",
+    "P.4G",
+    "P.4H",
+    "MA.912.T.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "ssa-candidates",
+   "stage": 3,
+   "order": 15,
+   "title": "For SSA data, list the angle candidates from r = b sin A / a: two when r < 1, one (90°) when r = 1, none when r > 1",
+   "new_element": "The SSA candidate set for the unknown angle, determined by the value of r",
+   "cases": "0 < r < 1: B₁ = sin⁻¹ r and B₂ = 180° − B₁; r = 1: the single candidate B = 90°, which is not yet a triangle (it forms one only when A < 90°, tested in the next sub-goal); r > 1: no candidate; every candidate is listed before any is accepted. Items: calculator (degree mode).",
+   "prior": [
+    {
+     "skill": "Law of Sines for an angle, with the principal value and its supplement",
+     "topic": "subgoal:sines-find-angle",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "sin(180° − θ) = sin θ",
+     "topic": "subgoal:sine-obtuse",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize sin B > 1",
+     "topic": "subgoal:no-triangle-data",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.principal-value-is-whole-solution-set",
+    "mc.right-triangles-trig.ssa-fixed-count"
+   ],
+   "standards": [
+    "HSG-SRT.D.11",
+    "P.4G",
+    "MA.912.T.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "ssa-validate-solve",
+   "stage": 3,
+   "order": 16,
+   "title": "Test each SSA candidate against the angle sum and solve every valid triangle",
+   "new_element": "Branch validation: keep a candidate only when A + B < 180°",
+   "cases": "Both candidates valid (two triangles); obtuse candidate invalid (one triangle); given angle obtuse; r = 1 candidate B = 90° kept only when A < 90° (e.g. A = 120°, a = √3, b = 2 gives no triangle); reject duplicate right-angle candidates and zero angles. Items: calculator (degree mode), formula reference allowed.",
+   "prior": [
+    {
+     "skill": "SSA candidate generation",
+     "topic": "subgoal:ssa-candidates",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Angle-sum subtraction",
+     "topic": "secondary-t5-37-angle-relationships-in-parallel-lines-and-triangles",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Law of Sines for a side",
+     "topic": "subgoal:sines-find-side",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.right-triangles-trig.ssa-fixed-count",
+    "mc.trig-functions.principal-value-is-whole-solution-set"
+   ],
+   "standards": [
+    "HSG-SRT.D.11",
+    "P.4G",
+    "MA.912.T.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "ssa-count-acute",
+   "stage": 3,
+   "order": 17,
+   "title": "Predict and explain the number of SSA triangles for an acute given angle by comparing a with h = b sin A and with b",
+   "new_element": "Height-threshold criterion for the SSA solution count",
+   "cases": "Acute A: a < h none, a = h one (right), h < a < b two, a ≥ b one; ray-and-circle ('swinging side') sketch; exact comparison before rounding. Items: no calculator where h is exact (e.g. A = 30°), otherwise calculator.",
+   "prior": [
+    {
+     "skill": "Height as h = b sin A",
+     "topic": "secondary-t6-23-right-triangle-trigonometry",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solving SSA by candidates",
+     "topic": "subgoal:ssa-validate-solve",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.right-triangles-trig.ssa-two-case-extended-past-b",
+    "mc.right-triangles-trig.ssa-equality-uses-two-triangle-case"
+   ],
+   "standards": [
+    "HSG-SRT.D.10",
+    "HSG-SRT.D.11",
+    "P.4G",
+    "MA.912.T.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "ssa-count-nonacute",
+   "stage": 3,
+   "order": 18,
+   "title": "Explain why SSA with a right or obtuse given angle gives at most one triangle",
+   "new_element": "SSA solution-count rule for a non-acute given angle",
+   "cases": "90° ≤ A < 180°: a > b gives one triangle, a ≤ b gives none (a = b is not a valid triangle). Items: no calculator.",
+   "prior": [
+    {
+     "skill": "Acute-angle SSA count",
+     "topic": "subgoal:ssa-count-acute",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Largest side opposite the largest angle",
+     "topic": "secondary-t6-20-properties-of-triangles",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.right-triangles-trig.ssa-case-misapplied"
+   ],
+   "standards": [
+    "HSG-SRT.D.10",
+    "HSG-SRT.D.11",
+    "P.4G",
+    "MA.912.T.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "classify-justify-data",
+   "stage": 3,
+   "order": 19,
+   "title": "Classify triangle data and justify the count: admissible SSS, SAS, ASA and AAS data determine exactly one triangle up to congruence, inadmissible data none, and SSA data 0, 1 or 2",
+   "new_element": "Argument linking the solution count to the congruence criteria",
+   "cases": "Data that form no triangle (SSS violating the triangle inequality, ASA/AAS angles summing to 180° or more), degenerate, uniquely determined, ambiguous and insufficient (AAA) data; critiquing a worked solution; counterexample to an overgeneralized claim (counterexample logic taught inline). Items: no calculator.",
+   "prior": [
+    {
+     "skill": "Congruence criteria; SSA is not a criterion",
+     "topic": "secondary-t6-19-triangle-congruence-sss-sas-asa-aas-hl",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "No-triangle data",
+     "topic": "subgoal:no-triangle-data",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "SSA counts for acute and non-acute angles",
+     "topic": "subgoal:ssa-count-nonacute",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Similarity and scale (AAA)",
+     "topic": "secondary-t6-22-similarity-criteria-and-applications",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.not-unique-means-none",
+    "mc.right-triangles-trig.ssa-always-two-triangles",
+    "mc.transformations.valid-ssa-cases-rejected",
+    "mc.shapes.any-measurements-make-a-triangle"
+   ],
+   "standards": [
+    "HSG-SRT.D.10",
+    "HSG-SRT.D.11",
+    "MA.912.T.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "apply-context",
+   "stage": 3,
+   "order": 20,
+   "title": "Model a measurement context as a labeled triangle, solve it, and choose the solution that fits the context",
+   "new_element": "Translating a context into a labeled triangle and interpreting the solution set",
+   "cases": "Surveying across a river (ASA); land area (SAS); distance across an obstacle (SAS); a context with two geometric solutions where extra information picks one; varied, context-appropriate units (customary and metric), consistent within each problem, no mixed-unit conversion. Items: calculator (degree mode), formula reference allowed.",
+   "prior": [
+    {
+     "skill": "Multi-step solving of a determined triangle",
+     "topic": "subgoal:plan-multistep-solve",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "SSA solving",
+     "topic": "subgoal:ssa-validate-solve",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Classifying data",
+     "topic": "subgoal:classify-justify-data",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.one-determinable-answer",
+    "mc.shapes.pairs-side-with-adjacent-angle"
+   ],
+   "standards": [
+    "HSG-SRT.D.11",
+    "P.4G",
+    "P.4H",
+    "MA.912.T.1.3",
+    "MA.912.T.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "force-resultants",
+   "stage": 3,
+   "order": 21,
+   "title": "Find the resultant of two forces with a head-to-tail triangle whose interior angle is the supplement of the angle between the forces",
+   "new_element": "Head-to-tail force triangle with interior angle 180° − θ",
+   "cases": "Two forces drawn from a common point at angle θ; head-to-tail (and parallelogram) diagram taught explicitly in class, no vector prerequisite assumed; interior angle 180° − θ; magnitude by the Law of Cosines, direction by the Law of Sines; θ = 90° checked with the Pythagorean theorem; pounds or newtons. If vectors (secondary-t8-08-vectors-2d) came first, this is a short application of known vector addition. Items: calculator (degree mode), formula reference allowed.",
+   "prior": [
+    {
+     "skill": "Law of Cosines for a side",
+     "topic": "subgoal:cosines-find-side",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Law of Sines for an angle",
+     "topic": "subgoal:sines-find-angle",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Supplementary (linear-pair) angles",
+     "topic": "secondary-t5-37-angle-relationships-in-parallel-lines-and-triangles",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Context-to-triangle modeling",
+     "topic": "subgoal:apply-context",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Vector addition (head-to-tail), if already taught",
+     "topic": "secondary-t8-08-vectors-2d",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.angle-between-vectors-placement"
+   ],
+   "standards": [
+    "HSG-SRT.D.11",
+    "P.4G",
+    "P.4H",
+    "P.4K",
+    "MA.912.T.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "bearings-quadrant",
+   "stage": 3,
+   "order": 22,
+   "title": "Read quadrant bearings (N 50° E) and find the angle between two paths from a common point",
+   "new_element": "Quadrant bearing notation, measured from north or south toward east or west",
+   "cases": "Both paths on the same side of the north line (difference of angles); on opposite sides (sum); one path due north, south, east or west; bearings measured from south (S 40° E). Items: calculator (degree mode), formula reference allowed.",
+   "prior": [
+    {
+     "skill": "Compass directions",
+     "topic": "primary.geometry.compass-directions-rose",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Context-to-triangle modeling",
+     "topic": "subgoal:apply-context",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Law of Cosines for a side",
+     "topic": "subgoal:cosines-find-side",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.angles.axis-angle-as-path-included-angle"
+   ],
+   "standards": [
+    "HSG-SRT.D.11",
+    "P.4F",
+    "P.4H",
+    "MA.912.T.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "bearings-three-digit",
+   "stage": 3,
+   "order": 23,
+   "title": "Convert three-digit true bearings (050°) to and from quadrant bearings and find the angle between two paths",
+   "new_element": "Three-digit bearings measured clockwise from north",
+   "cases": "Bearings in each quadrant (e.g. 040° = N 40° E, 155° = S 25° E, 290° = N 70° W); angle between two three-digit bearings from one point, including pairs that straddle north (e.g. 340° and 030°). Items: conversions no calculator; distances calculator (degree mode).",
+   "prior": [
+    {
+     "skill": "Quadrant bearings and the angle between two paths",
+     "topic": "subgoal:bearings-quadrant",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Law of Cosines for a side",
+     "topic": "subgoal:cosines-find-side",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.angles.bearing-wrong-reference"
+   ],
+   "standards": [
+    "HSG-SRT.D.11",
+    "P.4F",
+    "P.4H",
+    "MA.912.T.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "back-bearings",
+   "stage": 3,
+   "order": 24,
+   "title": "Use back-bearings and parallel north lines to find the interior angle at a turning point of a multi-leg route",
+   "new_element": "Back-bearing (bearing ± 180°) and the interior angle at a turning point",
+   "cases": "Back-bearing = bearing ± 180°; interior angle at the second location from the back-bearing and the new bearing; north lines at two locations are parallel (alternate and co-interior angles); two-leg routes, then three locations. Items: calculator (degree mode), formula reference allowed.",
+   "prior": [
+    {
+     "skill": "Three-digit bearings",
+     "topic": "subgoal:bearings-three-digit",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Angle pairs formed by parallel lines and a transversal",
+     "topic": "secondary-t5-37-angle-relationships-in-parallel-lines-and-triangles",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multi-step solving of a determined triangle",
+     "topic": "subgoal:plan-multistep-solve",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.angles.wrong-included-angle-from-bearings",
+    "mc.angles.uses-forward-bearing-for-back-direction"
+   ],
+   "standards": [
+    "HSG-SRT.D.11",
+    "P.4F",
+    "MA.912.T.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "area-proof-law-of-sines",
+   "stage": 3,
+   "order": 25,
+   "title": "Optional: prove the Law of Sines from the three area expressions ½bc sin A = ½ac sin B = ½ab sin C",
+   "new_element": "Area-based proof of the Law of Sines (divide the equal area expressions by ½abc)",
+   "cases": "Acute and obtuse triangles; comparison with the altitude proof from stage 1; why each expression uses an included angle. Items: no calculator. Optional enrichment, never required by core content.",
+   "prior": [
+    {
+     "skill": "Area with K = ½ab sin C",
+     "topic": "subgoal:area-sine-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Law of Sines (altitude derivation)",
+     "topic": "subgoal:derive-law-of-sines",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.right-triangles-trig.area-non-included-angle"
+   ],
+   "standards": [
+    "HSG-SRT.D.10"
+   ],
+   "scope": "extension"
+  }
+ ]
+}

@@ -1,0 +1,941 @@
+{
+ "id": "primary.data.statistical-investigation-cycle",
+ "title": "Statistical investigation: the full cycle",
+ "strand": "Data & Patterns",
+ "grade": "6",
+ "grade_note": "6",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Given a worked one-variable investigation, put its phases in order (statistical question, collect, organize and display, summarize, conclude), explain what each phase does, check whether the conclusion answers the question, and say when to go back to an earlier phase (4 of 5 items, untimed)."
+  },
+  {
+   "stage": 2,
+   "text": "Carry out an investigation of a class question: write a statistical question about a named group; plan who will be asked or measured and say whether that is the whole group the question is about; write a collection rule (answer options, or unit, precision and time window); collect one recorded value or 'missing' for every intended case; check the records (missing vs zero, doubtful values) and reconcile the totals with the valid n; make a fitting bar graph or dot plot. For categorical data report n, the mode (including ties) and the share of each category (fraction, or percent with a relative frequency table and percent bar graph). For numerical data report n, a center AND a spread chosen to fit the shape (median with IQR, or mean with MAD where it has been taught, else with IQR; range may be added but never replaces the IQR). Write a conclusion about the observed group that answers the question, cites a summary value and says how the data vary."
+  },
+  {
+   "stage": 3,
+   "text": "Name which group your data describe and which group the question is about. Explain who the way you chose cases may have left out, or who did not answer, and how that could change the answer. Write a conclusion whose scope matches how the data were collected: state census results directly, and keep conclusions from a non-random group to that group. Propose one change to the plan that fixes the weakness you found, and explain why collecting more of the same data would not fix it."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "6.SP.A.1",
+   "6.SP.A.2",
+   "6.SP.A.3",
+   "6.SP.B.4",
+   "6.SP.B.5",
+   "6.SP.B.5.a",
+   "6.SP.B.5.b",
+   "6.SP.B.5.c",
+   "6.SP.B.5.d"
+  ],
+  "teks": [
+   "6.1B",
+   "6.12A",
+   "6.12B",
+   "6.12C",
+   "6.12D",
+   "6.13A",
+   "6.13B",
+   "6A.14F"
+  ],
+  "best": [
+   "MA.5.DP.1.1",
+   "MA.6.DP.1.1",
+   "MA.6.DP.1.2",
+   "MA.6.DP.1.4",
+   "MA.6.DP.1.6",
+   "MA.7.DP.1.1",
+   "MA.7.DP.1.5"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.data.evaluate-data-set-reliability",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "missing-vs-zero",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.data.choose-graph-type",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "display-by-variable-type",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.data.calculate-mean",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "choose-summary-for-context",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-15-statistical-questions-and-data-distributions",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "statistical-question-scope",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t5-15-statistical-questions-and-data-distributions",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "summarize-numerical",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.data.fill-table",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "collection-plan-execute",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.data.make-bar-graph",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "display-by-variable-type",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "v2.extension.fraction-dot-plots",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "display-by-variable-type",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.measurement.measure-length-ruler",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "observation-definition",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.ratios.what-percentage-is-this",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "relative-frequency-percent-bar",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "cycle-phase-order",
+   "stage": 1,
+   "order": 1,
+   "title": "Order the phases of a worked investigation and say what each phase does",
+   "new_element": "The investigation cycle as an ordered, connected sequence: question -> collect -> organize/display -> summarize -> conclude",
+   "cases": "One categorical example (favorite lunch) and one numerical example (hand span in inches); phases shuffled; one phase missing; 10-30 observations shown in a supplied table or bar graph",
+   "prior": [
+    {
+     "skill": "Read a bar graph",
+     "topic": "primary.data.read-bar-graph",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read a simple table",
+     "topic": "primary.data.read-table-simple",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Draw conclusions from graphs",
+     "topic": "primary.data.draw-conclusions-from-graphs",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.investigation-cycle-out-of-order",
+    "mc.statistics.investigation-question-added-after-arbitrary-data"
+   ],
+   "standards": [
+    "6.SP.A.1",
+    "6.SP.B.5",
+    "6.1B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "statistical-question-scope",
+   "stage": 1,
+   "order": 2,
+   "title": "Judge whether a question is statistical and name the group and variable it is about",
+   "new_element": "Naming the group (population) and the variable a statistical question is about",
+   "cases": "Statistical vs fixed-answer question; vague ('Do kids like sports?') vs precise ('What sport do students in our grade like best?'); categorical vs numerical variable",
+   "prior": [
+    {
+     "skill": "Tell a statistical question (anticipates variability) from a non-statistical one (6.SP.A.1)",
+     "topic": "secondary-t5-15-statistical-questions-and-data-distributions",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Phases of the cycle",
+     "topic": "subgoal:cycle-phase-order",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.person-topic-makes-question-statistical",
+    "mc.statistics.statistical-question-omits-target-group"
+   ],
+   "standards": [
+    "6.SP.A.1",
+    "6.13B",
+    "MA.6.DP.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "question-conclusion-match",
+   "stage": 1,
+   "order": 3,
+   "title": "Check whether a conclusion actually answers the question asked",
+   "new_element": "The question-conclusion match that closes the cycle",
+   "cases": "Conclusion answers the question; conclusion about a different variable; about a different group; conclusion only describes the graph",
+   "prior": [
+    {
+     "skill": "Group and variable of a question",
+     "topic": "subgoal:statistical-question-scope",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Read a bar graph (compare categories)",
+     "topic": "primary.data.read-bar-graph",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.true-statement-sufficient-as-answer"
+   ],
+   "standards": [
+    "6.SP.B.5",
+    "6.1B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "revisit-earlier-phase",
+   "stage": 1,
+   "order": 4,
+   "title": "Recognize when a problem means going back to an earlier phase",
+   "new_element": "Iteration: the cycle can loop back to an earlier phase",
+   "cases": "Missing unit, an unanswered question, an ambiguous collection rule; one problem at a time",
+   "prior": [
+    {
+     "skill": "Phases of the cycle",
+     "topic": "subgoal:cycle-phase-order",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Question-conclusion match",
+     "topic": "subgoal:question-conclusion-match",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.investigation-cannot-revisit-earlier-phases"
+   ],
+   "standards": [
+    "6.1B",
+    "6.SP.B.5.b"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "formulate-question",
+   "stage": 2,
+   "order": 5,
+   "title": "Write an answerable statistical investigative question about one variable and one named group",
+   "new_element": "Writing one's own statistical question",
+   "cases": "Categorical questions first, then numerical; one variable; avoid causal and two-variable questions",
+   "prior": [
+    {
+     "skill": "Judge statistical questions, name group and variable",
+     "topic": "subgoal:statistical-question-scope",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.question-lacks-variable-or-group",
+    "mc.statistics.person-topic-makes-question-statistical"
+   ],
+   "standards": [
+    "6.SP.A.1",
+    "6.13B",
+    "MA.6.DP.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "measured-vs-target-group",
+   "stage": 2,
+   "order": 6,
+   "title": "Before collecting, tell the group you will observe from the group the question is about",
+   "new_element": "Scope of the data: the group observed vs the target group the question names",
+   "cases": "Plan to collect from the class with a question about the class (census, groups match); question about the grade or school but only the class can be reached (change the question or note the mismatch); data taken from another source",
+   "prior": [
+    {
+     "skill": "Group named in a question",
+     "topic": "subgoal:statistical-question-scope",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Own statistical question",
+     "topic": "subgoal:formulate-question",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.generalizes-beyond-sampled-group"
+   ],
+   "standards": [
+    "6.SP.A.1",
+    "6.SP.B.5.b",
+    "MA.6.DP.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "observation-definition",
+   "stage": 2,
+   "order": 7,
+   "title": "Write a collection rule: what one observation records (answer options, or unit, precision and time window)",
+   "new_element": "An operational definition of the variable (a collection rule others can follow)",
+   "cases": "Survey with clear, mutually exclusive answer options plus 'other' (introductory route, chosen for manageable coding); reported counts or times with a unit, precision and time window (reading minutes yesterday, to the nearest 5 minutes); optional measurement route with unit, precision and a consistency rule (shoes off), in whole inches unless ruler measurement to 1/2 inch has been verified (primary.measurement.measure-length-ruler is a non-blocking recommendation for this route only)",
+   "prior": [
+    {
+     "skill": "Own statistical question",
+     "topic": "subgoal:formulate-question",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Measure length with a ruler (optional measurement route only; non-blocking)",
+     "topic": "primary.measurement.measure-length-ruler",
+     "level": "accurate",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.omits-unit",
+    "mc.statistics.records-without-consistent-rule"
+   ],
+   "standards": [
+    "6.SP.B.5.b",
+    "MA.5.DP.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "neutral-prompt",
+   "stage": 2,
+   "order": 8,
+   "title": "Word a survey prompt neutrally",
+   "new_element": "Neutral wording: the way a question is asked can change the answers",
+   "cases": "Survey and self-report items; compare neutral and leading wording for the same variable; recording format supplied",
+   "prior": [
+    {
+     "skill": "Collection rule",
+     "topic": "subgoal:observation-definition",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.question-wording-cannot-bias"
+   ],
+   "standards": [
+    "6.SP.B.5.b"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "collection-plan-execute",
+   "stage": 2,
+   "order": 9,
+   "title": "Plan who will be asked or measured and when, then collect: one recorded value or 'missing' per intended case",
+   "new_element": "A case list: one traceable row per intended case, filled by applying the collection rule",
+   "cases": "Class census from a roster (20-30 names); eligible objects (all books on one shelf); absent or non-answering students recorded as 'missing', not skipped; one planned time window; each row traceable to one case (ID, not name, in the analysis copy)",
+   "prior": [
+    {
+     "skill": "Observed vs target group",
+     "topic": "subgoal:measured-vs-target-group",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Collection rule",
+     "topic": "subgoal:observation-definition",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Neutral prompt for survey and self-report items",
+     "topic": "subgoal:neutral-prompt",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Fill in a table from raw information",
+     "topic": "primary.data.fill-table",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.convenience-overrides-collection-plan"
+   ],
+   "standards": [
+    "6.SP.B.5.a",
+    "6.SP.B.5.b",
+    "MA.5.DP.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "missing-vs-zero",
+   "stage": 2,
+   "order": 10,
+   "title": "Tell a recorded value (including zero) from a missing observation and state the number of valid observations",
+   "new_element": "Missing observation vs recorded zero (valid n)",
+   "cases": "Distinguish intended cases, raw records, missing responses and valid observations; valid zero responses; nonresponse; absent students; 10-30 records",
+   "prior": [
+    {
+     "skill": "Spot missing and duplicate data",
+     "topic": "primary.data.evaluate-data-set-reliability",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Case list with one row per intended case",
+     "topic": "subgoal:collection-plan-execute",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.invitees-counted-as-respondents",
+    "mc.data-displays.missing-data-as-zero"
+   ],
+   "standards": [
+    "6.SP.B.5.a"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "validate-records",
+   "stage": 2,
+   "order": 11,
+   "title": "Check doubtful records against the collection rule before analysis",
+   "new_element": "Keep/correct/query decision for a record, based on evidence",
+   "cases": "One error type at a time: duplicate ID, wrong unit, impossible entry, plausible extreme value that turns out to be true",
+   "prior": [
+    {
+     "skill": "Evaluate missing, duplicate and selectively collected data",
+     "topic": "primary.data.evaluate-data-set-reliability",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Collection rule",
+     "topic": "subgoal:observation-definition",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Missing vs zero",
+     "topic": "subgoal:missing-vs-zero",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.always-delete-outliers"
+   ],
+   "standards": [
+    "6.SP.B.5.b"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "tally-with-total-check",
+   "stage": 2,
+   "order": 12,
+   "title": "Organize validated records into a frequency table or ordered list and reconcile the total with the valid n",
+   "new_element": "Reconciliation check: frequencies (or the count of listed values) equal the valid n",
+   "cases": "Start with clean, complete supplied data (20-30 records, 3-6 categories), then the student's own validated data. For categorical data, the frequencies sum to the valid n. For numerical data (whole or half units), the count of values in the ordered list equals the valid n. One case where the totals match but a duplicate remains, to show the check is a consistency check, not proof",
+   "prior": [
+    {
+     "skill": "Fill in a table / tally",
+     "topic": "primary.data.fill-table",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Add a few counts within 100",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Validated records",
+     "topic": "subgoal:validate-records",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Valid n",
+     "topic": "subgoal:missing-vs-zero",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.count.skips-or-double-counts-objects",
+    "mc.reasoning-language.judges-work-by-final-answer"
+   ],
+   "standards": [
+    "6.SP.B.5.a"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "display-by-variable-type",
+   "stage": 2,
+   "order": 13,
+   "title": "Choose and make the display that fits the variable type: scaled bar graph for categories, line plot (dot plot) for numerical data",
+   "new_element": "Display choice driven by the variable type",
+   "cases": "Categorical -> bar graph (scale of 1, 2 or 5); numerical -> line plot (dot plot) with a complete scale including empty values and fractional marks; numerical labels that are really categories (bus-route numbers). Histograms and box plots are not made here (owned by secondary-t5-15)",
+   "prior": [
+    {
+     "skill": "Choose a graph type that fits the data (bar/picture graph vs line plot only)",
+     "topic": "primary.data.choose-graph-type",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Make a correctly scaled, labeled bar graph independently",
+     "topic": "primary.data.make-bar-graph",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Make a line plot with fractional units",
+     "topic": "v2.extension.fraction-dot-plots",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Organized table reconciled with valid n",
+     "topic": "subgoal:tally-with-total-check",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.case-values-instead-of-distribution-frequencies",
+    "mc.data-displays.data-values-as-equal-ticks"
+   ],
+   "standards": [
+    "6.SP.B.4",
+    "6.12A",
+    "MA.5.DP.1.1",
+    "MA.7.DP.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "summarize-categorical",
+   "stage": 2,
+   "order": 14,
+   "title": "Summarize categorical data: n, modal category (including ties), how many more, and what fraction",
+   "new_element": "The modal category vs 'most students' (a part of the whole distribution)",
+   "cases": "Clear mode; tie (two modal categories, both reported); mode chosen by less than half of all responses",
+   "prior": [
+    {
+     "skill": "Display by variable type",
+     "topic": "subgoal:display-by-variable-type",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Fraction as part of a whole",
+     "topic": "primary.fractions.fraction-as-part-of-whole",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.tied-maxima-reported-as-no-mode",
+    "mc.data-displays.names-one-of-tied",
+    "mc.statistics.plurality-as-majority"
+   ],
+   "standards": [
+    "6.SP.B.5",
+    "6.12D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "relative-frequency-percent-bar",
+   "stage": 2,
+   "order": 15,
+   "title": "Summarize categorical data with a relative frequency table and a percent bar graph, and describe the distribution through shares",
+   "new_element": "Percent-based summaries and displays of a categorical variable: relative frequency table (count and percent per category, totaling 100%) and one 100% segmented percent bar",
+   "cases": "Valid n of 10, 20, 25 or 50 first (exact percents, no calculator); then the student's own data with an awkward n (e.g. 26), percents rounded to whole percents so the total may read 99% or 101% (explain why); compare two categories by share ('pizza is 40%, more than twice salad's 20%'); mode read from the table, including a tie",
+   "prior": [
+    {
+     "skill": "Categorical summary: n, mode, fraction of the whole",
+     "topic": "subgoal:summarize-categorical",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Percent as a rate per 100; find the percent a part is of a whole (6.RP.A.3.c)",
+     "topic": "primary.ratios.what-percentage-is-this",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Valid n",
+     "topic": "subgoal:missing-vs-zero",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.equal-parts-regardless-of-share",
+    "mc.data-displays.number-of-categories-as-total"
+   ],
+   "standards": [
+    "6.12D",
+    "6A.14F"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "summarize-numerical",
+   "stage": 2,
+   "order": 16,
+   "title": "Summarize numerical data in context: n, a center, a measure of spread (IQR), and one shape remark",
+   "new_element": "Center + spread together as the summary of one distribution",
+   "cases": "Counting-based route first: median and IQR (Progressions pp.187-188). Range is also computed (TEKS 6.12C, MA.6.DP.1.2) but never replaces the IQR. Mean (with MAD where secondary-t5-15 has taught it, otherwise with IQR) as the second route. Odd and even n; unordered list; one extreme value; cluster or gap; 7-15 values, whole or half units",
+   "prior": [
+    {
+     "skill": "Describe a distribution by center, spread and shape: median, quartiles and IQR, the mean, dot-plot reading (6.SP.A.2-3, 6.SP.B.4-5); checked by an entry probe with targeted practice because the source goal does not name quartiles/IQR explicitly",
+     "topic": "secondary-t5-15-statistical-questions-and-data-distributions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Display by variable type",
+     "topic": "subgoal:display-by-variable-type",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Valid n",
+     "topic": "subgoal:missing-vs-zero",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.center-alone-summarizes-distribution",
+    "mc.statistics.max-as-range",
+    "mc.statistics.median-without-sorting"
+   ],
+   "standards": [
+    "6.SP.A.2",
+    "6.SP.A.3",
+    "6.SP.B.5.c",
+    "6.12B",
+    "6.12C",
+    "6.13A",
+    "MA.6.DP.1.2",
+    "MA.6.DP.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "choose-summary-for-context",
+   "stage": 2,
+   "order": 17,
+   "title": "Choose a center and a spread measure that fit the shape of the data and the question",
+   "new_element": "Choosing center and spread measures together by shape and context (6.SP.B.5.d)",
+   "cases": "Numerical only: symmetric data first (mean or median both defensible, with MAD or IQR); then data with a long tail or one extreme value (median with IQR); then how adding or changing one value moves the mean, median, range and IQR. Only measures already learned. (Categorical summaries are handled in summarize-categorical and relative-frequency-percent-bar, not here)",
+   "prior": [
+    {
+     "skill": "Center + spread summary",
+     "topic": "subgoal:summarize-numerical",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Calculate the mean",
+     "topic": "primary.data.calculate-mean",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Distinguish the mean from an individual observation (ancestor through secondary-t5-15; leveling-out meaning checked in the entry probe)",
+     "topic": "primary.data.interpret-mean",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.mean-always-best-summary",
+    "mc.statistics.range-as-reliable-spread"
+   ],
+   "standards": [
+    "6.SP.B.5.c",
+    "6.SP.B.5.d",
+    "6.12C",
+    "MA.6.DP.1.6",
+    "MA.7.DP.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "evidence-based-conclusion",
+   "stage": 2,
+   "order": 18,
+   "title": "Write a conclusion about the observed group that answers the question, cites a summary value and mentions variation",
+   "new_element": "A claim backed by evidence that includes variability",
+   "cases": "Categorical (mode plus shares) and numerical (center plus spread); claim + number + variation ('pizza was chosen most, by 40%, but 8 of 25 chose tacos'); conclusion about the observed group only; valid n stated",
+   "prior": [
+    {
+     "skill": "Question-conclusion match",
+     "topic": "subgoal:question-conclusion-match",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Categorical summary",
+     "topic": "subgoal:summarize-categorical",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Numerical summary",
+     "topic": "subgoal:summarize-numerical",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Choose a summary",
+     "topic": "subgoal:choose-summary-for-context",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.mean-as-every-individual-value",
+    "mc.statistics.single-case-instead-of-distribution"
+   ],
+   "standards": [
+    "6.SP.B.5",
+    "6.SP.B.5.c",
+    "6.12C",
+    "6.12D",
+    "6.13A",
+    "MA.6.DP.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "selection-coverage",
+   "stage": 3,
+   "order": 19,
+   "title": "Name who the way cases were chosen left out of the target group, and why that could change the answer",
+   "new_element": "Coverage gap: the part of the target group the selection method missed, linked to the variable",
+   "cases": "Convenience group (kids at soccer practice); volunteers; wrong subgroup; class census with a question about the grade. No random-selection procedure: why random samples tend to be representative is 7.SP.A.1 (secondary-t5-25)",
+   "prior": [
+    {
+     "skill": "Observed vs target group",
+     "topic": "subgoal:measured-vs-target-group",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Evaluate selectively collected data",
+     "topic": "primary.data.evaluate-data-set-reliability",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Case list from a plan",
+     "topic": "subgoal:collection-plan-execute",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.large-sample-cures-bias",
+    "mc.statistics.no-sample-supports-population-claim"
+   ],
+   "standards": [
+    "6.SP.B.5.b"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "nonresponse-bias",
+   "stage": 3,
+   "order": 20,
+   "title": "Explain how people who do not answer can change the group the data represent",
+   "new_element": "Nonresponse as a possible source of bias",
+   "cases": "Everyone on the list asked (census or planned list) but participation incomplete; reasons for not answering unrelated vs plausibly related to the variable",
+   "prior": [
+    {
+     "skill": "Coverage gap",
+     "topic": "subgoal:selection-coverage",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Missing vs zero, valid n",
+     "topic": "subgoal:missing-vs-zero",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.nonrespondents-answer-like-respondents"
+   ],
+   "standards": [
+    "6.SP.B.5.b"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "scope-matched-conclusion",
+   "stage": 3,
+   "order": 21,
+   "title": "Match the scope of a conclusion to how the data were collected",
+   "new_element": "Separating a description of the observed group from claims about a larger group",
+   "cases": "Census of the target group: state the observed result directly, with no hedge. Convenience or volunteer group: restrict the conclusion to the respondents and explain why the larger-group question stays unanswered. Nonresponse: name who is missing. A measurement-rule limit. No sample-to-population inference (7.SP.A.1-2, secondary-t5-25)",
+   "prior": [
+    {
+     "skill": "Evidence-based conclusion",
+     "topic": "subgoal:evidence-based-conclusion",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Observed vs target group",
+     "topic": "subgoal:measured-vs-target-group",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Coverage gap",
+     "topic": "subgoal:selection-coverage",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Nonresponse bias",
+     "topic": "subgoal:nonresponse-bias",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.sample-only-conclusion-worthless",
+    "mc.statistics.hedge-word-fixes-overclaim",
+    "mc.statistics.census-result-hedged"
+   ],
+   "standards": [
+    "6.SP.B.5",
+    "6.SP.B.5.b"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "targeted-revision",
+   "stage": 3,
+   "order": 22,
+   "title": "Propose one change to the investigation that fixes a diagnosed weakness",
+   "new_element": "Matching a design change to a diagnosed limitation",
+   "cases": "One weakness at a time: who was asked (convenience group -> ask the whole target group or the whole intended list), leading wording, nonresponse (follow-up), unclear measurement rule",
+   "prior": [
+    {
+     "skill": "Scope-matched conclusion",
+     "topic": "subgoal:scope-matched-conclusion",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Iteration in the cycle",
+     "topic": "subgoal:revisit-earlier-phase",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Collection rule",
+     "topic": "subgoal:observation-definition",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Neutral wording",
+     "topic": "subgoal:neutral-prompt",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Collection plan and case list",
+     "topic": "subgoal:collection-plan-execute",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.more-data-fixes-every-design-flaw"
+   ],
+   "standards": [
+    "6.1B",
+    "6.SP.B.5.b"
+   ],
+   "scope": "core"
+  }
+ ]
+}

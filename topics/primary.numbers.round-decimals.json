@@ -1,0 +1,771 @@
+{
+ "id": "primary.numbers.round-decimals",
+ "title": "Round decimals",
+ "strand": "Numbers & Operations",
+ "grade": "5",
+ "grade_note": "5",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Given a decimal (up to thousandths; reading, comparing and ordering thousandths is taught at the start of this topic) and a place (nearest whole, tenth or hundredth), name the two consecutive values at that place the number lies between (including across a 9, such as 2.97 between 2.9 and 3.0), mark them and the halfway value on a number line, tell which one is closer, and explain that an exact tie rounds up by convention. Order three to five decimals through thousandths in either direction and justify the order by place value or number-line placement."
+  },
+  {
+   "stage": 2,
+   "text": "Round decimals with up to three decimal places (whole part below 1,000) in one step from the original number to the nearest whole number, tenth or hundredth, and to the nearest ten or hundred. Include halfway cases (5 rounds up), values already at that place, and rounding up across one or more 9s (4.97 -> 5.0, 9.995 -> 10.00). When the task asks for a number of decimal places, show it with trailing zeros (8.0); otherwise accept numerically equivalent forms (8 or 8.0)."
+  },
+  {
+   "stage": 3,
+   "text": "In money, measurement and everyday contexts where the item gives the computed result and any reporting instruction or accuracy limit: choose and justify the place to round to (cents, whole items, a stated reporting place), decide when the context requires rounding up or down instead of to the nearest, report the result as an approximation with its unit, and explain why a report that explicitly claims more accuracy than the stated limit supports is misleading."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "5.NBT.A.4",
+   "5.NBT.A.3.a",
+   "5.NBT.A.3.b",
+   "5.NBT.A.1"
+  ],
+  "teks": [
+   "5.2B",
+   "5.2C"
+  ],
+  "best": [
+   "MA.5.NSO.1.4",
+   "MA.5.NSO.1.5"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.numbers.decimals-place-value",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "thousandths-bridge",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.round-to-tens-hundreds",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "bracket-neighbors",
+   "kind": "required",
+   "role": "transfer",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "thousandths-bridge",
+   "stage": 1,
+   "order": 1,
+   "title": "Extend decimal place value to thousandths: read, write, compare, order and place numbers with three decimal places",
+   "new_element": "The thousandths place (0.001, one tenth of a hundredth)",
+   "cases": "Read and write 0.004, 2.035 vs 2.35 (zero placeholder), 0.285; unit relationships (10 thousandths = 1 hundredth, 0.001 is one tenth of 0.01); equivalence 3.4 = 3.40 = 3.400; comparisons of different lengths (3.449 vs 3.45, 0.4 vs 0.399) with >, =, <; order three to five multi-digit decimals through thousandths from least to greatest and from greatest to least, including unequal decimal lengths and equivalent values (3.45, 3.449, 3.405, 3.450), justified by place value and by placement on a scaled number line; place 0.284 and 0.285 on a number line from 0.28 to 0.29 partitioned into ten equal parts.",
+   "prior": [
+    {
+     "skill": "Read, write, compare and place decimals to hundredths, with equivalence such as 0.5 = 0.50 (L1 source scope)",
+     "topic": "primary.numbers.decimals-place-value",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "10 hundredths = 1 tenth, 10 tenths = 1 (5.NBT.A.1 at the hundredths level)",
+     "topic": "primary.numbers.decimals-place-value",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.placeholder-zero-dropped",
+    "mc.decimals.more-fractional-positions-means-greater",
+    "mc.fractions-concept.renaming-changes-amount"
+   ],
+   "standards": [
+    "5.NBT.A.3.a",
+    "5.NBT.A.3.b",
+    "5.NBT.A.1",
+    "5.2B",
+    "MA.5.NSO.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "rounding-place",
+   "stage": 1,
+   "order": 2,
+   "title": "Name the rounding unit and find the rounding digit and the next digit",
+   "new_element": "The rounding place as a unit (1, 0.1 or 0.01) that sets the spacing of the allowed answers",
+   "cases": "Numbers 0-100 with 1-3 decimal places, then up to 1,000. Targets: nearest whole (unit 1), tenth (0.1), hundredth (0.01). Include numbers where tens and tenths digits differ (46.381), a zero in the rounding place (5.03 to the nearest tenth), and shorter numerals than the target place (4.2 to hundredths).",
+   "prior": [
+    {
+     "skill": "Read decimals to thousandths and name the place of each digit (5.NBT.A.3.a)",
+     "topic": "subgoal:thousandths-bridge",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Nested base-ten units through thousandths",
+     "topic": "subgoal:thousandths-bridge",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.decimals-are-discrete",
+    "mc.decimals.tenths-as-tens"
+   ],
+   "standards": [
+    "5.NBT.A.4",
+    "5.NBT.A.3.a",
+    "5.2C",
+    "MA.5.NSO.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "bracket-neighbors",
+   "stage": 1,
+   "order": 3,
+   "title": "Name the two consecutive values at the rounding place that a decimal lies between (no 9 in the rounding place)",
+   "new_element": "Bracketing a decimal between consecutive multiples of the rounding unit",
+   "cases": "To wholes (7.6 between 7 and 8), tenths (3.47 between 3.4 and 3.5), hundredths (0.284 between 0.28 and 0.29). Values below 1 included. No 9 in the rounding place yet; values already on the grid excluded at first. Number-line models allowed at entry.",
+   "prior": [
+    {
+     "skill": "Rounding unit and rounding digit",
+     "topic": "subgoal:rounding-place",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Locate decimals on a number line diagram (4.NF.C.6), extended to thousandths",
+     "topic": "subgoal:thousandths-bridge",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Whole-number rounding as 'nearest multiple of 10 or 100' (4.NBT.A.3), reused with smaller units",
+     "topic": "primary.numbers.round-to-tens-hundreds",
+     "level": "accurate",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.decimals-are-discrete",
+    "mc.decimals.brackets-without-requested-grid"
+   ],
+   "standards": [
+    "5.NBT.A.4",
+    "5.2C",
+    "MA.5.NSO.1.5",
+    "MA.5.NSO.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "bracket-across-9",
+   "stage": 1,
+   "order": 4,
+   "title": "Name the upper neighbor when it crosses one place (9 in the rounding place, single regrouping)",
+   "new_element": "Regrouping inside the upper neighbor (29 tenths + 1 tenth = 30 tenths = 3.0)",
+   "cases": "2.97 between 2.9 and 3.0; 0.295 between 0.29 and 0.30; 19.98 between 19 and 20 (wholes); 0.96 between 0.9 and 1.0. Only one regrouping per item; runs of 9s (9.96 -> upper neighbor 10.0) are left to carry-chain.",
+   "prior": [
+    {
+     "skill": "Bracketing without a 9",
+     "topic": "subgoal:bracket-neighbors",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "10 tenths = 1 whole, 10 hundredths = 1 tenth (5.NBT.A.1)",
+     "topic": "primary.numbers.decimals-place-value",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Next whole number across a 9 within 100 (29 -> 30)",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.rollover-carry-lost",
+    "mc.decimals.ten-or-more-in-one-place"
+   ],
+   "standards": [
+    "5.NBT.A.4",
+    "5.NBT.A.1",
+    "5.2C",
+    "MA.5.NSO.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "halfway-value",
+   "stage": 1,
+   "order": 5,
+   "title": "Locate the halfway value between the two neighbors",
+   "new_element": "The midpoint of a rounding interval as a 5 in the next place",
+   "cases": "Halfway at tenths for a whole grid (7.5), hundredths for a tenths grid (3.45), thousandths for a hundredths grid (0.075, 0.285). Supplied interval partitioned into ten equal parts.",
+   "prior": [
+    {
+     "skill": "Bracketing neighbors, including across a 9",
+     "topic": "subgoal:bracket-across-9",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Equivalent decimals with trailing zeros (3.4 = 3.40) and reading a partitioned decimal number line to thousandths",
+     "topic": "subgoal:thousandths-bridge",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.neighbors-wrong-precision"
+   ],
+   "standards": [
+    "5.NBT.A.4",
+    "5.NBT.A.3.a",
+    "5.2C",
+    "MA.5.NSO.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "closer-neighbor",
+   "stage": 1,
+   "order": 6,
+   "title": "Explain rounding as choosing the closer neighbor by comparing the number with the halfway value",
+   "new_element": "Nearest-neighbor meaning of rounding",
+   "cases": "Numbers strictly below or above the midpoint, including one thousandth away (3.449 vs 3.45, 3.451); upward and downward cases. Number-line position, no subtraction of distances needed.",
+   "prior": [
+    {
+     "skill": "Halfway value",
+     "topic": "subgoal:halfway-value",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Compare decimals to thousandths, including different lengths (5.NBT.A.3.b)",
+     "topic": "subgoal:thousandths-bridge",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.rounding-always-decreases",
+    "mc.decimals.more-fractional-positions-means-greater",
+    "mc.decimals.shorter-is-larger",
+    "mc.decimals.truncates-instead-of-rounding"
+   ],
+   "standards": [
+    "5.NBT.A.4",
+    "5.NBT.A.3.b",
+    "5.2C",
+    "MA.5.NSO.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "tie-convention",
+   "stage": 1,
+   "order": 7,
+   "title": "Recognize an exact tie and apply the US convention 'exactly halfway rounds up'",
+   "new_element": "A convention (round half up) settles equal-distance ties",
+   "cases": "6.25, 6.250, 3.5, 0.075 (exact ties) contrasted with 6.251 (above halfway) and 6.249 (below). All numerals within thousandths. Nonnegative numbers only.",
+   "prior": [
+    {
+     "skill": "Nearest-neighbor meaning",
+     "topic": "subgoal:closer-neighbor",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Halfway value",
+     "topic": "subgoal:halfway-value",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.halfway-rounds-either-way",
+    "mc.place-value.halfway-tie-confusion"
+   ],
+   "standards": [
+    "5.NBT.A.4",
+    "5.2C",
+    "MA.5.NSO.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "next-digit-rule",
+   "stage": 2,
+   "order": 8,
+   "title": "Round in one step with the next-digit rule (0-4 down, 5-9 up), one discarded digit, no carry",
+   "new_element": "A digit procedure that encodes the midpoint comparison",
+   "cases": "Tenths to wholes, hundredths to tenths, thousandths to hundredths; exactly one discarded digit in every item (several discarded digits wait for direct-not-chain); deciding digits 0-4, 5 and 6-9; rounding place at the left and in the middle (12.384 to hundredths). No 9 in the rounding place, and results that do not end in 0 (format comes next).",
+   "prior": [
+    {
+     "skill": "Nearest-neighbor meaning and tie convention",
+     "topic": "subgoal:tie-convention",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Find the rounding digit and the deciding digit",
+     "topic": "subgoal:rounding-place",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Bracketing neighbors",
+     "topic": "subgoal:bracket-neighbors",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.rounding-increments-higher-place",
+    "mc.decimals.rounding-wrong-digit",
+    "mc.place-value.keeps-lower-digits-after-rounding"
+   ],
+   "standards": [
+    "5.NBT.A.4",
+    "5.2C",
+    "MA.5.NSO.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "write-requested-places",
+   "stage": 2,
+   "order": 9,
+   "title": "Show the requested place in the answer with trailing zeros, knowing this is notation and not a change of value",
+   "new_element": "A trailing zero can display the requested place without changing the value (format versus value)",
+   "cases": "No-carry results ending in 0: 5.03 -> 5.0 (tenth), 6.402 -> 6.40 (hundredth), 12.04 -> 12.0. Contrast items that say 'write your answer with one decimal place' with items that do not: 5 and 5.0 are the same correct value, and both are accepted unless a format is requested.",
+   "prior": [
+    {
+     "skill": "Next-digit rule",
+     "topic": "subgoal:next-digit-rule",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Equivalent decimals with trailing zeros (3.4 = 3.40 = 3.400)",
+     "topic": "subgoal:thousandths-bridge",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.fractions-concept.rejects-equivalent-shorter-decimal-answers",
+    "mc.decimals.omits-required-trailing-zero-display",
+    "mc.fractions-concept.renaming-changes-amount"
+   ],
+   "standards": [
+    "5.NBT.A.4",
+    "5.NBT.A.3.b",
+    "5.2C",
+    "MA.5.NSO.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "already-on-grid",
+   "stage": 2,
+   "order": 10,
+   "title": "Leave values already on the requested grid unchanged",
+   "new_element": "Rounding does not change a value that is already a multiple of the rounding unit",
+   "cases": "4, 4.2, 4.200 and 0.000 rounded to tenths or hundredths; inputs with fewer decimal places than requested (4.2 to hundredths -> 4.20 when two places are requested). No carries.",
+   "prior": [
+    {
+     "skill": "Next-digit rule",
+     "topic": "subgoal:next-digit-rule",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Requested-place format versus value",
+     "topic": "subgoal:write-requested-places",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.rounding-must-change-number",
+    "mc.fractions-concept.renaming-changes-amount"
+   ],
+   "standards": [
+    "5.NBT.A.4",
+    "5.2C",
+    "MA.5.NSO.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "carry-one",
+   "stage": 2,
+   "order": 11,
+   "title": "Round up when the rounding digit is 9 (one carry), writing the requested place",
+   "new_element": "One carry into the next place while rounding up",
+   "cases": "2.96 -> 3.0 (tenth, across the decimal point); 0.97 -> 1.0; 4.196 -> 4.20 (hundredth); 19.5 -> 20 (whole). Exactly one discarded digit and one carry per item; the requested format is applied to the carried result.",
+   "prior": [
+    {
+     "skill": "Next-digit rule",
+     "topic": "subgoal:next-digit-rule",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Upper neighbor across a 9",
+     "topic": "subgoal:bracket-across-9",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Requested-place format",
+     "topic": "subgoal:write-requested-places",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.rollover-carry-lost",
+    "mc.decimals.ten-or-more-in-one-place"
+   ],
+   "standards": [
+    "5.NBT.A.4",
+    "5.NBT.A.1",
+    "5.2C",
+    "MA.5.NSO.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "carry-chain",
+   "stage": 2,
+   "order": 12,
+   "title": "Round up through a run of 9s (chained carries)",
+   "new_element": "Chained carrying across several places",
+   "cases": "Short warm-up entry probe first: successors across runs of 9s (199 -> 200, 999 -> 1000, 99 hundredths -> 100 hundredths); students not yet fluent get targeted, supported untimed practice before timed items. Then 9.96 -> 10.0 (tenth); 9.995 -> 10.00 (hundredth); 99.96 -> 100.0; 2.996 -> 3.00; 199.97 -> 200.0. Exactly one discarded digit; whole part below 1,000.",
+   "prior": [
+    {
+     "skill": "One carry while rounding",
+     "topic": "subgoal:carry-one",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Next whole number across runs of 9s beyond 100 (199 -> 200, 999 -> 1000); ancestor via round-to-tens-hundreds, checked by the warm-up entry probe",
+     "topic": "primary.numbers.number-sense-to-1000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.add-sub.carry-chain-stops-after-one-transfer",
+    "mc.decimals.rounding-overflow-left-in-fractional-block"
+   ],
+   "standards": [
+    "5.NBT.A.4",
+    "5.NBT.A.1",
+    "5.2C",
+    "MA.5.NSO.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "direct-not-chain",
+   "stage": 2,
+   "order": 13,
+   "title": "Round directly from the original number when several digits are dropped (no chain rounding)",
+   "new_element": "Only the original deciding digit counts, not an intermediate rounded value",
+   "cases": "First time several digits are discarded: thousandths to tenths and wholes, hundredths to wholes; traps such as 2.449 -> 2.4 (not 2.45 -> 2.5) and 4.449; then interleaved with carry, tie, zero and on-grid cases across all three target places (combining earlier components, used as transfer).",
+   "prior": [
+    {
+     "skill": "Values already on the grid (with the next-digit rule and format)",
+     "topic": "subgoal:already-on-grid",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Chained carries",
+     "topic": "subgoal:carry-chain",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.rounds-in-steps"
+   ],
+   "standards": [
+    "5.NBT.A.4",
+    "5.2C",
+    "MA.5.NSO.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "decimal-to-tens-hundreds",
+   "stage": 2,
+   "order": 14,
+   "title": "Round a decimal to the nearest ten or hundred",
+   "new_element": "A rounding unit larger than 1 (10 or 100) applied to a decimal: all decimal digits are dropped and only the original deciding digit counts",
+   "cases": "347.82 to the nearest ten (350) and hundred (300); 62.5 to the nearest ten (60); 155.04 to the nearest ten (160) and hundred (200); chain traps such as 349.96 to the nearest hundred (300, not 349.96 -> 350 -> 400) and 44.9 to the nearest ten (40); carries such as 396.7 to the nearest ten (400). Whole part below 1,000; nonnegative only; mixed with earlier whole, tenth and hundredth targets for transfer.",
+   "prior": [
+    {
+     "skill": "Direct rounding from the original number when several digits are dropped",
+     "topic": "subgoal:direct-not-chain",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Round whole numbers to the nearest 10 or 100 (4.NBT.A.3)",
+     "topic": "primary.numbers.round-to-tens-hundreds",
+     "level": "accurate",
+     "role": "transfer"
+    },
+    {
+     "skill": "Name the rounding place and the deciding digit",
+     "topic": "subgoal:rounding-place",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.rounds-in-steps",
+    "mc.decimals.tenths-decides-whole-number-rounding"
+   ],
+   "standards": [
+    "5.NBT.A.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "money-cent-dollar",
+   "stage": 3,
+   "order": 15,
+   "title": "Round money to the nearest cent and to the nearest dollar",
+   "new_element": "Mapping cent = hundredth place and dollar = ones place",
+   "cases": "$12.345 -> $12.35; gas price $3.499 -> $3.50; $7.995 -> $8.00; $18.49 -> $18 (nearest dollar); a supplied tax amount of $0.433 -> $0.43. All amounts within thousandths of a dollar.",
+   "prior": [
+    {
+     "skill": "Direct rounding to hundredths and wholes",
+     "topic": "subgoal:direct-not-chain",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Hundredths as parts of a whole (5.NBT.A.1)",
+     "topic": "primary.numbers.decimals-place-value",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.money.nearest-cent-rounded-to-tenths",
+    "mc.money.cent-not-smallest-unit"
+   ],
+   "standards": [
+    "5.NBT.A.4",
+    "5.2C",
+    "MA.5.NSO.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "justify-diagnose",
+   "stage": 3,
+   "order": 16,
+   "title": "Justify a rounding result and diagnose a wrong answer or explanation",
+   "new_element": "Evaluating someone else's rounding argument",
+   "cases": "Worked examples with truncation, wrong deciding digit, tie explained as 'closer', carry errors (4.10), chain rounding, and a decimal rounded to the nearest ten using the tenths digit.",
+   "prior": [
+    {
+     "skill": "Neighbors, halfway value, nearest meaning, tie convention",
+     "topic": "subgoal:tie-convention",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Direct rounding across all cases",
+     "topic": "subgoal:direct-not-chain",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Rounding a decimal to the nearest ten or hundred",
+     "topic": "subgoal:decimal-to-tens-hundreds",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.correct-answer-needs-no-justification"
+   ],
+   "standards": [
+    "5.NBT.A.4",
+    "5.2C",
+    "MA.5.NSO.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "approx-not-equal",
+   "stage": 3,
+   "order": 17,
+   "title": "Treat a rounded value as an approximation, not an equal value",
+   "new_element": "A rounded report means 'about', not 'equals'",
+   "cases": "Use 'about' before introducing the symbol ≈. Include changed values (2.746 ≈ 2.75) and unchanged grid values (4.20 = 4.2).",
+   "prior": [
+    {
+     "skill": "Comparison symbols >, =, < for decimals (5.NBT.A.3.b)",
+     "topic": "subgoal:thousandths-bridge",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Values already on the grid",
+     "topic": "subgoal:already-on-grid",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.rounded-value-treated-as-exact"
+   ],
+   "standards": [
+    "5.NBT.A.4",
+    "5.NBT.A.3.b",
+    "5.2B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "choose-place-from-purpose",
+   "stage": 3,
+   "order": 18,
+   "title": "Choose the rounding place a context or reporting instruction calls for and round a given result to it",
+   "new_element": "The place to round to is set by the reporting purpose or a stated instruction",
+   "cases": "$10 shared equally by three people, share supplied as $3.333 -> about $3.33 each (an approximate share, not a payment plan that must total $10.00); whole people or objects; a route of 12.746 miles reported in whole miles on an overview map and in tenths in a trip log; an explicit instruction such as 'Report each piece's length to the nearest tenth of an inch.' Every over-precise result is supplied in the item, with at most three decimal places. Extension, scaffolded and outside the mastery check: longer calculator displays such as 3.3333333 (display supplied, no calculator used), after showing that the same next-digit rule still applies.",
+   "prior": [
+    {
+     "skill": "Round money to cents and dollars",
+     "topic": "subgoal:money-cent-dollar",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Rounded value is an approximation",
+     "topic": "subgoal:approx-not-equal",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.wrong-rounding-place",
+    "mc.estimation.decimal-length-guarantees-accuracy"
+   ],
+   "standards": [
+    "5.NBT.A.4",
+    "5.2C",
+    "MA.5.NSO.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "context-direction",
+   "stage": 3,
+   "order": 19,
+   "title": "Recognize when the context forces rounding up or down instead of to the nearest",
+   "new_element": "Direction of rounding set by the context",
+   "cases": "Need 2.2 lb of flour sold in 1-lb bags -> buy 3; 4.1 gallons of paint sold in 1-gallon cans -> 5 cans; $20 budget for items at $3.40 each, quotient supplied as about 5.88 -> at most 5 items; mixed with ordinary nearest cases. All needed quotients and capacities are given in the item.",
+   "prior": [
+    {
+     "skill": "Choose the place from the purpose",
+     "topic": "subgoal:choose-place-from-purpose",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Bracketing neighbors (the two candidate answers)",
+     "topic": "subgoal:bracket-neighbors",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.rounds-nearest-when-context-needs-direction"
+   ],
+   "standards": [
+    "5.NBT.A.4",
+    "MA.5.NSO.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "unsupported-precision",
+   "stage": 3,
+   "order": 20,
+   "title": "Reject a report that explicitly claims more accuracy than a stated measurement limit supports",
+   "new_element": "A stated accuracy limit marks which reported digits carry information; an explicit claim of accuracy beyond it claims more than is known",
+   "cases": "The accuracy limit, the explicit accuracy claim and the reporting instruction for the replacement are all stated in the item: 'The stopwatch is accurate only to about a tenth of a second, but the report says the time was measured to the nearest thousandth of a second: 12.346 s. Rewrite the time to the nearest tenth of a second.'; a trail length known only to the nearest tenth of a mile, but a sign claims the length is exact to the thousandth: 3.217 miles; a scale accurate to the nearest tenth of a pound, but a label claims the weight to the nearest thousandth: 2.375 lb. Students reject the claim, cite the stated limit, and give the replacement at the instructed place. Displayed digits alone are never treated as a claim. No rule that a tool's smallest mark fixes the places of a calculated result; no significant figures or error propagation.",
+   "prior": [
+    {
+     "skill": "Choose the place from a purpose or stated instruction",
+     "topic": "subgoal:choose-place-from-purpose",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Direct rounding to a named place",
+     "topic": "subgoal:direct-not-chain",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.decimal-length-guarantees-accuracy"
+   ],
+   "standards": [
+    "5.NBT.A.4",
+    "MA.5.NSO.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "round-last",
+   "stage": 3,
+   "order": 21,
+   "title": "Extension (non-gating): see how rounding in the middle of a calculation can change the result",
+   "new_element": "Rounding an intermediate value can change the final result, so unless the task's rule says otherwise, keep unrounded values and round once at the end",
+   "cases": "The transaction rule is stated in the item, for example 'The store multiplies the exact price per pencil by the number of pencils and rounds the total to the nearest cent.' Both computations are supplied: $1.249 x 10 = $12.49 vs $1.25 x 10 = $12.50. Also a sum of three supplied unit prices to thousandths, rounded each time vs once. Contrast with an item whose stated rule rounds each item price first.",
+   "prior": [
+    {
+     "skill": "Choose the place from the purpose",
+     "topic": "subgoal:choose-place-from-purpose",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Round money to the cent",
+     "topic": "subgoal:money-cent-dollar",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.always-rounds-only-final-result",
+    "mc.decimals.intermediate-precision-always-invalid"
+   ],
+   "standards": [
+    "5.NBT.A.4"
+   ],
+   "scope": "extension"
+  }
+ ]
+}

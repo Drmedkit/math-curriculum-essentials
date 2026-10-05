@@ -1,0 +1,966 @@
+{
+ "id": "primary.measurement.convert-area-units",
+ "title": "Convert area units: square units, acres and hectares",
+ "strand": "Measurement",
+ "grade": "5",
+ "grade_note": "5",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Show with a labeled grid drawing that 1 sq yd is 3 rows of 3 sq ft (9 sq ft), 1 sq ft is 12 rows of 12 sq in (144 sq in) and 1 m^2 is 100 rows of 100 cm^2 (10,000 cm^2); state the area factor for a named unit pair (and for an unfamiliar length factor such as 5) as the length factor used twice; and explain that a region's area stays the same when only the unit changes."
+  },
+  {
+   "stage": 2,
+   "text": "Convert customary areas without a calculator: sq yd to sq ft for 1-20 sq yd, sq ft to sq in for 1-9 sq ft, sq yd to sq in for 1-3 sq yd; convert back only for exact multiples (sq ft to sq yd up to 180 sq ft; sq in to sq ft up to 1,296 sq in); use quarter-square-foot amounts from 1/4 through 9 sq ft and the matching multiples of 36 sq in (72 sq in = 1/2 sq ft; 2 1/2 sq ft = 360 sq in). Convert between cm^2 and m^2 in both directions for 0.01-10 m^2 with decimals to hundredths. Choose a sensible square unit for a context. Use hectares (1 ha = 10,000 m^2, supplied) and acres (1 acre = 43,560 sq ft, supplied) for land in bounded cases. At least 9 of 10 items correct with unit labels (provisional, untimed)."
+  },
+  {
+   "stage": 3,
+   "text": "Explain with labeled nested arrays why a length factor k gives an area factor k x k, including the composed case 1 yd = 36 in, where 1 sq yd = 9 x 144 = 1,296 sq in; explain why an established area factor (144, 1,296, 10,000, or 43,560 sq ft per acre) is used once and never squared; solve two- or three-step problems that find a rectangle's area, convert it, and use it for a price, a tile count or a land comparison; and, when a material is sold only in whole square yards, decide how many to buy by locating the area between consecutive multiples of 9."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "5.MD.A.1",
+   "5.NBT.A.2",
+   "4.MD.A.1",
+   "3.MD.C.7.a",
+   "3.MD.C.7.b",
+   "3.OA.C.7",
+   "4.NBT.B.5"
+  ],
+  "teks": [
+   "5.7A"
+  ],
+  "best": [
+   "MA.5.M.1.1"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.measurement.area-rectangle-formula",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "sqyd-as-3x3",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.measurement.convert-length-simple",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "sqyd-as-3x3",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.squares-powers",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "justify-squared-factor",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.numbers.multiply-1-by-2-3-digits",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "sqft-144",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.multiply-1-by-2-3-digits",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "customary-large-to-small",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.multiply-by-10-100-1000",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "sqm-10000",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.divide-by-10-100-1000",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "metric-area-both-directions",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.division-facts",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "customary-small-to-large",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.fractions.fraction-of-quantity",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "customary-fractional",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.fractions.mixed-numbers-improper-fractions-understand",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "customary-mixed",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.numbers.partial-quotients-division",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "round-up-purchase",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.numbers.multiply-2-by-2-digits",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "customary-large-to-small",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.long-division",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "customary-small-to-large",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.mental-math-with-zeros",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "hectare",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.calculator-reasoned-use",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "acre",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.measurement.convert-length-decimals",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "metric-area-both-directions",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "sqyd-as-3x3",
+   "stage": 1,
+   "order": 1,
+   "title": "Re-tile 1 square yard as a 3-by-3 array of square feet",
+   "new_element": "A larger square unit is subdivided in both directions into an array of smaller square units",
+   "cases": "Tiles or grid paper first, then a sketch; 1 yd = 3 ft used on both edges (a compact reference card of length equivalences is allowed); smallest factor, so the whole array can be drawn. All items no calculator.",
+   "prior": [
+    {
+     "skill": "Area as count of unit squares with no gaps or overlaps",
+     "topic": "primary.measurement.area-unit-squares",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Rectangle area as rows x columns",
+     "topic": "primary.measurement.area-rectangle-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Use 1 yd = 3 ft (reference allowed)",
+     "topic": "primary.measurement.convert-length-simple",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.linear-factor-for-area"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "3.MD.C.7.a",
+    "5.7A",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sqft-144",
+   "stage": 1,
+   "order": 2,
+   "title": "Build 1 square foot = 144 square inches",
+   "new_element": "The equivalence 1 sq ft = 144 sq in",
+   "cases": "12 rows of 12 square inches on a partially drawn grid; the array is split into a 12 x 10 part and a 12 x 2 part on the drawing, so 12 x 12 = 120 + 24 is scaffolded by the picture (no recall of 12 x 12 required; factor 12 facts stay optional per P29). No calculator.",
+   "prior": [
+    {
+     "skill": "Two-direction subdivision of a square unit",
+     "topic": "subgoal:sqyd-as-3x3",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Use 1 ft = 12 in (reference allowed)",
+     "topic": "primary.measurement.convert-length-simple",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Compute 12 x 12 by decomposition (12 x 10 + 12 x 2)",
+     "topic": "primary.numbers.multiply-1-by-2-3-digits",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.power-as-base-times-exponent",
+    "mc.measurement-units.linear-factor-for-area"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "3.MD.C.7.a",
+    "3.MD.C.7.b",
+    "5.7A",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "area-invariant",
+   "stage": 1,
+   "order": 3,
+   "title": "Changing the unit changes the number, not the region",
+   "new_element": "Conservation of area under a change of unit (larger count with smaller unit)",
+   "cases": "The same card labeled 1 sq ft and 144 sq in; the same rug in sq yd and sq ft; contrast with actually enlarging a shape. No calculator.",
+   "prior": [
+    {
+     "skill": "1 sq ft = 144 sq in",
+     "topic": "subgoal:sqft-144",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.conversion-changes-amount"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "5.7A",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sqm-10000",
+   "stage": 1,
+   "order": 4,
+   "title": "Build 1 square meter = 10,000 square centimeters",
+   "new_element": "The equivalence 1 m^2 = 10,000 cm^2",
+   "cases": "Schematic 1 m x 1 m square with 100 cm on each edge, one row of 100 drawn, 100 rows indicated; compute 100 x 100 by place value. No calculator.",
+   "prior": [
+    {
+     "skill": "Two-direction subdivision",
+     "topic": "subgoal:sqft-144",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Use 1 m = 100 cm (reference allowed)",
+     "topic": "primary.measurement.convert-length-simple",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply by 100 (100 x 100)",
+     "topic": "primary.numbers.multiply-by-10-100-1000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.linear-factor-for-area"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "5.NBT.A.2",
+    "5.7A",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "factor-table",
+   "stage": 1,
+   "order": 5,
+   "title": "Rule and table: area factor = length factor x length factor",
+   "new_element": "General rule: the square-unit factor is the length factor used twice",
+   "cases": "Linear table beside area table: yd-ft 3 -> 9, ft-in 12 -> 144, m-cm 100 -> 10,000; an unfamiliar k (e.g. 5) to predict and explain. A compact reference of the length equivalences may stay visible during this conceptual instruction. No calculator.",
+   "prior": [
+    {
+     "skill": "Square meter equivalence",
+     "topic": "subgoal:sqm-10000",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Square yard and square foot equivalences",
+     "topic": "subgoal:sqft-144",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.power-as-base-times-exponent",
+    "mc.measurement-units.linear-factor-for-area"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "5.7A",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "customary-large-to-small",
+   "stage": 2,
+   "order": 6,
+   "title": "Convert customary areas from larger to smaller units, one step",
+   "new_element": "Apply one area factor to a non-unit amount (amount x factor)",
+   "cases": "Single steps only, with one-digit multipliers: sq yd -> sq ft for 1-20 sq yd (9 x amount, e.g. 9 x 17); sq ft -> sq in for 1-9 sq ft (amount x 144, e.g. 7 x 144). Students record the results as two multiples tables (9, 18, ..., 180 and 144, 288, ..., 1,296) for later reverse conversion. All core items no calculator. Extension (scope extension, not required by core): products such as 17 x 144 (two-digit x three-digit), with multiply-2-by-2-digits as a recommendation.",
+   "prior": [
+    {
+     "skill": "Area factors 9 and 144 applied efficiently",
+     "topic": "subgoal:factor-table",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a one-digit number by a 2-3 digit number (9 x 17, 7 x 144)",
+     "topic": "primary.numbers.multiply-1-by-2-3-digits",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Larger to smaller unit multiplies",
+     "topic": "primary.measurement.convert-length-simple",
+     "level": "fluent",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.squares-wrong-thing-in-area-conversion",
+    "mc.measurement-units.linear-factor-for-area"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "4.NBT.B.5",
+    "5.7A",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "two-routes-check",
+   "stage": 2,
+   "order": 7,
+   "title": "Check an area conversion by converting the sides first",
+   "new_element": "Converting side lengths first as an independent self-check of an area conversion",
+   "cases": "Bounded numbers: a 2 yd x 3 yd rug as 6 ft x 9 ft = 54 sq ft versus 6 sq yd x 9 = 54 sq ft; a 1 yd x 4 yd runner as 3 ft x 12 ft = 36 sq ft versus 4 x 9; a 1 m x 2 m board as 100 cm x 200 cm = 20,000 cm^2 versus 2 x 10,000. No calculator.",
+   "prior": [
+    {
+     "skill": "Single-step area conversion of a non-unit amount",
+     "topic": "subgoal:customary-large-to-small",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Rectangle area",
+     "topic": "primary.measurement.area-rectangle-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Whole-number length conversion",
+     "topic": "primary.measurement.convert-length-simple",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply by 100 (100 x 200)",
+     "topic": "primary.numbers.multiply-by-10-100-1000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.linear-factor-for-area"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "3.MD.C.7.b",
+    "5.7A",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "customary-two-step",
+   "stage": 2,
+   "order": 8,
+   "title": "Compose two area conversions: square yards to square inches",
+   "new_element": "Composing two area conversions into one composite factor (9 x 144 = 1,296)",
+   "cases": "Derive 1 sq yd = 9 sq ft = 9 x 144 = 1,296 sq in (one-digit x three-digit); then 2 and 3 sq yd as 2 x 1,296 and 3 x 1,296 (one-digit x four-digit, inside 4.NBT.B.5, or repeated column addition). No calculator. Extension (scope extension): 18 x 144 by the two-digit algorithm and larger amounts.",
+   "prior": [
+    {
+     "skill": "Single-step area conversions with 9 and 144",
+     "topic": "subgoal:customary-large-to-small",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a four-digit number by 2 or 3, or add 1,296 repeatedly",
+     "topic": "primary.numbers.multiply-1-by-2-3-digits",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Column addition (1,296 + 1,296)",
+     "topic": "primary.numbers.column-addition",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.adds-chain-factors",
+    "mc.measurement-units.linear-factor-for-area"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "4.NBT.B.5",
+    "5.7A",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "customary-small-to-large",
+   "stage": 2,
+   "order": 9,
+   "title": "Convert customary areas from smaller to larger units",
+   "new_element": "Division (unknown factor) direction for small-to-large area units",
+   "cases": "Exact multiples only. sq ft -> sq yd for multiples of 9 up to 180 (quotients within 90 by division facts; 99-180 read from the 9s multiples table, e.g. 180 sq ft = 20 sq yd). sq in -> sq ft for multiples of 144 up to 1,296, recovered from the 144s table built earlier or by doubling (288 = 2 x 144, 576 = 4 x 144). Mixed-direction sets; predict larger or smaller before computing. No calculator. Extension (scope extension): general division by 144 (e.g. 2,448 / 144), with partial-quotients-division or long-division as a recommendation.",
+   "prior": [
+    {
+     "skill": "Large-to-small conversion and the multiples tables of 9 and 144",
+     "topic": "subgoal:customary-large-to-small",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Division as unknown factor; division facts by 9 within 90",
+     "topic": "primary.numbers.division-facts",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Number goes down when the unit gets bigger",
+     "topic": "subgoal:area-invariant",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.wrong-direction-for-quantity",
+    "mc.measurement-units.linear-factor-for-area"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "3.OA.C.7",
+    "5.7A",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "customary-fractional",
+   "stage": 2,
+   "order": 10,
+   "title": "A quarter, half or three quarters of a square foot in square inches",
+   "new_element": "A converted area may be a fraction of one larger square unit",
+   "cases": "Only between sq in and sq ft, and only within one square foot: 1/4 sq ft = 36 sq in, 1/2 sq ft = 72 sq in, 3/4 sq ft = 108 sq in, in both directions; shade the part of the 12 x 12 grid; convert back to check. Answers as fractions; equivalent forms (2/4 for 1/2) accepted. Customary results stay in fraction form, not decimals. No calculator. Extension (scope extension): 1 sq ft = 1/9 sq yd, 1/2 sq yd = 4 1/2 sq ft, decimal forms of customary results.",
+   "prior": [
+    {
+     "skill": "Customary area conversion both directions",
+     "topic": "subgoal:customary-small-to-large",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Half, quarter and three quarters of 144",
+     "topic": "primary.fractions.fraction-of-quantity",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.whole-number-rates-factors-only",
+    "mc.mul-div.leaves-raw-remainder-answer"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "5.NF.B.4",
+    "5.7A",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "customary-mixed",
+   "stage": 2,
+   "order": 11,
+   "title": "Mixed numbers of square feet: whole square feet plus a fraction",
+   "new_element": "A mixed number of square units read as whole units plus a fraction and converted part by part",
+   "cases": "Whole-plus-fraction notation is taught here in context (2 1/2 sq ft means 2 sq ft and 1/2 sq ft more), not general improper-fraction conversion. Range: quarter-square-foot increments from 1 1/4 through 8 3/4 sq ft (whole part 1-8), e.g. 2 1/2 sq ft = 288 + 72 = 360 sq in, 1 1/4 sq ft = 144 + 36 = 180 sq in. Reverse items only for the matching multiples of 36 sq in up to 1,260 sq in: find the largest multiple of 144 in the table, then count up by 36s (360 = 288 + 72 -> 2 1/2 sq ft). Equivalent forms (2 2/4, 5/2) accepted. No calculator. Excluded from core: whole parts above 9 (17 1/2 sq ft needs 17 x 144).",
+   "prior": [
+    {
+     "skill": "A quarter, half or three quarters of a square foot",
+     "topic": "subgoal:customary-fractional",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiples table of 144 (1-9 sq ft)",
+     "topic": "subgoal:customary-large-to-small",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Column addition (288 + 72)",
+     "topic": "primary.numbers.column-addition",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Mixed numbers as whole plus fraction (recommended; also taught inline)",
+     "topic": "primary.fractions.mixed-numbers-improper-fractions-understand",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.operates-on-whole-part-only",
+    "mc.measurement-units.fraction-kept-in-smaller-unit"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "4.NF.B.3.c",
+    "5.7A",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "metric-area-both-directions",
+   "stage": 2,
+   "order": 12,
+   "title": "Convert cm^2 and m^2 in both directions with decimals",
+   "new_element": "A 4-place shift (x or / 10,000) for metric square units",
+   "cases": "Whole (3 m^2 = 30,000 cm^2); decimal (0.45 m^2 = 4,500 cm^2; 2,500 cm^2 = 0.25 m^2); range 0.01-10 m^2, decimals to hundredths. Hundredths-based decimal work is confined to these metric cases. No calculator. Extension (scope extension): km^2 <-> m^2.",
+   "prior": [
+    {
+     "skill": "1 m^2 = 10,000 cm^2 applied efficiently",
+     "topic": "subgoal:factor-table",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Choosing direction in area conversion",
+     "topic": "subgoal:customary-small-to-large",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply whole numbers and decimals by powers of ten",
+     "topic": "primary.numbers.multiply-by-10-100-1000",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Divide whole numbers by powers of ten with decimal results",
+     "topic": "primary.numbers.divide-by-10-100-1000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.linear-factor-for-area"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "5.NBT.A.2",
+    "5.7A",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "choose-area-unit",
+   "stage": 2,
+   "order": 13,
+   "title": "Choose a sensible square unit for a context",
+   "new_element": "Selecting a square unit that fits the context and size",
+   "cases": "Sticker or poster -> sq in or cm^2; room -> sq ft or sq yd (carpet) or m^2; state or lake -> sq mi or km^2 (named only, not converted). Land contexts with acres or hectares are added after the hectare and acre sub-goals. No calculator.",
+   "prior": [
+    {
+     "skill": "Length units versus area units",
+     "topic": "primary.measurement.area-unit-squares",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Relative sizes of the square units (factor table)",
+     "topic": "subgoal:factor-table",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Miles and kilometers as long distances",
+     "topic": "primary.measurement.length-units-mi-mm-km",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.wrong-unit-dimension",
+    "mc.measurement-units.defaults-to-familiar-unit"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "5.7A",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "hectare",
+   "stage": 2,
+   "order": 14,
+   "title": "The hectare: 100 m x 100 m = 10,000 m^2",
+   "new_element": "The hectare as a named metric land unit equal to 10,000 m^2",
+   "cases": "Constant 1 ha = 10,000 m^2 supplied (no recall required). The are (10 m x 10 m = 100 m^2, 1 ha = 100 a) as a stepping stone from the Dutch source, not assessed. Whole and decimal hectares (0.25-10 ha) <-> m^2 by the 4-place shift; fields with one side of 100 m or with the area given (100 m x 250 m = 25,000 m^2 = 2.5 ha). A 1-ha parcel need not be square: cut a 100 m x 100 m square in half and place the halves end to end (50 m x 200 m). No calculator. Extension (scope extension): fields such as 250 m x 80 m (mental-math-with-zeros recommended).",
+   "prior": [
+    {
+     "skill": "Metric area conversion by 10,000",
+     "topic": "subgoal:metric-area-both-directions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Rectangle area",
+     "topic": "primary.measurement.area-rectangle-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a whole number by 100",
+     "topic": "primary.numbers.multiply-by-10-100-1000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.square-unit-same-as-length-unit",
+    "mc.area-perimeter.land-area-unit-requires-square-parcel"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "5.NBT.A.2",
+    "5.7A",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "acre",
+   "stage": 2,
+   "order": 15,
+   "title": "The acre, a defined land unit of 43,560 sq ft",
+   "new_element": "The acre as a defined area unit whose factor (43,560) is not built from squaring a length factor",
+   "cases": "Constants supplied in a small table (1/4 acre = 10,890 sq ft, 1/2 acre = 21,780 sq ft, 1 acre = 43,560 sq ft). 2 acres by doubling with column addition; compare lots with one side of 100 ft (100 ft x 200 ft = 20,000 sq ft) with the table; 640 acres = 1 sq mi as information; a metric equivalent, if shown, is 'about 4,047 m^2' or 'about 0.4 ha'. No calculator. Extension (scope extension, calculator): other multiples and unfriendly lot sizes.",
+   "prior": [
+    {
+     "skill": "A unit measures area, not length",
+     "topic": "primary.measurement.area-unit-squares",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Halves and quarters of a larger square unit",
+     "topic": "subgoal:customary-fractional",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Column addition (43,560 + 43,560)",
+     "topic": "primary.numbers.column-addition",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a whole number by 100",
+     "topic": "primary.numbers.multiply-by-10-100-1000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.square-unit-same-as-length-unit",
+    "mc.measurement-units.squares-already-area-conversion-factor",
+    "mc.area-perimeter.land-area-unit-requires-square-parcel"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "5.7A",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "acre-hectare-benchmark",
+   "stage": 2,
+   "order": 16,
+   "title": "Optional benchmark: 1 hectare is about 2.5 acres",
+   "new_element": "A cross-system size benchmark for land units",
+   "cases": "Benchmark supplied. Compare 10 acres with 10 hectares; order land areas given in mixed units; no exact cross-system conversion assessed. No calculator.",
+   "prior": [
+    {
+     "skill": "Acre",
+     "topic": "subgoal:acre",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Hectare",
+     "topic": "subgoal:hectare",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.similar-units-same-size"
+   ],
+   "standards": [
+    "5.MD.A.1"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "justify-squared-factor",
+   "stage": 3,
+   "order": 17,
+   "title": "Justify the rule for a composed factor: 1 yd = 36 in gives 1 sq yd = 9 x 144 sq in",
+   "new_element": "The squared length factor of a composed length factor agrees with the product of the area factors ((3 x 12) x (3 x 12) = (3 x 3) x (12 x 12))",
+   "cases": "Draw 1 sq yd as a 3 x 3 array of square feet, each a 12 x 12 array of square inches, so 36 x 36 = (3 x 3) x (12 x 12) = 9 x 144 = 1,296 without computing 36 x 36 directly; critique the written errors '1 sq yd = 36 sq in' and '1 m^2 = 100 cm^2'; k^2 notation optional. No calculator. Extension (scope extension): volume (k^3).",
+   "prior": [
+    {
+     "skill": "Factor rule, generalization and application",
+     "topic": "subgoal:factor-table",
+     "level": "fluent",
+     "role": "foundation"
+    },
+    {
+     "skill": "Composite factor 9 x 144 = 1,296",
+     "topic": "subgoal:customary-two-step",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "1 yd = 36 in",
+     "topic": "primary.measurement.convert-length-simple",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "A square as a repeated factor (optional notation)",
+     "topic": "primary.numbers.squares-powers",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.linear-factor-for-area",
+    "mc.reasoning-language.memorized-rule-as-justification"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "3.MD.C.7.a",
+    "5.7A",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "length-vs-area-factor",
+   "stage": 3,
+   "order": 18,
+   "title": "Square a length factor, never an area factor",
+   "new_element": "The boundary of the squaring rule: an established area factor is applied once",
+   "cases": "144 is used once (3 sq ft = 3 x 144, not 3 x 144 x 144); 1,296 is used once (2 sq yd = 2 x 1,296); 10,000 is used once (0.5 m^2 = 5,000 cm^2); acre -> sq ft (43,560, used once, constant supplied) and ha -> m^2 (10,000, used once); 43,560 is not a perfect square because the acre is defined, not built from a whole-number side. No calculator.",
+   "prior": [
+    {
+     "skill": "Squared-factor justification",
+     "topic": "subgoal:justify-squared-factor",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Composite area factor 1,296",
+     "topic": "subgoal:customary-two-step",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.squares-already-area-conversion-factor"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "5.7A",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "multi-step-application",
+   "stage": 3,
+   "order": 19,
+   "title": "Find an area, convert it, and use it in a real problem",
+   "new_element": "Coordinating rectangle area, area conversion and a final step (price, tile count or land comparison) in one problem",
+   "cases": "Exact conversions only: 12 ft x 9 ft room, 108 sq ft = 12 sq yd, carpet $7 per sq yd; 2 m x 3 m wall = 60,000 cm^2 covered by 10 cm x 10 cm tiles of 100 cm^2; 100 m x 250 m field in hectares (constant supplied); 100 ft x 200 ft lot compared with 1/2 acre (constants supplied). No calculator.",
+   "prior": [
+    {
+     "skill": "Rectangle area",
+     "topic": "primary.measurement.area-rectangle-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Small-to-large customary conversion with the 9s table",
+     "topic": "subgoal:customary-small-to-large",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Metric area conversion",
+     "topic": "subgoal:metric-area-both-directions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Hectare and acre with supplied constants",
+     "topic": "subgoal:acre",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Factor boundary",
+     "topic": "subgoal:length-vs-area-factor",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.converts-wrong-quantity",
+    "mc.area-perimeter.square-unit-same-as-length-unit",
+    "mc.measurement-units.linear-factor-for-area"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "5.7A",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "round-up-purchase",
+   "stage": 3,
+   "order": 20,
+   "title": "Buy whole square yards: round a converted area up",
+   "new_element": "A purchase constraint (sold only in whole square yards) that turns a non-exact conversion into rounding up between consecutive multiples",
+   "cases": "Every item states that the material is sold only in whole square yards. Room areas up to 180 sq ft that are not multiples of 9, with rectangle sides kept inside the area bounds (one side 10 ft, or one one-digit side): 10 ft x 11 ft = 110 sq ft lies between 108 (12 sq yd) and 117 (13 sq yd), so buy 13 sq yd; 7 ft x 13 ft = 91 sq ft lies between 90 and 99, so buy 11 sq yd. Scaffold: first locate the area between two consecutive entries of the 9s multiples table, then decide; contrast with an exact case (108 sq ft = 12 sq yd, nothing extra). Benchmark bounds, no division algorithm or remainder notation required. No calculator.",
+   "prior": [
+    {
+     "skill": "Find, convert and use an area in a problem",
+     "topic": "subgoal:multi-step-application",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multiples table of 9 up to 180 and small-to-large direction",
+     "topic": "subgoal:customary-small-to-large",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Rectangle area",
+     "topic": "primary.measurement.area-rectangle-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Interpreting remainders in context (recommended)",
+     "topic": "primary.numbers.partial-quotients-division",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.leaves-raw-remainder-answer",
+    "mc.mul-div.drops-remainder"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "4.OA.A.3",
+    "5.7A",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  }
+ ]
+}

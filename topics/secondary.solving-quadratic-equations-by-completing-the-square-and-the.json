@@ -1,0 +1,727 @@
+{
+ "id": "secondary.solving-quadratic-equations-by-completing-the-square-and-the",
+ "title": "Solving quadratic equations by completing the square and the quadratic formula (real solutions)",
+ "strand": "Algebra & Modeling",
+ "grade": "HS",
+ "grade_note": "HS Algebra 1 (Grade 9; Grade 8 in accelerated pathways). Grade tag on solve-quadratic-inequality: Algebra 2 (TEKS Algebra II 2A.4H; B.E.S.T. MA.912.AR.3.3). Real solutions only; complex part of HSA-REI.B.4.b and MA.912.AR.3.2 is owned by secondary-t7-09.",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Recognize a perfect-square trinomial by checking that its middle term is 2h and its constant h^2, write it as (x + h)^2, and find the term (b/2)^2 that completes x^2 + bx to a perfect square, writing the matching square."
+  },
+  {
+   "stage": 2,
+   "text": "Solve quadratic equations with real solutions by completing the square (even b, fractional half-coefficients, a ≠ 1 by dividing every term by a) and by the quadratic formula, with exact answers in any equivalent exact form and decimals when asked; on unlabeled mixed items, choose and justify an efficient method among square roots, factoring, completing the square and the formula."
+  },
+  {
+   "stage": 3,
+   "text": "Derive the quadratic formula by completing the square on ax^2 + bx + c = 0; use the sign of b^2 - 4ac to justify whether an equation has two, one or no distinct real solutions; check irrational solutions exactly; write a quadratic equation from a verbal context, solve it and interpret or reject its roots; rearrange formulas through a square root with the correct sign choice; and (state scope) solve quadratic inequalities and represent the solution set."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSA-REI.B.4",
+   "HSA-REI.B.4.a",
+   "HSA-REI.B.4.b",
+   "HSA-REI.A.1",
+   "HSA-SSE.A.1.b",
+   "HSA-CED.A.1",
+   "HSA-CED.A.4",
+   "HSA-REI.D.11"
+  ],
+  "teks": [
+   "A.8A",
+   "A.12E",
+   "A.7A",
+   "2A.4F",
+   "2A.4H",
+   "8A.8A",
+   "8A.11A",
+   "2A.4D"
+  ],
+  "best": [
+   "MA.912.AR.3.1",
+   "MA.912.AR.3.2",
+   "MA.912.AR.3.3",
+   "MA.912.AR.1.2",
+   "MA.912.NSO.1.4"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t6-12-solving-quadratic-equations",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "complete-square-even-b",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-12-solving-quadratic-equations",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "check-irrational-exact",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "discriminant-count",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "perfect-square-trinomial",
+   "stage": 1,
+   "order": 1,
+   "title": "Recognize a perfect-square trinomial by its middle term",
+   "new_element": "The coefficient relationship that makes a trinomial a perfect square (middle term 2h, constant h^2)",
+   "cases": "x^2 + 2hx + h^2 = (x + h)^2 with integer h from -6 to 6; negative h (x^2 - 10x + 25); non-examples (x^2 + 10x + 16, x^2 + 25); area model for positive h; fractional h (x^2 + x + 1/4) last. No calculator.",
+   "prior": [
+    {
+     "skill": "Expand binomial products such as (x + 5)^2 and combine like terms (A-APR.A.1)",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.expressions.multiplies-sums-part-by-part"
+   ],
+   "standards": [
+    "HSA-SSE.A.2",
+    "HSA-REI.B.4.a",
+    "A.8A",
+    "MA.912.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "completing-term",
+   "stage": 1,
+   "order": 2,
+   "title": "Find the term that completes x^2 + bx to a perfect square",
+   "new_element": "The completing term (b/2)^2",
+   "cases": "x^2 + bx + □ with even integer b from -12 to 12; an expression task without an equation; write the matching (x + b/2)^2. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:perfect-square-trinomial",
+     "topic": "subgoal:perfect-square-trinomial",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Halve and square signed numbers",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.completing-constant-from-incomplete-formula"
+   ],
+   "standards": [
+    "HSA-REI.B.4.a",
+    "A.8A",
+    "MA.912.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "complete-square-even-b",
+   "stage": 2,
+   "order": 3,
+   "title": "Solve monic equations with even b by completing the square",
+   "new_element": "Add the completing term to both sides of the equation to keep it balanced",
+   "cases": "x^2 + 6x - 7 = 0; x^2 - 8x = 9; x^2 + 4x + 1 = 0 (irrational roots); resulting square value positive, zero or negative. Method comparison: solve x^2 + 6x - 7 = 0 also by factoring and discuss when completing the square is worth it (x^2 + 4x + 1 = 0 does not factor over the integers). No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:completing-term",
+     "topic": "subgoal:completing-term",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solve by taking square roots after isolating the square (sqrt-method-nonsquare)",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Rewrite ± radical solutions in simplified exact form (simplify-radical-solutions)",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.one-side-only",
+    "mc.quadratic-polynomial.completing-constant-from-incomplete-formula"
+   ],
+   "standards": [
+    "HSA-REI.B.4.a",
+    "HSA-REI.B.4.b",
+    "A.8A",
+    "MA.912.AR.3.1",
+    "8A.8A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "complete-square-odd-b",
+   "stage": 2,
+   "order": 4,
+   "title": "Complete the square when half of b is a fraction",
+   "new_element": "A fractional half-coefficient, so (b/2)^2 is a fraction such as 9/4",
+   "cases": "x^2 + 3x - 1 = 0; x^2 - 5x + 2 = 0; then simple rational b; denominators 2 or 4; exact fractional and radical answers, no intermediate rounding. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:complete-square-even-b",
+     "topic": "subgoal:complete-square-even-b",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Square fractions and add fractions with unlike denominators",
+     "topic": "primary.fractions.unlike-fractions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signed fraction arithmetic",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.power-applied-to-one-factor-only",
+    "mc.quadratic-polynomial.fraction-coefficients-rounded"
+   ],
+   "standards": [
+    "HSA-REI.B.4.a",
+    "HSA-REI.B.4.b",
+    "A.8A",
+    "MA.912.AR.3.1",
+    "8A.8A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "complete-square-nonmonic",
+   "stage": 2,
+   "order": 5,
+   "title": "Complete the square when a ≠ 1 by first dividing every term by a",
+   "new_element": "Normalize the leading coefficient to 1 by dividing every term of the equation by a before completing the square",
+   "cases": "Required route: divide every term of the equation by a, then complete the square: 2x^2 + 8x - 3 = 0; 2x^2 + 6x - 1 = 0; negative a (-x^2 + 4x + 1 = 0); |a| from 2 to 6 first. Later comparison, not assessed for mastery: factor a out of the x-terms only, 2(x^2 + 4x) = 3, and explain why adding 4 inside the parentheses adds 2·4 = 8 to that side, so 8 must be added to the other side. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:complete-square-odd-b",
+     "topic": "subgoal:complete-square-odd-b",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Divide every term of a polynomial by a nonzero constant",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.scales-only-some-terms",
+    "mc.quadratic-polynomial.cs-compensation-without-a",
+    "mc.quadratic-polynomial.cs-not-dividing-a"
+   ],
+   "standards": [
+    "HSA-REI.B.4.a",
+    "HSA-REI.B.4.b",
+    "A.8A",
+    "MA.912.AR.3.1",
+    "8A.8A",
+    "2A.4D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "quadratic-formula-apply",
+   "stage": 2,
+   "order": 6,
+   "title": "Use the quadratic formula: read a, b, c correctly and evaluate",
+   "new_element": "The quadratic formula as a substitution procedure",
+   "cases": "2x^2 - 3x - 2 = 0 (rational roots); x^2 - 2x - 2 = 0 (irrational roots); x^2 - 5 = 0 (b = 0); 3x - x^2 = 1 (not in standard form); repeated root; negative a, b or c. Reference sheet with the formula allowed (P19, as on state tests); recall is not assessed, the derivation is (derive-formula). Method comparison: solve 2x^2 - 3x - 2 = 0 also by factoring and x^2 - 5 = 0 also by square roots. Exact answers: no calculator; decimal approximations: calculator.",
+   "prior": [
+    {
+     "skill": "Rewrite an equation into zero form and name a, b, c (zero-form)",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Rewrite ± radical solutions in simplified exact form (simplify-radical-solutions)",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signed products and powers: (-5)^2 = 25 versus -5^2 = -25, -b for negative b",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Order of operations with a fraction bar spanning the whole numerator",
+     "topic": "primary.numbers.order-of-operations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiplication facts used inside b^2 - 4ac",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.expressions.divides-a-selected-numerator-term-only",
+    "mc.integers.minus-sign-detached-from-term",
+    "mc.integers.negative-substitution-without-grouping"
+   ],
+   "standards": [
+    "HSA-REI.B.4.b",
+    "A.8A",
+    "MA.912.AR.3.1",
+    "8A.8A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "choose-method",
+   "stage": 2,
+   "order": 7,
+   "title": "Choose an efficient method from the equation's form (culminating mixed assessment)",
+   "new_element": "Selecting a method from the equation's structure",
+   "cases": "x^2 = 20 (square roots); (x + 1)(x - 3) = 0 (zero product, do not expand); x^2 + 6x = 2 (completing the square); 3x^2 - 7x + 1 = 0 (formula); 3x^2 + 2x - 8 = 0 (factoring or formula); methods not named; some need rearranging first. Builds on the pairwise method comparisons already made in factor-and-solve and sqrt-method-nonsquare (secondary-t6-12a), complete-square-even-b and quadratic-formula-apply, and reviews the t6-12a methods. No calculator.",
+   "prior": [
+    {
+     "skill": "Solve factored-form equations (solve-factored-form)",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solve by square roots after isolating (sqrt-method-nonsquare)",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solve non-monic and constant-factor quadratics by factoring (nonmonic-and-constant-factor)",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:complete-square-nonmonic",
+     "topic": "subgoal:complete-square-nonmonic",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:quadratic-formula-apply",
+     "topic": "subgoal:quadratic-formula-apply",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.no-integer-factors-no-roots",
+    "mc.estimation.method-not-chosen-from-numbers"
+   ],
+   "standards": [
+    "HSA-REI.B.4.b",
+    "A.8A",
+    "2A.4F",
+    "MA.912.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "letter-fraction-bridge",
+   "stage": 3,
+   "order": 8,
+   "title": "Combine fractions whose denominators are nonzero letter expressions, bridging from numbers",
+   "new_element": "Treating letter denominators like numerical ones: rewrite over a common denominator such as 4a^2, valid only when the denominator is nonzero",
+   "cases": "Numerical twin first (with a = 2, b = 3, c = 1: 9/16 - 1/2 = (9 - 8)/16), then letters: b^2/(4a^2) - c/a = (b^2 - 4ac)/(4a^2); (b/(2a))^2 = b^2/(4a^2); a ≠ 0 stated as the condition for every denominator; dividing every term of ax^2 + bx + c = 0 by a. No calculator.",
+   "prior": [
+    {
+     "skill": "Add and subtract fractions with unlike denominators",
+     "topic": "primary.fractions.unlike-fractions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Find a common denominator",
+     "topic": "primary.fractions.create-common-denominators",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply monomials and use (km)^2 = k^2 m^2 (e.g. 4a·a = 4a^2, (2a)^2 = 4a^2)",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.fraction-ops.adds-or-subtracts-denominators",
+    "mc.fraction-ops.numerator-scaled-by-whole-new-denominator"
+   ],
+   "standards": [
+    "HSA-REI.B.4.a",
+    "HSA-SSE.A.1.b"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "literal-complete-square",
+   "stage": 3,
+   "order": 9,
+   "title": "Complete the square on ax^2 + bx + c = 0 with letter coefficients",
+   "new_element": "Completing the square with literal coefficients",
+   "cases": "Worked numerical example side by side with the general case; divide by a, add (b/(2a))^2 to both sides, reach (x + b/(2a))^2 = (b^2 - 4ac)/(4a^2); explain why a ≠ 0 is needed; partly completed derivation first. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:complete-square-nonmonic",
+     "topic": "subgoal:complete-square-nonmonic",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:letter-fraction-bridge",
+     "topic": "subgoal:letter-fraction-bridge",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Manipulate algebraic expressions with letter coefficients",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.fraction-ops.algebraic-common-denominator-rewrite-unavailable",
+    "mc.quadratic-polynomial.cs-not-dividing-a"
+   ],
+   "standards": [
+    "HSA-REI.B.4.a"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "derive-formula",
+   "stage": 3,
+   "order": 10,
+   "title": "Derive the quadratic formula from the completed square",
+   "new_element": "The quadratic formula as a general consequence of completing the square",
+   "cases": "From (x + b/(2a))^2 = (b^2 - 4ac)/(4a^2), multiply both sides by 4a^2 (nonzero because a ≠ 0) to get (2ax + b)^2 = b^2 - 4ac; treat 2ax + b as one unit: 2ax + b = ±√(b^2 - 4ac); solve this linear equation for x by subtracting b and dividing by the nonzero 2a, giving x = (-b ± √(b^2 - 4ac))/(2a); state 'no real solutions' when b^2 - 4ac < 0. Numerical twin alongside each step. Optional extension, not assessed: take the square root of the quotient directly, using √(4a^2) = 2|a| and showing that ± absorbs the sign of a. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:literal-complete-square",
+     "topic": "subgoal:literal-complete-square",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Solve (x - h)^2 = q by treating x - h as one unit (binomial-as-unit)",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "The ± pair of solutions of x^2 = p and the sign of p (square-branches)",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply both sides of an equation by a nonzero quantity and isolate x in a linear equation",
+     "topic": "secondary-t5-30-solving-linear-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "(km)^2 = k^2 m^2, so 4a^2 (x + b/(2a))^2 = (2ax + b)^2",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.expressions.divides-a-selected-numerator-term-only",
+    "mc.quadratic-polynomial.formula-unrelated-to-cs",
+    "mc.quadratic-polynomial.negative-a-loses-branch"
+   ],
+   "standards": [
+    "HSA-REI.B.4.a",
+    "HSA-REI.A.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "discriminant-count",
+   "stage": 3,
+   "order": 11,
+   "title": "Predict and justify the number of distinct real solutions from the discriminant",
+   "new_element": "The sign of the discriminant b^2 - 4ac as a predictor of the number of distinct real solutions",
+   "cases": "For any real coefficients: b^2 - 4ac > 0 (two), = 0 (one repeated real solution), < 0 (no real solutions); equivalent argument from the sign of q in (x - h)^2 = q. Rationality, only for rational coefficients (integer coefficients in practice items) and D = b^2 - 4ac ≥ 0: the roots are rational exactly when D is the square of a rational number, otherwise irrational; if D < 0 there are no real solutions (e.g. x^2 + 1 = 0, D = -4). No calculator.",
+   "prior": [
+    {
+     "skill": "The ± pair of solutions of x^2 = p and the sign of p (square-branches)",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:derive-formula",
+     "topic": "subgoal:derive-formula",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal:quadratic-formula-apply",
+     "topic": "subgoal:quadratic-formula-apply",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.rationality-test-irrational-coeffs",
+    "mc.quadratic-polynomial.no-integer-factors-no-roots",
+    "mc.quadratic-polynomial.discriminant-zero-no-solution",
+    "mc.quadratic-polynomial.negative-disc-irrational",
+    "mc.quadratic-polynomial.repeated-root-two-solutions",
+    "mc.quadratic-polynomial.no-solution-vs-no-real"
+   ],
+   "standards": [
+    "HSA-REI.B.4.b",
+    "A.8A",
+    "MA.912.AR.3.1",
+    "MA.912.AR.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "discriminant-graph",
+   "stage": 3,
+   "order": 12,
+   "title": "(Optional, used when secondary-t6-11 stage 1 is completed) Connect the number of real solutions to the x-intercepts of y = ax^2 + bx + c",
+   "new_element": "Real solutions of ax^2 + bx + c = 0 as the x-intercepts of y = ax^2 + bx + c: crosses (two), touches (one), misses (none)",
+   "cases": "Given graphs and equations side by side: D > 0 with two x-intercepts, D = 0 with the vertex on the x-axis, D < 0 with the parabola entirely above or below the x-axis; match each graph to its equation and discriminant sign; read approximate solutions from a graph and confirm them algebraically. Calculator or graphing tool allowed for graph reading. Not part of the stage mastery gate; delivered only to students who completed secondary-t6-11 stage 1.",
+   "prior": [
+    {
+     "skill": "subgoal:discriminant-count",
+     "topic": "subgoal:discriminant-count",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Graph a quadratic function and read its x-intercepts and vertex",
+     "topic": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.repeated-root-two-solutions",
+    "mc.quadratic-polynomial.no-solution-vs-no-real"
+   ],
+   "standards": [
+    "HSA-REI.D.11",
+    "HSA-REI.B.4.b",
+    "A.7A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "check-irrational-exact",
+   "stage": 3,
+   "order": 13,
+   "title": "Check irrational solutions exactly",
+   "new_element": "Exact verification versus approximate numerical checking",
+   "cases": "Candidates r ± √s in integer-coefficient quadratics (x = 1 + √3 in x^2 - 2x - 2 = 0); compare with a check using a rounded decimal. Exact check: no calculator; rounded comparison: calculator.",
+   "prior": [
+    {
+     "skill": "Check solutions by substitution into the original equation (check-substitution)",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Expand and simplify expressions with radicals, e.g. (1 + √3)^2 (radical-binomial part of L2's source, entering here)",
+     "topic": "secondary-t6-03-radicals-and-rational-exponents",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Expand a squared binomial",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.rounded-value-treated-as-exact",
+    "mc.estimation.rounding-gap-treated-as-error"
+   ],
+   "standards": [
+    "HSA-REI.A.1",
+    "A.11A",
+    "MA.912.NSO.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "write-quadratic-from-context",
+   "stage": 3,
+   "order": 14,
+   "title": "Write a one-variable quadratic equation from a context, solve it and interpret the roots",
+   "new_element": "Translating a verbal condition into a quadratic equation (defining the unknown with its units)",
+   "cases": "Rectangle with dimensions x and x + 3 and area 40 ft^2; a frame of uniform width x around an 8 in by 10 in picture with total area 120 in^2, (8 + 2x)(10 + 2x) = 120; consecutive integers with product 156, x(x + 1) = 156; revenue = price × quantity with a price change ($20 ticket sells 300, each $1 increase loses 10 sales, revenue $7,000: (20 + x)(300 - 10x) = 7000); projectile height reaching a target height (h0 and v0 supplied; h = -16t^2 + v0 t + h0 in feet or -4.9t^2 + v0 t + h0 in meters), with both roots valid (going up and coming down) and a target never reached (D < 0, no real solution). Define the variable, write the equation, choose a method, interpret or reject roots, state units. Exact work: no calculator; decimal answers in projectile items: calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:choose-method",
+     "topic": "subgoal:choose-method",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:discriminant-count",
+     "topic": "subgoal:discriminant-count",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Interpret or reject roots of a supplied model by domain and units (context-interpret)",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Write expressions for quantities described in words, with units",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.adds-border-width-once",
+    "mc.quadratic-polynomial.price-quantity-tradeoff",
+    "mc.reasoning-language.valid-solution-discarded-without-feasibility-check",
+    "mc.reasoning-language.no-solution-not-interpreted"
+   ],
+   "standards": [
+    "HSA-CED.A.1",
+    "HSA-REI.B.4.b",
+    "A.8A",
+    "MA.912.AR.3.1",
+    "MA.912.AR.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "rearrange-formula-square-root",
+   "stage": 3,
+   "order": 15,
+   "title": "Rearrange a formula to isolate a quantity, including one that is squared",
+   "new_element": "Literal rearrangement through a square root, and the sign choice it requires",
+   "cases": "A = πr^2 for r (r = √(A/π), principal root because r ≥ 0); V = πr^2 h for r (h ≠ 0); d = 16t^2 for t (t ≥ 0); PV = nRT for T (n, R ≠ 0, no root); A = P(1 + r/n)^(nt) for P (divide by a nonzero power); vertex form y = a(x - h)^2 + k for x, x = h ± √((y - k)/a), keeping both signs with a ≠ 0 and (y - k)/a ≥ 0. State every nonzero-divisor condition and decide principal root vs ± from the context. Symbolic rearrangement: no calculator; evaluating the result: calculator.",
+   "prior": [
+    {
+     "skill": "Solve by square roots after isolating the square (sqrt-method-nonsquare)",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solve linear literal equations for a specified variable (owner per P14; topic id to be confirmed)",
+     "topic": "secondary-t6-07-solving-linear-equations-and-inequalities-algebra-i",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:letter-fraction-bridge",
+     "topic": "subgoal:letter-fraction-bridge",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.power-applied-to-one-factor-only",
+    "mc.quadratic-polynomial.only-positive-root",
+    "mc.functions-concept.context-domain-all-reals",
+    "mc.linear-equations.omits-nonzero-divisor-condition"
+   ],
+   "standards": [
+    "HSA-CED.A.4",
+    "A.12E",
+    "MA.912.AR.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "solve-quadratic-inequality",
+   "stage": 3,
+   "order": 16,
+   "title": "Write and solve one-variable quadratic inequalities and represent the solution set",
+   "new_element": "Solution sets of quadratic inequalities (between vs outside the zeros, endpoints included or not)",
+   "cases": "Rewrite ax^2 + bx + c (<, >, ≤, ≥) d in zero form; find the boundary zeros by factoring or the quadratic formula (rational, irrational and repeated zeros); choose the solution intervals with a sign chart of test points (required route) or, when secondary-t6-11 is done, a parabola sketch from the opening direction; include or exclude endpoints; repeated or absent real zeros giving a single point, all reals except a point, all reals or no solution (x^2 + 1 > 0, x^2 + 1 < 0, (x - 2)^2 ≤ 0); represent the set with inequalities, interval notation and a number line; context: when a projectile h = -16t^2 + 64t + 4 is above 52 ft, with the domain t ≥ 0 applied. Exact work: no calculator; context approximations: calculator. Grade tag: Algebra 2 (TEKS Algebra II, B.E.S.T. Algebra 2).",
+   "prior": [
+    {
+     "skill": "subgoal:choose-method",
+     "topic": "subgoal:choose-method",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:discriminant-count",
+     "topic": "subgoal:discriminant-count",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Inequality symbols, interval notation and number-line graphs of solution sets (interval notation owner per P14; topic id to be confirmed)",
+     "topic": "secondary-t7-21-function-notation-and-analysis-advanced",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Sketch a parabola from its zeros and opening direction (optional route)",
+     "topic": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.boundary-only-solution",
+    "mc.linear-equations.unsupported-order-preserving-reversal",
+    "mc.quadratic-polynomial.negative-product-means-either-factor-negative",
+    "mc.quadratic-polynomial.ineq-no-zeros-no-solution"
+   ],
+   "standards": [
+    "MA.912.AR.3.3",
+    "2A.4H"
+   ],
+   "scope": "state"
+  }
+ ]
+}

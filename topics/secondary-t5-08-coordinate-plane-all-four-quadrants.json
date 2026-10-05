@@ -1,0 +1,870 @@
+{
+ "id": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+ "title": "Coordinate plane (all four quadrants)",
+ "strand": "Functions & Trigonometry",
+ "grade": "6",
+ "grade_note": "6",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Explain how the order and the signs in (x, y) locate a point from the origin on two signed axes (first coordinate horizontal, left if negative; second coordinate vertical, down if negative), and explain why reversing unequal coordinates gives a different point. From the signs alone, state whether a point lies in Quadrant I, II, III or IV, on an axis, or at the origin, with an explanation, on an untimed check that includes every boundary case."
+  },
+  {
+   "stage": 2,
+   "text": "(a) Plot and read points with integer, fraction and decimal coordinates in all four quadrants and on the axes, including on axes with non-unit and different scales. (b) Find the distance between two points that share an x- or a y-coordinate, with units: on the same side of the axis, subtract the smaller absolute value from the larger; on opposite sides, add the absolute values; this includes fraction and decimal coordinates. (c) Draw a polygon from given vertex coordinates and use coordinates to find the lengths of its horizontal and vertical sides, identifying slanted sides that cannot be measured this way."
+  },
+  {
+   "stage": 3,
+   "text": "Explain, using coordinates and distances to the axes, why reflecting a point across the x-axis changes only the sign of y and across the y-axis only the sign of x (points on the reflecting axis stay fixed), and why reflecting across both axes changes both signs (a point with two nonzero coordinates lands in the opposite quadrant, a non-origin axis point moves to the other side of the origin along its axis, only the origin stays fixed). Solve and explain real-world problems (map in blocks, elevation in feet, temperature in degrees F, account balance in dollars) by graphing points in all four quadrants and finding horizontal or vertical distances; find the perimeter and area of a rectangle with sides parallel to the axes from its vertex coordinates and determine a missing fourth vertex. By counting on the grid, re-read a fixed point's coordinates after the origin is moved (same units and axis directions) and explain how this differs from translating the point."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "6.NS.C.6",
+   "6.NS.C.6.b",
+   "6.NS.C.6.c",
+   "6.NS.C.8",
+   "6.G.A.3"
+  ],
+  "teks": [
+   "6.11",
+   "6A.2H"
+  ],
+  "best": [
+   "MA.6.GR.1.1",
+   "MA.6.GR.1.2",
+   "MA.6.GR.1.3",
+   "MA.6.NSO.1.4"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t5-07-negative-numbers-and-the-number-line",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "signed-axes",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.geometry.coordinates-first-quadrant",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "signed-pair-meaning",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.fractions.fractions-on-number-line",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "rational-coordinates",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.decimal-arithmetic",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "rational-distances",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.fractions.unlike-fractions",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "rational-distances",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.geometry.reflect-2d-shapes",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "reflect-x-axis",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.measurement.perimeter-rectangle",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "rectangle-perimeter-area",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.measurement.area-rectangle-formula",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "rectangle-perimeter-area",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "signed-axes",
+   "stage": 1,
+   "order": 1,
+   "title": "Extend both axes into signed number lines",
+   "new_element": "Negative half-axes: each axis is a full signed number line (negative x to the left of the origin, negative y below it)",
+   "cases": "Blank axes to label from -5 to 5; a vertical axis shown alone; equal spacing on both sides of 0; origin labeled (0, 0)",
+   "prior": [
+    {
+     "skill": "First-quadrant axes, origin and coordinate order (5.G.A.1)",
+     "topic": "primary.geometry.coordinates-first-quadrant",
+     "level": "fluent",
+     "role": "foundation"
+    },
+    {
+     "skill": "Locate integers on horizontal and vertical number lines, negatives left of and below 0 (6.NS.C.6.a/c)",
+     "topic": "secondary-t5-07-negative-numbers-and-the-number-line",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.negative-axis-built-wrong",
+    "mc.coordinate-geometry.negative-sign-dropped",
+    "mc.coordinate-geometry.negative-axis-increasing-unit-gaps"
+   ],
+   "standards": [
+    "6.NS.C.6",
+    "6.NS.C.6.c",
+    "6.11",
+    "6A.2H",
+    "MA.6.GR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "signed-pair-meaning",
+   "stage": 1,
+   "order": 2,
+   "title": "Interpret a signed ordered pair as directed moves from the origin",
+   "new_element": "The sign of each coordinate gives the direction along that coordinate's own axis (left or down if negative)",
+   "cases": "One negative coordinate, e.g. (-2, 5) and (5, -2); two negatives, e.g. (-3, -4); reversed pairs compared side by side; integers from -10 to 10",
+   "prior": [
+    {
+     "skill": "Signed axes",
+     "topic": "subgoal:signed-axes",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Order convention: x first, horizontal (5.G.A.1)",
+     "topic": "primary.geometry.coordinates-first-quadrant",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.sign-on-wrong-coordinate",
+    "mc.coordinate-geometry.plots-from-previous-point",
+    "mc.coordinate-geometry.reverses-coordinate-order",
+    "mc.coordinate-geometry.one-negative-makes-both-coordinates-negative"
+   ],
+   "standards": [
+    "6.NS.C.6",
+    "6.NS.C.6.b",
+    "6.NS.C.6.c",
+    "6.11",
+    "MA.6.GR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "axis-points",
+   "stage": 1,
+   "order": 3,
+   "title": "Points with a zero coordinate lie on an axis",
+   "new_element": "A coordinate of 0 puts the point on an axis, not in any quadrant; (0, 0) is the origin",
+   "cases": "(0, -3), (4, 0), (-6, 0), (0, 0); contrast with (-3, 0)",
+   "prior": [
+    {
+     "skill": "Signed pair meaning",
+     "topic": "subgoal:signed-pair-meaning",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.quadrantal-angle-in-a-quadrant",
+    "mc.coordinate-geometry.fixed-x-read-as-horizontal",
+    "mc.integers.zero-treated-as-positive"
+   ],
+   "standards": [
+    "6.NS.C.6.c",
+    "MA.6.GR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "quadrant-from-signs",
+   "stage": 1,
+   "order": 4,
+   "title": "Name the location (quadrant, axis or origin) from the signs alone",
+   "new_element": "Sign pattern to quadrant name: I (+,+), II (-,+), III (-,-), IV (+,-), numbered counterclockwise from the upper right",
+   "cases": "All four nonzero sign patterns; non-integer and large values off the grid, e.g. (-250, 40) and (3, -0.5); boundary cases with a zero coordinate (on an axis, no quadrant) and the origin",
+   "prior": [
+    {
+     "skill": "Signed pair meaning",
+     "topic": "subgoal:signed-pair-meaning",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Axis points",
+     "topic": "subgoal:axis-points",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.quadrantal-angle-in-a-quadrant",
+    "mc.coordinate-geometry.nonstandard-quadrant-numbering",
+    "mc.coordinate-geometry.large-coordinate-changes-quadrant"
+   ],
+   "standards": [
+    "6.NS.C.6.b",
+    "6.11",
+    "6A.2H",
+    "MA.6.GR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "plot-integer-points",
+   "stage": 2,
+   "order": 5,
+   "title": "Plot integer ordered pairs in all four quadrants and on the axes",
+   "new_element": "Efficiently producing a plotted point from a signed ordered pair, using labeled positions rather than counting every square",
+   "cases": "Coordinates from -10 to 10; all four quadrants, both axes and the origin; pairs with reversed order on the same grid",
+   "prior": [
+    {
+     "skill": "Signed pair meaning",
+     "topic": "subgoal:signed-pair-meaning",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Axis points",
+     "topic": "subgoal:axis-points",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Signed integer placement on a number line",
+     "topic": "secondary-t5-07-negative-numbers-and-the-number-line",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "First-quadrant plotting",
+     "topic": "primary.geometry.coordinates-first-quadrant",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.count.counts-points-not-intervals",
+    "mc.coordinate-geometry.reverses-coordinate-order"
+   ],
+   "standards": [
+    "6.NS.C.6.c",
+    "6.11",
+    "6A.2H",
+    "MA.6.GR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "read-integer-points",
+   "stage": 2,
+   "order": 6,
+   "title": "Read the ordered pair of a plotted point",
+   "new_element": "Inverse task: going from a plotted point to its signed ordered pair",
+   "cases": "Integer points in each quadrant in mixed order on one grid; axis points and the origin",
+   "prior": [
+    {
+     "skill": "Plot integer points",
+     "topic": "subgoal:plot-integer-points",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.counts-from-grid-edge",
+    "mc.coordinate-geometry.negative-sign-dropped",
+    "mc.coordinate-geometry.zero-component-omitted-from-notation",
+    "mc.coordinate-geometry.reverses-coordinate-order"
+   ],
+   "standards": [
+    "6.NS.C.6.c",
+    "6.11",
+    "6A.2H"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "rational-coordinates",
+   "stage": 2,
+   "order": 7,
+   "title": "Plot and read non-integer rational coordinates",
+   "new_element": "Non-integer positions in the negative direction, between grid lines",
+   "cases": "Halves, quarters, thirds and tenths, and the matching decimals, from -5 to 5; e.g. (-4.5, 1.5), (-1.5, 3/4), (2.25, -3), (-2/3, 1); axes with labeled subdivisions; estimating between grid lines",
+   "prior": [
+    {
+     "skill": "Plot integer points",
+     "topic": "subgoal:plot-integer-points",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read integer points",
+     "topic": "subgoal:read-integer-points",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Locate fractions on a number line",
+     "topic": "primary.fractions.fractions-on-number-line",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Decimals as positions on a number line (tenths, hundredths)",
+     "topic": "primary.numbers.decimals-place-value",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.whole-number-rates-factors-only",
+    "mc.integers.negative-mixed-number-split",
+    "mc.integers.ignores-minus-sign-of-number"
+   ],
+   "standards": [
+    "6.NS.C.6.c",
+    "6.11",
+    "6A.2H",
+    "MA.6.GR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "common-scaled-axes",
+   "stage": 2,
+   "order": 8,
+   "title": "Plot and read on axes with the same non-unit scale",
+   "new_element": "A non-unit interval value: one grid interval stands for more (or less) than 1 unit",
+   "cases": "Both axes counting by 2, 5, 10 or 0.5 per interval; points in all four quadrants and on the axes",
+   "prior": [
+    {
+     "skill": "Rational coordinates",
+     "topic": "subgoal:rational-coordinates",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Skip counting by 2s, 5s and 10s",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.misjudges-interval-value"
+   ],
+   "standards": [
+    "6.NS.C.6.c",
+    "6.11",
+    "6A.2H"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "independent-scaled-axes",
+   "stage": 2,
+   "order": 9,
+   "title": "Plot and read on axes with different scales",
+   "new_element": "Tracking a separate scale for each axis",
+   "cases": "x by 1s and y by 10s (temperature or money by day or week); x by 2s and y by 5s; mixed with common-scale items",
+   "prior": [
+    {
+     "skill": "Common scaled axes",
+     "topic": "subgoal:common-scaled-axes",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.misjudges-interval-value",
+    "mc.data-displays.both-axes-same-scale"
+   ],
+   "standards": [
+    "6.NS.C.6.c",
+    "6.11"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "varying-coordinate",
+   "stage": 2,
+   "order": 10,
+   "title": "Identify which coordinate determines an axis-parallel distance",
+   "new_element": "Reducing an axis-parallel distance to the coordinate that varies",
+   "cases": "Equal y-coordinates (horizontal segment); equal x-coordinates (vertical segment); coincident points; non-aligned distractor pairs",
+   "prior": [
+    {
+     "skill": "Read integer points",
+     "topic": "subgoal:read-integer-points",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.axis-parallel-method-on-slants",
+    "mc.coordinate-geometry.shared-coordinate-as-segment-length"
+   ],
+   "standards": [
+    "6.NS.C.8",
+    "6.G.A.3",
+    "MA.6.GR.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "same-side-distance",
+   "stage": 2,
+   "order": 11,
+   "title": "Distance between aligned points on the same side of an axis",
+   "new_element": "Same-side distance as the larger absolute value minus the smaller absolute value of the varying coordinates",
+   "cases": "Both varying coordinates positive or both negative, e.g. (-6, 3) and (-2, 3), (4, -1) and (4, -7); endpoints given in either order (the larger magnitude first or second); one endpoint at 0; coincident endpoints; integers from -20 to 20",
+   "prior": [
+    {
+     "skill": "Varying coordinate",
+     "topic": "subgoal:varying-coordinate",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Absolute value as distance from 0 (6.NS.C.7.c)",
+     "topic": "secondary-t5-07-negative-numbers-and-the-number-line",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract whole numbers within 100",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.count.counts-points-not-intervals",
+    "mc.coordinate-geometry.negative-distance",
+    "mc.coordinate-geometry.subtracts-shared-coordinate",
+    "mc.integers.gap-same-side-adds-magnitudes"
+   ],
+   "standards": [
+    "6.NS.C.8",
+    "MA.6.GR.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "crossing-zero-distance",
+   "stage": 2,
+   "order": 12,
+   "title": "Distance between aligned points on opposite sides of an axis",
+   "new_element": "Crossing-zero distance as the sum of the two absolute values, |a| + |b|",
+   "cases": "Opposite signs in the varying coordinate, horizontal and vertical, e.g. (2, 7) and (2, -3); endpoints in either order; temperature from 7 degrees F to -3 degrees F; mixed with same-side items",
+   "prior": [
+    {
+     "skill": "Same-side distance",
+     "topic": "subgoal:same-side-distance",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Absolute value as distance from 0",
+     "topic": "secondary-t5-07-negative-numbers-and-the-number-line",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Add whole numbers within 100",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.integers.gap-across-zero-subtracts-magnitudes"
+   ],
+   "standards": [
+    "6.NS.C.8",
+    "MA.6.GR.1.2",
+    "MA.6.NSO.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "rational-distances",
+   "stage": 2,
+   "order": 13,
+   "title": "Axis-parallel distances with fraction and decimal coordinates and scaled axes",
+   "new_element": "Applying the two distance cases to non-integer magnitudes, measured in coordinate units rather than grid squares",
+   "cases": "Same-side, crossing-zero and zero-endpoint cases; labeled non-unit scales. Decimals in tenths and hundredths, computed, e.g. (-1.5, 2) to (0.75, 2) and (-4.5, 1) to (3, 1). Fractions computed with like or unlike denominators (2, 3, 4, 5, 6, 8, 10, 12), e.g. (-2/3, 1) to (1/4, 1) = 11/12 and (-3/4, 2) to (-1/6, 2) = 7/12. Mixed-number coordinates counted by intervals on an axis subdivided in halves or quarters, e.g. (-1 1/2, 2) to (3/4, 2) = 9 quarters = 2 1/4. Equivalent answer forms accepted (17/12 or 1 5/12).",
+   "prior": [
+    {
+     "skill": "Independent scaled axes",
+     "topic": "subgoal:independent-scaled-axes",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Crossing-zero distance",
+     "topic": "subgoal:crossing-zero-distance",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Locate fractions (halves, quarters) on a number line",
+     "topic": "primary.fractions.fractions-on-number-line",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add and subtract decimals (tenths and hundredths)",
+     "topic": "primary.numbers.decimal-arithmetic",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add and subtract fractions with unlike denominators (5.NF.A.1)",
+     "topic": "primary.fractions.unlike-fractions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.systems.fractional-coefficients-approximate",
+    "mc.count.counts-points-not-intervals",
+    "mc.measurement-units.misjudges-interval-value",
+    "mc.fraction-ops.adds-or-subtracts-denominators"
+   ],
+   "standards": [
+    "6.NS.C.8",
+    "MA.6.GR.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "polygon-from-vertices",
+   "stage": 2,
+   "order": 14,
+   "title": "Draw a polygon from given vertices and find its axis-parallel side lengths",
+   "new_element": "Polygon sides as segments between coordinate points: drawing the polygon from its listed vertices and measuring each axis-parallel side with coordinates",
+   "cases": "Supplied vertices plotted and connected in the given order; rectangles and right triangles with axis-parallel sides spanning two or four quadrants; a non-rectangular polygon with some slanted sides as distractors; integer coordinates (perimeter and area are not assessed here; see rectangle-perimeter-area)",
+   "prior": [
+    {
+     "skill": "Plot integer points",
+     "topic": "subgoal:plot-integer-points",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Crossing-zero distance",
+     "topic": "subgoal:crossing-zero-distance",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Varying coordinate",
+     "topic": "subgoal:varying-coordinate",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.axis-parallel-method-on-slants",
+    "mc.coordinate-geometry.vertex-order-ignored",
+    "mc.count.counts-points-not-intervals"
+   ],
+   "standards": [
+    "6.G.A.3",
+    "MA.6.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "context-distance",
+   "stage": 3,
+   "order": 15,
+   "title": "Solve and interpret real-world four-quadrant problems",
+   "new_element": "Mapping a context onto the axes and onto 0, and reporting a distance as a quantity in context units",
+   "cases": "Map grid in blocks with the school at the origin; elevation in feet relative to sea level (e.g. Death Valley -282 ft); account balance in dollars by week (-$30 as debt); temperature in degrees F; same-side and crossing-zero cases; integer and simple decimal values",
+   "prior": [
+    {
+     "skill": "Rational distances",
+     "topic": "subgoal:rational-distances",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Meaning of 0 and of negative values in signed contexts (6.NS.C.5)",
+     "topic": "secondary-t5-07-negative-numbers-and-the-number-line",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.add-sub.reports-landing-point-not-distance",
+    "mc.coordinate-geometry.coordinate-as-length",
+    "mc.integers.contextual-reading-conflicts-with-reference"
+   ],
+   "standards": [
+    "6.NS.C.8",
+    "6.G.A.3",
+    "MA.6.GR.1.3",
+    "MA.6.NSO.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "rectangle-perimeter-area",
+   "stage": 3,
+   "order": 16,
+   "title": "Perimeter and area of a rectangle from its vertex coordinates",
+   "new_element": "Using side lengths found from vertex coordinates as the dimensions of a rectangle (sides parallel to the axes) to find its perimeter and area",
+   "cases": "Rectangles with sides parallel to the axes, given by all four vertices, spanning one, two or four quadrants; integer coordinates for area; integer or tenths/halves decimal coordinates for perimeter; real-world plots (garden, park, playing field in feet or blocks); one item asking for perimeter and area of the same rectangle",
+   "prior": [
+    {
+     "skill": "Polygon from vertices",
+     "topic": "subgoal:polygon-from-vertices",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Crossing-zero distance",
+     "topic": "subgoal:crossing-zero-distance",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Perimeter as total boundary length; P = 2 x (length + width) (3.MD.D.8)",
+     "topic": "primary.measurement.perimeter-rectangle",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Area of a rectangle = length x width (3.MD.C.7, 4.MD.A.3)",
+     "topic": "primary.measurement.area-rectangle-formula",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.rectangle-perimeter-length-plus-width",
+    "mc.area-perimeter.confuses-area-with-perimeter",
+    "mc.count.counts-points-not-intervals",
+    "mc.coordinate-geometry.coordinate-as-length"
+   ],
+   "standards": [
+    "6.G.A.3",
+    "MA.6.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "rectangle-missing-vertex",
+   "stage": 3,
+   "order": 17,
+   "title": "Find a missing fourth vertex of a rectangle with sides parallel to the axes",
+   "new_element": "In a rectangle whose sides are parallel to the axes, each vertex shares its x-coordinate with one neighboring vertex and its y-coordinate with the other, so the fourth vertex is determined by the other three",
+   "cases": "Three vertices given across two or four quadrants; the axis-parallel condition stated in every item (rotated rectangles are not used); find the fourth vertex, then the side lengths, perimeter or area; contrast with a 'balanced' wrong answer",
+   "prior": [
+    {
+     "skill": "Polygon from vertices",
+     "topic": "subgoal:polygon-from-vertices",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Perimeter and area of a rectangle from coordinates",
+     "topic": "subgoal:rectangle-perimeter-area",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Rectangle properties: four right angles, opposite sides equal (3.G.A.1)",
+     "topic": "primary.measurement.perimeter-rectangle",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.axis-parallel-method-on-slants",
+    "mc.coordinate-geometry.rectangle-always-axis-parallel",
+    "mc.coordinate-geometry.missing-vertex-not-aligned",
+    "mc.coordinate-geometry.missing-vertex-by-unverified-balance"
+   ],
+   "standards": [
+    "MA.6.GR.1.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "reflect-x-axis",
+   "stage": 3,
+   "order": 18,
+   "title": "Explain reflection across the x-axis with coordinates",
+   "new_element": "Reflection across the x-axis keeps x and replaces y by its opposite, justified by equal distances to the axis",
+   "cases": "Points above, below and on the x-axis (fixed); a point on the y-axis, e.g. (0, 4) to (0, -4), which moves; integers, then familiar decimals; polygon vertices; given a point and its image, name the mirror axis",
+   "prior": [
+    {
+     "skill": "Reflection as the same perpendicular distance on the other side of a mirror line; points on the mirror line stay fixed",
+     "topic": "primary.geometry.reflect-2d-shapes",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Opposites, including -(-a) = a and 0 as its own opposite (6.NS.C.6.a)",
+     "topic": "secondary-t5-07-negative-numbers-and-the-number-line",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Distance from a point to an axis",
+     "topic": "subgoal:crossing-zero-distance",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.reflect-negates-both-coordinates",
+    "mc.transformations.reflect-negates-named-coordinate",
+    "mc.transformations.reflection-jumps-whole-figure",
+    "mc.transformations.all-axis-points-fixed"
+   ],
+   "standards": [
+    "6.NS.C.6.b",
+    "MA.6.GR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "reflect-y-axis",
+   "stage": 3,
+   "order": 19,
+   "title": "Explain reflection across the y-axis with coordinates",
+   "new_element": "Reflection across the y-axis keeps y and replaces x by its opposite",
+   "cases": "Points left of, right of and on the y-axis (fixed); a point on the x-axis, e.g. (3, 0) to (-3, 0), which moves; negative original x-coordinates (opposite becomes positive); mixed x-axis and y-axis items; given two points with opposite x-coordinates, name the y-axis as the line of reflection",
+   "prior": [
+    {
+     "skill": "Reflection across the x-axis",
+     "topic": "subgoal:reflect-x-axis",
+     "level": "understood",
+     "role": "transfer"
+    },
+    {
+     "skill": "Opposites",
+     "topic": "secondary-t5-07-negative-numbers-and-the-number-line",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.integers.minus-sign-means-negative",
+    "mc.transformations.reflect-negates-named-coordinate",
+    "mc.transformations.all-axis-points-fixed"
+   ],
+   "standards": [
+    "6.NS.C.6.b",
+    "MA.6.GR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "reflect-both-axes",
+   "stage": 3,
+   "order": 20,
+   "title": "Relate points by reflections across one or both axes",
+   "new_element": "Composing the two axis reflections: (a, b) to (-a, -b), which lands in the opposite quadrant when both coordinates are nonzero",
+   "cases": "Pairs that differ in one sign, in both signs, or not by signs at all (swapped coordinates); reflections in either order; non-origin axis points, e.g. (3, 0) to (-3, 0) and (0, -4) to (0, 4), which move and stay on their axis; the origin as the only fixed point",
+   "prior": [
+    {
+     "skill": "Reflection across the x-axis",
+     "topic": "subgoal:reflect-x-axis",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Reflection across the y-axis",
+     "topic": "subgoal:reflect-y-axis",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Quadrant from signs",
+     "topic": "subgoal:quadrant-from-signs",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.quadrantal-angle-in-a-quadrant",
+    "mc.transformations.reflect-negates-both-coordinates",
+    "mc.transformations.all-axis-points-fixed",
+    "mc.transformations.two-reflections-cancel-or-reflect",
+    "mc.transformations.coordinate-swap-as-motion-rule"
+   ],
+   "standards": [
+    "6.NS.C.6.b",
+    "MA.6.GR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "shifted-origin-relabel",
+   "stage": 3,
+   "order": 21,
+   "title": "Re-read coordinates after the origin moves (grid counting)",
+   "new_element": "Coordinates as labels measured from a chosen reference point (moving the origin, not the point)",
+   "cases": "Fixed points; the new origin placed at a grid point with whole-number offsets; same units and axis directions; explicit contrast with translating the point while the origin stays put; context: a map re-centered on another landmark. Grid counting only: no symbolic (x - h, y - k) work, which is enrichment and, if ever implemented, requires secondary-t5-17 (signed subtraction) at fluent",
+   "prior": [
+    {
+     "skill": "Signed pair meaning",
+     "topic": "subgoal:signed-pair-meaning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read integer points",
+     "topic": "subgoal:read-integer-points",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.origin-shift-moves-point",
+    "mc.coordinate-geometry.frame-change-as-physical-motion"
+   ],
+   "standards": [],
+   "scope": "core"
+  }
+ ]
+}

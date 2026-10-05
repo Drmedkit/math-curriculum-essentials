@@ -1,0 +1,391 @@
+{
+ "id": "secondary.scaling-similar-solids-surface-area-by-k-volume-by-k",
+ "title": "Scaling similar solids: surface area by k², volume by k³",
+ "strand": "Geometry",
+ "grade": "HS",
+ "grade_note": "HS Geometry (grades 9-10). Integrated-pathway tag: Mathematics II (similarity), per CCSSM Appendix A (tag to verify). Extends 7.G.A.1 and 8.G.A.4; the k³ law for solids comes from TEKS G.10B and FL MA.912.GR.4.3.",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Decide whether two solids are similar. Use one scale factor k across corresponding lengths for rectangular prisms, right circular cylinders and cones, regular pyramids with the same base type, and spheres. For other solids, require matching shape and angles or an exhibited similarity transformation. Explain with unit squares, numerical examples and the formulas why the surface areas of similar solids are in the ratio k². Target: 5 of 6 similarity decisions and 4 of 5 k² explanations correct."
+  },
+  {
+   "stage": 2,
+   "text": "Explain why the volumes of similar solids are in the ratio k³, and move between the length, area and volume ratios of similar solids (for example, volume ratio 8:27 gives length ratio 2:3 and area ratio 4:9). Target: 4 of 5 correct on each."
+  },
+  {
+   "stage": 3,
+   "text": "Apply the k² and k³ laws. Convert squared and cubed units (1 ft² = 144 in², 1 yd² = 9 ft², 1 m² = 10,000 cm², 1 ft³ = 1,728 in³, 1 yd³ = 27 ft³, 1 m³ = 1,000,000 cm³) and explain each with a unit-square or unit-cube model. Explain why the laws fail when only some dimensions change, and use square vs. cubic growth, with units, to justify comparisons in real contexts (material vs. capacity, surface-to-volume ratio changing by 1/k). Target: 90% on conversions, and a rubric score of 3/4 or higher on 4 of 5 contexts."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "7.G.A.1",
+   "8.G.A.4",
+   "HSG-SRT.A.1.b",
+   "HSN-Q.A.1",
+   "8.EE.A.2"
+  ],
+  "teks": [
+   "G.10B",
+   "8.10D"
+  ],
+  "best": [
+   "MA.912.GR.4.3"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t5-36-dilations-and-similarity",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "check-uniform-scaling",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.geometry.enlarge-reduce-scale-factor",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "check-uniform-scaling",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.ratios.scale-area",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "sa-scales-k-squared",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t5-09-algebraic-expressions",
+   "from_stage": 3,
+   "to_stage": 1,
+   "to_subgoal": "sa-scales-k-squared",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-30-surface-area-and-volume-of-prisms-cylinders-pyramids-cones-spheres",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "sa-scales-k-squared",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-28-square-roots-and-cube-roots",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "invert-scaling-ratios",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.measurement.convert-length-simple",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "squared-unit-conversion",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "check-uniform-scaling",
+   "stage": 1,
+   "order": 1,
+   "title": "Decide whether two solids are similar (every corresponding length scaled by the same k)",
+   "new_element": "Checking that one scale factor applies to all independent dimensions of a solid",
+   "cases": "Restricted families where length ratios decide similarity: rectangular prisms first (length, width, height), then right circular cylinders and cones (r and h), and regular pyramids with the same base type (base edge and height). Spheres are always similar. k = 1/2, 1, 3/2, 2, plus non-similar distractors. For other prisms and pyramids, edge ratios alone are not enough. Similarity needs matching base shape and angles or an exhibited similarity transformation (a dilation, possibly followed by a rigid motion). Include one counterexample: right prisms with a square base and a non-square rhombus base, all edges equal, are not similar. Calculator: no.",
+   "prior": [
+    {
+     "skill": "Dilation multiplies every length by the same factor and preserves angles",
+     "topic": "secondary-t5-36-dilations-and-similarity",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Compute and compare corresponding-length ratios (scale factor) correctly",
+     "topic": "primary.geometry.enlarge-reduce-scale-factor",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.same-name-means-similar",
+    "mc.transformations.checks-one-side-ratio",
+    "mc.transformations.equal-ratios-make-polygons-similar"
+   ],
+   "standards": [
+    "HSG-SRT.A.1.b",
+    "8.G.A.4",
+    "G.10B",
+    "MA.912.GR.4.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sa-scales-k-squared",
+   "stage": 1,
+   "order": 2,
+   "title": "Explain why the surface area of similar solids scales by k²",
+   "new_element": "Uniform length scaling gives the area factor k²",
+   "cases": "Unit-square tiling and numerical examples on cubes and prisms first. Then the symbolic argument: every area term is a product of two lengths, (ka)(kb) = k²ab, and the total is k²A + k²B + ... = k²(A + B + ...). Then the cylinder, cone and sphere formulas. k a whole number > 1, then a fractional reduction, then k = 3/2. Calculator: no.",
+   "prior": [
+    {
+     "skill": "Similarity check",
+     "topic": "subgoal:check-uniform-scaling",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Areas of scaled plane figures multiply by k²",
+     "topic": "primary.ratios.scale-area",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Single-solid surface-area formulas (topic A stage 1: prism-sa-lateral-plus-bases, cylinder-lateral-unrolled, pyramid-sa-triangular-faces, cone-lateral-area, sphere-surface-area)",
+     "topic": "secondary-t6-30-surface-area-and-volume-of-prisms-cylinders-pyramids-cones-spheres",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Equivalent expressions: regroup products (ka)(kb) = k²ab and factor a common k² from a sum (6.EE.A.3)",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.area-scales-by-length-factor",
+    "mc.exponents-roots.power-as-base-times-exponent"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "G.10B",
+    "MA.912.GR.4.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "volume-scales-k-cubed",
+   "stage": 2,
+   "order": 3,
+   "title": "Explain why the volume of similar solids scales by k³",
+   "new_element": "Uniform length scaling gives the volume factor k³",
+   "cases": "Unit-cube layers first, then V = Bh, (1/3)Bh, πr²h, (1/3)πr²h, (4/3)πr³ (three scaled lengths per term). Enlargement and reduction, scale models such as 1:12. Calculator: no.",
+   "prior": [
+    {
+     "skill": "k² for surface area",
+     "topic": "subgoal:sa-scales-k-squared",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Volume as layers of unit cubes",
+     "topic": "v2.extension.volume-foundation",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Single-solid volume formulas (topic A stage 1: prism-volume-bh, pyramid-one-third-prism, cone-one-third-cylinder)",
+     "topic": "secondary-t6-30-surface-area-and-volume-of-prisms-cylinders-pyramids-cones-spheres",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Regroup products (ka)(kb)(kc) = k³abc",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.scales-formula-constant",
+    "mc.volume.uses-linear-or-square-factor-for-uniform-volume-scaling"
+   ],
+   "standards": [
+    "G.10B",
+    "MA.912.GR.4.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "invert-scaling-ratios",
+   "stage": 2,
+   "order": 4,
+   "title": "Move between the length, area and volume ratios of similar solids",
+   "new_element": "Inverting the scaling with roots of ratios",
+   "cases": "From a volume ratio, find the length ratio (cube root) and then the area ratio (square). From an area ratio, find the length ratio (square root) and then the volume ratio. Perfect squares and cubes only. Calculator: no.",
+   "prior": [
+    {
+     "skill": "k³ for volume",
+     "topic": "subgoal:volume-scales-k-cubed",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Square and cube roots of perfect squares and cubes",
+     "topic": "secondary-t5-28-square-roots-and-cube-roots",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.copies-similar-solid-volume-ratio-to-surface-area"
+   ],
+   "standards": [
+    "G.10B",
+    "MA.912.GR.4.3",
+    "8.EE.A.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "squared-unit-conversion",
+   "stage": 3,
+   "order": 5,
+   "title": "Explain and use squared-unit conversion factors (1 ft² = 144 in², 1 yd² = 9 ft², 1 m² = 10,000 cm²)",
+   "new_element": "An area-unit conversion uses the square of the length conversion factor",
+   "cases": "Final application stage (P24). ft² ↔ in², yd² ↔ ft² and m² ↔ cm², each starting from one square unit tiled and read as a k² scaling with k = the length factor. Calculator: no.",
+   "prior": [
+    {
+     "skill": "k² for area under uniform scaling",
+     "topic": "subgoal:sa-scales-k-squared",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Length unit equivalence",
+     "topic": "primary.measurement.convert-length-simple",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.linear-factor-for-area"
+   ],
+   "standards": [
+    "HSN-Q.A.1",
+    "G.10B",
+    "G.11C",
+    "MA.912.GR.4.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "cubed-unit-conversion",
+   "stage": 3,
+   "order": 6,
+   "title": "Explain and use cubed-unit conversion factors (1 ft³ = 1,728 in³, 1 yd³ = 27 ft³, 1 m³ = 1,000,000 cm³)",
+   "new_element": "A volume-unit conversion uses the cube of the length conversion factor",
+   "cases": "ft³ ↔ in³, yd³ ↔ ft³ (concrete, mulch) and metric (cm³, m³, with 1,000 cm³ = 1 L). Cube arrays. Gallons (231 in³) only when the equivalence is given. Calculator: no.",
+   "prior": [
+    {
+     "skill": "k³ for volume under uniform scaling",
+     "topic": "subgoal:volume-scales-k-cubed",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Squared-unit conversion",
+     "topic": "subgoal:squared-unit-conversion",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.linear-factor-for-area",
+    "mc.measurement-units.squared-factor-for-cubic-conversion"
+   ],
+   "standards": [
+    "HSN-Q.A.1",
+    "G.10B",
+    "G.11D",
+    "MA.912.GR.4.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "uniform-vs-nonuniform-change",
+   "stage": 3,
+   "order": 7,
+   "title": "Contrast uniform scaling with changing only some dimensions",
+   "new_element": "The scaling factor depends on which dimensions actually change",
+   "cases": "Double only the height of a cylinder (V × 2), only the radius (V × 4), both (V × 8). The same cases for lateral area vs. total surface area. Change one prism edge. Factors 1/2, 2, 3. Calculator: no.",
+   "prior": [
+    {
+     "skill": "Similarity check",
+     "topic": "subgoal:check-uniform-scaling",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "k² and k³ laws",
+     "topic": "subgoal:volume-scales-k-cubed",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Cylinder and prism surface-area and volume formulas (topic A stage 1: cylinder-lateral-unrolled, prism-volume-bh, cone-one-third-cylinder)",
+     "topic": "secondary-t6-30-surface-area-and-volume-of-prisms-cylinders-pyramids-cones-spheres",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.volume.fixed-power-for-any-dimension-change"
+   ],
+   "standards": [
+    "G.10B",
+    "MA.912.GR.4.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "surface-to-volume-consequences",
+   "stage": 3,
+   "order": 8,
+   "title": "Use square vs. cubic growth, with units, to justify comparisons in real contexts",
+   "new_element": "For similar solids, the surface-to-volume ratio changes by a factor of 1/k",
+   "cases": "Similar containers or models with surface area and volume given: packaging vs. contents, paint vs. capacity of tanks, crushed ice vs. a block, heat loss of small vs. large animals. Enlargement and reduction. State the similarity assumption. Calculator: no.",
+   "prior": [
+    {
+     "skill": "k² law",
+     "topic": "subgoal:sa-scales-k-squared",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "k³ law",
+     "topic": "subgoal:volume-scales-k-cubed",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.area-scales-by-length-factor",
+    "mc.area-perimeter.copies-similar-solid-volume-ratio-to-surface-area",
+    "mc.volume.uses-linear-or-square-factor-for-uniform-volume-scaling"
+   ],
+   "standards": [
+    "G.10B",
+    "MA.912.GR.4.3",
+    "HSN-Q.A.1"
+   ],
+   "scope": "core"
+  }
+ ]
+}

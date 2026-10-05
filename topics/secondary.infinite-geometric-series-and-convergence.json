@@ -1,0 +1,296 @@
+{
+ "id": "secondary.infinite-geometric-series-and-convergence",
+ "title": "Infinite geometric series and convergence",
+ "strand": "Functions & Trigonometry",
+ "grade": "HS",
+ "grade_note": "HS Precalculus (Texas P.5E; Florida MA.912.AR.10.4); CCSSM HSA-SSE.B.4 (finite geometric sums) is a partial alignment only. The terms-to-zero sub-goal is enrichment previewing AP Calculus BC Unit 10, kept in core as Dutch-origin content (P16). Course tag: Precalculus; integrated-pathway tag: Integrated Math IV.",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Explain the limit of a sequence as eventual closeness to a value (a limit need not be reached; bounded does not imply convergent), and explain an infinite series as the limit of its sequence of partial sums, correctly distinguishing terms from partial sums in tables, graphs and sigma notation."
+  },
+  {
+   "stage": 2,
+   "text": "Classify the long-run behavior of a geometric sequence by comparing |r| with 1, and find the sum a/(1 - r) of an infinite geometric series with nonzero first term exactly when |r| < 1, stating 'diverges' with a reason otherwise and treating the zero series separately."
+  },
+  {
+   "stage": 3,
+   "text": "Model contexts (repeating decimals, total bouncing-ball distance in feet, long-run drug amounts in mg) as infinite geometric series and interpret the sum, and justify with the harmonic series why terms approaching 0 is a necessary but not a sufficient condition for a series to converge."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSA-SSE.B.4",
+   "HSF-IF.A.3",
+   "HSF-BF.A.2",
+   "MP3",
+   "MP4"
+  ],
+  "teks": [
+   "P.5A",
+   "P.5D",
+   "P.5E"
+  ],
+  "best": [
+   "MA.912.AR.10.4"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t7-15-sequences-and-series",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "informal-sequence-limit",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t7-15-sequences-and-series",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "infinite-geometric-sum",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "v2.extension.logical-reasoning",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "terms-to-zero-not-sufficient",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t8-15-limits-intuitive-and-algebraic",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "informal-sequence-limit",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "informal-sequence-limit",
+   "stage": 1,
+   "order": 1,
+   "title": "Interpret a proposed sequence limit as eventual closeness to a value",
+   "new_element": "Limit of a sequence as eventual arbitrary closeness (a limit need not be reached, and bounded does not imply convergent)",
+   "cases": "Tables and discrete plots of 1/n, 1 + 1/n, n/(n+1), (1/2)^n and (-1)^n. Informal language only, no epsilon-N. When Proof by mathematical induction was taught first, this is a review of its introduction.",
+   "prior": [
+    {
+     "skill": "Read indexed terms a_n of a sequence and its discrete graph",
+     "topic": "secondary-t7-15-sequences-and-series",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Signed numbers and distance on the number line ((-1)^n alternation)",
+     "topic": "secondary-t5-07-negative-numbers-and-the-number-line",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.limit-must-be-reached",
+    "mc.calculus.oscillating-function-has-limit"
+   ],
+   "standards": [
+    "HSF-IF.A.3",
+    "P.5E"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "series-partial-sum-limit",
+   "stage": 1,
+   "order": 2,
+   "title": "Interpret an infinite series as the limit of its partial sums",
+   "new_element": "An infinite series converges when its sequence of partial sums has a finite limit",
+   "cases": "Terms 1, 1/2, 1/4, ...: build S_1..S_4 by ordinary accumulation (S_n = S_{n-1} + a_n) in sequence/partial-sum notation and sigma notation, and read a supplied partial-sum graph. Repeating decimal 0.999... = 1. No calculator.",
+   "prior": [
+    {
+     "skill": "Sequence vs sum of its terms (a_n vs S_n); partial sums as running totals; sigma notation",
+     "topic": "secondary-t7-15-sequences-and-series",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Informal sequence limit",
+     "topic": "subgoal:informal-sequence-limit",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Add simple rational numbers",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.infinite-sum-must-be-infinite",
+    "mc.sequences-series.term-sequence-equals-partial-sum-sequence"
+   ],
+   "standards": [
+    "HSA-SSE.B.4",
+    "P.5A",
+    "P.5D",
+    "MA.912.AR.10.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "geometric-sequence-convergence",
+   "stage": 2,
+   "order": 3,
+   "title": "Classify the long-run behavior of r^n (geometric sequences)",
+   "new_element": "Convergence classification of geometric sequences by |r| compared with 1",
+   "cases": "a_1 = a, a_{n+1} = r·a_n with a ≠ 0: |r| < 1 → limit 0; r = 1 → constant a; r = -1 → oscillates; |r| > 1 → diverges. Include negative r (-1/2, -2) and the case a = 0 (the zero sequence, which converges to 0 for every r).",
+   "prior": [
+    {
+     "skill": "Informal sequence limit",
+     "topic": "subgoal:informal-sequence-limit",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Identify the first term and common ratio of a geometric sequence",
+     "topic": "secondary-t6-14-sequences-geometric",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Absolute value as magnitude; signed powers",
+     "topic": "secondary-t5-07-negative-numbers-and-the-number-line",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.convergent-geometric-limit-zero",
+    "mc.sequences-series.r-less-than-one-converges"
+   ],
+   "standards": [
+    "HSF-IF.A.3",
+    "HSF-BF.A.2",
+    "P.5E",
+    "MA.912.AR.10.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "infinite-geometric-sum",
+   "stage": 2,
+   "order": 4,
+   "title": "Find the sum of an infinite geometric series and state when it exists",
+   "new_element": "a/(1 - r) as the limit of the partial-sum formula, valid for a nonzero first term exactly when |r| < 1",
+   "cases": "First term a ≠ 0, from S_n = a(1 - r^n)/(1 - r), given in expanded form or in sigma notation: r = 1/2, -1/3, 3/4 (sum a/(1 - r)); r = 1, -1, 2 (diverges). Separate case: the identically zero series (a = 0) converges to 0 for every r, including r = 1 where a/(1 - r) is undefined. Exact fraction answers; equivalent forms accepted. No calculator.",
+   "prior": [
+    {
+     "skill": "Finite geometric series formula a(1 - r^n)/(1 - r)",
+     "topic": "secondary-t7-15-sequences-and-series",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Behavior of r^n",
+     "topic": "subgoal:geometric-sequence-convergence",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Series as limit of partial sums",
+     "topic": "subgoal:series-partial-sum-limit",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.divergent-series-given-sum"
+   ],
+   "standards": [
+    "HSA-SSE.B.4",
+    "P.5A",
+    "P.5E",
+    "MA.912.AR.10.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "infinite-geometric-applications",
+   "stage": 3,
+   "order": 5,
+   "title": "Model a context as an infinite geometric series and interpret its sum",
+   "new_element": "Setting up an infinite geometric series from a context: identifying the first term, the ratio and any terms outside the geometric pattern, and interpreting the sum in context",
+   "cases": "Repeating decimals to fractions (0.272727... = 27/99 = 3/11). Bouncing ball dropped from 10 ft rebounding to 3/4 of its height: total vertical distance 10 + 2(7.5 + 5.625 + ...) = 10 + 2·30 = 70 ft (the first drop counted once). Long-run amount of a drug in mg with a fixed dose each day and a fixed fraction remaining (sum of the remaining amounts as a geometric series). Discuss whether an infinite model is meaningful (the ball stops bouncing in finite time). Repeating-decimal items no calculator; decimal-ratio contexts calculator.",
+   "prior": [
+    {
+     "skill": "Infinite geometric sum and when it exists",
+     "topic": "subgoal:infinite-geometric-sum",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Identify the first term and common ratio of a geometric sequence from a context",
+     "topic": "secondary-t6-14-sequences-geometric",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.bouncing-ball-series-setup",
+    "mc.sequences-series.bouncing-ball-upward-distances-omitted",
+    "mc.sequences-series.repeating-decimal-ratio"
+   ],
+   "standards": [
+    "P.5E",
+    "MA.912.AR.10.4",
+    "HSA-SSE.B.4",
+    "MP4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "terms-to-zero-not-sufficient",
+   "stage": 3,
+   "order": 6,
+   "title": "Terms tending to 0 is necessary but not sufficient for convergence",
+   "new_element": "Necessary vs sufficient condition for series convergence (nth-term idea), with the converse of a conditional introduced explicitly",
+   "cases": "The converse of a conditional and the meaning of necessary vs sufficient are taught explicitly here (Logic stage 1 supplies only implication, equivalence, negation and quantifiers): 'if a series converges, its terms → 0' is true; its converse 'if the terms → 0, the series converges' is false. Harmonic series 1 + 1/2 + 1/3 + ... with a supplied grouping argument (diverges); constant nonzero terms and 1 - 1 + 1 - ... (terms do not → 0, so the series diverges); geometric terms → 0 with |r| < 1 (converges); 1/n^2 stated to converge, not proved.",
+   "prior": [
+    {
+     "skill": "Series as limit of partial sums",
+     "topic": "subgoal:series-partial-sum-limit",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Infinite geometric sum",
+     "topic": "subgoal:infinite-geometric-sum",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Conditional statements (implication: hypothesis and conclusion)",
+     "topic": "v2.extension.logical-reasoning",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.terms-to-zero-imply-convergence",
+    "mc.sequences-series.term-sequence-equals-partial-sum-sequence"
+   ],
+   "standards": [
+    "MP3"
+   ],
+   "scope": "core"
+  }
+ ]
+}

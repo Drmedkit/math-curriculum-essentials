@@ -1,0 +1,927 @@
+{
+ "id": "primary.geometry.measuring-angles",
+ "title": "Measure angles with a protractor",
+ "strand": "Geometry",
+ "grade": "4",
+ "grade_note": "4",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Explain that one degree is 1/360 of a full turn, that an angle of n degrees is n one-degree units, and that lengthening or shortening the arms leaves the number of degrees unchanged; check right and straight angles against a square corner and a straight line in any orientation; give 90, 180 and 360 degrees as a quarter, half and full turn and 30, 45, 60 and 135 degrees as parts and sums of a right angle; estimate any angle against these benchmarks; and with a real protractor, place its center mark on the vertex and its baseline on the starting ray, and point to the 0-degree mark on that ray."
+  },
+  {
+   "stage": 2,
+   "text": "Use a protractor to measure angles from 1 to 180 degrees in any orientation to within 2 degrees (nearest whole degree), extending short arms with a straightedge when needed, and draw an angle of a given whole-number measure on a given ray to within 2 degrees, checking it by remeasuring."
+  },
+  {
+   "stage": 3,
+   "text": "Given a protractor measurement or drawing, decide whether the wrong scale was read (including using the opposite scale's 0 on a correctly placed baseline), the baseline was physically misaligned with the starting ray, or the center mark was off the vertex, and justify the decision with the check that fits the fault (trace the scale back to 0; check baseline-on-ray alignment; check center-on-vertex), using a benchmark estimate only as a reasonableness check, then correct and remeasure; measure a marked angle in a context drawing and justify the placement; and (Texas/Florida) show that angle measure is additive and find an unknown angle in a decomposed angle, right angle, straight angle or full turn, writing an equation with a letter for the unknown and checking by measuring."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "4.MD.C.5",
+   "4.MD.C.5.a",
+   "4.MD.C.5.b",
+   "4.MD.C.6"
+  ],
+  "teks": [
+   "4.7A",
+   "4.7B",
+   "4.7C",
+   "4.7D",
+   "4.7E"
+  ],
+  "best": [
+   "MA.4.GR.1.2",
+   "MA.4.GR.1.3"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.geometry.angle-types",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "degree-unit",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.fractions.fraction-as-part-of-whole",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "degree-unit",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.geometry.rotate-quarter-half-turns",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "degree-unit",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.measurement.measure-length-ruler",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "n-degrees-as-units",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.numbers.number-sense-to-1000",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "scale-choice",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.mental-subtraction-to-1000",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "angle-additivity",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "degree-unit",
+   "stage": 1,
+   "order": 1,
+   "title": "One degree is 1/360 of a full turn",
+   "new_element": "One degree = 1/360 of a full turn about the vertex (the part of any circle centered at the vertex that is cut out by a 1-degree angle)",
+   "cases": "A circle centered at the vertex, with a full turn split into 360 equal angular parts; an enlarged 1-degree sector; circles of different radii (TEKS 'the part of a circle cut out by the rays')",
+   "prior": [
+    {
+     "skill": "Angle as two rays from a common vertex; angle size as an amount of turn (angle structure)",
+     "topic": "primary.geometry.angle-types",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Unit fraction as one of b equal parts of a whole, including parts of a circle",
+     "topic": "primary.fractions.fraction-as-part-of-whole",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "A turn about a center, with direction; quarter, half and full turn as fractions of a turn (informal, no degree values)",
+     "topic": "primary.geometry.rotate-quarter-half-turns",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.angles.degree-as-drawing-length-or-mark"
+   ],
+   "standards": [
+    "4.MD.C.5",
+    "4.MD.C.5.a",
+    "4.7A",
+    "4.7B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "n-degrees-as-units",
+   "stage": 1,
+   "order": 2,
+   "title": "An n-degree angle is n one-degree units",
+   "new_element": "An angle's measure counts the one-degree units it is built from (count the spaces, not the rays); an angle that cuts n/360 out of a circle has measure n degrees",
+   "cases": "Small counts only: 3 to 10 adjacent unit sectors, then up to about 20. The 360-unit full turn from degree-unit. No other labelled measures above 100 before stage 2; the benchmark labels come in degree-benchmarks and derived-benchmarks as taught facts",
+   "prior": [
+    {
+     "skill": "One degree as 1/360 of a full turn",
+     "topic": "subgoal:degree-unit",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Measurement as iterating equal units without gaps or overlaps (count intervals, not marks)",
+     "topic": "primary.measurement.measure-length-ruler",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.count.counts-points-not-intervals"
+   ],
+   "standards": [
+    "4.MD.C.5.b",
+    "4.7B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "arm-length-invariance",
+   "stage": 1,
+   "order": 3,
+   "title": "Extending the arms keeps the same number of degrees",
+   "new_element": "A numerical degree measure stays the same when the arms are lengthened or shortened (n degrees stays n degrees, because the count of one-degree units does not change)",
+   "cases": "First an entry check (retrieval from angle-types, not new learning): equal openings with unequal arms, and a small opening with long arms next to a larger opening with short arms. Then the new application: a labelled angle (for example 40 or 60 degrees) whose arms are extended or shortened; the same unit-sector fan drawn at two arm lengths; predicting the measure after an arm is extended",
+   "prior": [
+    {
+     "skill": "An n-degree angle as n one-degree units",
+     "topic": "subgoal:n-degrees-as-units",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Angle size as amount of opening (turn), independent of side length (checked at entry)",
+     "topic": "primary.geometry.angle-types",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.angles.angle-size-from-arm-length"
+   ],
+   "standards": [
+    "4.MD.C.5.a",
+    "4.7A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "right-straight-check",
+   "stage": 1,
+   "order": 4,
+   "title": "Check right and straight angles with a square corner and a straight line",
+   "new_element": "Testing whether an angle is a right angle (fits a square corner exactly; a quarter turn) or a straight angle (its rays form one straight line; a half turn), in any orientation, as the reference angles for the benchmarks",
+   "cases": "Local bridge (not the full four-way classification): a paper square corner or index card laid on the vertex; tilted, upside-down and short-armed right angles; straight angles drawn vertically and slanted; near-misses (85 and 95 degrees, 170 degrees) that fail the check; a door turning a quarter and a half turn",
+   "prior": [
+    {
+     "skill": "Angle structure (vertex, two rays) and size as turn",
+     "topic": "primary.geometry.angle-types",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Quarter turn and half turn about a center (informal)",
+     "topic": "primary.geometry.rotate-quarter-half-turns",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Arm length does not change the angle",
+     "topic": "subgoal:arm-length-invariance",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.prototype-only-recognition",
+    "mc.angles.straight-angle-not-an-angle"
+   ],
+   "standards": [
+    "4.MD.C.5",
+    "MA.4.GR.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "degree-benchmarks",
+   "stage": 1,
+   "order": 5,
+   "title": "Benchmarks: 90, 180 and 360 degrees",
+   "new_element": "The degree values of the quarter, half and full turn as reference points",
+   "cases": "Quarter turn = 90 (square corner), half turn = 180 (straight angle), full turn = 360; turns shown as a door, clock hands or a rotating arm; tilted square corners. These labels are taught here as named facts",
+   "prior": [
+    {
+     "skill": "Quarter, half and full turn as fractions of 360 one-degree parts",
+     "topic": "subgoal:degree-unit",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Right and straight angle checked with a square corner and a straight line",
+     "topic": "subgoal:right-straight-check",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.prototype-only-recognition"
+   ],
+   "standards": [
+    "4.MD.C.5.a",
+    "4.7B",
+    "MA.4.GR.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "derived-benchmarks",
+   "stage": 1,
+   "order": 6,
+   "title": "Benchmarks 30, 45, 60 and 135 degrees from the right angle",
+   "new_element": "The derived benchmark values: 45 = half a right angle, 30 and 60 = one third and two thirds of a right angle, 135 = a right angle plus half a right angle",
+   "cases": "Folding a paper square corner in half (45) and into three equal parts (30, 60); pattern-block corners as physical references (green triangle 60, narrow tan-rhombus corner 30, square 90); 135 shown as a right angle and a 45 side by side; tilted and short-armed versions",
+   "prior": [
+    {
+     "skill": "90, 180 and 360 as quarter, half and full turn",
+     "topic": "subgoal:degree-benchmarks",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Halves and thirds as equal parts of a whole",
+     "topic": "primary.fractions.fraction-as-part-of-whole",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.angles.right-angle-as-100-degrees"
+   ],
+   "standards": [
+    "4.MD.C.5.a",
+    "MA.4.GR.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "benchmark-estimation",
+   "stage": 1,
+   "order": 7,
+   "title": "Estimate an angle against the benchmarks",
+   "new_element": "Benchmark estimation of an angle in degrees (less than, about, or more than 90; nearest of 30, 45, 60, 90, 135, 180)",
+   "cases": "Acute, right, obtuse and straight angles in standard and rotated positions; long and short arms; estimates given as less than, about, or more than 90 and as the nearest taught benchmark (30, 45, 60, 90, 135 or 180)",
+   "prior": [
+    {
+     "skill": "90, 180 and 360 benchmarks",
+     "topic": "subgoal:degree-benchmarks",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "30, 45, 60 and 135 benchmarks",
+     "topic": "subgoal:derived-benchmarks",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Right and straight angle check in any orientation (replaces the four-way classification gate)",
+     "topic": "subgoal:right-straight-check",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Arm length does not change the measure",
+     "topic": "subgoal:arm-length-invariance",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.angles.angle-size-depends-on-orientation",
+    "mc.angles.angle-size-from-arm-length"
+   ],
+   "standards": [
+    "4.MD.C.5",
+    "MA.4.GR.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "center-mark",
+   "stage": 1,
+   "order": 8,
+   "title": "Place the protractor's center mark on the vertex",
+   "new_element": "The protractor's center mark goes on the angle's vertex (identified on the tool and physically placed there)",
+   "cases": "First on diagrams: semicircular protractors with a hole, cross or notch at the center, including designs where the printed baseline sits above the plastic edge. Then physical placement with a real protractor on drawn angles in varied orientations (optionally also a 360-degree protractor)",
+   "prior": [
+    {
+     "skill": "Locate the vertex of an angle (practised here in any orientation)",
+     "topic": "primary.geometry.angle-types",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Circle centered at the vertex",
+     "topic": "subgoal:degree-unit",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.angles.protractor-center-off-vertex"
+   ],
+   "standards": [
+    "4.MD.C.6",
+    "4.7C",
+    "MA.4.GR.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "baseline-zero-direction",
+   "stage": 1,
+   "order": 9,
+   "title": "Baseline along the starting ray; its 0 sets the direction",
+   "new_element": "The starting ray lies on the baseline, and the 0-degree mark on that ray fixes the counting direction",
+   "cases": "Physical tool on drawn angles: the center is already on the vertex, and the student turns the protractor about the vertex until the printed baseline lies on the starting ray. The starting ray points right or left; printed baseline versus plastic edge; one visible scale at first",
+   "prior": [
+    {
+     "skill": "Physical placement of the center mark on the vertex",
+     "topic": "subgoal:center-mark",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Ruler use starts at the 0 mark",
+     "topic": "primary.measurement.measure-length-ruler",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.angles.protractor-baseline-not-on-ray",
+    "mc.angles.protractor-center-off-vertex",
+    "mc.angles.reads-wrong-protractor-scale"
+   ],
+   "standards": [
+    "4.MD.C.6",
+    "4.7C",
+    "MA.4.GR.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "scale-choice",
+   "stage": 2,
+   "order": 10,
+   "title": "Choose the scale whose 0 lies on the starting ray",
+   "new_element": "Choosing between the two opposite scales by tracing back to the 0 on the starting ray",
+   "cases": "Pre-placed dual-scale protractor; starting ray on the right-hand 0 (the inner scale on most tools) versus the left-hand 0 (the outer scale); readings at labelled tens; acute and obtuse",
+   "prior": [
+    {
+     "skill": "Baseline on the starting ray; 0 sets the direction",
+     "topic": "subgoal:baseline-zero-direction",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Benchmark estimation (less than / more than 90)",
+     "topic": "subgoal:benchmark-estimation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read and order whole-number labels 0-180 in both directions",
+     "topic": "primary.numbers.number-sense-to-1000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.angles.always-smaller-protractor-number",
+    "mc.angles.reads-wrong-protractor-scale"
+   ],
+   "standards": [
+    "4.MD.C.6",
+    "4.7C",
+    "MA.4.GR.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "read-subdivisions",
+   "stage": 2,
+   "order": 11,
+   "title": "Read whole degrees between labelled tens",
+   "new_element": "The value of unlabelled ticks on a curved scale, counted on from the nearest labelled ten in the scale's direction",
+   "cases": "1-degree and 5-degree ticks; values from 1 to 180 such as 37, 94 and 126; readings next to a ten (41, 49); scales increasing left-to-right and right-to-left",
+   "prior": [
+    {
+     "skill": "Choose the scale whose 0 is on the starting ray",
+     "topic": "subgoal:scale-choice",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Count on by 1s and skip-count by 5s and 10s through 180",
+     "topic": "primary.numbers.number-sense-to-1000",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "An n-degree angle as n one-degree units",
+     "topic": "subgoal:n-degrees-as-units",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.angles.misreads-protractor-ticks",
+    "mc.angles.small-protractor-tick-worth-ten-degrees"
+   ],
+   "standards": [
+    "4.MD.C.6",
+    "4.7C",
+    "MA.4.GR.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "measure-standard-position",
+   "stage": 2,
+   "order": 12,
+   "title": "Measure an angle with a horizontal starting ray",
+   "new_element": "Combining placement (center on vertex, baseline on ray) with reading into one measuring procedure",
+   "cases": "Horizontal starting ray pointing right or left; acute, right, obtuse and straight angles from 10 to 180 degrees; arms reach the scale; answers to the nearest whole degree",
+   "prior": [
+    {
+     "skill": "Physical placement of the center mark",
+     "topic": "subgoal:center-mark",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Physical alignment of the baseline",
+     "topic": "subgoal:baseline-zero-direction",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Scale choice",
+     "topic": "subgoal:scale-choice",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Reading subdivisions",
+     "topic": "subgoal:read-subdivisions",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.angles.placement-vs-scale-error-confusion"
+   ],
+   "standards": [
+    "4.MD.C.6",
+    "4.7C",
+    "MA.4.GR.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "measure-any-orientation",
+   "stage": 2,
+   "order": 13,
+   "title": "Measure angles in any orientation",
+   "new_element": "Placing the baseline along a starting ray that is not horizontal",
+   "cases": "Vertical, slanted and downward starting rays; angles inside tilted polygons; turning the tool or the paper",
+   "prior": [
+    {
+     "skill": "Measuring with a horizontal starting ray",
+     "topic": "subgoal:measure-standard-position",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.angles.keeps-protractor-baseline-horizontal"
+   ],
+   "standards": [
+    "4.MD.C.6",
+    "4.7C",
+    "MA.4.GR.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "straightedge-ray",
+   "stage": 2,
+   "order": 14,
+   "title": "Draw and extend a ray with a straightedge",
+   "new_element": "Drawing or extending a ray through a given point with a straightedge, keeping its endpoint and direction",
+   "cases": "Draw a ray from a given endpoint through a given point, with the points close together and far apart; extend a given short ray past its end without bending it; horizontal, slanted and vertical directions; a ruler or the protractor's straight edge used as the straightedge",
+   "prior": [
+    {
+     "skill": "Ray as a part of a line with one endpoint (angle structure)",
+     "topic": "primary.geometry.angle-types",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.straightedge-misaligned",
+    "mc.measurement-units.tool-shifts-or-misaligns"
+   ],
+   "standards": [
+    "4.MD.C.6",
+    "4.7D",
+    "MA.4.GR.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "extend-short-arms",
+   "stage": 2,
+   "order": 15,
+   "title": "Extend short arms to reach the scale",
+   "new_element": "Noticing that an arm does not reach the scale and extending it before reading, instead of guessing where it would cross",
+   "cases": "One short arm, then two; small figures; mixed orientations after the basic case",
+   "prior": [
+    {
+     "skill": "Arm length does not change the measure",
+     "topic": "subgoal:arm-length-invariance",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Measuring in any orientation",
+     "topic": "subgoal:measure-any-orientation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Draw and extend a ray with a straightedge",
+     "topic": "subgoal:straightedge-ray",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.angles.guesses-short-arm-crossing",
+    "mc.angles.angle-size-from-arm-length"
+   ],
+   "standards": [
+    "4.MD.C.6",
+    "4.7C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "mark-given-measure",
+   "stage": 2,
+   "order": 16,
+   "title": "Mark a requested measure from a given ray",
+   "new_element": "Reversing the reading: find the tick for a requested measure on the scale whose 0 is on the given ray",
+   "cases": "Protractor already placed on a given ray and vertex; ray pointing right, left or tilted; multiples of 10 first, then any whole degree from 1 to 180",
+   "prior": [
+    {
+     "skill": "Scale choice",
+     "topic": "subgoal:scale-choice",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Reading subdivisions",
+     "topic": "subgoal:read-subdivisions",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.angles.reads-wrong-protractor-scale"
+   ],
+   "standards": [
+    "4.MD.C.6",
+    "4.7D",
+    "MA.4.GR.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "draw-given-angle",
+   "stage": 2,
+   "order": 17,
+   "title": "Draw and check an angle of a given measure",
+   "new_element": "Completing the construction: draw the second ray from the vertex through the mark, then remeasure to check",
+   "cases": "First with a given vertex and ray, then with only a ray, then on blank paper; acute, right, obtuse, straight and tilted angles; side specified or free. This protractor drawing is how the topic meets CCSSM 'sketch angles of specified measure'; an optional quick freehand sketch first is unassessed estimation practice",
+   "prior": [
+    {
+     "skill": "Mark a requested measure",
+     "topic": "subgoal:mark-given-measure",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Measuring in any orientation (for the self-check)",
+     "topic": "subgoal:measure-any-orientation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Draw a ray with a straightedge",
+     "topic": "subgoal:straightedge-ray",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.angles.draws-arc-without-second-ray",
+    "mc.angles.second-ray-starts-at-nonvertex-point"
+   ],
+   "standards": [
+    "4.MD.C.6",
+    "4.7D",
+    "MA.4.GR.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "diagnose-wrong-scale",
+   "stage": 3,
+   "order": 18,
+   "title": "Detect and correct a wrong-scale reading",
+   "new_element": "Checking a protractor reading against the benchmark estimate to reject an impossible value, then tracing the chosen scale back to its 0 to confirm that the 0 used is not the one on the starting ray",
+   "cases": "Paired readings 50/130 and 70/110 from measured and drawn angles; the opposite-zero case (baseline correctly on the starting ray, but the reading taken from the scale whose 0 is at the other end of the baseline); fictional students' work and the student's own work; a correct 90-degree control item",
+   "prior": [
+    {
+     "skill": "Benchmark estimation",
+     "topic": "subgoal:benchmark-estimation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Scale choice by tracing back to 0",
+     "topic": "subgoal:scale-choice",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Measuring in any orientation",
+     "topic": "subgoal:measure-any-orientation",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.angles.no-angle-type-check",
+    "mc.angles.always-smaller-protractor-number",
+    "mc.angles.wrong-scale-reading-requires-repositioning"
+   ],
+   "standards": [
+    "4.MD.C.6",
+    "4.7C",
+    "MA.4.GR.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "diagnose-zero-direction",
+   "stage": 3,
+   "order": 19,
+   "title": "Detect a misaligned baseline",
+   "new_element": "Diagnosing a physical misalignment (the baseline does not lie on the starting ray) by inspecting baseline-to-ray alignment, then correcting by realigning and remeasuring",
+   "cases": "Starting ray on 20 instead of 0 (baseline rotated off the ray); baseline along neither ray; baseline parallel to but offset from the ray; one error per item at first, including items whose wrong reading is still in the right acute/obtuse category; a correctly aligned control. The opposite-zero case belongs to diagnose-wrong-scale",
+   "prior": [
+    {
+     "skill": "Baseline on the starting ray",
+     "topic": "subgoal:baseline-zero-direction",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Measuring in any orientation",
+     "topic": "subgoal:measure-any-orientation",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.angles.reads-end-ray-without-subtracting"
+   ],
+   "standards": [
+    "4.MD.C.6",
+    "4.7C",
+    "MA.4.GR.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "diagnose-off-center",
+   "stage": 3,
+   "order": 20,
+   "title": "Detect a displaced center mark",
+   "new_element": "Diagnosing a center mark that is not on the vertex by checking whether the two points coincide",
+   "cases": "Baseline on the starting ray but the center slid away from the vertex; readings that are wrong yet still in the right acute/obtuse category; telling it apart from a scale-choice error; a correctly centered control",
+   "prior": [
+    {
+     "skill": "Center mark on the vertex",
+     "topic": "subgoal:center-mark",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Measuring in any orientation",
+     "topic": "subgoal:measure-any-orientation",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.angles.placement-vs-scale-error-confusion",
+    "mc.angles.protractor-center-off-vertex"
+   ],
+   "standards": [
+    "4.MD.C.6",
+    "4.7C",
+    "MA.4.GR.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "apply-in-context",
+   "stage": 3,
+   "order": 21,
+   "title": "Measure a marked angle in a context drawing",
+   "new_element": "Identifying the angle (vertex and two rays) inside a context drawing before measuring",
+   "cases": "Top-view plans: an open door, a hinged lid, two paths meeting; the target opening clearly marked; no perspective photos",
+   "prior": [
+    {
+     "skill": "Benchmark estimation",
+     "topic": "subgoal:benchmark-estimation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Measuring in any orientation",
+     "topic": "subgoal:measure-any-orientation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Extending short arms",
+     "topic": "subgoal:extend-short-arms",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.angles.wrong-angle-in-figure",
+    "mc.angles.angle-size-from-gap-or-area"
+   ],
+   "standards": [
+    "4.MD.C.6",
+    "4.7C",
+    "MA.4.GR.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "angle-additivity",
+   "stage": 3,
+   "order": 22,
+   "title": "Angle measure is additive",
+   "new_element": "When an angle is decomposed into non-overlapping adjacent angles, its measure is the sum of the parts' measures (whole-degree values)",
+   "cases": "Measure both parts and the whole of an angle split by one ray (35 + 55 = 90), then by two rays; parts that fill a right angle or a straight angle; composing angles from pattern-block corners or paper wedges (two 30-degree tan-rhombus corners make 60; three green-triangle corners make 180); small measuring differences (within 2 degrees) discussed as tool error, not a failure of additivity",
+   "prior": [
+    {
+     "skill": "Measuring in any orientation",
+     "topic": "subgoal:measure-any-orientation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "An n-degree angle as n one-degree units (units of adjacent parts are counted together)",
+     "topic": "subgoal:n-degrees-as-units",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "30, 45, 60 benchmarks (pattern-block corners)",
+     "topic": "subgoal:derived-benchmarks",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Add whole numbers within 360",
+     "topic": "primary.numbers.mental-subtraction-to-1000",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.angles.adds-overlapping-angles",
+    "mc.angles.whole-bigger-than-parts"
+   ],
+   "standards": [
+    "MA.4.GR.1.2",
+    "4.7E"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "unknown-adjacent-angle",
+   "stage": 3,
+   "order": 23,
+   "title": "Find an unknown part or whole by additivity",
+   "new_element": "Finding a missing angle from additivity: the whole from both parts, or a missing part from the whole and one part (whole given, or a right angle, straight angle or full turn)",
+   "cases": "Whole given as a number; whole a right angle (90), straight angle (180) or full turn (360) shown by its mark only; one part known and the other unknown, or both parts known and the whole unknown; whole-degree values; check by measuring. Optional, unassessed after this sub-goal: why the paired readings on a protractor (50/130) sum to 180, and finding an angle as the difference of two readings",
+   "prior": [
+    {
+     "skill": "Additivity of angle measure",
+     "topic": "subgoal:angle-additivity",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "90, 180 and 360 benchmarks",
+     "topic": "subgoal:degree-benchmarks",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract and add whole numbers within 360",
+     "topic": "primary.numbers.mental-subtraction-to-1000",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.angles.swaps-right-and-straight-totals"
+   ],
+   "standards": [
+    "4.7E",
+    "MA.4.GR.1.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "unknown-angle-equation",
+   "stage": 3,
+   "order": 24,
+   "title": "Write an equation for an unknown angle in context",
+   "new_element": "Representing an unknown-angle problem with an equation that uses a letter for the unknown measure (60 = 25 + x; x + 125 = 180), in diagrams and real-world contexts",
+   "cases": "Labeled diagrams first, then real-world contexts: a ramp against the ground, clock hands, a door opening from a wall, a pizza slice cut from a straight cut; the letter stands for one unknown whole-degree measure; solve, then check by measuring or by substituting the value back",
+   "prior": [
+    {
+     "skill": "Find an unknown part or whole by additivity",
+     "topic": "subgoal:unknown-adjacent-angle",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Identify the marked angle in a context drawing",
+     "topic": "subgoal:apply-in-context",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.expressions.letter-as-object-label",
+    "mc.linear-equations.part-whole-roles-swapped"
+   ],
+   "standards": [
+    "MA.4.GR.1.3"
+   ],
+   "scope": "state"
+  }
+ ]
+}

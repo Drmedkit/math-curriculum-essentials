@@ -1,0 +1,659 @@
+{
+ "id": "secondary-t7-09-solving-quadratic-equations-with-complex-solutions",
+ "title": "Solving quadratic equations with complex solutions",
+ "strand": "Algebra & Modeling",
+ "grade": "HS",
+ "grade_note": "HS Algebra 2",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "For a quadratic equation ax^2 + bx + c = 0 with real coefficients, explain from the quadratic formula why b^2 - 4ac < 0 gives no real solutions but two non-real complex solutions, and classify the solutions of a given equation by the sign of the discriminant."
+  },
+  {
+   "stage": 2,
+   "text": "Solve quadratic equations with real coefficients in the complex number system, by taking square roots, completing the square, or the quadratic formula as appropriate to the equation's form, and write every non-real solution exactly in the form a ± bi."
+  },
+  {
+   "stage": 3,
+   "text": "Verify a proposed non-real solution by exact substitution using i^2 = -1; justify why the non-real solutions of a quadratic with real coefficients form a conjugate pair, use this to reject impossible proposed pairs, and explain why being conjugates alone does not prove a pair solves the equation; interpret non-real solutions when a supplied model requires real values."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSN-CN.C.7",
+   "HSA-REI.B.4.b",
+   "HSA-REI.B.4.a",
+   "HSN-CN.A.1",
+   "HSN-CN.A.2",
+   "HSN-CN.A.3",
+   "HSN-CN.C.8"
+  ],
+  "teks": [
+   "2A.4F",
+   "2A.7A"
+  ],
+  "best": [
+   "MA.912.AR.3.2",
+   "MA.912.NSO.2.1"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t7-01-complex-numbers",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "verify-by-substitution",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-12-solving-quadratic-equations",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "neg-discriminant-meaning",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t7-01-complex-numbers",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "sqrt-of-negative",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t7-01-complex-numbers",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "sqrt-of-negative",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-12-solving-quadratic-equations",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "sqrt-method-negative",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-03-radicals-and-rational-exponents",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "sqrt-of-negative",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-17-operations-with-rational-numbers",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "neg-discriminant-meaning",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "neg-discriminant-meaning",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "sqrt-of-negative",
+   "stage": 1,
+   "order": 1,
+   "title": "Write the square root of a negative number as i times a real root",
+   "new_element": "sqrt(-k) = i*sqrt(k) for k > 0 (principal value)",
+   "cases": "Perfect-square k first (sqrt(-4), sqrt(-36), sqrt(-100)), then non-perfect-square k (sqrt(-8), sqrt(-20), sqrt(-48)). Accept i*sqrt(5) and sqrt(5)*i when the i is visibly outside the radical; model i*sqrt(5) as the more readable form. Check each answer by squaring: (i*sqrt(k))^2 = i^2 * k = -k. Items that say 'simplify' expect square factors extracted (sqrt(-48) = 4i*sqrt(3)); otherwise an equivalent exact form (i*sqrt(48)) is accepted with feedback. No calculator.",
+   "prior": [
+    {
+     "skill": "Meaning of i with i^2 = -1 and the form a + bi",
+     "topic": "secondary-t7-01-complex-numbers",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Square a simple imaginary number: (bi)^2 = -b^2 and (i*sqrt(k))^2 = -k",
+     "topic": "secondary-t7-01-complex-numbers",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Simplify radicals of non-perfect squares (sqrt(48) = 4*sqrt(3))",
+     "topic": "secondary-t6-03-radicals-and-rational-exponents",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Principal square root versus the two solutions of y^2 = k",
+     "topic": "secondary-t5-28-square-roots-and-cube-roots",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.drops-i-from-root-of-negative",
+    "mc.advanced-algebra.root-of-negative-as-negative-real",
+    "mc.advanced-algebra.i-under-the-radical",
+    "mc.exponents-roots.principal-root-as-plus-minus"
+   ],
+   "standards": [
+    "HSN-CN.A.1",
+    "HSN-CN.C.7",
+    "2A.4F",
+    "MA.912.NSO.2.1",
+    "MA.912.AR.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "neg-discriminant-meaning",
+   "stage": 1,
+   "order": 2,
+   "title": "Explain what a negative discriminant means in the complex number system",
+   "new_element": "b^2 - 4ac < 0 means no real solutions but two non-real complex solutions ('no real solution' is not 'no solution')",
+   "cases": "Real coefficients, a != 0. Discriminant < 0 with a > 0 and with a < 0, contrasted with discriminant = 0 and > 0. Integer coefficients with absolute value at most 10. Include an item showing that real solutions are also complex numbers (is it right to say x^2 - 1 = 0 has no complex solutions?). The sub-goal is taught and assessed from the quadratic formula alone. Graph-based items (a parabola with no x-intercepts still has two non-real roots; the shared real part -b/(2a) is the vertex x-coordinate) are offered only to students who have completed secondary-t6-11 (non-blocking recommendation). No calculator.",
+   "prior": [
+    {
+     "skill": "Quadratic formula with its two branches and the role of b^2 - 4ac on real cases",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Signed arithmetic to evaluate b^2 - 4ac when a, b or c is negative",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Square root of a negative number as i*sqrt(k)",
+     "topic": "subgoal:sqrt-of-negative",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "x-intercepts of a parabola and the vertex (only for the optional graph-based items)",
+     "topic": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.dismisses-non-real-numbers",
+    "mc.advanced-algebra.reals-not-complex",
+    "mc.quadratic-polynomial.negative-discriminant-one-complex-solution",
+    "mc.quadratic-polynomial.no-solution-vs-no-real"
+   ],
+   "standards": [
+    "HSN-CN.C.7",
+    "HSA-REI.B.4.b",
+    "2A.4F",
+    "MA.912.AR.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sqrt-method-negative",
+   "stage": 2,
+   "order": 3,
+   "title": "Solve by square roots when the isolated square is negative",
+   "new_element": "Taking plus or minus the square root of a negative number while solving an equation",
+   "cases": "x^2 = -k (perfect square, then non-perfect square), ax^2 + c = 0 with a != 1, (x - h)^2 = -k, and A(x - h)^2 = -m with integer |h| <= 5 and small nonzero A. No calculator.",
+   "prior": [
+    {
+     "skill": "Square root of a negative number as i*sqrt(k)",
+     "topic": "subgoal:sqrt-of-negative",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solve real equations in square form A(x - h)^2 = m by inverse operations, keeping both branches",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.drops-i-from-root-of-negative",
+    "mc.quadratic-polynomial.only-positive-root",
+    "mc.quadratic-polynomial.wrong-sign-zero-factor"
+   ],
+   "standards": [
+    "HSN-CN.C.7",
+    "HSA-REI.B.4.b",
+    "2A.4F",
+    "MA.912.AR.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "formula-perfect-square",
+   "stage": 2,
+   "order": 4,
+   "title": "Quadratic formula with a negative perfect-square discriminant, written as a ± bi",
+   "new_element": "Splitting (-b ± ci)/(2a) into the real part -b/(2a) and the imaginary part c/(2a)",
+   "cases": "a = 1, b != 0 and even, |b^2 - 4ac| a perfect square, integer real and imaginary parts, coefficients with absolute value at most 10. Final answers are both roots in a ± bi form. No calculator.",
+   "prior": [
+    {
+     "skill": "Meaning of a negative discriminant",
+     "topic": "subgoal:neg-discriminant-meaning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Square root of a negative number as i*sqrt(k)",
+     "topic": "subgoal:sqrt-of-negative",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Substitute into the quadratic formula and divide the entire numerator by 2a (real cases)",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.drops-i-from-root-of-negative",
+    "mc.advanced-algebra.stops-before-a-plus-bi-form",
+    "mc.expressions.divides-a-selected-numerator-term-only",
+    "mc.quadratic-polynomial.formula-uses-b-instead-of-negative-b"
+   ],
+   "standards": [
+    "HSN-CN.C.7",
+    "HSA-REI.B.4.b",
+    "HSN-CN.A.1",
+    "2A.4F",
+    "MA.912.AR.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "formula-nonsquare-radical",
+   "stage": 2,
+   "order": 5,
+   "title": "Exact non-real solutions when the discriminant's absolute value is not a perfect square",
+   "new_element": "Exact radical imaginary part i*sqrt(k) in a ± bi form",
+   "cases": "a = 1, b^2 - 4ac < 0 and its absolute value not a perfect square, including removable square factors, absolute value of the discriminant at most 200 (e.g. x^2 + 2x + 7 = 0 gives -1 ± i*sqrt(6)). Exact answers only. Extracting square factors is modeled and expected when the item asks for simplest radical form; otherwise any equivalent exact a ± bi form is scored correct and the unsimplified radical gets feedback. No calculator.",
+   "prior": [
+    {
+     "skill": "Quadratic formula with a negative perfect-square discriminant",
+     "topic": "subgoal:formula-perfect-square",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Simplify radicals of non-perfect squares",
+     "topic": "secondary-t6-03-radicals-and-rational-exponents",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.product-rule-for-negative-radicands",
+    "mc.advanced-algebra.root-of-negative-as-negative-real",
+    "mc.estimation.rounded-value-treated-as-exact"
+   ],
+   "standards": [
+    "HSN-CN.C.7",
+    "HSA-REI.B.4.b",
+    "2A.4F",
+    "MA.912.AR.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "formula-nonunit-a",
+   "stage": 2,
+   "order": 6,
+   "title": "Non-real solutions when the leading coefficient is not 1",
+   "new_element": "Leading coefficient a != 1 (including a < 0) producing fractional real and imaginary parts",
+   "cases": "2 <= |a| <= 5, including negative a; negative b or c; reducing a common factor ((4 ± 2i*sqrt(6))/6 = 2/3 ± (sqrt(6)/3)i); fractional real and imaginary parts. Teach a != 1 with a perfect-square discriminant first, then combine it with a non-square discriminant and negative a, so cases are not stacked at once. After integer-coefficient mastery, add familiar fractional or terminating-decimal coefficients (e.g. (1/2)x^2 - x + 1 = 0, 0.5x^2 + x + 2.5 = 0), solved by first clearing denominators to an equivalent integer-coefficient equation when helpful. Equivalent unreduced fractions are scored correct with feedback; the answer must still be split into real and imaginary parts. No calculator.",
+   "prior": [
+    {
+     "skill": "Exact non-real solutions with a non-square discriminant",
+     "topic": "subgoal:formula-nonsquare-radical",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signed arithmetic in b^2 - 4ac with negative a or c",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Reduce a fraction whose numerator is a sum by dividing every term or factoring out the common factor",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Rewrite an equation with fractional or terminating-decimal coefficients as an equivalent integer-coefficient equation (multiply every term by a common denominator)",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.expressions.divides-only-one-term-of-numerator",
+    "mc.expressions.divides-only-imaginary-numerator-term",
+    "mc.quadratic-polynomial.formula-sign-slips",
+    "mc.quadratic-polynomial.discriminant-subtraction-as-addition",
+    "mc.rational-radical.cancels-terms-not-factors"
+   ],
+   "standards": [
+    "HSN-CN.C.7",
+    "HSA-REI.B.4.b",
+    "2A.4F",
+    "MA.912.AR.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "method-choice-mixed",
+   "stage": 2,
+   "order": 7,
+   "title": "Choose and carry out an efficient method on mixed equation forms",
+   "new_element": "Choosing a method from the equation's initial form in the complex setting, including completing the square to a negative q",
+   "cases": "Equations in standard form, in square form, and in forms that need rearranging (x(x + 4) = -8, x^2 + 2x = -10), including some with familiar fractional coefficients. Completing the square to (x - p)^2 = q with q < 0, assessed on a = 1 with even b first, then a != 1 with a factor that divides out cleanly. Contrast items with a discriminant >= 0, so students do not insert i automatically. No calculator.",
+   "prior": [
+    {
+     "skill": "Square-root method with a negative isolated square",
+     "topic": "subgoal:sqrt-method-negative",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Formula with integer and familiar fractional real coefficients",
+     "topic": "subgoal:formula-nonunit-a",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Rewrite an equation in standard form (expand, collect terms, preserve equality)",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Complete the square on real-coefficient quadratics of the assessed forms (a = 1 with even b; a != 1 that divides out cleanly)",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.abc-before-standard-form",
+    "mc.estimation.method-not-chosen-from-numbers",
+    "mc.reasoning-language.last-practiced-method-for-everything"
+   ],
+   "standards": [
+    "HSN-CN.C.7",
+    "HSA-REI.B.4.b",
+    "HSA-REI.B.4.a",
+    "2A.4F",
+    "MA.912.AR.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "verify-by-substitution",
+   "stage": 3,
+   "order": 8,
+   "title": "Verify or reject a proposed non-real root by exact substitution",
+   "new_element": "Evaluating a polynomial at a non-real input and reading off both parts of the residual",
+   "cases": "Pure imaginary candidates first, then integer-part candidates with a = 1, then a != 1 and fractional parts. Check both roots. Include equations not set equal to 0 (substitute into the original). Include a wrong candidate that must be rejected. No calculator.",
+   "prior": [
+    {
+     "skill": "Add, subtract and multiply complex numbers, including (p + qi)^2 = p^2 - q^2 + 2pqi",
+     "topic": "secondary-t7-01-complex-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Substitute into every occurrence of the variable using parentheses and evaluate with the order of operations",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "A solution is a value that makes the equation true",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.checks-only-real-part",
+    "mc.advanced-algebra.i-squared-as-plus-one",
+    "mc.expressions.multiplies-sums-part-by-part",
+    "mc.geometric-proof.failed-argument-as-disproof"
+   ],
+   "standards": [
+    "HSN-CN.C.7",
+    "HSN-CN.A.2",
+    "2A.4F",
+    "2A.7A",
+    "MA.912.AR.3.2",
+    "MA.912.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "conjugate-pair-justify",
+   "stage": 3,
+   "order": 9,
+   "title": "Justify why non-real roots of a real quadratic are conjugates",
+   "new_element": "General argument that for real coefficients the two non-real roots share the real part -b/(2a) and have opposite imaginary parts (a conjugate pair)",
+   "cases": "General real a, b, c with a != 0 and b^2 - 4ac < 0. Write the roots as -b/(2a) ± i*sqrt(-(b^2 - 4ac))/(2a). Argue from the quadratic formula, not from a general polynomial theorem. Contrast the general argument with a list of numerical examples (examples are not a proof; the needed logic is taught here, not gated on a logic topic).",
+   "prior": [
+    {
+     "skill": "Formula with general real coefficients",
+     "topic": "subgoal:formula-nonunit-a",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Complex conjugate a - bi of a + bi",
+     "topic": "secondary-t7-01-complex-numbers",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.nonreal-roots-are-opposites",
+    "mc.advanced-algebra.conjugate-negates-wrong-part",
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "HSN-CN.C.7",
+    "HSN-CN.A.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "conjugate-pair-check",
+   "stage": 3,
+   "order": 10,
+   "title": "Use conjugacy to rule out impossible proposed root pairs",
+   "new_element": "Conjugacy as a reject-only test for proposed non-real root pairs",
+   "cases": "A correct pair; a sign error on the real part (-2 + 3i and 2 - 3i); two identical non-real roots; one real and one non-real root; a pure imaginary pair. All for real-coefficient quadratics. Outcomes are only 'impossible (fails conjugacy)' or 'not ruled out by conjugacy; still needs verification'; a pair is never accepted on conjugacy alone.",
+   "prior": [
+    {
+     "skill": "Conjugate-pair justification",
+     "topic": "subgoal:conjugate-pair-justify",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Identify the conjugate a - bi of a + bi",
+     "topic": "secondary-t7-01-complex-numbers",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.conjugate-negates-wrong-part",
+    "mc.advanced-algebra.conjugate-negates-real-only",
+    "mc.advanced-algebra.any-conjugate-pair-solves"
+   ],
+   "standards": [
+    "HSN-CN.C.7",
+    "HSN-CN.A.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "conjugacy-not-sufficient",
+   "stage": 3,
+   "order": 11,
+   "title": "Distinguish a conjugacy check from a full verification",
+   "new_element": "Conjugacy is necessary but not sufficient evidence that a pair solves the given equation",
+   "cases": "Taught immediately after the first conjugacy check, inline (no formal-logic prerequisite). Conjugate pairs that are correct, conjugate pairs that solve a different quadratic, and non-conjugate proposals for real quadratics.",
+   "prior": [
+    {
+     "skill": "Verify a non-real root by substitution",
+     "topic": "subgoal:verify-by-substitution",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Conjugacy as a reject-only test",
+     "topic": "subgoal:conjugate-pair-check",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.any-conjugate-pair-solves"
+   ],
+   "standards": [
+    "HSN-CN.C.7",
+    "HSN-CN.A.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "real-coefficient-boundary",
+   "stage": 3,
+   "order": 12,
+   "title": "Recognize that the conjugate-pair result needs real coefficients",
+   "new_element": "The real-coefficient condition on the conjugate-pair conclusion",
+   "cases": "Supplied counterexamples with complex coefficients, checked by substitution only: x^2 - 3ix - 2 = 0 (roots i and 2i) and x^2 - 2ix - 1 = 0 (double root i). Contrast them with real-coefficient quadratics. Do not teach how to solve equations with complex coefficients.",
+   "prior": [
+    {
+     "skill": "Verify a non-real root by substitution",
+     "topic": "subgoal:verify-by-substitution",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Conjugate-pair justification",
+     "topic": "subgoal:conjugate-pair-justify",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.conjugate-pairs-need-real-coefficients"
+   ],
+   "standards": [
+    "HSN-CN.C.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "build-from-conjugate-root",
+   "stage": 3,
+   "order": 13,
+   "title": "Build a real quadratic from one given non-real root",
+   "new_element": "The product of conjugate linear factors is a quadratic with real coefficients",
+   "cases": "From 4 - i: (x - (4 - i))(x - (4 + i)) = (x - 4)^2 + 1 = x^2 - 8x + 17. Then pure imaginary roots, then scaling by a != 1. Optional extension content (N-CN.C.8 (+)); never required by core sub-goals or by downstream core content.",
+   "prior": [
+    {
+     "skill": "Conjugate-pair justification",
+     "topic": "subgoal:conjugate-pair-justify",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Expand a product of binomials (x - r)(x - s)",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply complex numbers",
+     "topic": "secondary-t7-01-complex-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.nonreal-roots-are-opposites",
+    "mc.advanced-algebra.quadratic-from-one-complex-root"
+   ],
+   "standards": [
+    "HSN-CN.C.8",
+    "HSN-CN.A.3"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "interpret-in-model",
+   "stage": 3,
+   "order": 14,
+   "title": "Interpret non-real solutions in a supplied real-valued model",
+   "new_element": "Interpreting non-real solutions relative to a real contextual domain (the event never happens)",
+   "cases": "The model and its real domain are supplied, using simple height or length contexts in US customary units (feet, seconds). The task is interpretation only, not building the model. Include a unit check of the stated answer in-topic. Calculator allowed for evaluating the model at real inputs; the solving step stays exact.",
+   "prior": [
+    {
+     "skill": "Solve mixed quadratic equations over the complex numbers",
+     "topic": "subgoal:method-choice-mixed",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Meaning of a negative discriminant",
+     "topic": "subgoal:neg-discriminant-meaning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Interpret solutions of a quadratic in a context",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.no-solution-means-error",
+    "mc.functions-concept.context-domain-all-reals"
+   ],
+   "standards": [
+    "HSN-CN.C.7",
+    "HSA-REI.B.4.b",
+    "2A.4F",
+    "MA.912.AR.3.2"
+   ],
+   "scope": "core"
+  }
+ ]
+}

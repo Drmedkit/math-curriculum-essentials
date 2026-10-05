@@ -1,0 +1,790 @@
+{
+ "id": "primary.patterns.shape-pattern-to-table",
+ "title": "Growing figure patterns and input-output tables",
+ "strand": "Data & Patterns",
+ "grade": "4",
+ "grade_note": "4",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Given a growing figure pattern with labeled steps (Step 1-5, up to 20 tiles), state the step number and the total number of tiles of any figure in both directions ('How many tiles in Step 4?' / 'Which step has 7 tiles?'), and draw the next figure with the added tiles circled, on at least 9 of 10 items."
+  },
+  {
+   "stage": 2,
+   "text": "Record the steps of a growing figure pattern in a two-column table (Step number | Number of tiles), find how much the count grows from one step to the next (comparing rows with consecutive step numbers), and show that added part in the figure."
+  },
+  {
+   "stage": 3,
+   "text": "Given a growing figure or number pattern with a stated rule and a fixed growth per step, find the count at a later step (at least 5 steps beyond the last one shown, and far steps such as 10, 25 or 100) without drawing, either by adding the growth once per growth step or by using a position rule (3 x step number + 1); justify the result from the starting count, the growth and the number of growth steps, or by matching each part of the rule to a part of the figure; and explain a feature of the pattern that the rule does not state (for example, odd/even alternation)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "4.OA.C.5"
+  ],
+  "teks": [
+   "4.5B"
+  ],
+  "best": [
+   "MA.4.AR.3.2",
+   "MA.5.AR.3.1"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.patterns.shape-pattern-recognize-continue",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "step-vs-count",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.number-sense-to-20",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "step-vs-count",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.patterns.description-to-table",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "fill-table",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.addition-across-ten",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "row-difference",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.subtraction-across-ten",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "row-difference",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.addition-to-100",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "extend-recursive",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.multiplication-facts-2-5-10-introduction",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "jump-multiply",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.numbers.multiplication-facts-1-10",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "jump-multiply",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.multiply-by-10-100-1000",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "far-step-predict",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.multiply-1-by-2-3-digits",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "far-step-predict",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.mental-addition-to-1000",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "far-step-predict",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.patterns.number-sequence-addition-pattern",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "row-difference",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.division-facts",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "inverse-step",
+   "kind": "recommended",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.subtraction-to-100",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "inverse-step",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "step-vs-count",
+   "stage": 1,
+   "order": 1,
+   "title": "Name the step number and the tile count of one figure, in both directions",
+   "new_element": "The step number is a position label, different from the object count of the same figure",
+   "cases": "Steps 1-5, counts up to 20 discrete tiles in structured figures (rows, arms, arrays) that invite counting in groups. Start with patterns where the count never equals the step number (3, 5, 7; 4, 7, 10), then include one case where they coincide. Ask both directions: 'How many tiles in Step 4?' and 'Which step has 7 tiles?'. Figures are labeled 'Step 1, Step 2, ...'. The construction rule is always given in words or by an unambiguous diagram.",
+   "prior": [
+    {
+     "skill": "Count up to 20 objects in an organized arrangement and write the numeral",
+     "topic": "primary.numbers.number-sense-to-20",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Numbers as labels for position in an ordered row (1st, 2nd, 3rd)",
+     "topic": "primary.numbers.number-sense-to-10",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Follow a sequence of figures in order and count the parts of one figure",
+     "topic": "primary.patterns.shape-pattern-recognize-continue",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.count.figure-count-for-piece-count",
+    "mc.sequences-series.position-value-confusion"
+   ],
+   "standards": [
+    "4.OA.C.5",
+    "4.5B",
+    "MA.4.AR.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "whole-figure-count",
+   "stage": 1,
+   "order": 2,
+   "title": "Count the whole selected figure, not only the new tiles or all figures",
+   "new_element": "The count belongs to the entire selected figure alone (not only the added tiles, not the sum over all figures)",
+   "cases": "Steps 1-4 shown side by side and clearly separated, totals up to 20. Newly added tiles highlighted in some items and not in others.",
+   "prior": [
+    {
+     "skill": "Distinguish step number from tile count",
+     "topic": "subgoal:step-vs-count",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Count up to 20 objects",
+     "topic": "primary.numbers.number-sense-to-20",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.count.counts-wrong-collection",
+    "mc.add-sub.join-answer-is-one-part"
+   ],
+   "standards": [
+    "4.OA.C.5",
+    "MA.4.AR.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "added-piece",
+   "stage": 1,
+   "order": 3,
+   "title": "Build or draw the next figure by identifying what is added each step",
+   "new_element": "The piece added between consecutive figures (what changes versus what stays the same)",
+   "cases": "Growth in one place (a row gets longer) versus growth in several places (each arm of an L or T grows by 1). Constant growth of 1-5 per step. Circle the new tiles. The rule is stated ('each arm gets one more square').",
+   "prior": [
+    {
+     "skill": "Continue a given pattern",
+     "topic": "primary.patterns.shape-pattern-recognize-continue",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Distinguish step number from tile count",
+     "topic": "subgoal:step-vs-count",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Count the whole selected figure",
+     "topic": "subgoal:whole-figure-count",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.growing-figure-structure-broken",
+    "mc.sequences-series.step-and-count-columns-mixed",
+    "mc.sequences-series.looks-for-repeat-in-growing"
+   ],
+   "standards": [
+    "4.OA.C.5",
+    "MA.4.AR.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "match-row",
+   "stage": 2,
+   "order": 4,
+   "title": "Match a labeled figure to its table row",
+   "new_element": "A table row keeps one step and its count together as a pair",
+   "cases": "Headings 'Step number | Number of tiles' (input-output table / T-chart). Steps 1-5, totals up to 20. Distractor rows with reversed values and rows with the right total but the wrong step. Vertical and horizontal tables.",
+   "prior": [
+    {
+     "skill": "Read a value from a simple table using row and column headings",
+     "topic": "primary.data.read-table-simple",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Distinguish step number from tile count",
+     "topic": "subgoal:step-vs-count",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Count the whole selected figure",
+     "topic": "subgoal:whole-figure-count",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.swaps-input-output-positions",
+    "mc.reasoning-language.one-feature-sufficient-for-match"
+   ],
+   "standards": [
+    "4.OA.C.5",
+    "4.5B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "fill-table",
+   "stage": 2,
+   "order": 5,
+   "title": "Record displayed figures in a two-column table, including non-consecutive steps",
+   "new_element": "Generating the (step, count) pairs yourself, with the step taken from the figure's label and not from the row position",
+   "cases": "Three to five figures, totals up to 20. Headings given versus student writes the headings. Consecutive steps first, then non-consecutive labeled steps (1, 3, 5 or 1, 2, 4). Recording only; growth per step is not read from skipped-step tables here.",
+   "prior": [
+    {
+     "skill": "Make a labeled two-column table (row = one case, columns = two attributes)",
+     "topic": "primary.patterns.description-to-table",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Match a figure to its table row",
+     "topic": "subgoal:match-row",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Count up to 20 objects and write the numeral",
+     "topic": "primary.numbers.number-sense-to-20",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.output-list-as-complete-pair-record",
+    "mc.functions-concept.table-pairs-broken",
+    "mc.sequences-series.row-position-as-step"
+   ],
+   "standards": [
+    "4.OA.C.5",
+    "4.5B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "row-difference",
+   "stage": 2,
+   "order": 6,
+   "title": "Find the constant growth between consecutive steps and show it as the added piece in the figure",
+   "new_element": "The difference between the counts of consecutive step numbers equals the piece added to the figure (recursive rule)",
+   "cases": "Tables with consecutive step numbers only (1, 2, 3, ...). Growth of 1-5 per step, totals within 20, including crossing ten (9 -> 12). With a constant part and without one. Read the difference down the count column, never across a row. If a table skips a step, first fill in the missing step from the figure (draw or build it). The difference between non-adjacent rows comes later, in transition-count.",
+   "prior": [
+    {
+     "skill": "Add a small increment within 20, crossing ten",
+     "topic": "primary.numbers.addition-across-ten",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Find a small difference within 20, crossing ten",
+     "topic": "primary.numbers.subtraction-across-ten",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Identify the added piece in a figure",
+     "topic": "subgoal:added-piece",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Record figures in a two-column table",
+     "topic": "subgoal:fill-table",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.ignores-input-step",
+    "mc.linear-functions.row-correspondence-as-change",
+    "mc.sequences-series.growing-pattern-always-adds-one"
+   ],
+   "standards": [
+    "4.OA.C.5",
+    "4.5B",
+    "MA.4.AR.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "extend-recursive",
+   "stage": 3,
+   "order": 7,
+   "title": "Extend the table or number pattern one step at a time to a near later step without drawing",
+   "new_element": "Continuing the pattern in the number column (or as a number list) instead of drawing the figures",
+   "cases": "Target steps up to 10-12, totals up to 100, growth of 1-5. Add one consecutive row at a time, with every step label written in the table. First without crossing a decade, then with crossings. Then a number pattern with no figure from a given rule ('Start at 1. Add 3.': generate the first 8 terms). No gaps or multi-step jumps yet; they come after transition-count.",
+   "prior": [
+    {
+     "skill": "Add a small constant repeatedly within 100, crossing decades",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Find the growth per step from consecutive rows",
+     "topic": "subgoal:row-difference",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.growth-added-to-step-number",
+    "mc.sequences-series.output-growth-applied-to-input"
+   ],
+   "standards": [
+    "4.OA.C.5",
+    "4.5B",
+    "MA.4.AR.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "transition-count",
+   "stage": 3,
+   "order": 8,
+   "title": "Count the growth steps between a known step and a target step",
+   "new_element": "The number of growth actions equals the difference between the two step numbers (not the number of figures)",
+   "cases": "Known and target steps within 10, starting from Step 1 and then from a later known step. Then tables with gaps and multi-step jumps (Step 5 to Step 10), filled one addition at a time. Then tables with skipped displayed steps and a given growth: Step 1 to Step 3 is 2 growth steps, so with a growth of 2 the counts differ by two additions of 2 (3 -> 7). Do not introduce Step 0 here.",
+   "prior": [
+    {
+     "skill": "Extend a pattern one step at a time",
+     "topic": "subgoal:extend-recursive",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract small step numbers within 10",
+     "topic": "primary.numbers.subtraction-across-ten",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.ignores-input-step",
+    "mc.sequences-series.n-steps-for-nth-term"
+   ],
+   "standards": [
+    "4.OA.C.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "justify-additive",
+   "stage": 3,
+   "order": 9,
+   "title": "Justify a later-step prediction from the starting count, the growth, and the additions it takes",
+   "new_element": "A justification links the prediction to the rule that builds every step (the starting count plus the growth added once for each growth step), not to 'it worked for the first rows'",
+   "cases": "Constant-addition patterns with the construction rule given in words or by a clear diagram. Targets at most about 10 growth steps past the known step, so each addition can be written or tracked explicitly. No multiplication. Includes critiquing a prediction with one addition too many or too few. Oral, annotated or written explanation.",
+   "prior": [
+    {
+     "skill": "Find the growth per step",
+     "topic": "subgoal:row-difference",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Extend a pattern one step at a time",
+     "topic": "subgoal:extend-recursive",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Count the growth steps between two steps",
+     "topic": "subgoal:transition-count",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.checks-only-some-given-cases",
+    "mc.sequences-series.n-steps-for-nth-term"
+   ],
+   "standards": [
+    "4.OA.C.5",
+    "MA.4.AR.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "explain-features",
+   "stage": 3,
+   "order": 10,
+   "title": "Identify and explain a feature of the pattern that the rule does not state",
+   "new_element": "An apparent feature of the generated terms (odd/even alternation, a repeating ones digit, always one more than a multiple) explained from the starting count and the growth",
+   "cases": "Given rules only ('Start at 1, add 3'; 'Step 1 has 3 tiles, each step adds 2'). Features: odd/even alternation when the growth is odd, all odd or all even when the growth is even, ones digits that repeat (start 1, add 5: 1, 6, 11, 16). Odd/even is explained inline by pairing the tiles in the figure (one tile left over or none), so no separate parity topic is assumed. Includes predicting whether a given number (for example 40) can appear and why.",
+   "prior": [
+    {
+     "skill": "Generate terms from a given rule",
+     "topic": "subgoal:extend-recursive",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Justify from the starting count and the growth",
+     "topic": "subgoal:justify-additive",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Count up to 20 objects, including in pairs",
+     "topic": "primary.numbers.number-sense-to-20",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.examples-as-proof",
+    "mc.reasoning-language.restates-or-asserts-instead-of-reason"
+   ],
+   "standards": [
+    "4.OA.C.5",
+    "MA.4.AR.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "jump-multiply",
+   "stage": 3,
+   "order": 11,
+   "title": "Combine several equal growth steps into one multiplication jump",
+   "new_element": "One product (number of growth steps x growth) replaces the repeated additions",
+   "cases": "Known and target steps within 10, growth 1-5, totals up to 100. Separate number sentences, no general formula. Includes critiquing the claim 'Step 8 = 8 x 2' for a pattern whose Step 1 has 3 tiles.",
+   "prior": [
+    {
+     "skill": "Count the growth steps between two steps",
+     "topic": "subgoal:transition-count",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multiplication as equal groups",
+     "topic": "primary.numbers.multiplication-facts-2-5-10-introduction",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Single-digit multiplication facts",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.drops-start-value",
+    "mc.sequences-series.repeated-step-not-iterated"
+   ],
+   "standards": [
+    "4.OA.C.5",
+    "4.5B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "step-as-multiplier",
+   "stage": 3,
+   "order": 12,
+   "title": "See Step n as n equal groups, record each term as a numerical expression of its position, and generate terms from the position rule",
+   "new_element": "The step number itself is the number of equal groups (explicit position rule, 'count = k x step number')",
+   "cases": "Only k x n patterns (2n, 3n, 4n, 5n), with groups shown as columns, towers or arms. Rule in words ('3 times the step number'). Each table row gets a third entry: the term as a numerical expression of its position (Step 4 -> 3 x 4 = 12). Then, given only the position rule, generate further rows (Steps 5-10). Steps up to 10, so every product is a known multiplication fact. Larger steps belong to far-step-predict.",
+   "prior": [
+    {
+     "skill": "Find the growth per step",
+     "topic": "subgoal:row-difference",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiplication as equal groups / arrays",
+     "topic": "primary.numbers.multiplication-facts-2-5-10-introduction",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Single-digit multiplication facts",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.recursive-listing-for-position-task",
+    "mc.sequences-series.term-to-term-rule-as-position-rule"
+   ],
+   "standards": [
+    "4.5B",
+    "4.OA.C.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "constant-part",
+   "stage": 3,
+   "order": 13,
+   "title": "Add a fixed part that stays the same: count = k x step number + c, recorded row by row",
+   "new_element": "A fixed part is counted once, independent of the step number (the pattern is not proportional)",
+   "cases": "c = 1-5 as a visibly separate fixed group (a corner tile or a base), k = 2-5, steps up to 10, so products stay within the facts and totals within 55. Each row records its term as a numerical expression of the position (Step 4 -> 4 x 3 + 2 = 14), then further rows are generated from the given position rule. No shared-tile overlaps at first. Includes a doubling claim to reject.",
+   "prior": [
+    {
+     "skill": "Explicit rule count = k x step number",
+     "topic": "subgoal:step-as-multiplier",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Identify the added piece versus the fixed part",
+     "topic": "subgoal:added-piece",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Add within 100",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.drops-start-value",
+    "mc.ratio-rate.scales-non-proportional"
+   ],
+   "standards": [
+    "4.5B",
+    "4.OA.C.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "numeric-pattern-expression",
+   "stage": 3,
+   "order": 14,
+   "title": "Write a rule for a numerical pattern as an expression in a position variable (Grade 5)",
+   "new_element": "The rule written as an expression in a position variable whose starting value is stated (4 + 2x for x = 1, 2, 3, ... or 6 + 2x for x = 0, 1, 2, ...)",
+   "cases": "Numerical patterns with no figure; one or two whole-number operations (add only, multiply only, multiply then add). Identify the term-to-term rule first, then the position expression, and say which is which. State where x starts; show that two different expressions describe the same pattern when x starts at 0 versus 1. Check the expression against every given term. Grade 5 (B.E.S.T.) part of the topic.",
+   "prior": [
+    {
+     "skill": "Find the growth per step",
+     "topic": "subgoal:row-difference",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Position rule with a fixed part (k x step number + c)",
+     "topic": "subgoal:constant-part",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Single-digit multiplication facts",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.drops-start-value",
+    "mc.sequences-series.index-shifted-by-one",
+    "mc.sequences-series.term-to-term-rule-as-position-rule"
+   ],
+   "standards": [
+    "MA.5.AR.3.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "far-step-predict",
+   "stage": 3,
+   "order": 15,
+   "title": "Predict a far step (10, 25, 50, 100) with the explicit rule and check it on a known row",
+   "new_element": "Computing past the facts range with the position rule and checking the rule against a known row",
+   "cases": "Rule always stated ('Step 1 has 4 tiles; every new step adds exactly 3 tiles', or the position rule). Steps 10 and 100 first (3 x 100 = 300). Then two-digit steps, including multiples of ten (30, 50) and steps like 25 or 37, only after one-digit by two-digit multiplication; multiples of ten use the place-value bridge (3 x 50 = 15 tens = 150) from that component. Totals within 1,000. Check the rule by substituting Step 3 and comparing with the table. No calculator.",
+   "prior": [
+    {
+     "skill": "Position rule with a fixed part",
+     "topic": "subgoal:constant-part",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a one-digit number by 10 or 100",
+     "topic": "primary.numbers.multiply-by-10-100-1000",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a one-digit number by a two-digit number, including multiples of ten (needed before any two-digit step)",
+     "topic": "primary.numbers.multiply-1-by-2-3-digits",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Add the fixed part to a product within 1,000",
+     "topic": "primary.numbers.mental-addition-to-1000",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.scales-non-proportional",
+    "mc.sequences-series.n-steps-for-nth-term"
+   ],
+   "standards": [
+    "4.5B",
+    "4.OA.C.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "structural-justify",
+   "stage": 3,
+   "order": 16,
+   "title": "Explain an explicit rule by linking its parts to parts of the figure",
+   "new_element": "Structural justification: each term of the rule corresponds to a part of the figure",
+   "cases": "Verbal explanation, color-coding, or comparing two equivalent groupings described in words ('the step number twice, plus 1' versus 'one more than the step number, plus the step number'). Letter variables are not required in Grade 4; the Grade 5 position-variable expression is in numeric-pattern-expression and formal algebraic expressions in later expression work (6.EE).",
+   "prior": [
+    {
+     "skill": "Position rule with a fixed part",
+     "topic": "subgoal:constant-part",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Additive justification",
+     "topic": "subgoal:justify-additive",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "4.OA.C.5",
+    "4.5B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "inverse-step",
+   "stage": 3,
+   "order": 17,
+   "title": "(Optional enrichment) Find which step has a given number of tiles, or show that none does",
+   "new_element": "Using the rule in reverse (from count to step number)",
+   "cases": "Explicit rules k x step + c with k = 2-5, c = 0-5 and steps up to 10, so every inverse uses a known division fact. N on the pattern versus N not on the pattern (an even N in a 2n + 1 pattern, or a count that leaves a remainder after removing the fixed part). Counts within 20 first, then within 55.",
+   "prior": [
+    {
+     "skill": "Position rule with a fixed part",
+     "topic": "subgoal:constant-part",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Undo the fixed part: subtract within 20",
+     "topic": "primary.numbers.subtraction-across-ten",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Undo the fixed part for counts 21-55: subtract within 100 (needed only before the larger cases)",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Division facts / related multiplication facts",
+     "topic": "primary.numbers.division-facts",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.ignores-constant-inverting-rule",
+    "mc.probability.every-intermediate-total-possible"
+   ],
+   "standards": [
+    "4.OA.C.5"
+   ],
+   "scope": "extension"
+  }
+ ]
+}

@@ -1,0 +1,941 @@
+{
+ "id": "primary.data.calculate-mean",
+ "title": "Calculate the mean",
+ "strand": "Data & Patterns",
+ "grade": "6",
+ "grade_note": "6 (CCSSM introduces the computed mean in 6.SP.B.5.c; stage 1 and the Florida pathway sub-goals are taught at Grade 5 for B.E.S.T. MA.5.DP.1.2)",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "For a short list in which each value is one observation of the same attribute in a common unit, say what each value stands for. Then use objects or a drawing to level out the amounts, or to combine them and share the total equally, and name the equal share as the mean (often called the average). Explain that the total does not change and that the mean need not equal any of the original values. Whole-number shares only."
+  },
+  {
+   "stage": 2,
+   "text": "Calculate the mean of 2-9 observations of one attribute in a common unit, given as a list, a frequency table or a line plot (whole numbers, decimals or dollar amounts), by dividing the total by the number of observations, counting every repeated value and every zero. Give a non-whole mean of whole-number data as an exact fraction or a decimal, and approximate it to a place when the question or context calls for that; for decimal data, give a terminating mean or round to the requested place. Florida pathway (state scope): from whole-number data in a table or line plot, also find the mode, median and range and interpret each with units alongside the mean."
+  },
+  {
+   "stage": 3,
+   "text": "Check a mean by showing that mean × number of values = total and explaining why. Verify the total and the count against the original data, use the least and greatest values to reject impossible means, explain why a rounded mean only approximately rebuilds the total, and use total = mean × number of values to find one missing value."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "6.SP.B.5.c",
+   "6.SP.A.3",
+   "5.MD.B.2",
+   "6.NS.B.2",
+   "6.NS.B.3",
+   "5.NF.B.3",
+   "5.NBT.A.4"
+  ],
+  "teks": [
+   "6.12C",
+   "6.3E"
+  ],
+  "best": [
+   "MA.5.DP.1.2",
+   "MA.6.DP.1.2"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.numbers.addition-to-100",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "total-then-share",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.division-facts",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "total-then-share",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.numbers.division-facts",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "mean-rule-whole",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.mental-addition-to-1000",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "mean-rule-whole",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.partial-quotients-division",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "mean-rule-whole",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.fractions.fractions-as-division",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "nonintegral-exact",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.decimal-division-simple",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "decimal-quotient",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.round-decimals",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "approx-mean",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.decimal-arithmetic",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "decimal-data",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "v2.extension.fraction-dot-plots",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "freq-to-list",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "v2.extension.fraction-dot-plots",
+   "from_stage": 3,
+   "to_stage": 2,
+   "to_subgoal": "data-range",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.multiply-1-by-2-3-digits",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "multiply-back",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.decimal-multiplication-simple",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "multiply-back",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "observations",
+   "stage": 1,
+   "order": 1,
+   "title": "Entry check: say what each value in a short data list stands for (which observation, which attribute, which unit)",
+   "new_element": "The values to be averaged are observations of one attribute in a common unit, one value per observation or group",
+   "cases": "Short labeled lists of 3-6 whole-number values (books read by named students, minutes practiced per day), with one attribute in a common unit. Include one contrast list that mixes attributes or units (heights in inches with ages in years) and must be rejected. A brief check, not a statistics unit. No calculator.",
+   "prior": [
+    {
+     "skill": "Reading and naming whole numbers in a short list",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.mixes-different-attributes-in-data-set",
+    "mc.statistics.numeric-codes-are-quantitative-data"
+   ],
+   "standards": [
+    "6.SP.A.3",
+    "MA.5.DP.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "level-out",
+   "stage": 1,
+   "order": 2,
+   "title": "Level out unequal towers or piles so all are equal, keeping the total fixed",
+   "new_element": "The mean as the equal amount you get by redistributing a fixed total (leveling out)",
+   "cases": "3-5 towers or trays of cubes or counters, whole-number amounts 0-12, total <= 30, chosen to give a whole-number share. Each tower stands for one labeled observation. Physical objects first, then drawn bar towers. Teachers may preview a non-whole (cut-the-cookie) share informally, but it is not assessed here.",
+   "prior": [
+    {
+     "skill": "Each value is one observation of a common attribute and unit",
+     "topic": "subgoal:observations",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Count and combine small quantities with objects",
+     "topic": "primary.numbers.number-sense-to-20",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Equal-sharing (partitive) meaning of division",
+     "topic": "primary.numbers.division-facts",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.equal-levels-without-total-conservation",
+    "mc.statistics.mean-must-be-a-data-value"
+   ],
+   "standards": [
+    "5.MD.B.2",
+    "6.SP.A.3",
+    "MA.5.DP.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "total-then-share",
+   "stage": 1,
+   "order": 3,
+   "title": "Link leveling to 'put it all together, then share equally': mean = total shared among the number of values",
+   "new_element": "The total-then-share model of the mean (combine everything, then divide by how many values there are)",
+   "cases": "3-6 whole-number values, total <= 50, whole-number shares. Contexts where people share (stickers, dollars). Show both models on the same data set. No calculator.",
+   "prior": [
+    {
+     "skill": "Leveling out with the total conserved",
+     "topic": "subgoal:level-out",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Adding 3-6 small whole numbers to find the total",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Equal-sharing meaning of division",
+     "topic": "primary.numbers.division-facts",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.center-measures-treated-as-interchangeable",
+    "mc.statistics.mean-divides-by-maximum",
+    "mc.statistics.full-total-divided-by-distinct-count"
+   ],
+   "standards": [
+    "5.MD.B.2",
+    "6.SP.A.3",
+    "MA.5.DP.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "mean-not-a-data-value",
+   "stage": 1,
+   "order": 4,
+   "title": "Recognize that the fair share summarizes the data and need not equal any of the values",
+   "new_element": "The mean is a summary of all the values, not a claim that any (or every) value equals it",
+   "cases": "Unequal lists where no value equals the mean (1, 1, 5, 5), lists where it does, and all-equal lists. Whole-number means only.",
+   "prior": [
+    {
+     "skill": "Total-then-share model",
+     "topic": "subgoal:total-then-share",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.mean-as-every-individual-value",
+    "mc.statistics.mean-must-be-a-data-value"
+   ],
+   "standards": [
+    "6.SP.A.3",
+    "MA.5.DP.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "mean-rule-whole",
+   "stage": 2,
+   "order": 5,
+   "title": "Calculate the mean of a whole-number list with the written rule (sum ÷ number of values), exact whole-number result",
+   "new_element": "The symbolic procedure: mean = (sum of the values) ÷ (number of values)",
+   "cases": "Lists of 3-8 distinct whole numbers (one- and two-digit, up to three-digit), totals up to about 900, one-digit count, divisible totals. Write the total and the count before dividing. No calculator; the rule is recalled (derived in stage 1), no reference sheet.",
+   "prior": [
+    {
+     "skill": "Total-then-share model",
+     "topic": "subgoal:total-then-share",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Adding several whole numbers with totals up to about 900, by an efficient mental or written strategy (column addition also counts as evidence)",
+     "topic": "primary.numbers.mental-addition-to-1000",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Division facts (single-digit divisor, quotient within the facts)",
+     "topic": "primary.numbers.division-facts",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Dividing a 2-3 digit total by a one-digit count",
+     "topic": "primary.numbers.partial-quotients-division",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.mean-divides-by-wrong-n",
+    "mc.statistics.sum-reported-as-mean"
+   ],
+   "standards": [
+    "6.SP.B.5.c",
+    "6.NS.B.2",
+    "6.12C",
+    "MA.5.DP.1.2",
+    "MA.6.DP.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "count-repeats",
+   "stage": 2,
+   "order": 6,
+   "title": "Count every repeated value in the total and in n",
+   "new_element": "Each repeated observation adds to both the total and the count",
+   "cases": "Lists of 3-9 nonzero whole numbers with repeated values (unequal repeat frequencies), tallies. Exact whole-number means. No calculator.",
+   "prior": [
+    {
+     "skill": "Whole-number mean rule",
+     "topic": "subgoal:mean-rule-whole",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.repeated-values-counted-once"
+   ],
+   "standards": [
+    "6.SP.B.5.c",
+    "6.12C",
+    "MA.5.DP.1.2",
+    "MA.6.DP.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "count-zeros",
+   "stage": 2,
+   "order": 7,
+   "title": "Count a recorded zero as a value",
+   "new_element": "A zero observation adds nothing to the total but counts as one in n",
+   "cases": "Lists of 2-9 values with one zero, several zeros, or all zeros. Recorded zeros only, not blank or missing entries. Totals divisible by the count, so every mean is a whole number. Zeros with fractional and decimal means come back in nonintegral-exact and later sub-goals. No calculator.",
+   "prior": [
+    {
+     "skill": "Counting repeats in total and n",
+     "topic": "subgoal:count-repeats",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.zero-not-a-data-value"
+   ],
+   "standards": [
+    "6.SP.B.5.c",
+    "6.12C",
+    "MA.5.DP.1.2",
+    "MA.6.DP.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "nonintegral-exact",
+   "stage": 2,
+   "order": 8,
+   "title": "Give an exact non-whole mean of whole-number data as a fraction or mixed number",
+   "new_element": "A mean can be non-whole even when every value is a whole number; the leftover is shared too, not reported as a remainder",
+   "cases": "2-9 whole-number values whose total is not divisible by n, including lists with recorded zeros and repeats. Exact answers as an improper fraction or mixed number; any equivalent form is accepted (6/4, 3/2, 1 1/2), simplest form is not required. Include count contexts (pets, children) where a non-whole mean is still valid. No calculator.",
+   "prior": [
+    {
+     "skill": "Correct total and n with zeros and repeats",
+     "topic": "subgoal:count-zeros",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "The mean need not be a data value",
+     "topic": "subgoal:mean-not-a-data-value",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Fraction as division: a ÷ b = a/b",
+     "topic": "primary.fractions.fractions-as-division",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.forces-whole-number-quotient",
+    "mc.statistics.mean-must-be-whole-number"
+   ],
+   "standards": [
+    "6.SP.B.5.c",
+    "5.NF.B.3",
+    "6.12C",
+    "MA.5.DP.1.2",
+    "MA.6.DP.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "decimal-quotient",
+   "stage": 2,
+   "order": 9,
+   "title": "Write a non-whole mean as a terminating decimal by dividing past the decimal point",
+   "new_element": "Decimal form of a terminating mean quotient (continue the division into tenths, hundredths and thousandths)",
+   "cases": "Whole-number data whose mean is a terminating decimal: counts 2, 4, 5 and 8 (10 ÷ 4 = 2.5, 13 ÷ 5 = 2.6, 13 ÷ 8 = 1.625). Non-terminating quotients are not used here. The exact fraction stays an acceptable answer unless decimal form is requested. No calculator.",
+   "prior": [
+    {
+     "skill": "Exact non-whole mean",
+     "topic": "subgoal:nonintegral-exact",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Dividing by a whole number to get a terminating decimal",
+     "topic": "primary.numbers.decimal-division-simple",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.fractions-concept.remainder-written-as-r-or-decimal"
+   ],
+   "standards": [
+    "6.SP.B.5.c",
+    "6.NS.B.3",
+    "6.12C",
+    "MA.6.DP.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "approx-mean",
+   "stage": 2,
+   "order": 10,
+   "title": "Approximate a non-terminating mean to a requested decimal place",
+   "new_element": "A non-terminating mean is reported as a finite approximation: divide one place past the requested place, then round (and say that it is approximate)",
+   "cases": "Small whole-number data sets with counts 3, 6, 7 or 9 that give non-terminating quotients (23 ÷ 3). Only when the question asks for an approximation to a stated place (tenth or hundredth): divide one place beyond that place, then round. If no approximation is requested, the exact fraction or mixed number is a complete answer. No repeating-decimal notation or theory. No calculator.",
+   "prior": [
+    {
+     "skill": "Decimal form of a terminating mean",
+     "topic": "subgoal:decimal-quotient",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Exact non-whole mean as a fraction",
+     "topic": "subgoal:nonintegral-exact",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Rounding decimals to a given place",
+     "topic": "primary.numbers.round-decimals",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.division-requires-zero-remainder",
+    "mc.decimals.truncates-instead-of-rounding",
+    "mc.fractions-concept.rejects-correct-unfinished-form"
+   ],
+   "standards": [
+    "6.SP.B.5.c",
+    "5.NBT.A.4",
+    "6.12C",
+    "MA.6.DP.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "round-in-context",
+   "stage": 2,
+   "order": 11,
+   "title": "Decide from the context and the question whether, and to which place, to round a mean",
+   "new_element": "Choosing the reporting form (exact, or rounded to a context-appropriate place) from the context and the question",
+   "cases": "Money means: round the mean share to the cent when the question asks for it, and keep an unrounded or exact mean otherwise; distinguish a rounded mean share from an actual allocation of money (payments must still add to the total). Count data where 2.4 is a valid mean and must not be rounded to a whole 'because you can't have 0.4 of a person'. Measurements reported to the precision of the data. Questions that ask for an exact answer. No calculator.",
+   "prior": [
+    {
+     "skill": "Approximating a mean to a requested place",
+     "topic": "subgoal:approx-mean",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.wrong-rounding-place",
+    "mc.decimals.uses-unrequested-rounding-unit",
+    "mc.estimation.rounded-value-treated-as-exact"
+   ],
+   "standards": [
+    "6.SP.B.5.c",
+    "MA.6.DP.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "decimal-data",
+   "stage": 2,
+   "order": 12,
+   "title": "Calculate the mean of decimal data (money, measurements)",
+   "new_element": "Applying the mean rule to decimal-valued observations",
+   "cases": "4-8 values in dollars and cents or in inches, centimeters or °F with one or two decimals, all in one unit and nonnegative. Terminating means first, then means rounded to the cent or the tenth when the question asks for it. A non-terminating mean of decimal data appears only when an approximation to a stated place is requested; exact fractions of decimal totals (e.g. 0.7/6 = 7/60) are not required in this topic. No calculator.",
+   "prior": [
+    {
+     "skill": "Deciding the reporting form of a mean in context",
+     "topic": "subgoal:round-in-context",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Adding decimals, including money",
+     "topic": "primary.numbers.decimal-arithmetic",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Dividing a decimal total by a whole number",
+     "topic": "primary.numbers.decimal-division-simple",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.operates-on-whole-part-only",
+    "mc.decimals.aligns-by-last-digit",
+    "mc.statistics.mean-divisor-from-decimal-places"
+   ],
+   "standards": [
+    "6.SP.B.5.c",
+    "6.NS.B.3",
+    "6.12C",
+    "6.3E",
+    "MA.6.DP.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "freq-to-list",
+   "stage": 2,
+   "order": 13,
+   "title": "Turn a frequency table or line plot (dot plot) into the list of observations it stands for, then find the mean by the list method",
+   "new_element": "A frequency (or a stack of marks above a value) stands for that many repeated observations of one value",
+   "cases": "Whole-number values 0-10, frequencies 1-5, total frequency 2-9. Tables with value and frequency columns, and line plots/dot plots on a number line with stacked marks, including a gap value with no marks. Write out the full list, count n, then use the list method already learned. The value × frequency shortcut belongs to Interpret the mean (P33). No calculator.",
+   "prior": [
+    {
+     "skill": "Counting repeats in total and n",
+     "topic": "subgoal:count-repeats",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Reading values and the number of marks from a line plot on a number line",
+     "topic": "v2.extension.fraction-dot-plots",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Reading values and counts from a simple table (guaranteed through the line-plot topic, no separate link)",
+     "topic": "primary.data.read-table-simple",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.value-frequency-swap",
+    "mc.statistics.repeated-values-counted-once"
+   ],
+   "standards": [
+    "5.MD.B.2",
+    "6.SP.B.5.c",
+    "MA.5.DP.1.2",
+    "MA.6.DP.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "data-mode",
+   "stage": 2,
+   "order": 14,
+   "title": "Florida pathway: find the mode of whole-number data, including two modes or no mode",
+   "new_element": "The mode: the value (or values) that occur most often; a data set can have one mode, more than one mode, or no mode",
+   "cases": "Whole-number data in a list, a frequency table or a line plot, values 0-20, n 5-12. Cases with one mode, two modes, and no mode (every value occurs the same number of times). Report the mode as a data value with its unit, not as its frequency. Numerical data only. No calculator.",
+   "prior": [
+    {
+     "skill": "Expanding a frequency table or line plot into its observation list",
+     "topic": "subgoal:freq-to-list",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Each repeated observation counts separately",
+     "topic": "subgoal:count-repeats",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.zero-not-a-data-value",
+    "mc.statistics.mode-as-largest-value",
+    "mc.data-displays.value-frequency-swap"
+   ],
+   "standards": [
+    "MA.5.DP.1.2",
+    "MA.6.DP.1.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "data-median",
+   "stage": 2,
+   "order": 15,
+   "title": "Florida pathway: find the median of whole-number data (odd and even counts)",
+   "new_element": "The median: the middle of the ordered data (the middle value, or the mean of the two middle values for an even count)",
+   "cases": "Whole-number data in a list, frequency table or line plot, n 3-12, values unordered in lists. Odd counts first, then even counts where the median may be non-whole (3 and 4 give 3 1/2). Include repeats and zeros, which keep their places in the ordered list. No calculator.",
+   "prior": [
+    {
+     "skill": "Expanding a frequency table or line plot into its observation list",
+     "topic": "subgoal:freq-to-list",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Ordering whole numbers",
+     "topic": "primary.numbers.number-sense-to-1000",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Mean of two values, exact non-whole result",
+     "topic": "subgoal:nonintegral-exact",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.repeated-values-counted-once",
+    "mc.statistics.even-median-selects-either-middle",
+    "mc.statistics.median-without-sorting"
+   ],
+   "standards": [
+    "MA.5.DP.1.2",
+    "MA.6.DP.1.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "data-range",
+   "stage": 2,
+   "order": 16,
+   "title": "Florida pathway: find and interpret the range of whole-number data",
+   "new_element": "The range: greatest value minus least value, a single number with units that describes spread, not a typical value",
+   "cases": "Whole-number data in a list, frequency table or line plot, values 0-100. Unordered lists, data that include 0, and sets where all values are equal (range 0). Report one number with its unit, not 'from 4 to 12'. No calculator.",
+   "prior": [
+    {
+     "skill": "Expanding a frequency table or line plot into its observation list",
+     "topic": "subgoal:freq-to-list",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Difference between the greatest and least values read from a line plot",
+     "topic": "v2.extension.fraction-dot-plots",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.spread-reported-as-interval",
+    "mc.statistics.range-from-first-and-last-listed-values",
+    "mc.statistics.spread-measure-as-center"
+   ],
+   "standards": [
+    "MA.5.DP.1.2",
+    "MA.6.DP.1.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "mode-median-range",
+   "stage": 2,
+   "order": 17,
+   "title": "Florida pathway: from one whole-number data display, find the mean, mode, median and range and interpret each with units",
+   "new_element": "Reading the four summaries of one data set side by side and saying in context what each one tells",
+   "cases": "Whole-number data in a table or line plot (reconstruct the observations from the frequencies), n 5-10, values 0-20. Include data with zeros, two modes or no mode, and a non-whole mean or median. Rain data 1, 0, 3, 1, 0, 0, 1: range 3 in, modes 0 and 1 in, median 1 in, mean 6/7 in. No calculator.",
+   "prior": [
+    {
+     "skill": "Mode",
+     "topic": "subgoal:data-mode",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Median",
+     "topic": "subgoal:data-median",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Range",
+     "topic": "subgoal:data-range",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Exact non-whole mean of whole-number data",
+     "topic": "subgoal:nonintegral-exact",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.bare-number-without-meaning",
+    "mc.statistics.confuses-mean-median-mode"
+   ],
+   "standards": [
+    "MA.5.DP.1.2",
+    "MA.6.DP.1.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "bounds-check",
+   "stage": 3,
+   "order": 18,
+   "title": "Use the least and greatest values to reject an impossible mean",
+   "new_element": "The minimum-maximum bound as a necessary (not sufficient) reasonableness check",
+   "cases": "Lists from the stage 2 cases, including all-equal lists. The mean always lies between the minimum and maximum. Include a wrong claim that lies inside the interval, so students see the check is necessary but not sufficient. Estimate the mean before computing (benchmark bounds, no formal rounding required). No calculator.",
+   "prior": [
+    {
+     "skill": "Leveling out (a level height cannot exceed the tallest tower)",
+     "topic": "subgoal:level-out",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Comparing whole numbers",
+     "topic": "primary.numbers.number-sense-to-1000",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Comparing decimals",
+     "topic": "primary.numbers.decimals-place-value",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.accepts-result-without-size-check",
+    "mc.statistics.mean-check-by-bounds-only"
+   ],
+   "standards": [
+    "6.SP.A.3",
+    "6.SP.B.5.c"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "multiply-back",
+   "stage": 3,
+   "order": 19,
+   "title": "Check a mean by multiplying it by n to recover the total, and explain why that works",
+   "new_element": "Inverse check: mean × number of values = total (rebuilding n equal shares)",
+   "cases": "Whole-number, exact fractional (n × a/n = a) and terminating-decimal means. Check your own answer and someone else's (error analysis), without recomputing the same way. No calculator.",
+   "prior": [
+    {
+     "skill": "Whole-number mean rule",
+     "topic": "subgoal:mean-rule-whole",
+     "level": "fluent",
+     "role": "foundation"
+    },
+    {
+     "skill": "Multiplication and division as inverses / missing factor",
+     "topic": "primary.numbers.division-facts",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Multiplying a multi-digit number by a one-digit number",
+     "topic": "primary.numbers.multiply-1-by-2-3-digits",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiplying a decimal by a whole number",
+     "topic": "primary.numbers.decimal-multiplication-simple",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Fraction as division (n × a/n = a)",
+     "topic": "primary.fractions.fractions-as-division",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.check-by-repeating-same-steps",
+    "mc.mul-div.checks-quotient-by-adding-divisor",
+    "mc.statistics.mean-check-uses-unmatched-count"
+   ],
+   "standards": [
+    "6.SP.B.5.c",
+    "6.SP.A.3",
+    "6.NS.B.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "validate-inputs",
+   "stage": 3,
+   "order": 20,
+   "title": "Check the total and the count against the original data before trusting a multiply-back check",
+   "new_element": "Telling internal arithmetic consistency apart from agreement with the original data",
+   "cases": "Worked solutions with a wrong sum, an omitted zero or an omitted duplicate, where the wrong mean, wrong total and wrong count are consistent with each other. No calculator.",
+   "prior": [
+    {
+     "skill": "Multiply-back check",
+     "topic": "subgoal:multiply-back",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Counting zeros and repeats in n",
+     "topic": "subgoal:count-zeros",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Recomputing a multi-addend sum (efficient mental or written strategy)",
+     "topic": "primary.numbers.mental-addition-to-1000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.inverse-check-validates-unverified-inputs"
+   ],
+   "standards": [
+    "6.SP.B.5.c"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "rounded-check",
+   "stage": 3,
+   "order": 21,
+   "title": "Tell an exact multiply-back check apart from the check of a rounded mean",
+   "new_element": "After rounding, mean × n only approximately equals the total",
+   "cases": "Small whole-number data sets with non-terminating means approximated to a stated place. Keep the exact fraction available for comparison. No calculator.",
+   "prior": [
+    {
+     "skill": "Approximating a mean to a requested place",
+     "topic": "subgoal:approx-mean",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Exact non-whole mean",
+     "topic": "subgoal:nonintegral-exact",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply-back check",
+     "topic": "subgoal:multiply-back",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.rounding-gap-treated-as-error"
+   ],
+   "standards": [
+    "6.SP.B.5.c",
+    "5.NBT.A.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "missing-value",
+   "stage": 3,
+   "order": 22,
+   "title": "Use total = mean × n to find one missing value (reverse mean)",
+   "new_element": "Reasoning back from the mean and n to an unknown value (missing value = mean × n − known sum)",
+   "cases": "3-6 values with one missing; whole-number means and whole-number missing values. Totals (mean × n) within 100 first, then up to 900, the same range as the stage 2 sums (test scores: 'what do I need on the last test?'). Check the completed list. No calculator.",
+   "prior": [
+    {
+     "skill": "Multiply-back check",
+     "topic": "subgoal:multiply-back",
+     "level": "fluent",
+     "role": "foundation"
+    },
+    {
+     "skill": "Subtracting a known sum from a total up to 900 (multi-digit subtraction, as in fluent decimal and whole-number subtraction)",
+     "topic": "primary.numbers.decimal-arithmetic",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.missing-value-as-mean-of-known",
+    "mc.statistics.missing-value-equals-mean"
+   ],
+   "standards": [
+    "6.SP.B.5.c",
+    "6.SP.A.3",
+    "MA.6.DP.1.2"
+   ],
+   "scope": "core"
+  }
+ ]
+}

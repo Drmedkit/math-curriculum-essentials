@@ -1,0 +1,835 @@
+{
+ "id": "primary.numbers.column-subtraction",
+ "title": "Multi-digit subtraction: standard algorithm",
+ "strand": "Numbers & Operations",
+ "grade": "4",
+ "grade_note": "4",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Rename a whole number by decomposing one unit into ten of the next smaller unit, first between adjacent places (352 = 3 hundreds 4 tens 12 ones) and then through zero places (403 = 3 hundreds 9 tens 13 ones). Show it with base-ten blocks or a drawing and explain why the value stays the same; correctly reject a renaming that changes the value."
+  },
+  {
+   "stage": 2,
+   "text": "Fluently subtract whole numbers up to 1,000,000 (nonnegative differences) with the US standard algorithm, assessed separately for: no regrouping, one regrouping (ones, tens or hundreds), regrouping in consecutive places, and regrouping across one or more zeros (e.g., 6,003 − 2,478), and then on an interleaved set that covers every pattern."
+  },
+  {
+   "stage": 3,
+   "text": "In a worked subtraction, find the first incorrect regrouping step, correct it and justify the correction with place value. Check a difference exactly by adding back. For operands within 1,000, use an estimate rounded to the nearest ten or hundred to say whether an answer is implausible or only plausible. Solve a one-step whole-number take-away or comparison problem with subtraction, check it, and state the difference as a labeled answer."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "4.NBT.B.4",
+   "4.NBT.A.1",
+   "4.NBT.A.2",
+   "3.NBT.A.2",
+   "3.NBT.A.1",
+   "2.NBT.B.7",
+   "2.NBT.A.1",
+   "2.NBT.B.9",
+   "4.OA.A.3",
+   "3.OA.D.8"
+  ],
+  "teks": [
+   "4.4A",
+   "4.2A",
+   "4.2B",
+   "3.2A",
+   "2.2A",
+   "2.4B",
+   "3.4A",
+   "3.4B",
+   "4.4G",
+   "3.5A",
+   "4.5A",
+   "4.1B",
+   "4.1G"
+  ],
+  "best": [
+   "MA.3.NSO.2.1",
+   "MA.2.NSO.1.2",
+   "MA.2.NSO.2.4",
+   "MA.3.NSO.1.2",
+   "MA.3.NSO.1.4",
+   "MA.4.NSO.1.1",
+   "MA.4.NSO.1.2",
+   "MA.3.AR.1.2",
+   "MA.K12.MTR.6.1"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.numbers.number-sense-to-10000",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "rename-adjacent",
+   "kind": "required",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.mental-subtraction-to-1000",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "single-regroup",
+   "kind": "required",
+   "role": "transfer",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.subtraction-across-ten",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "no-regroup-procedure",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.number-sense-to-1000000",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "extend-to-million",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.estimation-basic",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "estimate-check",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.column-addition",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "add-back-check",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.estimation-basic",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "estimate-limits",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "rename-adjacent",
+   "stage": 1,
+   "order": 1,
+   "title": "Rename a number by unbundling one unit into ten of the next smaller unit (no zeros), value unchanged",
+   "new_element": "Value-preserving exchange between two adjacent places (one unit out, ten units in)",
+   "cases": "3-digit numbers: a ten into ones (352 = 3 hundreds 4 tens 12 ones), then a hundred into tens (2 hundreds 15 tens 2 ones), then a 4-digit thousand into hundreds. Base-ten blocks, then a place-value chart, then written renaming. Include a non-example that changes the value (3 hundreds 5 tens 12 ones).",
+   "prior": [
+    {
+     "skill": "Digits as counts of place-value units in 3- and 4-digit numbers, expanded form, adjacent-unit relations (2.NBT.A.1, 4.NBT.A.2)",
+     "topic": "primary.numbers.number-sense-to-10000",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "1 hundred = 10 tens, 1 ten = 10 ones (2.NBT.A.1a)",
+     "topic": "primary.numbers.number-sense-to-1000",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.add-sub.writes-two-digit-place-sum",
+    "mc.add-sub.borrow-no-decrement"
+   ],
+   "standards": [
+    "2.NBT.A.1",
+    "2.NBT.B.7",
+    "4.NBT.A.1",
+    "4.NBT.A.2",
+    "2.2A",
+    "3.2A",
+    "4.2A",
+    "MA.2.NSO.1.2",
+    "MA.3.NSO.1.2",
+    "MA.4.NSO.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "regroup-decision",
+   "stage": 1,
+   "order": 2,
+   "title": "Decide per place whether regrouping is needed and explain with quantities why the top digit cannot simply be swapped",
+   "new_element": "Per-place decision rule: regroup when the (current) top digit is smaller than the bottom digit",
+   "cases": "2- and 3-digit pairs: no regroup (86 − 42), equal digits giving 0 (64 − 34), regroup in the ones (52 − 27), regroup in the tens (528 − 173). Models first.",
+   "prior": [
+    {
+     "skill": "Rename across adjacent places",
+     "topic": "subgoal:rename-adjacent",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Two-digit subtraction with decomposing a ten, operand order meaningful (1.OA.B.4, 2.NBT.B.5)",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.add-sub.smaller-from-larger"
+   ],
+   "standards": [
+    "2.NBT.B.7",
+    "2.NBT.B.9",
+    "4.NBT.B.4",
+    "2.4B",
+    "MA.2.NSO.2.4",
+    "MA.3.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "rename-across-zero",
+   "stage": 1,
+   "order": 3,
+   "title": "Rename across one or more empty places by chaining exchanges",
+   "new_element": "Iterating the adjacent exchange through an empty (zero) place",
+   "cases": "One internal zero (403 = 3 hundreds 9 tens 13 ones; 7,052 = 6 thousands 9 hundreds 15 tens 2 ones); then several zeros (500, 1,000 = 9 hundreds 9 tens 10 ones, 6,003). Alternative reading: 403 as 40 tens 3 ones becomes 39 tens 13 ones. Blocks first, then numerals only.",
+   "prior": [
+    {
+     "skill": "Rename across adjacent places",
+     "topic": "subgoal:rename-adjacent",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Zero as a placeholder in numbers to 10,000 (706 = 7 hundreds 0 tens 6 ones)",
+     "topic": "primary.numbers.number-sense-to-10000",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.add-sub.borrow-no-decrement",
+    "mc.add-sub.borrow-across-zero-mishandled",
+    "mc.add-sub.creates-units-from-zero-place"
+   ],
+   "standards": [
+    "2.NBT.A.1",
+    "2.NBT.B.7",
+    "4.NBT.A.1",
+    "3.2A",
+    "4.2A",
+    "MA.3.NSO.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "column-setup",
+   "stage": 2,
+   "order": 4,
+   "title": "Set up vertical subtraction with digits right-aligned by place value",
+   "new_element": "Vertical column layout aligned by place value",
+   "cases": "Equal and unequal lengths (5,678 − 432; 642 − 37), internal zeros, zeros in the subtrahend; minuend at least as large as subtrahend; horizontal problems rewritten in columns. Comma separators in 4-digit numbers.",
+   "prior": [
+    {
+     "skill": "Identify each digit's place value in numbers to 10,000",
+     "topic": "primary.numbers.number-sense-to-10000",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Operand order in subtraction (minuend on top)",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.adds-or-subtracts-in-wrong-place",
+    "mc.place-value.moves-operand-digits-into-blank-columns"
+   ],
+   "standards": [
+    "4.NBT.B.4",
+    "4.NBT.A.2",
+    "4.4A",
+    "MA.3.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "no-regroup-procedure",
+   "stage": 2,
+   "order": 5,
+   "title": "Carry out column subtraction right to left when no regrouping is needed",
+   "new_element": "Column-by-column subtraction procedure, right to left, recording every column result",
+   "cases": "3- to 4-digit, no regrouping (4,786 − 2,453; 7,309 − 1,205); equal digits and equal operands giving zeros in the answer (684 − 284); kept brief and soon mixed with regroup items (Progressions p. 57).",
+   "prior": [
+    {
+     "skill": "Right-aligned column setup",
+     "topic": "subgoal:column-setup",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtraction facts within 20 (2.OA.B.2); entry probe at this point of use",
+     "topic": "primary.numbers.subtraction-across-ten",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.zero-digits-have-no-placeholder-effect"
+   ],
+   "standards": [
+    "4.NBT.B.4",
+    "4.4A",
+    "MA.3.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "regroup-notation",
+   "stage": 2,
+   "order": 6,
+   "title": "Record one exchange in US cross-out notation",
+   "new_element": "Compact written notation for a value-preserving exchange",
+   "cases": "2- and 3-digit minuends, exchange from a nonzero neighbor: cross out the donor digit, write the decreased digit above, write the 1 before the receiving digit. Annotate only, without finishing the subtraction; state what each changed entry is worth.",
+   "prior": [
+    {
+     "skill": "Rename across adjacent places",
+     "topic": "subgoal:rename-adjacent",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Right-aligned column setup",
+     "topic": "subgoal:column-setup",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.add-sub.borrow-no-decrement"
+   ],
+   "standards": [
+    "4.NBT.B.4",
+    "2.NBT.B.7",
+    "4.4A",
+    "MA.3.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "single-regroup",
+   "stage": 2,
+   "order": 7,
+   "title": "Complete a subtraction with one regrouping, mixed with non-regrouping items",
+   "new_element": "Conditional use of the exchange inside the full algorithm",
+   "cases": "Regroup in the ones only (742 − 318), tens only (628 − 274), hundreds only (5,326 − 2,714); no intervening zero; interleaved with no-regroup and equal-digit columns.",
+   "prior": [
+    {
+     "skill": "No-regroup column procedure",
+     "topic": "subgoal:no-regroup-procedure",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Cross-out notation",
+     "topic": "subgoal:regroup-notation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Value-preserving decomposition of one unit into ten of the next smaller unit",
+     "topic": "subgoal:rename-adjacent",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Regroup-or-not decision",
+     "topic": "subgoal:regroup-decision",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Teen-minus-one-digit facts (13 − 7, 15 − 8)",
+     "topic": "primary.numbers.subtraction-across-ten",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Fluent subtraction within 1,000 with an established efficient place-value-based strategy of the student's choice (3.NBT.A.2); no particular strategy required",
+     "topic": "primary.numbers.mental-subtraction-to-1000",
+     "level": "fluent",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.add-sub.borrow-no-decrement",
+    "mc.add-sub.smaller-from-larger"
+   ],
+   "standards": [
+    "4.NBT.B.4",
+    "4.4A",
+    "MA.3.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "consecutive-regroup",
+   "stage": 2,
+   "order": 8,
+   "title": "Regroup in two or more consecutive places, using the already-decreased digit",
+   "new_element": "Second regroup decided and carried out on an already-decreased digit",
+   "cases": "Ones and tens (523 − 247; 432 − 176); tens and hundreds; all places (6,152 − 2,786; 8,231 − 4,567); a column that was equal but becomes short after donating. Optional 'ungroup all first, then subtract' sequencing (Progressions p. 60).",
+   "prior": [
+    {
+     "skill": "One regrouping within the algorithm",
+     "topic": "subgoal:single-regroup",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.regroup-without-reducing"
+   ],
+   "standards": [
+    "4.NBT.B.4",
+    "4.4A",
+    "MA.3.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "regroup-one-zero",
+   "stage": 2,
+   "order": 9,
+   "title": "Regroup across one zero",
+   "new_element": "Written decrement chain through one zero (the 0 becomes 10, then 9 after donating)",
+   "cases": "Zero in the tens (403 − 158; 503 − 127), zero in the hundreds with an exchange through it (7,052 − 2,367 = 4,685; 6,072 − 3,481 = 2,591). Contrast cases: a zero that needs no regrouping (807 − 405) and a zero place that only receives directly from its neighbor without a chain (7,052 − 2,317).",
+   "prior": [
+    {
+     "skill": "Renaming across a zero place",
+     "topic": "subgoal:rename-across-zero",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Consecutive regrouping",
+     "topic": "subgoal:consecutive-regroup",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.add-sub.borrow-no-decrement",
+    "mc.add-sub.borrow-across-zero-mishandled",
+    "mc.add-sub.skips-intermediate-place-in-borrowing"
+   ],
+   "standards": [
+    "4.NBT.B.4",
+    "4.4A",
+    "MA.3.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "regroup-multiple-zeros",
+   "stage": 2,
+   "order": 10,
+   "title": "Regroup across two or more consecutive zeros, including round minuends",
+   "new_element": "Extending the zero chain over several consecutive zeros",
+   "cases": "Within the established range to 10,000: 1,000 − 236; 5,002 − 1,647; 9,004 − 2,578; 10,000 − 3,458. Only zeros on the exchange path change. Alternative: read 5,002 as 500 tens 2 ones and rename it as 499 tens 12 ones. Minuends above 10,000 (10,002 − 478) wait for extend-to-million.",
+   "prior": [
+    {
+     "skill": "Regrouping across one zero",
+     "topic": "subgoal:regroup-one-zero",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Renaming across several zeros",
+     "topic": "subgoal:rename-across-zero",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.add-sub.borrow-no-decrement",
+    "mc.add-sub.zero-blocks-linked-subtraction-exchanges",
+    "mc.add-sub.smaller-from-larger",
+    "mc.add-sub.changes-zeros-outside-borrow-chain"
+   ],
+   "standards": [
+    "4.NBT.B.4",
+    "4.4A",
+    "MA.3.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "extend-to-million",
+   "stage": 2,
+   "order": 11,
+   "title": "Extend the algorithm to whole numbers through 1,000,000",
+   "new_element": "Same procedure across more places and comma-separated periods",
+   "cases": "5- and 6-digit numbers with comma separators, nonnegative differences, every regrouping pattern (10,002 − 478; 600,000 − 254,318; 1,000,000 − 406,078), unequal lengths, internal zeros in the answer.",
+   "prior": [
+    {
+     "skill": "Regrouping across several zeros",
+     "topic": "subgoal:regroup-multiple-zeros",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Consecutive regrouping",
+     "topic": "subgoal:consecutive-regroup",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read and write whole numbers to 1,000,000 with commas (4.NBT.A.2)",
+     "topic": "primary.numbers.number-sense-to-1000000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.add-sub.omits-a-column-in-long-subtraction",
+    "mc.add-sub.comma-breaks-regrouping"
+   ],
+   "standards": [
+    "4.NBT.B.4",
+    "4.NBT.A.2",
+    "4.4A",
+    "4.2B",
+    "MA.4.NSO.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "mixed-case-fluency",
+   "stage": 2,
+   "order": 12,
+   "title": "Interleaved practice: choose the right case in every column without being told the problem type",
+   "new_element": "Case discrimination under interleaving",
+   "cases": "Two parallel 11-item sets, randomly ordered, each covering every pattern once. Set A: (1) 864 − 523 no regroup, (2) 742 − 318 ones only, (3) 628 − 274 tens only, (4) 5,326 − 2,714 hundreds only, (5) 523 − 247 consecutive, (6) 403 − 158 one zero in the tens, (7) 807 − 405 zero needing no regroup, (8) 7,052 − 2,367 through a zero in the hundreds, (9) 1,000 − 236 several zeros, (10) 6,152 − 2,786 all places, (11) 600,000 − 254,318 six digits with zeros. Items 1, 7 and 10 are given horizontally and must be rewritten in columns. Set B uses the same eleven patterns with new numbers.",
+   "prior": [
+    {
+     "skill": "Algorithm through 1,000,000, all regrouping cases",
+     "topic": "subgoal:extend-to-million",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Regroup-or-not decision",
+     "topic": "subgoal:regroup-decision",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.add-sub.regroups-when-not-needed",
+    "mc.add-sub.writes-two-digit-place-sum"
+   ],
+   "standards": [
+    "4.NBT.B.4",
+    "4.4A",
+    "MA.3.NSO.2.1",
+    "MA.K12.MTR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "add-back-check",
+   "stage": 3,
+   "order": 13,
+   "title": "Check a difference exactly by adding back (difference + subtrahend = minuend)",
+   "new_element": "Inverse-operation check of a subtraction result",
+   "cases": "Given correct and incorrect worked results, 3–6 digits; include an off-by-10 error (742 − 318 = 434) that a hundreds estimate cannot reject.",
+   "prior": [
+    {
+     "skill": "Column addition with the standard algorithm (4.NBT.B.4)",
+     "topic": "primary.numbers.column-addition",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Part-whole relation of addition and subtraction (1.OA.B.4)",
+     "topic": "primary.numbers.number-bonds",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Subtraction algorithm, all cases",
+     "topic": "subgoal:mixed-case-fluency",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.add-sub.checks-subtraction-with-wrong-pair",
+    "mc.estimation.near-miss-accepted-as-match"
+   ],
+   "standards": [
+    "4.NBT.B.4",
+    "3.NBT.A.2",
+    "4.4A",
+    "4.1B",
+    "MA.3.NSO.2.1",
+    "MA.K12.MTR.6.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "estimate-check",
+   "stage": 3,
+   "order": 14,
+   "title": "Estimate a difference within 1,000 by rounding and judge whether a computed answer is plausible",
+   "new_element": "Comparing a computed answer with a rounded estimate to judge plausibility",
+   "cases": "Operands within 1,000 only (the range guaranteed by estimation-basic stage 2 and mental-subtraction-to-1000); rounding place stated in the item (nearest ten or nearest hundred), later chosen by the student. Deliberately selected results that are either far from the estimate (several hundred away, e.g. 503 − 127 = 776) or close to it, classified as 'implausible' or 'plausible but not yet verified'. Rounding the two operands to different places, or using compatible numbers, is allowed only when the rounded minuend stays at least as large as the rounded subtrahend and the student can say how much each operand moved; otherwise (e.g. 149 − 148 → 100 − 150) the student uses one common rounding place. Estimates are written with 'about', not '='. Larger contexts (operands above 1,000) are checked by adding back, not by estimating.",
+   "prior": [
+    {
+     "skill": "Estimate a nonnegative difference within 1,000 by rounding both operands to the nearest ten or hundred (includes fluent rounding, 3.NBT.A.1)",
+     "topic": "primary.numbers.estimation-basic",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "An estimate is an approximate value, not the answer",
+     "topic": "primary.numbers.estimation-basic",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Mentally subtract multiples of 10 and 100 within 1,000 (700 − 300, 400 − 160)",
+     "topic": "primary.numbers.mental-subtraction-to-1000",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Compare multi-digit numbers and judge their distance",
+     "topic": "primary.numbers.number-sense-to-10000",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.estimate-agreement-proves-exact",
+    "mc.estimation.rejects-answer-not-equal-to-estimate",
+    "mc.estimation.reports-estimate-as-exact-answer"
+   ],
+   "standards": [
+    "3.NBT.A.1",
+    "3.OA.D.8",
+    "4.OA.A.3",
+    "3.4B",
+    "4.4G",
+    "MA.3.NSO.1.4",
+    "MA.K12.MTR.6.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "estimate-limits",
+   "stage": 3,
+   "order": 15,
+   "title": "Explain what a rounded estimate can and cannot show",
+   "new_element": "The error band of a rounded estimate: implausible versus plausible but unverified",
+   "cases": "Deliberately selected examples within 1,000: rounding both operands to the nearest hundred moves their difference by up to almost 100 (to the nearest ten, by up to almost 10). An answer outside that band is implausible (403 − 158 = 345 vs estimate 200); an answer inside it is only plausible (742 − 318 = 434 vs 400; add-back shows it is wrong). 449 − 151 = 298 is correct although the hundreds estimate is 200, while the wrong answer 198 lies close to 200; rounding to tens (450 − 150 = 300) separates them. Near-equal operands whose hundreds estimate is 0 (512 − 489). Reviews and extends estimation-basic's 'plausibility is not proof' idea for multi-digit algorithm results.",
+   "prior": [
+    {
+     "skill": "Estimate-based plausibility check",
+     "topic": "subgoal:estimate-check",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Exact add-back check",
+     "topic": "subgoal:add-back-check",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.estimate-agreement-proves-exact",
+    "mc.estimation.rejects-answer-not-equal-to-estimate"
+   ],
+   "standards": [
+    "4.OA.A.3",
+    "3.OA.D.8",
+    "4.1B",
+    "MA.K12.MTR.6.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "locate-error-step",
+   "stage": 3,
+   "order": 16,
+   "title": "Locate the first incorrect regrouping step in someone else's worked example",
+   "new_element": "Auditing another person's regrouping record step by step",
+   "cases": "One isolated bug per example: smaller-from-larger, no decrement, zero left at 10 or changed to 9 without taking from the next place, reuse of an overwritten digit. Include fully correct examples, among them one with an unnecessary but value-preserving extra exchange, to be classified as correct but inefficient, not wrong.",
+   "prior": [
+    {
+     "skill": "Renaming across adjacent and zero places",
+     "topic": "subgoal:rename-across-zero",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Subtraction algorithm, all cases",
+     "topic": "subgoal:mixed-case-fluency",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add-back check to flag a wrong result",
+     "topic": "subgoal:add-back-check",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.add-sub.rejects-crossed-digits-or-extra-exchanges",
+    "mc.reasoning-language.error-verdict-without-diagnosis"
+   ],
+   "standards": [
+    "4.NBT.B.4",
+    "2.NBT.B.9",
+    "4.1G",
+    "MA.3.NSO.2.1",
+    "MA.K12.MTR.4.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "repair-error",
+   "stage": 3,
+   "order": 17,
+   "title": "Correct the faulty step and justify the correction with place value",
+   "new_element": "Justifying a correction through conservation of value",
+   "cases": "The same bug families; explanation with labeled hundreds, tens and ones or an expanded-form equation, accounting for both donor and receiver.",
+   "prior": [
+    {
+     "skill": "Locate the faulty step",
+     "topic": "subgoal:locate-error-step",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Value-preserving renaming",
+     "topic": "subgoal:rename-adjacent",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.answer-swap-as-error-explanation"
+   ],
+   "standards": [
+    "2.NBT.B.9",
+    "4.NBT.B.4",
+    "4.1G",
+    "4.1D",
+    "MA.3.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "context-equation",
+   "stage": 3,
+   "order": 18,
+   "title": "Represent a take-away or comparison situation with a subtraction equation",
+   "new_element": "Translating a context with large numbers into a subtraction equation",
+   "cases": "One-step take-away, then comparison and how-many-more; whole numbers, whole dollars, US customary whole-unit lengths (feet, miles) and years; no unit conversion or cents. The unknown may be shown as a box or a letter, with an optional strip diagram (TEKS 3.5A, 4.5A).",
+   "prior": [
+    {
+     "skill": "Addition and subtraction situation types (2.OA.A.1)",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read and compare multi-digit quantities",
+     "topic": "primary.numbers.number-sense-to-10000",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.properties.subtraction-division-commutative",
+    "mc.reasoning-language.keyword-operation-choice"
+   ],
+   "standards": [
+    "3.OA.D.8",
+    "4.OA.A.3",
+    "3.5A",
+    "4.5A",
+    "MA.3.AR.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "interpret-difference",
+   "stage": 3,
+   "order": 19,
+   "title": "Solve a one-step subtraction context problem, check it, and interpret the difference with its unit",
+   "new_element": "Interpreting the computed difference as the requested quantity in context",
+   "cases": "One-step whole-number problems only (take-away, comparison, how-many-more). With operands within 1,000: estimate first by rounding to tens or hundreds, then compare. With larger operands (up to 1,000,000): solve with the algorithm and check by adding back; no estimate required. Answer stated as a labeled sentence. Two-step problems are owned elsewhere (Grade 3 multiplication/division stage and a later problem-solving topic). All items no calculator.",
+   "prior": [
+    {
+     "skill": "Context to equation",
+     "topic": "subgoal:context-equation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Subtraction algorithm, all cases",
+     "topic": "subgoal:mixed-case-fluency",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Estimate check within 1,000",
+     "topic": "subgoal:estimate-check",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Exact add-back check",
+     "topic": "subgoal:add-back-check",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.bare-number-without-meaning",
+    "mc.estimation.accepts-result-without-size-check"
+   ],
+   "standards": [
+    "4.OA.A.3",
+    "3.OA.D.8",
+    "4.NBT.B.4",
+    "3.4A",
+    "4.4A",
+    "4.1B",
+    "MA.3.AR.1.2",
+    "MA.3.NSO.2.1",
+    "MA.K12.MTR.7.1"
+   ],
+   "scope": "core"
+  }
+ ]
+}

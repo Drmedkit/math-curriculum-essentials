@@ -1,0 +1,369 @@
+{
+ "id": "v2.extension.prime-factorization",
+ "title": "Prime factorization",
+ "strand": "Algebra & Modeling",
+ "grade": "6",
+ "grade_note": "6",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Show and explain that regrouping or reordering a product of three or more factors, or replacing one factor by an equal product (15 -> 3 x 5), does not change its value, by evaluating both forms for products up to 100."
+  },
+  {
+   "stage": 2,
+   "text": "Write any composite number up to 100 as a product of primes by equations or a factor tree, keeping repeated factors (72 = 2 x 2 x 2 x 3 x 3), and write it in exponent form with primes in increasing order (72 = 2^3 x 3^2), converting between expanded and exponent forms and verifying by evaluating."
+  },
+  {
+   "stage": 3,
+   "text": "Verify a proposed factorization by multiplying back, justify that a factorization is complete only when it equals the number and every factor is prime, explain that every factor tree ends in the same primes, and (Florida/Texas pathway) find the prime factorization of composite numbers above 100 such as 216 = 2^3 x 3^3 and 864 = 2^5 x 3^3."
+  }
+ ],
+ "standards": {
+  "ccss": [],
+  "teks": [
+   "6.7A"
+  ],
+  "best": [
+   "MA.6.NSO.3.4"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "v2.extension.factors-primes",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "associative-regroup",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.squares-powers",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "prime-factorization-exponent-form",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "associative-regroup",
+   "stage": 1,
+   "order": 1,
+   "title": "Regroup and reorder a product of three or more factors without changing its value (associative property; parentheses show grouping)",
+   "new_element": "Associative property for products of three or more factors (grouping does not change the product)",
+   "cases": "(2 x 3) x 5 and 2 x (3 x 5); (4 x 5) x 3 and 4 x (5 x 3); reorder 3 x 2 x 5 x 2 into 2 x 2 x 3 x 5; all products up to 100; commutativity of two factors checked first. Reviews and extends the 3.OA.B.5 properties owned by Multiplication facts 1-10 (P30); assessed explicitly here. No calculator.",
+   "prior": [
+    {
+     "skill": "Commutative and associative properties of multiplication as strategies (3.OA.B.5)",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "One-digit products recalled from memory",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Products up to 100 beyond the table built from known multiples (6 x 15 = 60 + 30; sub-goal extend-multiples)",
+     "topic": "v2.extension.factors-primes",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.properties.order-or-grouping-changes-product",
+    "mc.properties.grouping-symbols-as-operations"
+   ],
+   "standards": [
+    "6.7A",
+    "MA.6.NSO.3.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "substitute-equal-product",
+   "stage": 1,
+   "order": 2,
+   "title": "Replace one factor by an equal product (15 -> 3 x 5) and show the value of the whole product is unchanged",
+   "new_element": "Product-preserving substitution of a factor by an equal product",
+   "cases": "2 x 15 = 2 x (3 x 5) = 2 x 3 x 5; 6 x 10 = (2 x 3) x (2 x 5); 8 x 9 = (2 x 4) x (3 x 3); only one factor replaced per step. No calculator.",
+   "prior": [
+    {
+     "skill": "Associative regrouping",
+     "topic": "subgoal:associative-regroup",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Factor-of relation (sub-goal factor-relation)",
+     "topic": "v2.extension.factors-primes",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "One-digit products recalled from memory",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.factors.split-factor-added",
+    "mc.properties.rewriting-changes-value"
+   ],
+   "standards": [
+    "6.7A",
+    "MA.6.NSO.3.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "prime-factorization",
+   "stage": 2,
+   "order": 3,
+   "title": "Write a squarefree composite number as a product of primes by repeatedly replacing composite factors (equations or factor tree)",
+   "new_element": "Recursive decomposition until every factor is prime",
+   "cases": "Squarefree composites up to 100 only (30, 42, 66, 70, 78); a prime input (37 = 37); expanded products, no exponents; one tree per number (repeated primes and comparisons of trees come later). No calculator.",
+   "prior": [
+    {
+     "skill": "Substitution of a factor by an equal product",
+     "topic": "subgoal:substitute-equal-product",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Prime test for n up to 100 (sub-goal prime-test)",
+     "topic": "v2.extension.factors-primes",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Test a one-digit divisor beyond the table, 78 / 3 = 26 (sub-goal test-multiple)",
+     "topic": "v2.extension.factors-primes",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply back products up to 100, 2 x 39, 6 x 13 (sub-goal extend-multiples)",
+     "topic": "v2.extension.factors-primes",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.factors.drops-prime-copy",
+    "mc.factors.one-is-prime",
+    "mc.factors.stops-at-composite-factor"
+   ],
+   "standards": [
+    "6.7A",
+    "MA.6.NSO.3.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "repeated-prime-factors",
+   "stage": 2,
+   "order": 4,
+   "title": "Keep repeated primes in a prime factorization",
+   "new_element": "Multiplicity of prime factors",
+   "cases": "Prime squares (49), prime powers (64 = 2 x 2 x 2 x 2 x 2 x 2), mixed repetition (36, 72 started as 8 x 9 or as 2 x 36, 96); expanded products; one completed tree per number. No calculator.",
+   "prior": [
+    {
+     "skill": "Prime factorization",
+     "topic": "subgoal:prime-factorization",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.factors.each-prime-once"
+   ],
+   "standards": [
+    "6.7A",
+    "MA.6.NSO.3.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "prime-factorization-exponent-form",
+   "stage": 2,
+   "order": 5,
+   "title": "Write a prime factorization in exponent form",
+   "new_element": "Exponent notation for prime factorizations (equal prime factors grouped as powers, primes in increasing order)",
+   "cases": "72 = 2 x 2 x 2 x 3 x 3 = 2^3 x 3^2; 96 = 2^5 x 3 (exponent 1 not written); 360 = 2 x 2 x 2 x 3 x 3 x 5 = 2^3 x 3^2 x 5 (expanded form supplied); convert both ways (expanded -> exponent and exponent -> expanded) and verify by evaluating (2^3 x 3^2 = 8 x 9 = 72). Required in the Florida-aligned pathway (MA.6.NSO.3.4) and for TEKS 6.7A; optional in a CCSSM-only pathway. Answers in another prime order are accepted as equivalent; increasing order is modeled. Exponents rendered as superscripts in student-facing items. No calculator.",
+   "prior": [
+    {
+     "skill": "Repeated prime factors",
+     "topic": "subgoal:repeated-prime-factors",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Whole-number exponents as repeated multiplication (6.EE.A.1)",
+     "topic": "primary.numbers.squares-powers",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.power-as-base-times-exponent",
+    "mc.factors.branch-count-used-as-prime-exponent",
+    "mc.factors.drops-exponent-one-factor",
+    "mc.factors.exponent-not-copy-count"
+   ],
+   "standards": [
+    "MA.6.NSO.3.4",
+    "6.7A"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "verify-product",
+   "stage": 3,
+   "order": 6,
+   "title": "Verify that a proposed factorization multiplies back to the original number",
+   "new_element": "Product equality as a verification condition",
+   "cases": "Correct products, products with an omitted repeat, all-prime products with the wrong value (60 = 2 x 3 x 5); all values up to 100; expanded or exponent form. No calculator.",
+   "prior": [
+    {
+     "skill": "Repeated prime factors",
+     "topic": "subgoal:repeated-prime-factors",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply back products up to 100, 12 x 7 = 70 + 14 (sub-goal extend-multiples)",
+     "topic": "v2.extension.factors-primes",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Associative regrouping",
+     "topic": "subgoal:associative-regroup",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.factors.accepts-unchecked-prime-product"
+   ],
+   "standards": [
+    "6.7A",
+    "MA.6.NSO.3.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "all-prime-condition",
+   "stage": 3,
+   "order": 7,
+   "title": "Justify that a factorization is complete only when it multiplies to n and every factor is prime",
+   "new_element": "The all-prime stopping condition",
+   "cases": "Correct-value products with a composite factor (84 = 2 x 6 x 7, 72 = 2 x 4 x 9) vs complete ones; different factor orders; 1 is not an allowed factor. Logic taught in-topic. No calculator.",
+   "prior": [
+    {
+     "skill": "Product verification",
+     "topic": "subgoal:verify-product",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Prime test for n up to 100 (sub-goal prime-test)",
+     "topic": "v2.extension.factors-primes",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.factors.one-is-prime",
+    "mc.factors.stops-at-composite-factor"
+   ],
+   "standards": [
+    "6.7A",
+    "MA.6.NSO.3.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "same-primes-any-tree",
+   "stage": 3,
+   "order": 8,
+   "title": "Explain that every factor tree for a number ends in the same primes (informal; no proof of the Fundamental Theorem of Arithmetic)",
+   "new_element": "Uniqueness of the prime factorization (same primes, only order differs)",
+   "cases": "Two or three different completed trees for 60 or 72 compared (72 = 8 x 9 vs 2 x 36); ask whether 2 x 3 x 12 could be another prime factorization of 72. No calculator.",
+   "prior": [
+    {
+     "skill": "All-prime condition",
+     "topic": "subgoal:all-prime-condition",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Repeated prime factors",
+     "topic": "subgoal:repeated-prime-factors",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.factors.factor-trees-differ"
+   ],
+   "standards": [
+    "6.7A",
+    "MA.6.NSO.3.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "prime-factorization-beyond-100",
+   "stage": 3,
+   "order": 9,
+   "title": "Find the prime factorization of a composite number above 100 by starting with a divisibility-cued first split, and give it in exponent form",
+   "new_element": "Choosing a first split for a number above 100 from divisibility cues (last digit for 2, 5, 10; digit sum for 3, 9) or a known factor, then finishing with the stage-2 method",
+   "cases": "Composite whole numbers 101-1,000: 216 = 6 x 36 = 2^3 x 3^3; 360 = 10 x 36 = 2^3 x 3^2 x 5; 450 = 2 x 225 = 2 x 3^2 x 5^2; 864 = 8 x 108 = 2^5 x 3^3; 1,000 = 10 x 100 = 2^3 x 5^3; answer in exponent form, verified by evaluating. Florida-aligned pathway (official grade-6 guide tasks include 216 and 864) and TEKS 6.7A; never required for grade-4 entry. No calculator.",
+   "prior": [
+    {
+     "skill": "Prime factorization in exponent form",
+     "topic": "subgoal:prime-factorization-exponent-form",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "All-prime condition",
+     "topic": "subgoal:all-prime-condition",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Product verification",
+     "topic": "subgoal:verify-product",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multi-digit whole-number division by a one-digit number (4.NBT.B.6), e.g. 216 / 2 = 108",
+     "topic": "unresolved:owner-of-4.NBT.B.6 (Division with partial quotients)",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.factors.large-number-no-factorization",
+    "mc.factors.drops-prime-copy",
+    "mc.factors.stops-at-composite-factor"
+   ],
+   "standards": [
+    "MA.6.NSO.3.4",
+    "6.7A"
+   ],
+   "scope": "state"
+  }
+ ]
+}

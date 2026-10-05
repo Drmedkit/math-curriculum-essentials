@@ -1,0 +1,639 @@
+{
+ "id": "secondary.scientific-notation-and-order-of-magnitude",
+ "title": "Scientific notation and order of magnitude",
+ "strand": "Algebra & Modeling",
+ "grade": "8",
+ "grade_note": "8",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Identify whether a number written as a x 10^n is in normalized scientific notation (1 <= a < 10, n an integer, including 0 and negative n) and explain what the coefficient and the exponent tell about the size of the quantity, at least 9 of 10 forms correct (provisional)."
+  },
+  {
+   "stage": 2,
+   "text": "Convert between decimal and scientific notation; multiply, divide, add and subtract numbers in scientific notation, including mixed decimal/scientific problems and renormalized answers; and translate calculator or spreadsheet E-notation into x 10^n form and decimal form, at least 7 of 8 or 9 of 10 items correct on two sets 1 week apart (provisional)."
+  },
+  {
+   "stage": 3,
+   "text": "Estimate very large or very small quantities as a single digit times a power of 10, state how many times as large one quantity is than another, distinguish an order-of-magnitude band from an exact ratio, choose a suitable unit for a very large or very small measurement, and solve multi-step real-world problems with scientific-notation operations, reporting a normalized answer with units and suitable precision (at least 4 of 5 context tasks, provisional)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "8.EE.A.3",
+   "8.EE.A.4"
+  ],
+  "teks": [
+   "8.2C",
+   "7A.2C"
+  ],
+  "best": [
+   "MA.8.NSO.1.4",
+   "MA.8.NSO.1.5",
+   "MA.8.NSO.1.6"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t5-27-integer-exponents-and-scientific-notation",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "sci-notation-structure",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-27-integer-exponents-and-scientific-notation",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "renormalize",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.multiply-by-10-100-1000",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "convert-sci-to-decimal",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.round-decimals",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "estimate-single-digit-power",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-01-ratios-and-ratio-language",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "compare-times-as-much",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.measurement.convert-length-decimals",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "choose-unit",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.measurement.metric-prefixes",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "choose-unit",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t5-42-rate-problems-and-unit-conversions",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "sci-notation-word-problems",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "sci-notation-structure",
+   "stage": 1,
+   "order": 1,
+   "title": "Structure of normalized scientific notation",
+   "new_element": "Normalized scientific notation: a coefficient 1 <= a < 10 scaled by an integer power of 10",
+   "cases": "Positive quantities a x 10^n with 1 <= a < 10 and n from -9 to 9, including n = 0. Nonnormalized counterexamples (42 x 10^-4, 0.42 x 10^-2) and boundary coefficients 1 and 10.",
+   "prior": [
+    {
+     "skill": "Negative powers of 10 (negative-exponent-base-10)",
+     "topic": "secondary-t5-27-integer-exponents-and-scientific-notation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Decimal place value",
+     "topic": "primary.numbers.decimals-place-value",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.negative-exponent-makes-negative",
+    "mc.exponents-roots.coefficient-outside-one-to-ten"
+   ],
+   "standards": [
+    "8.EE.A.3",
+    "MA.8.NSO.1.4",
+    "8.2C",
+    "7A.2C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "convert-sci-to-decimal",
+   "stage": 2,
+   "order": 2,
+   "title": "Convert scientific notation to decimal notation",
+   "new_element": "Expanding a x 10^n into ordinary decimal notation",
+   "cases": "Coefficients with up to 3 decimal places; exponents -9 to 9, including 0; internal and placeholder zeros (3.04 x 10^-5).",
+   "prior": [
+    {
+     "skill": "Structure of scientific notation",
+     "topic": "subgoal:sci-notation-structure",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply decimals by 10, 100, 1000 (5.NBT.A.2)",
+     "topic": "primary.numbers.multiply-by-10-100-1000",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Negative powers of 10 (negative-exponent-base-10)",
+     "topic": "secondary-t5-27-integer-exponents-and-scientific-notation",
+     "level": "automatic",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.appends-zero-to-multiply-by-ten",
+    "mc.exponents-roots.negative-exponent-shift-direction"
+   ],
+   "standards": [
+    "8.EE.A.4",
+    "8.EE.A.3",
+    "MA.8.NSO.1.4",
+    "8.2C",
+    "7A.2C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "convert-decimal-to-sci",
+   "stage": 2,
+   "order": 3,
+   "title": "Convert decimal notation to normalized scientific notation",
+   "new_element": "Choosing the normalized coefficient and the compensating exponent",
+   "cases": "Values from 10^-9 to below 10^10 with at most 4 significant digits. Includes numbers between 1 and 10 (x 10^0), exact powers of 10 and embedded zeros. Check by expanding.",
+   "prior": [
+    {
+     "skill": "Convert scientific to decimal",
+     "topic": "subgoal:convert-sci-to-decimal",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Divide by 10, 100, 1000",
+     "topic": "primary.numbers.divide-by-10-100-1000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.negative-exponent-shift-direction",
+    "mc.exponents-roots.coefficient-outside-one-to-ten"
+   ],
+   "standards": [
+    "8.EE.A.4",
+    "8.EE.A.3",
+    "MA.8.NSO.1.4",
+    "8.2C",
+    "7A.2C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "renormalize",
+   "stage": 2,
+   "order": 4,
+   "title": "Renormalize a coefficient-times-power-of-10 expression",
+   "new_element": "Compensating coefficient and exponent changes so the value is preserved",
+   "cases": "Coefficients below 1 or at least 10 (25 x 10^3, 0.5 x 10^4, 42 x 10^-6, 0.42 x 10^-6). One-place adjustments before multi-place adjustments.",
+   "prior": [
+    {
+     "skill": "Convert decimal to scientific notation",
+     "topic": "subgoal:convert-decimal-to-sci",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Product rule, integer exponents (product-rule-integer)",
+     "topic": "secondary-t5-27-integer-exponents-and-scientific-notation",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.renormalizes-in-same-direction"
+   ],
+   "standards": [
+    "8.EE.A.4",
+    "MA.8.NSO.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "multiply-sci",
+   "stage": 2,
+   "order": 5,
+   "title": "Multiply numbers in scientific notation",
+   "new_element": "Coordinating coefficient multiplication with exponent addition (regroup, then renormalize)",
+   "cases": "(a) No renormalizing needed: (2 x 10^3)(4 x 10^5). (b) Product coefficient >= 10: (6 x 10^3)(5 x 10^4) = 3 x 10^8. Negative exponents throughout: (6 x 10^-4)(3 x 10^7).",
+   "prior": [
+    {
+     "skill": "Renormalize",
+     "topic": "subgoal:renormalize",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Product rule, integer exponents (product-rule-integer)",
+     "topic": "secondary-t5-27-integer-exponents-and-scientific-notation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiplying decimals (6.NS.B.3), checked as a component",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.coefficient-outside-one-to-ten",
+    "mc.exponents-roots.renormalizes-in-same-direction",
+    "mc.exponents-roots.product-of-powers-multiplies-exponents"
+   ],
+   "standards": [
+    "8.EE.A.4",
+    "MA.8.NSO.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "divide-sci",
+   "stage": 2,
+   "order": 6,
+   "title": "Divide numbers in scientific notation",
+   "new_element": "Coordinating coefficient division with exponent subtraction",
+   "cases": "Terminating quotients; quotient coefficient < 1 ((2 x 10^5)/(8 x 10^-2) = 2.5 x 10^6); negative divisor exponents ((3 x 10^-5)/(6 x 10^-8)).",
+   "prior": [
+    {
+     "skill": "Multiply in scientific notation",
+     "topic": "subgoal:multiply-sci",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Quotient rule, integer exponents (quotient-rule-integer)",
+     "topic": "secondary-t5-27-integer-exponents-and-scientific-notation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Dividing decimals (6.NS.B.3), checked as a component",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.quotient-divides-exponents",
+    "mc.exponents-roots.sci-divide-subtracts-coefficients",
+    "mc.integers.subtract-negative-as-positive"
+   ],
+   "standards": [
+    "8.EE.A.4",
+    "MA.8.NSO.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "add-subtract-same-power",
+   "stage": 2,
+   "order": 7,
+   "title": "Add and subtract with a shared power of 10",
+   "new_element": "Treating a shared power of 10 as a common unit (distributive property)",
+   "cases": "3.2 x 10^5 + 4.1 x 10^5; sums that need renormalizing (8 x 10^4 + 5 x 10^4); a zero result reported as 0. The distributive step is written out on at least 2 items so the property is assessed where it is used (P30).",
+   "prior": [
+    {
+     "skill": "Renormalize",
+     "topic": "subgoal:renormalize",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Adding and subtracting decimals, checked as a component",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.sci-add-adds-exponents"
+   ],
+   "standards": [
+    "8.EE.A.4",
+    "MA.8.NSO.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "align-unequal-powers",
+   "stage": 2,
+   "order": 8,
+   "title": "Rewrite to a common power of 10 before adding or subtracting",
+   "new_element": "Re-expressing one operand with the other's power of 10",
+   "cases": "Exponent differences of 1-3: 3 x 10^5 + 4 x 10^3 = 3.04 x 10^5, and 4.2 x 10^5 - 3 x 10^4. Positive results.",
+   "prior": [
+    {
+     "skill": "Add and subtract with a shared power",
+     "topic": "subgoal:add-subtract-same-power",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Renormalize",
+     "topic": "subgoal:renormalize",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.sci-add-without-aligning-powers",
+    "mc.exponents-roots.sci-add-adds-exponents"
+   ],
+   "standards": [
+    "8.EE.A.4",
+    "MA.8.NSO.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "mixed-notation-arithmetic",
+   "stage": 2,
+   "order": 9,
+   "title": "Calculate when decimal and scientific notation appear together",
+   "new_element": "Choosing a common representation for mixed-notation arithmetic",
+   "cases": "One operand in each form; all four operations (0.0006 + 2.5 x 10^-4; 3,000 x 4 x 10^-6).",
+   "prior": [
+    {
+     "skill": "Convert decimal to scientific",
+     "topic": "subgoal:convert-decimal-to-sci",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Divide in scientific notation",
+     "topic": "subgoal:divide-sci",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Align unequal powers",
+     "topic": "subgoal:align-unequal-powers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.sci-notation-not-seen-as-same-value",
+    "mc.exponents-roots.decimal-scientific-forms-incompatible"
+   ],
+   "standards": [
+    "8.EE.A.4",
+    "MA.8.NSO.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "e-notation",
+   "stage": 2,
+   "order": 10,
+   "title": "Interpret calculator and spreadsheet E-notation",
+   "new_element": "E-notation as a technology display convention",
+   "cases": "4.7E-08, 1.2E+09, 3.2E0 on TI-84, Desmos or spreadsheet displays. Translate to x 10^n form and to a decimal; judge whether the magnitude is reasonable using power-of-10 bounds (P28).",
+   "prior": [
+    {
+     "skill": "Convert scientific to decimal",
+     "topic": "subgoal:convert-sci-to-decimal",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.e-notation-as-subtraction-or-coefficient-power",
+    "mc.exponents-roots.negative-exponent-makes-negative"
+   ],
+   "standards": [
+    "8.EE.A.4",
+    "MA.8.NSO.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "estimate-single-digit-power",
+   "stage": 3,
+   "order": 11,
+   "title": "Estimate a very large or small quantity as a single digit times a power of 10",
+   "new_element": "Single-significant-digit power-of-10 estimate",
+   "cases": "US population about 3 x 10^8; paper thickness about 1 x 10^-4 m; 0.00038 is about 4 x 10^-4. Rounding-boundary case: 9.8 x 10^n becomes 1 x 10^(n+1).",
+   "prior": [
+    {
+     "skill": "Convert decimal to scientific",
+     "topic": "subgoal:convert-decimal-to-sci",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Renormalize",
+     "topic": "subgoal:renormalize",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Round to a given place",
+     "topic": "primary.numbers.round-decimals",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.power-of-ten-by-counting-zeros",
+    "mc.exponents-roots.scientific-exponent-counts-all-digits",
+    "mc.exponents-roots.coefficient-outside-one-to-ten"
+   ],
+   "standards": [
+    "8.EE.A.3",
+    "MA.8.NSO.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "compare-times-as-much",
+   "stage": 3,
+   "order": 12,
+   "title": "Compare two quantities multiplicatively ('how many times as much')",
+   "new_element": "Interpreting a scientific-notation quotient as a contextual multiplicative comparison",
+   "cases": "Large vs large (world 7 x 10^9 vs US 3 x 10^8, about 20 times); small vs small (virus vs bacterium); large vs small. Equal coefficients before unequal ones; exact quantities before estimates.",
+   "prior": [
+    {
+     "skill": "Divide in scientific notation",
+     "topic": "subgoal:divide-sci",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Single-digit power-of-10 estimate",
+     "topic": "subgoal:estimate-single-digit-power",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multiplicative comparison, 'times as much' vs difference (4.OA.A.2, 6.RP.A.1)",
+     "topic": "secondary-t5-01-ratios-and-ratio-language",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.compares-by-exponents-ignoring-coefficients",
+    "mc.exponents-roots.compares-by-leading-digit-only",
+    "mc.exponents-roots.compares-powers-of-ten-additively"
+   ],
+   "standards": [
+    "8.EE.A.3",
+    "MA.8.NSO.1.4",
+    "MA.8.NSO.1.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "order-of-magnitude-convention",
+   "stage": 3,
+   "order": 13,
+   "title": "Distinguish an order-of-magnitude scale band from an exact ratio",
+   "new_element": "Power-of-10 scale classification as distinct from exact multiplicative comparison",
+   "cases": "Stated convention: 10^n <= x < 10^(n+1). Boundary pairs (9 x 10^4 vs 1 x 10^5), and 'about 10^3 times as much' vs 'differs by 3'. No logarithms.",
+   "prior": [
+    {
+     "skill": "Structure of scientific notation",
+     "topic": "subgoal:sci-notation-structure",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Multiplicative comparison",
+     "topic": "subgoal:compare-times-as-much",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.compares-by-exponents-ignoring-coefficients"
+   ],
+   "standards": [
+    "8.EE.A.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "choose-unit",
+   "stage": 3,
+   "order": 14,
+   "title": "Choose a suitable unit and notation for a very large or very small measurement",
+   "new_element": "Unit choice as an alternative to very large or very small powers of 10",
+   "cases": "Seafloor spreading 0.000025 km/yr vs 25 mm/yr; cell size in micrometers vs meters; distance to the Sun about 9.3 x 10^7 miles. Conversion equivalences are always supplied in the item (1 km = 10^6 mm). Memorizing metric prefixes is optional, not required. Decide when scientific notation helps and when a different unit is clearer.",
+   "prior": [
+    {
+     "skill": "Convert a measurement with a supplied equivalence, including choosing to multiply or divide (5.MD.A.1; ratio reasoning as in 6.RP.A.3.d)",
+     "topic": "primary.measurement.convert-length-decimals",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Mixed-notation arithmetic",
+     "topic": "subgoal:mixed-notation-arithmetic",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Single-digit power-of-10 estimate",
+     "topic": "subgoal:estimate-single-digit-power",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.wrong-direction-for-quantity",
+    "mc.measurement-units.unit-choice-ignores-size-purpose",
+    "mc.measurement-units.conversion-changes-amount"
+   ],
+   "standards": [
+    "8.EE.A.4",
+    "MA.8.NSO.1.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sci-notation-word-problems",
+   "stage": 3,
+   "order": 15,
+   "title": "Solve real-world problems with scientific-notation operations",
+   "new_element": "Choosing the operation or chain of operations from the structure of the context (count x amount per item, combined or remaining amounts, rate x time, how many fit) for quantities in scientific notation",
+   "cases": "Mass of 6.0 x 10^23 molecules at 3.0 x 10^-26 kg each; total distance of combined trips; time for light at about 3.0 x 10^5 km/s to travel 1.5 x 10^8 km (5.0 x 10^2 s); how many 2 x 10^-3 m cells fit along 1 m; a dollar context such as a federal budget per person. Single-step items first, then multi-step combinations. Work is carried out in scientific notation, the result is normalized and reported with units, and it is rounded to no more significant digits than the least precise measurement (rule stated in the item set with a worked example). Single-step items are 'no calculator'; multi-step items may be marked 'calculator' with the setup shown.",
+   "prior": [
+    {
+     "skill": "Mixed-notation arithmetic (all four operations)",
+     "topic": "subgoal:mixed-notation-arithmetic",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiplicative comparison in context",
+     "topic": "subgoal:compare-times-as-much",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Unit handling and unit choice",
+     "topic": "subgoal:choose-unit",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Rate as amount per unit and distance = rate x time (6.RP.A.3.b)",
+     "topic": "secondary-t5-42-rate-problems-and-unit-conversions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.visual-estimate-as-exact",
+    "mc.exponents-roots.coefficient-outside-one-to-ten",
+    "mc.reasoning-language.divides-larger-by-smaller-without-modeling",
+    "mc.reasoning-language.keyword-operation-choice",
+    "mc.reasoning-language.bare-number-without-meaning"
+   ],
+   "standards": [
+    "8.EE.A.4",
+    "MA.8.NSO.1.6"
+   ],
+   "scope": "core"
+  }
+ ]
+}

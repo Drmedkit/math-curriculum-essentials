@@ -1,0 +1,924 @@
+{
+ "id": "primary.numbers.partial-quotients-division",
+ "title": "Division with partial quotients",
+ "strand": "Numbers & Operations",
+ "grade": "4",
+ "grade_note": "4",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "For a one-digit divisor and an exact 2- or 3-digit dividend, build the dividend from friendly multiples of the divisor (10x, 20x, 50x, 100x) with the split supplied. In the grouping model, label each chunk as a number of groups. Explain with an equation, or with an area model whose sections are given, why the quotient is the sum of those group counts (e.g. 432 = 6 x 50 + 6 x 20 + 6 x 2, so 432 / 6 = 72). Success means at least 90% correct on exact items, each with a correct equation and a one-sentence explanation."
+  },
+  {
+   "stage": 2,
+   "text": "Divide whole numbers up to 9,999 by a one-digit divisor using partial quotients you choose yourself. Record each multiple subtracted and the amount left, add the partial quotients, stop when the amount left is less than the divisor, and write the quotient and remainder as an equation (e.g. 173 = 7 x 24 + 5). This includes four-digit dividends and zeros in the dividend, the amount left or the quotient. Success means at least 9 of 10 items correct on two checks one week apart, untimed."
+  },
+  {
+   "stage": 3,
+   "text": "In grouping, equal-sharing and two-step multiplication/division word problems with whole numbers up to 9,999 and one-digit divisors, label the quotient, the remainder and any intermediate result with units. Decide whether the answer is the number of complete groups, the size of each group, the amount left over or one more group, and explain the choice in one sentence. Check with divisor x quotient + remainder = dividend, remainder < divisor, and an estimate. Success means at least 7 of 8 mixed problems correct with justification. (Writing a remainder as a fractional or decimal part of the quotient is not part of this topic.)"
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "4.NBT.B.6",
+   "4.OA.A.3"
+  ],
+  "teks": [
+   "4.4E",
+   "4.4F",
+   "4.4G",
+   "4.4H"
+  ],
+  "best": [
+   "MA.4.NSO.2.4",
+   "MA.4.NSO.2.5",
+   "MA.4.AR.1.1",
+   "MA.4.GR.2.1",
+   "MA.3.NSO.2.3"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.numbers.division-facts",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "chunk-counts-groups",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.multiplication-facts-1-10",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "times-round-numbers",
+   "kind": "required",
+   "role": "component",
+   "level": "automatic"
+  },
+  {
+   "topic": "primary.numbers.mental-subtraction-to-1000",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "amount-left",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.column-subtraction",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "four-digit-dividends",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.multiply-1-by-2-3-digits",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "quotient-sum-of-partials",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.measurement.area-rectangle-formula",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "area-model-division",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.numbers.estimation-multiplication-division",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "reasonableness-estimate",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.division-facts",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "quotient-complete-groups",
+   "kind": "required",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.multiply-1-by-2-3-digits",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "two-step-multiplicative",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "times-round-numbers",
+   "stage": 1,
+   "order": 1,
+   "title": "Multiply a one-digit number by tens and hundreds as units",
+   "new_element": "Unitizing: one-digit x a number of tens or hundreds is the basic fact counted in tens or hundreds (6 x 50 = 6 x 5 tens = 30 tens = 300).",
+   "cases": "One-digit factor x multiples of 10 and 100 with products within 1,000 (6 x 10, 6 x 20, 6 x 50, 4 x 200, 9 x 100), including the extra-zero cases (5 x 40 = 200, 4 x 50 = 200, 5 x 60 = 300, 8 x 50 = 400). Thousands-sized products (8 x 200, 4 x 500, 6 x 1,000) are left to four-digit-dividends. This narrow skill is taught here, with no link to a mental-math-with-zeros topic (resolution 27-Q4).",
+   "prior": [
+    {
+     "skill": "Single-digit products from memory",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Tens and hundreds as units; regroup 30 tens as 300 (2.NBT.A.1)",
+     "topic": "primary.numbers.number-sense-to-1000",
+     "level": "fluent",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.product-decimal-scale-not-preserved"
+   ],
+   "standards": [
+    "3.NBT.A.3",
+    "4.NBT.B.6",
+    "MA.3.NSO.2.3",
+    "4.4F",
+    "MA.4.NSO.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "chunk-counts-groups",
+   "stage": 1,
+   "order": 2,
+   "title": "In the grouping model, a chunk is a number of groups, not a number of objects",
+   "new_element": "In the grouping model, a partial quotient counts groups (10), while the multiple removed counts objects (6 x 10 = 60).",
+   "cases": "Grouping situations only (how many groups of d?); dividends 20-200, divisors 2-9; supplied chunks of 2, 5, 10 or 20 groups; grouped drawings with labeled equations (10 groups of 6 = 60 objects). The sharing reading is deferred to quotient-group-size.",
+   "prior": [
+    {
+     "skill": "Division as unknown factor / equal groups (division facts, missing factor)",
+     "topic": "primary.numbers.division-facts",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Single-digit products",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "One-digit x multiples of 10 (6 x 10, 6 x 20)",
+     "topic": "subgoal:times-round-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.confuses-chunk-with-group-count"
+   ],
+   "standards": [
+    "4.NBT.B.6",
+    "4.4F",
+    "MA.4.NSO.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "friendly-multiples",
+   "stage": 1,
+   "order": 3,
+   "title": "Make a friendly-multiples list for the divisor",
+   "new_element": "Using the divisor's friendly multiples (1x, 2x, 5x, 10x, 20x, 50x, 100x) as a ready-made list of chunks.",
+   "cases": "Divisors 2-9; multipliers 1, 2, 5, 10, 20, 50, 100; includes the extra-zero cases (5 x 40 = 200, 4 x 50 = 200, 8 x 50 = 400); entries derived from each other (20x = double 10x, 50x = half of 100x).",
+   "prior": [
+    {
+     "skill": "Single-digit products from memory",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "One-digit x multiples of 10 and 100, including extra-zero cases",
+     "topic": "subgoal:times-round-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Chunk = groups",
+     "topic": "subgoal:chunk-counts-groups",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.treats-related-facts-as-unrelated"
+   ],
+   "standards": [
+    "4.NBT.B.6",
+    "4.4F",
+    "MA.4.NSO.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "quotient-sum-of-partials",
+   "stage": 1,
+   "order": 4,
+   "title": "The quotient is the sum of the partial quotients",
+   "new_element": "Quotient = sum of the group counts of the chunks (the distributive property read backwards).",
+   "cases": "Exact divisions with 2- and 3-digit dividends and one-digit divisors. The split of the dividend is supplied, first along place value (84 = 80 + 4 for 84 / 4), then not along place value (72 = 40 + 32 for 72 / 4). Written as an equation, e.g. 432 = 6 x 50 + 6 x 20 + 6 x 2. At least one item per set asks the student to name and explain the distributive property used (P30: the property is assessed where it is used as a strategy).",
+   "prior": [
+    {
+     "skill": "Friendly-multiples list",
+     "topic": "subgoal:friendly-multiples",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Distributive split of a factor with equal groups (break-apart fact strategies, 3.OA.B.5)",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Distribute a product over the place values (6 x 72 = 6 x 70 + 6 x 2)",
+     "topic": "primary.numbers.multiply-1-by-2-3-digits",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Add multiples of 10 and 100 within 1,000 (50 + 20 + 2). Inherited through multiply-1-by-2-3-digits (via column-addition); no direct link. Entry probe checks it.",
+     "topic": "primary.numbers.mental-addition-to-1000",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Division as unknown factor (6 x ? = 432)",
+     "topic": "primary.numbers.division-facts",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.confuses-chunk-with-group-count",
+    "mc.place-value.concatenates-partial-results",
+    "mc.mul-div.forces-place-value-split"
+   ],
+   "standards": [
+    "4.NBT.B.6",
+    "4.4E",
+    "4.4F",
+    "MA.4.NSO.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "area-model-division",
+   "stage": 1,
+   "order": 5,
+   "title": "Show the division as an area model with an unknown side",
+   "new_element": "Area-model representation of division: the dividend is the area, the divisor is the known side, and the quotient is the unknown side.",
+   "cases": "3-digit dividend, 1-digit divisor, exact. An open rectangle is split into 2-3 sections whose widths add to the quotient. The section areas are always supplied in this sub-goal, including the probe (312 = 200 + 100 + 12). Student-chosen partitions wait until choose-valid-chunk. Entry check: split-rectangle additivity (the area of a split rectangle is the sum of its parts, 3.MD.C.7c-d). Teach it here briefly where the check shows a gap, because the linked area stage does not guarantee it. This is one of the representations 4.NBT.B.6 allows; the equation route of quotient-sum-of-partials remains the main record, and no later sub-goal depends on this one.",
+   "prior": [
+    {
+     "skill": "Quotient as sum of partial quotients",
+     "topic": "subgoal:quotient-sum-of-partials",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Distribute a product over the place values (partial products)",
+     "topic": "primary.numbers.multiply-1-by-2-3-digits",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Area of a rectangle as length x width (3.MD.C.7a-b). Split-rectangle additivity is checked at entry and taught in-topic where needed.",
+     "topic": "primary.measurement.area-rectangle-formula",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.reverses-roles-in-division-situation"
+   ],
+   "standards": [
+    "4.NBT.B.6",
+    "4.4E",
+    "MA.4.NSO.2.4",
+    "MA.4.GR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "amount-left",
+   "stage": 2,
+   "order": 6,
+   "title": "Relate the amount left to the dividend and the groups already taken",
+   "new_element": "Dividend = amount already accounted for (divisor x groups) + amount still left.",
+   "cases": "Dividends up to 200 at first, then up to 999; one supplied chunk; exact and non-exact divisions. The intermediate amount is labeled 'amount left', not 'remainder'.",
+   "prior": [
+    {
+     "skill": "Chunk = groups",
+     "topic": "subgoal:chunk-counts-groups",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Subtract a multiple of the divisor from the current amount within 1,000",
+     "topic": "primary.numbers.mental-subtraction-to-1000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.subtracts-partial-group-count-from-dividend",
+    "mc.mul-div.partial-quotient-remainder-unconstrained"
+   ],
+   "standards": [
+    "4.NBT.B.6",
+    "4.4F",
+    "MA.4.NSO.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "greatest-multiple-last-bite",
+   "stage": 2,
+   "order": 7,
+   "title": "Find the last bite: the greatest multiple at or below the amount left",
+   "new_element": "Finding the greatest multiple of the divisor that is at or below a number under 10 x divisor, together with what is left (38 = 5 x 7 + 3).",
+   "cases": "Amounts below 10 x divisor (e.g. 38 with divisor 5, 53 with divisor 7), with and without a leftover; includes amounts smaller than the divisor. Taught as preparation before any complete non-exact division is assessed (Progressions NBT p. 66).",
+   "prior": [
+    {
+     "skill": "Division facts and missing factor",
+     "topic": "primary.numbers.division-facts",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Single-digit products from memory",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Dividend = accounted for + amount left",
+     "topic": "subgoal:amount-left",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.remainder-not-less-than-divisor"
+   ],
+   "standards": [
+    "4.NBT.B.6",
+    "4.4F",
+    "MA.4.NSO.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "ladder-record",
+   "stage": 2,
+   "order": 8,
+   "title": "Keep a partial-quotients ladder with supplied chunks",
+   "new_element": "A running written record: subtract each multiple from the current amount and write its group count in a side column.",
+   "cases": "Exact divisions only; 2- and 3-digit dividends, divisors 2-9, two or three supplied chunks; first with no regrouping, then with regrouping in the subtraction. US ladder layout with partial quotients in a right-hand column.",
+   "prior": [
+    {
+     "skill": "Dividend = accounted for + amount left",
+     "topic": "subgoal:amount-left",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Friendly-multiples list",
+     "topic": "subgoal:friendly-multiples",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtraction within 1,000 with regrouping",
+     "topic": "primary.numbers.mental-subtraction-to-1000",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Quotient = sum of partial quotients",
+     "topic": "subgoal:quotient-sum-of-partials",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.omits-required-partial-quotient-labels",
+    "mc.mul-div.loses-the-partial-quotients",
+    "mc.add-sub.uses-stale-value"
+   ],
+   "standards": [
+    "4.NBT.B.6",
+    "4.4E",
+    "4.4F",
+    "MA.4.NSO.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "stopping-rule",
+   "stage": 2,
+   "order": 9,
+   "title": "Stop only when the amount left is less than the divisor",
+   "new_element": "Stopping rule: the final remainder r satisfies 0 <= r < divisor.",
+   "cases": "Ladders for 2- and 3-digit dividends with every chunk supplied except the last; the student decides whether another group fits and finishes with the last bite. The final amount left is 0, less than the divisor, equal to the divisor, or greater than the divisor; some dividends are smaller than the divisor. The quotient and remainder are written as an equation (100 = 7 x 14 + 2).",
+   "prior": [
+    {
+     "skill": "Greatest multiple at or below a number",
+     "topic": "subgoal:greatest-multiple-last-bite",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Ladder record",
+     "topic": "subgoal:ladder-record",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.remainder-not-less-than-divisor"
+   ],
+   "standards": [
+    "4.NBT.B.6",
+    "4.4F",
+    "MA.4.NSO.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "choose-valid-chunk",
+   "stage": 2,
+   "order": 10,
+   "title": "Choose your own valid chunk at each step",
+   "new_element": "Choosing a chunk independently, constrained by the current amount left (not the original dividend).",
+   "cases": "Complete divisions with dividends up to 999, divisors 2-9, exact and non-exact. Any chunk whose product does not exceed the current amount is valid. Different valid paths are compared and shown to give the same quotient and remainder. From here on, an area model with student-chosen sections may be used as an alternative record (deferred from area-model-division).",
+   "prior": [
+    {
+     "skill": "Ladder record",
+     "topic": "subgoal:ladder-record",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Stopping rule and last bite",
+     "topic": "subgoal:stopping-rule",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Single-digit products from memory",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Compare a chunk product with the current amount within 1,000",
+     "topic": "primary.numbers.number-sense-to-1000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.add-sub.believes-one-method-is-right",
+    "mc.mul-div.overshoots-the-amount-left",
+    "mc.reasoning-language.methods-can-disagree"
+   ],
+   "standards": [
+    "4.NBT.B.6",
+    "4.4F",
+    "MA.4.NSO.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "efficient-chunks",
+   "stage": 2,
+   "order": 11,
+   "title": "Use larger friendly chunks to shorten the ladder",
+   "new_element": "Choosing chunks for efficiency: estimating the largest friendly multiple that fits, or merging repeated small chunks.",
+   "cases": "3-digit dividends solved twice, once with many 10-group chunks and once with 50s/100s. 'Largest friendly multiple that fits' is introduced as a strategy, not a rule.",
+   "prior": [
+    {
+     "skill": "Choosing a valid chunk",
+     "topic": "subgoal:choose-valid-chunk",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Friendly-multiples list",
+     "topic": "subgoal:friendly-multiples",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.misjudges-chunk-size",
+    "mc.mul-div.efficiency-requires-whole-quotient-guess"
+   ],
+   "standards": [
+    "4.NBT.B.6",
+    "4.4F",
+    "MA.4.NSO.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "four-digit-dividends",
+   "stage": 2,
+   "order": 12,
+   "title": "Extend to four-digit dividends with hundreds and thousands chunks",
+   "new_element": "Thousands-sized chunks (x500, x1000) and four-digit running amounts.",
+   "cases": "Dividends 1,000-9,999, divisors 2-9, with no zero digit in the dividend or the quotient (zeros come in zeros-place-value). Chunks of 100, 500 and 1,000 groups, with and without remainders. Dividends below and above divisor x 1,000 (2,468 / 4 = 617; 7,538 / 6 = 1,256 R 2). Starts with thousands-sized unitized products (8 x 200 = 16 hundreds = 1,600; 4 x 500 = 2,000; 6 x 1,000). Partial quotients and chunk products are added through 9,999, including repeated units that need regrouping (600 + 600 = 1,200). Readiness check at entry (resolution 27-Q3): four-digit addition and subtraction with regrouping and four-digit place value, inherited through the column-subtraction and multiply-1-by-2-3-digits links, with targeted practice where the check fails.",
+   "prior": [
+    {
+     "skill": "Efficient chunk choice",
+     "topic": "subgoal:efficient-chunks",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "One-digit x multiples of 10 and 100 by unitizing, extended here to thousands (4 x 500 = 20 hundreds = 2,000)",
+     "topic": "subgoal:times-round-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Four-digit subtraction with regrouping",
+     "topic": "primary.numbers.column-subtraction",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add partial quotients and chunk products through 9,999 with regrouping (inherited via multiply-1-by-2-3-digits; no direct link; readiness check here)",
+     "topic": "primary.numbers.column-addition",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Place value and comparison to 9,999 (inherited via column-subtraction; no direct link)",
+     "topic": "primary.numbers.number-sense-to-10000",
+     "level": "fluent",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.hundreds-sum-reported-as-count",
+    "mc.mul-div.misjudges-chunk-size",
+    "mc.mul-div.miscounts-zeros-in-product",
+    "mc.place-value.unit-renamed-one-place-off"
+   ],
+   "standards": [
+    "4.NBT.B.6",
+    "4.4E",
+    "4.4F",
+    "MA.4.NSO.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "zeros-place-value",
+   "stage": 2,
+   "order": 13,
+   "title": "Keep place value when zeros occur",
+   "new_element": "Keeping the value of each partial quotient when a quotient place is zero (100 + 2 = 102, not 12 or 1,002).",
+   "cases": "Each zero type is taught separately: zero in the dividend (2,035 / 5; 7,250 / 6 = 1,208 R 2), zero in an intermediate amount left, zero in the quotient (2,436 / 4 = 609; 4,218 / 6 = 703; 816 / 8 = 102). Boundary reviews: 0 / d, division by 1, dividend smaller than the divisor; never divide by zero.",
+   "prior": [
+    {
+     "skill": "Four-digit dividends",
+     "topic": "subgoal:four-digit-dividends",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtraction across zeros",
+     "topic": "primary.numbers.column-subtraction",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Place value with internal zeros (inherited via column-subtraction)",
+     "topic": "primary.numbers.number-sense-to-10000",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.concatenates-partial-results",
+    "mc.mul-div.omits-quotient-zero"
+   ],
+   "standards": [
+    "4.NBT.B.6",
+    "4.4F",
+    "MA.4.NSO.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "justify-check",
+   "stage": 3,
+   "order": 14,
+   "title": "Justify a quotient and remainder with the check equation and the remainder bound",
+   "new_element": "Using divisor x quotient + remainder = dividend AND remainder < divisor together as the justification.",
+   "cases": "Dividends up to 9,999, divisors 1-9; correct and incorrect proposed answers, including answers whose equation is true but which stopped too early (173 = 7 x 23 + 12). The dividend is rebuilt by adding the chunk products from the ladder.",
+   "prior": [
+    {
+     "skill": "Stopping rule",
+     "topic": "subgoal:stopping-rule",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Ladder record with chunk products",
+     "topic": "subgoal:ladder-record",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add chunk products through 9,999 with regrouping (inherited via multiply-1-by-2-3-digits)",
+     "topic": "primary.numbers.column-addition",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.remainder-not-less-than-divisor",
+    "mc.mul-div.forces-whole-number-quotient"
+   ],
+   "standards": [
+    "4.NBT.B.6",
+    "4.OA.A.3",
+    "4.4E",
+    "4.4F",
+    "MA.4.NSO.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "reasonableness-estimate",
+   "stage": 3,
+   "order": 15,
+   "title": "Check the size of a quotient with an estimate",
+   "new_element": "Estimating the quotient's size to judge whether an answer is reasonable.",
+   "cases": "3- and 4-digit dividends, including quotients with internal zeros. Estimate to the right power of ten by rounding, by compatible numbers, or by benchmark bounds (6 x 700 = 4,200 and 6 x 800 = 4,800, so 4,218 / 6 is between 700 and 800). Bounds are a full alternative to formal rounding (P28). Typical question: is 4,218 / 6 nearer 70 or 700?",
+   "prior": [
+    {
+     "skill": "Estimate products and quotients with rounding, compatible numbers or bounds",
+     "topic": "primary.numbers.estimation-multiplication-division",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Zeros and place value in quotients",
+     "topic": "subgoal:zeros-place-value",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.accepts-result-without-size-check"
+   ],
+   "standards": [
+    "4.OA.A.3",
+    "4.4G",
+    "MA.4.NSO.2.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "quotient-complete-groups",
+   "stage": 3,
+   "order": 16,
+   "title": "Interpret the quotient as the number of complete groups",
+   "new_element": "In a grouping (quotitive) context, the quotient is the number of complete groups, labeled with the group unit, and the remainder is dropped.",
+   "cases": "Discrete objects packed into fixed-size groups of at most 9 (packs of 7 pencils, 6-egg cartons, rows of 8 seats); non-zero remainders. The numerical result is supplied first, then computation is required.",
+   "prior": [
+    {
+     "skill": "Model equal-groups and sharing division word problems and label quantities (Division facts stage 3, solve-division-story)",
+     "topic": "primary.numbers.division-facts",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Justify quotient and remainder",
+     "topic": "subgoal:justify-check",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Partial-quotients computation",
+     "topic": "subgoal:efficient-chunks",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.counts-leftover-as-extra-group",
+    "mc.mul-div.mislabels-what-the-number-counts"
+   ],
+   "standards": [
+    "4.OA.A.3",
+    "4.4H",
+    "MA.4.AR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "quotient-group-size",
+   "stage": 3,
+   "order": 17,
+   "title": "Interpret the quotient as the size of each group when sharing",
+   "new_element": "In an equal-sharing (partitive) context, the quotient, and each partial quotient on the way, is the amount per recipient, labeled with the object unit.",
+   "cases": "Indivisible objects shared among 2-9 recipients, with whole objects per recipient and leftovers. Matched stories use the same numbers as the grouping version. A ladder is re-read in sharing terms (the chunk 7 x 20 = 140 means 20 pencils to each of 7 classrooms, so each partial quotient is an amount per recipient).",
+   "prior": [
+    {
+     "skill": "Sharing and grouping meanings of division",
+     "topic": "primary.numbers.division-facts",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Quotient as complete groups",
+     "topic": "subgoal:quotient-complete-groups",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.labels-share-with-recipient-unit",
+    "mc.mul-div.one-model-of-division"
+   ],
+   "standards": [
+    "4.OA.A.3",
+    "4.4H",
+    "MA.4.AR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "remainder-as-answer",
+   "stage": 3,
+   "order": 18,
+   "title": "Give the remainder when the question asks for what is left",
+   "new_element": "Selecting the remainder, with its unit, as the requested answer.",
+   "cases": "Discrete leftovers after complete groups are formed or after sharing; same number ranges as the previous sub-goals; the question asks how many are left.",
+   "prior": [
+    {
+     "skill": "Quotient as complete groups",
+     "topic": "subgoal:quotient-complete-groups",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Quotient as group size",
+     "topic": "subgoal:quotient-group-size",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.reports-quotient-for-remainder"
+   ],
+   "standards": [
+    "4.OA.A.3",
+    "4.4H",
+    "MA.4.AR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "round-up-extra-group",
+   "stage": 3,
+   "order": 19,
+   "title": "Add one more group when everything must fit",
+   "new_element": "Increasing the quotient by one when all items must be accommodated.",
+   "cases": "Capacity contexts (vans, buses, tables) with a positive remainder, contrasted with exact divisions that need no extra group; includes remainder 1.",
+   "prior": [
+    {
+     "skill": "Quotient as complete groups",
+     "topic": "subgoal:quotient-complete-groups",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Remainder as answer",
+     "topic": "subgoal:remainder-as-answer",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.drops-remainder",
+    "mc.estimation.rounds-nearest-when-context-needs-direction"
+   ],
+   "standards": [
+    "4.OA.A.3",
+    "4.4H",
+    "MA.4.AR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "choose-interpretation",
+   "stage": 3,
+   "order": 20,
+   "title": "Choose and justify the interpretation in mixed problems",
+   "new_element": "Selecting among the learned interpretations from the question asked, not from keywords.",
+   "cases": "Mixed complete-group, leftover, extra-group and equal-sharing problems, including matched stories with identical numbers. Students compute themselves. Whole-number contexts, no unit conversions (an instructional restriction for this topic).",
+   "prior": [
+    {
+     "skill": "Interpretation sub-goals",
+     "topic": "subgoal:round-up-extra-group",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Partial-quotients computation including four-digit and zero cases",
+     "topic": "subgoal:zeros-place-value",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Reasonableness estimate",
+     "topic": "subgoal:reasonableness-estimate",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.fraction-ops.quotient-answer-form-chosen-without-context",
+    "mc.reasoning-language.keyword-operation-choice"
+   ],
+   "standards": [
+    "4.OA.A.3",
+    "4.4H",
+    "MA.4.AR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "two-step-multiplicative",
+   "stage": 3,
+   "order": 21,
+   "title": "Solve one- and two-step multiplication and division problems, carrying the intermediate result forward",
+   "new_element": "Chaining two multiplicative steps with the intermediate result carried forward.",
+   "cases": "A mixed set of one-step and two-step problems. Two-step problems either multiply then divide (24 packs of 6 pencils shared equally among 4 classes: 24 x 6 = 144 pencils, 144 / 4 = 36 pencils per class) or divide then multiply (150 students ride in vans that seat 8, and each van uses 6 gallons of gas: 19 vans, then 19 x 6 = 114 gallons). Each multiplication has a one-digit factor, each division a one-digit divisor, and all numbers stay within 9,999. The intermediate quantity is written and labeled with its unit. Any remainder is interpreted at the step where it arises (round up to 19 vans before multiplying). Each final answer is checked with an estimate. Whole-number and whole-dollar contexts; no calculator.",
+   "prior": [
+    {
+     "skill": "Choose and justify the remainder interpretation",
+     "topic": "subgoal:choose-interpretation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Reasonableness estimate",
+     "topic": "subgoal:reasonableness-estimate",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a one-digit number by a two- to four-digit number (perform stage)",
+     "topic": "primary.numbers.multiply-1-by-2-3-digits",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Model equal-groups and sharing stories and label quantities",
+     "topic": "primary.numbers.division-facts",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.carries-raw-quotient-forward",
+    "mc.functions-concept.composition-flow-from-mention-order",
+    "mc.reasoning-language.loses-track-of-intermediate"
+   ],
+   "standards": [
+    "4.OA.A.3",
+    "4.4H",
+    "MA.4.AR.1.1"
+   ],
+   "scope": "core"
+  }
+ ]
+}

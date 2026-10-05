@@ -1,0 +1,1066 @@
+{
+ "id": "primary.data.make-bar-graph",
+ "title": "Make picture graphs and bar graphs",
+ "strand": "Data & Patterns",
+ "grade": "3",
+ "grade_note": "3",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "From raw data with up to 4 categories (counts within 20), sort so each observation is counted exactly once, then show the counts as a one-per-item picture or block graph, a picture graph with a key of 1, and a single-unit bar graph. Each display has a title and category labels, the bar graph also has a 'Number of ...' axis title, and every zero category is kept. Explain that bar length measured from 0 (or the number of pictures) shows a category's count. Tell a valid count scale (starts at 0, equal number steps at equal spacing) from an invalid one and give a reason. Grade 1-2 part: the 2.MD.D.10 checkpoint is a complete labeled single-unit graph made from a raw list."
+  },
+  {
+   "stage": 2,
+   "text": "From raw data or a table (up to 6 categories, counts up to 100), make a bar graph with a title, category labels, a 'Number of ...' axis title and an equal-interval scale (1, 2, 5 or 10) that starts at 0 and that the student chooses to fit the data. Every category is shown, and a count of 0 has no bar. Each bar ends at its actual count: on the grid line for a multiple of the interval, at the midpoint for a halfway value, and in proportion between lines otherwise. Ordinary drawing imprecision is accepted, but rounding to a line is not. Make a scaled picture graph with a chosen key of 2, 5 or 10 (half pictures only for keys 2 and 10) and explain pictures x key = count. State part (TEKS 3.8A): show the same data as a frequency table and a categorical dot plot, and check that all displays give the same counts."
+  },
+  {
+   "stage": 3,
+   "text": "Given source data and a graph with one error (a bar or picture row that does not match the data, unequal number steps, or unequal spacing), find the error, explain with the data why the graph is wrong, and redraw it correctly on at least 4 of 5 items. Tell a valid different scale or key, or a valid partially labeled axis, apart from a real error, and justify the choice with the labels and data. State part (B.E.S.T.): collect whole-number measurements and display them on a line plot with a labeled scale and unit. Extension: for a graph whose axis does not start at 0, explain what the visible bar lengths show and redraw it from 0."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "2.MD.D.10",
+   "3.MD.B.3",
+   "1.MD.C.4"
+  ],
+  "teks": [
+   "1.8A",
+   "1.8B",
+   "2.10A",
+   "2.10B",
+   "3.8A"
+  ],
+  "best": [
+   "MA.1.DP.1.1",
+   "MA.2.DP.1.1",
+   "MA.3.DP.1.1"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.data.read-bar-graph",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "bar-encodes-count",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.multiplication-facts-2-5-10-introduction",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "read-scaled-axis",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.data.fill-table",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "assemble-graph",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.data.read-picture-graph",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "make-scaled-pictograph",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "v2.extension.fraction-dot-plots",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "measurement-line-plot",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "sort-and-count",
+   "stage": 1,
+   "order": 1,
+   "title": "Sort raw data into categories and count each category once",
+   "new_element": "Each observation goes into exactly one category, and every category's count is recorded (one-way sort)",
+   "cases": "Picture cards, objects or a list of survey answers; up to 3 categories (grade 1), then up to 4 (grade 2); 8-30 observations; record counts in a T-chart; include a listed category that gets no observations; check that the category counts add up to the number of observations.",
+   "prior": [
+    {
+     "skill": "Count a collection within 100 and compare counts",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read and write category-count pairs in a simple table",
+     "topic": "primary.data.read-table-simple",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.counts-not-summing-to-total",
+    "mc.count.skips-or-double-counts-objects",
+    "mc.data-displays.omits-zero-count-categories"
+   ],
+   "standards": [
+    "1.MD.C.4",
+    "2.MD.D.10",
+    "1.8A",
+    "MA.1.DP.1.1",
+    "MA.2.DP.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "one-per-item-graph",
+   "stage": 1,
+   "order": 2,
+   "title": "Make a picture graph and a bar-type graph with one picture or block per item",
+   "new_element": "One picture or one block stands for one item, lined up from a common starting line so row lengths can be compared",
+   "cases": "Data from sort-and-count; up to 3 categories, counts within 20; same-size pictures in aligned rows; one square per item on a prepared single-unit grid; common baseline; title and category labels copied from the T-chart; horizontal and vertical.",
+   "prior": [
+    {
+     "skill": "Sort and count categories",
+     "topic": "subgoal:sort-and-count",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Count within 20",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.unequal-picture-size-spacing",
+    "mc.data-displays.misaligned-baseline"
+   ],
+   "standards": [
+    "1.MD.C.4",
+    "1.8B",
+    "MA.1.DP.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "tally-frequency-table",
+   "stage": 1,
+   "order": 3,
+   "title": "Collect data with tally marks grouped in fives and make a frequency table",
+   "new_element": "Record each response with one tally mark, bundle tallies in fives, and turn the tallies into a frequency table with a total",
+   "cases": "Live class survey or an observation list of 15-40 responses; up to 4 categories; the fifth mark crosses the first four; count bundles by 5s, then on by 1s; frequency table with a total row checked against the number of responses.",
+   "prior": [
+    {
+     "skill": "Sort and count categories, each observation once",
+     "topic": "subgoal:sort-and-count",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Count by 5s, then on by 1s, within 100",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.tally-bundle-as-one",
+    "mc.count.skips-or-double-counts-objects",
+    "mc.data-displays.nonstandard-tally-marks"
+   ],
+   "standards": [
+    "MA.2.DP.1.1",
+    "MA.1.DP.1.1",
+    "1.8A"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "bar-encodes-count",
+   "stage": 1,
+   "order": 4,
+   "title": "Each category gets one bar whose length shows its count",
+   "new_element": "Bar length (not width, not the category label) encodes one category's count",
+   "cases": "Prepared, labeled graphs; single-unit numbered scale; 2-4 categories; counts 1-20; vertical and horizontal; include numeral-named categories (e.g., '2 siblings').",
+   "prior": [
+    {
+     "skill": "Read values on a single-unit bar graph",
+     "topic": "primary.data.read-bar-graph",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Retrieve a category-count pair from a table",
+     "topic": "primary.data.read-table-simple",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "One block per item from a common baseline",
+     "topic": "subgoal:one-per-item-graph",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.count.counts-points-not-intervals",
+    "mc.statistics.label-number-as-quantity",
+    "mc.data-displays.bar-width-as-quantity"
+   ],
+   "standards": [
+    "2.MD.D.10",
+    "2.10A",
+    "MA.2.DP.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "axis-is-number-line",
+   "stage": 1,
+   "order": 5,
+   "title": "Recognize the count axis as a number line: starts at 0, equal steps",
+   "new_element": "Count axis = equally spaced number line starting at 0",
+   "cases": "Valid single-unit axes; axes with unequal steps (0, 1, 2, 5, 10); axes starting at the smallest value; axes listing only the data values evenly spaced.",
+   "prior": [
+    {
+     "skill": "Whole numbers as positions/distances from 0 on a number line",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Bar length encodes count",
+     "topic": "subgoal:bar-encodes-count",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.unequal-scale-steps"
+   ],
+   "standards": [
+    "2.MD.D.10",
+    "3.MD.B.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "label-graph",
+   "stage": 1,
+   "order": 6,
+   "title": "Label a numbered graph: title, category names, count-axis title",
+   "new_element": "The count-axis title ('Number of ...') completes the labels, so title, category labels and axis title together say what is counted",
+   "cases": "Prepared single-unit graphs with correct bars and numbers but missing text; count-axis titles like 'Number of students'; data from a tally chart or a frequency table.",
+   "prior": [
+    {
+     "skill": "Bar length encodes count",
+     "topic": "subgoal:bar-encodes-count",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Read a table heading and copy category names",
+     "topic": "primary.data.read-table-simple",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Add a title and category labels to a one-per-item graph",
+     "topic": "subgoal:one-per-item-graph",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.omits-display-labels",
+    "mc.data-displays.category-as-counted-quantity"
+   ],
+   "standards": [
+    "2.MD.D.10",
+    "MA.2.DP.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "unit-pictograph",
+   "stage": 1,
+   "order": 7,
+   "title": "Draw a picture graph with a key of 1",
+   "new_element": "A key states what one picture stands for ('each picture = 1 student')",
+   "cases": "From a frequency table; up to 4 categories; counts within 20; same-size pictures in aligned rows from a common baseline; title, category labels and key; horizontal and vertical; include a zero category (label, no pictures).",
+   "prior": [
+    {
+     "skill": "One picture per item, aligned",
+     "topic": "subgoal:one-per-item-graph",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Label a graph",
+     "topic": "subgoal:label-graph",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Retrieve category-count pairs from a table",
+     "topic": "primary.data.read-table-simple",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.unequal-picture-size-spacing",
+    "mc.data-displays.omits-zero-count-categories",
+    "mc.data-displays.omits-display-labels"
+   ],
+   "standards": [
+    "2.MD.D.10",
+    "2.10A",
+    "2.10B",
+    "MA.2.DP.1.1",
+    "MA.1.DP.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "draw-unit-bars",
+   "stage": 1,
+   "order": 8,
+   "title": "Draw bars on a supplied single-unit scale",
+   "new_element": "Construct a bar endpoint from a given count",
+   "cases": "2-4 categories; counts 1-20; prepared axes on grid paper; equal widths, gaps between bars, shared zero baseline; vertical then horizontal.",
+   "prior": [
+    {
+     "skill": "Bar length encodes count",
+     "topic": "subgoal:bar-encodes-count",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Count axis is a number line from 0",
+     "topic": "subgoal:axis-is-number-line",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Retrieve category-count pairs from a table",
+     "topic": "primary.data.read-table-simple",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.count.counts-points-not-intervals",
+    "mc.data-displays.categorical-bars-required-to-touch",
+    "mc.data-displays.bar-width-as-quantity"
+   ],
+   "standards": [
+    "2.MD.D.10",
+    "2.10B",
+    "MA.2.DP.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "zero-count-category",
+   "stage": 1,
+   "order": 9,
+   "title": "Show a category whose count is 0 (completes the single-unit graph checkpoint)",
+   "new_element": "A zero-count category keeps its label but has no bar",
+   "cases": "Single-unit graphs, up to 4 categories, one listed zero-count category. The final item is the grade 2 checkpoint (2.MD.D.10): from a raw list, sort and count, then make a complete labeled single-unit bar graph. Zero counts on scaled graphs come back in draw-scaled-bars.",
+   "prior": [
+    {
+     "skill": "Label a graph",
+     "topic": "subgoal:label-graph",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Draw unit bars",
+     "topic": "subgoal:draw-unit-bars",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Sort and count raw data, each observation once",
+     "topic": "subgoal:sort-and-count",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.zero-count-as-visible-bar",
+    "mc.data-displays.omits-zero-count-categories"
+   ],
+   "standards": [
+    "2.MD.D.10",
+    "2.10B",
+    "MA.2.DP.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "read-scaled-axis",
+   "stage": 2,
+   "order": 10,
+   "title": "Read a scaled axis: one interval stands for several objects (2s, 5s, 10s)",
+   "new_element": "One grid interval can represent more than one object",
+   "cases": "Prepared zero-based axes; intervals 2, 5, then 10; bars ending exactly on grid lines; counts within 100.",
+   "prior": [
+    {
+     "skill": "Skip-count / equal-group totals by 2s, 5s and 10s within 100",
+     "topic": "primary.numbers.multiplication-facts-2-5-10-introduction",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Count axis is a number line from 0",
+     "topic": "subgoal:axis-is-number-line",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Read values on a bar graph",
+     "topic": "primary.data.read-bar-graph",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.misjudges-interval-value"
+   ],
+   "standards": [
+    "3.MD.B.3",
+    "3.8A",
+    "2.10B",
+    "MA.3.DP.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "read-between-lines",
+   "stage": 2,
+   "order": 11,
+   "title": "Find and read the halfway point between two grid lines",
+   "new_element": "The halfway point between two scale marks stands for the number halfway between their labels",
+   "cases": "First, number-line strips: find the number halfway between two labels by splitting the interval into two equal parts (20 and 30 -> 25; 6 and 8 -> 7). Then bars ending exactly halfway on 2s and 10s scales. Avoid halfway values that are not whole numbers (no halfway on a 5s scale).",
+   "prior": [
+    {
+     "skill": "Read a scaled axis on grid lines",
+     "topic": "subgoal:read-scaled-axis",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Half of 2 is 1 and half of 10 is 5 (doubles 1 + 1, 5 + 5)",
+     "topic": "primary.numbers.addition-to-10",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Count on by 1s from a multiple of 2 or 10 within 100",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.always-uses-lower-scale-label",
+    "mc.data-displays.between-gridlines-adds-one",
+    "mc.data-displays.snaps-to-labeled-gridline"
+   ],
+   "standards": [
+    "3.MD.B.3",
+    "MA.3.DP.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "choose-scale",
+   "stage": 2,
+   "order": 12,
+   "title": "Choose a workable scale interval for the data and the grid",
+   "new_element": "Choose an interval that fits the largest value and keeps the bars readable",
+   "cases": "Largest value 8-100; grid with about 10 lines; choices 1, 2, 5, 10; data chosen so that, on the workable scales, every value lands on a grid line or a whole-number halfway point; a case where 1s does not fit, a case where 10s makes bars hard to compare, and a case with more than one acceptable answer.",
+   "prior": [
+    {
+     "skill": "Read a scaled axis",
+     "topic": "subgoal:read-scaled-axis",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read halfway values",
+     "topic": "subgoal:read-between-lines",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Find the largest value and compare whole numbers within 100",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Equal groups meaning (one interval = n objects)",
+     "topic": "primary.numbers.multiplication-facts-2-5-10-introduction",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.scale-interval-misfits-range",
+    "mc.data-displays.one-correct-scale",
+    "mc.data-displays.axis-top-must-equal-data-maximum",
+    "mc.data-displays.smallest-data-value-as-scale-interval"
+   ],
+   "standards": [
+    "3.MD.B.3",
+    "MA.3.DP.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "draw-scaled-bars",
+   "stage": 2,
+   "order": 13,
+   "title": "Draw bars on a supplied scale of 2s, 5s or 10s (values on grid lines)",
+   "new_element": "Convert a count into a number of non-unit intervals by skip counting along the axis",
+   "cases": "Intervals 2, 5, 10; 2-6 categories (grade 3 checkpoint); counts 0-100 that are multiples of the interval, including a zero. Students skip count along the axis to the value; no division facts are required.",
+   "prior": [
+    {
+     "skill": "Read a scaled axis",
+     "topic": "subgoal:read-scaled-axis",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Skip-count / equal groups by 2s, 5s, 10s",
+     "topic": "primary.numbers.multiplication-facts-2-5-10-introduction",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Draw unit bars",
+     "topic": "subgoal:draw-unit-bars",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.bundle-counted-as-one"
+   ],
+   "standards": [
+    "3.MD.B.3",
+    "2.10B",
+    "3.8A",
+    "MA.3.DP.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "make-scaled-pictograph",
+   "stage": 2,
+   "order": 14,
+   "title": "Build a scaled picture graph and choose its key (2, 5 or 10)",
+   "new_element": "Building a picture graph whose key is 2, 5 or 10 per picture and choosing that key",
+   "cases": "Class data (categorical votes) organized in a table; keys 2, 5 and 10; half pictures only for keys 2 and 10 (half = 1 or 5); counts are multiples of the key or, for keys 2 and 10, of half the key; horizontal and vertical; title, category labels and key; write pictures x key = count by skip counting; choose a key so the longest row stays at about 10 pictures or fewer; include a case with two acceptable keys and a zero category.",
+   "prior": [
+    {
+     "skill": "Equal groups: each picture = n, total by skip counting by 2s, 5s, 10s (3.OA.A.1 meaning)",
+     "topic": "primary.numbers.multiplication-facts-2-5-10-introduction",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Picture graph with a key of 1",
+     "topic": "subgoal:unit-pictograph",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Choose a workable scale",
+     "topic": "subgoal:choose-scale",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Halfway between two marks (half of 2 is 1, half of 10 is 5)",
+     "topic": "subgoal:read-between-lines",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.bundle-counted-as-one",
+    "mc.data-displays.omits-display-labels",
+    "mc.data-displays.partial-picture-without-key-consistency"
+   ],
+   "standards": [
+    "3.MD.B.3",
+    "3.8A",
+    "2.10B",
+    "MA.3.DP.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "locate-within-interval",
+   "stage": 2,
+   "order": 15,
+   "title": "Locate any whole number inside a scale interval",
+   "new_element": "An interval splits into equal one-unit sub-steps, so every whole number has a proportional position inside it",
+   "cases": "Number-line strips, then bars. 5s scale: 12 is two of five equal one-unit sub-steps past 10, and 13 is just past halfway. 10s scale: 52 is two of ten sub-steps past 50, and 47 is just below 50. Mix displays that support an exact reading (endpoint on a line, at a marked midpoint, on a minor unit tick, or with a value label) with displays where a bar ends between lines with no such marking, which support only an estimate.",
+   "prior": [
+    {
+     "skill": "Find and read halfway points",
+     "topic": "subgoal:read-between-lines",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read a scaled axis",
+     "topic": "subgoal:read-scaled-axis",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Count on by 1s within 100",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.off-grid-values-cannot-be-exact",
+    "mc.data-displays.between-value-at-midpoint",
+    "mc.data-displays.snaps-to-labeled-gridline"
+   ],
+   "standards": [
+    "3.MD.B.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "draw-between-bars",
+   "stage": 2,
+   "order": 16,
+   "title": "Draw bars for values between grid lines",
+   "new_element": "Construct a bar endpoint between scale marks from a known count",
+   "cases": "Exactly halfway (15 on a 10s scale, 7 on a 2s scale); not halfway (12 on a 5s scale, 52 on a 10s scale); mixed with multiples and a zero; values above the top labeled line excluded at first.",
+   "prior": [
+    {
+     "skill": "Locate a whole number inside an interval",
+     "topic": "subgoal:locate-within-interval",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Draw scaled bars on grid lines",
+     "topic": "subgoal:draw-scaled-bars",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.between-value-at-midpoint",
+    "mc.data-displays.always-uses-lower-scale-label",
+    "mc.data-displays.snaps-to-labeled-gridline"
+   ],
+   "standards": [
+    "3.MD.B.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "build-axis",
+   "stage": 2,
+   "order": 17,
+   "title": "Draw and number the count axis from a chosen interval",
+   "new_element": "Generate the equal-interval scale instead of receiving it",
+   "cases": "Blank grid; interval 1, 2, 5 or 10; start at 0, equal spacing, reach to or past the largest value; vertical and horizontal.",
+   "prior": [
+    {
+     "skill": "Choose a workable scale",
+     "topic": "subgoal:choose-scale",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Skip-count by 2s, 5s, 10s",
+     "topic": "primary.numbers.multiplication-facts-2-5-10-introduction",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Count axis is a number line from 0",
+     "topic": "subgoal:axis-is-number-line",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.data-values-as-equal-ticks",
+    "mc.data-displays.unequal-scale-steps",
+    "mc.data-displays.nonzero-count-axis-baseline"
+   ],
+   "standards": [
+    "3.MD.B.3",
+    "MA.3.DP.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "assemble-graph",
+   "stage": 2,
+   "order": 18,
+   "title": "Make a complete bar graph from raw data or a table",
+   "new_element": "Independently sequence all steps from data to finished graph (organize, choose scale, axis, bars, labels)",
+   "cases": "Start from a raw list or survey (sort into category counts first, each observation once) or from a frequency table; 2-6 categories; counts 0-100; student chooses the scale; grid paper or a digital tool.",
+   "prior": [
+    {
+     "skill": "Sort raw data into categories and count each once (one-way)",
+     "topic": "subgoal:sort-and-count",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Build the axis",
+     "topic": "subgoal:build-axis",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Draw scaled and between-line bars",
+     "topic": "subgoal:draw-between-bars",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Label the graph, including zero categories",
+     "topic": "subgoal:zero-count-category",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.accepts-work-because-whole-looks-right"
+   ],
+   "standards": [
+    "3.MD.B.3",
+    "3.8A",
+    "MA.3.DP.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "categorical-dot-plot",
+   "stage": 2,
+   "order": 19,
+   "title": "Make a categorical dot plot: one dot per observation above its category",
+   "new_element": "One same-size dot per observation, stacked in an aligned column above its category label (no number scale)",
+   "cases": "Class categorical data (raw list or frequency table); up to 6 categories; up to 20 per category; equal dot size and spacing from a common baseline; title and category labels; a zero category keeps its label with no dots; contrast with a line plot, where dots sit above numbers.",
+   "prior": [
+    {
+     "skill": "Sort and count categories, each observation once",
+     "topic": "subgoal:sort-and-count",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "One mark per item, aligned from a common baseline",
+     "topic": "subgoal:one-per-item-graph",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.unequal-picture-size-spacing",
+    "mc.data-displays.omits-zero-count-categories",
+    "mc.data-displays.display-ignores-data-type"
+   ],
+   "standards": [
+    "3.8A"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "summarize-several-displays",
+   "stage": 2,
+   "order": 20,
+   "title": "Summarize one data set in several displays and check they agree",
+   "new_element": "Check that the frequency table, scaled picture graph, categorical dot plot and scaled bar graph of one data set all show the same counts",
+   "cases": "One raw categorical data set (20-60 observations, up to 6 categories, including a zero category): tally into a one-way frequency table, then show it as a scaled picture graph (key 2, 5 or 10; half pictures only for keys 2 and 10), a categorical dot plot and a scaled bar graph; check every category in every display against the table; include one display with a planted mismatch.",
+   "prior": [
+    {
+     "skill": "Make a complete scaled bar graph",
+     "topic": "subgoal:assemble-graph",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Build a scaled picture graph",
+     "topic": "subgoal:make-scaled-pictograph",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Make a categorical dot plot",
+     "topic": "subgoal:categorical-dot-plot",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Tally into a frequency table",
+     "topic": "subgoal:tally-frequency-table",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.bundle-counted-as-one",
+    "mc.shapes.accepts-work-because-whole-looks-right"
+   ],
+   "standards": [
+    "3.8A",
+    "MA.3.DP.1.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "fix-wrong-bar",
+   "stage": 3,
+   "order": 21,
+   "title": "Check each bar or picture row against the data and fix a wrong one",
+   "new_element": "Verify a graph against source data to diagnose an endpoint error",
+   "cases": "Valid scale and labels; one bar off by one interval, off by one unit (counted from the 0 line), or matched to the wrong category; unit and 2s/5s/10s axes; one scaled picture graph whose row ignores the key; include a zero-count case.",
+   "prior": [
+    {
+     "skill": "Read a scaled axis",
+     "topic": "subgoal:read-scaled-axis",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Draw scaled bars",
+     "topic": "subgoal:draw-scaled-bars",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read values and compare categories on a bar graph",
+     "topic": "primary.data.read-bar-graph",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.alters-data-to-fit-display",
+    "mc.shapes.accepts-work-because-whole-looks-right"
+   ],
+   "standards": [
+    "3.MD.B.3",
+    "3.8A",
+    "MA.3.DP.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "fix-label-increments",
+   "stage": 3,
+   "order": 22,
+   "title": "Find and fix unequal number steps on an evenly spaced axis",
+   "new_element": "Diagnose inconsistent numeric increments",
+   "cases": "Step changes partway (0, 5, 10, 20, 25); labels shifted by one line; a label that breaks the count-by sequence. Mixed with valid, partially labeled axes the student should accept (e.g., ticks every 5 with labels only at 0, 10, 20, 30), and with an insufficiently specified axis (e.g., only one numeric label) the student should flag; source table provided.",
+   "prior": [
+    {
+     "skill": "Build an equal-interval axis",
+     "topic": "subgoal:build-axis",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Generate the expected count-by-2, 5 or 10 sequence to compare with the labels",
+     "topic": "primary.numbers.multiplication-facts-2-5-10-introduction",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Fix a wrong bar",
+     "topic": "subgoal:fix-wrong-bar",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.unequal-scale-steps",
+    "mc.data-displays.requires-every-tick-label",
+    "mc.data-displays.adjusts-bars-to-preserve-faulty-axis"
+   ],
+   "standards": [
+    "3.MD.B.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "fix-physical-spacing",
+   "stage": 3,
+   "order": 23,
+   "title": "Find and fix unequal spacing when the labels are correct",
+   "new_element": "Diagnose inconsistent physical spacing",
+   "cases": "Labels 0, 5, 10, 15 correct, but one interval drawn twice as long; source data provided.",
+   "prior": [
+    {
+     "skill": "Build an equal-interval axis",
+     "topic": "subgoal:build-axis",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Fix unequal number steps",
+     "topic": "subgoal:fix-label-increments",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.unequal-scale-steps"
+   ],
+   "standards": [
+    "3.MD.B.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "valid-alternative-scale",
+   "stage": 3,
+   "order": 24,
+   "title": "Tell a valid different scale or key from a real error, and justify with the data",
+   "new_element": "Different valid scales can show identical data; justify a graph by data and scale rules, not looks",
+   "cases": "Two zero-based, evenly spaced graphs of the same data with intervals 5 vs 10 (or 1 vs 10); two picture graphs of the same data with keys 5 vs 10; mixed with pairs where one graph is truly wrong; defend which correct graph is easier to read.",
+   "prior": [
+    {
+     "skill": "Choose a workable scale",
+     "topic": "subgoal:choose-scale",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read a scaled axis",
+     "topic": "subgoal:read-scaled-axis",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Fix wrong bars and faulty scales",
+     "topic": "subgoal:fix-label-increments",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Choose a pictograph key",
+     "topic": "subgoal:make-scaled-pictograph",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.compares-across-different-scales",
+    "mc.functions-concept.breakpoint-piece-chosen-by-appearance"
+   ],
+   "standards": [
+    "3.MD.B.3",
+    "3.8A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "measurement-line-plot",
+   "stage": 3,
+   "order": 25,
+   "title": "Collect whole-number measurements and show them on a line plot",
+   "new_element": "Display collected whole-number measurement data on a line plot with a labeled number scale and unit (numerical, not categorical, data)",
+   "cases": "Class measurements (e.g., pencil lengths to the nearest whole inch or centimeter, hand spans) measured in class or supplied as a recorded list; 10-25 values with a range within 20 units; equally spaced number line labeled with the unit, covering the smallest to largest value; one X per measurement above its value; title; check that the number of Xs equals the number of measurements; contrast with the categorical dot plot.",
+   "prior": [
+    {
+     "skill": "One mark is one recorded measurement placed at its value",
+     "topic": "v2.extension.fraction-dot-plots",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Build an equally spaced number scale",
+     "topic": "subgoal:build-axis",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Categorical dot plot (one mark per observation)",
+     "topic": "subgoal:categorical-dot-plot",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.data-values-as-equal-ticks",
+    "mc.measurement-units.omits-unit"
+   ],
+   "standards": [
+    "MA.3.DP.1.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "truncated-baseline",
+   "stage": 3,
+   "order": 26,
+   "title": "Extension: explain and fix a bar graph whose axis does not start at 0",
+   "new_element": "With a non-zero baseline, visible bar length shows the count minus the starting value, not the count",
+   "cases": "Small whole-number counts; one graph starting above 0 (e.g., at 6 with A 8, B 10); unchanged unit spacing; students state what the visible lengths stand for (count minus the starting value). No percents, ratios or 'times as many' claims required; no axis-break notation.",
+   "prior": [
+    {
+     "skill": "Count axis is a number line from 0",
+     "topic": "subgoal:axis-is-number-line",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Fix a wrong bar against the data",
+     "topic": "subgoal:fix-wrong-bar",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Build an equal-interval axis",
+     "topic": "subgoal:build-axis",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract within 10 (count minus starting value)",
+     "topic": "primary.numbers.subtraction-to-10",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.truncated-bar-axis"
+   ],
+   "standards": [
+    "3.MD.B.3"
+   ],
+   "scope": "extension"
+  }
+ ]
+}

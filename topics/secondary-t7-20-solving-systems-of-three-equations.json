@@ -1,0 +1,844 @@
+{
+ "id": "secondary-t7-20-solving-systems-of-three-equations",
+ "title": "Solving Systems of Three Linear Equations in Three Variables",
+ "strand": "Algebra & Modeling",
+ "grade": "HS",
+ "grade_note": "HS Algebra 2",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Explain that a solution of a system of three linear equations in three variables is an ordered triple (x, y, z) that makes all three equations true; check whether a given triple is a solution, naming any equation it fails; write such a system from a context with every variable defined; and use a physical planes model to describe why a system can have one, no, or infinitely many solutions (at least 4 of 5 items per part; provisional cutoff, to calibrate in pilot)."
+  },
+  {
+   "stage": 2,
+   "text": "Without a calculator, solve a system of three linear equations in three variables that has a unique solution, with integer and simple rational coefficients: by elimination (reduce to a two-variable system, solve it, back-substitute) or by substitution when one equation already isolates a variable, choosing an efficient plan and reporting the exact ordered triple (at least 4 of 5 systems correct end to end, independently; provisional cutoff, to calibrate in pilot)."
+  },
+  {
+   "stage": 3,
+   "text": "Verify a solution in all three original equations; justify that elimination steps preserve the solution set and explain why a triangular reduction gives exactly one solution; determine whether a system has no solution (contradiction) or infinitely many (redundant equation, no contradiction) and describe an infinite solution set with a parameter; judge whether a solution, or which members of a solution family, are viable in a context; and write the quadratic function through three given points by solving a 3x3 system."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSA-REI.C.6",
+   "HSA-REI.C.5",
+   "HSA-CED.A.3",
+   "HSA-REI.A.1"
+  ],
+  "teks": [
+   "2A.3A",
+   "2A.3B",
+   "2A.4A"
+  ],
+  "best": [
+   "MA.912.AR.9.9"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t6-08-solving-systems-of-equations-algebra-i",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "triple-system-check",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t6-08-solving-systems-of-equations-algebra-i",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "eliminate-one-pair",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-08-solving-systems-of-equations-algebra-i",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "substitute-expression-reduce",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "quadratic-through-three-points",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "triple-one-eq",
+   "stage": 1,
+   "order": 1,
+   "title": "Ordered triple as a solution of ONE linear equation in three variables",
+   "new_element": "An ordered triple (x, y, z) as a solution of a 3-variable linear equation; one such equation has infinitely many solution triples",
+   "cases": "Integer coefficients and candidate values from -5 to 5; equations with all three variables and with one variable absent (x + 2z = 5 accepts any y); the same numbers in a different order, e.g. (1, 2, 3) vs (3, 2, 1). All items no calculator.",
+   "prior": [
+    {
+     "skill": "Evaluate a linear expression with signed integers",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Solution of a linear equation in two variables as every pair that makes it true (points on its line, A-REI.D.10 idea)",
+     "topic": "secondary-t5-29-proportional-relationships-lines-and-linear-equations",
+     "level": "understood",
+     "role": "transfer"
+    },
+    {
+     "skill": "Interpret variables and coefficients in a linear expression, including a zero coefficient",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.ordered-pair-as-unordered",
+    "mc.systems.missing-variable-is-zero",
+    "mc.linear-equations.exactly-one-solution"
+   ],
+   "standards": [
+    "HSA-REI.C.6",
+    "2A.3B",
+    "MA.912.AR.9.9"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "triple-system-check",
+   "stage": 1,
+   "order": 2,
+   "title": "A solution of the system satisfies ALL three equations",
+   "new_element": "Simultaneous satisfaction of three equations by one triple",
+   "cases": "Candidates that satisfy zero, one, two or all three equations; always include a 'fits two of three' distractor; one item asking whether a successful check proves it is the only solution. No calculator.",
+   "prior": [
+    {
+     "skill": "Ordered triple as a solution of one equation",
+     "topic": "subgoal:triple-one-eq",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Solution of a 2x2 system is an ordered pair that satisfies both equations (8.EE.C.8.a)",
+     "topic": "secondary-t6-08-solving-systems-of-equations-algebra-i",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.systems.one-condition-enough",
+    "mc.linear-equations.exactly-one-solution"
+   ],
+   "standards": [
+    "HSA-REI.C.6",
+    "2A.3B",
+    "MA.912.AR.9.9"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "planes-model",
+   "stage": 1,
+   "order": 3,
+   "title": "Planes model of the possible solution sets",
+   "new_element": "Each equation pictured as a plane; the solution set is where all three planes meet (a point, a line, a plane, or nothing)",
+   "cases": "Qualitative and untimed, with physical models only (sheets of paper, the corner of a room, pages of a book), no 3D coordinates: three planes meeting at one point; three planes through a common line; parallel planes; three planes meeting pairwise in parallel lines (triangular prism: no solution though no two planes are parallel); coincident planes.",
+   "prior": [
+    {
+     "skill": "Simultaneous satisfaction of three equations",
+     "topic": "subgoal:triple-system-check",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "2x2 outcomes: intersecting, parallel, coincident lines and one / no / infinitely many solutions (8.EE.C.8.b)",
+     "topic": "secondary-t5-31-systems-of-linear-equations",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.exactly-one-solution",
+    "mc.systems.no-solution-needs-parallel-planes"
+   ],
+   "standards": [
+    "HSA-REI.C.6",
+    "MA.912.AR.9.9"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "write-system-context",
+   "stage": 1,
+   "order": 4,
+   "title": "Write a system of three linear equations from a context",
+   "new_element": "Translating three stated constraints into a 3-variable system",
+   "cases": "Count + value + relation (tickets at $12, $8, $5; nickels, dimes, quarters); relations stated as 'twice as many' or '5 more than'; each variable defined with its unit. Familiar dollar, ticket and coin contexts; metric or customary units are both fine, but all quantities in one problem use the same unit (no conversion step, no sales tax). No calculator.",
+   "prior": [
+    {
+     "skill": "Write a system of two linear equations from a real-world problem (8.EE.C.8.c)",
+     "topic": "secondary-t5-31-systems-of-linear-equations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Simultaneous satisfaction of three equations",
+     "topic": "subgoal:triple-system-check",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.expressions.reverses-multiplicative-comparison",
+    "mc.linear-equations.count-and-value-mixed"
+   ],
+   "standards": [
+    "HSA-CED.A.3",
+    "2A.3A",
+    "MA.912.AR.9.9"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "standard-form-layout",
+   "stage": 2,
+   "order": 5,
+   "title": "Line up each equation as ax + by + cz = d",
+   "new_element": "Consistent three-variable equation layout before elimination",
+   "cases": "Reordered terms, variables on both sides, missing terms written with a 0 coefficient; integer coefficients with absolute value at most 10. No calculator.",
+   "prior": [
+    {
+     "skill": "Rearrange a linear equation and combine like terms",
+     "topic": "secondary-t6-07-solving-linear-equations-and-inequalities-algebra-i",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Ordered triple and the meaning of a zero coefficient",
+     "topic": "subgoal:triple-one-eq",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.systems.align-by-position"
+   ],
+   "standards": [
+    "HSA-REI.C.6",
+    "2A.3B",
+    "MA.912.AR.9.9"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "eliminate-one-pair",
+   "stage": 2,
+   "order": 6,
+   "title": "Eliminate one variable from one pair of three-variable equations",
+   "new_element": "Carrying a third variable (and the constant) through one elimination step",
+   "cases": "Coefficients already opposite; equal coefficients (subtract); one equation needs scaling; both need scaling; negative multipliers and subtracting negatives. The retained equation is kept unchanged. No calculator.",
+   "prior": [
+    {
+     "skill": "2x2 elimination, scaling one or both equations (incl. negative multipliers)",
+     "topic": "secondary-t6-08-solving-systems-of-equations-algebra-i",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Elimination principle: replacing an equation by itself plus a multiple of another keeps the solution set (A-REI.C.5, 2x2)",
+     "topic": "secondary-t6-08-solving-systems-of-equations-algebra-i",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Signed-number arithmetic, especially subtracting negatives",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Distribute a signed factor over every term of both sides, including the constant",
+     "topic": "secondary-t5-18-expressions-expand-and-factor",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "One-digit multiplication facts for choosing multipliers",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Standard-form layout",
+     "topic": "subgoal:standard-form-layout",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.scales-only-some-terms",
+    "mc.integers.distribute-negative-first-term-only"
+   ],
+   "standards": [
+    "HSA-REI.C.5",
+    "HSA-REI.C.6",
+    "2A.3B",
+    "MA.912.AR.9.9"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "same-variable-second-pair",
+   "stage": 2,
+   "order": 7,
+   "title": "Eliminate the SAME variable from a second pair to get a 2x2 system",
+   "new_element": "Coordinating two eliminations on the same variable so the results form a 2x2 system",
+   "cases": "Second pair shares one equation with the first; an equation that already lacks the variable goes straight into the 2x2 system; a deliberately wrong plan (different variable eliminated in each pair) to diagnose. No calculator.",
+   "prior": [
+    {
+     "skill": "Eliminate one variable from one pair",
+     "topic": "subgoal:eliminate-one-pair",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.systems.eliminates-different-variables",
+    "mc.systems.reuses-equations"
+   ],
+   "standards": [
+    "HSA-REI.C.6",
+    "2A.3B",
+    "MA.912.AR.9.9"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "solve-reduced-backsub",
+   "stage": 2,
+   "order": 8,
+   "title": "Solve the reduced system and back-substitute for the third variable",
+   "new_element": "Back-substitution from two found values to the eliminated variable, reported as an ordered triple",
+   "cases": "Integer solutions first. Before the first fractional case, a short readiness check (substitute signed fractions into a linear expression; solve a one-variable equation with a fractional result); students who miss it get targeted review of the t5-17 skill, and the fractional cases start only after demonstrated readiness. Then a negative or fractional value; back-substitution into an original equation that contains the eliminated variable; answer reported in (x, y, z) order. Exact answers in any equivalent form. No calculator.",
+   "prior": [
+    {
+     "skill": "Reduced 2x2 system from two coordinated eliminations",
+     "topic": "subgoal:same-variable-second-pair",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solve a 2x2 system by elimination or substitution",
+     "topic": "secondary-t6-08-solving-systems-of-equations-algebra-i",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solve a one-variable linear equation after substitution",
+     "topic": "secondary-t6-07-solving-linear-equations-and-inequalities-algebra-i",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Substitute signed fractions into a linear expression and simplify (confirmed by the readiness check before the fractional cases)",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.solution-variable-order-not-preserved",
+    "mc.systems.stops-before-all-variables",
+    "mc.systems.finds-variable-from-equation-lacking-it"
+   ],
+   "standards": [
+    "HSA-REI.C.6",
+    "2A.3B",
+    "MA.912.AR.9.9"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "substitute-expression-reduce",
+   "stage": 2,
+   "order": 9,
+   "title": "Reduce to a 2x2 system by substitution when one equation isolates a variable",
+   "new_element": "Substituting an expression for one variable into BOTH remaining equations to obtain a 2x2 system",
+   "cases": "One equation already gives a variable explicitly (z = 2x - 1, y = 3 - x); a variable with coefficient 1 or -1 isolated first (x + y + z = 6 gives x = 6 - y - z); substituted expressions that need parentheses and signed distribution (3x - (2x - 1)); then solve the 2x2 system and back-substitute. Integer solutions. No calculator. Scaffold: first substitute into one equation (the familiar 2x2 move), then into the second.",
+   "prior": [
+    {
+     "skill": "Substitute an expression for a variable in a 2x2 system and solve (substitution method)",
+     "topic": "secondary-t6-08-solving-systems-of-equations-algebra-i",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Distribute a signed factor over a parenthesized expression",
+     "topic": "secondary-t5-18-expressions-expand-and-factor",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Back-substitution to an ordered triple",
+     "topic": "subgoal:solve-reduced-backsub",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.properties.ignores-grouping-symbols",
+    "mc.systems.back-substitutes-into-source",
+    "mc.systems.substitutes-into-only-one"
+   ],
+   "standards": [
+    "HSA-REI.C.6",
+    "2A.3B",
+    "MA.912.AR.9.9"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "choose-elimination-plan",
+   "stage": 2,
+   "order": 10,
+   "title": "Solve a complete 3x3 system, choosing an efficient plan",
+   "new_element": "Choosing the method (elimination or substitution), which variable to eliminate and which equation to retain, including working around a zero coefficient",
+   "cases": "(a) one equation already missing a variable (shortcut); (b) a coefficient of 1 or -1 to retain; (c) the intended leading coefficient is 0, so reorder or eliminate a different variable; (d) both equations need scaling; (e) negative solutions; (f) one equation already gives a variable explicitly, so the substitution route is more efficient. All with a unique solution and integer coefficients. No calculator.",
+   "prior": [
+    {
+     "skill": "Back-substitution to an ordered triple",
+     "topic": "subgoal:solve-reduced-backsub",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Reduction by substitution",
+     "topic": "subgoal:substitute-expression-reduce",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Never divide by zero; meaning of a zero coefficient",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.systems.divides-by-zero-coefficient",
+    "mc.systems.reuses-equations",
+    "mc.systems.zero-leading-coefficient-no-solution"
+   ],
+   "standards": [
+    "HSA-REI.C.6",
+    "2A.3B",
+    "MA.912.AR.9.9"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "rational-coefficients",
+   "stage": 2,
+   "order": 11,
+   "title": "Clear fractions and decimals before eliminating",
+   "new_element": "Applying denominator clearing equation by equation to a system",
+   "cases": "Entry condition: a short readiness diagnostic on clearing the denominators of one linear equation (signed-fraction substitution was already checked in solve-reduced-backsub); students who miss it get targeted review of the t5-44 skill first, then the full solve is integrated. Then: denominators 2, 3, 4, 5, 6 and decimals to hundredths; clear each equation separately (each may need a different multiplier); non-integer exact answers in any equivalent form; no early rounding. No calculator.",
+   "prior": [
+    {
+     "skill": "Clear denominators in one linear equation (confirmed by the entry diagnostic)",
+     "topic": "secondary-t5-44-multi-step-equations-with-rational-coefficients",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signed rational arithmetic, including substituting signed fractions",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Full solve with an efficient plan",
+     "topic": "subgoal:choose-elimination-plan",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.intermediate-precision-always-invalid",
+    "mc.linear-equations.scales-only-some-terms"
+   ],
+   "standards": [
+    "HSA-REI.C.6",
+    "2A.3B",
+    "MA.912.AR.9.9"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "verify-original",
+   "stage": 3,
+   "order": 12,
+   "title": "Verify a triple in all three ORIGINAL equations and locate an error",
+   "new_element": "Checking against the original, not derived, equations (and what a check does and does not prove)",
+   "cases": "A correct triple; a triple from an arithmetic slip that satisfies the derived equations but fails an original; integer and simple fractional values. No calculator.",
+   "prior": [
+    {
+     "skill": "Simultaneous satisfaction of three equations",
+     "topic": "subgoal:triple-system-check",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Full solve",
+     "topic": "subgoal:choose-elimination-plan",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate expressions with signed rational substitutions",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.derived-equation-check-proves-original",
+    "mc.systems.one-condition-enough",
+    "mc.linear-equations.exactly-one-solution"
+   ],
+   "standards": [
+    "HSA-REI.C.6",
+    "2A.3B",
+    "MA.912.AR.9.9"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "equivalence-justification",
+   "stage": 3,
+   "order": 13,
+   "title": "Justify that each elimination step keeps the solution set",
+   "new_element": "Reversibility argument: the replaced equation can be recovered, so the new 3-equation system is equivalent",
+   "cases": "Retained equation plus replaced equation; numerical multipliers; equation swaps; contrast with keeping only a derived consequence and discarding an original (shown with a concrete independent system and a counterexample triple; the counterexample logic is taught inline). No calculator.",
+   "prior": [
+    {
+     "skill": "One elimination step",
+     "topic": "subgoal:eliminate-one-pair",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solution-preservation explanation for 2x2 elimination (A-REI.C.5)",
+     "topic": "secondary-t6-08-solving-systems-of-equations-algebra-i",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.systems.keeps-only-combined-equation"
+   ],
+   "standards": [
+    "HSA-REI.A.1",
+    "HSA-REI.C.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "uniqueness-from-triangular",
+   "stage": 3,
+   "order": 14,
+   "title": "Explain why a triangular reduction proves exactly one solution",
+   "new_element": "Uniqueness from successively forced values (z forced, then y, then x)",
+   "cases": "Reduced forms with three nonzero leading coefficients, including after equation swaps; no determinants or rank vocabulary. No calculator.",
+   "prior": [
+    {
+     "skill": "Equivalence of successive systems",
+     "topic": "subgoal:equivalence-justification",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Back-substitution",
+     "topic": "subgoal:solve-reduced-backsub",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.exactly-one-solution",
+    "mc.systems.equal-equation-variable-count-implies-unique"
+   ],
+   "standards": [
+    "HSA-REI.A.1",
+    "HSA-REI.C.6",
+    "2A.3B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "inconsistent-contradiction",
+   "stage": 3,
+   "order": 15,
+   "title": "Recognize a system with no solution from a contradiction",
+   "new_element": "A contradiction (0 = c, c not 0) anywhere in an equivalent system means the whole 3x3 system has no solution",
+   "cases": "Two equations with proportional left sides and different constants (parallel planes); no two planes parallel but still inconsistent (prism); a contradiction appearing after an identity elsewhere. No calculator.",
+   "prior": [
+    {
+     "skill": "Contradiction vs identity in a 2x2 system and its meaning (8.EE.C.8.b)",
+     "topic": "secondary-t5-31-systems-of-linear-equations",
+     "level": "accurate",
+     "role": "transfer"
+    },
+    {
+     "skill": "Planes model",
+     "topic": "subgoal:planes-model",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Equivalence of successive systems",
+     "topic": "subgoal:equivalence-justification",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Full solve",
+     "topic": "subgoal:choose-elimination-plan",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.zero-vs-no-solution",
+    "mc.linear-equations.cancellation-always-infinitely-many"
+   ],
+   "standards": [
+    "HSA-REI.C.6",
+    "2A.3B",
+    "MA.912.AR.9.9"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "redundant-equation",
+   "stage": 3,
+   "order": 16,
+   "title": "Read 0 = 0 as a redundant equation, not yet 'infinitely many'",
+   "new_element": "Redundancy: an equation that is a combination of the others (constants included) adds no constraint; infinitely many solutions only if no contradiction remains",
+   "cases": "An equation that is a multiple or a sum/difference of the others with matching constants (redundant) vs the same left side with a different constant (inconsistent); one pair gives 0 = 0 while another pair contradicts. No calculator.",
+   "prior": [
+    {
+     "skill": "Contradiction signal",
+     "topic": "subgoal:inconsistent-contradiction",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "One elimination step",
+     "topic": "subgoal:eliminate-one-pair",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.systems.redundant-equation-means-infinite",
+    "mc.systems.dependent-means-multiples"
+   ],
+   "standards": [
+    "HSA-REI.C.6",
+    "2A.3B",
+    "MA.912.AR.9.9"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "one-parameter-family",
+   "stage": 3,
+   "order": 17,
+   "title": "Describe infinitely many solutions with one parameter",
+   "new_element": "A one-parameter family of solution triples, e.g. (4 - t, 2, t)",
+   "cases": "Consistent systems with two independent equations (a line of solutions); start from a supplied reduced form, then from a full reduction; give two specific solutions from the family. No calculator.",
+   "prior": [
+    {
+     "skill": "Isolate one variable in an equation that contains other letters (rearranging to highlight a quantity, A-CED.A.4; letter coefficients, A-REI.B.3)",
+     "topic": "secondary-t6-07-solving-linear-equations-and-inequalities-algebra-i",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Redundant equation",
+     "topic": "subgoal:redundant-equation",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.systems.free-variable-as-x-equals-x",
+    "mc.linear-equations.exactly-one-solution"
+   ],
+   "standards": [
+    "HSA-REI.C.6",
+    "MA.912.AR.9.9"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "two-parameter-family",
+   "stage": 3,
+   "order": 18,
+   "title": "Extension: infinitely many solutions with two free variables",
+   "new_element": "A two-parameter family of solution triples",
+   "cases": "Three nontrivial equations that are all multiples of one another (a single plane); all-zero equations stay optional. No calculator. Optional; no core sub-goal depends on it.",
+   "prior": [
+    {
+     "skill": "One-parameter family",
+     "topic": "subgoal:one-parameter-family",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Redundant equation",
+     "topic": "subgoal:redundant-equation",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.systems.one-free-variable-always"
+   ],
+   "standards": [
+    "HSA-REI.C.6"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "context-viability",
+   "stage": 3,
+   "order": 19,
+   "title": "Interpret and judge a unique solution in context",
+   "new_element": "Viability check of a unique solution: units, whole-number and nonnegative restrictions, and which value answers which question",
+   "cases": "Systems with a unique solution only: a viable whole-number solution; a fractional count; a negative quantity or price; a triple whose values must be matched to the right quantities to answer the question asked. Prices in dollars, counts of tickets or coins. No calculator.",
+   "prior": [
+    {
+     "skill": "Write a system from context",
+     "topic": "subgoal:write-system-context",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Verify in the original equations",
+     "topic": "subgoal:verify-original",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Interpret the solution of a 2-variable system in a real-world problem (8.EE.C.8.c)",
+     "topic": "secondary-t5-31-systems-of-linear-equations",
+     "level": "accurate",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.bare-number-without-meaning",
+    "mc.functions-concept.context-domain-all-reals",
+    "mc.linear-equations.rounds-non-integer-exact-solution"
+   ],
+   "standards": [
+    "HSA-CED.A.3",
+    "2A.3A",
+    "2A.3B",
+    "MA.912.AR.9.9"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "context-parameter-viability",
+   "stage": 3,
+   "order": 20,
+   "title": "Restrict a solution family to the parameter values that make sense in context",
+   "new_element": "Applying nonnegativity and whole-number restrictions to the parameter of a solution family to find all allowable values",
+   "cases": "Dependent systems in context (a redundant third statement); nonnegativity of every quantity bounds the parameter to an interval; whole-number counts restrict it further (e.g. to multiples of 3); outcomes: a finite list of viable triples, exactly one, or none. No calculator.",
+   "prior": [
+    {
+     "skill": "One-parameter family",
+     "topic": "subgoal:one-parameter-family",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Viability check of a unique solution",
+     "topic": "subgoal:context-viability",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Solve a linear inequality in one variable",
+     "topic": "secondary-t6-07-solving-linear-equations-and-inequalities-algebra-i",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.context-domain-all-reals",
+    "mc.linear-equations.exactly-one-solution"
+   ],
+   "standards": [
+    "HSA-CED.A.3",
+    "MA.912.AR.9.9"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "quadratic-through-three-points",
+   "stage": 3,
+   "order": 21,
+   "title": "Write the quadratic function through three given points",
+   "new_element": "Substituting three points into y = ax^2 + bx + c to form and solve a 3x3 system in the unknown coefficients a, b, c",
+   "cases": "Three points with distinct x-coordinates; substitute each point into y = ax^2 + bx + c, solve the 3x3 system for a, b, c by elimination (no calculator) and check all three points in the result; the shortcut when a point has x = 0 (c is read off, leaving a 2x2 system); three collinear points (a = 0 gives a linear function, so no quadratic passes through them); optional calculator items that solve the same system with matrix technology (the matrix method itself is taught in the Matrices topic).",
+   "prior": [
+    {
+     "skill": "Standard form y = ax^2 + bx + c (a not 0) and evaluating it at a given x",
+     "topic": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Full solve with an efficient plan",
+     "topic": "subgoal:choose-elimination-plan",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Verify a triple in the original equations",
+     "topic": "subgoal:verify-original",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "A linear function y = bx + c (for the collinear case)",
+     "topic": "secondary-t5-33-linear-functions-and-slope-intercept-form",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.quadratic-when-x2-vanishes",
+    "mc.exponents-roots.squares-coefficient-instead-of-input",
+    "mc.quadratic-polynomial.unknowns-are-xy"
+   ],
+   "standards": [
+    "2A.4A"
+   ],
+   "scope": "state"
+  }
+ ]
+}

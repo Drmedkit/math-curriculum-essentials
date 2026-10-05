@@ -1,0 +1,781 @@
+{
+ "id": "secondary-t5-25-sampling-and-comparative-inferences",
+ "title": "Sampling and comparative inferences",
+ "strand": "Statistics & Probability",
+ "grade": "7",
+ "grade_note": "7",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Understand: identify the population and the sample in a described study, and tell a sample mean or median apart from the population value it estimates. Explain why a random sample (each member has an equal chance of selection) tends to be representative but need not match the population exactly. Tell variation among individuals (within a sample or a population) apart from variation of a statistic across repeated equal-size random samples, which tends to be smaller for larger samples taken the same way. Shown by correct, justified answers on at least 4 of 5 mixed items per idea, kept after one week."
+  },
+  {
+   "stage": 2,
+   "text": "Perform: use one random sample to estimate a population mean or median, and scale a sample proportion to an estimated population count (whole-number scale factors), reporting each as an estimate. Run a repeated-sampling simulation from a known population and describe how far sample means typically fall from the population mean. For two numerical random samples, compare the displays and their overlap, express the difference in centers as a multiple of a matching measure of variability (mean difference in MAD units or median difference in IQR units), and state a hedged informal conclusion that weighs difference, spread, sample sizes and sampling method together."
+  },
+  {
+   "stage": 3,
+   "text": "Justify and apply: evaluate a sample-based claim. Explain how the selection method could bias the estimate and, when this can be justified, in which direction. Tell bias apart from sampling variability, and restate the claim so its population scope and certainty match how the sample was taken. Use proportional reasoning with any population-to-sample ratio, and with sample results given as fractions, decimals or percents, to predict a population count, percent or complement. Keep exact values until the final rounding and say that the prediction is approximate."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "7.SP.A.1",
+   "7.SP.A.2",
+   "7.SP.B.3",
+   "7.SP.B.4"
+  ],
+  "teks": [
+   "7.6F",
+   "7.6G",
+   "7.12A",
+   "7.12B",
+   "7.12C",
+   "8.11C",
+   "7A.13A",
+   "7A.13B",
+   "7A.13C"
+  ],
+  "best": [
+   "MA.7.DP.1.1",
+   "MA.7.DP.1.2",
+   "MA.7.DP.1.3"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t5-15-statistical-questions-and-data-distributions",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "within-variability",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.data.evaluate-data-set-reliability",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "selection-bias-mechanism",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t5-24-probability-concepts",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "random-representative",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t5-24-probability-concepts",
+   "from_stage": 3,
+   "to_stage": 1,
+   "to_subgoal": "sampling-variability-concept",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "center-difference-in-mad-units",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-01-ratios-and-ratio-language",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "estimate-count-from-proportion",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.ratios.solve-complex-ratio-problems",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "estimate-count-nonwhole-factor",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.ratios.what-percentage-is-this",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "predict-population-percent",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.ratios.convert-percentage-fraction-decimal",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "predict-population-percent",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.ratios.percent-of-quantity",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "predict-population-percent",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "pop-sample-id",
+   "stage": 1,
+   "order": 1,
+   "title": "Identify the population and the sample in a described study",
+   "new_element": "Population and sample as named roles in a study (the sample is a subset of a target population)",
+   "cases": "Populations of people, objects or events. The sample is named explicitly, or must be read from the description. The target population is stated, or the study does not state it and the right answer is 'cannot tell from the information given'. The population is wider than the place sampled (one mall vs all shoppers in a state). Include a census (everyone in the population answers). Finite populations of 20-2,000 and samples of 5-100. Nested-set drawings as support. Items: no calculator.",
+   "prior": [
+    {
+     "skill": "Recognize a statistical question and the individuals and variable it is about (6.SP.A.1)",
+     "topic": "secondary-t5-15-statistical-questions-and-data-distributions",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.confuses-sample-and-population-terms",
+    "mc.statistics.population-means-everyone-everywhere"
+   ],
+   "standards": [
+    "7.SP.A.1",
+    "7.12B",
+    "7.6F"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "within-variability",
+   "stage": 1,
+   "order": 2,
+   "title": "Distinguish variation among observations in a sample from variation in the population",
+   "new_element": "Within-distribution variability at the sample level vs the population level",
+   "cases": "A displayed finite population with a marked subset, values 0-100 on a common dot-plot scale. Include one sample with less spread and one with more spread than the population. Items: no calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:pop-sample-id",
+     "topic": "subgoal:pop-sample-id",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read a numerical dot plot and describe its spread (6.SP.A.2, 6.SP.B.4)",
+     "topic": "secondary-t5-15-statistical-questions-and-data-distributions",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.sample-should-mirror-population",
+    "mc.statistics.smaller-sample-guarantees-smaller-spread"
+   ],
+   "standards": [
+    "7.SP.A.1",
+    "7.SP.A.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "statistic-parameter",
+   "stage": 1,
+   "order": 3,
+   "title": "Distinguish a sample mean or median (known) from the population mean or median (usually unknown)",
+   "new_element": "A summary of the sample vs the corresponding summary of the whole population",
+   "cases": "Numerical data only (mean or median). Categorical proportions come later, in estimate-count-from-proportion, after the ratio prerequisite. The population value is known in a simulation and unknown in a real study. Plain wording ('sample mean' vs 'population mean') first. The labels 'statistic' and 'parameter' are optional at Grade 7 (HSS-IC.A.1 language) and may be added once the idea is secure. Items: no calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:pop-sample-id",
+     "topic": "subgoal:pop-sample-id",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Interpret a mean as a summary of a data set",
+     "topic": "primary.data.interpret-mean",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.sample-statistic-as-exact-parameter"
+   ],
+   "standards": [
+    "7.SP.A.1",
+    "7.12B",
+    "7.6F"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "random-representative",
+   "stage": 1,
+   "order": 4,
+   "title": "Explain why a random sample (each member has an equal chance of selection) tends to be representative, although it does not necessarily match the population exactly",
+   "new_element": "Random selection as the source of representativeness",
+   "cases": "Random sample from a roster vs convenience vs volunteer sample. Physical randomizers (shuffled identical slips) vs a random-number generator. Include a random sample that differs from the population and one that happens to match it. Items: no calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:pop-sample-id",
+     "topic": "subgoal:pop-sample-id",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Equally likely outcomes, and probability as a number from 0 to 1 justified by the chance mechanism (7.SP.C.5, 7.SP.C.7a)",
+     "topic": "secondary-t5-24-probability-concepts",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.sample-should-mirror-population",
+    "mc.statistics.large-sample-cures-bias",
+    "mc.statistics.collects-from-whoever-is-convenient",
+    "mc.statistics.hand-picked-typical-sample-as-random"
+   ],
+   "standards": [
+    "7.SP.A.1",
+    "7.12B",
+    "8.11C",
+    "7A.13A",
+    "7A.13C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sampling-variability-concept",
+   "stage": 1,
+   "order": 5,
+   "title": "Distinguish variation among individual observations from variation of a sample mean or median across repeated equal-size random samples",
+   "new_element": "Sample-to-sample variation of a statistic (sampling variability)",
+   "cases": "Provided dot plots: one of individual values and one of the means (or medians) of 10-30 random samples of the same size (5 or 10). Numerical data only. A different result from another sample is expected, not a mistake. Items: no calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:within-variability",
+     "topic": "subgoal:within-variability",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:statistic-parameter",
+     "topic": "subgoal:statistic-parameter",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:random-representative",
+     "topic": "subgoal:random-representative",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Relative frequencies vary from batch to batch under an unchanged chance model and settle near the probability only over many trials (7.SP.C.6)",
+     "topic": "secondary-t5-24-probability-concepts",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read a dot plot and describe its center and spread (6.SP.A.2, 6.SP.B.4)",
+     "topic": "secondary-t5-15-statistical-questions-and-data-distributions",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.sampling-dot-as-individual",
+    "mc.statistics.sample-should-mirror-population",
+    "mc.statistics.sample-statistic-as-exact-parameter"
+   ],
+   "standards": [
+    "7.SP.A.2",
+    "8.11C",
+    "7A.13C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sample-size-effect",
+   "stage": 1,
+   "order": 6,
+   "title": "Explain that larger random samples, taken the same way, tend to give less variable estimates, not less varied individuals",
+   "new_element": "Sample size controls the spread of a statistic across samples",
+   "cases": "Provided plots of many sample means for n = 10 vs n = 50 (or 200) from the same population, same sampling method. Numerical data only. No standard-error formula. A single large sample is usually, but not always, closer than a single small one. Items: no calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:sampling-variability-concept",
+     "topic": "subgoal:sampling-variability-concept",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Relative frequency settles closer to the probability as the number of trials grows, as a tendency, not a guarantee (7.SP.C.6)",
+     "topic": "secondary-t5-24-probability-concepts",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.individual-vs-statistic-spread",
+    "mc.statistics.sample-should-mirror-population"
+   ],
+   "standards": [
+    "7.SP.A.2",
+    "7A.13C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "random-sampling-protocol",
+   "stage": 2,
+   "order": 7,
+   "title": "Carry out a specified random-sampling procedure from a complete roster",
+   "new_element": "Executing a random-sampling protocol",
+   "cases": "Populations of 20-100, samples of 5-20 drawn without replacement. Identical slips first, then a random-number generator (practice operating the tool separately). Handle repeated random numbers. Items: technology allowed for the random-number generator; no calculator needed otherwise.",
+   "prior": [
+    {
+     "skill": "subgoal:random-representative",
+     "topic": "subgoal:random-representative",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.reuses-object-without-replacement",
+    "mc.statistics.random-protocol-deviations-ok"
+   ],
+   "standards": [
+    "7.SP.A.1",
+    "7.SP.A.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "estimate-from-sample",
+   "stage": 2,
+   "order": 8,
+   "title": "Use the mean or median of one random sample to estimate an unknown population value, and report it as an estimate",
+   "new_element": "A sample statistic used as an estimate of a population value",
+   "cases": "Nonnegative values 0-100, samples of 5-20, familiar measurements (minutes, inches). Mean and median. Items: no calculator for samples of up to 10 values; calculator allowed for larger samples.",
+   "prior": [
+    {
+     "skill": "subgoal:statistic-parameter",
+     "topic": "subgoal:statistic-parameter",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:sampling-variability-concept",
+     "topic": "subgoal:sampling-variability-concept",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Compute a mean and a median of a small data set (6.SP.B.5c)",
+     "topic": "secondary-t5-15-statistical-questions-and-data-distributions",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.mean-as-every-individual-value",
+    "mc.statistics.sample-statistic-as-exact-parameter"
+   ],
+   "standards": [
+    "7.SP.A.2",
+    "7.12B",
+    "7.6F",
+    "7A.13A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "simulate-repeated-samples",
+   "stage": 2,
+   "order": 9,
+   "title": "Draw repeated equal-size random samples from a known population, plot their means, and describe how far the estimates typically fall from the population mean",
+   "new_element": "A repeated-sampling investigation (simulation)",
+   "cases": "A supplied population of 50-200 values whose mean is given. 10-30 repetitions of size 10, by hand or with preconfigured technology. Numerical data and sample means only. Describe the typical and the largest distance of a sample mean from the known population mean. No interval for an unknown mean: the range of the simulated means is not a confidence interval, and constructing intervals is HS content (S-IC.B.4). Items: calculator and technology allowed.",
+   "prior": [
+    {
+     "skill": "subgoal:random-sampling-protocol",
+     "topic": "subgoal:random-sampling-protocol",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:estimate-from-sample",
+     "topic": "subgoal:estimate-from-sample",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:sample-size-effect",
+     "topic": "subgoal:sample-size-effect",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Compute means and make dot plots (6.SP.B.4, 6.SP.B.5c)",
+     "topic": "secondary-t5-15-statistical-questions-and-data-distributions",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.individual-vs-statistic-spread",
+    "mc.statistics.sample-statistic-as-exact-parameter",
+    "mc.statistics.recompute-same-sample-as-resampling"
+   ],
+   "standards": [
+    "7.SP.A.2",
+    "8.11C",
+    "7A.13C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "estimate-count-from-proportion",
+   "stage": 2,
+   "order": 10,
+   "title": "Scale a sample proportion up to an estimated population count (whole-number scale factors)",
+   "new_element": "Scaling a sample proportion to a population count",
+   "cases": "Categorical branch; the ratio link enters only here and the numerical mean/median path does not depend on it. Sample results are given as 'a out of n' part-to-whole counts; no percent conversion is required. Population-to-sample scale factors are whole numbers only (40 of 800 -> x20; 60 of 900 -> x15). Non-whole factors, percents and decimals come in stage 3 (estimate-count-nonwhole-factor, predict-population-percent). Report the answer as approximate, since another random sample would give a somewhat different count. Comparing two proportions is excluded (later HS extension). Items: no calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:statistic-parameter",
+     "topic": "subgoal:statistic-parameter",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:estimate-from-sample",
+     "topic": "subgoal:estimate-from-sample",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Write a part-to-whole ratio from counts and scale it up by a whole-number factor in a ratio table (6.RP.A.1, 6.RP.A.3a)",
+     "topic": "secondary-t5-01-ratios-and-ratio-language",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.additive-keep-difference",
+    "mc.statistics.sample-statistic-as-exact-parameter"
+   ],
+   "standards": [
+    "7.SP.A.2",
+    "7.6F",
+    "7.6G",
+    "7.12B",
+    "MA.7.DP.1.3",
+    "7A.13A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "center-difference-in-mad-units",
+   "stage": 2,
+   "order": 11,
+   "title": "Express the difference in centers of two supplied distributions as a multiple of a matching measure of variability (mean difference in MAD units, or median difference in IQR units), alongside a visual judgment of overlap",
+   "new_element": "The difference in centers measured in units of variability",
+   "cases": "Open with a retrieval check (entry probe) on comparing two distributions by shape, center and spread on a common scale, with targeted remediation if needed. Aligned dot plots or box plots are always supplied with the summaries. Pathway 1: roughly symmetric data without outliers, mean difference / MAD (MADs equal first, then nearly equal). Pathway 2: skewed data or data with outliers, shown as box plots, median difference / IQR. Students first choose the matching pair by shape and outliers, then judge overlap from the displays, then use the ratio to describe how far apart the centers are relative to within-group spread. No universal cutoffs. When the two spreads differ, students say which group's measure they use, or compute the ratio with each and report both. Quotients such as 0.5, 1, 2, 3 and simple decimals. Exclude zero spread. The MAD or IQR measures spread among individuals, not how much a sample statistic varies from sample to sample. Items: no calculator for the ratio computation (fluency check); calculator allowed when summaries must first be computed from raw data.",
+   "prior": [
+    {
+     "skill": "Compare two numerical distributions on a common scale using the same suitable center and spread and their visual overlap (descriptive comparison, 6.SP.B.5; distributions topic stage 3; prior component at this level with entry probe and targeted practice)",
+     "topic": "secondary-t5-15-statistical-questions-and-data-distributions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Compute median/IQR and mean/MAD and choose the measures by shape and outliers (6.SP.B.5c-d)",
+     "topic": "secondary-t5-15-statistical-questions-and-data-distributions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:within-variability",
+     "topic": "subgoal:within-variability",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Subtract and divide decimals and read a quotient as 'how many times as large' (6.NS.B.3, 5.NF.B.4, 6.NS.A.1)",
+     "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.individual-vs-statistic-spread",
+    "mc.statistics.center-gap-divided-by-unrequested-spread",
+    "mc.statistics.center-difference-ignores-spread",
+    "mc.statistics.spread-ratio-as-automatic-verdict"
+   ],
+   "standards": [
+    "7.SP.B.3",
+    "7.12A",
+    "7.12C",
+    "MA.7.DP.1.1",
+    "MA.7.DP.1.2",
+    "7A.13B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "informal-comparative-inference",
+   "stage": 2,
+   "order": 12,
+   "title": "Draw an informal conclusion about two populations from two numerical random samples, weighing the difference against sampling variability",
+   "new_element": "A hedged comparative claim about two populations based on samples",
+   "cases": "Numerical data only (7.SP.B.4). Two clearly specified populations with independent random samples; the conclusion is about those two populations only. The selected examples are not decision rules: students must consider the observed difference, within-group spread, sample sizes and sampling method together. Contrasting sets include a small difference relative to spread with large samples and supplied simulation results showing the sample means barely vary (a difference is supported), a large ratio from very small samples whose simulated means vary widely (less certain), and overlapping distributions whose centers still clearly differ. Supplied simulation plots of sample means for each group may be used; no formal significance test. Two-proportion comparisons are excluded (later extension). Items: calculator allowed.",
+   "prior": [
+    {
+     "skill": "subgoal:center-difference-in-mad-units",
+     "topic": "subgoal:center-difference-in-mad-units",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:simulate-repeated-samples",
+     "topic": "subgoal:simulate-repeated-samples",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:sample-size-effect",
+     "topic": "subgoal:sample-size-effect",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal:estimate-from-sample",
+     "topic": "subgoal:estimate-from-sample",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.sample-statistic-as-exact-parameter",
+    "mc.statistics.overlap-makes-comparison-impossible",
+    "mc.statistics.spread-ratio-as-automatic-verdict"
+   ],
+   "standards": [
+    "7.SP.B.4",
+    "7.12C",
+    "MA.7.DP.1.2",
+    "7A.13B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "selection-bias-mechanism",
+   "stage": 3,
+   "order": 13,
+   "title": "Explain how a selection method (convenience, voluntary response, undercoverage) can push an estimate in a predictable direction",
+   "new_element": "Selection bias as a systematic error caused by how the sample was chosen",
+   "cases": "One mechanism per task at first: convenience, voluntary response (online poll), undercoverage (one neighborhood); nonresponse is an HS extension. Explain each mechanism in plain words first; the technical labels may be introduced at Grade 7 once the mechanism is understood. Keep recruitment problems separate from leading question wording. Items: no calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:random-representative",
+     "topic": "subgoal:random-representative",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:pop-sample-id",
+     "topic": "subgoal:pop-sample-id",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize selectively collected data as unreliable",
+     "topic": "primary.data.evaluate-data-set-reliability",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.large-sample-cures-bias",
+    "mc.statistics.bias-means-dishonesty"
+   ],
+   "standards": [
+    "7.SP.A.1",
+    "7.12B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "bias-vs-variability",
+   "stage": 3,
+   "order": 14,
+   "title": "Distinguish selection bias (systematic) from sampling variability (chance) when judging an estimate",
+   "new_element": "Separating systematic selection error from chance variation",
+   "cases": "A large biased sample vs a smaller random sample. Random samples that happen to differ from the population. Do not infer bias only from an unexpected result. Items: no calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:selection-bias-mechanism",
+     "topic": "subgoal:selection-bias-mechanism",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:sample-size-effect",
+     "topic": "subgoal:sample-size-effect",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.large-sample-cures-bias",
+    "mc.statistics.sample-should-mirror-population"
+   ],
+   "standards": [
+    "7.SP.A.1",
+    "7.SP.A.2",
+    "7.12B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "scope-of-generalization",
+   "stage": 3,
+   "order": 15,
+   "title": "Restate a sample-based claim so that its population scope and certainty match how the sample was taken",
+   "new_element": "Matching the scope of a generalization to the sampled population",
+   "cases": "A random sample from one school applies to that school only; from a city, to that city; a nonrandom sample supports only a statement about the sample. A population tendency is not a statement about every member. Both single-population estimates and two-population comparisons. Unfamiliar school and community reports. Items: no calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:pop-sample-id",
+     "topic": "subgoal:pop-sample-id",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:bias-vs-variability",
+     "topic": "subgoal:bias-vs-variability",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:informal-comparative-inference",
+     "topic": "subgoal:informal-comparative-inference",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.mean-as-every-individual-value",
+    "mc.statistics.generalizes-beyond-sampled-group"
+   ],
+   "standards": [
+    "7.SP.A.1",
+    "7.SP.B.4",
+    "7.12B",
+    "7.12C",
+    "MA.7.DP.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "estimate-count-nonwhole-factor",
+   "stage": 3,
+   "order": 16,
+   "title": "Scale a sample proportion to a population count when the population-to-sample ratio is not a whole number",
+   "new_element": "Non-whole population-to-sample scaling in a sample-based prediction, rounded only at the final step",
+   "cases": "Sample results given as 'a out of n' with arbitrary population-to-sample ratios: 6 of 600 scaled to 4,300; 45 of 250 scaled to 3,800; 18 of 75 scaled to 1,240. Routes come from the ratio topic: the unit rate (the sample proportion as a fraction or terminating decimal), a building-block row, or an exact fraction multiplier. Keep exact values (fractions or unrounded decimals) until the final step. Round the count once to a whole number (or the stated precision) and label it approximate ('about'), because another random sample would give a somewhat different count. Include a case where rounding the scale factor early changes the answer. Check reasonableness with benchmark bounds, not formal rounding rules. Items: calculator allowed for the arithmetic once the setup is written; the setup and the bound check are scored.",
+   "prior": [
+    {
+     "skill": "subgoal:estimate-count-from-proportion",
+     "topic": "subgoal:estimate-count-from-proportion",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Find a missing value with a non-whole multiplier or unfriendly unit rate, keep the multiplier exact and round once at the final step (7.RP.A.3; ratio topic stage 2: exact-fraction-factor, round-at-final-step)",
+     "topic": "primary.ratios.solve-complex-ratio-problems",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.intermediate-precision-always-invalid",
+    "mc.ratio-rate.additive-keep-difference",
+    "mc.statistics.sample-statistic-as-exact-parameter"
+   ],
+   "standards": [
+    "7.SP.A.2",
+    "7.6F",
+    "7.12B",
+    "MA.7.DP.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "predict-population-percent",
+   "stage": 3,
+   "order": 17,
+   "title": "Predict a population percent or proportion, its complement, and an approximate count from a sample result given as a fraction, decimal or percent",
+   "new_element": "The sample proportion, in any form, used as the predicted population proportion, including its complement",
+   "cases": "Sample results stated as counts (52 of 80), a decimal (0.65) or a percent (65%). Predict the population percent or proportion (about 65%) and its complement (about 35% do not). Then turn it into an approximate count with percent of a quantity (35% of 2,400 = about 840). Two-category and three-category data (the remaining share = 100% minus the stated shares). US contexts: school elections, cafeteria choices, local ballot questions. Keep exact values until the final rounding, and say that the prediction is approximate and would vary with another random sample. Equivalent forms (fraction, decimal, percent) are accepted unless the item names a form. No margin of error, and no comparison of two proportions (later extension). Items: no calculator for benchmark percents; calculator allowed for the final count with non-benchmark percents.",
+   "prior": [
+    {
+     "skill": "subgoal:estimate-count-nonwhole-factor",
+     "topic": "subgoal:estimate-count-nonwhole-factor",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Find what percent a part is of a whole by part / whole x 100, rounding once and marking the result approximate (6.RP.A.3c; topic stage 2)",
+     "topic": "primary.ratios.what-percentage-is-this",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Convert between decimals and percents, including decimal-valued percents (6.RP.A.3c; topic stage 2)",
+     "topic": "primary.ratios.convert-percentage-fraction-decimal",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Find a percent of a whole-number quantity with a decimal multiplier (6.RP.A.3c; topic stage 2)",
+     "topic": "primary.ratios.percent-of-quantity",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.sample-percent-applied-to-sample-size",
+    "mc.statistics.complement-subtracts-unscaled-sample-count",
+    "mc.statistics.sample-statistic-as-exact-parameter"
+   ],
+   "standards": [
+    "MA.7.DP.1.3",
+    "7.SP.A.2",
+    "7.6F",
+    "7.6G",
+    "7.12B"
+   ],
+   "scope": "core"
+  }
+ ]
+}

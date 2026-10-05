@@ -1,0 +1,899 @@
+{
+ "id": "secondary-t8-11-conic-sections",
+ "title": "Loci, circle and parabola: focus-directrix analytic geometry",
+ "strand": "Geometry",
+ "grade": "HS",
+ "grade_note": "High school, Geometry / Algebra 2 (CCSSM core HSG-GPE.A.1-2; CCSSM Appendix A traditional pathway: Geometry; secondary integrated-pathway tag: Mathematics II, to confirm against Appendix A). TEKS: Algebra II 2A.4B and Precalculus P.3G. B.E.S.T.: MA.912.GR.7.2-7.5.",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Interpret the graph of an equation in x and y as the set of all and only its solutions, and a locus as all and only the points that satisfy a condition. Use distance calculations to decide whether a given point lies on a circle (fixed distance to a center) or a parabola (equal distances to a focus and a directrix, with the directrix distance measured perpendicular to the directrix), getting at least 9 of 10 membership decisions right with a written distance check."
+  },
+  {
+   "stage": 2,
+   "text": "For circles and parabolas whose axes are parallel to the coordinate axes: rewrite a general-form equation in standard form by completing the square, confirm that the result is a real circle or parabola and not a point, one or two lines, or the empty set, and state the circle's center and radius and the parabola's vertex, focus, directrix, axis and opening direction. Also write the standard-form equation from given features (center and point, diameter endpoints, vertex and focus, focus and directrix), and graph a parabola in either orientation from its vertex, focus, directrix and latus-rectum endpoints."
+  },
+  {
+   "stage": 3,
+   "text": "Derive the circle and parabola equations from their locus definitions with the distance formula, showing both directions (every point meeting the condition satisfies the equation, and every solution meets the condition). Explain whether given data determine a unique circle or parabola. Model a context (dish or reflector, arch, tunnel, coverage zone) with a circle or parabola: choose coordinates, write the equation with restrictions, use the focus or radius, state the domain and range, and report the answer with US customary units."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSG-GPE.A.1",
+   "HSG-GPE.A.2",
+   "HSG-MG.A.1",
+   "HSA-REI.D.10"
+  ],
+  "teks": [
+   "2A.4B",
+   "P.3G"
+  ],
+  "best": [
+   "MA.912.GR.7.2",
+   "MA.912.GR.7.3",
+   "MA.912.GR.7.4",
+   "MA.912.GR.7.5"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t6-28-equations-of-circles",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "circle-std-form-recall",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-12-solving-quadratic-equations",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "circle-general-to-standard",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "parabola-locus",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t7-21-function-notation-and-analysis-advanced",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "parabola-domain-range",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "graph-as-solution-set",
+   "stage": 1,
+   "order": 1,
+   "title": "Interpret the graph of a two-variable equation as all and only its solution pairs, including non-functions",
+   "new_element": "An equation in x and y defines a point set: (a, b) is on its graph exactly when it satisfies the equation, whether or not y is a function of x (HSA-REI.D.10)",
+   "cases": "Short entry diagnostic first; instruct only where it fails. Linear equations (2x + y = 4), then equations that are not functions of x (x = 2, x = y^2, x^2 + y^2 = 25). Check membership by substitution, not by eye; contrast a few plotted solutions with the whole solution set.",
+   "prior": [
+    {
+     "skill": "Plot and read signed coordinates",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate an expression in two variables at given values",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Graph of a function as the set of its input-output pairs (8.F.A.1); transfer only, it does not cover non-function relations",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.only-functions-have-graphs",
+    "mc.coordinate-geometry.locus-judged-by-eye",
+    "mc.functions-concept.graph-is-only-plotted-points"
+   ],
+   "standards": [
+    "HSA-REI.D.10",
+    "HSG-GPE.A.1",
+    "HSG-GPE.A.2",
+    "P.3G"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "locus-all-and-only",
+   "stage": 1,
+   "order": 2,
+   "title": "Interpret a locus as all and only the points that satisfy a geometric condition",
+   "new_element": "The all-and-only meaning of a locus defined by a geometric condition (a curve is a point set defined by a condition, not a drawn shape)",
+   "cases": "Familiar conditions first (x = 2, 'all points 3 units from the origin'). Distinguish the whole locus from a finite sample of marked points and from a shaded region. Coordinates within -10 to 10. Define locus as 'the set of all points that satisfy a condition'. This both-directions logic is taught here in-topic and reused in the stage-3 derivations.",
+   "prior": [
+    {
+     "skill": "subgoal graph-as-solution-set",
+     "topic": "subgoal:graph-as-solution-set",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Plot and read signed coordinates",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.locus-judged-by-eye",
+    "mc.coordinate-geometry.marked-samples-as-entire-locus"
+   ],
+   "standards": [
+    "HSG-GPE.A.1",
+    "HSG-GPE.A.2",
+    "P.3G"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "circle-locus",
+   "stage": 1,
+   "order": 3,
+   "title": "Decide point membership on a circle as a fixed-distance locus",
+   "new_element": "The circle's constant point-to-center distance condition",
+   "cases": "Center at the origin, then at (h, k). Points on, inside and outside the circle. Pythagorean-triple distances first, then irrational ones. Distinguish the circle (boundary) from the disk.",
+   "prior": [
+    {
+     "skill": "subgoal locus-all-and-only",
+     "topic": "subgoal:locus-all-and-only",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Numerical distance between two given points with the Pythagorean theorem (8.G.B.8)",
+     "topic": "secondary-t5-38-pythagorean-theorem",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Circle defined as the points at distance r from a center (HSG-CO.A.1)",
+     "topic": "secondary-t6-28-equations-of-circles",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.boundary-versus-inside"
+   ],
+   "standards": [
+    "HSG-GPE.A.1",
+    "P.3G",
+    "MA.912.GR.7.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "point-to-line-distance",
+   "stage": 1,
+   "order": 4,
+   "title": "Measure the perpendicular distance from a point to a horizontal or vertical line",
+   "new_element": "Point-to-line distance as the perpendicular (shortest) distance",
+   "cases": "Lines y = k and x = h. Points on either side of the line, with negative coordinates. Compute it as |y - k| or |x - h|, and contrast it with the slanted distance to some other point on the line.",
+   "prior": [
+    {
+     "skill": "Distance between points that share one coordinate (6.NS.C.8)",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Absolute value as distance on a number line",
+     "topic": "secondary-t5-07-negative-numbers-and-the-number-line",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.distance-along-slanted-segment"
+   ],
+   "standards": [
+    "HSG-GPE.A.2",
+    "P.3G",
+    "MA.912.GR.7.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "parabola-locus",
+   "stage": 1,
+   "order": 5,
+   "title": "Decide point membership on a parabola as equal distance to a focus and a directrix",
+   "new_element": "The focus-directrix equal-distance condition",
+   "cases": "Horizontal directrix, then vertical directrix. Test points on the curve, the vertex, and points off the curve. Use diagrams before equations.",
+   "prior": [
+    {
+     "skill": "subgoal circle-locus (point-to-point distance as a locus test)",
+     "topic": "subgoal:circle-locus",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal point-to-line-distance",
+     "topic": "subgoal:point-to-line-distance",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Shape, vertex and axis of a quadratic graph (transfer only, softened L3; not required)",
+     "topic": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.parabola-must-open-vertically",
+    "mc.shapes.distance-along-slanted-segment"
+   ],
+   "standards": [
+    "HSG-GPE.A.2",
+    "P.3G",
+    "MA.912.GR.7.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "circle-std-form-recall",
+   "stage": 2,
+   "order": 6,
+   "title": "Read the center and radius from (x - h)^2 + (y - k)^2 = r^2, linked to the distance condition (entry check)",
+   "new_element": "Standard form read as the squared distance condition (template for all translated conic forms)",
+   "cases": "Entry check on the Equations of circles skill; reviewed here, not re-taught. Origin center; positive and negative h, k; r^2 a perfect square, then not (r = sqrt 7, sqrt 20); fractional centers.",
+   "prior": [
+    {
+     "skill": "Write a circle equation from its center and radius (repointed L1)",
+     "topic": "secondary-t6-28-equations-of-circles",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal circle-locus",
+     "topic": "subgoal:circle-locus",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.circles.center-sign-flip",
+    "mc.circles.r-squared-read-as-radius"
+   ],
+   "standards": [
+    "HSG-GPE.A.1",
+    "MA.912.GR.7.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "circle-general-to-standard",
+   "stage": 2,
+   "order": 7,
+   "title": "Rewrite x^2 + y^2 + Dx + Ey + F = 0 in standard form by completing the square in x and in y",
+   "new_element": "Coordinating two completing-the-square operations in one equation while keeping both sides balanced",
+   "cases": "Even D and E; odd D or E (fractional halves); a common nonzero leading coefficient other than 1, including a negative one (divide by it first); a missing linear term. Results with r^2 = 0 or r^2 < 0 are flagged for circle-degeneracy, not reported as circles. No calculator.",
+   "prior": [
+    {
+     "skill": "Complete the square in one variable, including odd b and leading coefficients other than 1 (repointed, narrowed L2)",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal circle-std-form-recall",
+     "topic": "subgoal:circle-std-form-recall",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.cs-unbalanced"
+   ],
+   "standards": [
+    "HSG-GPE.A.1",
+    "MA.912.GR.7.2",
+    "MA.912.GR.7.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "circle-degeneracy",
+   "stage": 2,
+   "order": 8,
+   "title": "Check the completed-square constant before naming a circle: point or empty set",
+   "new_element": "Degenerate and empty outcomes of a circle-type equation (r^2 = 0 or r^2 < 0)",
+   "cases": "After completing the square (with the common squared coefficient already made +1), the right side is positive (circle), zero (a single point) or negative (no real points). Check the constant before taking a square root. Equations with A = C = 0 are not second-degree.",
+   "prior": [
+    {
+     "skill": "subgoal circle-general-to-standard",
+     "topic": "subgoal:circle-general-to-standard",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Squares of real numbers are non-negative",
+     "topic": "secondary-t6-01-real-number-properties-and-classification",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.negative-radius-squared-sign-dropped",
+    "mc.circles.unequal-squared-coefficients-circle"
+   ],
+   "standards": [
+    "HSG-GPE.A.1",
+    "MA.912.GR.7.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "parabola-p-form",
+   "stage": 2,
+   "order": 9,
+   "title": "Interpret the signed parameter p in x^2 = 4py: focus, directrix, axis, opening direction",
+   "new_element": "The parabola's signed focal parameter p inside the coefficient 4p",
+   "cases": "Vertex at the origin, opening up or down; p > 0 and p < 0; focus (0, p), directrix y = -p, axis x = 0.",
+   "prior": [
+    {
+     "skill": "subgoal parabola-locus",
+     "topic": "subgoal:parabola-locus",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Arithmetic with signed rational numbers",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.parabola-p-versus-4p",
+    "mc.advanced-algebra.parabola-unsigned-p"
+   ],
+   "standards": [
+    "HSG-GPE.A.2",
+    "2A.4B",
+    "MA.912.GR.7.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "parabola-translate",
+   "stage": 2,
+   "order": 10,
+   "title": "Shift every feature of a parabola with vertex (h, k): vertex, focus, directrix, axis",
+   "new_element": "Applying the (h, k) translation to all parabola features, not just the vertex",
+   "cases": "(x - h)^2 = 4p(y - k), integer h, k within -10 to 10, then halves; both signs of p. A parabola has a vertex, not a center. The directrix and axis shift with the vertex. Shifting all features is taught here in-topic (305-Q2); (h, k) reading comes from L1.",
+   "prior": [
+    {
+     "skill": "subgoal parabola-p-form",
+     "topic": "subgoal:parabola-p-form",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal circle-std-form-recall ((h, k) read with the sign convention of x - h, y - k)",
+     "topic": "subgoal:circle-std-form-recall",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Vertex form y = a(x - h)^2 + k (transfer only, softened L3)",
+     "topic": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.circles.center-sign-flip",
+    "mc.functions-concept.landmarks-not-tracked"
+   ],
+   "standards": [
+    "HSG-GPE.A.2",
+    "2A.4B",
+    "MA.912.GR.7.4",
+    "MA.912.GR.7.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "parabola-orientation",
+   "stage": 2,
+   "order": 11,
+   "title": "Handle horizontal parabolas (y - k)^2 = 4p(x - h)",
+   "new_element": "Exchanging the coordinate roles in the parabola form",
+   "cases": "Origin vertex first, then translated. Opens right (p > 0) or left (p < 0); vertical directrix x = h - p; the curve is not a function of x. Mixed with vertical parabolas.",
+   "prior": [
+    {
+     "skill": "subgoal parabola-translate",
+     "topic": "subgoal:parabola-translate",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal graph-as-solution-set (non-function graphs)",
+     "topic": "subgoal:graph-as-solution-set",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.parabola-must-open-vertically"
+   ],
+   "standards": [
+    "HSG-GPE.A.2",
+    "2A.4B",
+    "MA.912.GR.7.4",
+    "MA.912.GR.7.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "parabola-general-to-p-form",
+   "stage": 2,
+   "order": 12,
+   "title": "Rewrite an expanded parabola equation as (x - h)^2 = 4p(y - k) or (y - k)^2 = 4p(x - h)",
+   "new_element": "Converting a quadratic coefficient into 4p (vertex form to focal form)",
+   "cases": "Exactly one squared variable AND a nonzero linear coefficient of the other variable (for Ax^2 + Dx + Ey + F = 0 require E not 0; symmetric for y). Vertical and horizontal axes; a leading coefficient other than 1; signed rational p (fraction or exact decimal accepted). Check the other variable's linear term before dividing by it; equations without it go to single-square-degeneracy. No calculator.",
+   "prior": [
+    {
+     "skill": "Complete the square with a leading coefficient other than 1 (narrowed L2, HSA-REI.B.4.a)",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal parabola-orientation",
+     "topic": "subgoal:parabola-orientation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Vertex form of a quadratic function (transfer only, softened L3)",
+     "topic": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.parabola-vertex-form-a-as-p"
+   ],
+   "standards": [
+    "HSG-GPE.A.2",
+    "MA.912.GR.7.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "single-square-degeneracy",
+   "stage": 2,
+   "order": 13,
+   "title": "Recognize single-square equations that are not parabolas: parallel lines, one line, empty set",
+   "new_element": "A single squared variable gives a parabola only if the other variable appears linearly; otherwise the solution set is lines or empty",
+   "cases": "Ax^2 + Dx + F = 0 with no y term: two roots give two parallel lines (x^2 - 4x + 3 = 0), a double root gives one line (x^2 - 4x + 4 = 0, x^2 = 0), no real root gives the empty set (x^2 - 4x + 5 = 0, x^2 + 1 = 0). Symmetric cases in y. Contrast with the same left side plus a y term (a parabola).",
+   "prior": [
+    {
+     "skill": "subgoal parabola-general-to-p-form",
+     "topic": "subgoal:parabola-general-to-p-form",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Solve a one-variable quadratic equation and count its real roots",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal graph-as-solution-set (x = c as a vertical line)",
+     "topic": "subgoal:graph-as-solution-set",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.one-square-means-parabola"
+   ],
+   "standards": [
+    "HSG-GPE.A.2",
+    "HSA-REI.D.10"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "write-circle-from-features",
+   "stage": 2,
+   "order": 14,
+   "title": "Write a circle equation from a center and a point, or from the endpoints of a diameter",
+   "new_element": "Reconstructing the center and r^2 from point data (center as the midpoint of a diameter, r^2 as a squared center-to-point distance)",
+   "cases": "Center and a point on the circle (r^2 as the squared distance, no root needed); diameter endpoints (center as the midpoint, found by averaging coordinates; brief entry check on averaging signed numbers). Integer, then fractional midpoints. Any equivalent standard form accepted (P26).",
+   "prior": [
+    {
+     "skill": "subgoal circle-std-form-recall",
+     "topic": "subgoal:circle-std-form-recall",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal circle-locus (numerical distance)",
+     "topic": "subgoal:circle-locus",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Average of two signed rational numbers",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.circles.diameter-for-radius",
+    "mc.circles.radius-as-squared-distance-threshold"
+   ],
+   "standards": [
+    "HSG-GPE.A.1",
+    "MA.912.GR.7.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "write-parabola-vertex-focus",
+   "stage": 2,
+   "order": 15,
+   "title": "Write a parabola equation from its vertex and focus",
+   "new_element": "Recovering the signed p (and the orientation) from the vertex-to-focus displacement",
+   "cases": "Vertical and horizontal axes; focus above, below, left or right of the vertex; translated vertices. State the directrix by reflecting the focus through the vertex.",
+   "prior": [
+    {
+     "skill": "subgoal parabola-orientation",
+     "topic": "subgoal:parabola-orientation",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.parabola-unsigned-p",
+    "mc.advanced-algebra.parabola-p-versus-4p"
+   ],
+   "standards": [
+    "HSG-GPE.A.2",
+    "2A.4B",
+    "MA.912.GR.7.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "write-parabola-focus-directrix",
+   "stage": 2,
+   "order": 16,
+   "title": "Write a parabola equation from its focus and directrix",
+   "new_element": "Locating the vertex as the midpoint between the focus and the directrix along the axis",
+   "cases": "Horizontal and vertical directrices; focus on either side of the directrix; the vertex lies on the axis halfway between focus and directrix. Mixed vertex-focus and focus-directrix items only after both are secure.",
+   "prior": [
+    {
+     "skill": "subgoal write-parabola-vertex-focus",
+     "topic": "subgoal:write-parabola-vertex-focus",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal write-circle-from-features (midpoint by averaging)",
+     "topic": "subgoal:write-circle-from-features",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal point-to-line-distance",
+     "topic": "subgoal:point-to-line-distance",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.parabola-vertex-at-focus-or-directrix",
+    "mc.advanced-algebra.parabola-full-gap-as-p"
+   ],
+   "standards": [
+    "HSG-GPE.A.2",
+    "2A.4B",
+    "MA.912.GR.7.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "parabola-focal-width-graph",
+   "stage": 2,
+   "order": 17,
+   "title": "Graph a parabola in either orientation from its vertex, focus, directrix, latus-rectum endpoints and intercepts",
+   "new_element": "The latus rectum (the focal chord perpendicular to the axis) with focal width |4p|, its endpoints 2|p| on each side of the focus, used as a graphing anchor",
+   "cases": "Vertical and horizontal parabolas, origin then translated vertex. Plot the vertex, focus and directrix, then the latus-rectum endpoints, then axis intercepts where they exist (set x = 0 or y = 0 and solve). Compare wide and narrow parabolas by |4p|. The curve opens toward the focus and never crosses the directrix. Exact intercepts accepted in any equivalent radical form; a decimal approximation for plotting may use a calculator.",
+   "prior": [
+    {
+     "skill": "subgoal parabola-orientation",
+     "topic": "subgoal:parabola-orientation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal parabola-p-form (signed p, focus and directrix)",
+     "topic": "subgoal:parabola-p-form",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solve a one-variable quadratic equation (for intercepts)",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal graph-as-solution-set",
+     "topic": "subgoal:graph-as-solution-set",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.parabola-latus-rectum-wrong",
+    "mc.advanced-algebra.parabola-crosses-directrix",
+    "mc.advanced-algebra.parabola-focal-width-as-p-or-two-p"
+   ],
+   "standards": [
+    "MA.912.GR.7.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "symbolic-distance",
+   "stage": 3,
+   "order": 18,
+   "title": "Write the distance from a general point (x, y) to a fixed point as an expression (entry check plus bridge)",
+   "new_element": "Symbolic point-to-point distance for a general point (the distance formula built from coordinate differences and Pythagoras)",
+   "cases": "Start from numerical coordinate distance (8.G.B.8: horizontal and vertical legs from coordinate differences, then Pythagoras). Replace one point by (x, y): legs x - h and y - k, distance sqrt((x - h)^2 + (y - k)^2). Negative h, k. Short entry check on numerical distance first; re-teach only where it fails (305-Q1: no whole-topic gate on the coordinate-geometry topic).",
+   "prior": [
+    {
+     "skill": "Numerical distance between two points with the Pythagorean theorem (8.G.B.8)",
+     "topic": "secondary-t5-38-pythagorean-theorem",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Write and simplify expressions with variables and signed constants",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal circle-locus",
+     "topic": "subgoal:circle-locus",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.circles.center-sign-flip",
+    "mc.expressions.multiplies-sums-part-by-part"
+   ],
+   "standards": [
+    "HSG-GPE.A.1",
+    "HSG-GPE.A.2",
+    "P.3G"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "derive-circle",
+   "stage": 3,
+   "order": 19,
+   "title": "Derive the circle equation from the fixed-distance condition (both directions)",
+   "new_element": "Turning a distance condition into an equation by squaring, and justifying the equivalence",
+   "cases": "Center (h, k), radius r > 0. Show that every point at distance r satisfies the equation and every solution is at distance r (squaring is reversible here because both sides are non-negative). No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal symbolic-distance",
+     "topic": "subgoal:symbolic-distance",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal circle-locus",
+     "topic": "subgoal:circle-locus",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal locus-all-and-only (proof needs both directions, not example checks)",
+     "topic": "subgoal:locus-all-and-only",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.memorized-unconnected",
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "HSG-GPE.A.1",
+    "P.3G",
+    "MA.912.GR.7.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "derive-parabola",
+   "stage": 3,
+   "order": 20,
+   "title": "Derive the parabola equation from equal focus and directrix distances (both directions)",
+   "new_element": "Equating a point-to-point distance with a point-to-line distance (an absolute value) and squaring",
+   "cases": "Focus (0, p) and directrix y = -p first, then a general vertex using parabola-translate and parabola-orientation. Show the reverse direction: every solution of x^2 = 4py has equal distances. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal derive-circle",
+     "topic": "subgoal:derive-circle",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal parabola-orientation",
+     "topic": "subgoal:parabola-orientation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal point-to-line-distance",
+     "topic": "subgoal:point-to-line-distance",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.parabola-directrix-as-point",
+    "mc.integers.abs-dropped-without-justification"
+   ],
+   "standards": [
+    "HSG-GPE.A.2",
+    "P.3G",
+    "MA.912.GR.7.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "data-sufficiency-core",
+   "stage": 3,
+   "order": 21,
+   "title": "Judge whether given data determine a unique circle or parabola, and justify the form chosen",
+   "new_element": "Sufficiency of geometric constraints for fixing a circle or parabola equation",
+   "cases": "Center alone; center and radius; center and a point; diameter endpoints; vertex and axis only; vertex and focus; focus and directrix; focus alone.",
+   "prior": [
+    {
+     "skill": "subgoal write-parabola-focus-directrix",
+     "topic": "subgoal:write-parabola-focus-directrix",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal write-circle-from-features",
+     "topic": "subgoal:write-circle-from-features",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal derive-parabola (role of each parameter)",
+     "topic": "subgoal:derive-parabola",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.conic-partial-data-unique",
+    "mc.circles.center-alone-fixes-circle"
+   ],
+   "standards": [
+    "HSG-GPE.A.1",
+    "HSG-GPE.A.2",
+    "MA.912.GR.7.2",
+    "MA.912.GR.7.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "apply-context-core",
+   "stage": 3,
+   "order": 22,
+   "title": "Model a context with a circle or parabola: place the coordinates, write the equation with restrictions, use the focus or radius",
+   "new_element": "Choosing a coordinate placement for a context and validating which part of the curve applies",
+   "cases": "Dish or flashlight reflector (in.), with the reflection property stated as given; semicircular tunnel or arch (ft); circular coverage zone (miles), metric second. Distinguish the physical portion from the whole curve. Items marked calculator when answers need decimal approximations.",
+   "prior": [
+    {
+     "skill": "subgoal write-parabola-focus-directrix",
+     "topic": "subgoal:write-parabola-focus-directrix",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal data-sufficiency-core",
+     "topic": "subgoal:data-sufficiency-core",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Substitute a value and solve x^2 = k",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.reflector-source-not-at-focus",
+    "mc.circles.diameter-for-radius"
+   ],
+   "standards": [
+    "HSG-MG.A.1",
+    "MA.912.GR.7.2",
+    "MA.912.GR.7.3",
+    "MA.912.GR.7.4",
+    "MA.912.GR.7.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "parabola-domain-range",
+   "stage": 3,
+   "order": 23,
+   "title": "State the domain and range of a parabola in inequality, set-builder and interval notation, and interpret them in context",
+   "new_element": "Domain and range of a parabola as a relation, read from its vertex and opening direction (a horizontal parabola restricts the domain, a vertical one the range)",
+   "cases": "Vertical parabola: domain all real numbers, range y >= k (opens up) or y <= k (opens down); horizontal: domain x >= h or x <= h, range all real numbers. Write each as an inequality, in set-builder notation ({x | x >= 3}) and in interval notation ([3, infinity)). Short entry check on interval notation (owned by the function-notation topic, P14); set-builder notation reviewed inline. Context: restrict to the physical portion (the 24-in. dish: -12 <= x <= 12, 0 <= y <= 4).",
+   "prior": [
+    {
+     "skill": "subgoal parabola-focal-width-graph",
+     "topic": "subgoal:parabola-focal-width-graph",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal apply-context-core (physical portion of a curve)",
+     "topic": "subgoal:apply-context-core",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Write sets of real numbers in interval notation",
+     "topic": "secondary-t7-21-function-notation-and-analysis-advanced",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.domain-ignores-excluded-inputs",
+    "mc.functions-concept.bracket-at-infinity"
+   ],
+   "standards": [
+    "MA.912.GR.7.5"
+   ],
+   "scope": "state"
+  }
+ ]
+}

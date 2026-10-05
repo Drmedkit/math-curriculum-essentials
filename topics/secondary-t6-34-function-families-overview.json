@@ -1,0 +1,1127 @@
+{
+ "id": "secondary-t6-34-function-families-overview",
+ "title": "Function families: identify, compare and choose linear, quadratic and exponential models",
+ "strand": "Functions & Trigonometry",
+ "grade": "HS",
+ "grade_note": "HS Algebra 1",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "For tables with equally spaced inputs, compute first differences, second differences and ratios of successive outputs, and decide whether the table is consistent with a linear function, a quadratic function (constant nonzero second differences), an exponential function y = a·b^x (a ≠ 0, b > 0, b ≠ 1), or none of them, scoring at least 9 of 10 on a mixed set. Explain with a general input step h why a linear function has equal differences over equal intervals (f(x+h) − f(x) = mh) and an exponential function has equal factors (f(x+h)/f(x) = b^h), and state that a finite table only shows consistency with a family. Handle boundary cases: a constant table (including all zeros) is consistent with a constant linear function only; zero outputs do not invalidate difference tests; a ratio is undefined only when its denominator is 0; with unequal spacing the raw tests do not apply and Δy/Δx checks linearity only. For positive quantities, convert a factor to a percent growth or decay rate per step."
+  },
+  {
+   "stage": 2,
+   "text": "Name the function type of an equation or graph (linear, quadratic, cubic, square root, cube root, absolute value, exponential, including translations and x-axis reflections). Compare functions given as equations, graphs, tables or written descriptions by outputs at given inputs, average rates of change over stated intervals (with units, as the slope of the segment joining the endpoints), how the rate itself changes over successive equal intervals, and key features (domain, range, intercepts, slope, intervals of increase, decrease, positive and negative values, end behavior, asymptotes), first for two linear functions and then for a linear and a nonlinear function. Say which feature the given information cannot settle. Use tables or graphs to show that exponential growth a·b^x (a > 0, b > 1) eventually exceeds any linear or quadratic function as x increases without bound, and give a counterexample when a > 0, b > 1 does not hold."
+  },
+  {
+   "stage": 3,
+   "text": "Choose a linear, quadratic or exponential model for a real-world context or a data set, or explain why the evidence is insufficient or none of them fits. Justify the choice with the exact or approximate change pattern and with the mechanism in the context: the same amount per equal interval (linear), the same percent per equal interval (exponential), and for quadratic either a product of two quantities that both change linearly with the input or a rate that changes by the same nonzero amount per equal interval. Use supplied candidate models and a stated tolerance for noisy data, state the domain where the model is reasonable, and reject impossible extrapolations; score at least 3 of 4 rubric points on 4 of 5 unfamiliar tasks."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSF-LE.A.1",
+   "HSF-LE.A.1.a",
+   "HSF-LE.A.1.b",
+   "HSF-LE.A.1.c",
+   "HSF-LE.A.3",
+   "HSF-IF.B.5",
+   "HSF-IF.B.6",
+   "HSF-IF.C.9",
+   "HSS-ID.B.6.a"
+  ],
+  "teks": [
+   "A.9B",
+   "A.9D",
+   "2A.8A",
+   "2A.8C"
+  ],
+  "best": [
+   "MA.912.F.1.1",
+   "MA.912.F.1.3",
+   "MA.912.F.1.5",
+   "MA.912.F.1.6",
+   "MA.912.F.1.8",
+   "MA.912.AR.5.3"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t6-09-linear-functions-and-slope",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "first-differences",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "second-differences",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t6-13-exponential-functions-and-growth-decay",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "ratio-test",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "family-graph-signatures",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-40-scatter-plots-and-bivariate-data",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "noisy-data",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "equal-spacing",
+   "stage": 1,
+   "order": 1,
+   "title": "Check that the inputs are equally spaced before using raw difference or ratio tests",
+   "new_element": "Equal input spacing as the condition for raw first-difference, second-difference and ratio tests",
+   "cases": "Unit steps (x = 0,1,2,3); equal non-unit steps (x = 0,5,10,15; step 0.5 later); unequal steps (x = 0,1,3,4). With unequal steps the raw first-difference, second-difference and ratio tests do not apply. Δy/Δx over each interval can still check linearity only. A nonlinear unequal-step table is reported as 'raw tests do not apply' (candidate-model comparison at the actual inputs comes later, in noisy-data). Generalized divided differences and per-unit normalization of exponential factors are outside this topic. Increasing, decreasing and decimal outputs; 4 to 6 rows. No calculator.",
+   "prior": [
+    {
+     "skill": "Read input-output pairs in a function table and match each output to its input",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract signed integers and decimals",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Slope as constant rate of change (concept)",
+     "topic": "secondary-t6-09-linear-functions-and-slope",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Compute slope Δy/Δx between two points, including negative and decimal values",
+     "topic": "secondary-t6-09-linear-functions-and-slope",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.ignores-input-step",
+    "mc.functions-concept.input-gap-division-repairs-all-family-tests"
+   ],
+   "standards": [
+    "HSF-LE.A.1.a",
+    "MA.912.F.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "first-differences",
+   "stage": 1,
+   "order": 2,
+   "title": "Use constant first differences of outputs as evidence of a linear function",
+   "new_element": "Constant first-difference signature of linear change",
+   "cases": "Step 1 and step 2; positive, negative and zero differences; integer outputs up to about 100, then simple decimals; tables where the step is not 1, so the common difference is not the slope; conclusions phrased as 'consistent with a linear function'. No calculator.",
+   "prior": [
+    {
+     "skill": "Equal-spacing check",
+     "topic": "subgoal:equal-spacing",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Slope as constant rate of change, including negative and zero slope",
+     "topic": "secondary-t6-09-linear-functions-and-slope",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Subtract and divide signed numbers",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.ignores-input-step"
+   ],
+   "standards": [
+    "HSF-LE.A.1.a",
+    "HSF-LE.A.1.b",
+    "MA.912.F.1.1",
+    "2A.8A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "second-differences",
+   "stage": 1,
+   "order": 3,
+   "title": "Use constant nonzero second differences as evidence of a quadratic function",
+   "new_element": "Constant nonzero second-difference signature of quadratic change",
+   "cases": "y = x^2, y = 3x^2, y = -x^2 + 4x (a table that crosses the vertex), step 2; positive and negative second differences; tables containing zero outputs (difference tests still apply); a linear table (second differences all 0, so not quadratic). Recovering the leading coefficient from the second difference (Δ²y = 2ah² for step h) is not part of this sub-goal. No calculator.",
+   "prior": [
+    {
+     "skill": "First-difference column",
+     "topic": "subgoal:first-differences",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Quadratic functions as a family (y = ax^2 + bx + c, parabola shape, evaluating values)",
+     "topic": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Subtract signed integers",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.difference-test-only",
+    "mc.functions-concept.zero-second-differences-quadratic"
+   ],
+   "standards": [
+    "HSF-LE.A.1",
+    "MA.912.F.1.1",
+    "2A.8A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "ratio-test",
+   "stage": 1,
+   "order": 4,
+   "title": "Use a constant ratio of successive outputs as evidence of an (unshifted) exponential function",
+   "new_element": "Constant successive-output ratio (common factor) as the exponential signature",
+   "cases": "y = a·b^x with a ≠ 0, b > 0, b ≠ 1; growth (b = 2, 1.5) and decay (b = 0.5, 0.9) with a > 0 as the main case; one or two tables with a < 0 (for example -100, -85, -72.25), where the factor 0.85 means the magnitude shrinks while the function values increase; decimal outputs (calculator); equal steps larger than 1, where the ratio is the factor per step, not per unit; vertically shifted exponentials (such as 2^x + 3) are excluded from this test.",
+   "prior": [
+    {
+     "skill": "Equal-spacing check",
+     "topic": "subgoal:equal-spacing",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Find the growth or decay factor of an exponential from a table or description (repeated multiplication by b)",
+     "topic": "secondary-t6-13-exponential-functions-and-growth-decay",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Divide decimals and rational numbers (162 / 180 = 0.9)",
+     "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponential-log.exponential-means-increasing",
+    "mc.exponential-log.factor-alone-decides-direction",
+    "mc.linear-functions.within-row-ratio-as-growth-factor",
+    "mc.functions-concept.exponential-test-uses-differences"
+   ],
+   "standards": [
+    "HSF-LE.A.1.a",
+    "HSF-LE.A.1.c",
+    "MA.912.F.1.1",
+    "MA.912.AR.5.3",
+    "2A.8A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "explain-signatures",
+   "stage": 1,
+   "order": 5,
+   "title": "Explain why linear and exponential functions produce their table signatures (and why a table alone does not prove the family)",
+   "new_element": "Generic-step argument (comparing f(x+h) with f(x)) explaining why equal intervals give equal differences or equal factors",
+   "cases": "Linear f(x) = mx + c: f(x+h) − f(x) = mh for every x and any step h (step 1 and step 2, negative m). Exponential f(x) = a·b^x: f(x+h)/f(x) = b^h for whole-number steps h (b = 2, 0.5). The direction of the implication: the family guarantees the signature, but a finite table showing the signature is only consistent with the family. Quadratic second differences are checked numerically only; a general proof is outside HSF-LE.A.1.a. The proof logic is taught in this sub-goal. No calculator.",
+   "prior": [
+    {
+     "skill": "First-difference test",
+     "topic": "subgoal:first-differences",
+     "level": "fluent",
+     "role": "foundation"
+    },
+    {
+     "skill": "Ratio test",
+     "topic": "subgoal:ratio-test",
+     "level": "fluent",
+     "role": "foundation"
+    },
+    {
+     "skill": "Simplify linear expressions such as (m(x+h) + c) − (mx + c)",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Exponent rules b^(x+h) = b^x·b^h and b^(x+h)/b^x = b^h",
+     "topic": "secondary-t5-27-integer-exponents-and-scientific-notation",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.finite-data-fixes-unique-rule",
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "HSF-LE.A.1.a"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "factor-to-percent",
+   "stage": 1,
+   "order": 6,
+   "title": "Translate a constant ratio into a percent growth or decay rate per step for a positive quantity",
+   "new_element": "Conversion between growth/decay factor and percent rate per step (positive quantities, a > 0)",
+   "cases": "Positive quantities only (a > 0, as in money, populations, mass): b > 1 (1.08 is +8%), 0 < b < 1 (0.75 is -25%), b > 2 (more than 100% growth); a factor per 1 unit vs a factor per 5-unit step. Contrast item: for a < 0 the percent-growth/decay reading does not describe the function values (the magnitude shrinks by 15% while the values increase), so percent language is not used there. No calculator for the conversions.",
+   "prior": [
+    {
+     "skill": "Ratio test",
+     "topic": "subgoal:ratio-test",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Percent increase and decrease as a multiplier",
+     "topic": "primary.ratios.calculate-percentage-change",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponential-log.factor-alone-decides-direction",
+    "mc.percent.percent-of-read-as-percent-change"
+   ],
+   "standards": [
+    "HSF-LE.A.1.c",
+    "MA.912.AR.5.3",
+    "A.9B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "degenerate-cases",
+   "stage": 1,
+   "order": 7,
+   "title": "Handle boundary tables using the family restrictions, without forcing a family label",
+   "new_element": "Family restrictions (quadratic: a ≠ 0, so nonzero second differences; exponential: a ≠ 0, b > 0, b ≠ 1, so no zero outputs) and their consequences for the tests",
+   "cases": "Constant outputs, including all zeros (first differences 0): consistent with a constant linear function (slope 0). Not quadratic, because second differences must be nonzero. Not exponential, because b ≠ 1 (and an all-zero table has undefined ratios). Zero outputs inside a table: difference tests still apply (a quadratic table can contain 0). A successive-output ratio is undefined only when its denominator is 0. A pure exponential a·b^x with a ≠ 0, b > 0 never outputs 0, so a zero output rules it out. Exponential restrictions a ≠ 0, b > 0, b ≠ 1; quadratic restriction a ≠ 0. No calculator.",
+   "prior": [
+    {
+     "skill": "First-difference test",
+     "topic": "subgoal:first-differences",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Second-difference test",
+     "topic": "subgoal:second-differences",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Ratio test",
+     "topic": "subgoal:ratio-test",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Constant function as a line with slope 0",
+     "topic": "secondary-t6-09-linear-functions-and-slope",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponential-log.constant-ratio-always-exponential",
+    "mc.fractions-concept.zero-numerator-misread",
+    "mc.functions-concept.zero-output-breaks-tests",
+    "mc.functions-concept.zero-second-differences-quadratic"
+   ],
+   "standards": [
+    "HSF-LE.A.1.a",
+    "MA.912.F.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "mixed-classification",
+   "stage": 1,
+   "order": 8,
+   "title": "Classify mixed tables by running the three tests in sequence, including tables that fit none",
+   "new_element": "Decision procedure across the three tests, with 'none of these' as an outcome",
+   "cases": "Linear, quadratic, exponential growth and decay, and cubic or other tables mixed together; exponential tables whose first and second differences are not constant (they form a geometric sequence); tables with a zero output (difference tests still apply; ratios with a zero denominator are undefined); conclusions stated as 'consistent with' a family. Table classification is limited to linear, quadratic and exponential (plus 'none of these'). Calculator allowed for decimal ratios.",
+   "prior": [
+    {
+     "skill": "First-difference test",
+     "topic": "subgoal:first-differences",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Second-difference test",
+     "topic": "subgoal:second-differences",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Ratio test",
+     "topic": "subgoal:ratio-test",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Degenerate-case restrictions",
+     "topic": "subgoal:degenerate-cases",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.forces-known-family",
+    "mc.functions-concept.difference-test-only"
+   ],
+   "standards": [
+    "HSF-LE.A.1",
+    "MA.912.F.1.1",
+    "2A.8A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "compare-outputs",
+   "stage": 2,
+   "order": 9,
+   "title": "Compare linear, quadratic and exponential models at the same input",
+   "new_element": "Comparing different families at a common input",
+   "cases": "Given formulas or aligned tables; nonnegative integer inputs 0-6 without a calculator, technology for larger outputs and decimal bases; models with different initial values",
+   "prior": [
+    {
+     "skill": "Evaluate a function given by a formula with function notation",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate powers and use order of operations",
+     "topic": "primary.numbers.order-of-operations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate a·b^x, including decimal b, on a calculator",
+     "topic": "secondary-t6-13-exponential-functions-and-growth-decay",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponential-log.exponential-always-greater"
+   ],
+   "standards": [
+    "HSF-LE.A.3",
+    "HSF-IF.C.9"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "avg-rate-nonlinear",
+   "stage": 2,
+   "order": 10,
+   "title": "Compute and interpret the average rate of change of a nonlinear function over an interval, including real-world graphs, formulas and tables",
+   "new_element": "Average rate of change over an interval for a nonlinear function (slope of the segment joining the two endpoint points), interpreted with units",
+   "cases": "Quadratic and exponential functions given as formulas, tables, or scaled graphs (read the endpoint values from the graph); real-world contexts such as the height of a ball in feet over seconds or a population over years; intervals of length 1, 2 and 3; positive and negative rates; units stated as output units per input unit (ft/s, people per year); interpretation as the average change over that interval, not a constant rate; the rate drawn as the slope of the segment joining the endpoints; comparison of the rates on two intervals; contrast with the constant rate of a linear function. Calculator allowed for exponential values.",
+   "prior": [
+    {
+     "skill": "Slope as Δy/Δx between two points",
+     "topic": "secondary-t6-09-linear-functions-and-slope",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate the functions at the interval endpoints",
+     "topic": "subgoal:compare-outputs",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read input-output values from a graph with scaled axes",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Interpret slope as a rate with units in context",
+     "topic": "secondary-t6-09-linear-functions-and-slope",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.nonlinear-rate-constant",
+    "mc.functions-concept.average-rate-as-every-moment-rate",
+    "mc.linear-functions.output-value-as-change",
+    "mc.ratio-rate.rate-units-omitted-or-inverted"
+   ],
+   "standards": [
+    "HSF-IF.B.6",
+    "MA.912.F.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "compare-rate-patterns",
+   "stage": 2,
+   "order": 11,
+   "title": "Compare how the rate of change behaves for each family over successive equal intervals",
+   "new_element": "Family-by-family pattern in how the rate of change itself changes",
+   "cases": "Rates over [0,1], [1,2], [2,3], ...: constant (linear), changing by a constant amount (quadratic), changing by a constant factor (exponential); small x vs large x (50x vs 1.1^x on [0,10] and on [70,80], calculator); functions as equations, tables, or one of each",
+   "prior": [
+    {
+     "skill": "Average rate of change of a nonlinear function",
+     "topic": "subgoal:avg-rate-nonlinear",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Mixed-table classification (difference and ratio signatures)",
+     "topic": "subgoal:mixed-classification",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponential-log.exponential-always-has-greater-growth-rate",
+    "mc.linear-functions.slope-as-height"
+   ],
+   "standards": [
+    "HSF-LE.A.3",
+    "HSF-IF.B.6",
+    "HSF-LE.A.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "family-graph-signatures",
+   "stage": 2,
+   "order": 12,
+   "title": "Distinguish the three families by graph features",
+   "new_element": "Graph-feature signatures of the three families",
+   "cases": "Straight line; turning point and symmetry (parabola); no turning point and a horizontal asymptote at y = 0 (unshifted exponential a·b^x); decreasing exponential vs downward parabola vs negative-slope line; graphs drawn by hand and with technology. Shifted exponentials (asymptote other than y = 0) are named in parent-function-gallery and are not used here.",
+   "prior": [
+    {
+     "skill": "Sketch and analyze quadratic graphs: vertex, axis of symmetry, intercepts",
+     "topic": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Graph exponential growth and decay, with the horizontal asymptote",
+     "topic": "secondary-t6-13-exponential-functions-and-growth-decay",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Graph linear functions from slope and intercept",
+     "topic": "secondary-t6-09-linear-functions-and-slope",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponential-log.decay-leveling-off-as-vertex",
+    "mc.functions-concept.every-curved-function-is-quadratic"
+   ],
+   "standards": [
+    "HSF-LE.A.1",
+    "MA.912.F.1.1",
+    "A.9D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "parent-function-gallery",
+   "stage": 2,
+   "order": 13,
+   "title": "Name the function type of an equation or graph from a mixed parent-function set",
+   "new_element": "Classifying an equation or graph as linear, quadratic, cubic, square root, cube root, absolute value or exponential from structural cues and graph signatures",
+   "cases": "Parents f(x) = x, x^2, x^3, √x, ∛x, |x|, 2^x, (1/2)^x and their vertical and horizontal translations and x-axis reflections. Equation cues: degree of the polynomial, the variable in the exponent, the variable under a square or cube root, the variable inside absolute-value bars. Graph signatures: straight line; U-shape with one turning point; S-shape through an inflection point; half-curve starting at an endpoint; V-shape; horizontal asymptote (translated exponentials, e.g. (1/2)^x − 2, have asymptote y = −2, so the raw ratio test does not apply to their tables). In Algebra 1 the cubic, square-root, cube-root and absolute-value parents are given as supplied reference graphs; mastery of those families is not required. Table classification stays limited to linear, quadratic and exponential (mixed-classification). No calculator.",
+   "prior": [
+    {
+     "skill": "Graph-feature signatures of linear, quadratic and exponential functions",
+     "topic": "subgoal:family-graph-signatures",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize a shifted or downward-opening parabola from its equation and graph",
+     "topic": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Recognize an exponential expression (variable in the exponent) and its horizontal asymptote",
+     "topic": "secondary-t6-13-exponential-functions-and-growth-decay",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Identify the degree of a polynomial expression",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.every-curved-function-is-quadratic",
+    "mc.functions-concept.any-exponent-means-quadratic",
+    "mc.functions-concept.square-root-classified-as-quadratic",
+    "mc.functions-concept.transformation-changes-family"
+   ],
+   "standards": [
+    "MA.912.F.1.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "parent-function-gallery-extended",
+   "stage": 2,
+   "order": 14,
+   "title": "Extend the parent-function gallery to logarithmic, rational and piecewise functions",
+   "new_element": "Classifying logarithmic, rational (reciprocal) and piecewise functions by structure and graph, and proposing candidate rules for tables",
+   "cases": "Built after the family topics for those functions: y = log_2 x and y = log x (variable inside the logarithm, vertical asymptote), y = 1/x and its translations (two branches, vertical and horizontal asymptotes), piecewise-defined functions (different rules on different intervals); proposing candidate rules for tables, with the reminder that a finite table need not determine a unique family.",
+   "prior": [
+    {
+     "skill": "Parent-function gallery (Algebra 1 set)",
+     "topic": "subgoal:parent-function-gallery",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Finite data do not determine the family",
+     "topic": "subgoal:explain-signatures",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.logarithmic-curve-called-square-root",
+    "mc.exponential-log.reciprocal-classified-as-exponential-decay",
+    "mc.reasoning-language.finite-data-fixes-unique-rule"
+   ],
+   "standards": [
+    "MA.912.F.1.1"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "compare-linear-pair",
+   "stage": 2,
+   "order": 15,
+   "title": "Compare key features of two linear functions given in different representations",
+   "new_element": "Coordinating two representations (equation, graph, table, written description) to compare key features of two linear functions",
+   "cases": "Pairs of linear functions, each given independently as an equation, graph, table or written description; features: domain and range (including restricted contextual domains such as whole months 0-12), x- and y-intercepts, slope, intervals where positive or negative, increasing or decreasing, end behavior; state which function has the larger or earlier feature (larger slope, earlier x-intercept); name any feature the given information cannot settle (a finite table without a stated rule, a cropped graph). Domain and range written in inequality or interval notation. No calculator.",
+   "prior": [
+    {
+     "skill": "Slope, intercepts and equation of a line from a table, graph or description",
+     "topic": "secondary-t6-09-linear-functions-and-slope",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Domain and range of a function, including interval notation",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Comparing outputs at a common input",
+     "topic": "subgoal:compare-outputs",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.cropped-graph-is-whole",
+    "mc.linear-functions.steepness-ignores-scale",
+    "mc.functions-concept.discrete-quantity-allows-fractions"
+   ],
+   "standards": [
+    "HSF-IF.C.9",
+    "MA.912.F.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "cross-representation",
+   "stage": 2,
+   "order": 16,
+   "title": "Compare key features of a linear and a nonlinear function given in different representations",
+   "new_element": "Key-feature comparison of a linear function with a nonlinear function across representations, including features the given information cannot settle",
+   "cases": "One function as a graph, the other as an equation, table or written description (F-IF.C.9). Features: a given value, domain, range, x- and y-intercepts, slope (for the linear function), the rate on an interval, intervals where each function is increasing, decreasing, positive or negative, end behavior and asymptotes. Pairs in order: linear vs quadratic or exponential; then linear vs another nonlinear function supplied as a graph (absolute value, square root, cubic). Readable axis scales, then scales that differ between graphs. State which function has the larger or earlier feature and name any feature the given information cannot settle (a finite table, a cropped graph). Calculator allowed for exponential values.",
+   "prior": [
+    {
+     "skill": "Linear-pair key-feature comparison",
+     "topic": "subgoal:compare-linear-pair",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Average rate on an interval",
+     "topic": "subgoal:avg-rate-nonlinear",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Graph-feature signatures",
+     "topic": "subgoal:family-graph-signatures",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Parent-function gallery (naming supplied nonlinear graphs)",
+     "topic": "subgoal:parent-function-gallery",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Key features of quadratic graphs: vertex, intercepts, intervals of increase and decrease",
+     "topic": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Exponential key features: y-intercept, horizontal asymptote, end behavior",
+     "topic": "secondary-t6-13-exponential-functions-and-growth-decay",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.cropped-graph-is-whole",
+    "mc.data-displays.compares-across-different-scales",
+    "mc.functions-concept.max-from-listed-values"
+   ],
+   "standards": [
+    "HSF-IF.C.9",
+    "MA.912.F.1.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "eventual-dominance",
+   "stage": 2,
+   "order": 17,
+   "title": "Show with tables or graphs that positive exponential growth a·b^x (a > 0, b > 1) eventually exceeds linear and quadratic functions as x increases without bound",
+   "new_element": "Eventual dominance vs local ordering",
+   "cases": "2^x vs x^2 (2^x larger at 0 and 1, equal at 2, x^2 larger at 3, equal at 4, 2^x larger from 5 on); 1.05^x vs 100x (the line leads for a long stretch; widen the window with technology). Counterexamples excluded from the claim: exponential decay (0.5^x) and negative coefficients (−(1/2)^x increases toward 0 but never exceeds x for x ≥ 0).",
+   "prior": [
+    {
+     "skill": "Rate-pattern comparison (additive vs multiplicative change)",
+     "topic": "subgoal:compare-rate-patterns",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Cross-representation comparison",
+     "topic": "subgoal:cross-representation",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponential-log.any-increasing-exponential-dominates",
+    "mc.functions-concept.generalizes-comparison-from-one-input",
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "HSF-LE.A.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "crossover-estimate",
+   "stage": 2,
+   "order": 18,
+   "title": "Estimate the last crossover of an exponential and a polynomial function in a stated domain",
+   "new_element": "Locating the final crossover point with technology, or reporting that none exists in the domain",
+   "cases": "2^x vs x^2 on x ≥ 0 (last crossover x = 4); 1.05^x vs 100x (about x ≈ 203); 3^x vs x^2 on x ≥ 0 (the exponential is larger throughout, so no crossover). Graphing calculator or Desmos.",
+   "prior": [
+    {
+     "skill": "Eventual dominance vs local ordering",
+     "topic": "subgoal:eventual-dominance",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate a·b^x on a calculator",
+     "topic": "secondary-t6-13-exponential-functions-and-growth-decay",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.first-crossover-is-last",
+    "mc.functions-concept.generalizes-comparison-from-one-input"
+   ],
+   "standards": [
+    "HSF-LE.A.3"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "context-linear",
+   "stage": 3,
+   "order": 19,
+   "title": "Choose a linear model from a constant-addition situation",
+   "new_element": "Mapping 'same amount per equal interval' context language to the linear family",
+   "cases": "Fixed fee plus a constant cost per unit ($15 plus $4 per hour); steady filling or draining (gallons per minute); decreasing cases; state the interval where the rate stays fixed. No calculator.",
+   "prior": [
+    {
+     "skill": "First-difference signature",
+     "topic": "subgoal:first-differences",
+     "level": "fluent",
+     "role": "foundation"
+    },
+    {
+     "skill": "Interpret slope and intercept as quantities with units in context",
+     "topic": "secondary-t6-09-linear-functions-and-slope",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.scales-non-proportional"
+   ],
+   "standards": [
+    "HSF-LE.A.1.b",
+    "MA.912.F.1.8"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "context-exponential",
+   "stage": 3,
+   "order": 20,
+   "title": "Choose an exponential model from a constant-percent-change situation",
+   "new_element": "Mapping 'same percent per equal interval' context language to the exponential family",
+   "cases": "Constant percent growth or decay per equal time interval of a positive quantity (3% interest per year in dollars, depreciation, population); factors 1.1, 1.2, 0.9, 0.8; simple vs compound interest; '+5% per year' vs '+$5 per year'; a recurring percent change vs a one-time multiplier such as sales tax; contexts that only sound exponential ('grows faster and faster'). Calculator allowed.",
+   "prior": [
+    {
+     "skill": "Factor-to-percent conversion",
+     "topic": "subgoal:factor-to-percent",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Linear context choice (the contrasting mechanism)",
+     "topic": "subgoal:context-linear",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponential-log.constant-factor-as-constant-amount",
+    "mc.percent.adds-successive-percent-changes"
+   ],
+   "standards": [
+    "HSF-LE.A.1.c",
+    "MA.912.F.1.8",
+    "MA.912.AR.5.3",
+    "A.9B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "context-quadratic-product",
+   "stage": 3,
+   "order": 21,
+   "title": "Choose a quadratic model when the quantity is a product of two linear expressions that both change with the input",
+   "new_element": "A product of two nonconstant linear expressions in the same input (nonzero product of slopes) as a quadratic mechanism",
+   "cases": "Square area vs side length (s·s, ft^2); rectangle with length x + 2 and width 12 − x (both dimensions change, product of slopes nonzero); revenue with a stated linear price-demand rule (quantity sold = 200 − 4p at price p dollars, so R = p(200 − 4p)). Contrasts that are not quadratic: revenue at a fixed price (linear in quantity); a rectangle with one fixed side (linear). No calculator.",
+   "prior": [
+    {
+     "skill": "Multiply two linear expressions and identify the x^2 term",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Quadratic functions in context (area)",
+     "topic": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Linear context choice (contrast case)",
+     "topic": "subgoal:context-linear",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.family-from-rough-shape",
+    "mc.functions-concept.product-means-quadratic"
+   ],
+   "standards": [
+    "MA.912.F.1.8",
+    "HSS-ID.B.6.a"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "context-quadratic-rate",
+   "stage": 3,
+   "order": 22,
+   "title": "Choose a quadratic model when the rate of change changes by a constant nonzero amount per equal interval",
+   "new_element": "Mapping 'the rate changes by the same amount each equal interval' context language to the quadratic family",
+   "cases": "Free fall from rest under an idealized constant-gravity model with air resistance neglected (speed increases 32 ft/s each second, distance 16t^2 ft); uniform acceleration from rest; a savings plan whose weekly deposit grows by $2 each week (total saved is quadratic in weeks). Contrast: rate constant (linear); rate multiplied by a constant factor (exponential). No calculator.",
+   "prior": [
+    {
+     "skill": "Second-difference signature",
+     "topic": "subgoal:second-differences",
+     "level": "fluent",
+     "role": "foundation"
+    },
+    {
+     "skill": "Rate-pattern comparison (rates changing by a constant amount vs a constant factor)",
+     "topic": "subgoal:compare-rate-patterns",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Quadratic functions in context (projectile)",
+     "topic": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.family-from-rough-shape",
+    "mc.reasoning-language.finite-data-fixes-unique-rule"
+   ],
+   "standards": [
+    "MA.912.F.1.8",
+    "HSS-ID.B.6.a"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "finite-data-nonunique",
+   "stage": 3,
+   "order": 23,
+   "title": "Recognize when a few data points do not determine the family",
+   "new_element": "Non-uniqueness of model choice from finite observations",
+   "cases": "Two or three observations; candidate models that agree on the observed inputs; deciding which additional input or context fact would separate them. No calculator.",
+   "prior": [
+    {
+     "skill": "Mixed-table classification",
+     "topic": "subgoal:mixed-classification",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Comparing outputs at a common input",
+     "topic": "subgoal:compare-outputs",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signature implies consistency, not proof",
+     "topic": "subgoal:explain-signatures",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.finite-data-fixes-unique-rule"
+   ],
+   "standards": [
+    "HSS-ID.B.6.a",
+    "HSF-LE.A.1",
+    "2A.8A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "noisy-data",
+   "stage": 3,
+   "order": 24,
+   "title": "Choose a family from noisy real data using approximate differences or ratios, scatter-plot shape and supplied candidate models",
+   "new_element": "Tolerance for approximate patterns in real data",
+   "cases": "Measured data with rounding; a stated tolerance; supplied candidate predictions (no regression); unequal time steps, handled only by comparing supplied candidate predictions at the actual inputs (no raw difference or ratio tests, no divided differences or per-unit factor normalization); small samples where two families look alike; population every 5 years with ratios 1.09-1.12. Calculator allowed.",
+   "prior": [
+    {
+     "skill": "Finite-data non-uniqueness",
+     "topic": "subgoal:finite-data-nonunique",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read a scatter plot (form, outliers) and compare observed values with predictions",
+     "topic": "secondary-t5-40-scatter-plots-and-bivariate-data",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Mixed-table classification",
+     "topic": "subgoal:mixed-classification",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Equal-spacing check (decides whether raw tests or candidate comparison is used)",
+     "topic": "subgoal:equal-spacing",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.initial-rows-only-model-check",
+    "mc.linear-functions.ignores-input-step",
+    "mc.statistics.expects-points-on-fitted-line"
+   ],
+   "standards": [
+    "HSS-ID.B.6.a",
+    "MA.912.F.1.8",
+    "2A.8A",
+    "2A.8C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "model-domain",
+   "stage": 3,
+   "order": 25,
+   "title": "Restrict a chosen model to a domain that makes sense in context",
+   "new_element": "Contextual limits on where a model is valid",
+   "cases": "Discrete counts, nonnegative lengths, finite capacities, the observed time range; growth that cannot continue forever; rejecting impossible extrapolations even when the data fit well; domain written in inequality or interval notation. No calculator.",
+   "prior": [
+    {
+     "skill": "Domain and the meaning of input and output in a function",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Context-based family choice",
+     "topic": "subgoal:context-linear",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Noisy-data choice",
+     "topic": "subgoal:noisy-data",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.extrapolates-model"
+   ],
+   "standards": [
+    "HSF-IF.B.5",
+    "2A.8C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "justify-choice",
+   "stage": 3,
+   "order": 26,
+   "title": "Write a complete justification of the chosen family",
+   "new_element": "Coordinated justification: numerical pattern plus context mechanism plus stated limitation",
+   "cases": "Mixed linear, quadratic and exponential cases; exact and approximate data; at least one insufficient-evidence case and one case where none of the three fits; candidate formulas supplied when fitting would add new mathematics (no regression). Calculator allowed.",
+   "prior": [
+    {
+     "skill": "Mixed-table classification",
+     "topic": "subgoal:mixed-classification",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Linear context choice",
+     "topic": "subgoal:context-linear",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Exponential context choice",
+     "topic": "subgoal:context-exponential",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Quadratic context choice: product mechanism",
+     "topic": "subgoal:context-quadratic-product",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Quadratic context choice: constantly changing rate",
+     "topic": "subgoal:context-quadratic-rate",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Finite-data non-uniqueness",
+     "topic": "subgoal:finite-data-nonunique",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Noisy-data choice",
+     "topic": "subgoal:noisy-data",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Model domain",
+     "topic": "subgoal:model-domain",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.restates-or-asserts-instead-of-reason"
+   ],
+   "standards": [
+    "HSF-LE.A.1",
+    "HSS-ID.B.6.a",
+    "MA.912.F.1.8",
+    "2A.8A"
+   ],
+   "scope": "core"
+  }
+ ]
+}

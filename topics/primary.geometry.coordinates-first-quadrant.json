@@ -1,0 +1,733 @@
+{
+ "id": "primary.geometry.coordinates-first-quadrant",
+ "title": "Read and plot coordinates in the first quadrant (including the positive axes)",
+ "strand": "Geometry",
+ "grade": "5",
+ "grade_note": "5",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Describe how two perpendicular number lines, the x-axis and the y-axis, with a shared zero at the origin define a coordinate system on the plane, with grid lines parallel to the axes. Explain an ordered pair (x, y) as two positions measured from that shared origin: x is the horizontal position (how far right, the distance from the y-axis) and y is the vertical position (how far up, the distance from the x-axis). Measured by labeling axes and origin on blank grids and by naming, for 4 of 5 points, which entry is read on which axis and how far the point is from each axis."
+  },
+  {
+   "stage": 2,
+   "text": "Plot a given ordered pair, and name the coordinates of a given point, in the first quadrant, including points on the positive axes and the origin. (a) Core: unit grids with whole-number coordinates 0-10. (b) Required: axes scaled by 2, 5 or 10 with coordinates up to 50 (up to 100 by 10s), first with the same scale on both axes and then with different scales on x and y. (c) Optional extension: halves and fourths between grid lines, within 0-2. Measured by mixed read/plot sets (provisional thresholds, to calibrate in pilot)."
+  },
+  {
+   "stage": 3,
+   "text": "Using a pair and its swap, such as (2, 5) and (5, 2), explain why they name different points when the coordinates differ and the same point when they are equal, and why the order of the entries is not the order of travel. Represent a simple real-world situation with a point, first on a unit-scale map and then on a graph with scaled (possibly different) axes, writing a sentence that states what each coordinate means with its quantity and unit."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "5.G.A.1",
+   "5.G.A.2"
+  ],
+  "teks": [
+   "5.8A",
+   "5.8B",
+   "5.8C"
+  ],
+  "best": [
+   "MA.5.GR.4.1",
+   "MA.5.GR.4.2"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.numbers.number-sense-to-100",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "number-line-check",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.geometry.lines-planes-parallel-perpendicular-intersecting",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "axes-frame",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.data.read-bar-graph",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "common-nonunit-scale",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.fractions.fractions-on-number-line",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "half-unit-coordinates",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.geometry.spatial-words-basic",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "planar-directions",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "number-line-check",
+   "stage": 1,
+   "order": 1,
+   "title": "Entry check and bridge: locate whole numbers as positions from 0 on a horizontal number line",
+   "new_element": "Whole numbers as counts of unit intervals from 0 on a horizontal number line (checked here and re-taught if needed, because no source stage in the graph guarantees 2.MD.B.6)",
+   "cases": "Diagnostic first: 6 locate/read items, 0-20, on a unit-scaled horizontal line, including the 0 tick, an item where the start is not marked 1, and one 'how many jumps from 0' item. Students who pass go on. Students who miss 2 or more get a short bridge: a ruler-like line, jumps from 0, counting intervals rather than tick marks. Then a parallel retest. No calculator.",
+   "prior": [
+    {
+     "skill": "Read and order whole-number numerals 0-20, and multiples of 5 and 10 to 100 (numeral slice of number sense to 100)",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.count.counts-points-not-intervals",
+    "mc.measurement-units.numeral-as-mark-label"
+   ],
+   "standards": [
+    "5.G.A.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "axis-number-lines",
+   "stage": 1,
+   "order": 2,
+   "title": "Locate whole numbers as positions from 0 on a vertical number line, mixed with horizontal ones",
+   "new_element": "A number line oriented vertically, read upward from 0 (the same number-line meaning in the second direction)",
+   "cases": "Numbers 0-20 on unit-scaled lines drawn vertically, then mixed with horizontal lines. Marks go on tick marks, never in the spaces. Items start at the 0 tick and count intervals. Entered only after passing number-line-check.",
+   "prior": [
+    {
+     "skill": "Whole numbers as positions from 0 on a horizontal number line",
+     "topic": "subgoal:number-line-check",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.count.counts-points-not-intervals",
+    "mc.count.counts-from-wrong-end"
+   ],
+   "standards": [
+    "5.G.A.1",
+    "MA.5.GR.4.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "axes-frame",
+   "stage": 1,
+   "order": 3,
+   "title": "Describe the coordinate system: two perpendicular number lines (x-axis, y-axis) sharing 0 at the origin, numbered at the grid lines",
+   "new_element": "A shared-origin frame of two perpendicular number lines (x-axis, y-axis, origin) that defines a coordinate system on the plane",
+   "cases": "Pre-drawn 10-by-10 grid with axes to label 0-10; one diagram with an inconsistent zero to critique; origin labeled once, shared by both axes; one contrast with a letter-number cell grid (Battleship-style 'B4') that names cells, not points.",
+   "prior": [
+    {
+     "skill": "Positions from 0 on horizontal and vertical number lines",
+     "topic": "subgoal:axis-number-lines",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize perpendicular lines and horizontal vs vertical orientation (4.G.A.1 subset)",
+     "topic": "primary.geometry.lines-planes-parallel-perpendicular-intersecting",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.count.counts-points-not-intervals",
+    "mc.coordinate-geometry.grid-cells-instead-of-lines"
+   ],
+   "standards": [
+    "5.G.A.1",
+    "5.8A",
+    "MA.5.GR.4.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "planar-directions",
+   "stage": 1,
+   "order": 4,
+   "title": "Name and follow right/left along the x-axis and up/down along the y-axis on a labeled diagram (taught and checked in-topic)",
+   "new_element": "Right/left and up/down as moves parallel to the x-axis and the y-axis on a fixed, labeled diagram",
+   "cases": "Labeled grid with axes and direction arrows ('right' on the x-axis, 'up' on the y-axis); move a counter a given number of units right, left, up or down along grid lines; name the direction of a move shown by an arrow; diagram fixed on the page, no rotated frames and no other person's left/right. Short check of 6 items; students who miss 2 or more get a bridge with arrow labels and a retest.",
+   "prior": [
+    {
+     "skill": "Coordinate frame with shared origin",
+     "topic": "subgoal:axes-frame",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Left/right and up/down words (own-body left/right, Grade 1 level)",
+     "topic": "primary.geometry.spatial-words-basic",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.imprecise-direction-words-on-grid",
+    "mc.coordinate-geometry.left-right-confused-on-grid",
+    "mc.coordinate-geometry.fixed-frame-for-relative-directions"
+   ],
+   "standards": [
+    "5.G.A.1",
+    "5.8A",
+    "MA.5.GR.4.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "grid-lines-to-axes",
+   "stage": 1,
+   "order": 5,
+   "title": "Follow a grid line from an intersection straight to the axis it meets (grid spatial structuring check)",
+   "new_element": "Grid lines as aligned rows and columns parallel to the axes, each meeting one axis at a single labeled number",
+   "cases": "Brief diagnostic: from a marked intersection, trace the vertical grid line down to the x-axis and the horizontal grid line across to the y-axis; name the axis label where each lands; mark 'all intersections on the same column'. Points far from both axes. Students who drift to a neighboring line get a short bridge (highlighted rows and columns, a ruler or straightedge as guide), then a retest. No area or multiplication content.",
+   "prior": [
+    {
+     "skill": "Coordinate frame with shared origin, numbered at grid lines",
+     "topic": "subgoal:axes-frame",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Follow up/down and left/right moves on a labeled diagram",
+     "topic": "subgoal:planar-directions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize parallel lines and lines that intersect (4.G.A.1 subset)",
+     "topic": "primary.geometry.lines-planes-parallel-perpendicular-intersecting",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.line-slip",
+    "mc.coordinate-geometry.grid-cells-instead-of-lines"
+   ],
+   "standards": [
+    "5.G.A.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "x-coordinate-horizontal",
+   "stage": 1,
+   "order": 6,
+   "title": "Interpret the x-coordinate as the horizontal position: distance right of the origin, read on the x-axis",
+   "new_element": "The x-coordinate = horizontal position measured from the origin along the x-axis",
+   "cases": "Grid intersections with x from 0 to 10, including points high above the x-axis where students follow the grid line down to read x.",
+   "prior": [
+    {
+     "skill": "Coordinate frame with shared origin",
+     "topic": "subgoal:axes-frame",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Follow a grid line to the axis it meets",
+     "topic": "subgoal:grid-lines-to-axes",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Right/left along the x-axis direction on a labeled diagram",
+     "topic": "subgoal:planar-directions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.line-slip",
+    "mc.coordinate-geometry.grid-cells-instead-of-lines"
+   ],
+   "standards": [
+    "5.G.A.1",
+    "5.8A",
+    "MA.5.GR.4.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "y-coordinate-vertical",
+   "stage": 1,
+   "order": 7,
+   "title": "Interpret the y-coordinate as the vertical position: distance above the origin, read on the y-axis",
+   "new_element": "The y-coordinate = vertical position measured from the origin along the y-axis",
+   "cases": "Grid intersections with y from 0 to 10, including points far to the right of the y-axis where students follow the grid line across to read y; contrasted with the x-reading on the same points.",
+   "prior": [
+    {
+     "skill": "x-coordinate as horizontal position (parallel structure)",
+     "topic": "subgoal:x-coordinate-horizontal",
+     "level": "understood",
+     "role": "transfer"
+    },
+    {
+     "skill": "Follow a grid line to the axis it meets",
+     "topic": "subgoal:grid-lines-to-axes",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Up/down along the y-axis direction on a labeled diagram",
+     "topic": "subgoal:planar-directions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.line-slip",
+    "mc.coordinate-geometry.both-coordinates-from-one-axis"
+   ],
+   "standards": [
+    "5.G.A.1",
+    "5.8A",
+    "MA.5.GR.4.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "ordered-pair-notation",
+   "stage": 1,
+   "order": 8,
+   "title": "Read ordered-pair notation (x, y): the first entry is the x-coordinate, the second the y-coordinate",
+   "new_element": "Ordered-pair notation (x, y) with the x-first convention",
+   "cases": "Pairs with unequal entries first, e.g. (3, 7); parentheses and comma (US notation, never a semicolon separator); each entry matched to its axis on a drawn point.",
+   "prior": [
+    {
+     "skill": "x-coordinate as horizontal position",
+     "topic": "subgoal:x-coordinate-horizontal",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "y-coordinate as vertical position",
+     "topic": "subgoal:y-coordinate-vertical",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.reverses-coordinate-order",
+    "mc.coordinate-geometry.ordered-pair-as-unordered"
+   ],
+   "standards": [
+    "5.G.A.1",
+    "5.8A",
+    "5.8B",
+    "MA.5.GR.4.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "distance-from-opposite-axis",
+   "stage": 1,
+   "order": 9,
+   "title": "Connect each coordinate to the perpendicular distance from the opposite axis",
+   "new_element": "Distance-from-axis reading: x = distance from the y-axis, y = distance from the x-axis",
+   "cases": "Positive whole-number points on unit grids with horizontal and vertical guide segments drawn to the axes; no diagonal distance from the origin.",
+   "prior": [
+    {
+     "skill": "Ordered-pair notation and roles of the two entries",
+     "topic": "subgoal:ordered-pair-notation",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Lengths as counts of unit intervals",
+     "topic": "subgoal:axis-number-lines",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.x-coordinate-as-distance-from-x-axis"
+   ],
+   "standards": [
+    "5.G.A.1",
+    "5.8A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "plot-whole-pairs",
+   "stage": 2,
+   "order": 10,
+   "title": "Plot a given ordered pair with whole-number coordinates 1-10 on a unit grid",
+   "new_element": "Executing the pair-to-point procedure: both entries are measured from the shared origin (not from the previously plotted point)",
+   "cases": "Pairs with x < y, x > y and x = y; one point at a time before lists; points plotted at intersections, not in cells. Introductory method: from the origin, move right x (parallel to the x-axis), then up y (parallel to the y-axis). Also shown: finding x on the x-axis and y on the y-axis and following both grid lines to where they cross, which gives the same point. No calculator.",
+   "prior": [
+    {
+     "skill": "Ordered-pair notation (x, y)",
+     "topic": "subgoal:ordered-pair-notation",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Locate whole numbers on horizontal and vertical number lines",
+     "topic": "subgoal:axis-number-lines",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Right and up moves on a labeled diagram",
+     "topic": "subgoal:planar-directions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.count.counts-points-not-intervals",
+    "mc.coordinate-geometry.plots-from-previous-point",
+    "mc.coordinate-geometry.grid-cells-instead-of-lines",
+    "mc.coordinate-geometry.reverses-coordinate-order"
+   ],
+   "standards": [
+    "5.G.A.1",
+    "5.G.A.2",
+    "5.8A",
+    "5.8B",
+    "MA.5.GR.4.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "read-point-coordinates",
+   "stage": 2,
+   "order": 11,
+   "title": "Name the coordinates of a plotted point (inverse of plotting)",
+   "new_element": "Reverse direction: point to ordered pair",
+   "cases": "Unit-grid intersection points with coordinates 1-10, including points far from both axes; varied point letters; mixed with plotting items so both directions are practiced together.",
+   "prior": [
+    {
+     "skill": "Plot whole-number pairs",
+     "topic": "subgoal:plot-whole-pairs",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read positions on horizontal and vertical number lines",
+     "topic": "subgoal:axis-number-lines",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.grid-cells-instead-of-lines",
+    "mc.coordinate-geometry.reverses-coordinate-order",
+    "mc.coordinate-geometry.point-label-used-as-coordinate-information"
+   ],
+   "standards": [
+    "5.G.A.1",
+    "5.G.A.2",
+    "MA.5.GR.4.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "zero-coordinates",
+   "stage": 2,
+   "order": 12,
+   "title": "Read and plot points with a zero coordinate: on the positive axes and at the origin",
+   "new_element": "A coordinate of 0 means no distance in that direction (points on the axes)",
+   "cases": "(0, 0), (a, 0) on the x-axis, (0, b) on the y-axis, a and b from 1-10, mixed with interior points in combined read/plot sets.",
+   "prior": [
+    {
+     "skill": "Plot whole-number pairs",
+     "topic": "subgoal:plot-whole-pairs",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read coordinates of a point",
+     "topic": "subgoal:read-point-coordinates",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.every-point-off-axes",
+    "mc.coordinate-geometry.fixed-x-read-as-horizontal"
+   ],
+   "standards": [
+    "5.G.A.1",
+    "5.G.A.2",
+    "5.8A",
+    "MA.5.GR.4.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "common-nonunit-scale",
+   "stage": 2,
+   "order": 13,
+   "title": "Read and plot on axes that share a scale other than 1 (by 2, 5 or 10)",
+   "new_element": "Axis scale interval (each grid line is worth the scale, not 1)",
+   "cases": "Both axes by 2, then by 5, then by 10; coordinates 0-50 (0-100 by 10s) at labeled or readily inferred grid lines, including zero cases. Students state the interval before working. No calculator.",
+   "prior": [
+    {
+     "skill": "Read and plot whole-number coordinates including zero cases on unit grids",
+     "topic": "subgoal:zero-coordinates",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read a scaled axis by skip-counting the interval (3.MD.B.3)",
+     "topic": "primary.data.read-bar-graph",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.misjudges-interval-value"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "MA.5.GR.4.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "independent-axis-scales",
+   "stage": 2,
+   "order": 14,
+   "title": "Read and plot when the two axes use different scales (required)",
+   "new_element": "Independent scales on the two axes",
+   "cases": "x by 1 with y by 10; x by 2 with y by 5; each axis uniform within itself; coordinates within 0-50 (0-100 by 10s).",
+   "prior": [
+    {
+     "skill": "Read and plot on a common non-unit scale",
+     "topic": "subgoal:common-nonunit-scale",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.both-axes-same-scale"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "MA.5.GR.4.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "half-unit-coordinates",
+   "stage": 2,
+   "order": 15,
+   "title": "(Optional extension) Read and plot fractional coordinates between grid lines, within 0-2",
+   "new_element": "Non-whole coordinate values located between grid lines",
+   "cases": "Unit grids subdivided into halves, then fourths. Fractional coordinates only between 0 and 2 on each axis, written as fractions, e.g. (3/2, 2), (1/2, 3/4); mixed-number form accepted only if the class already uses it. Whole-number coordinates beyond 2 may accompany a fractional one on the other axis. Fractional values beyond 2 only after a separate transfer check that the same halves and fourths repeat in every unit interval. No decimal coordinates in this topic. Taken only by students doing the extension; its fractions prerequisite gates this sub-goal only, never the whole-number core or the rest of stage 2.",
+   "prior": [
+    {
+     "skill": "Read and plot whole-number coordinates including zero",
+     "topic": "subgoal:zero-coordinates",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Locate halves and fourths between 0 and 2 on a number line (3.NF.A.2)",
+     "topic": "primary.fractions.fractions-on-number-line",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.fractions-concept.subdivision-read-as-whole-unit",
+    "mc.coordinate-geometry.discards-fractional-coordinate-part"
+   ],
+   "standards": [
+    "5.G.A.1",
+    "5.G.A.2"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "interpret-point-in-context",
+   "stage": 3,
+   "order": 16,
+   "title": "Represent a simple situation with a point on a unit-scale grid and interpret both coordinates with their labels and units",
+   "new_element": "Axes carry named quantities with units, so each coordinate has a contextual meaning",
+   "cases": "Labeled US maps or plans on unit scale (blocks east, blocks north from a starting corner); one or a few points at a time; axis labels supplied; includes a point with a 0 coordinate (on a street that meets the start). No input-output tables (whole tables belong to primary.patterns.table-to-graph).",
+   "prior": [
+    {
+     "skill": "Read coordinates of a point",
+     "topic": "subgoal:read-point-coordinates",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Plot whole-number pairs",
+     "topic": "subgoal:plot-whole-pairs",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Points with a zero coordinate",
+     "topic": "subgoal:zero-coordinates",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.plotted-point-without-coordinate-meanings",
+    "mc.coordinate-geometry.reverses-coordinate-order"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "5.8C",
+    "MA.5.GR.4.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "swap-changes-point",
+   "stage": 3,
+   "order": 17,
+   "title": "Explain why (a, b) and (b, a) are different points when a and b differ",
+   "new_element": "Justifying coordinate order by contrasting a pair with its swap",
+   "cases": "Unit scale, whole numbers 0-10: (2, 5) vs (5, 2), then a zero pair such as (0, 3) vs (3, 0); optionally a map pair (3 east, 5 north vs 5 east, 3 north) as a related task.",
+   "prior": [
+    {
+     "skill": "Distance from the opposite axis",
+     "topic": "subgoal:distance-from-opposite-axis",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Plot and read whole-number points including zero",
+     "topic": "subgoal:zero-coordinates",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.ordered-pair-as-unordered"
+   ],
+   "standards": [
+    "5.G.A.1",
+    "5.8B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "equal-coordinate-exception",
+   "stage": 3,
+   "order": 18,
+   "title": "Identify when swapping the coordinates leaves the point unchanged",
+   "new_element": "The equal-coordinate exception (swap changes nothing exactly when a = b)",
+   "cases": "Equal-entry pairs such as (4, 4) and (0, 0) mixed with unequal pairs; verbal generalization only, no reflection vocabulary.",
+   "prior": [
+    {
+     "skill": "Explain unequal-coordinate swaps",
+     "topic": "subgoal:swap-changes-point",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Recognize equal and unequal whole numbers",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.swapping-always-new-point"
+   ],
+   "standards": [
+    "5.G.A.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "entry-order-vs-path-order",
+   "stage": 3,
+   "order": 19,
+   "title": "Distinguish the order of the entries from the order of movements",
+   "new_element": "Coordinate order fixes which entry belongs to which axis, not which way you travel first",
+   "cases": "Unit grid, whole numbers 1-10: compare 'right then up', 'up then right' and 'read both axis values and follow the grid lines to their crossing' to the same point, and contrast with plotting the swapped pair.",
+   "prior": [
+    {
+     "skill": "Explain swapped pairs by axis assignment",
+     "topic": "subgoal:swap-changes-point",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Plot whole-number points",
+     "topic": "subgoal:plot-whole-pairs",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.movement-order-matches-coordinate-order"
+   ],
+   "standards": [
+    "5.G.A.1",
+    "5.8B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "interpret-scaled-context",
+   "stage": 3,
+   "order": 20,
+   "title": "Interpret a point on a quantity graph with scaled axes, including different scales on x and y",
+   "new_element": "Reading a coordinate as a quantity value through its axis scale (each grid line is worth the scale in that axis's unit)",
+   "cases": "Labeled quantity graphs, one or a few points: common scale first (e.g. minutes and laps, both by 5), then different scales (hours worked by 1, dollars earned by 10); axis labels and US units supplied ($, miles, °F); whole tables of pairs are left to table-to-graph. Optional related task: what the swapped pair would mean. No calculator.",
+   "prior": [
+    {
+     "skill": "Contextual meaning of coordinates on a unit-scale grid",
+     "topic": "subgoal:interpret-point-in-context",
+     "level": "understood",
+     "role": "transfer"
+    },
+    {
+     "skill": "Read and plot on a common non-unit scale",
+     "topic": "subgoal:common-nonunit-scale",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read and plot with different scales on the two axes",
+     "topic": "subgoal:independent-axis-scales",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.reverses-coordinate-order",
+    "mc.measurement-units.misjudges-interval-value"
+   ],
+   "standards": [
+    "5.G.A.2",
+    "5.8C",
+    "MA.5.GR.4.2"
+   ],
+   "scope": "core"
+  }
+ ]
+}

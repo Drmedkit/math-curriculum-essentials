@@ -1,0 +1,781 @@
+{
+ "id": "primary.geometry.enlarge-reduce-scale-factor",
+ "title": "Enlarge and reduce with a scale factor (scaled copies)",
+ "strand": "Geometry",
+ "grade": "7",
+ "grade_note": "7",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Explain that a scaled copy multiplies every length of the original by the same scale factor k (adding the same amount to every side does not in general give a scaled copy; the test is a common multiplier), match corresponding parts, state that corresponding angle measures are unchanged, and tell from a fraction or whole-number k alone whether the copy is larger (k > 1), the same size (k = 1) or smaller (0 < k < 1), correctly on at least 4 of 5 items per element."
+  },
+  {
+   "stage": 2,
+   "text": "Given a figure with whole-number labeled lengths and a positive scale factor (whole number, unit fraction, simple non-unit fraction, or a friendly decimal such as 1.5, 2.5 or 0.75), compute every corresponding length, accepting any equivalent answer form. Construct grid copies of rectilinear figures with whole-number factors and with unit fractions whose results land on grid points, and of figures with slanted sides by scaling each horizontal and vertical vertex move (whole-number factors and 1/2); slanted side lengths are not calculated."
+  },
+  {
+   "stage": 3,
+   "text": "Decide whether one figure is a scaled copy of another: find the scale factor from corresponding sides and use it (or its reciprocal) to find missing sides, show that a claimed or attempted enlargement or reduction fails when the ratios of corresponding sides are not all equal, explain why equal side ratios are enough for triangles but not for other polygons unless corresponding angles match, and justify the verdict with a correction in a real resizing context (photo, poster, screenshot)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "7.G.A.1",
+   "7.RP.A.2.a",
+   "7.RP.A.2.b",
+   "5.NF.B.5.a",
+   "5.NF.B.5.b"
+  ],
+  "teks": [
+   "7.5A",
+   "7.5C",
+   "7.4C",
+   "6.5A"
+  ],
+  "best": [
+   "MA.7.GR.1.5",
+   "MA.7.AR.4.1",
+   "MA.7.AR.4.2",
+   "MA.5.FR.2.3"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.geometry.enlarge-reduce-shapes-informal",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "scaled-vs-distorted",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.ratios.equivalent-ratios",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "find-factor-from-pair",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.ratios.equivalent-ratios",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "scaled-vs-distorted",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.fractions.multiply-fraction-by-fraction",
+   "from_stage": 3,
+   "to_stage": 1,
+   "to_subgoal": "predict-size-from-factor",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.fractions.multiply-whole-number-by-fraction",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "reduce-unit-fraction",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.decimal-multiplication-simple",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "noninteger-factors",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.fractions.fractions-as-division",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "find-factor-from-pair",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.geometry.2d-shape-properties-sides-angles",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "corresponding-parts",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.geometry.angle-types",
+   "from_stage": 3,
+   "to_stage": 1,
+   "to_subgoal": "angles-preserved",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.geometry.measuring-angles",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "angles-preserved",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "scaled-vs-distorted",
+   "stage": 1,
+   "order": 1,
+   "title": "Tell scaled copies from distorted copies: every length is multiplied by the same number",
+   "new_element": "A scaled copy multiplies every length by the same number; adding the same amount to every side does not in general give a scaled copy (it only coincides with one in special cases, such as a square)",
+   "cases": "Grid figures (rectangles, L-shapes, letter shapes) with whole-number labeled lengths 1-10. Scaled copies with factors 2 and 3, set against copies stretched in one direction only and non-square copies with the same amount added to every side. Includes one square whose sides go from 2 to 4: the change can be described as '+2', but it is a scaled copy because every length is also multiplied by 2. No calculator.",
+   "prior": [
+    {
+     "skill": "Common multiplier between equivalent pairs (multiplicative, not additive, comparison)",
+     "topic": "primary.ratios.equivalent-ratios",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Ratio language ('times as long as')",
+     "topic": "primary.ratios.ratio-language-per-out-of-of",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Multiplication facts within 100",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.addition-never-allowed",
+    "mc.ratio-rate.additive-keep-difference"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "7.RP.A.2.a",
+    "7.5A",
+    "MA.7.GR.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "corresponding-parts",
+   "stage": 1,
+   "order": 2,
+   "title": "Identify corresponding vertices and sides of an original and its copy",
+   "new_element": "Correspondence of parts (sides are matched by their endpoints, not by where they sit on the page)",
+   "cases": "Explicit vertex matching (A->A', or A->P, B->Q, ...). Copies in the same orientation first, then copies rotated 90 or 180 degrees, then reflected copies. Triangles and quadrilaterals.",
+   "prior": [
+    {
+     "skill": "Recognize sides, vertices and angles as parts of a polygon",
+     "topic": "primary.geometry.2d-shape-properties-sides-angles",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Scaled copy as uniform multiplication",
+     "topic": "subgoal:scaled-vs-distorted",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.matches-parts-by-position-or-letters"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "7.5A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "name-scale-factor",
+   "stage": 1,
+   "order": 3,
+   "title": "Name the scale factor as the multiplier from original to copy (whole-number factors)",
+   "new_element": "The term 'scale factor' as the directed multiplier from original to copy",
+   "cases": "Factors 2, 3, 4, 5 and 10. Original lengths 1-10 grid units, so every product and every recovered factor stays within the multiplication and division facts. Figures shown side by side with the direction (original -> copy) stated. No calculator.",
+   "prior": [
+    {
+     "skill": "Correspondence of parts",
+     "topic": "subgoal:corresponding-parts",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multiplication facts",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Division facts (unknown factor)",
+     "topic": "primary.numbers.division-facts",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.scale-factor-inverted",
+    "mc.mul-div.factor-reported-as-difference"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "6.5A",
+    "MA.7.GR.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "predict-size-from-factor",
+   "stage": 1,
+   "order": 4,
+   "title": "Predict from the factor alone whether the copy is larger, the same size, or smaller",
+   "new_element": "A scale factor between 0 and 1 gives a reduction; k = 1 gives the same size",
+   "cases": "Positive whole-number and fraction factors only: 3, 3/2, 5/4, 1, 3/4, 1/2, 2/3. No decimal factors here (decimal factors such as 1.5 and 0.75 first appear in noninteger-factors, where decimal multiplication is a prerequisite). No computing allowed. Exclude zero and negative factors.",
+   "prior": [
+    {
+     "skill": "Explain why multiplying by a factor less than 1 makes the product smaller (and by a factor greater than 1 makes it larger), 5.NF.B.5.b",
+     "topic": "primary.fractions.multiply-fraction-by-fraction",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Scale factor as a directed multiplier",
+     "topic": "subgoal:name-scale-factor",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.multiplication-makes-bigger",
+    "mc.ratio-rate.scale-always-one-direction"
+   ],
+   "standards": [
+    "5.NF.B.5.a",
+    "5.NF.B.5.b",
+    "7.G.A.1",
+    "MA.5.FR.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "angles-preserved",
+   "stage": 1,
+   "order": 5,
+   "title": "Explain that corresponding angles keep their measure in a scaled copy",
+   "new_element": "Angle measures are preserved, not scaled",
+   "cases": "Right, acute and obtuse angles in given figures. Angles are compared by tracing or by given degree labels; no protractor measuring. Both enlargements and reductions, including copies where the arms of an angle get longer but the opening stays the same. No formal similarity proof.",
+   "prior": [
+    {
+     "skill": "Tell the length of an angle's sides apart from the size of its opening",
+     "topic": "primary.geometry.angle-types",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Understand degrees as the measure of an angle's opening (4.MD.C.5), without protractor performance",
+     "topic": "primary.geometry.measuring-angles",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Correspondence of parts",
+     "topic": "subgoal:corresponding-parts",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.angles.angle-size-from-arm-length",
+    "mc.transformations.scales-angles"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "7.5A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "compute-lengths-integer",
+   "stage": 2,
+   "order": 6,
+   "title": "Compute every side length of a labeled figure for a whole-number scale factor",
+   "new_element": "Systematic calculation of the complete set of scaled lengths",
+   "cases": "Labeled triangles, rectangles and rectilinear polygons. Whole-number original lengths 1-10, factors 2-5 (and 10), same units throughout (grid units or whole inches), so every product is a basic fact. No calculator.",
+   "prior": [
+    {
+     "skill": "Scale factor as a directed multiplier",
+     "topic": "subgoal:name-scale-factor",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multiplication facts",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.scales-only-some-sides",
+    "mc.transformations.different-scale-factors-for-different-sides"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "7.5C",
+    "6.5A",
+    "MA.7.GR.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "grid-segment-check",
+   "stage": 2,
+   "order": 7,
+   "title": "Entry check with reteach: draw and read horizontal and vertical grid segments",
+   "new_element": "Local diagnostic (with reteach on failure) of drawing a horizontal or vertical segment of a given length on grid paper and reading the length of one, counted in unit lengths between grid points",
+   "cases": "Short diagnostic before draw-grid-enlargement: draw horizontal and vertical segments of 1-12 units from a marked grid point; read the lengths of the horizontal and vertical sides of a given rectilinear figure; one item chains two segments (right 7, then down 3). No coordinates or signed numbers. Students who miss more than 1 of 6 items get a short reteach (count the spaces, not the dots) and a parallel recheck before continuing.",
+   "prior": [
+    {
+     "skill": "Reading whole-number lengths of grid figures as used in stage 1",
+     "topic": "subgoal:scaled-vs-distorted",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.coordinate-as-length",
+    "mc.count.counts-points-not-intervals"
+   ],
+   "standards": [
+    "7.G.A.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "draw-grid-enlargement",
+   "stage": 2,
+   "order": 8,
+   "title": "Draw an enlargement of a rectilinear figure on grid paper with a whole-number factor",
+   "new_element": "Turning a set of scaled lengths into a complete grid construction",
+   "cases": "Rectangles, then L- and T-shapes, including a concave notch. Factors 2-4. Whole-number original lengths. Starting vertex and orientation given. All sides horizontal or vertical. Starts only after grid-segment-check is passed.",
+   "prior": [
+    {
+     "skill": "Compute all scaled lengths",
+     "topic": "subgoal:compute-lengths-integer",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Draw and read horizontal and vertical grid segments (verified by the local diagnostic)",
+     "topic": "subgoal:grid-segment-check",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Angles preserved",
+     "topic": "subgoal:angles-preserved",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.scales-only-some-sides",
+    "mc.transformations.labels-over-drawn-lengths"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "7.5C",
+    "MA.7.GR.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "reduce-unit-fraction",
+   "stage": 2,
+   "order": 9,
+   "title": "Reduce a figure with a unit-fraction factor (1/2, 1/3, 1/4)",
+   "new_element": "Applying a factor below 1 by multiplication (k = 1/n means 'divide each length by n')",
+   "cases": "Whole-number original lengths. On grid paper only lengths that give whole grid units: even sides for k = 1/2, multiples of 3 for k = 1/3, multiples of 4 for k = 1/4. Results that are not whole (5 x 1/2) appear only on labeled figures, where the new lengths are computed and labeled, not placed on the grid; the expected form is a fraction or mixed number (5/2 or 2 1/2), and 2.5 is also accepted but never required. No calculator.",
+   "prior": [
+    {
+     "skill": "Multiply a whole number by a fraction without a drawing",
+     "topic": "primary.fractions.multiply-whole-number-by-fraction",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Predict reduction from the factor",
+     "topic": "subgoal:predict-size-from-factor",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Grid construction",
+     "topic": "subgoal:draw-grid-enlargement",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.whole-number-rates-factors-only",
+    "mc.ratio-rate.additive-keep-difference",
+    "mc.transformations.scales-only-some-sides"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "5.NF.B.5.b",
+    "7.5C",
+    "MA.7.GR.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "noninteger-factors",
+   "stage": 2,
+   "order": 10,
+   "title": "Compute scaled lengths with non-unit fraction and decimal factors (3/4, 2/3, 3/2, 1.5, 2.5, 0.75)",
+   "new_element": "Non-unit fraction and decimal scale factors",
+   "cases": "Whole-number original lengths only (up to 24). First predict larger or smaller for the decimal factors 1.5, 2.5 and 0.75 (decimal factors appear here for the first time), then compute: k = 3/2 or 1.5 first, then 3/4 or 2/3 with compatible lengths, then 2.5 and 0.75. Inch originals are whole inches, chosen so results come out in whole, half or quarter inches. Metric second. Computed on labeled figures, not constructed. Any equivalent answer form is accepted (7 1/2, 15/2, 7.5). No calculator.",
+   "prior": [
+    {
+     "skill": "Unit-fraction reductions",
+     "topic": "subgoal:reduce-unit-fraction",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a whole number by a fraction",
+     "topic": "primary.fractions.multiply-whole-number-by-fraction",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a whole-number length by a friendly decimal factor (0.5, 0.75, 1.5, 2.5), i.e. decimal times whole number",
+     "topic": "primary.numbers.decimal-multiplication-simple",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.product-decimal-scale-not-preserved",
+    "mc.fraction-ops.mixed-numbers-multiplied-part-by-part",
+    "mc.transformations.scale-factor-direction-reversed"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "7.5C",
+    "MA.7.GR.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "oblique-sides-on-grid",
+   "stage": 2,
+   "order": 11,
+   "title": "Draw scaled copies with slanted sides by scaling the horizontal and vertical moves together",
+   "new_element": "Scaling both parts of a slanted move between vertices",
+   "cases": "Grid triangles and quadrilaterals. Integer factors 2-3 first, then k = 1/2 only with even horizontal and vertical moves, so every vertex lands on a grid point. Uses direction moves (right 3, up 2) only, with no signed coordinates and no calculation of slanted side lengths.",
+   "prior": [
+    {
+     "skill": "Grid construction of rectilinear copies",
+     "topic": "subgoal:draw-grid-enlargement",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Compute scaled lengths for whole-number factors",
+     "topic": "subgoal:compute-lengths-integer",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Apply k = 1/2 to a length",
+     "topic": "subgoal:reduce-unit-fraction",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.scales-one-step-of-slanted-side"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "7.5C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "find-factor-from-pair",
+   "stage": 3,
+   "order": 12,
+   "title": "Find the scale factor from one pair of corresponding sides (copy divided by original), including reductions",
+   "new_element": "Scale factor = copy length divided by original length, as a whole number or fraction (any equivalent form)",
+   "cases": "Whole-number side pairs only, with answers that may be fractions: whole-number results (15/5 = 3), unit-fraction results (4/12 = 1/3), non-unit results (6/8 = 3/4, 9/6 = 3/2). No decimal lengths. Unsimplified forms such as 6/8 are accepted; simplifying is used as a tool for comparing factors, not as an answer requirement. No calculator.",
+   "prior": [
+    {
+     "skill": "Quotient of two whole numbers as a fraction a/b",
+     "topic": "primary.fractions.fractions-as-division",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Simplify and compare ratio pairs for equivalence",
+     "topic": "primary.ratios.equivalent-ratios",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Correspondence of parts",
+     "topic": "subgoal:corresponding-parts",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Factor size relative to 1",
+     "topic": "subgoal:predict-size-from-factor",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.scale-factor-larger-over-smaller",
+    "mc.mul-div.factor-reported-as-difference"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "7.RP.A.2.b",
+    "7.4C",
+    "MA.7.AR.4.2",
+    "MA.7.GR.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "missing-side",
+   "stage": 3,
+   "order": 13,
+   "title": "Find a missing side of a scaled copy: find the factor from one pair, then apply it to another side",
+   "new_element": "Carrying the factor found from one pair over to another pair",
+   "cases": "Forward problems only: the unknown is always on the copy. Integer factor first, then fraction factor (3/2, 3/4) with whole-number originals chosen so results are whole or half units. Photo and poster contexts. Reasonableness check by bounds: if the known copy side is longer than its original, the missing copy side must be longer than its original too.",
+   "prior": [
+    {
+     "skill": "Find the factor from a pair",
+     "topic": "subgoal:find-factor-from-pair",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Non-integer factors",
+     "topic": "subgoal:noninteger-factors",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.additive-keep-difference"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "7.5C",
+    "MA.7.GR.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "reverse-factor",
+   "stage": 3,
+   "order": 14,
+   "title": "Find a missing length on the original using the reverse scale factor (copy to original is 1/k)",
+   "new_element": "The scale factor from the copy back to the original is the reciprocal of k",
+   "cases": "First derive the reverse factor from a known pair as original/copy and notice it is the reciprocal of k. Then k given: whole-number k (k = 3, copy 12 -> original 12 x 1/3 = 4), unit-fraction k (k = 1/2 -> reverse 2), non-unit k (k = 3/4 -> reverse 4/3; copy 6 -> original 8). Whole-number copy lengths chosen as multiples of the reverse factor's denominator, so every step is whole number x fraction. No fraction division algorithm. No calculator.",
+   "prior": [
+    {
+     "skill": "Find a directed factor from a pair (here original/copy)",
+     "topic": "subgoal:find-factor-from-pair",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a whole-number length by a fraction factor",
+     "topic": "subgoal:noninteger-factors",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Forward missing side",
+     "topic": "subgoal:missing-side",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.scale-factor-wrong-operation",
+    "mc.ratio-rate.reverse-factor-by-subtraction"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "7.5C",
+    "MA.7.GR.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "refute-claimed-factor",
+   "stage": 3,
+   "order": 15,
+   "title": "Refute a claimed scale factor with one corresponding side that fails it",
+   "new_element": "One failed side as a counterexample that defeats the claim",
+   "cases": "A factor and an explicit correspondence are given. Exact whole-number labeled lengths, both enlargements and reductions, with one wrong side among correct ones. Counterexample logic is taught here, in context (no separate logic prerequisite).",
+   "prior": [
+    {
+     "skill": "Compute scaled lengths",
+     "topic": "subgoal:noninteger-factors",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Scaled copy as uniform multiplication",
+     "topic": "subgoal:scaled-vs-distorted",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.counterexample-as-exception"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "7.RP.A.2.a",
+    "7.5A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "all-ratios-test",
+   "stage": 3,
+   "order": 16,
+   "title": "Test whether all corresponding sides share one multiplier by computing every side ratio; unequal ratios reject the copy",
+   "new_element": "Computing every corresponding-side ratio as a test for one common multiplier: any unequal ratio rejects the claimed correspondence",
+   "cases": "No factor given, whole-number side lengths. Rejections: +n distortions, one wrong side, unequal width and height changes. Ratios that look different but are equal (6/4 and 9/6). Affirmative verdicts only for triangles and for figures whose corresponding angles are already marked equal (rectangles, rectilinear figures with all right angles); other polygons with equal ratios are left 'not yet decided' until angles are checked in the next sub-goal.",
+   "prior": [
+    {
+     "skill": "Find the factor from a pair",
+     "topic": "subgoal:find-factor-from-pair",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Compare ratio pairs for equivalence",
+     "topic": "primary.ratios.equivalent-ratios",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Counterexample reasoning",
+     "topic": "subgoal:refute-claimed-factor",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.fractions-concept.different-forms-different-numbers",
+    "mc.transformations.checks-one-side-ratio",
+    "mc.transformations.equal-ratios-make-polygons-similar",
+    "mc.transformations.similarity-judged-by-appearance"
+   ],
+   "standards": [
+    "7.RP.A.2.a",
+    "7.G.A.1",
+    "7.5A",
+    "MA.7.AR.4.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "side-ratios-not-sufficient",
+   "stage": 3,
+   "order": 17,
+   "title": "Explain why equal side ratios alone do not prove a scaled copy for polygons with four or more sides",
+   "new_element": "Equal side ratios are necessary but not sufficient; corresponding angles must also match",
+   "cases": "A rectangle versus a non-rectangular parallelogram with doubled sides; a square versus a non-square rhombus. Angle measures are given as labels. Contrast with triangles, where equal side ratios already force equal angles (stated, not proved).",
+   "prior": [
+    {
+     "skill": "Angles preserved",
+     "topic": "subgoal:angles-preserved",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "All-ratios test",
+     "topic": "subgoal:all-ratios-test",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.equal-ratios-make-polygons-similar",
+    "mc.transformations.scales-angles"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "7.5A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "justify-in-context",
+   "stage": 3,
+   "order": 18,
+   "title": "Justify in writing whether a real resize is a scaled copy, and correct it if not",
+   "new_element": "A written argument in context with a correction",
+   "cases": "A photo print 4x6 -> 8x10 (not a scaled copy) versus 4x6 -> 8x12; a poster made 'bigger by 6 inches all around'; a stretched image; a screenshot resized for a slide with a stated factor of 3/2. A within-figure check (4/6 versus 8/10, short side to long side) may be used alongside the between-figure factors. All lengths are whole numbers in one unit; no scale notation such as 1:24 and no area questions. No calculator.",
+   "prior": [
+    {
+     "skill": "All-ratios test",
+     "topic": "subgoal:all-ratios-test",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Missing side",
+     "topic": "subgoal:missing-side",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Side ratios not sufficient",
+     "topic": "subgoal:side-ratios-not-sufficient",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.additive-keep-difference",
+    "mc.transformations.similarity-judged-by-appearance"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "7.5A",
+    "7.5C",
+    "MA.7.GR.1.5"
+   ],
+   "scope": "core"
+  }
+ ]
+}

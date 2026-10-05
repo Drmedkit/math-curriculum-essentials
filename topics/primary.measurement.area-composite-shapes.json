@@ -1,0 +1,657 @@
+{
+ "id": "primary.measurement.area-composite-shapes",
+ "title": "Area of composite figures made of rectangles",
+ "strand": "Measurement",
+ "grade": "3",
+ "grade_note": "3",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "For figures made of rectangles, show with tiles or on a grid that cutting the figure into non-overlapping rectangles, or rearranging all the pieces unchanged without overlap, keeps its area, that the part areas add up to the total, and that completing it to an enclosing rectangle means subtracting the added piece."
+  },
+  {
+   "stage": 2,
+   "text": "Find the area of rectilinear figures made of 2-3 rectangles with whole-number side lengths (some sides unlabeled) by decomposing into non-overlapping rectangles and adding, or by subtracting from an enclosing rectangle, including real-world covering problems, and give the answer in square units."
+  },
+  {
+   "stage": 3,
+   "text": "Find the area of one figure with two genuinely different decompositions, check whether the results agree, explain why they must be equal (each square is counted exactly once), and use a mismatch to find and fix an error such as a double-counted overlap."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "3.MD.C.7.d",
+   "3.MD.C.5.b",
+   "3.MD.C.7.c"
+  ],
+  "teks": [
+   "3.6D",
+   "4.5D"
+  ],
+  "best": [
+   "MA.3.GR.2.4"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.measurement.area-rectangle-formula",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "labeled-two-part",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.subtraction-to-100",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "missing-side",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.addition-to-100",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "additive-sum",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.addition-to-100",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "labeled-two-part",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.geometry.2d-shape-properties-sides-angles",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "missing-side",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "valid-partition",
+   "stage": 1,
+   "order": 1,
+   "title": "Tell a valid rectangular partition from one with gaps or overlaps",
+   "new_element": "Validity of a partition: every unit square belongs to exactly one piece",
+   "cases": "Small tiled L-shapes on a grid, cut into two rectangles first. Include unequal pieces, rotated figures and pieces that are squares (a square counts as a rectangle). Non-examples: an overlap (corner square in both pieces), an omitted region, and a cut that leaves a non-rectangular piece.",
+   "prior": [
+    {
+     "skill": "Area as covering by unit squares with no gaps or overlaps",
+     "topic": "primary.measurement.area-unit-squares",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Recognize rectangles, including squares and rotated rectangles",
+     "topic": "primary.geometry.recognize-2d-shapes-basic",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.accepts-gaps-or-overlaps-in-covering",
+    "mc.area-perimeter.requires-equal-area-decomposition-pieces"
+   ],
+   "standards": [
+    "3.MD.C.5.b",
+    "3.MD.C.7.d",
+    "3.6D",
+    "MA.3.GR.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "conservation-rearrange",
+   "stage": 1,
+   "order": 2,
+   "title": "Explain why cutting and rearranging all the pieces without overlap keeps the area",
+   "new_element": "Area is conserved when all pieces are kept unchanged and moved or rotated into a non-overlapping arrangement",
+   "cases": "Paper or tile cut-outs of 6-20 unit squares. Cut into 2 pieces, then 3. Rearrange all pieces, unchanged, into a rectangle or a different shape with no piece lying on another. When a target rectangle is named, the pieces must cover it completely. Include rearrangements where the perimeter or the outline changes. Non-examples: an arrangement where one piece partly lies on top of another (covered area shrinks), and one where a piece is left out.",
+   "prior": [
+    {
+     "skill": "Valid partition (exactly-once coverage)",
+     "topic": "subgoal:valid-partition",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Find area by counting unit squares",
+     "topic": "primary.measurement.area-unit-squares",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.adds-overlapping-or-gapped-pieces",
+    "mc.area-perimeter.thinks-rearranging-changes-area"
+   ],
+   "standards": [
+    "3.MD.C.5.b",
+    "3.MD.C.7.d"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "additive-sum",
+   "stage": 1,
+   "order": 3,
+   "title": "Find the area of a validly partitioned figure as the sum of its part areas",
+   "new_element": "Additivity: the area of the whole is the sum of the areas of the non-overlapping parts",
+   "cases": "Grid figures cut into two non-overlapping rectangles, with part areas found by counting squares or supplied. Using rows x columns for a grid piece is allowed as an option, never required. Totals within 30. Unequal parts included.",
+   "prior": [
+    {
+     "skill": "Valid partition",
+     "topic": "subgoal:valid-partition",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Count unit squares in a rectangular piece",
+     "topic": "primary.measurement.area-unit-squares",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Add two numbers within 30",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.reports-only-largest-part-area",
+    "mc.area-perimeter.adds-overlapping-or-gapped-pieces",
+    "mc.area-perimeter.combines-part-areas-wrongly"
+   ],
+   "standards": [
+    "3.MD.C.7.d",
+    "3.6D",
+    "MA.3.GR.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "completion-compensation",
+   "stage": 1,
+   "order": 4,
+   "title": "Complete a figure to an enclosing rectangle and subtract the added piece",
+   "new_element": "Completing to a rectangle adds area that must be taken away again (enclose and subtract)",
+   "cases": "Grid figures with one rectangular corner notch, enclosing rectangles of at most 20 squares. Color the original region, the added piece, and the enclosing rectangle differently. Then a notch in the middle of an edge. US wording: 'enclose it in a rectangle and subtract the added piece' or 'fill in to a rectangle, then take away'.",
+   "prior": [
+    {
+     "skill": "Additivity of area",
+     "topic": "subgoal:additive-sum",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Subtraction as finding a missing part, within 20",
+     "topic": "primary.numbers.subtraction-across-ten",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.adds-cutout-area",
+    "mc.area-perimeter.ignores-cutout-uses-enclosing-area"
+   ],
+   "standards": [
+    "3.MD.C.7.d",
+    "MA.3.GR.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "labeled-two-part",
+   "stage": 2,
+   "order": 5,
+   "title": "Calculate the area of a drawn two-rectangle decomposition with all dimensions labeled, no grid",
+   "new_element": "Matching each part to its own length and width without grid support, then adding the products",
+   "cases": "Two non-overlapping rectangles with every component length and width labeled. Sides 1-10 units, totals within 100. Early items use only facts the student already retrieves readily. Familiar customary and metric square units (square inches, square feet, square centimeters, square meters), one length unit per problem; unit names in words first, exponent notation (ft², cm²) introduced with an explicit gloss. Each part's product recorded on its own line, then the products added. Answer in square units. No calculator.",
+   "prior": [
+    {
+     "skill": "Additivity of area",
+     "topic": "subgoal:additive-sum",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Area of a rectangle = length x width from labeled sides (recalled, no reference sheet)",
+     "topic": "primary.measurement.area-rectangle-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiplication facts within 100 (the facts used in the selected items)",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add within 100",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.adds-dimensions-for-area",
+    "mc.area-perimeter.ignores-cutout-uses-enclosing-area",
+    "mc.measurement-units.wrong-unit-dimension"
+   ],
+   "standards": [
+    "3.MD.C.7.d",
+    "3.6D",
+    "MA.3.GR.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "choose-cut",
+   "stage": 2,
+   "order": 6,
+   "title": "Draw a useful two-rectangle cut on an unpartitioned figure",
+   "new_element": "Choosing a decomposition independently",
+   "cases": "L-shapes with no grid and no cut line, including rotated ones. All dimensions needed for either a horizontal or a vertical cut are labeled. The arithmetic is no harder than in labeled-two-part. No calculator.",
+   "prior": [
+    {
+     "skill": "Valid partition",
+     "topic": "subgoal:valid-partition",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Calculate a drawn two-part decomposition",
+     "topic": "subgoal:labeled-two-part",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.narrow-view-of-valid-decomposition",
+    "mc.area-perimeter.treats-nonrectangular-parts-as-bounding-rectangles"
+   ],
+   "standards": [
+    "3.MD.C.7.d",
+    "3.6D",
+    "MA.3.GR.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "missing-side",
+   "stage": 2,
+   "order": 7,
+   "title": "Infer unlabeled side lengths from opposite sides",
+   "new_element": "Inferring an unknown side length from opposite sides and the sum or difference of segments",
+   "cases": "One missing side found by subtraction (10 - 4), then one by addition (3 + 5), then two missing sides. Then a figure where the cut chosen decides which side must be computed. Whole numbers only. No scale reading. Justification uses length additivity (a whole side is the sum of its segments) and equal opposite sides of each rectangle. No calculator.",
+   "prior": [
+    {
+     "skill": "Choose a decomposition",
+     "topic": "subgoal:choose-cut",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Opposite sides of a rectangle are equal",
+     "topic": "primary.geometry.2d-shape-properties-sides-angles",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract within 100",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add within 100",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.does-not-deduce-unlabeled-lengths",
+    "mc.area-perimeter.misuses-opposite-side-spans",
+    "mc.area-perimeter.uses-whole-length-for-a-part"
+   ],
+   "standards": [
+    "3.MD.C.7.d",
+    "MA.3.GR.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "three-part",
+   "stage": 2,
+   "order": 8,
+   "title": "Keep complete area accounting across three rectangular parts",
+   "new_element": "Tracking a three-part area sum so that no part is skipped or counted twice",
+   "cases": "T-shapes, U-shapes and step figures with three non-overlapping parts. Given partitions first, then self-chosen ones. Sides 1-10, totals within 100. No calculator.",
+   "prior": [
+    {
+     "skill": "Valid partition",
+     "topic": "subgoal:valid-partition",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Calculate a drawn two-part decomposition",
+     "topic": "subgoal:labeled-two-part",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add within 100",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.adds-overlapping-or-gapped-pieces",
+    "mc.area-perimeter.omits-a-part-from-additive-area"
+   ],
+   "standards": [
+    "3.MD.C.7.d",
+    "3.6D",
+    "MA.3.GR.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "enclose-subtract",
+   "stage": 2,
+   "order": 9,
+   "title": "Calculate area by enclose-and-subtract with labeled lengths (no grid)",
+   "new_element": "Carrying out enclosing area minus cutout area with numbers",
+   "cases": "One rectangular corner or edge notch, all dimensions labeled at first. Then notch dimensions that must be inferred with missing-side. Enclosing sides up to 10. No calculator.",
+   "prior": [
+    {
+     "skill": "Enclose and subtract on a grid",
+     "topic": "subgoal:completion-compensation",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Infer unlabeled sides",
+     "topic": "subgoal:missing-side",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Area of a rectangle = length x width",
+     "topic": "primary.measurement.area-rectangle-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract within 100",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.adds-cutout-area",
+    "mc.area-perimeter.ignores-cutout-uses-enclosing-area",
+    "mc.area-perimeter.mixes-lengths-into-area-sums"
+   ],
+   "standards": [
+    "3.MD.C.7.d",
+    "MA.3.GR.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "choose-method",
+   "stage": 2,
+   "order": 10,
+   "title": "Choose between decompose-and-add and enclose-and-subtract",
+   "new_element": "Strategy choice between the additive and subtractive methods, based on the available dimensions",
+   "cases": "Fully specified figures with all needed dimensions given or inferable: notched rectangles where one subtraction is convenient, staircases where adding columns is convenient, and some where both methods are equally reasonable. Any valid method is accepted when the explanation refers to the available dimensions and the number of calculations. No calculator.",
+   "prior": [
+    {
+     "skill": "Calculate a drawn two-part decomposition",
+     "topic": "subgoal:labeled-two-part",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Enclose and subtract",
+     "topic": "subgoal:enclose-subtract",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.thinks-rearranging-changes-area",
+    "mc.area-perimeter.treats-nonrectangular-parts-as-bounding-rectangles"
+   ],
+   "standards": [
+    "3.MD.C.7.d",
+    "MA.3.GR.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "context-area",
+   "stage": 2,
+   "order": 11,
+   "title": "Solve real-world covering problems as area, in square units",
+   "new_element": "Interpreting a covering request as the area of the represented region, with a square-unit label",
+   "cases": "Carpet or tile for an L-shaped room, a garden bed, a bulletin board, a floor plan, in familiar customary or metric units. One length unit per problem. No prices, conversions or waste. No calculator. Later, mix in items where the student must say whether the question asks about the region to cover (carpet) or its boundary (baseboard, fence) without calculating the boundary length. Items that also require calculating perimeter are optional and offered only after the student has demonstrated perimeter-rectangle; they never gate this sub-goal.",
+   "prior": [
+    {
+     "skill": "Calculate a drawn two-part decomposition",
+     "topic": "subgoal:labeled-two-part",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Infer unlabeled sides",
+     "topic": "subgoal:missing-side",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Square units as the measure of area",
+     "topic": "primary.measurement.area-unit-squares",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.confuses-area-with-perimeter",
+    "mc.area-perimeter.ignores-cutout-uses-enclosing-area",
+    "mc.measurement-units.wrong-unit-dimension"
+   ],
+   "standards": [
+    "3.MD.C.7.d",
+    "3.6D",
+    "4.5D",
+    "MA.3.GR.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "second-decomposition",
+   "stage": 3,
+   "order": 12,
+   "title": "Construct a genuinely different second decomposition of the same figure",
+   "new_element": "Constructing an alternative geometric partition",
+   "cases": "Two copies of the same L-shape or step figure with all needed dimensions labeled. A horizontal vs. a vertical cut, or a two-piece vs. a three-piece partition. Both must be actual partitions of the original figure into non-overlapping rectangles. Enclose-and-subtract is not a partition of the original figure and does not count here (its comparison with decompose-and-add is an optional item in justify-invariance). Changing the order of the addends does not count as a new decomposition.",
+   "prior": [
+    {
+     "skill": "Choose a decomposition",
+     "topic": "subgoal:choose-cut",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Infer unlabeled sides",
+     "topic": "subgoal:missing-side",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.reordered-addends-count-as-a-new-decomposition"
+   ],
+   "standards": [
+    "3.MD.C.7.d",
+    "3.6D",
+    "MA.3.GR.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "compare-records",
+   "stage": 3,
+   "order": 13,
+   "title": "Check whether two decompositions agree and link every term to a region",
+   "new_element": "Coordinating two region-to-calculation records of the same figure",
+   "cases": "Two valid partitions of one figure, totals within 100. Each method recorded one rectangle per line (4 x 5 = 20; 2 x 2 = 4; 20 + 4 = 24), then the totals compared. Optional later step, with explicit scaffolding: a single expression using parentheses, such as (4 x 5) + (2 x 2), so no precedence convention is needed.",
+   "prior": [
+    {
+     "skill": "Second decomposition",
+     "topic": "subgoal:second-decomposition",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Calculate a drawn decomposition",
+     "topic": "subgoal:labeled-two-part",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.accepts-work-because-total-matches",
+    "mc.equal-sign.equal-means-same-look"
+   ],
+   "standards": [
+    "3.MD.C.7.d",
+    "3.6D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "justify-invariance",
+   "stage": 3,
+   "order": 14,
+   "title": "Justify why different valid decompositions must give the same area",
+   "new_element": "Explaining that area does not depend on the cut (common refinement or exactly-once coverage)",
+   "cases": "Overlay both cuts to show a common finer partition, or argue from exactly-once coverage. Oral, drawn or written explanations. No formal proof; the logic is taught in-topic. Optional item: explain why enclose-and-subtract agrees with decompose-and-add, because the enclosing rectangle is itself partitioned into the original region and the cutout.",
+   "prior": [
+    {
+     "skill": "Valid partition",
+     "topic": "subgoal:valid-partition",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Additivity of area",
+     "topic": "subgoal:additive-sum",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Compare two records",
+     "topic": "subgoal:compare-records",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.thinks-rearranging-changes-area"
+   ],
+   "standards": [
+    "3.MD.C.7.d",
+    "3.MD.C.5.b",
+    "3.6D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "diagnose-mismatch",
+   "stage": 3,
+   "order": 15,
+   "title": "Use a mismatch between two methods to find and fix the error",
+   "new_element": "Locating the source of an error by comparing decompositions",
+   "cases": "Worked examples with one error at a time: an overlap, an omitted part, a wrong side length, an arithmetic slip. Later, mixed.",
+   "prior": [
+    {
+     "skill": "Justify invariance",
+     "topic": "subgoal:justify-invariance",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Infer unlabeled sides",
+     "topic": "subgoal:missing-side",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Calculate a drawn decomposition",
+     "topic": "subgoal:labeled-two-part",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.assumes-single-cause-for-mismatch"
+   ],
+   "standards": [
+    "3.MD.C.7.d",
+    "MA.3.GR.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "distributive-link",
+   "stage": 3,
+   "order": 16,
+   "title": "Connect equal decompositions to the area model of the distributive property",
+   "new_element": "Linking two equal decompositions to (a x b) + (a x c) = a x (b + c)",
+   "cases": "Figures whose two parts share a side length and can be merged into one product ((5 x 7) + (5 x 3) = 5 x 10), contrasted with figures where they cannot. Parentheses always written. Connection sub-goal for 3.MD.C.7.c: assessed with the light check below; it does not gate later stages or topics, and the distributive property as a computation strategy is owned and assessed by its 3.OA.B.5 owner.",
+   "prior": [
+    {
+     "skill": "Justify invariance",
+     "topic": "subgoal:justify-invariance",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Area model: splitting a rectangle into two rectangles",
+     "topic": "primary.measurement.area-rectangle-formula",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.properties.distributive-equivalence-as-coincidence"
+   ],
+   "standards": [
+    "3.MD.C.7.c"
+   ],
+   "scope": "core"
+  }
+ ]
+}

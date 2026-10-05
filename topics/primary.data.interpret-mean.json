@@ -1,0 +1,1092 @@
+{
+ "id": "primary.data.interpret-mean",
+ "title": "Interpret the mean",
+ "strand": "Data & Patterns",
+ "grade": "6",
+ "grade_note": "6",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Explain that a data set records one attribute, in one unit, for each case, and that the mean summarizes the whole set with one number. The mean need not equal any data value, even when it is a decimal that no case could have. It lies between the minimum and maximum, inclusive. The numbers of values above and below it need not be equal, and it does not give the value of any individual. Reject claims about individuals that are based on a mean (at least 4 of 5 items per sub-goal)."
+  },
+  {
+   "stage": 2,
+   "text": "Calculate the mean from a list, a dot plot or a frequency table, and use total = mean x count to find a total or a missing value or to build a set with a given mean. Predict, then calculate, how the mean changes when one value is added, removed or replaced, including size and direction. Read where most values lie, gaps and clusters, the two tails and outliers on a dot plot. Show that an extreme value pulls the mean toward it, and pulls it further the more extreme it is."
+  },
+  {
+   "stage": 3,
+   "text": "Use the shape of the data and the context to explain when the mean is not a good description of a typical value: an outlier, one noticeably longer tail, or two separate clusters. Say what the mean hides (spread) and what must be checked before an outlier is corrected, excluded or kept. Say what you would report instead and when the mean is still useful (totals, equal shares). Write the explanation as a claim, data evidence and context (rubric: at least 3 of 4 complete justifications)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "6.SP.A.3",
+   "6.SP.A.2",
+   "6.SP.B.5.b",
+   "6.SP.B.5.c",
+   "6.SP.B.5.d"
+  ],
+  "teks": [
+   "6.12B",
+   "6.12C",
+   "6.13A",
+   "6.13B"
+  ],
+  "best": [
+   "MA.6.DP.1.2",
+   "MA.6.DP.1.4",
+   "MA.6.DP.1.6",
+   "MA.5.DP.1.2"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.data.calculate-mean",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "group-summary-not-individual",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.data.calculate-mean",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "direction-append",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.decimals-place-value",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "mean-not-a-data-value",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "v2.extension.fraction-dot-plots",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "mean-position-on-dot-plot",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.data.read-table-simple",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "data-set-as-variable",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.subtraction-to-100",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "missing-value-from-mean",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.multiplication-facts-1-10",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "total-from-mean",
+   "kind": "required",
+   "role": "component",
+   "level": "automatic"
+  },
+  {
+   "topic": "primary.data.evaluate-data-set-reliability",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "error-or-real-outlier",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "data-set-as-variable",
+   "stage": 1,
+   "order": 1,
+   "title": "A data set records one numerical attribute for each case",
+   "new_element": "A data set as the values of one numerical attribute, in one stated unit, recorded for each identifiable case, which can differ from case to case",
+   "cases": "Short labeled tables and lists (3-8 cases) in familiar contexts: books read per student, minutes of practice, height in inches or centimeters. Include one table that mixes units or attributes (to be rejected), one where all values happen to be equal, and one with repeated values and a zero.",
+   "prior": [
+    {
+     "skill": "Read values for identified cases from a short list or simple table",
+     "topic": "primary.data.read-table-simple",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Compare whole numbers within 100",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.mixes-different-attributes-in-data-set",
+    "mc.statistics.variation-as-error"
+   ],
+   "standards": [
+    "6.SP.B.5.b",
+    "6.13B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "group-summary-not-individual",
+   "stage": 1,
+   "order": 2,
+   "title": "The mean describes the group, not every member",
+   "new_element": "The distinction between a group summary and an individual data value",
+   "cases": "Lists or labeled case tables with 3-6 whole-number values 0-20 and the mean supplied. Start with a mean that also occurs in the data (2, 4, 6 -> 4), so the rule 'the mean never occurs' cannot pass. The fair-share picture (what each would get if the total were shared equally, not what anyone has) is the explanation used.",
+   "prior": [
+    {
+     "skill": "A data set as one attribute recorded for each case",
+     "topic": "subgoal:data-set-as-variable",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Mean as fair share / leveling out (equal redistribution of the total)",
+     "topic": "primary.data.calculate-mean",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read values for identified cases from a short list or simple table",
+     "topic": "primary.data.read-table-simple",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.mean-as-every-individual-value"
+   ],
+   "standards": [
+    "6.SP.A.3",
+    "6.12C",
+    "MA.6.DP.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "mean-not-a-data-value",
+   "stage": 1,
+   "order": 3,
+   "title": "The mean need not be a data value or even a possible value",
+   "new_element": "A valid summary value need not match, or be possible for, any individual case",
+   "cases": "Data and mean both supplied (interpretation only, no construction): a whole-number mean not in the set (2, 4, 9 -> 5); a decimal mean that no case can have (0, 1, 3, 4, 4 pets -> 2.4; 1, 2 pets -> 1.5); a mean that happens to equal a value (coincidence).",
+   "prior": [
+    {
+     "skill": "The group-summary distinction",
+     "topic": "subgoal:group-summary-not-individual",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read and compare tenths and halves with whole numbers",
+     "topic": "primary.numbers.decimals-place-value",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.mean-must-be-a-data-value",
+    "mc.statistics.mean-must-be-whole-number"
+   ],
+   "standards": [
+    "6.SP.A.3",
+    "6.12C",
+    "MA.6.DP.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "mean-position-on-dot-plot",
+   "stage": 1,
+   "order": 4,
+   "title": "Locate the mean among the values on a dot plot",
+   "new_element": "Where the mean sits relative to the values: between the minimum and maximum, inclusive, with the numbers of values above and below it not necessarily equal",
+   "cases": "Dot plots with 5-12 dots and the mean supplied: symmetric data (equal numbers above and below); one high value (most values below the mean); one low value (most values above); constant data (all values equal the mean, none above or below). Students count values above, below and equal to the mean separately.",
+   "prior": [
+    {
+     "skill": "Mean need not be a data value",
+     "topic": "subgoal:mean-not-a-data-value",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read values and stacked-dot frequencies from a line plot/dot plot (reading only)",
+     "topic": "v2.extension.fraction-dot-plots",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.median-reported-as-mean"
+   ],
+   "standards": [
+    "6.SP.A.3",
+    "6.SP.B.5.c",
+    "6.13A",
+    "MA.6.DP.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "no-individual-inference",
+   "stage": 1,
+   "order": 5,
+   "title": "Reject conclusions about individuals drawn from means",
+   "new_element": "An inference from a set-level statistic to a specific individual (or back) is invalid",
+   "cases": "One student compared with a class mean; two members of two groups with different means; inferring a group mean from one known member.",
+   "prior": [
+    {
+     "skill": "The group-summary distinction",
+     "topic": "subgoal:group-summary-not-individual",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Position of the mean among the values",
+     "topic": "subgoal:mean-position-on-dot-plot",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.higher-center-means-every-value-higher"
+   ],
+   "standards": [
+    "6.SP.A.3",
+    "MA.6.DP.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "direction-append",
+   "stage": 2,
+   "order": 6,
+   "title": "Predict which way the mean moves when one value is added",
+   "new_element": "Append direction rule: an added value above the mean raises it, below lowers it, equal leaves it unchanged",
+   "cases": "Mean and count supplied; add a value above, equal to or below the mean, including adding 0. Values 0-30. Prediction only; any check by recalculation stays inside the facts range (total within 100, mean a 1-10 division-fact quotient).",
+   "prior": [
+    {
+     "skill": "Calculate the mean of a short whole-number list, including repeated values and zeros (calculate-mean whole-number sub-goals mean-rule-whole, count-repeats, count-zeros; facts range)",
+     "topic": "primary.data.calculate-mean",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Position of the mean among the values",
+     "topic": "subgoal:mean-position-on-dot-plot",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Compare whole numbers within 100",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.mean-moves-with-total"
+   ],
+   "standards": [
+    "6.SP.B.5.c",
+    "MA.6.DP.1.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "direction-remove",
+   "stage": 2,
+   "order": 7,
+   "title": "Predict which way the mean moves when one value is removed",
+   "new_element": "Remove direction rule: removing a value above the mean lowers it, below raises it, equal leaves it unchanged (the reverse of appending)",
+   "cases": "Mean and count supplied; remove a value above, equal to or below the mean. Contrast directly with the append rule on the same data set.",
+   "prior": [
+    {
+     "skill": "Append direction rule",
+     "topic": "subgoal:direction-append",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.mean-moves-with-total"
+   ],
+   "standards": [
+    "6.SP.B.5.c",
+    "MA.6.DP.1.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "total-from-mean",
+   "stage": 2,
+   "order": 8,
+   "title": "Find the total from the mean and the count",
+   "new_element": "Total = mean x count (the fair-share relation run backward)",
+   "cases": "Mean and count supplied; whole-number means with products inside the 1-10 multiplication facts (totals within 100); whole numbers and $ amounts.",
+   "prior": [
+    {
+     "skill": "Calculate the mean of a short whole-number list (calculate-mean whole-number sub-goals)",
+     "topic": "primary.data.calculate-mean",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Products of two one-digit numbers (and x10)",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Mean as a set-level value",
+     "topic": "subgoal:mean-not-a-data-value",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.total-not-recoverable-from-mean"
+   ],
+   "standards": [
+    "6.SP.A.3",
+    "MA.6.DP.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "mean-from-dot-plot",
+   "stage": 2,
+   "order": 9,
+   "title": "Calculate the mean from a dot plot or frequency table",
+   "new_element": "In a dot plot or frequency table each value counts as often as its frequency: total = sum of (value x frequency), count = number of dots (sum of frequencies)",
+   "cases": "Dot plots and frequency tables with whole-number values 0-20, 5-10 dots and at most 5 distinct values; products inside the 1-10 multiplication facts, total within 100, and the mean a 1-10 division-fact quotient (any other mean is supplied). Include a value with a single dot, a value of 0 with several dots, and the same data shown once as a dot plot and once as a frequency table.",
+   "prior": [
+    {
+     "skill": "Read values and stacked-dot frequencies from a dot plot (reading only)",
+     "topic": "v2.extension.fraction-dot-plots",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Calculate the mean of a short whole-number list with repeated values and zeros (calculate-mean whole-number sub-goals)",
+     "topic": "primary.data.calculate-mean",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Products of two one-digit numbers",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Add within 100",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Total = mean x count (equal values grouped by multiplication)",
+     "topic": "subgoal:total-from-mean",
+     "level": "fluent",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.repeated-values-counted-once",
+    "mc.statistics.full-total-divided-by-distinct-count"
+   ],
+   "standards": [
+    "6.SP.B.5.c",
+    "6.12C",
+    "6.13A",
+    "MA.6.DP.1.2",
+    "MA.5.DP.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "missing-value-from-mean",
+   "stage": 2,
+   "order": 10,
+   "title": "Find a missing value from the mean",
+   "new_element": "Missing value = (mean x count) - sum of the known values",
+   "cases": "Mean, count and all but one value supplied (up to 6 values); totals within 100; the missing value is a whole number 0-30.",
+   "prior": [
+    {
+     "skill": "Total = mean x count",
+     "topic": "subgoal:total-from-mean",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract within 100 (total minus known values)",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add within 100 (sum of known values)",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.missing-value-as-mean-of-known",
+    "mc.statistics.missing-value-equals-mean"
+   ],
+   "standards": [
+    "6.SP.A.3",
+    "MA.6.DP.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "construct-set-with-mean",
+   "stage": 2,
+   "order": 11,
+   "title": "Build a data set with a given mean",
+   "new_element": "Constrained construction: choose values whose total equals mean x count, under extra conditions",
+   "cases": "First whole-number means with the count given (mean 7 for 4 values: build a set with no value equal to 7). Then a decimal mean with the total supplied (mean 2.4 pets for 5 students, total 12 pets given), with extra constraints such as 'nobody has 2 or 3 pets'.",
+   "prior": [
+    {
+     "skill": "Total = mean x count",
+     "topic": "subgoal:total-from-mean",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Mean need not be a data value",
+     "topic": "subgoal:mean-not-a-data-value",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Add within 100 (check the total)",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.all-values-must-be-near-mean",
+    "mc.statistics.mean-must-be-a-data-value"
+   ],
+   "standards": [
+    "6.SP.A.3",
+    "MA.6.DP.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "append-update-mean",
+   "stage": 2,
+   "order": 12,
+   "title": "Calculate the new mean after one value is added",
+   "new_element": "Appending updates both the total and the count: new mean = (old total + value) / (n + 1)",
+   "cases": "3-7 original values; new count up to 10; new total within 100 and chosen so the new mean is a quotient in the 1-10 division facts (divisor and quotient 1-10). Any other mean is supplied, not computed. Keep the old and new lists visible.",
+   "prior": [
+    {
+     "skill": "Total = mean x count",
+     "topic": "subgoal:total-from-mean",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Append direction rule",
+     "topic": "subgoal:direction-append",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add within 100",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Division facts (divisor and quotient 1-10)",
+     "topic": "primary.numbers.division-facts",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.unweighted-average",
+    "mc.statistics.updated-mean-wrong-count"
+   ],
+   "standards": [
+    "6.SP.B.5.c",
+    "MA.6.DP.1.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "remove-update-mean",
+   "stage": 2,
+   "order": 13,
+   "title": "Calculate the new mean after one value is removed",
+   "new_element": "Removal subtracts the value from the total and lowers the count to n - 1",
+   "cases": "Lists of 4-8 values, totals within 100; remove one value (count n - 1); the new mean is a 1-10 division-fact quotient, otherwise supplied.",
+   "prior": [
+    {
+     "skill": "Append update",
+     "topic": "subgoal:append-update-mean",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Remove direction rule",
+     "topic": "subgoal:direction-remove",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract within 100",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Division facts (divisor and quotient 1-10)",
+     "topic": "primary.numbers.division-facts",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.updated-mean-wrong-count"
+   ],
+   "standards": [
+    "6.SP.B.5.c",
+    "MA.6.DP.1.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "replace-update-mean",
+   "stage": 2,
+   "order": 14,
+   "title": "Calculate the new mean after one value is replaced",
+   "new_element": "Replacement as remove-then-add with the count unchanged: new total = old total - removed value + replacement value, divided by the same n; the direction follows from comparing the replacement with the value it replaces",
+   "cases": "Lists of 4-8 values, totals within 100; replace one value with a larger, smaller or equal value (count stays n); every intermediate total is a whole number within 100 (no signed differences); new mean a 1-10 division-fact quotient, otherwise supplied. Then a mixed append/remove/replace set.",
+   "prior": [
+    {
+     "skill": "Remove update",
+     "topic": "subgoal:remove-update-mean",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Append update",
+     "topic": "subgoal:append-update-mean",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract within 100",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add within 100",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Division facts (divisor and quotient 1-10)",
+     "topic": "primary.numbers.division-facts",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.replacement-judged-against-mean",
+    "mc.statistics.increments-count-after-value-replacement"
+   ],
+   "standards": [
+    "6.SP.B.5.c",
+    "MA.6.DP.1.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "weight-of-n",
+   "stage": 2,
+   "order": 15,
+   "title": "The same new value moves the mean less when there are more values",
+   "new_element": "The effect of one value on the mean shrinks as the count grows",
+   "cases": "Same added value to sets with the same mean but different counts (n = 4 vs n = 9), totals within 100, new means as 1-10 division-fact quotients. Then a qualitative prediction for n = 99.",
+   "prior": [
+    {
+     "skill": "Append update",
+     "topic": "subgoal:append-update-mean",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Total = mean x count",
+     "topic": "subgoal:total-from-mean",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.mean-change-ignores-n"
+   ],
+   "standards": [
+    "6.SP.B.5.c",
+    "MA.6.DP.1.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "data-concentration",
+   "stage": 2,
+   "order": 16,
+   "title": "Identify where most of the data lie on a dot plot",
+   "new_element": "Concentration: the interval where most values lie, or the judgment that the data have no single concentration",
+   "cases": "Dot plots with 8-12 dots: one compact concentration; a concentration with a few scattered values; data spread fairly evenly across the range, where the correct answer is 'no single place where most values lie'. Informal language only.",
+   "prior": [
+    {
+     "skill": "Read values and frequencies from a dot plot (reading only)",
+     "topic": "v2.extension.fraction-dot-plots",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Compare whole numbers within 100",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.range-as-reliable-spread",
+    "mc.statistics.most-data-region-misread"
+   ],
+   "standards": [
+    "6.SP.A.2",
+    "6.SP.B.5.c",
+    "6.12B",
+    "6.13A",
+    "MA.6.DP.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "gaps-and-clusters",
+   "stage": 2,
+   "order": 17,
+   "title": "Find gaps that split the data into separate clusters",
+   "new_element": "A gap (an empty stretch of the scale) can separate the data into clusters, so there may be two clusters rather than one main one",
+   "cases": "Dot plots with 6-12 dots: a gap that isolates one value; a gap that splits the data into two clusters of similar size; a plot with no gap.",
+   "prior": [
+    {
+     "skill": "Concentration",
+     "topic": "subgoal:data-concentration",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.ignores-clusters-and-gaps"
+   ],
+   "standards": [
+    "6.SP.A.2",
+    "6.SP.B.5.c",
+    "6.12B",
+    "6.13A",
+    "MA.6.DP.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "data-tails",
+   "stage": 2,
+   "order": 18,
+   "title": "Recognize the two tails of a distribution and compare their lengths",
+   "new_element": "Tails: the outer portions of a distribution that extend away from its central concentration, one on each side; comparing the extents of the two tails shows whether one is noticeably longer and sparser",
+   "cases": "Dot plots with 8-12 dots: a noticeably longer, sparser tail to the right; the same to the left; a roughly symmetric control where the correct answer is 'neither tail is noticeably longer' (both tails are present); a long tail that contains a gap or an isolated value (tail and outlier coexist); a compact symmetric body plus one far isolated value, where students name the single unusual value separately from the overall tail pattern.",
+   "prior": [
+    {
+     "skill": "Concentration",
+     "topic": "subgoal:data-concentration",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Gaps",
+     "topic": "subgoal:gaps-and-clusters",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.gap-terminates-tail",
+    "mc.statistics.tail-misconceived",
+    "mc.statistics.tail-equals-single-outlier"
+   ],
+   "standards": [
+    "6.SP.A.2",
+    "6.SP.B.5.c",
+    "6.12B",
+    "MA.6.DP.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "recognize-outlier",
+   "stage": 2,
+   "order": 19,
+   "title": "Recognize an outlier informally relative to the rest of the data",
+   "new_element": "Outlier status depends on how far a value is separated from the rest of this data set",
+   "cases": "Lists and dot plots with 5-8 values within 0-100: isolated high value, isolated low value, a largest value that is NOT isolated (the far end of a gradual tail), an isolated value sitting inside a long tail, and the same number that is an outlier in one set but not in another. No 1.5 x IQR rule.",
+   "prior": [
+    {
+     "skill": "Concentration",
+     "topic": "subgoal:data-concentration",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Gaps",
+     "topic": "subgoal:gaps-and-clusters",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Tails",
+     "topic": "subgoal:data-tails",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read dot plots (reading only)",
+     "topic": "v2.extension.fraction-dot-plots",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.extreme-value-always-outlier",
+    "mc.statistics.outlier-status-independent-of-data-set"
+   ],
+   "standards": [
+    "6.SP.B.5.c",
+    "6.12B",
+    "MA.6.DP.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "extreme-pull-on-mean",
+   "stage": 2,
+   "order": 20,
+   "title": "Compare how a modest and an extreme change pull the mean",
+   "new_element": "The mean is pulled toward a value that moves away from the rest, by an amount that grows with the distance moved (the change in total is shared over all n)",
+   "cases": "Fixed list and count of 5; replace one value with a moderately larger and with a much larger value; the same toward the low end; make an extreme value even more extreme. Totals within 100 and every computed mean a 1-10 division-fact quotient (e.g., 1, 2, 3, 4, 5 -> replace 5 with 10, then 40; 6, 7, 8, 9, 10 -> replace 6 with 1). Compare sizes of change by comparing the new totals or new means (whole-number subtraction only).",
+   "prior": [
+    {
+     "skill": "Recognize an outlier",
+     "topic": "subgoal:recognize-outlier",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Replace update",
+     "topic": "subgoal:replace-update-mean",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract within 100 to compare the size of changes",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.mean-ignores-isolated-extreme"
+   ],
+   "standards": [
+    "6.SP.B.5.c",
+    "6.12C",
+    "MA.6.DP.1.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "typical-check-outlier",
+   "stage": 3,
+   "order": 21,
+   "title": "Judge whether the mean is typical when there is an outlier",
+   "new_element": "Typicality judgment: compare the mean with where the values are concentrated, rather than accepting it because it was computed correctly",
+   "cases": "5-8 values in familiar contexts, means supplied or previously calculated: a concentration plus one isolated value (mean outside where most values lie) vs a roughly symmetric single-cluster control (the mean does describe typical values). Judgments are argued from the data, not from a membership rule.",
+   "prior": [
+    {
+     "skill": "Extreme pull on the mean",
+     "topic": "subgoal:extreme-pull-on-mean",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Concentration",
+     "topic": "subgoal:data-concentration",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Group summary vs individual",
+     "topic": "subgoal:group-summary-not-individual",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.mean-always-best-summary"
+   ],
+   "standards": [
+    "6.SP.B.5.c",
+    "6.SP.B.5.d",
+    "6.12C",
+    "MA.6.DP.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "skew-unrepresentative",
+   "stage": 3,
+   "order": 22,
+   "title": "Skewed data can make the mean less typical without one outlier",
+   "new_element": "One noticeably longer, sparser tail pulls the mean toward that tail and away from where most values lie, even when no single value is an outlier",
+   "cases": "Supplied lists or dot plots of 8-12 values with one noticeably longer, sparser tail and no isolated value; a roughly symmetric counterexample in which neither tail is noticeably longer; means supplied (decimals allowed, reading and comparing only).",
+   "prior": [
+    {
+     "skill": "Typicality judgment",
+     "topic": "subgoal:typical-check-outlier",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Tails and comparing their lengths",
+     "topic": "subgoal:data-tails",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Compare decimals with whole numbers",
+     "topic": "primary.numbers.decimals-place-value",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.only-outliers-make-mean-unrepresentative"
+   ],
+   "standards": [
+    "6.SP.A.2",
+    "6.SP.B.5.d",
+    "6.12C",
+    "MA.6.DP.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "two-clusters-unrepresentative",
+   "stage": 3,
+   "order": 23,
+   "title": "A mean between two clusters describes neither group",
+   "new_element": "Separate clusters can make one central value unrepresentative of both groups",
+   "cases": "Two clearly separated clusters with the mean in the gap; 6-10 values within 0-30; no single isolated value; means supplied.",
+   "prior": [
+    {
+     "skill": "Typicality judgment",
+     "topic": "subgoal:typical-check-outlier",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Gaps and clusters",
+     "topic": "subgoal:gaps-and-clusters",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.symmetry-guarantees-typical-mean"
+   ],
+   "standards": [
+    "6.SP.B.5.d",
+    "6.12B",
+    "MA.6.DP.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "mean-hides-spread",
+   "stage": 3,
+   "order": 24,
+   "title": "Equal means can hide different spreads",
+   "new_element": "A mean does not communicate variability",
+   "cases": "Pairs of 5-value symmetric sets with equal supplied means and different spreads (values 0-20). No MAD or IQR calculation.",
+   "prior": [
+    {
+     "skill": "Group summary vs individual",
+     "topic": "subgoal:group-summary-not-individual",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read dot plots (reading only)",
+     "topic": "v2.extension.fraction-dot-plots",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.center-alone-summarizes-distribution"
+   ],
+   "standards": [
+    "6.SP.A.2",
+    "6.SP.A.3",
+    "6.12B",
+    "MA.6.DP.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "error-or-real-outlier",
+   "stage": 3,
+   "order": 25,
+   "title": "Flag and investigate an outlier before correcting or excluding it",
+   "new_element": "An outlier is flagged and checked against the source or context before any correction or exclusion; implausibility alone does not establish an error",
+   "cases": "Three kinds of case: (a) confirmed recording error, with source-record evidence supplied (the sign-in sheet shows 40, the spreadsheet says 400) -> correct it; (b) confirmed genuine value, with evidence supplied (a verified large donation, a measured very tall player) -> keep it and report it; (c) no record available -> 'cannot determine without checking': flag it, and report results with the value noted (or with and without it), not silently delete it.",
+   "prior": [
+    {
+     "skill": "Recognize an outlier",
+     "topic": "subgoal:recognize-outlier",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Check entries against how the data were collected (missing, duplicate and selectively collected data)",
+     "topic": "primary.data.evaluate-data-set-reliability",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.unusual-value-must-be-error",
+    "mc.statistics.always-delete-outliers"
+   ],
+   "standards": [
+    "6.SP.B.5.b",
+    "6.SP.B.5.c"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "purpose-dependent-usefulness",
+   "stage": 3,
+   "order": 26,
+   "title": "The usefulness of the mean depends on the question",
+   "new_element": "Whether the mean is useful depends on the question being answered",
+   "cases": "Reuse earlier data. Contrast 'describe a typical case' with 'recover a total' or 'share equally'. All values are valid and in the same unit.",
+   "prior": [
+    {
+     "skill": "Total = mean x count",
+     "topic": "subgoal:total-from-mean",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Typicality judgment",
+     "topic": "subgoal:typical-check-outlier",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Flag and investigate outliers",
+     "topic": "subgoal:error-or-real-outlier",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.atypical-mean-useless"
+   ],
+   "standards": [
+    "6.SP.B.5.d"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "written-justification",
+   "stage": 3,
+   "order": 27,
+   "title": "Write a claim-evidence-context justification about the mean",
+   "new_element": "Argument structure: claim + data evidence (shape, outlier, where the mean falls) + context + better description",
+   "cases": "Confirmed recording error (correct it after checking the record); genuine outlier (report where most values lie, or the mean together with the outlier); unverified outlier (flag it, report with it noted); one noticeably longer tail (skew); two clusters (describe the groups separately). Include one item where everyday 'average' is ambiguous. Familiar US contexts: $ salaries, temperatures, points per game, minutes, lengths in customary or metric units.",
+   "prior": [
+    {
+     "skill": "Typicality judgment",
+     "topic": "subgoal:typical-check-outlier",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Skewed data and the mean",
+     "topic": "subgoal:skew-unrepresentative",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Two clusters and the mean",
+     "topic": "subgoal:two-clusters-unrepresentative",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Flag and investigate outliers",
+     "topic": "subgoal:error-or-real-outlier",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.restates-or-asserts-instead-of-reason"
+   ],
+   "standards": [
+    "6.SP.B.5.c",
+    "6.SP.B.5.d",
+    "6.12C",
+    "MA.6.DP.1.2"
+   ],
+   "scope": "core"
+  }
+ ]
+}

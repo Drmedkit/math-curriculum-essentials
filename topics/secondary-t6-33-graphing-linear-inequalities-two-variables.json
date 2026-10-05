@@ -1,0 +1,1222 @@
+{
+ "id": "secondary-t6-33-graphing-linear-inequalities-two-variables",
+ "title": "Graphing linear inequalities in two variables",
+ "strand": "Functions & Trigonometry",
+ "grade": "HS",
+ "grade_note": "HS Algebra 1 (grade 9; grade 8 in accelerated pathways); integrated pathway tag: Mathematics I",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Decide whether an ordered pair satisfies a linear inequality in two variables, and describe the full solution set as all points on one side of the boundary line Ax + By = C (A and B not both zero, including vertical lines x = a and horizontal lines y = b), with the line included for <= or >= and excluded for < or >. Measured by at least 9/10 correct membership verdicts and correct boundary-equation and inclusion answers on mixed items."
+  },
+  {
+   "stage": 2,
+   "text": "(a) Graph a linear inequality in two variables given in slope-intercept form, standard form, point-slope form (B.E.S.T.), or as x compared with a or y compared with b, with the correct boundary, a solid or dashed line, and the correct side found by a test point in the original inequality; rewrite a standard-form inequality with B != 0 so that y is isolated, reversing the symbol when dividing by a negative coefficient. (b) Graph a system of two or more linear inequalities as the intersection of the half-planes, recognize empty, strip-shaped and line-only solution sets, and decide whether a given point satisfies the system. Measured by at least 9/10 fully correct single graphs and at least 5/6 correct systems."
+  },
+  {
+   "stage": 3,
+   "text": "Justify why the boundary is included or excluded, why one off-boundary test point decides the whole side, and why a system's solution is the intersection; find and justify errors in given graphs with checked points. Write the inequality represented by a shaded graph or a table of values, model a simple context (for example a dollar budget, hours worked, or ticket counts) with a system of inequalities, graph it, judge whether specific points are viable (including whole-number restrictions), and, for B.E.S.T., find the vertices of a feasible region and optimize a linear objective over it. Measured by rubric scores of at least 2/3 on justifications and at least 3 of 4 contexts modeled correctly."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSA-REI.D.12",
+   "HSA-CED.A.3"
+  ],
+  "teks": [
+   "A.2H",
+   "8A.2H",
+   "A.3D",
+   "A.3H",
+   "8A.3G",
+   "8A.3K",
+   "2A.3F"
+  ],
+  "best": [
+   "MA.912.AR.2.7",
+   "MA.912.AR.2.8",
+   "MA.912.AR.9.4",
+   "MA.912.AR.9.5",
+   "MA.912.AR.9.6",
+   "MA.912.AR.9.8"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t6-09-linear-functions-and-slope",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "write-from-graph",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-07-solving-linear-equations-and-inequalities-algebra-i",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "isolate-y-reversal",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-31-systems-of-linear-equations",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "system-meaning",
+   "kind": "required",
+   "role": "transfer",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t6-06-creating-equations-and-inequalities",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "formulate-constraints",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-31-systems-of-linear-equations",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "feasible-vertices",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "entry-check",
+   "stage": 1,
+   "order": 0,
+   "title": "Entry readiness check for the components every membership decision uses",
+   "new_element": "No new mathematical content: certification that the entry components are at their required levels (a readiness probe with targeted review)",
+   "cases": "Short probes, one strand at a time: (a) plot and read points such as (-3, 2) vs (2, -3) and (0.5, -1); (b) evaluate 3x - y and 2x + 5y at signed and half-valued pairs; (c) judge numerical comparisons with all four symbols, including equality cases (-12 > -12, -12 >= -12) and signed values (-11 > -12); (d) one-digit sums and products used in substitution; (e) explain that every point on y = 2x + 1 makes the equation true and a point off it does not. Any strand below criterion gets targeted review and a retest before point-membership starts. No calculator.",
+   "prior": [
+    {
+     "skill": "Coordinate order: plot and read points in all four quadrants, including zero and halves",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Substitute values for x and y and evaluate a short linear expression",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signed rational arithmetic, e.g. 3(-2) - (-4)",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Interpret <, >, <=, >=, including whether equality makes the comparison true",
+     "topic": "secondary-t5-10-one-step-equations-and-inequalities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "One-digit products recalled from memory (3.OA.C.7; owned by Multiplication facts 1-10)",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Sums of two one-digit numbers recalled from memory (2.OA.B.2; owned by the addition/subtraction facts node)",
+     "topic": "primary.numbers.addition-across-ten",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "The graph of a linear equation is the set of all its solution pairs (HSA-REI.D.10)",
+     "topic": "secondary-t6-09-linear-functions-and-slope",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.reverses-coordinate-order",
+    "mc.integers.subtract-negative-as-positive"
+   ],
+   "standards": [
+    "HSA-REI.D.12",
+    "HSA-REI.D.10"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "point-membership",
+   "stage": 1,
+   "order": 1,
+   "title": "Decide whether an ordered pair satisfies a linear inequality in two variables",
+   "new_element": "An ordered pair as a solution or non-solution of a two-variable inequality (true/false verdict)",
+   "cases": "All four symbols. Forms y < mx + b and Ax + By >= C. Points strictly on each side and exactly on the boundary (equality case: 3 < 3 false, 3 <= 3 true). Coordinates include 0, negatives and halves. Include pairs whose swapped order changes the verdict. No calculator.",
+   "prior": [
+    {
+     "skill": "Substitute values for x and y and evaluate a short linear expression (certified in entry-check)",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signed rational arithmetic, e.g. 3(-2) - (-4) (certified in entry-check)",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Interpret <, >, <=, >=, including whether equality makes the comparison true (certified in entry-check)",
+     "topic": "secondary-t5-10-one-step-equations-and-inequalities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "One-digit products recalled from memory (certified in entry-check)",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.reverses-coordinate-order",
+    "mc.linear-equations.inequality-solutions-must-be-lattice-points",
+    "mc.linear-equations.strict-includes-boundary"
+   ],
+   "standards": [
+    "HSA-REI.D.12",
+    "A.3D",
+    "MA.912.AR.2.8"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "vertical-horizontal-lines",
+   "stage": 1,
+   "order": 2,
+   "title": "Interpret and draw x = a and y = b as lines in the plane",
+   "new_element": "x = a as the vertical line of all points whose first coordinate is a (and y = b as the horizontal line)",
+   "cases": "x = 3, x = -1, y = -2, y = 0. Contrast x = 3 on a number line (a point) with x = 3 in the plane (a line). Membership checks such as (3, 7), (3, -100) and (7, 3) against x = 3.",
+   "prior": [
+    {
+     "skill": "Plot and read points in four quadrants (certified in entry-check)",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Graph of an equation as its solution set (certified in entry-check)",
+     "topic": "secondary-t6-09-linear-functions-and-slope",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Classify ordered pairs as solutions",
+     "topic": "subgoal:point-membership",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.fixed-x-read-as-horizontal",
+    "mc.coordinate-geometry.one-variable-graph-as-number-line-object"
+   ],
+   "standards": [
+    "HSA-REI.D.12",
+    "A.3D",
+    "MA.912.AR.2.8"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "region-discovery",
+   "stage": 1,
+   "order": 3,
+   "title": "Recognize that the solution set is the continuous region on one side of a line",
+   "new_element": "A solution set that is a continuous half-plane on one side of a line, extending without bound",
+   "cases": "Start with y > x and x + y < 4 using plotted class point clouds. Then supplied oblique, horizontal and vertical lines. Include non-integer points and points far off the visible grid. 'Half-plane' is introduced as 'the solution region on one side of the boundary line'.",
+   "prior": [
+    {
+     "skill": "Classify ordered pairs as solutions",
+     "topic": "subgoal:point-membership",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Plot and read points in all four quadrants (certified in entry-check)",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "The graph of a linear equation is the set of all its solution pairs (certified in entry-check)",
+     "topic": "secondary-t6-09-linear-functions-and-slope",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Meaning of x = a and y = b as lines",
+     "topic": "subgoal:vertical-horizontal-lines",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.inequality-solutions-must-be-lattice-points",
+    "mc.linear-equations.boundary-only-solution",
+    "mc.systems.grid-edge-bounds-inequality-region"
+   ],
+   "standards": [
+    "HSA-REI.D.12",
+    "A.3D",
+    "MA.912.AR.2.8"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "boundary-equation",
+   "stage": 1,
+   "order": 4,
+   "title": "Identify the related equation as the boundary line of the region",
+   "new_element": "The equality line as the boundary that separates solutions from non-solutions",
+   "cases": "y compared with mx + b, Ax + By compared with C, x compared with c, y compared with c (A and B not both zero).",
+   "prior": [
+    {
+     "skill": "Solution set as a half-plane",
+     "topic": "subgoal:region-discovery",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Graph of an equation as its solution set (certified in entry-check)",
+     "topic": "secondary-t6-09-linear-functions-and-slope",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Meaning of x = a and y = b as lines",
+     "topic": "subgoal:vertical-horizontal-lines",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.boundary-only-solution"
+   ],
+   "standards": [
+    "HSA-REI.D.12",
+    "A.3D",
+    "MA.912.AR.2.8"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "boundary-inclusion",
+   "stage": 1,
+   "order": 5,
+   "title": "Decide whether the boundary line belongs to the solution set",
+   "new_element": "Boundary inclusion decided by strict vs non-strict inequality",
+   "cases": "Pairs < vs <= and > vs >= on the same line. A point on the line tested in each. Contrast with the open/closed circle for x > c vs x >= c on a number line. Phrase as 'boundary included or excluded'.",
+   "prior": [
+    {
+     "skill": "Boundary equation",
+     "topic": "subgoal:boundary-equation",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "One-variable solution set as a ray with open or closed endpoint (6.EE.B.8)",
+     "topic": "secondary-t5-10-one-step-equations-and-inequalities",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.boundary-style-meaning-confused",
+    "mc.linear-equations.inclusive-excludes-boundary"
+   ],
+   "standards": [
+    "HSA-REI.D.12",
+    "A.3D",
+    "MA.912.AR.2.8"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "boundary-lines",
+   "stage": 2,
+   "order": 6,
+   "title": "Draw boundary lines efficiently from y = mx + b and from Ax + By = C",
+   "new_element": "Constructing a line from standard form Ax + By = C by its intercepts, with the fallback when the line passes through the origin",
+   "cases": "Opens with a fluency checkpoint on graphing y = mx + b from the ancestor Linear functions and slope-intercept form (slopes 0, +-1, +-2, +-1/2, +-2/3; intercepts -5 to 5), with targeted review where needed. Then Ax + By = C by intercepts: integer intercepts (2x + 3y = 6), fractional intercepts (2x + 3y = 4), negative coefficients (-2x - 3y = 6), and lines through the origin (2x - y = 0), where both intercepts are (0, 0) and a second point or the slope is needed. Students choose intercepts or slope-intercept per line. No calculator.",
+   "prior": [
+    {
+     "skill": "Graph y = mx + b with negative and fractional slopes (checkpointed at the start of this sub-goal)",
+     "topic": "secondary-t5-33-linear-functions-and-slope-intercept-form",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solve a one-step or two-step linear equation such as 3y = 6 or -2x = 6",
+     "topic": "secondary-t5-30-solving-linear-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Vertical and horizontal lines",
+     "topic": "subgoal:vertical-horizontal-lines",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Plot points in four quadrants (certified in entry-check)",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.intercept-zero-swap",
+    "mc.linear-functions.intercept-method-through-origin"
+   ],
+   "standards": [
+    "HSA-REI.D.12",
+    "A.3D",
+    "MA.912.AR.2.8",
+    "8A.3G"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "dashed-solid",
+   "stage": 2,
+   "order": 7,
+   "title": "Draw the boundary as dashed or solid to show exclusion or inclusion",
+   "new_element": "The dashed/solid graphing convention",
+   "cases": "All four symbols. Positive, negative, zero and undefined slopes, with boundaries from y = mx + b, Ax + By = C, and x = a or y = b. Phrased as 'boundary included or excluded, and therefore drawn solid or dashed'.",
+   "prior": [
+    {
+     "skill": "Boundary inclusion by strictness",
+     "topic": "subgoal:boundary-inclusion",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Draw boundary lines from y = mx + b and Ax + By = C",
+     "topic": "subgoal:boundary-lines",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Vertical and horizontal lines",
+     "topic": "subgoal:vertical-horizontal-lines",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.endpoint-style-convention",
+    "mc.linear-equations.dashed-boundary-treated-as-nonexistent",
+    "mc.linear-equations.boundary-style-meaning-confused"
+   ],
+   "standards": [
+    "HSA-REI.D.12",
+    "A.3D",
+    "MA.912.AR.2.8",
+    "8A.3G"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "test-point-side",
+   "stage": 2,
+   "order": 8,
+   "title": "Choose the solution side with a test point that is off the boundary",
+   "new_element": "The test-point procedure for selecting the half-plane",
+   "cases": "Supplied boundary. (0, 0) off the line. Boundary through the origin (y > 2x), so another point is needed. True and false test results. A second point on the other side as a check.",
+   "prior": [
+    {
+     "skill": "Point membership",
+     "topic": "subgoal:point-membership",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Half-plane meaning",
+     "topic": "subgoal:region-discovery",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Boundary equation",
+     "topic": "subgoal:boundary-equation",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.always-shades-test-point-side",
+    "mc.linear-equations.test-point-misused"
+   ],
+   "standards": [
+    "HSA-REI.D.12",
+    "A.3D",
+    "MA.912.AR.2.8",
+    "8A.3G"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "graph-slope-intercept",
+   "stage": 2,
+   "order": 9,
+   "title": "Graph a complete single inequality given in slope-intercept form",
+   "new_element": "Reading above/below from the symbol when y is isolated with coefficient +1, confirmed by a test point",
+   "cases": "y < mx + b, y >= mx + b. Slopes 0, +-1, +-2, +-1/2. Intercepts -5 to 5. All four symbols. No calculator; a graphing tool may be used afterward to check.",
+   "prior": [
+    {
+     "skill": "Line style",
+     "topic": "subgoal:dashed-solid",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Test-point side selection",
+     "topic": "subgoal:test-point-side",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Draw boundary lines from y = mx + b (t5-33 skill, checkpointed in boundary-lines)",
+     "topic": "subgoal:boundary-lines",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.shades-above-for-greater",
+    "mc.linear-equations.boundary-only-solution"
+   ],
+   "standards": [
+    "HSA-REI.D.12",
+    "A.3D",
+    "MA.912.AR.2.8",
+    "8A.3G"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "axis-aligned-inequalities",
+   "stage": 2,
+   "order": 10,
+   "title": "Graph inequalities with a horizontal or vertical boundary, including x >= 0 and y >= 0 one at a time",
+   "new_element": "A left/right half-plane for a vertical boundary",
+   "cases": "x > 3 (shade right), x <= -1 (shade left), y <= -2 (shade below). x >= 0 and y >= 0 each graphed separately on its own grid. The combined first-quadrant region is left to the systems sub-goals.",
+   "prior": [
+    {
+     "skill": "Vertical and horizontal lines",
+     "topic": "subgoal:vertical-horizontal-lines",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Test-point side selection",
+     "topic": "subgoal:test-point-side",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Line style",
+     "topic": "subgoal:dashed-solid",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.one-variable-graph-as-number-line-object",
+    "mc.linear-equations.shades-above-for-greater"
+   ],
+   "standards": [
+    "HSA-REI.D.12",
+    "A.3D",
+    "MA.912.AR.2.8",
+    "MA.912.AR.2.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "standard-form-inequalities",
+   "stage": 2,
+   "order": 11,
+   "title": "Graph standard-form inequalities Ax + By compared with C by drawing the boundary and testing a point in the original inequality",
+   "new_element": "An inequality not in y-isolated form, where the symbol no longer tells above or below, so the side comes from a test point in the original inequality",
+   "cases": "Positive A and B by intercepts. Negative B (-2x - 3y > 6 shades below) and negative A. Fractional intercepts. A boundary through the origin. Coefficients -4 to 4. The side is decided by a test point substituted into the original inequality; no rearranging is required here. No calculator.",
+   "prior": [
+    {
+     "skill": "Draw Ax + By = C from intercepts",
+     "topic": "subgoal:boundary-lines",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Test-point side selection",
+     "topic": "subgoal:test-point-side",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Line style",
+     "topic": "subgoal:dashed-solid",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Complete slope-intercept inequality graph (for contrast)",
+     "topic": "subgoal:graph-slope-intercept",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.shades-above-for-greater"
+   ],
+   "standards": [
+    "HSA-REI.D.12",
+    "A.3D",
+    "MA.912.AR.2.8",
+    "8A.3G"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "isolate-y-reversal",
+   "stage": 2,
+   "order": 12,
+   "title": "Rewrite a standard-form inequality with B != 0 so that y is isolated, reversing the symbol when dividing by a negative coefficient of y",
+   "new_element": "An equivalent y-isolated two-variable inequality, including symbol reversal for negative B, read as above or below",
+   "cases": "Only B != 0: B > 0 (2x + 3y <= 6), B < 0 (-2x - 3y > 6 becomes y < -2/3 x - 2), B = -1, and fractional results. When B = 0 (e.g. -2x >= 6), y cannot be isolated: the inequality is solved for x (x <= -3, reversing for negative A) and graphed as a vertical boundary as in axis-aligned-inequalities. Each rewritten form is graphed and checked against the test-point result from the original inequality; any disagreement is traced to the step that caused it. This sub-goal is a curriculum choice for flexibility between equivalent forms (HSA-REI.D.12 can be met by the boundary-and-test-point route alone); it is not a prerequisite for write-from-graph. No calculator.",
+   "prior": [
+    {
+     "skill": "Solve a one-variable inequality, reversing the symbol when multiplying or dividing by a negative",
+     "topic": "secondary-t6-07-solving-linear-equations-and-inequalities-algebra-i",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Standard-form inequality graphs by test point",
+     "topic": "subgoal:standard-form-inequalities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Complete slope-intercept inequality graph",
+     "topic": "subgoal:graph-slope-intercept",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Axis-aligned inequality graphs (for the B = 0 case)",
+     "topic": "subgoal:axis-aligned-inequalities",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.no-reversal-for-negative",
+    "mc.linear-equations.omits-nonzero-divisor-condition"
+   ],
+   "standards": [
+    "HSA-REI.D.12",
+    "A.3D",
+    "MA.912.AR.2.8"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "graph-point-slope",
+   "stage": 2,
+   "order": 13,
+   "title": "Graph and write two-variable inequalities in point-slope form y - y1 (<, <=, >, >=) m(x - x1)",
+   "new_element": "The point-slope form of a linear inequality: boundary through (x1, y1) with slope m, read directly or converted to slope-intercept form",
+   "cases": "Graph from the point and slope: y - 1 > 2(x - 3), y + 2 <= -1/2(x - 4), y - 3 >= -(x + 1) (signs of x1 and y1 read correctly). Choose solid or dashed and the side by a test point in the original inequality; confirm by converting to slope-intercept form (coefficient of y is 1, so no reversal arises). Write the point-slope inequality from a stated point, slope, line style and side. Writing from a shaded graph and from a contextual description is practiced in write-from-graph and formulate-constraints. No calculator.",
+   "prior": [
+    {
+     "skill": "Graph a line from a point and a slope (t5-33 skill, checkpointed in boundary-lines)",
+     "topic": "subgoal:boundary-lines",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Complete slope-intercept inequality graph",
+     "topic": "subgoal:graph-slope-intercept",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Test-point side selection",
+     "topic": "subgoal:test-point-side",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Line style",
+     "topic": "subgoal:dashed-solid",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Distribute and solve a linear equation for y, e.g. y - 1 = 2(x - 3) gives y = 2x - 5",
+     "topic": "secondary-t5-30-solving-linear-equations",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.properties.partial-distribution",
+    "mc.quadratic-polynomial.wrong-sign-zero-factor"
+   ],
+   "standards": [
+    "MA.912.AR.2.7",
+    "MA.912.AR.2.8"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "system-meaning",
+   "stage": 2,
+   "order": 14,
+   "title": "Interpret a system of inequalities as requiring every inequality to hold",
+   "new_element": "Simultaneous satisfaction (AND) as the intersection of solution sets",
+   "cases": "Two inequalities with supplied half-plane graphs and tables of candidate points satisfying both, one, or neither.",
+   "prior": [
+    {
+     "skill": "Point membership",
+     "topic": "subgoal:point-membership",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Half-plane meaning",
+     "topic": "subgoal:region-discovery",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "The solution of a system of equations satisfies every equation at once (8.EE.C.8a)",
+     "topic": "secondary-t5-31-systems-of-linear-equations",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.systems.one-condition-enough"
+   ],
+   "standards": [
+    "HSA-REI.D.12",
+    "A.3H",
+    "MA.912.AR.9.4",
+    "MA.912.AR.9.5",
+    "8A.3K",
+    "2A.3F"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "graph-two-system",
+   "stage": 2,
+   "order": 15,
+   "title": "Graph a system of two inequalities with intersecting boundaries and test points against it",
+   "new_element": "The overlap of two graphed half-planes, including whether the corner point is in it",
+   "cases": "First x >= 0 together with y >= 0 (the first quadrant). Then two non-parallel lines in any of the taught forms. Strict/strict, inclusive/inclusive and mixed boundaries. The boundary-intersection point with one dashed boundary. Points in only one shaded region. No exact vertex calculation required. No calculator; a graphing tool may be used afterward to check overlapping shading.",
+   "prior": [
+    {
+     "skill": "Standard-form inequality graphs",
+     "topic": "subgoal:standard-form-inequalities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Axis-aligned inequality graphs",
+     "topic": "subgoal:axis-aligned-inequalities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "System as AND",
+     "topic": "subgoal:system-meaning",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Boundary inclusion",
+     "topic": "subgoal:boundary-inclusion",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.systems.one-condition-enough",
+    "mc.linear-equations.boundary-only-solution",
+    "mc.linear-equations.strict-includes-boundary"
+   ],
+   "standards": [
+    "HSA-REI.D.12",
+    "A.3H",
+    "MA.912.AR.9.4",
+    "MA.912.AR.9.5",
+    "8A.3K",
+    "2A.3F"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "special-intersections",
+   "stage": 2,
+   "order": 16,
+   "title": "Recognize strip, empty, nested and line-only intersections from parallel or coincident boundaries",
+   "new_element": "Non-wedge outcomes of an intersection, including the empty set",
+   "cases": "Horizontal boundaries first (y >= 1 and y <= 3; y >= 3 and y <= 1; y >= 1 and y <= 1; y > 1 and y <= 1), then oblique parallels (y > 2x + 1 and y < 2x - 3), then a nested half-plane.",
+   "prior": [
+    {
+     "skill": "Two-inequality systems",
+     "topic": "subgoal:graph-two-system",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Parallel lines have equal slopes",
+     "topic": "secondary-t6-09-linear-functions-and-slope",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.systems.inequality-system-always-region"
+   ],
+   "standards": [
+    "HSA-REI.D.12",
+    "A.3H",
+    "MA.912.AR.9.4",
+    "MA.912.AR.9.5",
+    "8A.3K",
+    "2A.3F"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "multiple-constraints",
+   "stage": 2,
+   "order": 17,
+   "title": "Graph systems of three or more constraints, including x >= 0 and y >= 0",
+   "new_element": "Iterated intersection: each added constraint cuts down the existing region",
+   "cases": "Three or four inequalities. A bounded triangle or quadrilateral. A redundant constraint. An added constraint that makes the set empty. Small integer coefficients.",
+   "prior": [
+    {
+     "skill": "Two-inequality systems",
+     "topic": "subgoal:graph-two-system",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Special intersections",
+     "topic": "subgoal:special-intersections",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Axis-aligned inequalities",
+     "topic": "subgoal:axis-aligned-inequalities",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.systems.one-condition-enough",
+    "mc.systems.new-constraint-replaces"
+   ],
+   "standards": [
+    "HSA-REI.D.12",
+    "MA.912.AR.9.4",
+    "MA.912.AR.9.5",
+    "2A.3F"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "justify-boundary",
+   "stage": 3,
+   "order": 18,
+   "title": "Justify the boundary equation and its inclusion or exclusion from the value of the expression on the line",
+   "new_element": "An argument for boundary inclusion based on the expression equaling C at every point of the line",
+   "cases": "Oblique and axis-aligned boundaries, strict and non-strict, including a supplied graph with the wrong line style.",
+   "prior": [
+    {
+     "skill": "Boundary equation",
+     "topic": "subgoal:boundary-equation",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Boundary inclusion",
+     "topic": "subgoal:boundary-inclusion",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Line style",
+     "topic": "subgoal:dashed-solid",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.memorized-rule-as-justification"
+   ],
+   "standards": [
+    "HSA-REI.D.12"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "justify-test-point",
+   "stage": 3,
+   "order": 19,
+   "title": "Explain why one off-boundary test point decides the whole side",
+   "new_element": "A general same-side argument (vertical cross-section, or the sign of Ax + By - C changing only across the line)",
+   "cases": "First y > mx + b, using a vertical comparison at each x. Then general forms and x > c. A nonlinear boundary as a non-example. The example-versus-general-argument contrast is taught here (no logic-topic gate).",
+   "prior": [
+    {
+     "skill": "Test-point side selection",
+     "topic": "subgoal:test-point-side",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Half-plane meaning",
+     "topic": "subgoal:region-discovery",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "One-variable solution set as a ray",
+     "topic": "secondary-t5-10-one-step-equations-and-inequalities",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.test-point-distrusted",
+    "mc.linear-equations.test-point-as-unjustified-trick",
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "HSA-REI.D.12"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "write-from-graph",
+   "stage": 3,
+   "order": 20,
+   "title": "Write the inequality represented by a shaded graph or a table of values",
+   "new_element": "Reading the inequality back from evidence of which points are solutions: the line style and shaded side of a graph, or labeled solution and non-solution pairs in a table",
+   "cases": "Graphs: single half-planes with integer-slope and fractional-slope boundaries, vertical/horizontal boundaries, and one two-inequality system. Tables (TEKS A.2H, 8A.2H): a table of boundary-line (x, y) pairs plus labeled solution and non-solution pairs, or a table of combinations that meet a stated limit with a stated inclusion condition; recover the boundary equation from the table, choose the symbol and boundary inclusion from the tested pairs, and verify with a listed solution. One case shows that a finite table of solutions alone does not determine a unique inequality. B.E.S.T. items may ask for the answer in point-slope form using a marked boundary point. Any equivalent form is accepted unless the item names a form. No calculator.",
+   "prior": [
+    {
+     "skill": "Determine a linear equation from a graphed line or a table of values (two points, slope and intercept, or a table rule)",
+     "topic": "secondary-t6-09-linear-functions-and-slope",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Test-point side selection",
+     "topic": "subgoal:test-point-side",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Line style",
+     "topic": "subgoal:dashed-solid",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Point membership, used to read the symbol from labeled pairs",
+     "topic": "subgoal:point-membership",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Point-slope inequality form (only for B.E.S.T. point-slope answer items)",
+     "topic": "subgoal:graph-point-slope",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.ignores-boundary-inclusion",
+    "mc.linear-equations.shades-above-for-greater",
+    "mc.reasoning-language.finite-data-fixes-unique-rule"
+   ],
+   "standards": [
+    "A.2H",
+    "8A.2H",
+    "MA.912.AR.2.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "critique-graphs",
+   "stage": 3,
+   "order": 21,
+   "title": "Diagnose errors in single and system graphs using checked points as evidence",
+   "new_element": "Error analysis of a graph, with a tested point as evidence for each claim",
+   "cases": "One error type per item: wrong boundary from a miscomputed intercept, wrong line style, wrong side from a missed reversal in a y-isolated rewrite, union instead of intersection, corner point wrongly included, a region claimed for an empty system. Then mixed items. The missed-reversal item type is why isolate-y-reversal is a component here.",
+   "prior": [
+    {
+     "skill": "Boundary justification",
+     "topic": "subgoal:justify-boundary",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Same-side argument",
+     "topic": "subgoal:justify-test-point",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Standard-form graphs",
+     "topic": "subgoal:standard-form-inequalities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Y-isolated rewrite with reversal (needed for the missed-reversal error type)",
+     "topic": "subgoal:isolate-y-reversal",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multi-constraint systems",
+     "topic": "subgoal:multiple-constraints",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.breakpoint-piece-chosen-by-appearance"
+   ],
+   "standards": [
+    "HSA-REI.D.12"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "interpret-feasible",
+   "stage": 3,
+   "order": 22,
+   "title": "Interpret points of a supplied constraint system as viable or nonviable in context",
+   "new_element": "The contextual meaning of feasible and infeasible ordered pairs",
+   "cases": "Prewritten constraints with defined variables and units, using continuous quantities (hours, dollars, lengths). Name the violated constraint for each nonviable plan. Calculator allowed.",
+   "prior": [
+    {
+     "skill": "Multi-constraint systems",
+     "topic": "subgoal:multiple-constraints",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Variables as quantities in a context",
+     "topic": "secondary-t5-11-dependent-and-independent-variables",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.systems.one-condition-enough"
+   ],
+   "standards": [
+    "HSA-CED.A.3",
+    "MA.912.AR.9.6",
+    "MA.912.AR.2.8"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "formulate-constraints",
+   "stage": 3,
+   "order": 23,
+   "title": "Write a system of two-variable inequalities from contextual limits",
+   "new_element": "Translating a context into simultaneous two-variable constraints",
+   "cases": "'At least' (>=, solid) vs 'more than' (>, dashed) vs 'at most' / 'no more than'. Continuous quantities only: hours at two jobs with an hour cap and an earnings target; lengths of two fence types within a budget. Non-negativity constraints stated by the student. B.E.S.T. case: a context given by a known point and a rate, written in point-slope form (a savings target of $200 at week 4 that rises $25 per week: y - 200 >= 25(x - 4)). Count contexts are deferred to discrete-domain. Calculator allowed.",
+   "prior": [
+    {
+     "skill": "Create equations and inequalities from context (HSA-CED.A.1-A.2)",
+     "topic": "secondary-t6-06-creating-equations-and-inequalities",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Feasible-point interpretation",
+     "topic": "subgoal:interpret-feasible",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Multi-constraint graphs",
+     "topic": "subgoal:multiple-constraints",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Point-slope inequality form (only for the B.E.S.T. point-slope context items)",
+     "topic": "subgoal:graph-point-slope",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.expressions.swaps-rates-between-variables",
+    "mc.linear-equations.bound-phrase-direction-reversed",
+    "mc.linear-equations.equation-for-a-bound"
+   ],
+   "standards": [
+    "HSA-CED.A.3",
+    "A.2H",
+    "8A.2H",
+    "MA.912.AR.2.7",
+    "MA.912.AR.9.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "discrete-domain",
+   "stage": 3,
+   "order": 24,
+   "title": "Restrict a continuous feasible region to whole-number solutions when variables count objects",
+   "new_element": "Filtering the continuous region down to a discrete contextual domain",
+   "cases": "Tickets or packages (counts) contrasted with hours or lengths (continuous). Points in the region with fractional or negative coordinates. Enumerating the nonnegative integer points on a boundary such as x + y = 5. A complete ticket-count model in which the student writes the constraints and states that both variables are nonnegative integers. Calculator allowed.",
+   "prior": [
+    {
+     "skill": "Feasible-point interpretation",
+     "topic": "subgoal:interpret-feasible",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Formulate contextual constraints",
+     "topic": "subgoal:formulate-constraints",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read integer and fractional coordinates",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.discrete-quantity-allows-fractions"
+   ],
+   "standards": [
+    "HSA-CED.A.3",
+    "MA.912.AR.9.6",
+    "MA.912.AR.2.8"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "feasible-vertices",
+   "stage": 3,
+   "order": 25,
+   "title": "Find the exact vertices of a bounded feasible region by solving pairs of boundary equations",
+   "new_element": "A vertex of a feasible region as the intersection of two boundary lines that also satisfies every other constraint",
+   "cases": "Triangles and quadrilaterals from 3-4 constraints including x >= 0, y >= 0. Vertices on an axis (one variable zero) and interior intersections solved by substitution or elimination. A boundary-line intersection that violates another constraint and is therefore not a vertex. Calculator allowed for arithmetic.",
+   "prior": [
+    {
+     "skill": "Solve a system of two linear equations algebraically (substitution or elimination)",
+     "topic": "secondary-t5-31-systems-of-linear-equations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multi-constraint systems",
+     "topic": "subgoal:multiple-constraints",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Point membership against every constraint",
+     "topic": "subgoal:point-membership",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.coarse-estimate-overtrusted",
+    "mc.systems.every-boundary-intersection-vertex"
+   ],
+   "standards": [
+    "MA.912.AR.9.8"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "linear-programming",
+   "stage": 3,
+   "order": 26,
+   "title": "Solve a two-variable linear programming problem by optimizing an objective over the feasible region",
+   "new_element": "Optimizing a linear objective over a feasible region (corner-point principle)",
+   "cases": "Write the constraint system and a linear objective (profit, cost) from a context, graph the feasible region, find its vertices, and evaluate the objective at each vertex (or slide objective lines) to choose the maximum or minimum. Check whole-number feasibility when variables count objects. Interpret the optimum with units. Special cases: multiple optima along an edge, an unbounded region with no maximum (but a minimum), and an empty region with no solution. Calculator allowed.",
+   "prior": [
+    {
+     "skill": "Feasible-region vertices",
+     "topic": "subgoal:feasible-vertices",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Formulate contextual constraints",
+     "topic": "subgoal:formulate-constraints",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Whole-number restriction of a feasible region",
+     "topic": "subgoal:discrete-domain",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Special intersections, including empty and unbounded regions",
+     "topic": "subgoal:special-intersections",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate a linear expression at a point",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.systems.lp-optimum-farthest-vertex",
+    "mc.systems.lp-optimum-inside-region",
+    "mc.systems.lp-max-on-unbounded-region"
+   ],
+   "standards": [
+    "MA.912.AR.9.8"
+   ],
+   "scope": "state"
+  }
+ ]
+}

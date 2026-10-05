@@ -1,0 +1,807 @@
+{
+ "id": "secondary-t6-25-equations-of-lines-parallel-and-perpendicular",
+ "title": "Equations of lines: parallel and perpendicular",
+ "strand": "Geometry",
+ "grade": "HS",
+ "grade_note": "HS Geometry (traditional pathway: Geometry, unit 'Connecting Algebra and Geometry Through Coordinates'; integrated pathway tag: Mathematics I). Texas (A.2E-G, 8A.2E-G) and Florida (MA.912.AR.2.3) teach the stage 2 equation writing and the axis-line cases in Algebra 1; the proofs stay in Geometry (TEKS G.2B, G.2C).",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Explain, using slope triangles and a 90-degree rotation, why distinct non-vertical lines are parallel exactly when their slopes are equal, and why non-vertical, non-horizontal lines are perpendicular exactly when their slopes are opposite reciprocals (product -1). Use this to classify two non-vertical lines given as y = mx + b, as Ax + By = C with B ≠ 0, by two points with different x-coordinates, or on a graph, as parallel, perpendicular, coincident or neither, showing both slopes (at least 7 of 8 mixed pairs correct). Vertical lines and horizontal-vertical pairs follow in stage 3."
+  },
+  {
+   "stage": 2,
+   "text": "Given a non-vertical reference line (as an equation, by two points, or on a graph) and one point, write in slope-intercept or point-slope form the line through the point that is parallel to the reference line; for a non-horizontal reference line, write the perpendicular line through the point in the same way. Check both the point and the slope (at least 9 of 10 items correct). When the point lies on the reference line, state that no distinct parallel line exists, because copying the slope gives the reference line itself."
+  },
+  {
+   "stage": 3,
+   "text": "Explain why the slope formula is undefined for vertical lines, and write equations x = a and y = b. Use them in parallel and perpendicular problems where m1*m2 = -1 does not apply, including vertical answers and the case with no distinct parallel line. Prove both directions of the parallel and perpendicular slope criteria for non-vertical lines with a general (variable) argument, and use the criteria to justify claims about figures and design constraints in the coordinate plane (at least 4 of 5 varied tasks with a written slope justification)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSG-GPE.B.5",
+   "HSG-GPE.B.4",
+   "HSA-REI.D.10",
+   "HSA-CED.A.4",
+   "8.EE.B.6",
+   "8.EE.C.7.a",
+   "8.EE.C.8.a"
+  ],
+  "teks": [
+   "A.2B",
+   "A.2E",
+   "A.2F",
+   "A.2G",
+   "A.3A",
+   "8A.2B",
+   "8A.2E",
+   "8A.2F",
+   "8A.2G",
+   "8A.3C",
+   "G.2B",
+   "G.2C",
+   "G.4B"
+  ],
+  "best": [
+   "MA.912.AR.1.2",
+   "MA.912.AR.2.2",
+   "MA.912.AR.2.3",
+   "MA.912.GR.3.2",
+   "MA.912.GR.3.3"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t6-09-linear-functions-and-slope",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "parallel-equal-slopes",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.geometry.lines-planes-parallel-perpendicular-intersecting",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "parallel-equal-slopes",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t5-17-operations-with-rational-numbers",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "standard-form-to-slope-intercept",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-30-solving-linear-equations",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "standard-form-to-slope-intercept",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-30-solving-linear-equations",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "symbolic-case-analysis",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-17-foundations-of-geometry-definitions-postulates-and-reasoning",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "biconditional-converse",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t5-34-transformations-translations-reflections-rotations",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "perpendicular-explain",
+   "kind": "required",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-31-systems-of-linear-equations",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "prove-parallel-criterion",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "parallel-equal-slopes",
+   "stage": 1,
+   "order": 1,
+   "title": "Recognize that distinct non-vertical lines are parallel exactly when their slopes are equal",
+   "new_element": "Equal-slope criterion for parallel distinct non-vertical lines",
+   "cases": "Both lines in y = mx + b form first, then lines shown on an equally scaled graph. Positive, negative and zero slopes. Equal slopes with different intercepts (parallel), including distinct horizontal lines (y = 2 and y = -5: slopes 0 and 0, parallel). Same intercept with different slopes (intersecting). Slopes m and -m with m ≠ 0 (not parallel). Vertical lines are excluded until stage 3. Integer coordinates within -10 to 10 on graphs. No calculator.",
+   "prior": [
+    {
+     "skill": "Geometric meaning of parallel lines in the plane (distinct lines that never meet)",
+     "topic": "primary.geometry.lines-planes-parallel-perpendicular-intersecting",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read the slope from y = mx + b and from a scaled graph",
+     "topic": "secondary-t6-09-linear-functions-and-slope",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.same-intercept-parallel",
+    "mc.linear-functions.opposite-slopes-parallel"
+   ],
+   "standards": [
+    "HSG-GPE.B.5",
+    "A.2E",
+    "8A.2E",
+    "G.2B",
+    "MA.912.AR.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "standard-form-to-slope-intercept",
+   "stage": 1,
+   "order": 2,
+   "title": "Rewrite a non-vertical line Ax + By = C (B ≠ 0) in slope-intercept form",
+   "new_element": "Isolating y in a two-variable linear equation by treating the x-term as a quantity to move to the other side (literal rearrangement of a linear equation)",
+   "cases": "Positive B first (2x + 3y = 6), then negative B (4x - 2y = 8), then A = 0 (3y = 12) and scalar multiples of slope-intercept form (2y = 4x + 6). Include fractional results (y = -(2/3)x + 2). Check by substituting a point. Introduce the shortcut m = -A/B only after the rearrangement has been explained. B = 0 (vertical) is excluded here and treated in stage 3. No calculator.",
+   "prior": [
+    {
+     "skill": "Solve linear equations with equivalence-preserving steps, including collecting terms",
+     "topic": "secondary-t5-30-solving-linear-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signed-fraction arithmetic when dividing each term by B",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Identify m and b in y = mx + b",
+     "topic": "secondary-t6-09-linear-functions-and-slope",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.moves-term-without-sign-change",
+    "mc.expressions.divides-only-one-term-of-numerator",
+    "mc.linear-functions.standard-form-slope-is-a"
+   ],
+   "standards": [
+    "HSA-CED.A.4",
+    "A.2B",
+    "A.3A",
+    "8A.2B",
+    "8A.3C",
+    "MA.912.AR.1.2",
+    "MA.912.AR.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "coincident-vs-parallel",
+   "stage": 1,
+   "order": 3,
+   "title": "Distinguish coincident lines (same line) from distinct parallel lines",
+   "new_element": "Coincidence as the excluded case of the parallel criterion",
+   "cases": "Equal slopes with equal versus unequal intercepts. Equivalent equations in different forms (y = 2x + 3 and 2y = 4x + 6; y = 2x + 3 and 2x - y = -3). The same slope and intercept written in a different order (y = 1 + 3x). Horizontal pairs: y = 2 and 2y = 4 (coincident) against y = 2 and y = -5 (parallel). No calculator.",
+   "prior": [
+    {
+     "skill": "Equal-slope criterion",
+     "topic": "subgoal:parallel-equal-slopes",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Rewrite an equivalent linear equation in slope-intercept form",
+     "topic": "subgoal:standard-form-to-slope-intercept",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.equal-slopes-always-distinct"
+   ],
+   "standards": [
+    "HSG-GPE.B.5",
+    "HSA-REI.D.10"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "perpendicular-explain",
+   "stage": 1,
+   "order": 4,
+   "title": "Explain why perpendicular non-vertical, non-horizontal lines have opposite-reciprocal slopes (product -1)",
+   "new_element": "Opposite-reciprocal relation (m1*m2 = -1), explained by turning a slope triangle 90 degrees so that rise and run swap and one sign changes",
+   "cases": "First a line through the origin with positive slope, then one with negative slope, then a translated line. Representations: a slope triangle drawn on an equally scaled grid, then coordinates (a, b) -> (-b, a). No calculator.",
+   "prior": [
+    {
+     "skill": "Geometric meaning of perpendicular lines (meet at a right angle)",
+     "topic": "primary.geometry.lines-planes-parallel-perpendicular-intersecting",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "90-degree rotation in coordinates, (x, y) -> (-y, x)",
+     "topic": "secondary-t5-34-transformations-translations-reflections-rotations",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Slope as rise/run of a slope triangle",
+     "topic": "secondary-t6-09-linear-functions-and-slope",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.perp-opposite-only",
+    "mc.linear-functions.perp-reciprocal-only"
+   ],
+   "standards": [
+    "HSG-GPE.B.5",
+    "A.2F",
+    "8A.2F",
+    "MA.912.AR.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "perpendicular-slope-compute",
+   "stage": 1,
+   "order": 5,
+   "title": "Compute the perpendicular slope for any non-zero slope",
+   "new_element": "Forming the opposite reciprocal across integer, fraction and decimal slopes",
+   "cases": "±1 first, then a positive integer (4 -> -1/4), a negative integer (-2 -> 1/2), a positive fraction, a negative fraction (-3/5 -> 5/3) and terminating decimals (0.25 -> -4, 0.4 -> -2.5). Check each answer with the product -1. Slope 0 is excluded until stage 3. Any exact equivalent form of the answer is accepted (5/3, 1 2/3 or 10/6). No calculator.",
+   "prior": [
+    {
+     "skill": "Reciprocals, opposites and sign rules with rational numbers",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Opposite-reciprocal relation",
+     "topic": "subgoal:perpendicular-explain",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.reciprocal-of-digits",
+    "mc.linear-functions.perp-opposite-only",
+    "mc.linear-functions.perp-reciprocal-only"
+   ],
+   "standards": [
+    "HSG-GPE.B.5",
+    "A.2F",
+    "8A.2F",
+    "MA.912.AR.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "classify-mixed-forms",
+   "stage": 1,
+   "order": 6,
+   "title": "Classify two non-vertical lines given in mixed forms as parallel, perpendicular, coincident or neither",
+   "new_element": "Extracting slopes from different representations within one classification",
+   "cases": "y = mx + b against Ax + By = C with B ≠ 0. Lines each given by two points with different x-coordinates. A graph against an equation. Horizontal lines: horizontal lines with different y-intercepts are parallel (y = 2 and y = -5); horizontal lines with the same y-intercept are coincident (y = 2 and 2y = 4); slope 0 against a slanted line is 'neither'. 'Neither' pairs whose slopes are reciprocals but not opposites (2/3 and 3/2). Vertical lines and horizontal-vertical pairs are excluded until stage 3. No calculator.",
+   "prior": [
+    {
+     "skill": "Equal-slope criterion",
+     "topic": "subgoal:parallel-equal-slopes",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Rewrite Ax + By = C (B ≠ 0) in slope-intercept form",
+     "topic": "subgoal:standard-form-to-slope-intercept",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Coincident versus parallel",
+     "topic": "subgoal:coincident-vs-parallel",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Perpendicular slope",
+     "topic": "subgoal:perpendicular-slope-compute",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Slope from two points and from a scaled graph",
+     "topic": "secondary-t6-09-linear-functions-and-slope",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.standard-form-slope-is-a",
+    "mc.linear-functions.equal-slopes-always-distinct",
+    "mc.linear-functions.perp-reciprocal-only"
+   ],
+   "standards": [
+    "HSG-GPE.B.5",
+    "A.3A",
+    "8A.3C",
+    "G.2B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "write-parallel-line",
+   "stage": 2,
+   "order": 7,
+   "title": "Write the equation of the line through a given point that is parallel to a given non-vertical line, or recognize that none exists",
+   "new_element": "Using a slope borrowed from a parallel reference line with a given point",
+   "cases": "Non-vertical reference line in y = mx + b, then in standard form (B ≠ 0) or given by two points with different x-coordinates. Point with integer, then fractional, coordinates. Answer in slope-intercept or point-slope form; any equivalent correct form is accepted. Parallel to a horizontal line (answer y = c). Point on the reference line: copying the slope reproduces the reference line itself, which is coincident and fails the 'distinct' condition, so the correct answer is 'no distinct parallel line exists'. Vertical reference lines are left to stage 3. No calculator.",
+   "prior": [
+    {
+     "skill": "Write a line from one point and a slope (point-slope form, or solve for b)",
+     "topic": "secondary-t6-09-linear-functions-and-slope",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Equal-slope criterion",
+     "topic": "subgoal:parallel-equal-slopes",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Extract the reference slope from mixed forms",
+     "topic": "subgoal:classify-mixed-forms",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Coincident versus parallel",
+     "topic": "subgoal:coincident-vs-parallel",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.keeps-intercept-misses-point",
+    "mc.linear-functions.line-is-own-parallel",
+    "mc.functions-concept.swaps-input-output-positions"
+   ],
+   "standards": [
+    "HSG-GPE.B.5",
+    "A.2E",
+    "8A.2E",
+    "G.2C",
+    "MA.912.AR.2.3",
+    "MA.912.GR.3.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "write-perpendicular-line",
+   "stage": 2,
+   "order": 8,
+   "title": "Write the equation of the line through a given point that is perpendicular to a given non-vertical, non-horizontal line",
+   "new_element": "Chaining the opposite reciprocal with a given point to write the line",
+   "cases": "The reference slope is finite and non-zero, so the answer is never vertical. Integer and fractional slopes, with fraction arithmetic when solving for b. Reference line in standard form. A point on the reference line (the foot of the perpendicular) versus a point off it. Equivalent answer forms are accepted; fractions need not be in simplest form. No calculator.",
+   "prior": [
+    {
+     "skill": "Perpendicular slope",
+     "topic": "subgoal:perpendicular-slope-compute",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Parallel-line construction routine",
+     "topic": "subgoal:write-parallel-line",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signed-fraction arithmetic, for example b = 1 - (3/2)(4)",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.integers.subtract-negative-as-positive",
+    "mc.linear-functions.perp-reciprocal-only",
+    "mc.linear-functions.perp-same-slope"
+   ],
+   "standards": [
+    "HSG-GPE.B.5",
+    "A.2F",
+    "8A.2F",
+    "G.2C",
+    "MA.912.AR.2.3",
+    "MA.912.GR.3.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "zero-vs-undefined-slope",
+   "stage": 3,
+   "order": 9,
+   "title": "Distinguish undefined (vertical) slope from zero (horizontal) slope",
+   "new_element": "Vertical slope is undefined because the run is 0",
+   "cases": "Two distinct points with equal x versus equal y. Reading from a graph. Integer coordinates within -10 to 10. The terms 'slope 0' and 'undefined slope' only (never 'no slope' or 'infinite slope'). Taught here as a review-and-extend of the linear-functions topic's slope work, pointed at the parallel and perpendicular cases. No calculator.",
+   "prior": [
+    {
+     "skill": "Division by zero is undefined",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Slope from two points",
+     "topic": "secondary-t6-09-linear-functions-and-slope",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.zero-over-k-vs-k-over-zero",
+    "mc.mul-div.division-by-zero-produces-number"
+   ],
+   "standards": [
+    "A.2G",
+    "8A.2G",
+    "HSG-GPE.B.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "write-vertical-line",
+   "stage": 3,
+   "order": 10,
+   "title": "Write and interpret the equation x = a of a vertical line",
+   "new_element": "x = a as the set of all points with x-coordinate a (a line whose equation is not y = mx + b)",
+   "cases": "x = a for positive, negative and zero a, contrasted with the familiar y = b. The line through two points with equal x. Naming other points on the line. No calculator.",
+   "prior": [
+    {
+     "skill": "Undefined versus zero slope",
+     "topic": "subgoal:zero-vs-undefined-slope",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Read and plot points in all four quadrants",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.every-line-is-y-mx-b",
+    "mc.linear-functions.vertical-horizontal-line-swap"
+   ],
+   "standards": [
+    "A.2G",
+    "8A.2G",
+    "HSA-REI.D.10",
+    "G.2C",
+    "MA.912.AR.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "axis-parallel-perpendicular",
+   "stage": 3,
+   "order": 11,
+   "title": "Write lines parallel and perpendicular to horizontal and vertical lines, where m1*m2 = -1 cannot be used",
+   "new_element": "Handling horizontal-vertical perpendicularity and vertical parallels as separate cases outside the slope-product rule",
+   "cases": "Perpendicular to x = a (answer y = c). Perpendicular to y = b (answer x = c; vertical answers are now permitted). Parallel to x = a. A vertical reference line given by two points with equal x. A parallel request through a point on the reference line (answer: no distinct parallel line exists, because x = a through that point is the reference line itself). Mixed with finite-slope items so the method must be chosen. No calculator.",
+   "prior": [
+    {
+     "skill": "Vertical and horizontal line equations",
+     "topic": "subgoal:write-vertical-line",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Parallel-line construction, including the no-distinct-parallel case",
+     "topic": "subgoal:write-parallel-line",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Perpendicular-line construction",
+     "topic": "subgoal:write-perpendicular-line",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.properties.zero-has-reciprocal",
+    "mc.linear-functions.line-is-own-parallel",
+    "mc.linear-functions.slope-product-rule-on-axis-lines"
+   ],
+   "standards": [
+    "HSG-GPE.B.5",
+    "A.2G",
+    "8A.2G",
+    "G.2C",
+    "MA.912.AR.2.3",
+    "MA.912.GR.3.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "slope-formula-limits",
+   "stage": 3,
+   "order": 12,
+   "title": "Justify where the slope formula and the slope criteria apply",
+   "new_element": "Distinguishing the failure of a formula from insufficient geometric data, and stating the domain of validity of the criteria",
+   "cases": "Two distinct points with equal x (the formula fails, but the line exists). A repeated point (0/0, not enough data for a unique line). y = mx + b cannot represent a vertical line. The criteria are stated for distinct non-vertical lines (parallel) and non-vertical, non-horizontal lines (perpendicular).",
+   "prior": [
+    {
+     "skill": "Undefined versus zero slope",
+     "topic": "subgoal:zero-vs-undefined-slope",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Vertical line equations",
+     "topic": "subgoal:write-vertical-line",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Axis cases of parallel and perpendicular",
+     "topic": "subgoal:axis-parallel-perpendicular",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.repeated-point-means-vertical",
+    "mc.linear-functions.zero-denominator-misread"
+   ],
+   "standards": [
+    "HSG-GPE.B.5",
+    "A.2G"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "symbolic-case-analysis",
+   "stage": 3,
+   "order": 13,
+   "title": "Solve a linear equation with a symbolic coefficient by cases, as in (m - n)x = d - b",
+   "new_element": "Splitting into cases on whether a symbolic coefficient is zero before dividing by it",
+   "cases": "Start with numeric instances (3x + 2 = 3x + 5; 3x + 2 = x + 5), then the general mx + b = nx + d, collected to (m - n)x = d - b. Case m ≠ n: exactly one solution, x = (d - b)/(m - n). Case m = n and b ≠ d: the equation becomes 0 = nonzero, so there is no solution. Case m = n and b = d: it becomes 0 = 0, so every x is a solution.",
+   "prior": [
+    {
+     "skill": "Collect x-terms from both sides; recognize one, no or infinitely many solutions by transforming to x = a, a = b or a = a (numeric coefficients)",
+     "topic": "secondary-t5-30-solving-linear-equations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Division by zero is undefined",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.omits-nonzero-divisor-condition",
+    "mc.linear-equations.cancellation-outcome-misread"
+   ],
+   "standards": [
+    "HSG-GPE.B.5",
+    "8.EE.C.7.a",
+    "MA.912.AR.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "biconditional-converse",
+   "stage": 3,
+   "order": 14,
+   "title": "Separate an 'exactly when' statement into a conditional and its converse",
+   "new_element": "A biconditional ('exactly when', 'if and only if') as two conditionals, each needing its own proof",
+   "cases": "A non-geometric warm-up with a false converse (if a number is divisible by 4 then it is even). The parallel criterion split into 'if two distinct non-vertical lines are parallel, their slopes are equal' and 'if two distinct non-vertical lines have equal slopes, they are parallel'. Identifying which direction a given argument proves. The perpendicular criterion split the same way. Taught inline here (no gate on the logic topic).",
+   "prior": [
+    {
+     "skill": "Distinguish definitions, theorems and proofs, and a drawing used as an illustration from a general proof",
+     "topic": "secondary-t6-17-foundations-of-geometry-definitions-postulates-and-reasoning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Equal-slope criterion (as the statement being analyzed)",
+     "topic": "subgoal:parallel-equal-slopes",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.iff-one-direction-only"
+   ],
+   "standards": [
+    "HSG-GPE.B.5",
+    "G.4B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "prove-parallel-criterion",
+   "stage": 3,
+   "order": 15,
+   "title": "Prove both directions of the parallel slope criterion for non-vertical lines",
+   "new_element": "General proof (with variables) of the parallel criterion",
+   "cases": "General lines y = mx + b and y = nx + d. Equal slopes with unequal intercepts, equal equations, unequal slopes. Required route (algebraic): set the equations equal to get (m - n)x = d - b and separate m = n from m ≠ n before any division; there is no common point exactly when m = n and b ≠ d. Optional alternative route (not assessed, no gate): translation and congruent slope triangles. Both directions of the 'if and only if' are proved separately.",
+   "prior": [
+    {
+     "skill": "Coincident versus parallel",
+     "topic": "subgoal:coincident-vs-parallel",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Equal-slope criterion",
+     "topic": "subgoal:parallel-equal-slopes",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Case analysis of (m - n)x = d - b",
+     "topic": "subgoal:symbolic-case-analysis",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Statement versus converse; two-direction proof structure",
+     "topic": "subgoal:biconditional-converse",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "A common solution of two linear equations is their intersection point; no solution means the lines do not meet, and infinitely many means they are the same line",
+     "topic": "secondary-t5-31-systems-of-linear-equations",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Slope is constant along a line, by similar slope triangles",
+     "topic": "secondary-t5-29-proportional-relationships-lines-and-linear-equations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.omits-nonzero-divisor-condition",
+    "mc.geometric-proof.iff-one-direction-only",
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "HSG-GPE.B.5",
+    "8.EE.C.8.a",
+    "G.2B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "prove-perpendicular-criterion",
+   "stage": 3,
+   "order": 16,
+   "title": "Prove the perpendicular slope criterion for non-vertical, non-horizontal lines",
+   "new_element": "General rotation proof of the perpendicular criterion",
+   "cases": "Required route (rotation): direction (u, v) with u and v non-zero, and its quarter turn (-v, u), which changes the slope v/u to -u/v. Translate intersecting lines to the origin. Prove both directions. State the restriction to non-axis lines. Optional enrichment (not assessed, no gate, no prerequisite link): a similar-right-triangles route or a Pythagorean-converse route.",
+   "prior": [
+    {
+     "skill": "Opposite-reciprocal explanation with a specific slope",
+     "topic": "subgoal:perpendicular-explain",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Coordinate rule for a 90-degree rotation, and that rotations preserve angles",
+     "topic": "secondary-t5-34-transformations-translations-reflections-rotations",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Structure of a two-direction general proof",
+     "topic": "subgoal:prove-parallel-criterion",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Simplify signed ratios",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.examples-as-proof",
+    "mc.geometric-proof.circular-reasoning"
+   ],
+   "standards": [
+    "HSG-GPE.B.5",
+    "G.2B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "apply-coordinate-figures",
+   "stage": 3,
+   "order": 17,
+   "title": "Use the slope criteria to justify claims about figures and design constraints in the coordinate plane",
+   "new_element": "Translating a geometric or contextual claim into slope conditions and verifying it as a step in a coordinate argument",
+   "cases": "Right-triangle check by slopes. Parallelogram versus rectangle versus trapezoid (labels follow the curriculum's single shape-hierarchy convention, P25). A figure with a vertical side. A contextual plan with the same spatial unit on both axes, US customary first (feet on both axes: a path meeting a fence at a right angle), metric second. Slope-only justifications in the core; perpendicular-bisector items only after the midpoint formula (secondary-t6-24) has been taught. Calculator optional only for context items with decimal coordinates; marked per item.",
+   "prior": [
+    {
+     "skill": "Classify lines in mixed forms",
+     "topic": "subgoal:classify-mixed-forms",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Axis cases",
+     "topic": "subgoal:axis-parallel-perpendicular",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Perpendicular-line construction",
+     "topic": "subgoal:write-perpendicular-line",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Properties of rectangles, trapezoids and right triangles",
+     "topic": "primary.geometry.2d-shape-properties-sides-angles",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.vertical-side-skipped-in-slope-check",
+    "mc.linear-functions.correct-slope-guarantees-required-point",
+    "mc.shapes.skips-right-angle-check"
+   ],
+   "standards": [
+    "HSG-GPE.B.4",
+    "HSG-GPE.B.5",
+    "G.2B",
+    "MA.912.GR.3.2",
+    "MA.912.GR.3.3"
+   ],
+   "scope": "core"
+  }
+ ]
+}

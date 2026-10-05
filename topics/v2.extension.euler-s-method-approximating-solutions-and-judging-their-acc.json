@@ -1,0 +1,418 @@
+{
+ "id": "v2.extension.euler-s-method-approximating-solutions-and-judging-their-acc",
+ "title": "Euler's method: approximating solutions and judging their accuracy",
+ "strand": "Functions & Trigonometry",
+ "grade": "HS",
+ "grade_note": "AP Calculus BC (grades 11-12), CED 7.5 (BC only); stage 1 (local linearity, AP CED 4.6) also serves Florida B.E.S.T. MA.912.C.3.2.",
+ "scope": "extension",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Estimate a nearby function value with the tangent line y(t + h) ≈ y(t) + y'(t)·h, using a supplied derivative value or a slope computed from a differential equation, and explain why the estimate is approximate and which of two step sizes gives the more trustworthy estimate."
+  },
+  {
+   "stage": 2,
+   "text": "Approximate the solution of an initial value problem with 2-4 steps of Euler's method with a given step size, in a table that recomputes the slope at each new point and updates both t and y, including rate laws that depend on both t and y."
+  },
+  {
+   "stage": 3,
+   "text": "Justify an Euler estimate: check that h is expressed in the time unit corresponding to k (so kh has no units; for y' = f(t, y), h is in t's time unit and h·f has the units of y), compare estimates for two step sizes at the same endpoint and against the exact solution, decide from the concavity of the solution whether a tangent step, and for y' = k(y - M) with 1 + kh ≥ 0 an iterated estimate, is too high or too low, and separate numerical error from model error."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSN-Q.A.1"
+  ],
+  "teks": [],
+  "best": [
+   "MA.912.C.3.2"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "v2.extension.differential-equations",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "local-linear-estimate",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "v2.extension.differential-equations",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "error-vs-exact",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "v2.extension.differential-equations",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "audit-step-units",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t6-14-sequences-geometric",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "euler-iterate",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "local-linear-estimate",
+   "stage": 1,
+   "order": 1,
+   "title": "Estimate a nearby function value with the tangent line: y(t + h) ≈ y(t) + y'(t)·h",
+   "new_element": "Local linear (tangent-line) approximation",
+   "cases": "A known function with f(a) and f'(a) supplied (no derivative rules needed); a DE whose slope at the point is computed from the rate rule (dy/dt = 0.5y at y = 4); h = 0.1, 0.5, 1; comparing the estimate with a supplied true value. [no calculator]",
+   "prior": [
+    {
+     "skill": "Derivative as the slope of the tangent line, with units",
+     "topic": "secondary-t8-16-introduction-to-derivatives-pre-calculus",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Evaluating a linear expression y0 + m·h from a point and a slope",
+     "topic": "secondary-t6-09-linear-functions-and-slope",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Computing the rate of a DE at a state (read-de-rate), to get the slope in DE examples",
+     "topic": "v2.extension.differential-equations",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.rate-values-added-without-widths",
+    "mc.quadratic-polynomial.approximation-as-exact"
+   ],
+   "standards": [
+    "MA.912.C.3.2",
+    "AP-CALC 4.6 (CHA-3.F)"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "euler-one-step",
+   "stage": 2,
+   "order": 2,
+   "title": "Carry out one Euler step from a known point: t1 = t0 + h, y1 = y0 + h·f(t0, y0)",
+   "new_element": "The Euler step as a tangent-line step of size h along the DE's slope",
+   "cases": "y' = ky with h = 1, 0.5, 0.1; the cooling DE; distinguishing the approximate state from an exact solution. [no calculator]",
+   "prior": [
+    {
+     "skill": "Tangent-line estimate",
+     "topic": "subgoal:local-linear-estimate",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Rate of a DE at a state (read-de-rate)",
+     "topic": "v2.extension.differential-equations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Initial condition as the starting point (initial-condition-meaning)",
+     "topic": "v2.extension.differential-equations",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Decimal arithmetic, multiplying by a small step h",
+     "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.rate-values-added-without-widths",
+    "mc.linear-functions.drops-start-value",
+    "mc.calculus.euler-slope-at-end-of-step"
+   ],
+   "standards": [
+    "AP-CALC 7.5 (FUN-7.C)"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "euler-iterate",
+   "stage": 2,
+   "order": 3,
+   "title": "Iterate Euler steps in a table (t_n, y_n, slope, h·slope, y_(n+1)), recomputing the slope at each new point",
+   "new_element": "Recomputing the slope at each new point (iteration)",
+   "cases": "2 steps by hand [no calculator]; 3-5 steps with a calculator or spreadsheet [calculator]; growth and decay; keeping full precision in intermediate values; finding the error in a table that starts at the wrong point or with the wrong t0. The table structure is taught explicitly here; a short readiness check on recursive tables precedes it.",
+   "prior": [
+    {
+     "skill": "One Euler step",
+     "topic": "subgoal:euler-one-step",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signed decimal arithmetic",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.euler-t-not-advanced",
+    "mc.calculus.euler-first-slope-reused",
+    "mc.calculus.slope-field-initial-point-ignored"
+   ],
+   "standards": [
+    "AP-CALC 7.5 (FUN-7.C)"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "euler-time-dependent",
+   "stage": 2,
+   "order": 4,
+   "title": "Apply Euler's method to a rate law that depends on both t and y",
+   "new_element": "Evaluating the rate at the current (t, y) pair",
+   "cases": "y' = t + y; y' = t - y; 2-4 steps with the same table layout. [no calculator]",
+   "prior": [
+    {
+     "skill": "Iterated Euler table",
+     "topic": "subgoal:euler-iterate",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Substituting into an expression in two variables",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.euler-only-geometric-update",
+    "mc.calculus.euler-t-not-advanced"
+   ],
+   "standards": [
+    "AP-CALC 7.5 (FUN-7.C)"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "audit-step-units",
+   "stage": 3,
+   "order": 5,
+   "title": "Check that the Euler step size h is expressed in the time unit corresponding to k, so kh has no units (for y' = f(t, y): h in t's time unit and h·f in the units of y)",
+   "new_element": "Unit consistency of the step size as a check on an Euler computation",
+   "cases": "k per hour with a 30-minute step (h = 0.5 hour, not 30); k per year with monthly steps (h = 1/12 year); converting h vs converting k; a general rate law y' = f(t, y) where h·f must carry the units of y. [no calculator]",
+   "prior": [
+    {
+     "skill": "One Euler step",
+     "topic": "subgoal:euler-one-step",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Unit consistency of k and t in an exact model (audit-units-model)",
+     "topic": "v2.extension.differential-equations",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Rate units and time-unit conversion",
+     "topic": "secondary-t6-02-reasoning-with-units-and-quantities",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.combine-mismatched-units"
+   ],
+   "standards": [
+    "HSN-Q.A.1",
+    "AP-CALC 7.5 (FUN-7.C)"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "step-size-compare",
+   "stage": 3,
+   "order": 6,
+   "title": "Compare Euler estimates for h and h/2 at the same final time and judge whether the estimate is trustworthy",
+   "new_element": "Halving the step size as a check on an approximation",
+   "cases": "y' = ky with h = 1, 0.5, 0.25; a decay case where a coarse step gives an impossible negative or zero state (y' = -2y, h = 1). [calculator]",
+   "prior": [
+    {
+     "skill": "Iterated Euler table",
+     "topic": "subgoal:euler-iterate",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.approximation-as-exact",
+    "mc.calculus.euler-compared-at-different-times",
+    "mc.estimation.accepts-result-without-size-check"
+   ],
+   "standards": [
+    "AP-CALC 7.5 (FUN-7.C)"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "error-vs-exact",
+   "stage": 3,
+   "order": 7,
+   "title": "Measure the actual error of an Euler estimate against a known exact solution",
+   "new_element": "Using an exact solution to measure the error of an approximation",
+   "cases": "y' = y, y(0) = 1, with h = 1, 0.5, 0.25 compared with e; the error roughly halves when h halves; actual error vs the difference between two estimates. [calculator]",
+   "prior": [
+    {
+     "skill": "Particular solution of an exponential IVP (particular-solution)",
+     "topic": "v2.extension.differential-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Comparing step sizes at the same endpoint",
+     "topic": "subgoal:step-size-compare",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.approximation-as-exact",
+    "mc.calculus.estimate-difference-called-error"
+   ],
+   "standards": [
+    "AP-CALC 7.5 (FUN-7.C)"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "tangent-line-bias",
+   "stage": 3,
+   "order": 8,
+   "title": "Decide whether one tangent-line step from a point on a solution lands above or below the curve, from whether the slope increases or decreases along the solution (concavity)",
+   "new_element": "A curve lies above its tangent line where its slope is increasing (concave up) and below where its slope is decreasing (concave down)",
+   "cases": "y' = 0.5y with y > 0 (slope grows as y grows: concave up); cooling dT/dt = -0.1(T - 70) from 180 (negative slope rising toward 0: concave up); warming from 40 (positive slope shrinking: concave down); slope behavior read from the DE and the direction of change, no second-derivative rules. Restricted to y' = k(y - M). [calculator for the exact check]",
+   "prior": [
+    {
+     "skill": "Tangent-line estimate",
+     "topic": "subgoal:local-linear-estimate",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Rate of a DE at a state (read-de-rate)",
+     "topic": "v2.extension.differential-equations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Direction of change above and below equilibrium (equilibrium-solutions)",
+     "topic": "v2.extension.differential-equations",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Measuring error against an exact solution",
+     "topic": "subgoal:error-vs-exact",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.sign-vs-direction",
+    "mc.calculus.tangent-never-crosses-curve"
+   ],
+   "standards": [
+    "AP-CALC 7.5 (FUN-7.C)",
+    "AP-CALC 5.6 (FUN-4.A)"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "euler-over-under",
+   "stage": 3,
+   "order": 9,
+   "title": "Decide whether an iterated Euler estimate for y' = k(y - M) is too high or too low, and state the step-size condition (1 + kh ≥ 0) under which the concavity argument holds",
+   "new_element": "For y' = k(y - M) with 1 + kh ≥ 0, each Euler step keeps the estimate on the same side of the true solution, so the error direction follows the concavity",
+   "cases": "Growth y' = ky, k > 0, y > 0 (any h: underestimate); cooling toward equilibrium with h ≤ 1/|k| (underestimate); warming toward equilibrium with h ≤ 1/|k| (overestimate); counterexample y' = -y, y(0) = 1, h = 1.5: y1 = -0.5, y2 = 0.25 > e^(-3) ≈ 0.05, so the concavity rule fails when 1 + kh < 0. Equations outside the y' = k(y - M) family are out of scope. [calculator]",
+   "prior": [
+    {
+     "skill": "Tangent-line bias from concavity",
+     "topic": "subgoal:tangent-line-bias",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Measuring error against an exact solution",
+     "topic": "subgoal:error-vs-exact",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Iterated Euler table",
+     "topic": "subgoal:euler-iterate",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.concavity-rule-any-step-size",
+    "mc.calculus.euler-estimate-always-underestimates",
+    "mc.calculus.euler-error-from-rate-constant-sign"
+   ],
+   "standards": [
+    "AP-CALC 7.5 (FUN-7.C)"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "numerical-vs-model-error",
+   "stage": 3,
+   "order": 10,
+   "title": "Separate numerical (approximation) error from model error when Euler or exact predictions disagree with data",
+   "new_element": "Numerical error and model error are different sources of mismatch with different fixes",
+   "cases": "Exact and refined-Euler predictions that agree with each other but not with the data; a coarse-step estimate that disagrees with both the exact solution and the data; measurement tolerance. [calculator]",
+   "prior": [
+    {
+     "skill": "Error against an exact solution",
+     "topic": "subgoal:error-vs-exact",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Comparing step sizes at the same endpoint",
+     "topic": "subgoal:step-size-compare",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Checking an exact model against data (empirical-validity)",
+     "topic": "v2.extension.differential-equations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.model-mismatch-treated-as-computation-error"
+   ],
+   "standards": [
+    "AP-CALC 7.5 (FUN-7.C)"
+   ],
+   "scope": "extension"
+  }
+ ]
+}

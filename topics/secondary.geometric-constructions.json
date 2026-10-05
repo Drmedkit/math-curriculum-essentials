@@ -1,0 +1,377 @@
+{
+ "id": "secondary.geometric-constructions",
+ "title": "Geometric constructions",
+ "strand": "Geometry",
+ "grade": "HS",
+ "grade_note": "HS (Geometry)",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Explain a construction arc as the set of points at a fixed distance from its center, and state which distances are guaranteed at a point where two arcs meet."
+  },
+  {
+   "stage": 2,
+   "text": "Copy a segment and an angle, bisect a segment and an angle, and construct the perpendicular to a line through a point on or off it and the parallel through a point not on the line, with compass and straightedge and with at least one other tool (paper folding or dynamic geometry software), within the stated tolerances and with construction marks visible."
+  },
+  {
+   "stage": 3,
+   "text": "Write a deductive justification, without relying on measurement, of why the perpendicular-bisector construction gives a line that both bisects the segment and is perpendicular to it, and why the angle-bisector construction gives two equal angles."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSG-CO.D.12",
+   "HSG-CO.C.9",
+   "HSG-SRT.B.5"
+  ],
+  "teks": [
+   "G.5B",
+   "G.5C"
+  ],
+  "best": [
+   "MA.912.GR.5.1",
+   "MA.912.GR.5.2"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary.draw-triangles-from-given-conditions",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "circle-locus",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary.draw-triangles-from-given-conditions",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "perpendicular-bisector",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-19-triangle-congruence-sss-sas-asa-aas-hl",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "justify-perp-bisector",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "circle-locus",
+   "stage": 1,
+   "order": 1,
+   "title": "Interpret a circle or arc as all points at a fixed distance from a center",
+   "new_element": "A construction arc as a record of a guaranteed distance condition (circle as locus)",
+   "cases": "One center and radius; then a point where two arcs meet, which satisfies two distance conditions; construction marks read as guaranteed equalities usable in a proof.",
+   "prior": [
+    {
+     "skill": "Definition of a circle by center and radius (G-CO.A.1)",
+     "topic": "secondary-t6-17-foundations-of-geometry-definitions-postulates-and-reasoning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Listing the given conditions of a drawing request; locating a point where two arcs meet (condition-set, draw-triangle-sss)",
+     "topic": "secondary.draw-triangles-from-given-conditions",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.construction-arcs-seen-as-decoration"
+   ],
+   "standards": [
+    "HSG-CO.D.12"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "perpendicular-bisector",
+   "stage": 2,
+   "order": 2,
+   "title": "Construct the perpendicular bisector of a segment and mark its midpoint",
+   "new_element": "Two-center equal-radius bisector procedure",
+   "cases": "Horizontal, vertical and slanted segments; compass radius greater than half the segment; compass and straightedge first, then paper folding and dynamic geometry software (HSG-CO.D.12 'variety of tools and methods'). Copying a segment (from topic B compass-transfer) is reviewed in the warm-up.",
+   "prior": [
+    {
+     "skill": "Copy a segment with a fixed compass opening (compass-transfer)",
+     "topic": "secondary.draw-triangles-from-given-conditions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal circle-locus",
+     "topic": "subgoal:circle-locus",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.construction-by-eye-or-measure",
+    "mc.geometric-proof.arcs-do-not-meet",
+    "mc.shapes.perpendicular-bisector-one-condition"
+   ],
+   "standards": [
+    "HSG-CO.D.12",
+    "G.5B",
+    "MA.912.GR.5.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "angle-bisector",
+   "stage": 2,
+   "order": 3,
+   "title": "Construct an angle bisector",
+   "new_element": "Angle-bisector procedure",
+   "cases": "Acute, right and obtuse angles; arms of unequal drawn length; compass and straightedge, then folding one arm onto the other or dynamic geometry software.",
+   "prior": [
+    {
+     "skill": "Copy a segment with a fixed compass opening (compass-transfer)",
+     "topic": "secondary.draw-triangles-from-given-conditions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal circle-locus",
+     "topic": "subgoal:circle-locus",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Angle measure does not depend on arm length",
+     "topic": "primary.geometry.measuring-angles",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.angle-bisector-from-arbitrary-points",
+    "mc.geometric-proof.compass-width-changed"
+   ],
+   "standards": [
+    "HSG-CO.D.12",
+    "G.5B",
+    "MA.912.GR.5.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "copy-angle",
+   "stage": 2,
+   "order": 4,
+   "title": "Copy an angle with equal-radius arcs and a transferred chord",
+   "new_element": "Angle copy by transferring the chord between the arc intersections",
+   "cases": "Acute, right and obtuse angles; rotated target rays; a segment copy with compass and straightedge is included as review so the copy-segment part of the standard is assessed here.",
+   "prior": [
+    {
+     "skill": "Copy a segment with a fixed compass opening (compass-transfer)",
+     "topic": "secondary.draw-triangles-from-given-conditions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal circle-locus",
+     "topic": "subgoal:circle-locus",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.copy-angle-radius-only"
+   ],
+   "standards": [
+    "HSG-CO.D.12",
+    "G.5B",
+    "MA.912.GR.5.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "perp-on-line",
+   "stage": 2,
+   "order": 5,
+   "title": "Construct the perpendicular to a line at a point on the line",
+   "new_element": "Reducing the task to a perpendicular bisector of two symmetric points",
+   "cases": "Horizontal and slanted lines; point in the middle of the visible line portion.",
+   "prior": [
+    {
+     "skill": "subgoal perpendicular-bisector",
+     "topic": "subgoal:perpendicular-bisector",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Copy a segment with a fixed compass opening (compass-transfer)",
+     "topic": "secondary.draw-triangles-from-given-conditions",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.parallel-perpendicular-tied-to-horizontal-vertical"
+   ],
+   "standards": [
+    "HSG-CO.D.12",
+    "G.5B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "perp-off-line",
+   "stage": 2,
+   "order": 6,
+   "title": "Construct the perpendicular from a point not on the line",
+   "new_element": "Creating two equidistant points on the line with a circle centered at the external point",
+   "cases": "Point on either side; lines that must be extended so the circle meets them twice.",
+   "prior": [
+    {
+     "skill": "subgoal perp-on-line",
+     "topic": "subgoal:perp-on-line",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal circle-locus",
+     "topic": "subgoal:circle-locus",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.arbitrary-connector-as-perpendicular"
+   ],
+   "standards": [
+    "HSG-CO.D.12",
+    "G.5B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "parallel-through-point",
+   "stage": 2,
+   "order": 7,
+   "title": "Construct the parallel to a line through a point not on it",
+   "new_element": "Composing two perpendicular constructions to obtain a parallel",
+   "cases": "Two successive perpendiculars; varied line orientation.",
+   "prior": [
+    {
+     "skill": "subgoal perp-off-line",
+     "topic": "subgoal:perp-off-line",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal perp-on-line",
+     "topic": "subgoal:perp-on-line",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Meaning of parallel",
+     "topic": "primary.geometry.lines-planes-parallel-perpendicular-intersecting",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.construction-by-eye-or-measure"
+   ],
+   "standards": [
+    "HSG-CO.D.12",
+    "G.5B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "justify-perp-bisector",
+   "stage": 3,
+   "order": 8,
+   "title": "Justify why the perpendicular-bisector construction gives a line that is perpendicular to the segment and bisects it",
+   "new_element": "Deductive argument from the equal radii to both perpendicularity and bisection",
+   "cases": "Arbitrary segment orientation; both arc intersections X and Y. Congruence route: triangle PXY is congruent to QXY (SSS), so angle PXM = angle QXM; then triangle PXM is congruent to QXM (SAS), so PM = QM and angle PMX = angle QMX, a linear pair, so each is 90 degrees. Where this topic already establishes the perpendicular-bisector theorem and its converse (HSG-CO.C.9), the route 'X and Y are both equidistant from P and Q, and two points determine the line' is accepted. Contrast with a measured 90 degree angle as a non-proof.",
+   "prior": [
+    {
+     "skill": "subgoal perpendicular-bisector",
+     "topic": "subgoal:perpendicular-bisector",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal circle-locus",
+     "topic": "subgoal:circle-locus",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "SSS and SAS congruence and equal corresponding parts",
+     "topic": "secondary-t6-19-triangle-congruence-sss-sas-asa-aas-hl",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Angles in a linear pair are supplementary, so two equal ones are right angles",
+     "topic": "secondary-t5-22-angle-relationships",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.procedure-or-measurement-as-proof",
+    "mc.geometric-proof.stops-after-some-conditions"
+   ],
+   "standards": [
+    "HSG-CO.D.12",
+    "HSG-CO.C.9",
+    "HSG-SRT.B.5",
+    "G.5C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "justify-angle-bisector",
+   "stage": 3,
+   "order": 9,
+   "title": "Justify why the angle-bisector construction works",
+   "new_element": "Congruence-based justification of the angle-bisector construction",
+   "cases": "Acute and obtuse angles; identify the two triangles and their three pairs of equal sides.",
+   "prior": [
+    {
+     "skill": "subgoal angle-bisector",
+     "topic": "subgoal:angle-bisector",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "SSS congruence and equal corresponding angles",
+     "topic": "secondary-t6-19-triangle-congruence-sss-sas-asa-aas-hl",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal justify-perp-bisector (same congruence reasoning pattern)",
+     "topic": "subgoal:justify-perp-bisector",
+     "level": "accurate",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.diagram-appearance-as-given"
+   ],
+   "standards": [
+    "HSG-CO.D.12",
+    "HSG-SRT.B.5",
+    "G.5C"
+   ],
+   "scope": "core"
+  }
+ ]
+}

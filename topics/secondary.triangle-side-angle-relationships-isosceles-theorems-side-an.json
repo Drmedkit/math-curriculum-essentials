@@ -1,0 +1,506 @@
+{
+ "id": "secondary.triangle-side-angle-relationships-isosceles-theorems-side-an",
+ "title": "Triangle side-angle relationships: isosceles theorems, side-angle order, triangle inequality",
+ "strand": "Geometry",
+ "grade": "HS",
+ "grade_note": "HS Geometry (grade 9-10)",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "State the isosceles base-angle theorem and its converse as separate implications, order a triangle's sides from its angles and its angles from its sides, and decide whether three lengths form a triangle, both by a ruler-and-compass construction and by the two-shortest-sides test, classifying possible, impossible and degenerate (collinear) triples."
+  },
+  {
+   "stage": 2,
+   "text": "Find unknown angle measures and side lengths in isosceles triangles, first with whole-number and decimal measures and then by writing and solving a linear equation, and find the range of possible third-side lengths as a strict interval and as the allowed whole-number lengths."
+  },
+  {
+   "stage": 3,
+   "text": "Write general proofs (two-column, paragraph or flowchart) of the triangle angle sum, the isosceles theorem and its converse, the exterior-angle-set sum and the triangle inequality, including the collinear boundary case, and apply these results to numeric, algebraic and real-world problems."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSG-CO.C.10",
+   "HSG-SRT.B.5",
+   "7.G.A.2"
+  ],
+  "teks": [
+   "G.5D",
+   "G.6D"
+  ],
+  "best": [
+   "MA.912.GR.1.3",
+   "MA.8.GR.1.3"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t6-17-foundations-of-geometry-definitions-postulates-and-reasoning",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "s1-isosceles-base-angles",
+   "kind": "required",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-37-angle-relationships-in-parallel-lines-and-triangles",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "s1-side-angle-order",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.addition-to-100",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "s1-triangle-existence",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-30-solving-linear-equations",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "s2-isosceles-unknowns",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-19-triangle-congruence-sss-sas-asa-aas-hl",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "s3-isosceles-proof",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "s1-isosceles-base-angles",
+   "stage": 1,
+   "order": 1,
+   "title": "State that equal sides of a triangle have equal opposite angles",
+   "new_element": "Equal sides imply equal opposite (base) angles",
+   "cases": "Isosceles triangles in several orientations; the equilateral triangle as an included case; no inference from appearance",
+   "prior": [
+    {
+     "skill": "Classify triangles by sides (isosceles, equilateral)",
+     "topic": "primary.geometry.2d-shape-properties-sides-angles",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read segment-congruence marks and name the angle opposite a side",
+     "topic": "secondary-t6-17-foundations-of-geometry-definitions-postulates-and-reasoning",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.misplaces-isosceles-base-angles"
+   ],
+   "standards": [
+    "HSG-CO.C.10",
+    "G.6D",
+    "MA.912.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-isosceles-converse",
+   "stage": 1,
+   "order": 2,
+   "title": "State the converse: equal angles of a triangle have equal opposite sides",
+   "new_element": "Equal angles imply equal opposite sides (the converse as a separate implication)",
+   "cases": "Two equal angles; three equal angles; explicitly contrasted with the statement in s1-isosceles-base-angles",
+   "prior": [
+    {
+     "skill": "Isosceles base-angle statement",
+     "topic": "subgoal:s1-isosceles-base-angles",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.converse-assumed-true"
+   ],
+   "standards": [
+    "HSG-CO.C.10",
+    "G.6D",
+    "MA.912.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-side-angle-order",
+   "stage": 1,
+   "order": 3,
+   "title": "Order the sides from the angles and the angles from the sides (the longest side is opposite the largest angle)",
+   "new_element": "Side-angle order correspondence within one triangle",
+   "cases": "(a) angles ordered from given sides; (b) sides ordered from given angles, including when the third angle must first be found by the angle sum; (c) right and obtuse triangles; (d) ties",
+   "prior": [
+    {
+     "skill": "Triangle angle sum, to find the third angle",
+     "topic": "secondary-t5-37-angle-relationships-in-parallel-lines-and-triangles",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Equal sides correspond to equal opposite angles (the tie case)",
+     "topic": "subgoal:s1-isosceles-converse",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.diagram-appearance-as-given",
+    "mc.angles.triangle-side-ratios-equal-angle-ratios",
+    "mc.shapes.pairs-side-with-adjacent-angle"
+   ],
+   "standards": [
+    "MA.912.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-triangle-construction-check",
+   "stage": 1,
+   "order": 4,
+   "title": "Verify with ruler and compass whether three given lengths make a triangle",
+   "new_element": "Constructing a triangle from three side lengths (base, then two arcs) as a test of whether the triangle exists",
+   "cases": "(a) the arcs cross: a triangle exists (5, 6, 8 cm); (b) the arcs do not meet: no triangle (3, 4, 9 cm); (c) the arcs touch only on the base: degenerate, the three points are collinear (4, 5, 9 in); the longest length drawn as the base with a ruler, then an arc of each other length swung from an endpoint; the compass setting taught here as 'all points at that distance from the endpoint'; whole-inch or whole-centimeter lengths; dynamic geometry or straws as a check",
+   "prior": [
+    {
+     "skill": "Segment length on a ruler and the circle as all points at a given distance from a center",
+     "topic": "secondary-t6-17-foundations-of-geometry-definitions-postulates-and-reasoning",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.accepts-degenerate-triangle",
+    "mc.estimation.close-estimate-always-good-enough"
+   ],
+   "standards": [
+    "7.G.A.2",
+    "G.5D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-triangle-existence",
+   "stage": 1,
+   "order": 5,
+   "title": "Decide whether three lengths form a (nondegenerate) triangle",
+   "new_element": "Strict triangle inequality as the test for whether a triangle exists",
+   "cases": "A clear yes; a clear no; the degenerate case where a + b = c; whole-number lengths in inches or cm with sums within 100 at this stage (decimals in stage 2); lengths given in scrambled order so the longest side must be found first",
+   "prior": [
+    {
+     "skill": "Adding two whole numbers within 100 and comparing the sum with a third whole number",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Construction check: arcs cross, miss or meet on the base",
+     "topic": "subgoal:s1-triangle-construction-check",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.accepts-degenerate-triangle",
+    "mc.shapes.checks-wrong-pair-in-triangle-inequality"
+   ],
+   "standards": [
+    "7.G.A.2",
+    "G.5D",
+    "MA.8.GR.1.3",
+    "MA.912.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-isosceles-unknowns",
+   "stage": 2,
+   "order": 6,
+   "title": "Find unknown measures with the right isosceles implication",
+   "new_element": "Choosing between the isosceles theorem and its converse in a measure task",
+   "cases": "Vertex angle given; base angle given; equal angles leading to equal sides; whole-number and decimal measures, then expressions",
+   "prior": [
+    {
+     "skill": "Isosceles base-angle theorem",
+     "topic": "subgoal:s1-isosceles-base-angles",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Isosceles converse",
+     "topic": "subgoal:s1-isosceles-converse",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Triangle angle sum",
+     "topic": "secondary-t5-37-angle-relationships-in-parallel-lines-and-triangles",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multi-step linear equations, including variables on both sides",
+     "topic": "secondary-t5-30-solving-linear-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Adding, subtracting and halving decimal measures (upstream of t5-30)",
+     "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.misplaces-isosceles-base-angles"
+   ],
+   "standards": [
+    "HSG-CO.C.10",
+    "G.6D",
+    "MA.912.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-triangle-inequality-range",
+   "stage": 2,
+   "order": 7,
+   "title": "Find the range of possible lengths for a third side",
+   "new_element": "Combining two triangle inequalities into |a - b| < x < a + b",
+   "cases": "Two sides given; a real-valued interval, then the allowed whole-number lengths; decimals; both endpoints excluded",
+   "prior": [
+    {
+     "skill": "Strict triangle-inequality test",
+     "topic": "subgoal:s1-triangle-existence",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Interpreting strict inequalities and combining a lower and an upper bound (t5-10, upstream of t5-30)",
+     "topic": "secondary-t5-10-one-step-equations-and-inequalities",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Adding and subtracting decimal measures (upstream of t5-30)",
+     "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.third-side-upper-bound-only",
+    "mc.shapes.accepts-degenerate-triangle"
+   ],
+   "standards": [
+    "G.5D",
+    "MA.912.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-angle-sum-proof",
+   "stage": 3,
+   "order": 8,
+   "title": "Prove the triangle angle-sum theorem with a parallel through a vertex",
+   "new_element": "General parallel-line proof of the triangle angle sum",
+   "cases": "An arbitrary triangle; the auxiliary parallel supplied first, then chosen by the student; no measured values",
+   "prior": [
+    {
+     "skill": "Alternate interior angles and the straight angle",
+     "topic": "secondary-t5-37-angle-relationships-in-parallel-lines-and-triangles",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Writing a chain of statements with reasons",
+     "topic": "secondary-t6-17-foundations-of-geometry-definitions-postulates-and-reasoning",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "HSG-CO.C.10",
+    "G.6D",
+    "MA.912.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-isosceles-proof",
+   "stage": 3,
+   "order": 9,
+   "title": "Prove the isosceles base-angle theorem with congruent triangles (self-correspondence SAS)",
+   "new_element": "Congruence proof of the base-angle theorem",
+   "cases": "AB = AC; triangle ABC compared with triangle ACB under the correspondence A->A, B->C, C->B by SAS (AB = AC, angle A = angle A, AC = AB), so angle B = angle C; no auxiliary line needed; the auxiliary-bisector route is optional once the angle-bisector definition is available",
+   "prior": [
+    {
+     "skill": "Choose and apply SAS with the correct correspondence, then use corresponding parts",
+     "topic": "secondary-t6-19-triangle-congruence-sss-sas-asa-aas-hl",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Isosceles base-angle statement",
+     "topic": "subgoal:s1-isosceles-base-angles",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Writing a chain of statements with reasons",
+     "topic": "secondary-t6-17-foundations-of-geometry-definitions-postulates-and-reasoning",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.uses-fact-before-established",
+    "mc.transformations.turned-or-flipped-copy-not-congruent"
+   ],
+   "standards": [
+    "HSG-CO.C.10",
+    "HSG-SRT.B.5",
+    "G.6D",
+    "MA.912.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-isosceles-converse-proof",
+   "stage": 3,
+   "order": 10,
+   "title": "Prove the isosceles converse on its own",
+   "new_element": "Independent proof of a converse",
+   "cases": "Angle B = angle C; compare triangle ABC with triangle ACB using ASA",
+   "prior": [
+    {
+     "skill": "ASA with correctly ordered vertices",
+     "topic": "secondary-t6-19-triangle-congruence-sss-sas-asa-aas-hl",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Isosceles converse statement",
+     "topic": "subgoal:s1-isosceles-converse",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.converse-assumed-true"
+   ],
+   "standards": [
+    "HSG-CO.C.10",
+    "HSG-SRT.B.5",
+    "G.6D",
+    "MA.912.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-exterior-angle-sum-proof",
+   "stage": 3,
+   "order": 11,
+   "title": "Prove that one exterior angle at each vertex of a triangle totals 360 degrees, and use the result",
+   "new_element": "Exterior-angle-set sum theorem (one exterior angle per vertex totals 360 degrees)",
+   "cases": "Three linear pairs total 3 x 180 = 540 degrees; subtracting the 180-degree interior sum leaves 360 degrees; exactly one exterior angle per vertex (the two at one vertex are vertical angles and are not both counted); find a missing exterior angle from the other two, then with exterior angles given as linear expressions; real-world turning: walking once around a triangular park turns you through 360 degrees in total; contrast with the remote-interior exterior-angle theorem from t5-37",
+   "prior": [
+    {
+     "skill": "Linear pairs and the remote-interior exterior-angle theorem",
+     "topic": "secondary-t5-37-angle-relationships-in-parallel-lines-and-triangles",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Triangle angle-sum theorem (proved)",
+     "topic": "subgoal:s3-angle-sum-proof",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multi-step linear equations (algebraic items)",
+     "topic": "secondary-t5-30-solving-linear-equations",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.angles.exterior-angle-local-and-total-confused",
+    "mc.angles.exterior-sum-counts-both",
+    "mc.angles.triangle-exterior-sum-depends-on-shape"
+   ],
+   "standards": [
+    "MA.912.GR.1.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "s3-triangle-inequality-proof",
+   "stage": 3,
+   "order": 12,
+   "title": "Prove the triangle inequality, including the collinear boundary case, and apply it",
+   "new_element": "Triangle inequality as a proved theorem, with the degenerate (collinear) case",
+   "cases": "Extend side BA past A to D with AD = AC; triangle ACD is isosceles, so angle ACD = angle ADC; A lies inside angle BCD, so angle BCD > angle ACD = angle BDC; by side-angle order, BD > BC in triangle BCD, and BD = BA + AC; boundary case: if C lies on segment AB then AC + CB = AB, so equality means collinear points and no triangle; apply to numeric yes/no and range items, to sides given as x + k or kx (each bound a one-step inequality), and to route distances in miles (a detour through a third town is never shorter than the direct road, and equal only when the town lies on it)",
+   "prior": [
+    {
+     "skill": "Isosceles base-angle theorem",
+     "topic": "subgoal:s1-isosceles-base-angles",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Larger angle is opposite the larger side",
+     "topic": "subgoal:s1-side-angle-order",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Third-side range with strict endpoints",
+     "topic": "subgoal:s2-triangle-inequality-range",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solving one-step inequalities (upstream of t5-30)",
+     "topic": "secondary-t5-10-one-step-equations-and-inequalities",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Writing a chain of statements with reasons",
+     "topic": "secondary-t6-17-foundations-of-geometry-definitions-postulates-and-reasoning",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.overlooks-boundary-case",
+    "mc.reasoning-language.examples-as-proof",
+    "mc.geometric-proof.uses-fact-before-established"
+   ],
+   "standards": [
+    "MA.912.GR.1.3",
+    "G.5D"
+   ],
+   "scope": "state"
+  }
+ ]
+}

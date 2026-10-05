@@ -1,0 +1,882 @@
+{
+ "id": "secondary-t5-30-solving-linear-equations",
+ "title": "Solving linear equations in one variable",
+ "strand": "Algebra & Modeling",
+ "grade": "8",
+ "grade_note": "8",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Decide whether a step gives an equivalent equation (same solutions) and give a reason: doing the same operation to both whole sides (including adding or subtracting a variable term, or multiplying or dividing by a nonzero number) or rewriting one side as an equivalent expression; use substitution to test a candidate or to find a counterexample to an invalid step; describe the solutions of an equation as one number, no number, or every number, with a reason based on the structure of the two sides. Measured by at least 4 of 5 correct step judgments with reasons and 3 of 3 correct solution-type descriptions with structural reasons."
+  },
+  {
+   "stage": 2,
+   "text": "Solve linear equations in one variable with rational (integer, fraction, decimal) coefficients, including parentheses that need the distributive property, collecting like terms, and variable terms on both sides, either by clearing denominators or decimals or by working directly with the rational numbers; check the solution in the original equation. Measured by at least 9 of 10 correct exact solutions per equation type, retained after 14 days."
+  },
+  {
+   "stage": 3,
+   "text": "Determine whether a linear equation in one variable has one solution, no solution, or infinitely many solutions by transforming it to x = a, a = a, or a = b (or by comparing coefficients and constants), justify each step, construct an example of each type, and interpret each type for a supplied real-world model such as two price plans, including whether an algebraic solution is admissible in the context. Measured by at least 8 of 9 correct classifications, 3 of 3 correct constructions, and 4 of 4 contextual interpretations with units and a domain check."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "8.EE.C.7",
+   "8.EE.C.7.a",
+   "8.EE.C.7.b",
+   "6.EE.B.5",
+   "HSA-REI.A.1",
+   "HSA-REI.B.3"
+  ],
+  "teks": [
+   "8.8C",
+   "A.5A",
+   "6A.8F"
+  ],
+  "best": [
+   "MA.8.AR.2.1"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "s2-collect-integer",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-18-expressions-expand-and-factor",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "s2-expand-positive",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "s1-same-number-both-sides",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t5-18-expressions-expand-and-factor",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "s1-expression-rewrite",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t5-41-writing-and-interpreting-expressions-from-context",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "s3-context-interpret",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "s1-check-both-sides",
+   "stage": 1,
+   "order": 1,
+   "title": "Check a candidate solution by evaluating both sides",
+   "new_element": "Evaluating and comparing BOTH sides when the variable appears on both sides",
+   "cases": "Equations ax + b = cx + d and a(x + b) = cx + d. Integer candidates first, then a negative candidate, then a fraction. Include a value that makes only one side 'nice' and a non-solution. No calculator.",
+   "prior": [
+    {
+     "skill": "Evaluate an expression by substitution (6.EE.A.2c, 6.EE.B.5)",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Order of operations with parentheses",
+     "topic": "primary.numbers.order-of-operations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Signed rational arithmetic for evaluation",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Relational equal sign: both sides have the same value",
+     "topic": "secondary-t5-10-one-step-equations-and-inequalities",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.equal-sign.evaluates-one-side-only"
+   ],
+   "standards": [
+    "8.EE.C.7",
+    "6.EE.B.5",
+    "8.8C",
+    "MA.8.AR.2.1",
+    "6A.8F"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-equivalent-equations",
+   "stage": 1,
+   "order": 2,
+   "title": "Equivalent equations have exactly the same solutions",
+   "new_element": "Equivalence of equations defined as having the same solution set",
+   "cases": "Use a small stated finite domain such as {-2, -1, 0, 1, 2} and check every value in it, listing which values work in each equation. Contrast sharing one solution with sharing all solutions (x + 1 = 2 vs 2x = 2; x = 1 vs x = x). Point out that the exhaustive check settles the question only for that finite domain; for all numbers a reason is needed (s1-same-number-both-sides onward). No calculator.",
+   "prior": [
+    {
+     "skill": "Check a candidate on both sides",
+     "topic": "subgoal:s1-check-both-sides",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Relational equal sign",
+     "topic": "secondary-t5-10-one-step-equations-and-inequalities",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "8.EE.C.7.b",
+    "6.EE.B.5",
+    "HSA-REI.A.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-same-number-both-sides",
+   "stage": 1,
+   "order": 3,
+   "title": "Same number, same operation, to both whole sides keeps the solutions",
+   "new_element": "Operating on both whole sides with the same nonzero number as a step that keeps the solutions",
+   "cases": "Correct both-sides steps with constants (+, -, x, / by a nonzero number). Contrast with changing one side only, or one term only (2x + 6 = 10 -> x + 6 = 5). A valid step is justified by a reason: equal values stay equal after the same operation, and the step can be undone, so no solution is gained or lost. Substitution is used to test a candidate or to find a counterexample that shows a step is invalid, not as proof that a step is valid (counterexample logic taught here, inline). Positive and negative constants, then simple fractions. No calculator.",
+   "prior": [
+    {
+     "skill": "Equivalent equations as same solutions",
+     "topic": "subgoal:s1-equivalent-equations",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Undoing/balance in one-sided equations (7.EE.B.4a idea)",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.scales-only-some-terms",
+    "mc.linear-equations.re-solves-equivalent-equations"
+   ],
+   "standards": [
+    "8.EE.C.7.b",
+    "HSA-REI.A.1",
+    "8.8C",
+    "MA.8.AR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-variable-term-both-sides",
+   "stage": 1,
+   "order": 4,
+   "title": "Adding or subtracting a variable term on both sides keeps the solutions",
+   "new_element": "Operating on the unknown term itself (adding/subtracting a variable term on both sides)",
+   "cases": "Subtract 2x from both sides of 5x + 3 = 2x + 12, with small integer coefficients. Contrast with the illegal 'move x across without changing its sign'. No calculator.",
+   "prior": [
+    {
+     "skill": "Same operation on both whole sides",
+     "topic": "subgoal:s1-same-number-both-sides",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Combine like terms in simple expressions",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.move-and-change-sign-justification",
+    "mc.linear-equations.only-constants-cross"
+   ],
+   "standards": [
+    "8.EE.C.7.b",
+    "8.8C",
+    "A.5A",
+    "MA.8.AR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-expression-rewrite",
+   "stage": 1,
+   "order": 5,
+   "title": "Rewriting one side as an equivalent expression vs operating on both sides",
+   "new_element": "Value-preserving expression replacement inside an equation (one side only)",
+   "cases": "Judge a supplied rewrite of one side: distributing a factor or collecting like terms, integer coefficients, including subtraction (5x - 2x + 4). Reason: the rewritten side has the same value for every x, so the equation keeps its solutions. Students may carry out only simple positive-factor rewrites themselves (6.EE.A.3 level); fluent expansion is not required until stage 2. No full solution required. Contrast with copying the rewrite onto the other side. No calculator.",
+   "prior": [
+    {
+     "skill": "Equivalent equations as same solutions",
+     "topic": "subgoal:s1-equivalent-equations",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Recognize the distributive property and like terms as structure (7.EE.A.1 structure)",
+     "topic": "secondary-t5-18-expressions-expand-and-factor",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Generate and identify equivalent expressions with a positive factor (6.EE.A.3, 6.EE.A.4)",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.rewrite-one-side-changes-other"
+   ],
+   "standards": [
+    "8.EE.C.7.b",
+    "HSA-REI.A.1",
+    "MA.8.AR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-nonzero-condition",
+   "stage": 1,
+   "order": 6,
+   "title": "Steps that do not keep the solutions: multiplying by 0, dividing by something that can be 0",
+   "new_element": "Nonzero condition on multiplying or dividing both sides",
+   "cases": "0 times both sides of x = 2 gives 0 = 0, so other values now 'work'. Dividing both sides of 3x = 5x by x loses x = 0. Keep variable divisors to this one simple example. No calculator.",
+   "prior": [
+    {
+     "skill": "Same operation on both whole sides",
+     "topic": "subgoal:s1-same-number-both-sides",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Check a candidate on both sides",
+     "topic": "subgoal:s1-check-both-sides",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiplying by zero; division by zero undefined (7.NS.A.2b)",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.any-same-operation-preserves"
+   ],
+   "standards": [
+    "8.EE.C.7.b",
+    "HSA-REI.A.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-solution-set-types",
+   "stage": 1,
+   "order": 7,
+   "title": "Solutions can be one number, no number, or every number",
+   "new_element": "The solution set as something that may be empty or contain every number",
+   "cases": "x + 3 = 5 (one), x + 3 = x + 5 (none), 2(x + 1) = 2x + 2 (all). A table of values of both sides is used to explore and form a conjecture, then a simple structural explanation settles it for all real numbers: x + 3 is always 2 less than x + 5, so they are never equal; 2(x + 1) and 2x + 2 are equivalent expressions (distributive property), so they are equal for every x. 'Solution set' is defined in plain language as 'all the values that make the equation true'; formal set notation is not needed. Always name the domain when saying 'all values'. No calculator.",
+   "prior": [
+    {
+     "skill": "Check a candidate on both sides",
+     "topic": "subgoal:s1-check-both-sides",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Variable as any number in a set (6.EE.B.6); equivalent expressions are equal for every value (6.EE.A.4)",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.solution-as-computed-output",
+    "mc.linear-equations.exactly-one-solution",
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "8.EE.C.7.a",
+    "MA.8.AR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-collect-integer",
+   "stage": 2,
+   "order": 8,
+   "title": "Solve ax + b = cx + d by collecting the variable terms (integers, positive collected coefficient)",
+   "new_element": "Collecting variable terms from both sides as the first solving step, then finishing as a two-step equation",
+   "cases": "No parentheses. Unequal positive integer coefficients at most 10, constants within ±30. Collect so that the remaining coefficient is positive. Integer solutions first, then fractional solutions such as x = 7/3 (fraction or mixed number accepted). No calculator.",
+   "prior": [
+    {
+     "skill": "Variable-term operation on both sides",
+     "topic": "subgoal:s1-variable-term-both-sides",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Solve px + q = r and p(x + q) = r (7.EE.B.4a)",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signed integer arithmetic (entry probe, not a separate link)",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.moves-term-without-sign-change"
+   ],
+   "standards": [
+    "8.EE.C.7.b",
+    "HSA-REI.B.3",
+    "8.8C",
+    "A.5A",
+    "MA.8.AR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-negative-coefficients",
+   "stage": 2,
+   "order": 9,
+   "title": "Both-sides equations with negative coefficients and zero or negative solutions",
+   "new_element": "Handling a negative collected coefficient (including -x) and reading x = 0 as a valid single solution",
+   "cases": "Integer coefficients within ±10, implicit coefficients ±1, no parentheses. Collected coefficient negative (-3x = 12, -x = 4). Solutions x = 0 and negative solutions. No calculator.",
+   "prior": [
+    {
+     "skill": "Collect variable terms (integers)",
+     "topic": "subgoal:s2-collect-integer",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signed integer arithmetic (entry probe)",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.empty-solution-set-means-zero",
+    "mc.integers.stops-with-negated-variable",
+    "mc.linear-equations.variable-must-be-on-left"
+   ],
+   "standards": [
+    "8.EE.C.7.b",
+    "HSA-REI.B.3",
+    "8.8C",
+    "A.5A",
+    "MA.8.AR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-expand-positive",
+   "stage": 2,
+   "order": 10,
+   "title": "Expand a positive factor first, then solve",
+   "new_element": "Expanding parentheses as the first step inside equation solving",
+   "cases": "a(x + b) + c = dx + e. Factor on the left only, then on both sides. Parentheses containing subtraction: 4(x - 3) = 2x + 6. Option to divide first when the structure allows: 4(x + 3) = 20. All items have exactly one solution. No calculator.",
+   "prior": [
+    {
+     "skill": "Both-sides solving with signed coefficients",
+     "topic": "subgoal:s2-negative-coefficients",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Expand and combine like terms (7.EE.A.1)",
+     "topic": "secondary-t5-18-expressions-expand-and-factor",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Expression rewrite keeps the equation equivalent",
+     "topic": "subgoal:s1-expression-rewrite",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.properties.combines-outside-term-with-coefficient",
+    "mc.properties.partial-distribution"
+   ],
+   "standards": [
+    "8.EE.C.7.b",
+    "HSA-REI.B.3",
+    "8.8C",
+    "A.5A",
+    "MA.8.AR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-negative-factor",
+   "stage": 2,
+   "order": 11,
+   "title": "Negative factor or subtraction sign before the parentheses",
+   "new_element": "Distributing a negative factor (or a subtraction) across a group inside an equation",
+   "cases": "-(x - 4), -2(x + 3), 5 - 2(x - 1), 7 - 2(3 - 8x) = 5x + 1 (x = 0), parentheses on both sides: 5(x + 1) - 3(x - 2) = 4(x + 1) - 1 (x = 4). All items have exactly one solution; degenerate cases wait for stage 3. No calculator.",
+   "prior": [
+    {
+     "skill": "Expand a positive factor, then solve",
+     "topic": "subgoal:s2-expand-positive",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Expand with negative multipliers",
+     "topic": "secondary-t5-18-expressions-expand-and-factor",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signed multiplication (7.NS.A.2) (entry probe)",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.integers.distribute-negative-first-term-only",
+    "mc.properties.combines-outside-term-with-coefficient"
+   ],
+   "standards": [
+    "8.EE.C.7.b",
+    "HSA-REI.B.3",
+    "8.8C",
+    "A.5A",
+    "MA.8.AR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-fraction-coefficients",
+   "stage": 2,
+   "order": 12,
+   "title": "Fraction coefficients: clear denominators by multiplying EVERY term",
+   "new_element": "Clearing denominators by multiplying both whole sides by a common multiple of the denominators",
+   "cases": "Signed fractions with denominators 2, 3, 4, 5, 6 or 10. (1/2)x + 3 = (1/3)x + 5; (2/3)(x - 6) = x - 1; (1/2)(x + 2) = (1/4)x + 3. Non-integer solutions. Clearing denominators is taught as the efficient route: any common multiple works (the product of the denominators is accepted); the least common denominator is shown as the choice that keeps numbers smallest, not required. Working directly with the fractions is also accepted and never penalized. Contrast: every term, including whole-number terms, is multiplied. No calculator.",
+   "prior": [
+    {
+     "skill": "Solve with parentheses and negative factors",
+     "topic": "subgoal:s2-negative-factor",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiplying both whole sides by a nonzero number keeps the solutions",
+     "topic": "subgoal:s1-same-number-both-sides",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Find a common denominator (common multiple of small denominators)",
+     "topic": "primary.fractions.create-common-denominators",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Signed fraction arithmetic with simple denominators (entry probe, not a separate link)",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.scales-only-some-terms"
+   ],
+   "standards": [
+    "8.EE.C.7.b",
+    "HSA-REI.B.3",
+    "8.8C",
+    "A.5A",
+    "MA.8.AR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-decimal-coefficients",
+   "stage": 2,
+   "order": 13,
+   "title": "Decimal coefficients, with a check in the original equation",
+   "new_element": "Scaling every term by a power of ten to clear decimal coefficients",
+   "cases": "Tenths and hundredths, signed coefficients, one grouping level. Either compute with decimals or multiply every term by 10 or 100. Money context such as $0.15 per minute. Always check in the ORIGINAL equation. No calculator.",
+   "prior": [
+    {
+     "skill": "Clear denominators in equations",
+     "topic": "subgoal:s2-fraction-coefficients",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multi-digit decimal operations (6.NS.B.3)",
+     "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signed decimal arithmetic (entry probe, not a separate link)",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Check a candidate on both sides",
+     "topic": "subgoal:s1-check-both-sides",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.derived-equation-check-proves-original",
+    "mc.linear-equations.scales-only-some-terms"
+   ],
+   "standards": [
+    "8.EE.C.7.b",
+    "HSA-REI.B.3",
+    "8.8C",
+    "A.5A",
+    "MA.8.AR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-one-solution",
+   "stage": 3,
+   "order": 14,
+   "title": "Justify why ending at x = k means exactly one solution",
+   "new_element": "Uniqueness argued from an equivalent equation x = k",
+   "cases": "Integer and simple rational coefficients. Include k = 0 and negative k. State the domain (all real numbers). No calculator.",
+   "prior": [
+    {
+     "skill": "Equivalent equations as same solutions",
+     "topic": "subgoal:s1-equivalent-equations",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Both-sides solving with signed coefficients",
+     "topic": "subgoal:s2-negative-coefficients",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.empty-solution-set-means-zero",
+    "mc.linear-equations.exactly-one-solution"
+   ],
+   "standards": [
+    "8.EE.C.7.a",
+    "HSA-REI.A.1",
+    "MA.8.AR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-no-solution",
+   "stage": 3,
+   "order": 15,
+   "title": "A false statement (a = b) means no solution",
+   "new_element": "A false variable-free equivalent equation as evidence of an empty solution set",
+   "cases": "Equal variable coefficients with different constants after simplifying: first without parentheses (2x + 5 = 2x + 9), then after expanding (3(x + 2) = 3x + 8), then parentheses on both sides (5(x + 1) - 3(x - 2) = 2(x + 4) - 1, giving 11 = 7). Include 0 = 5. No calculator.",
+   "prior": [
+    {
+     "skill": "Solutions can be one, none or every number",
+     "topic": "subgoal:s1-solution-set-types",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Solve with parentheses and negative factors",
+     "topic": "subgoal:s2-negative-factor",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.equal-sign.chains-incompatible-values",
+    "mc.linear-equations.no-solution-means-error",
+    "mc.linear-equations.zero-vs-no-solution"
+   ],
+   "standards": [
+    "8.EE.C.7.a",
+    "MA.8.AR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-infinitely-many",
+   "stage": 3,
+   "order": 16,
+   "title": "A true statement (a = a) means every number is a solution",
+   "new_element": "An always-true variable-free equivalent equation (identity) as evidence that every value is a solution",
+   "cases": "Equal coefficients and equal constants after simplifying; include 0 = 0 and 6 = 6. Contrast with an equation that ends at x = 0. Use 'infinitely many solutions (all real numbers)'. No calculator.",
+   "prior": [
+    {
+     "skill": "False statement means no solution",
+     "topic": "subgoal:s3-no-solution",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Equivalent expressions are equal for every value (6.EE.A.4); variable as any number (6.EE.B.6)",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.zero-vs-no-solution",
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "8.EE.C.7.a",
+    "MA.8.AR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-classify-mixed",
+   "stage": 3,
+   "order": 17,
+   "title": "Classify a mixed set by solving and show the final forms",
+   "new_element": "Discriminating among the three outcomes in interleaved items",
+   "cases": "Interleave all three outcomes with signed, fraction, decimal and parenthesis items already mastered. No calculator.",
+   "prior": [
+    {
+     "skill": "One-solution justification",
+     "topic": "subgoal:s3-one-solution",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Identity means all numbers",
+     "topic": "subgoal:s3-infinitely-many",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Solve with rational coefficients",
+     "topic": "subgoal:s2-decimal-coefficients",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.cancellation-outcome-misread",
+    "mc.linear-equations.exactly-one-solution"
+   ],
+   "standards": [
+    "8.EE.C.7.a",
+    "8.EE.C.7.b",
+    "MA.8.AR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-structure-predict",
+   "stage": 3,
+   "order": 18,
+   "title": "Predict the number of solutions from structure",
+   "new_element": "Coefficient/constant comparison as a structural test without finishing the solution",
+   "cases": "After simplifying each side to mx + k, compare coefficients, then constants. Same coefficient and different constant: none. Same coefficient and same constant: infinitely many. Different coefficients: one. No calculator.",
+   "prior": [
+    {
+     "skill": "Classify mixed equations",
+     "topic": "subgoal:s3-classify-mixed",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Expand and simplify each side",
+     "topic": "secondary-t5-18-expressions-expand-and-factor",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.equal-sign.equal-means-same-look"
+   ],
+   "standards": [
+    "8.EE.C.7.a",
+    "MA.8.AR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-construct-examples",
+   "stage": 3,
+   "order": 19,
+   "title": "Construct equations with one, no, or infinitely many solutions",
+   "new_element": "Generating an equation with a prescribed type of solution set",
+   "cases": "Fill one blank (5(x - 2) + 3x = 8x + __), then two blanks (2(x + 3) = __x + __), then write an original example of each type. No calculator.",
+   "prior": [
+    {
+     "skill": "Structural prediction of solution count",
+     "topic": "subgoal:s3-structure-predict",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Expand and simplify linear expressions",
+     "topic": "secondary-t5-18-expressions-expand-and-factor",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.expressions.fractional-coefficient-forms-treated-as-different",
+    "mc.linear-equations.constant-edit-implies-no-solution"
+   ],
+   "standards": [
+    "8.EE.C.7.a",
+    "MA.8.AR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-properties-of-equality",
+   "stage": 3,
+   "order": 20,
+   "title": "Name the property behind each solving step",
+   "new_element": "Naming the properties of equality as reasons for steps",
+   "cases": "Addition, subtraction, multiplication and division properties of equality, plus the distributive and commutative properties for rewrites. Applied to already solved one-solution equations. Taught as useful shared vocabulary; it does not gate the written justification sub-goal, where an equivalent ordinary-language reason is accepted. No calculator.",
+   "prior": [
+    {
+     "skill": "Same operation on both whole sides",
+     "topic": "subgoal:s1-same-number-both-sides",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Properties of operations (6.EE.A.3)",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.incomplete-step-justification"
+   ],
+   "standards": [
+    "8.EE.C.7.b",
+    "HSA-REI.A.1",
+    "A.5A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-written-justification",
+   "stage": 3,
+   "order": 21,
+   "title": "Write a step-by-step argument for a solution or a classification",
+   "new_element": "A written argument that chains equivalent steps to a conclusion about the solution set",
+   "cases": "One-solution equation with a reason on every line, in ordinary language ('subtracting the same expression from both sides keeps the same solutions') or with the formal property name. No-solution and identity cases: argue that every step was equivalent, so the original has the same solutions. No calculator.",
+   "prior": [
+    {
+     "skill": "Reason for a both-sides step (reversible operation keeps the solutions)",
+     "topic": "subgoal:s1-same-number-both-sides",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Reason for a one-side rewrite (same value for every x)",
+     "topic": "subgoal:s1-expression-rewrite",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Identity means all numbers",
+     "topic": "subgoal:s3-infinitely-many",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "8.EE.C.7.a",
+    "HSA-REI.A.1",
+    "MA.8.AR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-context-interpret",
+   "stage": 3,
+   "order": 22,
+   "title": "Interpret one, no, or infinitely many solutions in a supplied context",
+   "new_element": "Interpreting the solution set (including feasibility) in a real-world context",
+   "cases": "Every task supplies the equation together with the context; formulation is not required (writing equations from context is owned by secondary-t5-44 and secondary-t5-19). Fixed-plus-rate dollar models with a stated domain (m >= 0): phone plans 25 + 0.10m = 15 + 0.15m (one, m = 200); gyms 30 + 20m = 45 + 20m (none); bike rental 10 + 2h = 2(h + 5) (all h >= 0); and a feasibility case 20 + 0.10m = 15 + 0.05m, whose algebraic solution m = -100 lies outside the domain, so the plans never cost the same. Students distinguish the algebraic solution from an admissible contextual solution. Answer in a sentence with units. US contexts (phone plans, gyms, streaming, rideshare, bike rentals), decimal points, no tax or unit conversion. Calculator allowed (marked 'calculator'); the classification itself must be shown algebraically.",
+   "prior": [
+    {
+     "skill": "Classify mixed equations",
+     "topic": "subgoal:s3-classify-mixed",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Solve with decimal coefficients",
+     "topic": "subgoal:s2-decimal-coefficients",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Interpret a supplied expression such as 12 + 3m (6.EE.B.6)",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.no-solution-means-error",
+    "mc.functions-concept.context-domain-all-reals",
+    "mc.reasoning-language.bare-number-without-meaning"
+   ],
+   "standards": [
+    "8.EE.C.7.a",
+    "8.8C",
+    "MA.8.AR.2.1"
+   ],
+   "scope": "core"
+  }
+ ]
+}

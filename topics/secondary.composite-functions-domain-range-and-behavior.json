@@ -1,0 +1,251 @@
+{
+ "id": "secondary.composite-functions-domain-range-and-behavior",
+ "title": "Composite functions: domain, range and behavior",
+ "strand": "Functions & Trigonometry",
+ "grade": "HS",
+ "grade_note": "HS, Algebra 2 (TEKS 2A.2D; Florida MA.912.F.3.4) to Precalculus (AP Precalculus 2.7); CCSSM marks it (+) (HSF-BF.A.1.c), which signals content beyond college readiness, not a course. Integrated pathway tag: Mathematics III.",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Given two functions as formulas, tables or graphs and a specific input a, decide whether f(g(a)) is defined and, if not, name the failing layer (a outside the domain of g, or g(a) outside the domain of f). Success: at least 4 of 5 correct with the failing layer named (provisional)."
+  },
+  {
+   "stage": 2,
+   "text": "For a composite f(g(x)) given by formulas, find its domain D = {x in dom(g) : g(x) in dom(f)} and its range f(g(D)), writing D and the intermediate set g(D) before the final range. Success: at least 9 of 10 domains and 4 of 5 ranges correct (provisional). Extension: determine the composite's intervals of increase and decrease from the outer function's direction on the inner outputs."
+  },
+  {
+   "stage": 3,
+   "text": "Justify, with a witness input and the two-layer domain condition, why a simplified composite formula can misstate the domain of f(g(x)), and state the correct domain. Success: at least 4 of 5 justified corrections (provisional)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSF-BF.A.1.c"
+  ],
+  "teks": [
+   "2A.2D"
+  ],
+  "best": [
+   "MA.912.F.3.4"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t7-21-function-notation-and-analysis-advanced",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "composite-undefined-input",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t7-21-function-notation-and-analysis-advanced",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "composite-domain",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t7-10-function-operations-and-composition",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "composite-undefined-input",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "composite-undefined-input",
+   "stage": 1,
+   "order": 1,
+   "title": "Explain why f(g(a)) is undefined when a is outside the domain of g or g(a) is outside the domain of f",
+   "new_element": "A composite is defined at a only when both layers are defined: a in dom(g) and g(a) in dom(f)",
+   "cases": "From formulas: g(x) = x - 5 and f(u) = sqrt(u) at a = 3 and a = 9; a outside the domain of g (g(x) = sqrt(x) at a = -4); from tables (g's output is not among f's listed inputs); from complete graphs (g(a) lands where f's graph has no point); all with integer values",
+   "prior": [
+    {
+     "skill": "Evaluate f(g(a)) from formulas, tables and graphs",
+     "topic": "secondary-t7-10-function-operations-and-composition",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Domain as the set of permitted inputs, read from a graph or mapping (domain-from-graph)",
+     "topic": "secondary-t7-21-function-notation-and-analysis-advanced",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.stops-after-some-conditions",
+    "mc.functions-concept.computes-through-undefined-intermediate"
+   ],
+   "standards": [
+    "HSF-BF.A.1.c",
+    "2A.2D",
+    "MA.912.F.3.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "composite-domain",
+   "stage": 2,
+   "order": 2,
+   "title": "Determine the domain of a composite: D = {x in dom(g): g(x) in dom(f)}",
+   "new_element": "Two-layer domain condition D = {x in dom(g): g(x) in dom(f)}: the inner output must lie in the outer domain, for all inputs at once",
+   "cases": "f(u) = 1/(u - 2) with g(x) = sqrt(x); f(u) = sqrt(u) with g(x) = 4 - x^2 (D = [-2, 2], using the parabola's sign); f(x) = 1/(x - 1) with g(x) = x^2 (two excluded points); f(x) = x^2 with g(x) = sqrt(x) (the simplified formula x hides the restriction); answers in interval notation (set-builder accepted)",
+   "prior": [
+    {
+     "skill": "Composite defined at a single input",
+     "topic": "subgoal:composite-undefined-input",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Evaluate and construct f(g(x)) from formulas, tables and graphs (entry probe at fluent)",
+     "topic": "secondary-t7-10-function-operations-and-composition",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Radicand and denominator restrictions (domain-radicand)",
+     "topic": "secondary-t7-21-function-notation-and-analysis-advanced",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Quadratic radicand restrictions from the parabola's sign (domain-quadratic-radicand)",
+     "topic": "secondary-t7-21-function-notation-and-analysis-advanced",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Domain preservation under rewriting (domain-preserved-rewriting)",
+     "topic": "secondary-t7-21-function-notation-and-analysis-advanced",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.stops-after-some-conditions",
+    "mc.functions-concept.composite-domain-one-layer",
+    "mc.rational-radical.drops-restriction-after-simplifying"
+   ],
+   "standards": [
+    "HSF-BF.A.1.c",
+    "2A.2D",
+    "MA.912.F.3.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "composite-range",
+   "stage": 2,
+   "order": 3,
+   "title": "Determine the range of a composite as f(g(D)): the outer function applied to the inner outputs over the composite domain",
+   "new_element": "range(f∘g) = f(g(D)): the outer function receives only the inner outputs on the composite domain",
+   "cases": "h(x) = sqrt(4 - x^2): D = [-2, 2], g(D) = [0, 4], range [0, 2]; f(u) = u^2 with g(x) = x^2 + 1; f(u) = 1/(u - 2) with g(x) = sqrt(x): g(D) = [0, 2) U (2, infinity), range (-infinity, -1/2] U (0, infinity); h(x) = 1/(x^2 + 1) (max, no min); h(x) = 2^(x^2)",
+   "prior": [
+    {
+     "skill": "Composite domain",
+     "topic": "subgoal:composite-domain",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Range from formula structure on an interval (range-from-formula)",
+     "topic": "secondary-t7-21-function-notation-and-analysis-advanced",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.composite-range-uses-unrestricted-inner",
+    "mc.functions-concept.composite-range-from-one-layer",
+    "mc.functions-concept.range-copied-from-parent"
+   ],
+   "standards": [
+    "HSF-BF.A.1.c",
+    "MA.912.F.3.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "composite-variation",
+   "stage": 2,
+   "order": 4,
+   "title": "Find where a composite increases or decreases by tracking how the outer function acts on inner outputs",
+   "new_element": "The outer function's direction (preserving or reversing) acting on the inner function's variation",
+   "cases": "Monotone outer function first (2^(x^2): minimum where the inner is minimal); then an outer function that changes direction across the inner range (f(u) = u^2 with g(x) = x - 2)",
+   "prior": [
+    {
+     "skill": "Composite range",
+     "topic": "subgoal:composite-range",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Increasing/decreasing intervals (monotonic-intervals)",
+     "topic": "secondary-t7-21-function-notation-and-analysis-advanced",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Exponential and quadratic parent behavior",
+     "topic": "secondary-t6-34-function-families-overview",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.composite-inherits-inner-monotonicity"
+   ],
+   "standards": [
+    "HSF-BF.A.1.c"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "simplified-composite-domain",
+   "stage": 3,
+   "order": 5,
+   "title": "Justify why a simplified composite formula can misstate the domain, and give the correct domain with a witness input",
+   "new_element": "Justification that the domain of f∘g comes from the two-layer condition, not from the simplified formula, supported by a witness input",
+   "cases": "f(x) = x^2 and g(x) = sqrt(x): f(g(x)) simplifies to x, but -1 is not in the domain (g(-1) is undefined), so D = [0, infinity); f(x) = 1/x and g(x) = 1/x: f(g(x)) simplifies to x, but x = 0 is excluded; a student claim 'f(g(x)) = x, so the domain is all real numbers' to evaluate and correct",
+   "prior": [
+    {
+     "skill": "Composite domain",
+     "topic": "subgoal:composite-domain",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Composite defined at a single input",
+     "topic": "subgoal:composite-undefined-input",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Domain preservation under rewriting (domain-preserved-rewriting)",
+     "topic": "secondary-t7-21-function-notation-and-analysis-advanced",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.rational-radical.drops-restriction-after-simplifying"
+   ],
+   "standards": [
+    "HSF-BF.A.1.c",
+    "2A.2D",
+    "MA.912.F.3.4"
+   ],
+   "scope": "state"
+  }
+ ]
+}

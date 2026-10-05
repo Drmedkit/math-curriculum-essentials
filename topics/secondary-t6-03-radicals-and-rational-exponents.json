@@ -1,0 +1,1225 @@
+{
+ "id": "secondary-t6-03-radicals-and-rational-exponents",
+ "title": "Radicals and rational exponents",
+ "strand": "Algebra & Modeling",
+ "grade": "HS",
+ "grade_note": "HS Algebra 1 per CCSSM Appendix A (traditional pathway; integrated-pathway tag: Mathematics II). Many Algebra 2 texts revisit rational exponents, and the stage-3 real-number conditions (negative-base convention, domains, |x|, law validity) are commonly taught or revisited in Algebra 2 (TEKS 2A.7G). Texas Algebra I (A.11A-B) and Florida (MA.912.NSO.1.1-1.5) place numerical radicals and rational-exponent laws in Algebra 1.",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Explain, using (a^m)^n = a^(mn), why a^(1/n) is the principal nth root of a and a^(m/n) = (nth root of a)^m for a > 0. Evaluate nth roots (including odd roots of negatives) and rational powers with positive and negative exponents, and translate expressions between radical and rational-exponent form (e.g. 8^(2/3) = (cbrt 8)^2 = 4; 5th root of x^3 = x^(3/5)), stating the positive-base assumption."
+  },
+  {
+   "stage": 2,
+   "text": "Evaluate and rewrite numerical and algebraic expressions with rational exponents and radicals (positive or nonnegative bases stated) using the properties of exponents and radicals: combine powers (x^(1/2) * x^(1/3) = x^(5/6), (8x^6)^(2/3) = 4x^4, 16^(-3/4) = 1/8), simplify radicals (sqrt 72 = 6 sqrt 2, sqrt(18x^5) = 3x^2 sqrt(2x) for x >= 0), add, subtract, multiply and divide numerical and variable radical expressions (sqrt 8 + sqrt 18 = 5 sqrt 2, 3 sqrt(8x^3) - x sqrt(2x) = 5x sqrt(2x), (1 + sqrt 2)^2 = 3 + 2 sqrt 2), rationalize monomial denominators (6/sqrt 3 = 2 sqrt 3) and, for the state benchmark, binomial denominators with a conjugate (4/(3 + sqrt 2) = (12 - 4 sqrt 2)/7), and choose exact or calculator form for a purpose."
+  },
+  {
+   "stage": 3,
+   "text": "Determine and justify the real-number conditions for even roots and rational exponents: when a root or rational power of a negative base is real; the domain of expressions with linear radicands such as sqrt(6 - 2x) and 1/sqrt(x - 2), written as an inequality or on a number line; why sqrt(x^2) = |x| and when absolute-value bars are needed in simplified radicals; and why the exponent laws are guaranteed for positive bases but must be checked for other bases (identify the invalid step in -2 = (-8)^(1/3) = (-8)^(2/6) = ((-8)^2)^(1/6) = 64^(1/6) = 2). Keep these restrictions when rewriting, and apply them in a context with one formula bound and simple contextual bounds."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSN-RN.A.1",
+   "HSN-RN.A.2",
+   "HSA-SSE.A.2",
+   "HSF-IF.B.5"
+  ],
+  "teks": [
+   "A.11A",
+   "A.11B",
+   "2A.7G",
+   "8A.11A"
+  ],
+  "best": [
+   "MA.912.NSO.1.1",
+   "MA.912.NSO.1.2",
+   "MA.912.NSO.1.3",
+   "MA.912.NSO.1.4",
+   "MA.912.NSO.1.5"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t5-27-integer-exponents-and-scientific-notation",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "unit-fraction-exponent",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-28-square-roots-and-cube-roots",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "nth-roots",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-01-real-number-properties-and-classification",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "rational-power-existence",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t5-18-expressions-expand-and-factor",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "like-radicals",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "domain-linear-radicand",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-32-functions-concept-and-representations",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "domain-linear-radicand",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.numbers.squares-powers",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "nth-roots",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-17-operations-with-rational-numbers",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "nth-roots",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "nth-roots",
+   "stage": 1,
+   "order": 1,
+   "title": "Evaluate principal nth roots of perfect powers, including odd roots of negative numbers",
+   "new_element": "General index n principal root (unique real or unique nonnegative nth root), whose real existence depends on whether n is even or odd",
+   "cases": "Index 2, 3, 4, 5. Definition: for odd n, the principal nth root of a is the unique real number whose nth power is a; for even n and a >= 0, it is the unique nonnegative such number. Positive radicands (sqrt 49, 4th root of 81, 5th root of 32). Negative radicand with odd index (cbrt(-27) = -3). Negative radicand with even index (sqrt(-16), 4th root of -16: no real value). Radicands 0 and 1. Principal root only: sqrt 16 = 4, not +/-4. Entry probe (P04) on the squares-powers and sign-rule components before teaching. All items no calculator.",
+   "prior": [
+    {
+     "skill": "Exact square and cube roots of perfect squares and cubes, with the principal square root meaning understood (8.EE.A.2)",
+     "topic": "secondary-t5-28-square-roots-and-cube-roots",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Efficient evaluation or recognition of familiar small powers (2^4-2^6, 3^4, 3^5, 4^3, 5^3), by recall or a short derivation such as doubling; memorizing a complete list is not required",
+     "topic": "primary.numbers.squares-powers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Sign rules for products and powers of negative numbers ((-2)^3 = -8, (-2)^4 = 16)",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.every-radical-as-plus-minus",
+    "mc.exponents-roots.root-index-as-multiplier",
+    "mc.exponents-roots.square-root-of-negative-as-negative",
+    "mc.exponents-roots.odd-root-of-negative-undefined"
+   ],
+   "standards": [
+    "HSN-RN.A.1",
+    "MA.912.NSO.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "unit-fraction-exponent",
+   "stage": 1,
+   "order": 2,
+   "title": "Explain and use a^(1/n) = nth root of a (a > 0), justified by (a^(1/n))^n = a",
+   "new_element": "Unit-fraction exponent as the notation that the power-of-a-power rule forces",
+   "cases": "Positive bases stated (a > 0). n = 2, 3, 4, 5. Perfect-power bases (49^(1/2), 64^(1/3), 16^(1/4)), then non-perfect bases left in exact form (5^(1/3)). Written argument with the power-of-a-power rule: (a^(1/n))^n = a^((1/n)n) = a^1. No calculator.",
+   "prior": [
+    {
+     "skill": "Evaluate nth roots",
+     "topic": "subgoal:nth-roots",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Integer exponent properties, especially power of a power (8.EE.A.1)",
+     "topic": "secondary-t5-27-integer-exponents-and-scientific-notation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a fraction by a whole number: (1/n) * n = 1",
+     "topic": "primary.fractions.multiply-whole-number-by-fraction",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.power-as-base-times-exponent"
+   ],
+   "standards": [
+    "HSN-RN.A.1",
+    "A.11B",
+    "MA.912.NSO.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "rational-exponent-m-over-n",
+   "stage": 1,
+   "order": 3,
+   "title": "Interpret and evaluate a^(m/n) as (nth root of a)^m = nth root of (a^m)",
+   "new_element": "The numerator of a rational exponent as an integer power on the root",
+   "cases": "a > 0 stated, m = 1-6, n = 2-5. Proper and improper exponents (8^(2/3), 27^(4/3), 32^(3/5)). Root-first versus power-first, with root-first chosen to keep numbers small. Exponents not in lowest terms (16^(2/4)). Conversion in both directions between radical and exponent notation. No calculator.",
+   "prior": [
+    {
+     "skill": "Unit-fraction exponents",
+     "topic": "subgoal:unit-fraction-exponent",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Power-of-a-power rule with integer exponents",
+     "topic": "secondary-t5-27-integer-exponents-and-scientific-notation",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.power-as-base-times-exponent",
+    "mc.exponents-roots.rational-exponent-root-and-power-swapped"
+   ],
+   "standards": [
+    "HSN-RN.A.1",
+    "HSN-RN.A.2",
+    "A.11B",
+    "MA.912.NSO.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "negative-rational-exponent",
+   "stage": 1,
+   "order": 4,
+   "title": "Evaluate negative rational exponents as reciprocals: a^(-m/n) = 1/a^(m/n)",
+   "new_element": "The negative sign combined with a fractional exponent (reciprocal of a root-power)",
+   "cases": "Positive bases only (stated), zero base excluded. Unit and non-unit fractions (16^(-1/2), 8^(-2/3)). Fractional bases ((1/27)^(-1/3) = 3, (27/8)^(-2/3) = 4/9). Decimal exponents with a decimal point, converted to fractions (16^0.75 with 0.75 = 3/4, 100^(-0.5)). No calculator.",
+   "prior": [
+    {
+     "skill": "Evaluate a^(m/n)",
+     "topic": "subgoal:rational-exponent-m-over-n",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Negative integer exponents as reciprocals (8.EE.A.1)",
+     "topic": "secondary-t5-27-integer-exponents-and-scientific-notation",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.reciprocal-root-as-negative-index-power",
+    "mc.exponents-roots.negative-exponent-makes-negative"
+   ],
+   "standards": [
+    "HSN-RN.A.1",
+    "HSN-RN.A.2",
+    "A.11B",
+    "MA.912.NSO.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "variable-notation-translation",
+   "stage": 1,
+   "order": 5,
+   "title": "Translate algebraic expressions directly between radical form and rational-exponent form (positive variables)",
+   "new_element": "Variable and compound radicands as bases in notation translation (the whole radicand becomes one parenthesized base)",
+   "cases": "Variables stated positive. 5th root of x^3 <-> x^(3/5). 1/cbrt(x^2) <-> x^(-2/3). sqrt(x)^3 and sqrt(x^3) both <-> x^(3/2) for x >= 0. The whole radicand becomes the base in parentheses: cbrt(8x^2) = (8x^2)^(1/3), in contrast with 8 cbrt(x^2) = 8x^(2/3). No factor is split out of the parentheses yet; that is taught in exp-law-power-of-product.",
+   "prior": [
+    {
+     "skill": "Rational and negative rational exponents",
+     "topic": "subgoal:negative-rational-exponent",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.powers-only-one-product-factor",
+    "mc.exponents-roots.reciprocal-root-as-negative-index-power"
+   ],
+   "standards": [
+    "HSN-RN.A.2",
+    "MA.912.NSO.1.3",
+    "2A.7G"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "exp-law-product",
+   "stage": 2,
+   "order": 6,
+   "title": "Multiply same-base powers by adding rational exponents",
+   "new_element": "The product rule extended to rational exponents",
+   "cases": "Positive numerical or variable bases (stated). Denominators 2-6. Equal and unequal denominators (x^(1/2) * x^(1/3) = x^(5/6)). Negative exponents, with results rewritten using positive exponents. Products with coefficients. No calculator.",
+   "prior": [
+    {
+     "skill": "Translate between notations",
+     "topic": "subgoal:variable-notation-translation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Integer product rule (8.EE.A.1)",
+     "topic": "secondary-t5-27-integer-exponents-and-scientific-notation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add and subtract signed fractions with unlike denominators (7.NS.A.1)",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.product-of-powers-multiplies-exponents",
+    "mc.fraction-ops.adds-or-subtracts-denominators"
+   ],
+   "standards": [
+    "HSN-RN.A.2",
+    "HSA-SSE.A.2",
+    "A.11B",
+    "MA.912.NSO.1.1",
+    "MA.912.NSO.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "exp-law-quotient",
+   "stage": 2,
+   "order": 7,
+   "title": "Divide same-base powers by subtracting rational exponents",
+   "new_element": "The quotient rule extended to rational exponents",
+   "cases": "Positive bases (stated). Denominators 2-6. Differences that are positive, zero or negative (x^(3/4)/x^(1/4) = x^(1/2); x^(1/3)/x^(5/6) = x^(-1/2) = 1/sqrt x). No calculator.",
+   "prior": [
+    {
+     "skill": "Product rule with rational exponents",
+     "topic": "subgoal:exp-law-product",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Integer quotient rule (8.EE.A.1)",
+     "topic": "secondary-t5-27-integer-exponents-and-scientific-notation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract signed fractions with unlike denominators (7.NS.A.1)",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.quotient-divides-exponents",
+    "mc.exponents-roots.quotient-exponent-subtraction-reversed"
+   ],
+   "standards": [
+    "HSN-RN.A.2",
+    "HSA-SSE.A.2",
+    "A.11B",
+    "MA.912.NSO.1.1",
+    "MA.912.NSO.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "exp-law-power-of-power",
+   "stage": 2,
+   "order": 8,
+   "title": "Rewrite a power of a power by multiplying rational exponents (positive bases)",
+   "new_element": "The power-of-a-power rule extended to rational exponents",
+   "cases": "Positive bases only (stated), single-factor bases (no coefficients or products yet). (x^(2/3))^(3/4) = x^(1/2). (x^(1/2))^(-4) = x^(-2). Numerical: (64^(1/2))^(1/3) = 64^(1/6) = 2. Negative bases are deferred to exponent-law-validity in stage 3. No calculator.",
+   "prior": [
+    {
+     "skill": "Quotient rule with rational exponents",
+     "topic": "subgoal:exp-law-quotient",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Integer power-of-a-power rule (8.EE.A.1)",
+     "topic": "secondary-t5-27-integer-exponents-and-scientific-notation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply signed fractions (7.NS.A.2)",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.power-of-power-adds-exponents"
+   ],
+   "standards": [
+    "HSN-RN.A.2",
+    "HSA-SSE.A.2",
+    "A.11B",
+    "MA.912.NSO.1.1",
+    "MA.912.NSO.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "exp-law-power-of-product",
+   "stage": 2,
+   "order": 9,
+   "title": "Distribute a rational exponent over a product, including numerical coefficients (positive bases)",
+   "new_element": "The power-of-a-product rule extended to rational exponents (the exponent applies to every factor, coefficients included)",
+   "cases": "Positive bases (stated). Justified for a, b > 0 by (a^(1/n) b^(1/n))^n = ab (integer power of a product) and uniqueness of the positive nth root, then extended to m/n. Variables only: (xy)^(1/2) = x^(1/2) y^(1/2). Coefficient extraction after this: cbrt(8x) = (8x)^(1/3) = 2x^(1/3), in contrast with 8x^(1/3); cbrt(8x^2) = 2x^(2/3). Combined with power of a power: (8x^6)^(2/3) = 4x^4; (x^2 y^4)^(-1/2) = 1/(x y^2). No calculator.",
+   "prior": [
+    {
+     "skill": "Power-of-a-power rule with rational exponents",
+     "topic": "subgoal:exp-law-power-of-power",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Direct notation translation with parenthesized radicands",
+     "topic": "subgoal:variable-notation-translation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate a^(m/n) for numerical coefficients (8^(2/3) = 4)",
+     "topic": "subgoal:rational-exponent-m-over-n",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Integer power of a product (ab)^n = a^n b^n (8.EE.A.1)",
+     "topic": "secondary-t5-27-integer-exponents-and-scientific-notation",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.powers-only-one-product-factor",
+    "mc.exponents-roots.power-as-base-times-exponent"
+   ],
+   "standards": [
+    "HSN-RN.A.2",
+    "HSA-SSE.A.2",
+    "A.11B",
+    "MA.912.NSO.1.1",
+    "MA.912.NSO.1.2",
+    "MA.912.NSO.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "radical-product-rule",
+   "stage": 2,
+   "order": 10,
+   "title": "Multiply same-index radicals with the product property, and contrast it with sums",
+   "new_element": "The same-index radical product identity (nth root of ab = nth root a * nth root b), with its conditions",
+   "cases": "Justified directly with integer powers: (nth root a * nth root b)^n = (nth root a)^n (nth root b)^n = ab, and the principal nth root of ab is the unique real number (odd n) or the unique nonnegative number (even n, a, b >= 0) with that nth power. Square and 4th roots with nonnegative factors (stated). Cube and 5th roots with signed factors (cbrt(-2) * cbrt 4 = cbrt(-8) = -2). Small integer radicands (sqrt 2 * sqrt 8 = 4). For positive radicands, connect to (ab)^(1/n) = a^(1/n) b^(1/n) when taught in the same course. Unlike indices are not combined by this rule. Sum contrast: sqrt(9 + 16) versus sqrt 9 + sqrt 16, checked numerically. No calculator.",
+   "prior": [
+    {
+     "skill": "Evaluate nth roots, with the principal root as the unique real or unique nonnegative nth root",
+     "topic": "subgoal:nth-roots",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Integer power of a product (xy)^n = x^n y^n, valid for all real x, y (justifies the identity)",
+     "topic": "secondary-t5-27-integer-exponents-and-scientific-notation",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.distributes-root-over-sum",
+    "mc.exponents-roots.root-times-itself-not-radicand"
+   ],
+   "standards": [
+    "HSN-RN.A.2",
+    "A.11A",
+    "MA.912.NSO.1.4",
+    "8A.11A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "radical-quotient-rule",
+   "stage": 2,
+   "order": 11,
+   "title": "Divide same-index radicals with the quotient property, checking the denominator",
+   "new_element": "The same-index radical quotient identity, with its nonzero-denominator restriction",
+   "cases": "Justified directly: (nth root a / nth root b)^n = a/b (integer power of a quotient) plus uniqueness of the principal root. Even index: numerator radicand >= 0, denominator radicand > 0 (sqrt 18 / sqrt 2 = 3; sqrt(5/4) = sqrt 5 / 2). Odd index with signed radicands, denominator nonzero (cbrt(-54)/cbrt 2 = cbrt(-27) = -3). No calculator.",
+   "prior": [
+    {
+     "skill": "Radical product property and its root-uniqueness justification",
+     "topic": "subgoal:radical-product-rule",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Integer power of a quotient (x/y)^n = x^n / y^n, y != 0",
+     "topic": "secondary-t5-27-integer-exponents-and-scientific-notation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Equivalent fractions and the nonzero-denominator condition",
+     "topic": "primary.fractions.equivalent-fractions",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.rational-radical.radical-denominator-zero-allowed",
+    "mc.exponents-roots.root-before-radicand-operations"
+   ],
+   "standards": [
+    "HSN-RN.A.2",
+    "A.11A",
+    "MA.912.NSO.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "extract-perfect-powers-numeric",
+   "stage": 2,
+   "order": 12,
+   "title": "Simplify numerical radicals by extracting perfect-power factors until none remain",
+   "new_element": "Extracting perfect-power factors, once or repeatedly, until the radicand has none left (simplest radical form)",
+   "cases": "A readiness check (entry probe, P04) comes first: write small radicands as a familiar perfect square or cube times another factor (72 = 36 * 2 = 4 * 18 = 9 * 8), and check basic multiplication-fact recall. Square-root radicands up to about 200 with familiar perfect-square factors (4, 9, 16, 25, 36, 49, 64, 100, 144): sqrt 72 = 6 sqrt 2, sqrt 180 = 6 sqrt 5. Repeated extraction is valid (sqrt 72 = 2 sqrt 18 = 2 * 3 sqrt 2 = 6 sqrt 2). Finishing check: no perfect-square factor greater than 1 is left. Cube roots (cbrt 54 = 3 cbrt 2, cbrt 16 = 2 cbrt 2). Radicands with no extractable factor. Items in this sub-goal explicitly ask for simplest radical form; exact answers, no calculator.",
+   "prior": [
+    {
+     "skill": "Radical product property",
+     "topic": "subgoal:radical-product-rule",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize familiar perfect squares (to 144) and cubes (to 125)",
+     "topic": "primary.numbers.squares-powers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Divide a radicand by a familiar perfect square or cube (72 / 4 = 18, 54 / 27 = 2) (3.OA.C.7)",
+     "topic": "primary.numbers.division-facts",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "One-digit multiplication facts from memory, used in factor decompositions (3.OA.C.7; owned by the multiplication-facts topic)",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.distributes-root-over-sum",
+    "mc.rational-radical.extracts-factor-without-root",
+    "mc.rational-radical.partial-radical-simplification"
+   ],
+   "standards": [
+    "HSN-RN.A.2",
+    "A.11A",
+    "MA.912.NSO.1.4",
+    "8A.11A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "extract-variable-powers",
+   "stage": 2,
+   "order": 13,
+   "title": "Simplify radicals with variable factors, assuming nonnegative variables",
+   "new_element": "Splitting a variable exponent into a multiple of the index plus a remainder",
+   "cases": "Even and odd exponents under a square root with x >= 0 stated (sqrt(18x^5) = 3x^2 sqrt(2x)). Cube roots of variable powers (cbrt(x^7) = x^2 cbrt x). Mixed numerical and variable radicands. Numerical check at a chosen value (x = 2). The unrestricted case (any real x) is deferred to even-root-absolute-value in stage 3. No calculator.",
+   "prior": [
+    {
+     "skill": "Numerical perfect-power extraction",
+     "topic": "subgoal:extract-perfect-powers-numeric",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Translate radicals with variables into exponent form",
+     "topic": "subgoal:variable-notation-translation",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.root-as-dividing-by-index",
+    "mc.rational-radical.drops-exponent-remainder"
+   ],
+   "standards": [
+    "HSN-RN.A.2",
+    "HSA-SSE.A.2",
+    "2A.7G",
+    "MA.912.NSO.1.3",
+    "MA.912.NSO.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "like-radicals",
+   "stage": 2,
+   "order": 14,
+   "title": "Add and subtract like radicals, simplifying first when necessary",
+   "new_element": "Like radicals treated as like terms",
+   "cases": "Numerical radicals. Already like (3 sqrt 5 + 2 sqrt 5). Like only after simplifying (sqrt 8 + sqrt 18 = 5 sqrt 2). Unlike, which cannot be combined (sqrt 2 + sqrt 3). Different indices (sqrt 2 + cbrt 2). Integer plus radical (2 + 3 sqrt 2 stays as it is). No calculator.",
+   "prior": [
+    {
+     "skill": "Numerical perfect-power extraction",
+     "topic": "subgoal:extract-perfect-powers-numeric",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Combining like terms with signed coefficients (7.EE.A.1)",
+     "topic": "secondary-t5-18-expressions-expand-and-factor",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.adds-radicands",
+    "mc.expressions.combines-unlike-terms"
+   ],
+   "standards": [
+    "HSN-RN.A.2",
+    "A.11A",
+    "MA.912.NSO.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "distribute-radicals",
+   "stage": 2,
+   "order": 15,
+   "title": "Multiply a radical monomial by a monomial or by a sum using the distributive property",
+   "new_element": "Distributing a radical factor over a sum (single distribution)",
+   "cases": "Numerical radicals. Monomial times monomial (2 sqrt 6 * 3 sqrt 3 = 18 sqrt 2). Monomial times sum (sqrt 2 (sqrt 6 + 4) = 2 sqrt 3 + 4 sqrt 2; 3 sqrt 5 (2 - sqrt 5) = 6 sqrt 5 - 15). Signed coefficients. The distributive property is named and assessed as the strategy used (P30). Binomial times binomial is not included here. No calculator.",
+   "prior": [
+    {
+     "skill": "Like radicals",
+     "topic": "subgoal:like-radicals",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Radical product property",
+     "topic": "subgoal:radical-product-rule",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Distributive property with signed coefficients over linear expressions (7.EE.A.1)",
+     "topic": "secondary-t5-18-expressions-expand-and-factor",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.integers.minus-sign-detached-from-term",
+    "mc.properties.partial-distribution"
+   ],
+   "standards": [
+    "HSN-RN.A.2",
+    "HSA-SSE.A.2",
+    "A.11A",
+    "MA.912.NSO.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "radical-binomial-products",
+   "stage": 2,
+   "order": 16,
+   "title": "Multiply two binomials with radical terms by distributing twice",
+   "new_element": "Repeated distribution of a sum over a sum (each term times each term)",
+   "cases": "Component check with familiar numbers first: (10 + 3)(10 + 2) = 100 + 20 + 30 + 6 = 156, checked against 13 * 12 with an area model. Then radical binomials: (sqrt 3 + 2)(sqrt 3 - 1) = 1 + sqrt 3. Squaring a binomial: (1 + sqrt 2)^2 = 3 + 2 sqrt 2. Conjugate products: (sqrt 5 + sqrt 2)(sqrt 5 - sqrt 2) = 3 and (3 + sqrt 2)(3 - sqrt 2) = 7, noting that the middle terms cancel and the result is rational (used in rationalize-binomial-denominator). No calculator.",
+   "prior": [
+    {
+     "skill": "Distribute a radical factor over a sum",
+     "topic": "subgoal:distribute-radicals",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Like radicals",
+     "topic": "subgoal:like-radicals",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Distributive property with signed coefficients",
+     "topic": "secondary-t5-18-expressions-expand-and-factor",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.root-times-itself-not-radicand",
+    "mc.quadratic-polynomial.firsts-and-lasts-only",
+    "mc.functions-concept.function-distributes-over-sum",
+    "mc.rational-radical.conjugate-product-drops-square"
+   ],
+   "standards": [
+    "HSN-RN.A.2",
+    "A.11A",
+    "MA.912.NSO.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "rationalize-monomial-denominator",
+   "stage": 2,
+   "order": 17,
+   "title": "Rationalize a monomial radical denominator",
+   "new_element": "Multiplying by a form of 1 chosen to clear a radical from the denominator",
+   "cases": "Square-root denominators (6/sqrt 3 = 2 sqrt 3). A fraction under the root (sqrt(5/2) = sqrt 10 / 2). Cube-root denominators that need a different factor (1/cbrt 2 = cbrt 4 / 2). Calculator check of equivalence (item marked calculator). Each item states whether a rationalized form is requested; otherwise equivalent unrationalized answers are accepted (P26).",
+   "prior": [
+    {
+     "skill": "Radical product property (sqrt 3 * sqrt 3 = 3, cbrt 2 * cbrt 4 = 2)",
+     "topic": "subgoal:radical-product-rule",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Radical quotient property and its nonzero-denominator condition",
+     "topic": "subgoal:radical-quotient-rule",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Numerical perfect-power extraction (simplify the result)",
+     "topic": "subgoal:extract-perfect-powers-numeric",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Equivalent fractions (multiplying by n/n)",
+     "topic": "primary.fractions.equivalent-fractions",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.rational-radical.one-part-times-form-of-one",
+    "mc.exponents-roots.ignores-root-index"
+   ],
+   "standards": [
+    "HSN-RN.A.2",
+    "A.11A",
+    "MA.912.NSO.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "operate-variable-radicals",
+   "stage": 2,
+   "order": 18,
+   "title": "Add, subtract, multiply and divide radical expressions with monomial variable radicands (nonnegative variables)",
+   "new_element": "Like radicals with variable factors: simplifying variable radicands before combining, multiplying or dividing them",
+   "cases": "All variables stated nonnegative and every denominator nonzero (the unrestricted case with absolute values is taught in even-root-absolute-value, stage 3). Add and subtract after simplifying: 3 sqrt(8x^3) - x sqrt(2x) = 6x sqrt(2x) - x sqrt(2x) = 5x sqrt(2x); x sqrt(2x) and sqrt(2x) are like, sqrt(2x) and sqrt(2x^2) are not until simplified. Multiply: sqrt(6x) * sqrt(3x^3) = sqrt(18x^4) = 3x^2 sqrt 2. Divide (x > 0): sqrt(10x^5)/sqrt(2x) = sqrt(5x^4) = x^2 sqrt 5. Distribute over sums: sqrt(2x)(sqrt(8x) - 3) = 4x - 3 sqrt(2x). Cube-root case: cbrt(16y^4) + y cbrt(2y) = 3y cbrt(2y). Numerical check at a chosen value. No calculator.",
+   "prior": [
+    {
+     "skill": "Simplify radicals with variable factors (x >= 0)",
+     "topic": "subgoal:extract-variable-powers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Like radicals as like terms",
+     "topic": "subgoal:like-radicals",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Distribute a radical factor over a sum",
+     "topic": "subgoal:distribute-radicals",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Radical quotient property and its nonzero-denominator condition",
+     "topic": "subgoal:radical-quotient-rule",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Repeated distribution of radical binomials",
+     "topic": "subgoal:radical-binomial-products",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.adds-radicands",
+    "mc.rational-radical.coefficient-divided-by-radicand",
+    "mc.rational-radical.unlike-radicals-not-simplified",
+    "mc.rational-radical.outside-factor-makes-unlike"
+   ],
+   "standards": [
+    "HSN-RN.A.2",
+    "HSA-SSE.A.2",
+    "2A.7G",
+    "MA.912.NSO.1.3",
+    "MA.912.NSO.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "rationalize-binomial-denominator",
+   "stage": 2,
+   "order": 19,
+   "title": "Divide by a binomial radical denominator by multiplying by its conjugate",
+   "new_element": "Rationalizing a binomial denominator with its conjugate",
+   "cases": "Numerical: 4/(3 + sqrt 2) = 4(3 - sqrt 2)/7 = (12 - 4 sqrt 2)/7; sqrt 3/(sqrt 5 - sqrt 3) = (sqrt 15 + 3)/2. Variable: x/(sqrt x - 1) = x(sqrt x + 1)/(x - 1) for x >= 0, x != 1, with the conditions stated. The conjugate is chosen because the product is a difference of squares with no radical left. Calculator check of equivalence on numerical items (marked calculator). Each item states whether the rationalized form is requested; otherwise equivalent unrationalized answers are accepted (P26).",
+   "prior": [
+    {
+     "skill": "Conjugate products and repeated distribution",
+     "topic": "subgoal:radical-binomial-products",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiplying by a form of 1 to clear a radical denominator",
+     "topic": "subgoal:rationalize-monomial-denominator",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Operations on variable radicals with stated conditions",
+     "topic": "subgoal:operate-variable-radicals",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Equivalent fractions (multiplying by n/n)",
+     "topic": "primary.fractions.equivalent-fractions",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.root-times-itself-not-radicand",
+    "mc.rational-radical.conjugate-product-drops-square",
+    "mc.rational-radical.multiplies-by-denominator-not-conjugate",
+    "mc.rational-radical.one-part-times-form-of-one"
+   ],
+   "standards": [
+    "MA.912.NSO.1.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "choose-form-and-calculator",
+   "stage": 2,
+   "order": 20,
+   "title": "Choose radical or exponent form for a purpose, and evaluate non-perfect cases on a calculator",
+   "new_element": "Choosing a form strategically for a purpose (exact versus approximate, radical versus exponent)",
+   "cases": "Rewrite sqrt x * cbrt x (x > 0) as x^(5/6), then as the 6th root of x^5 (no calculator). Estimate 10^(1/2) (about 3.16, between 3 and 4) and 2^(1/12) on a TI-84 or Desmos, with parentheses around the exponent (calculator). Exponential context: 1.15^(1/12) as a monthly growth factor (calculator). Every calculator value is sanity-checked against benchmark bounds (P28). Each item is marked calculator or no calculator (P20).",
+   "prior": [
+    {
+     "skill": "Rational-exponent laws (product, quotient, power of a power, power of a product)",
+     "topic": "subgoal:exp-law-power-of-product",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Simplify radicals",
+     "topic": "subgoal:extract-variable-powers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Irrational numbers are exact and can be approximated (8.NS.A.1-2)",
+     "topic": "secondary-t5-26-the-number-system-rational-and-irrational-numbers",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Bracket a non-exact root between consecutive integers to sanity-check a calculator value",
+     "topic": "secondary-t5-28-square-roots-and-cube-roots",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.calculator-exponent-without-parentheses",
+    "mc.rational-radical.exact-radical-not-finished"
+   ],
+   "standards": [
+    "HSN-RN.A.2",
+    "HSA-SSE.A.2",
+    "MA.912.NSO.1.1",
+    "MA.912.NSO.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "rational-power-existence",
+   "stage": 3,
+   "order": 21,
+   "title": "Decide and justify when a rational power or root of a negative base is a real number",
+   "new_element": "The reduced odd-denominator convention for real powers of negative bases",
+   "cases": "Numerical: sqrt(-9) not real versus cbrt(-9) real. (-8)^(1/3) = -2 and (-8)^(2/3) = 4 versus (-8)^(1/2) not real, and (-4)^(3/2) not real. Convention: write m/n in lowest terms with n > 0; a negative base is allowed only when n is odd. Parentheses explicit (-8^(1/3) versus (-8)^(1/3)). Calculator behavior for (-8)^(1/3) (calculator item).",
+   "prior": [
+    {
+     "skill": "Even and odd nth roots of negatives",
+     "topic": "subgoal:nth-roots",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Rational and negative rational exponents",
+     "topic": "subgoal:negative-rational-exponent",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Reduce fractions to lowest terms",
+     "topic": "primary.fractions.simplify-fractions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Real-number setting: a value can be irrational, negative, or not real (non-blocking background)",
+     "topic": "secondary-t6-01-real-number-properties-and-classification",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.rational-exponent-domain-from-wrong-feature",
+    "mc.exponents-roots.negative-base-rational-powers-always-real",
+    "mc.exponents-roots.negative-base-powers-never-defined"
+   ],
+   "standards": [
+    "HSN-RN.A.1",
+    "MA.912.NSO.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "domain-linear-radicand",
+   "stage": 3,
+   "order": 22,
+   "title": "Find and justify the domain of an even root with a linear radicand",
+   "new_element": "Translating a root-existence condition into an input-domain inequality (radicand >= 0)",
+   "cases": "sqrt(x - 3) gives x >= 3. sqrt(6 - 2x): the inequality reverses, giving x <= 3. 4th root of (x + 1). Contrast with cbrt(x - 3) (all reals) and with (5 - 2x)^2 (all reals: positive even integer powers have no restriction). (x - 1)^(3/2). Answers as an inequality and on a number line (closed or open endpoint). US interval notation ([3, infinity)) or set-builder notation is accepted when the student already has it from the function-notation topic, but it is never required here (P14). No calculator.",
+   "prior": [
+    {
+     "skill": "Existence conditions for roots and rational powers",
+     "topic": "subgoal:rational-power-existence",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solve one-variable linear inequalities, including reversal when dividing by a negative, and graph the solution on a number line (7.EE.B.4.b)",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Domain as the set of allowed inputs (F-IF.A.1)",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.no-reversal-for-negative",
+    "mc.functions-concept.domain-wrong-under-transformation",
+    "mc.exponents-roots.negative-base-powers-never-defined",
+    "mc.rational-radical.radicand-domain-uses-strict-or-zero-condition"
+   ],
+   "standards": [
+    "HSF-IF.B.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "domain-radical-denominator",
+   "stage": 3,
+   "order": 23,
+   "title": "Strengthen the domain condition when a radical is in a denominator",
+   "new_element": "Combining root existence with the nonzero-denominator requirement (strict inequality)",
+   "cases": "1/sqrt(x - 2) requires x - 2 > 0. 1/cbrt(x - 2) requires x - 2 != 0. Endpoint included versus excluded, shown with >= versus > and a closed versus open dot on a number line; interval notation accepted, not required (P14). No calculator.",
+   "prior": [
+    {
+     "skill": "Domain of an even root with a linear radicand",
+     "topic": "subgoal:domain-linear-radicand",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Radical quotient property and its denominator restriction",
+     "topic": "subgoal:radical-quotient-rule",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.rational-radical.radical-denominator-zero-allowed"
+   ],
+   "standards": [
+    "HSF-IF.B.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "domain-rational-power",
+   "stage": 3,
+   "order": 24,
+   "title": "Classify the real domain of x^(m/n), m/n a nonzero reduced fraction, by the denominator's parity and the exponent's sign",
+   "new_element": "Coordinated domain classification for a nonzero reduced rational exponent",
+   "cases": "For m/n nonzero and in lowest terms with n > 0: even n and m > 0 gives base >= 0; even n and m < 0 gives base > 0; odd n and m > 0 gives all reals; odd n and m < 0 excludes 0. Start with base x, then a linear base ((x - 1)^(-3/4)). The zero exponent sits outside the classification: x^0 = 1 for x != 0, and 0^0 is left undefined under the school-algebra convention, so x^0 has domain x != 0. Answers as inequalities or set descriptions. No calculator.",
+   "prior": [
+    {
+     "skill": "Existence conditions for negative bases",
+     "topic": "subgoal:rational-power-existence",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Radical-denominator domains",
+     "topic": "subgoal:domain-radical-denominator",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Reduce fractions to lowest terms",
+     "topic": "primary.fractions.simplify-fractions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Zero exponent and the nonzero-base condition (8.EE.A.1)",
+     "topic": "secondary-t5-27-integer-exponents-and-scientific-notation",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.negative-base-powers-never-defined",
+    "mc.exponents-roots.rational-power-domain-from-exponent-sign-only",
+    "mc.exponents-roots.zero-to-the-zero-as-one"
+   ],
+   "standards": [
+    "HSN-RN.A.1",
+    "HSF-IF.B.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "even-root-absolute-value",
+   "stage": 3,
+   "order": 25,
+   "title": "Simplify even roots of even powers for unrestricted real x using absolute value",
+   "new_element": "Absolute value as the result of an even root of an even power",
+   "cases": "sqrt(x^2) = |x|. 4th root of x^4 = |x|. sqrt(x^6) = |x^3|. sqrt(x^4) = x^2 (no bars needed). sqrt(72x^2) = 6 sqrt 2 |x|. Odd case cbrt(x^3) = x. Numerical check with x = -3. A stated assumption x >= 0 removes the bars. Unrestricted versions of variable-radical operations: sqrt(8x^2) + sqrt(2x^2) = 3 sqrt 2 |x|; sqrt(x^3) = x sqrt x needs no bars because the original already forces x >= 0. No calculator.",
+   "prior": [
+    {
+     "skill": "Variable radical extraction (x >= 0)",
+     "topic": "subgoal:extract-variable-powers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Operations on variable radicals (nonnegative variables)",
+     "topic": "subgoal:operate-variable-radicals",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Existence conditions for even roots",
+     "topic": "subgoal:rational-power-existence",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Absolute value as distance from 0; evaluate |x| for negative x (6.NS.C.7)",
+     "topic": "secondary-t5-07-negative-numbers-and-the-number-line",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Principal square root convention (8.EE.A.2)",
+     "topic": "secondary-t5-28-square-roots-and-cube-roots",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.principal-root-as-plus-minus",
+    "mc.rational-radical.unneeded-absolute-value",
+    "mc.exponents-roots.sqrt-of-x-squared-as-x"
+   ],
+   "standards": [
+    "HSN-RN.A.2",
+    "2A.7G",
+    "MA.912.NSO.1.3",
+    "MA.912.NSO.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "exponent-law-validity",
+   "stage": 3,
+   "order": 26,
+   "title": "Use counterexamples to show that positive bases guarantee the rational-exponent laws, while other bases need their conditions checked",
+   "new_element": "Validity conditions on exponent laws: guaranteed for positive bases, checked case by case for other bases",
+   "cases": "The flawed chain written out in full: -2 = (-8)^(1/3) = (-8)^(2/6) = ((-8)^2)^(1/6) = 64^(1/6) = 2. Under the reduced-exponent convention, (-8)^(2/6) means (-8)^(1/3) = -2. The invalid step is (-8)^(2/6) = ((-8)^2)^(1/6): power of a power applied to a negative base. Negative-base cases where a law still holds: (-8)^(1/3) * (-8)^(1/3) = (-8)^(2/3) = 4, and ((-2)^3)^(1/3) = -2. (x^2)^(1/2) = |x|, which equals x only for x >= 0. sqrt(-4) * sqrt(-9): neither factor is a real number, so the real product property does not apply (a preview of complex numbers). Counterexample logic (one counterexample refutes an identity) is taught inline here (P23).",
+   "prior": [
+    {
+     "skill": "Power-of-a-power rule with rational exponents",
+     "topic": "subgoal:exp-law-power-of-power",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Radical product property and its conditions",
+     "topic": "subgoal:radical-product-rule",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Negative-base convention",
+     "topic": "subgoal:rational-power-existence",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "sqrt(x^2) = |x|",
+     "topic": "subgoal:even-root-absolute-value",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.exponent-laws-without-restrictions",
+    "mc.exponents-roots.rejects-all-negative-base-exponent-laws"
+   ],
+   "standards": [
+    "HSN-RN.A.1",
+    "MA.912.NSO.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "preserve-domain-when-rewriting",
+   "stage": 3,
+   "order": 27,
+   "title": "Keep the original domain when rewriting a radical or rational-power expression",
+   "new_element": "An equivalent rewrite must keep the original expression's input restrictions",
+   "cases": "Cancellation or exponent subtraction gives a formula with a larger natural domain: sqrt x / sqrt x = 1 only for x > 0; x^(1/2) * x^(1/2) = x only for x >= 0; x/(sqrt x - 1) rationalized keeps x >= 0, x != 1. The original exclusions are stated with the result.",
+   "prior": [
+    {
+     "skill": "Quotient rule with rational exponents",
+     "topic": "subgoal:exp-law-quotient",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Radical-denominator domains",
+     "topic": "subgoal:domain-radical-denominator",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Validity conditions on exponent laws",
+     "topic": "subgoal:exponent-law-validity",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.rational-radical.drops-restriction-after-simplifying"
+   ],
+   "standards": [
+    "HSN-RN.A.2",
+    "HSA-SSE.A.2",
+    "HSF-IF.B.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "context-domain",
+   "stage": 3,
+   "order": 28,
+   "title": "Apply radical-domain reasoning in a context by intersecting the formula's domain with contextual bounds",
+   "new_element": "Intersecting a formula's domain bound with contextual bounds on one number line",
+   "cases": "Quick number-line check first: show the overlap of t >= 0 and t < 25, and of L > 0 and L <= 10. Contexts: a square panel with area A = 25 - t square feet and side s = sqrt(25 - t) feet; a pendulum period T = 2 pi sqrt(L/32), with L in feet; a stopping-distance formula in mph and feet. Zero boundary versus a non-degenerate object. Exact values with US customary units first, metric as secondary. Only one formula bound is intersected with simple contextual bounds. Compound radical domains (two radicand conditions each solved, then intersected) and extraneous solutions of radical equations are not taught here; they belong to secondary-t7-07 (N-RN.A.2 -> A-REI.A.2) and Algebra 2 function-domain work. Approximations marked calculator.",
+   "prior": [
+    {
+     "skill": "Domain of an even root with a linear radicand",
+     "topic": "subgoal:domain-linear-radicand",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Keeping the domain when rewriting",
+     "topic": "subgoal:preserve-domain-when-rewriting",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Graph a simple inequality on a number line (7.EE.B.4.b)",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.and-or-confused",
+    "mc.functions-concept.context-domain-all-reals"
+   ],
+   "standards": [
+    "HSF-IF.B.5"
+   ],
+   "scope": "core"
+  }
+ ]
+}

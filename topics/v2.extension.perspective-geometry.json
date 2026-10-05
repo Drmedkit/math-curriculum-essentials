@@ -1,0 +1,961 @@
+{
+ "id": "v2.extension.perspective-geometry",
+ "title": "Perspective drawing: one-point and two-point perspective",
+ "strand": "Geometry",
+ "grade": "HS",
+ "grade_note": "HS Geometry (stages 1-2 accessible from grade 7-8 after scale drawings)",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Tell a perspective image (drawing or photo) apart from an orthographic front, side or top view and from isometric or oblique drawings of the same object, name the cue (receding parallel edges converge), and state separately whether one measurement scale applies, as it does in a scale drawing (or whether the picture alone cannot tell). Measured on at least 5 of 6 unfamiliar pictures."
+  },
+  {
+   "stage": 2,
+   "text": "Given a horizon line (the viewer's eye level) and one or two vanishing points, construct a rectangular box in one-point and in two-point perspective, keeping edges parallel to the picture plane parallel, and use diagonals to find the image of the true center of a receding face and the midpoint of a receding edge. Assume level viewing and a vertical picture plane; exact real-world dimensions are not required. Scored with a rubric for geometric consistency, not neatness."
+  },
+  {
+   "stage": 3,
+   "text": "Explain, by comparing with a scale drawing, which properties a perspective image keeps (straight lines; real intersections, though an image crossing does not prove one; parallels, angles and length ratios in planes parallel to the picture) and which it does not guarantee (lengths, which depend on depth and direction; ratios in depth; parallelism of receding lines; angles in receding faces, which are usually distorted although a particular angle can happen to keep its size). Use this to decide whether a measurement taken from a picture is valid and to choose a suitable representation for a task."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "4.G.A.1",
+   "7.G.A.1",
+   "7.G.A.2",
+   "8.G.A.1.b",
+   "8.G.A.1.c",
+   "HSG-CO.A.2",
+   "HSG-CO.C.11",
+   "HSG-SRT.A.1.a",
+   "HSG-SRT.A.1.b",
+   "HSG-SRT.B.5"
+  ],
+  "teks": [
+   "MMA.6A",
+   "MMA.6B",
+   "MMA.7B",
+   "7.5C"
+  ],
+  "best": [
+   "MA.7.GR.1.5"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.geometry.views-front-side-top-basic",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "s1-perspective-vs-view",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.geometry.lines-planes-parallel-perpendicular-intersecting",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "s1-perspective-vs-view",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.geometry.3d-shape-properties-faces-edges-vertices",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "s1-projection-model",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.geometry.enlarge-reduce-scale-factor",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "s1-projection-vs-scale",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t5-20-scale-drawings-and-geometric-constructions",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "s2-vanishing-point",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-36-dilations-and-similarity",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "s3-what-is-preserved",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t5-34-transformations-translations-reflections-rotations",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "s3-what-is-preserved",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t6-22-similarity-criteria-and-applications",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "s3-x-apparent-size-proportion",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "s1-projection-model",
+   "stage": 1,
+   "order": 1,
+   "title": "Model a perspective image with a fixed eye and a picture plane",
+   "new_element": "Central projection: an image point is where the sight line from the eye to the object point crosses the picture plane",
+   "cases": "A side-view diagram or a physical viewing frame (a window to trace on) showing eye E, a vertical picture plane, and first one object point beyond it, then two. Then a box corner whose faces, edges and vertices are labeled on the object and must be found in the image. No coordinates or formulas. No calculator.",
+   "prior": [
+    {
+     "skill": "Recognize lines and planes and where a line crosses a plane",
+     "topic": "primary.geometry.lines-planes-parallel-perpendicular-intersecting",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Identify faces, edges and vertices of a box and point to the same features in a picture (narrow entry check only)",
+     "topic": "primary.geometry.3d-shape-properties-faces-edges-vertices",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.image-point-independent-of-sight-line"
+   ],
+   "standards": [
+    "HSG-CO.A.2",
+    "MMA.6A",
+    "MMA.7B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-perspective-vs-view",
+   "stage": 1,
+   "order": 2,
+   "title": "Tell a perspective image apart from orthographic views and isometric or oblique drawings, and name the cue",
+   "new_element": "Classify a picture by how it was made (projection method), using the cue that receding parallel edges converge in a perspective image",
+   "cases": "The same box or cube stack shown as a front view, a top view, an isometric drawing on dot paper, an oblique drawing, a one-point perspective drawing, a two-point perspective drawing and a photo. Include an isolated front rectangle that cannot be classified by looks alone ('not enough information').",
+   "prior": [
+    {
+     "skill": "subgoal: projection model",
+     "topic": "subgoal:s1-projection-model",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Match front, side and top views to a simple block structure, so a given picture can be recognized as an orthographic view",
+     "topic": "primary.geometry.views-front-side-top-basic",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Identify which edges of a box are parallel (three families of parallel edges)",
+     "topic": "primary.geometry.lines-planes-parallel-perpendicular-intersecting",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.confuses-projection-types",
+    "mc.shapes.front-rectangle-proves-standard-orthographic-view"
+   ],
+   "standards": [
+    "4.G.A.1",
+    "MMA.6A",
+    "MMA.7B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-projection-vs-scale",
+   "stage": 1,
+   "order": 3,
+   "title": "Separate the projection method from whether one measurement scale applies",
+   "new_element": "A scale drawing uses one common multiplier for all lengths, while a perspective image of a general 3-D scene has no single global scale (only figures in one plane parallel to the picture plane are uniformly scaled), so 'orthographic or perspective' and 'to scale or not' are separate questions",
+   "cases": "A scale floor plan, an orthographic front elevation labeled '1 inch represents 2 feet' (the label is read in class: every inch on the drawing stands for 2 feet; no conversions), a perspective room with identical chairs at different depths, and a photo of a flat poster facing the camera squarely (a plane parallel to the picture plane, where one scale does apply). Include a picture where the answer is 'not enough information to tell'. Simple scale factors (1/2, 2). No calculator.",
+   "prior": [
+    {
+     "skill": "Enlarging or reducing multiplies every length by one common scale factor",
+     "topic": "primary.geometry.enlarge-reduce-scale-factor",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal: perspective vs view",
+     "topic": "subgoal:s1-perspective-vs-view",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.view-and-scale-drawing-mutually-exclusive",
+    "mc.transformations.perspective-keeps-nothing",
+    "mc.transformations.perspective-keeps-real-lengths"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "7.5C",
+    "MA.7.GR.1.5",
+    "MMA.6B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-lines-stay-straight",
+   "stage": 2,
+   "order": 4,
+   "title": "Show that a straight edge has a straight image",
+   "new_element": "Central projection keeps straight lines straight: the sight lines to a straight line fill one plane, which meets the picture plane in a line",
+   "cases": "Trace a straight rod, a door edge and a box edge through a viewing frame; sight-line diagrams where the sight lines to every point of a straight edge lie in one plane. Contrast: a bent wire has a bent image. Level viewing, vertical picture plane.",
+   "prior": [
+    {
+     "skill": "subgoal: projection model",
+     "topic": "subgoal:s1-projection-model",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Two planes that are not parallel meet in a line; a line lies in a plane",
+     "topic": "primary.geometry.lines-planes-parallel-perpendicular-intersecting",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.perspective-keeps-nothing"
+   ],
+   "standards": [
+    "HSG-CO.A.2",
+    "MMA.6A",
+    "MMA.7B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-horizon-eye-level",
+   "stage": 2,
+   "order": 5,
+   "title": "Place the horizon line at the viewer's eye level",
+   "new_element": "The horizon line is the image of the viewer's eye level",
+   "cases": "Level viewing with a vertical picture plane. Eye level in the middle, high (bird's-eye) or low (worm's-eye). Indoor scenes where the floor-wall line is not the horizon. Objects below, above or crossing the horizon, to predict whether tops or bottoms are visible. No tilted camera.",
+   "prior": [
+    {
+     "skill": "subgoal: projection model",
+     "topic": "subgoal:s1-projection-model",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.horizon-and-vanishing-point-placement"
+   ],
+   "standards": [
+    "MMA.6A",
+    "MMA.7B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-vanishing-point",
+   "stage": 2,
+   "order": 6,
+   "title": "Find the shared vanishing point of one family of receding parallel lines",
+   "new_element": "One family of parallel receding lines shares one vanishing point, which lies on the horizon for horizontal lines",
+   "cases": "Railroad tracks or a road (one family). A hallway (floor, ceiling and wall edges go to one point). Then draw another member of the family through a given point. Include lines parallel to the picture plane (railroad ties, front edges), which do not converge.",
+   "prior": [
+    {
+     "skill": "subgoal: horizon at eye level",
+     "topic": "subgoal:s2-horizon-eye-level",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: straight lines stay straight",
+     "topic": "subgoal:s2-lines-stay-straight",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Join two marked points with a straightedge, extend segments and mark intersections",
+     "topic": "secondary-t5-20-scale-drawings-and-geometric-constructions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.vanishing-point-must-be-centered",
+    "mc.transformations.vanishing-point-not-one-per-direction",
+    "mc.transformations.misjudges-which-lines-converge"
+   ],
+   "standards": [
+    "4.G.A.1",
+    "7.G.A.2",
+    "MMA.7B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-one-point-edge-rules",
+   "stage": 2,
+   "order": 7,
+   "title": "Give each edge family of a one-point box its drawing rule",
+   "new_element": "Edges parallel to the picture plane keep their direction, and only the receding family goes to the vanishing point",
+   "cases": "A box whose front face is parallel to the picture plane. Width edges stay horizontal, height edges stay vertical, depth edges go to the vanishing point. A physical or color-coded box first, then unlabeled drawings.",
+   "prior": [
+    {
+     "skill": "subgoal: vanishing point",
+     "topic": "subgoal:s2-vanishing-point",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Identify the three families of parallel edges of a box",
+     "topic": "primary.geometry.lines-planes-parallel-perpendicular-intersecting",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.misjudges-which-lines-converge"
+   ],
+   "standards": [
+    "4.G.A.1",
+    "MMA.6A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-one-point-box",
+   "stage": 2,
+   "order": 8,
+   "title": "Construct a box in one-point perspective",
+   "new_element": "One-point construction: run the front corners to the vanishing point and close the back face consistently with all four guide lines",
+   "cases": "Given a horizon, a vanishing point and a front rectangle: box below the horizon (top visible), above it (bottom visible) or straddling it; left of, right of or in line with the vanishing point. The depth is chosen by placing one rear corner on its guide line, and the back face is closed with lines parallel to the front edges.",
+   "prior": [
+    {
+     "skill": "subgoal: one-point edge rules",
+     "topic": "subgoal:s2-one-point-edge-rules",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Draw horizontal and vertical parallels through a point and complete a rectangle with a straightedge",
+     "topic": "secondary-t5-20-scale-drawings-and-geometric-constructions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.perspective-keeps-real-lengths",
+    "mc.transformations.misjudges-which-lines-converge",
+    "mc.transformations.corners-placed-without-guide-lines"
+   ],
+   "standards": [
+    "7.G.A.2",
+    "MMA.6A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-two-point-edge-rules",
+   "stage": 2,
+   "order": 9,
+   "title": "Assign the two horizontal edge families of a turned box to two vanishing points",
+   "new_element": "A second receding horizontal direction gets its own vanishing point on the same horizon",
+   "cases": "An upright box turned so that no face is parallel to the picture plane. Two vanishing points on one horizon are given, and vertical edges stay vertical. Color-coded first, then without coding, with vertical distractors.",
+   "prior": [
+    {
+     "skill": "subgoal: one-point edge rules",
+     "topic": "subgoal:s2-one-point-edge-rules",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.vanishing-point-not-one-per-direction",
+    "mc.transformations.horizontal-vanishing-points-need-not-share-horizon",
+    "mc.transformations.one-vanishing-point-for-all-receding-directions"
+   ],
+   "standards": [
+    "4.G.A.1",
+    "MMA.6A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-two-point-box",
+   "stage": 2,
+   "order": 10,
+   "title": "Construct a box in two-point perspective",
+   "new_element": "Two-point construction: close the faces using the two receding families while keeping the verticals vertical",
+   "cases": "Given two vanishing points, the nearest vertical edge and one limit point for each side. Box below, above or crossing the horizon. Vanishing points far apart (natural look) or close together (distorted look). Scaffolded first, then without guides. No exact real-world dimensions, no three-point perspective.",
+   "prior": [
+    {
+     "skill": "subgoal: two-point edge rules",
+     "topic": "subgoal:s2-two-point-edge-rules",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: one-point box",
+     "topic": "subgoal:s2-one-point-box",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.misjudges-which-lines-converge",
+    "mc.transformations.corners-placed-without-guide-lines"
+   ],
+   "standards": [
+    "7.G.A.2",
+    "MMA.6A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-rectangle-center",
+   "stage": 2,
+   "order": 11,
+   "title": "Establish that a rectangle's diagonals cross at its center",
+   "new_element": "The diagonals of a rectangle cross at its center, which is halfway along both pairs of sides",
+   "cases": "Real, flat rectangles (paper sheets, a door, a wall seen head-on). Fold and measure: the diagonals cross at the point halfway across in both directions, and each diagonal is cut in half there. No perspective yet; no proof required.",
+   "prior": [
+    {
+     "skill": "Rectangle properties: opposite sides equal and parallel, four right angles",
+     "topic": "primary.geometry.2d-shape-properties-sides-angles",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Join two marked points with a straightedge and mark where two lines cross",
+     "topic": "secondary-t5-20-scale-drawings-and-geometric-constructions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.diagonal-property-unique-to-one-shape"
+   ],
+   "standards": [
+    "7.G.A.2",
+    "HSG-CO.C.11"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-incidence-kept",
+   "stage": 2,
+   "order": 12,
+   "title": "Show that a real meeting point is kept in the image, but not the other way round",
+   "new_element": "Incidence goes one way: lines that really meet have images that meet at the image of the meeting point, but an image crossing does not prove a real intersection",
+   "cases": "A box corner where three edges meet: their images meet at the image of the corner. Non-example: a power line passing in front of a building edge crosses it in the photo, although the two never touch. Sight-line diagrams or a viewing frame.",
+   "prior": [
+    {
+     "skill": "subgoal: projection model",
+     "topic": "subgoal:s1-projection-model",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal: straight lines stay straight",
+     "topic": "subgoal:s2-lines-stay-straight",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.image-incidence-read-as-real",
+    "mc.transformations.projected-corner-need-not-meet-edges"
+   ],
+   "standards": [
+    "HSG-CO.A.2",
+    "MMA.7B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-projected-center",
+   "stage": 2,
+   "order": 13,
+   "title": "Find the image of a receding face's true center with its diagonals",
+   "new_element": "The crossing of the image diagonals of a receding rectangle is the image of its true center, which is generally not the point measured halfway across the image with a ruler",
+   "cases": "A supplied receding rectangle (a side wall in a one-point drawing, a vertical face of a two-point box). Draw both image diagonals; their crossing is the image of the real center. Compare with the vertical line drawn halfway between the face's near and far vertical edges, measured with a ruler: the ruler line lies too close to the near edge, and the true center is drawn farther back (toward the far edge).",
+   "prior": [
+    {
+     "skill": "subgoal: rectangle center",
+     "topic": "subgoal:s2-rectangle-center",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal: incidence kept",
+     "topic": "subgoal:s2-incidence-kept",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Join two marked points with a straightedge and mark where two lines cross",
+     "topic": "secondary-t5-20-scale-drawings-and-geometric-constructions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.perspective-keeps-real-lengths"
+   ],
+   "standards": [
+    "7.G.A.2",
+    "MMA.6A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-edge-midpoint-transfer",
+   "stage": 2,
+   "order": 14,
+   "title": "Transfer the projected center to the midpoint of a receding edge",
+   "new_element": "A line through the projected center in the direction of the face's other edge family (the family not being bisected) marks the image of the midpoint of each receding edge",
+   "cases": "Upright wall (one-point or two-point): through the projected center draw a vertical line; it meets the top and bottom receding edges at their true midpoints (a door in the middle of a wall, a post halfway along a fence). One-point floor or rug: through the projected center draw a line parallel to the front and back edges (horizontal); it meets the receding side edges at their midpoints. Contrast: on a one-point floor, a line from the vanishing point through the center bisects the front and back edges instead, not the receding sides. Last case: the top face of a two-point box, where both families recede and the transfer line goes to the OTHER family's vanishing point. Worked check of direction: a receding edge with near end at depth 2 and far end at depth 4 (any unit); the true midpoint (depth 3) is drawn 2/3 of the way along the image segment from the near end, while the ruler midpoint is halfway, so the ruler point is too close to the near end.",
+   "prior": [
+    {
+     "skill": "subgoal: projected center",
+     "topic": "subgoal:s2-projected-center",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: one-point edge rules",
+     "topic": "subgoal:s2-one-point-edge-rules",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: two-point edge rules (assign an edge family to its vanishing point, for the two-point top-face case)",
+     "topic": "subgoal:s2-two-point-edge-rules",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Draw a vertical, a horizontal or a line through two given points with a straightedge",
+     "topic": "secondary-t5-20-scale-drawings-and-geometric-constructions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.transfer-line-always-to-vanishing-point",
+    "mc.transformations.perspective-keeps-real-lengths"
+   ],
+   "standards": [
+    "7.G.A.2",
+    "MMA.6A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-repeat-intervals",
+   "stage": 2,
+   "order": 15,
+   "title": "Optional extension: repeat equal intervals in depth with diagonals",
+   "new_element": "A diagonal through the midpoint of the next interval locates the next equal interval along a receding line",
+   "cases": "Fence posts, floor tiles, yard lines on a football field. Given the first two posts and the midpoint line, a diagonal from the top of one post through the midpoint of the next post lands at the foot of the following post. Optional enrichment, not required for stage 3 or any core sub-goal.",
+   "prior": [
+    {
+     "skill": "subgoal: edge midpoint transfer",
+     "topic": "subgoal:s2-edge-midpoint-transfer",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Join points, extend segments and mark intersections with a straightedge",
+     "topic": "secondary-t5-20-scale-drawings-and-geometric-constructions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.image-shrinks-linearly-with-depth",
+    "mc.transformations.perspective-keeps-real-lengths"
+   ],
+   "standards": [
+    "MMA.6A"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "s3-depth-size",
+   "stage": 3,
+   "order": 16,
+   "title": "Explain why equal lengths at different depths have unequal image lengths",
+   "new_element": "The image length of a segment parallel to the picture plane shrinks as its depth increases, with depth measured perpendicular to the picture plane",
+   "cases": "Equal vertical posts parallel to the picture plane at increasing depth, with real length and orientation held fixed and only depth varied first. Contrast: a post moved sideways at the same depth keeps its image height although it is farther from the eye. Then equal fence posts and floor tiles. Given sight lines or a viewing frame. No similar-triangle calculation.",
+   "prior": [
+    {
+     "skill": "subgoal: projection model",
+     "topic": "subgoal:s1-projection-model",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.image-shrinks-linearly-with-depth",
+    "mc.transformations.perspective-keeps-real-lengths",
+    "mc.transformations.ignores-sight-line-projection"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "MMA.7B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-x-apparent-size-proportion",
+   "stage": 3,
+   "order": 17,
+   "title": "Optional extension: compute apparent size with similar triangles",
+   "new_element": "Image length = (eye-to-picture distance) x (real length) / (depth of the object), read from similar triangles in the side-view sight-line diagram",
+   "cases": "Starts with a narrow readiness check: set up a proportion from two given similar triangles; students who miss it get a short preparatory bridge first. Side-view diagrams with whole-number feet: eye 2 ft from the window, a 6-ft post at depth 12 ft (image 1 ft); a second equal post at depth 24 ft (image 1/2 ft), showing that doubling the depth halves the image (not a linear decrease). No calculator; numbers chosen for whole-number or simple-fraction results. Never required for core completion.",
+   "prior": [
+    {
+     "skill": "subgoal: depth and size",
+     "topic": "subgoal:s3-depth-size",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Set up and solve a proportion from corresponding sides of similar triangles (readiness check or preparatory bridge)",
+     "topic": "secondary-t6-22-similarity-criteria-and-applications",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.image-shrinks-linearly-with-depth",
+    "mc.transformations.perspective-ignores-eye-to-picture-distance"
+   ],
+   "standards": [
+    "HSG-SRT.B.5",
+    "MMA.6A",
+    "MMA.7B"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "s3-orientation-foreshortening",
+   "stage": 3,
+   "order": 18,
+   "title": "Explain foreshortening caused by an edge's direction toward the viewer",
+   "new_element": "Image length also depends on how much an edge points along the line of sight",
+   "cases": "The same rigid stick across the view and turned about its midpoint until it points nearly at the eye. Physical demonstration or given projection diagrams. No angle calculations.",
+   "prior": [
+    {
+     "skill": "subgoal: depth and size",
+     "topic": "subgoal:s3-depth-size",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.perspective-keeps-real-lengths"
+   ],
+   "standards": [
+    "MMA.7B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-depth-ratios",
+   "stage": 3,
+   "order": 19,
+   "title": "Explain why length ratios along a receding line are not kept",
+   "new_element": "Ratios of lengths are kept only along lines parallel to the picture plane, not along receding lines",
+   "cases": "The middle fence post is not at the image midpoint of the fence (it is drawn farther back than the ruler midpoint). Equal tiles along a hallway give unequal image gaps. Contrast case: a segment parallel to the picture plane, where ratios ARE kept.",
+   "prior": [
+    {
+     "skill": "subgoal: edge midpoint transfer",
+     "topic": "subgoal:s2-edge-midpoint-transfer",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal: depth and size",
+     "topic": "subgoal:s3-depth-size",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.perspective-keeps-nothing",
+    "mc.transformations.perspective-keeps-real-lengths"
+   ],
+   "standards": [
+    "HSG-SRT.A.1.b",
+    "MMA.7B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-no-global-scale",
+   "stage": 3,
+   "order": 20,
+   "title": "Reject a single measurement scale for a perspective scene with a counterexample",
+   "new_element": "Unequal local scale factors are a counterexample to one global scale",
+   "cases": "Entry check, with local instruction if missed: for 3 pairs, find the multiplier image length / real length (whole numbers 1-8, same units, results like 1/2 and 1/4) and say whether two multipliers are equal. Then real lengths and measured image lengths in a scene: one pair with a different multiplier is enough to reject the 'one scale for everything' claim (the counterexample move is taught here with concrete numbers, no formal logic). Real-estate listing photo: a 3-ft door in front, the back wall measured on the photo. Contrast: objects in one plane parallel to the picture. Equivalent multiplier forms (1/2, 2/4, 0.5) all accepted. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal: projection vs scale",
+     "topic": "subgoal:s1-projection-vs-scale",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal: depth and size",
+     "topic": "subgoal:s3-depth-size",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Find the multiplier for a pair of corresponding lengths and compare two simple multipliers (secured by the entry check and local instruction)",
+     "topic": "primary.geometry.enlarge-reduce-scale-factor",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.perspective-keeps-real-lengths"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "7.5C",
+    "MA.7.GR.1.5",
+    "MMA.6B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-receding-converge",
+   "stage": 3,
+   "order": 21,
+   "title": "Explain why images of receding parallel lines converge while the real lines stay parallel",
+   "new_element": "Convergence is a property of the image, not of the object: the vanishing point is the image of the shared direction",
+   "cases": "A straight road, a hallway, a pair of rails with constant real separation. Use the vanishing point built earlier and a sight-line model. Separate the meeting of the image lines from any physical meeting.",
+   "prior": [
+    {
+     "skill": "subgoal: vanishing point",
+     "topic": "subgoal:s2-vanishing-point",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: depth and size",
+     "topic": "subgoal:s3-depth-size",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Parallel lines have one direction and never meet",
+     "topic": "primary.geometry.lines-planes-parallel-perpendicular-intersecting",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.image-incidence-read-as-real"
+   ],
+   "standards": [
+    "4.G.A.1",
+    "8.G.A.1.c",
+    "MMA.7B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-parallel-to-picture-kept",
+   "stage": 3,
+   "order": 22,
+   "title": "Explain which parallel families stay parallel in the image",
+   "new_element": "Condition: a parallel family stays parallel in the image exactly when it is parallel to the picture plane",
+   "cases": "One-point box: width and height edges stay parallel, depth edges converge. Upright two-point box: only the verticals stay parallel. Mention three-point perspective (looking up at a skyscraper) as the case where no family stays parallel. Picture-plane orientation stated explicitly.",
+   "prior": [
+    {
+     "skill": "subgoal: receding lines converge",
+     "topic": "subgoal:s3-receding-converge",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal: one-point edge rules",
+     "topic": "subgoal:s2-one-point-edge-rules",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: two-point edge rules",
+     "topic": "subgoal:s2-two-point-edge-rules",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.misjudges-which-lines-converge",
+    "mc.transformations.verticals-survive-any-camera-tilt"
+   ],
+   "standards": [
+    "8.G.A.1.c",
+    "HSG-SRT.A.1.a",
+    "MMA.7B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-angles-not-kept",
+   "stage": 3,
+   "order": 23,
+   "title": "Tell which angles a perspective image is guaranteed to keep",
+   "new_element": "Angles in planes parallel to the picture plane are always kept; angles in other planes are not guaranteed: a real right angle in a receding face is usually drawn acute or obtuse, and a drawn right angle there comes from a special position, not from a rule",
+   "cases": "Specified diagrams with the horizon and vanishing points given. One-point box: the right angles of the front face (parallel to the picture plane) are guaranteed to stay right angles; the right angles of the top face are usually drawn acute or obtuse. Counterexample to 'never right': a box whose front-top corner lies directly below the vanishing point, so that receding edge is drawn vertical and meets the horizontal front edge at a drawn right angle. Two-point box: the right angles in the vertical faces are usually drawn acute or obtuse; a horizontal edge lying exactly at eye level is drawn along the horizon and meets a vertical at a drawn right angle. Check with a protractor or a square corner; no angle calculation.",
+   "prior": [
+    {
+     "skill": "Classify angles as acute, right, obtuse or straight",
+     "topic": "primary.geometry.angle-types",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: one-point box",
+     "topic": "subgoal:s2-one-point-box",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: parallel families kept",
+     "topic": "subgoal:s3-parallel-to-picture-kept",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.perspective-keeps-real-lengths",
+    "mc.transformations.perspective-keeps-nothing"
+   ],
+   "standards": [
+    "8.G.A.1.b",
+    "MMA.7B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-what-is-preserved",
+   "stage": 3,
+   "order": 24,
+   "title": "Compare perspective with a scale drawing: list what is kept and what is not",
+   "new_element": "Synthesis: the invariants of central projection (straightness and one-way incidence) compared with a uniform scaling",
+   "cases": "A floor plan and a perspective photo of the same room. Kept: straight lines stay straight; a real intersection images to an intersection (but an image crossing does not prove a real one); the diagonal-found center; parallelism, angles and ratios in planes parallel to the picture. Not kept (not guaranteed): lengths, ratios in depth, parallelism of receding lines, angles in receding faces (usually distorted, occasionally drawn at true size by position). Optionally contrast with a dilation or a rigid motion, which keeps all parallels and angles and scales every length by one factor (factor 1 for a rigid motion).",
+   "prior": [
+    {
+     "skill": "subgoal: straight lines stay straight",
+     "topic": "subgoal:s2-lines-stay-straight",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: incidence kept",
+     "topic": "subgoal:s2-incidence-kept",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: depth ratios",
+     "topic": "subgoal:s3-depth-ratios",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: parallel families kept",
+     "topic": "subgoal:s3-parallel-to-picture-kept",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: angles not kept",
+     "topic": "subgoal:s3-angles-not-kept",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: no global scale",
+     "topic": "subgoal:s3-no-global-scale",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.image-incidence-read-as-real",
+    "mc.transformations.perspective-keeps-nothing",
+    "mc.transformations.perspective-keeps-real-lengths"
+   ],
+   "standards": [
+    "8.G.A.1.b",
+    "8.G.A.1.c",
+    "HSG-CO.A.2",
+    "HSG-SRT.A.1.a",
+    "HSG-SRT.A.1.b",
+    "MMA.6A",
+    "MMA.7B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-choose-representation",
+   "stage": 3,
+   "order": 25,
+   "title": "Choose the representation that suits a task",
+   "new_element": "Apply the limits of each representation when choosing a drawing for a purpose",
+   "cases": "A scale plan or elevation for measuring, a perspective drawing for showing appearance. Room, packaging and simple building contexts. No new construction technique.",
+   "prior": [
+    {
+     "skill": "subgoal: projection vs scale",
+     "topic": "subgoal:s1-projection-vs-scale",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: what is preserved",
+     "topic": "subgoal:s3-what-is-preserved",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.realism-decides-measurement-representation"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "MMA.6A",
+    "MMA.7B"
+   ],
+   "scope": "core"
+  }
+ ]
+}

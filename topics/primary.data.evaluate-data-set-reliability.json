@@ -1,0 +1,620 @@
+{
+ "id": "primary.data.evaluate-data-set-reliability",
+ "title": "Check a data set for missing and duplicate records",
+ "strand": "Data & Patterns",
+ "grade": "6",
+ "grade_note": "6",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Given a short description of a data study and its table, identify the statistical question (one that anticipates variability), what one observation represents, the variable, how it was measured (method, unit, period, or 'not stated'), and the group that supplied the data with its number of observations n; correct on at least 4 of 5 unfamiliar descriptions."
+  },
+  {
+   "stage": 2,
+   "text": "In a table of up to 20 rows with a stated or countable number of expected observations, find missing values and records (never treating a blank as 0) and duplicate records (not merely repeated values), recompute category counts after removing a confirmed duplicate and say whether the leading category or majority changes, and report counts among the known responses together with how many remain unknown."
+  },
+  {
+   "stage": 3,
+   "text": "Write a descriptive claim about the observed group whose quantifier (all, most, about half, some, none) or exact count matches the verified counts, give the smallest and largest possible results when some responses are unknown (stating a complete-group claim only when it holds for every possible completion), and limit the claim to what the measurement procedure actually recorded, citing specific values from the data."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "6.SP.A.1",
+   "6.SP.B.5.a",
+   "6.SP.B.5.b",
+   "6.SP.B.5",
+   "6.SP.B.5.c"
+  ],
+  "teks": [
+   "6.13B",
+   "5.9C",
+   "6.12C"
+  ],
+  "best": [
+   "MA.6.DP.1.1",
+   "MA.6.DP.1.6"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.data.read-table-simple",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "stat-question",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.measurement.choose-measuring-tool",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "measure-method",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.numbers.addition-to-20-without-regrouping",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "majority",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.addition-across-ten",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "majority",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.subtraction-across-ten",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "recompute-summary",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.data.draw-conclusions-from-graphs",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "claim-quantifier",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.data.calculate-mean",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "recompute-mean",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "stat-question",
+   "stage": 1,
+   "order": 1,
+   "title": "Recognize the statistical question in a study description",
+   "new_element": "The study's question is a statistical question: it anticipates variability across the group.",
+   "cases": "Question stated explicitly vs implicit and needing reconstruction. Statistical (anticipates variability) vs one-answer question ('How many pets does Maya have?' vs 'How many pets do students in Maya's class have?'). Situations that yield data with and without variability. Distractors: a finding or headline written as the question.",
+   "prior": [
+    {
+     "skill": "Data in a display show different values for different members of a group",
+     "topic": "primary.data.read-bar-graph",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read a short labeled data table",
+     "topic": "primary.data.read-table-simple",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.numeral-in-question-makes-statistical",
+    "mc.statistics.result-statement-as-question"
+   ],
+   "standards": [
+    "6.SP.A.1",
+    "6.13B",
+    "MA.6.DP.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "obs-unit",
+   "stage": 1,
+   "order": 2,
+   "title": "State what one observation (one intended row) represents",
+   "new_element": "The observational unit: what one intended observation stands for (for example one student or one student-day), set by the recording rule.",
+   "cases": "One observation per person (one student) first. Then a stated recording rule with more than one observation per person (one student-day, one student per week), read from the description or the column headings. Distractor: a table where rows are people but the question is about days. Recording rule not stated, so it must be asked. Identification only: no expected-total calculation here (expected row counts are supplied or counted from a roster in missing-detect; no multiplication).",
+   "prior": [
+    {
+     "skill": "Recognize the statistical question",
+     "topic": "subgoal:stat-question",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read rows and column labels in a simple table",
+     "topic": "primary.data.read-table-simple",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.row-equals-distinct-individual"
+   ],
+   "standards": [
+    "6.SP.B.5.a"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "variable",
+   "stage": 1,
+   "order": 3,
+   "title": "Identify the variable recorded for each observation",
+   "new_element": "The variable is the attribute recorded for each observation.",
+   "cases": "One variable at a time: categorical (favorite sport) vs numerical (minutes, number of pets, height in inches or centimeters). Tell the variable apart from a record identifier column (Student ID) and from the general topic ('sleep').",
+   "prior": [
+    {
+     "skill": "Recognize the statistical question",
+     "topic": "subgoal:stat-question",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "State what one observation represents",
+     "topic": "subgoal:obs-unit",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Look up values and column labels in a simple table",
+     "topic": "primary.data.read-table-simple",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.topic-or-id-as-measured-variable"
+   ],
+   "standards": [
+    "6.SP.B.5.b",
+    "6.SP.A.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "measure-method",
+   "stage": 1,
+   "order": 4,
+   "title": "Describe how the values were obtained (method, unit, period)",
+   "new_element": "A measurement procedure (method, unit, period) is distinct from the variable it records.",
+   "cases": "Measured with an instrument (stopwatch, ruler, thermometer) vs counted vs self-reported (asked) vs recorded by a device or app. One stated observation period. Units are the familiar customary or metric unit that fits the context; categorical answers have no physical unit. Any part not given is answered 'not stated' rather than invented. No unit conversion.",
+   "prior": [
+    {
+     "skill": "Identify the variable",
+     "topic": "subgoal:variable",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Name the instrument and unit that fit an attribute",
+     "topic": "primary.measurement.choose-measuring-tool",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.infers-unstated-collection-method"
+   ],
+   "standards": [
+    "6.SP.B.5.b"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "group-studied",
+   "stage": 1,
+   "order": 5,
+   "title": "Identify the group that supplied the data and its size n",
+   "new_element": "The group studied (the sample) and its number of observations n.",
+   "cases": "People, objects or days. One observation per person at this stage, so n observations equals the number of people. n stated in the text vs n counted from the table rows (at most 20). Group named loosely ('kids at the park') vs precisely.",
+   "prior": [
+    {
+     "skill": "Count rows and look up entries in a simple table",
+     "topic": "primary.data.read-table-simple",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize the statistical question",
+     "topic": "subgoal:stat-question",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "State what one observation represents",
+     "topic": "subgoal:obs-unit",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.target-population-assumed-measured"
+   ],
+   "standards": [
+    "6.SP.B.5.a"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "missing-detect",
+   "stage": 2,
+   "order": 6,
+   "title": "Detect missing values and records without treating them as zero",
+   "new_element": "A missing value is a data-quality gap, distinct from a recorded value such as 0.",
+   "cases": "Tables of up to 20 rows. Blank cell vs explicit 0 vs 'no answer'/N/A marker. A whole record missing, found by comparing the recorded rows with a stated number of expected observations or with an explicit roster (a list of names or of student-day entries, at most 20) that students count or check off; no multiplication to find expected totals. Students keep three counts apart: expected observations, recorded rows, and available responses (rows with a usable value). A missing-value key is supplied.",
+   "prior": [
+    {
+     "skill": "Identify the group studied and n",
+     "topic": "subgoal:group-studied",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "State what one observation represents",
+     "topic": "subgoal:obs-unit",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Identify the variable",
+     "topic": "subgoal:variable",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read table entries and compare identifiers with a roster",
+     "topic": "primary.data.read-table-simple",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.missing-data-as-zero",
+    "mc.statistics.missing-records-invisible"
+   ],
+   "standards": [
+    "6.SP.B.5.a"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "duplicate-detect",
+   "stage": 2,
+   "order": 7,
+   "title": "Tell a duplicate record from a legitimate repeated value",
+   "new_element": "Duplication means the same observation entered twice, not merely equal values.",
+   "cases": "The recording rule decides. Exact duplicate row (same ID, date and value). The same person entered twice with a small difference. Different people with equal values (NOT duplicates). The same person measured on different days (NOT a duplicate when the rule allows one observation per day). Raw row count is compared with the stated or roster-counted expected observations; participant count is never inferred from raw rows without checking the rule.",
+   "prior": [
+    {
+     "skill": "State what one observation represents (the recording rule)",
+     "topic": "subgoal:obs-unit",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Identify the observation procedure and period",
+     "topic": "subgoal:measure-method",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Identify the group studied (who each row is)",
+     "topic": "subgoal:group-studied",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read and compare identifiers and labels in a table",
+     "topic": "primary.data.read-table-simple",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.repeated-value-means-duplicate-record"
+   ],
+   "standards": [
+    "6.SP.B.5.a"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "majority",
+   "stage": 2,
+   "order": 8,
+   "title": "Decide whether a category count is a majority (more than half)",
+   "new_element": "A majority (more than half) means the category count exceeds all the remaining counts combined; leading is not the same as a majority.",
+   "cases": "Category counts with computed totals of at most 18, or a stated total of 19 or 20. Two categories, then three or more. Tie at exactly half (not a majority). A leading category that is below half (most votes but not a majority). A count just over half.",
+   "prior": [
+    {
+     "skill": "Read category counts from a simple table",
+     "topic": "primary.data.read-table-simple",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Compare whole numbers within 20",
+     "topic": "primary.numbers.number-sense-to-20",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Add within 20 without regrouping",
+     "topic": "primary.numbers.addition-to-20-without-regrouping",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add across ten, sums 11-18",
+     "topic": "primary.numbers.addition-across-ten",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.exactly-half-as-majority",
+    "mc.statistics.plurality-as-majority"
+   ],
+   "standards": [
+    "6.SP.B.5",
+    "5.9C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "recompute-summary",
+   "stage": 2,
+   "order": 9,
+   "title": "Recompute a count after removing a confirmed duplicate",
+   "new_element": "Removing a confirmed duplicate restores the observed count, and the corrected count may or may not change the conclusion.",
+   "cases": "Categorical counts with computed totals of at most 18 (subtraction minuends at most 18, except no-regrouping cases such as 19 - 4). Removing a confirmed duplicate changes the leading category or the majority vs does not. The effect on n only vs on the count of one category. No means in the core (see the optional recompute-mean extension).",
+   "prior": [
+    {
+     "skill": "Detect duplicate records",
+     "topic": "subgoal:duplicate-detect",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Decide whether a count is a majority",
+     "topic": "subgoal:majority",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract within 20, crossing ten",
+     "topic": "primary.numbers.subtraction-across-ten",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.trusts-tech-without-checking-entry",
+    "mc.statistics.single-data-error-always-reverses-conclusion"
+   ],
+   "standards": [
+    "6.SP.B.5.a",
+    "5.9C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "report-known",
+   "stage": 2,
+   "order": 10,
+   "title": "Report a summary among known responses and state how many are unknown",
+   "new_element": "With missing responses, a count describes only the known responses, so it is reported together with the number still unknown rather than as the complete-group result.",
+   "cases": "Yes/no or category responses, 5-18 expected observations, 1-4 missing. Report counts among known responses, the number of known responses, and the number still unknown. Contrast: removing a duplicate restores a true count, but leaving out unknown responses does not recover the complete-group result. No filling in of missing answers.",
+   "prior": [
+    {
+     "skill": "Detect missing values and records (expected vs recorded vs available)",
+     "topic": "subgoal:missing-detect",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Identify the group studied and n",
+     "topic": "subgoal:group-studied",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Removing a confirmed duplicate restores the observed count",
+     "topic": "subgoal:recompute-summary",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Subtract within 20, crossing ten",
+     "topic": "primary.numbers.subtraction-across-ten",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.missing-data-as-zero",
+    "mc.statistics.respondents-redefine-target-group"
+   ],
+   "standards": [
+    "6.SP.B.5.a"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "claim-quantifier",
+   "stage": 3,
+   "order": 11,
+   "title": "Match a descriptive claim's quantifier to the verified counts for the observed group",
+   "new_element": "A descriptive claim about the observed group uses a quantifier (all/most/some/none/about half) or an exact count that matches the verified counts.",
+   "cases": "Verified counts with totals of at most 20, from a table or a graph. Exact counts for the observed group ('6 of 10 students in Room 7') are fully warranted. 'All' when there are exceptions. 'Most' = more than half (the majority test). 'About half' uses a whole-number rule: the category count and the count of all the rest differ by at most 2 (4, 5 or 6 of 10; 5 or 6 of 11), so a count just over half can be both 'most' and 'about half'. 'Some' and 'none'. The claim names the group observed; whether it may be stated for a wider population is taught in the Grade 7 sampling-and-scope topic.",
+   "prior": [
+    {
+     "skill": "Support a comparison or conclusion with values from a data display",
+     "topic": "primary.data.draw-conclusions-from-graphs",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Identify the group studied and n",
+     "topic": "subgoal:group-studied",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Decide whether a count is a majority (more than half)",
+     "topic": "subgoal:majority",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Find the difference of two counts within 20 (about-half rule)",
+     "topic": "primary.numbers.subtraction-across-ten",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.most-means-nearly-all",
+    "mc.statistics.majority-means-everyone"
+   ],
+   "standards": [
+    "6.SP.B.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "missing-bounds",
+   "stage": 3,
+   "order": 12,
+   "title": "Find the range of possible results when some responses are unknown",
+   "new_element": "Unknown responses leave a range of possible complete results, which bounds what a conclusion can claim.",
+   "cases": "Yes/no responses, 5-18 expected participants, 1-4 missing, with computed sums at most 18. Find the smallest and largest possible counts. A claim that holds for every possible completion (6 yes of 10 with 2 unknown: a yes majority is certain) may be stated for the whole invited group; a claim that holds only for some completions may not. No percents and no margins of error.",
+   "prior": [
+    {
+     "skill": "Report among known responses with the number unknown",
+     "topic": "subgoal:report-known",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Match a quantifier/majority claim to counts",
+     "topic": "subgoal:claim-quantifier",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Add across ten, sums 11-18",
+     "topic": "primary.numbers.addition-across-ten",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.nonrespondents-answer-like-respondents",
+    "mc.statistics.missing-data-makes-conclusion-impossible"
+   ],
+   "standards": [
+    "6.SP.B.5.a",
+    "5.9C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "measurement-limit",
+   "stage": 3,
+   "order": 13,
+   "title": "Limit a conclusion to what the measurement procedure actually recorded",
+   "new_element": "The measurement procedure limits what the recorded variable can establish.",
+   "cases": "Self-reported vs directly measured values. Device or app records (minutes an e-book was open) vs the behavior they are taken to show (minutes actually read). One day's observations vs claims about 'every day' or usual behavior. Taught as separate examples before they are combined.",
+   "prior": [
+    {
+     "skill": "Describe the measurement procedure",
+     "topic": "subgoal:measure-method",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Write a correctly quantified descriptive claim",
+     "topic": "subgoal:claim-quantifier",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.generalizes-beyond-sampled-group",
+    "mc.statistics.self-reports-as-exact"
+   ],
+   "standards": [
+    "6.SP.B.5.b"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "recompute-mean",
+   "stage": 3,
+   "order": 14,
+   "title": "Optional: see how a duplicate or a blank entered as 0 changes a mean",
+   "new_element": "An invalid entry (a confirmed duplicate, or a blank entered as 0) changes the mean; the corrected mean uses only the valid observations.",
+   "cases": "At most 6 whole-number values with whole-number means before and after correction. A duplicated extreme value vs a duplicated typical value. A blank typed in as 0 vs a real 0. No calculator. Optional extension of recompute-summary; never required by core items.",
+   "prior": [
+    {
+     "skill": "Calculate the mean of a small data set",
+     "topic": "primary.data.calculate-mean",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Recompute after removing a confirmed duplicate",
+     "topic": "subgoal:recompute-summary",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Tell a blank from a recorded 0",
+     "topic": "subgoal:missing-detect",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.bad-record-cannot-change-mean",
+    "mc.statistics.duplicate-record-cannot-change-mean"
+   ],
+   "standards": [
+    "6.SP.B.5.c",
+    "6.12C",
+    "MA.6.DP.1.6"
+   ],
+   "scope": "extension"
+  }
+ ]
+}

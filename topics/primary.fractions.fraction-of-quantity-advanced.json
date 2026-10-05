@@ -1,0 +1,701 @@
+{
+ "id": "primary.fractions.fraction-of-quantity-advanced",
+ "title": "Find a fraction of a whole number: two equivalent methods",
+ "strand": "Fractions",
+ "grade": "5",
+ "grade_note": "5",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Show with an equal-share diagram and with matching expressions that a/b of a whole number q can be found by dividing q by b and multiplying by a, or by multiplying q by a and dividing by b, and that both give the same amount (e.g., 2/3 of 12 = (12 ÷ 3) × 2 = (12 × 2) ÷ 3 = 8). Use small quantities, proper fractions and exact division. Every division you compute is a basic division fact; every product is a basic fact or a sum of two or three copies of a two-digit number (12 × 2 as 12 + 12). Reject expressions that swap the roles of numerator and denominator on at least 9 of 10 matching items."
+  },
+  {
+   "stage": 2,
+   "text": "Calculate a/b of whole numbers up to 9,999 with denominators 2-9 (and 10 or 100 when q is a multiple of it) and numerators 1-9, keeping every product computed in the multiply-first order at or below 9,999. Give an exact answer as a whole number, fraction or mixed number (any equivalent exact form). Practice separately the cases of exact division, non-whole final answers, fractional intermediates (including ones that end in a non-whole answer) and fractions equal to or greater than one, then choose an efficient order for a mixed set, with at least 9 of 10 correct on two checks a week apart (e.g., 3/8 of 2,400 = 900; 3/4 of 10 = 7 1/2; 2/3 of 7 = 4 2/3; 7/4 of 120 = 210)."
+  },
+  {
+   "stage": 3,
+   "text": "Explain with a diagram or properties of operations why both orders always give the same result, also when q ÷ b is not whole, and reject an invalid regrouping such as 24 ÷ 3 × 2 = 24 ÷ (3 × 2). Explain which order is more efficient for given numbers. Check that an answer is reasonable by comparing the fraction with 1, without calculating. Solve word problems about collections, measurements and money and state the exact answer with its unit, on at least 4 of 5 unfamiliar contexts."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "5.NF.B.4.a",
+   "5.NF.B.5.a",
+   "5.NF.B.5.b",
+   "5.NF.B.6",
+   "5.NF.B.3",
+   "5.OA.A.1",
+   "4.NF.B.4.b",
+   "4.NBT.B.5",
+   "4.NBT.B.6",
+   "4.MD.A.2"
+  ],
+  "teks": [
+   "5.3I",
+   "5.4F",
+   "5.1G",
+   "4.4D",
+   "4.4F"
+  ],
+  "best": [
+   "MA.5.FR.2.2",
+   "MA.5.FR.2.3",
+   "MA.5.FR.1.1",
+   "MA.4.FR.2.4",
+   "MA.5.AR.2.2"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.fractions.fraction-of-quantity",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "multiply-first-model",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.multiply-1-by-2-3-digits",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "large-q-exact-division",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.long-division",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "large-q-exact-division",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.fractions.fractions-as-division",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "non-whole-final-answer",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.fractions.multiply-whole-number-by-fraction",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "fractional-intermediate",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.fractions.multiply-whole-number-by-fraction",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "multiply-first-model",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.fractions.mixed-numbers-improper-fractions-understand",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "multipliers-at-least-one",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.numbers.order-of-operations",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "equation-form-roles",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.measurement.length-units-in-ft-yd-cm-m",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "measured-nonwhole-result",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "multiply-first-model",
+   "stage": 1,
+   "order": 1,
+   "title": "Model multiply-first as a second way to find a/b of q",
+   "new_element": "Multiply-first interpretation: a copies of q partitioned into b equal parts",
+   "cases": "Entry probe (P04): two small divide-first items (e.g., 3/4 of 12, 2/5 of 15), accurate untimed; brief review from primary.fractions.fraction-of-quantity if missed. Small whole-number q up to 40; denominators 2-6 (then 8, 10); b divides q; proper fractions only (1 ≤ a < b, unit and non-unit a; a ≥ b waits for multipliers-at-least-one). Students compute only values inside their fact repertoire: q ÷ b and (a × q) ÷ b are basic division facts (quotient ≤ 10), a × q ≤ 100. When q > 10, a ≤ 3 so a × q is found by adding copies of q (e.g. 2/3 of 12: 12 + 12 = 24, 24 ÷ 3 = 8). Use a tape diagram and discrete counters, shown next to the familiar divide-first tape. Larger demonstrations (e.g. 3/4 of 20, with 60 ÷ 4) are shown only with the intermediate values supplied. All items no calculator.",
+   "prior": [
+    {
+     "skill": "Divide-first fraction of a small quantity (find one part, then several parts)",
+     "topic": "primary.fractions.fraction-of-quantity",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Reference whole and equal shares of a set",
+     "topic": "primary.fractions.fraction-as-part-of-set",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Multiplication facts within 100",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Related division facts within 100",
+     "topic": "primary.numbers.division-facts",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add two or three copies of a two-digit number mentally (12 + 12 = 24)",
+     "topic": "primary.numbers.mental-addition-to-1000",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "A non-unit fraction a/b as a copies of 1/b (recommended, non-blocking)",
+     "topic": "primary.fractions.multiply-whole-number-by-fraction",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.add-sub.believes-one-method-is-right",
+    "mc.fraction-ops.multiplies-numerator-never-divides",
+    "mc.fraction-ops.numerator-denominator-roles-swapped"
+   ],
+   "standards": [
+    "5.NF.B.4.a",
+    "4.NF.B.4.b",
+    "5.3I",
+    "MA.4.FR.2.4",
+    "MA.5.FR.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "shared-model-equivalence",
+   "stage": 1,
+   "order": 2,
+   "title": "Show on one diagram that both orders count the same equal-sized parts",
+   "new_element": "A shared-model explanation that the two results are the same amount",
+   "cases": "Same restricted small exact-division cases (1 ≤ a < b; divisions are basic facts, products are basic facts or sums of two or three copies of a two-digit q). One common tape or array for (q ÷ b) × a and (q × a) ÷ b, e.g. 3/4 of 12 with the same 9 units identified in both readings. Demonstrations with larger values (3/4 of 20: 60 ÷ 4 = 15) are used only with the intermediate values supplied.",
+   "prior": [
+    {
+     "skill": "Multiply-first model",
+     "topic": "subgoal:multiply-first-model",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Divide-first fraction of a small quantity",
+     "topic": "primary.fractions.fraction-of-quantity",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.properties.multiplication-division-reorder-freely",
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "5.NF.B.4.a",
+    "5.3I",
+    "MA.5.FR.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "equation-form-roles",
+   "stage": 1,
+   "order": 3,
+   "title": "Write the equivalence as an equation with parentheses and keep the roles of numerator and denominator",
+   "new_element": "Symbolic equation (q ÷ b) × a = (q × a) ÷ b with fixed roles (divide by the denominator, multiply by the numerator)",
+   "cases": "Expression-matching sets for a/b of q (1 ≤ a < b), with distractors that swap roles (q ÷ a × b, q × b ÷ a) or move parentheses. Small numbers only. Any value students must compute stays within the stage-1 restriction (as in multiply-first-model); distractors are judged by roles, not by computing them. Student text says 'divide first' / 'multiply first', never 'order of operations'.",
+   "prior": [
+    {
+     "skill": "Shared-model equivalence",
+     "topic": "subgoal:shared-model-equivalence",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Read one pair of parentheses as grouping and an equal sign between two expressions",
+     "topic": "primary.numbers.order-of-operations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multiplication and division facts within 100",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.fraction-ops.numerator-denominator-roles-swapped"
+   ],
+   "standards": [
+    "5.NF.B.4.a",
+    "5.OA.A.1",
+    "5.3I",
+    "MA.5.FR.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "large-q-exact-division",
+   "stage": 2,
+   "order": 4,
+   "title": "Compute a/b of a large whole number by both orders when b divides q",
+   "new_element": "Multi-digit multiplication and division as inner steps of the fraction calculation",
+   "cases": "Entry readiness check first (P04 entry probe for L4): one-digit division with dividends up to four digits, including quotient zeros (4 of 5 correct, any written method); students below 4 of 5 get targeted practice with the partial-quotients frame before continuing. Then q from 100 to 9,999 with proper fractions and one-digit numerators (1 ≤ a ≤ 9, a < b). Denominators 2-9, plus 10 and 100 only when q is a multiple of b (2,400 ÷ 100 read as 24 hundreds); with b = 100 the numerator is still at most 9 (3/100 of 2,400). b divides q. Whenever an item requires the multiply-first order, a × q ≤ 9,999, so every division has a dividend of at most four digits (4.NBT.B.6). Items with a × q > 9,999 are divide-first only. Include regrouping and internal and quotient zeros: 3/8 of 2,408 (301 × 3 = 903; 7,224 ÷ 8 = 903); 3/8 of 2,400 (300 × 3 = 900; 7,200 ÷ 8 = 900); 5/6 of 1,206 (201 × 5 = 1,005; 6,030 ÷ 6 = 1,005). The first items allow a partial-quotients frame for the division step; the frame is removed before the fluency check. Two-digit numerators or divisors (12, 25, 37/100) are an optional extension only, never assessed in core. No calculator.",
+   "prior": [
+    {
+     "skill": "Equation form of the equivalence",
+     "topic": "subgoal:equation-form-roles",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a number of up to four digits by a one-digit number, product within 9,999, any established method",
+     "topic": "primary.numbers.multiply-1-by-2-3-digits",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Divide up to a four-digit dividend by one digit, keeping zeros in the quotient (partial quotients accepted)",
+     "topic": "primary.numbers.long-division",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "One-digit multiplication facts",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Read a multiple of 10 or 100 as a number of tens or hundreds",
+     "topic": "primary.numbers.number-sense-to-10000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.fraction-ops.divides-by-numerator-for-fraction-of-quantity",
+    "mc.ratio-rate.stops-at-unit-rate",
+    "mc.mul-div.miscounts-zeros-in-quotient"
+   ],
+   "standards": [
+    "5.NF.B.4.a",
+    "4.NBT.B.5",
+    "4.NBT.B.6",
+    "5.3I",
+    "4.4D",
+    "4.4F",
+    "MA.5.FR.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "non-whole-final-answer",
+   "stage": 2,
+   "order": 5,
+   "title": "Report an exact non-whole answer when b divides neither q nor a × q",
+   "new_element": "A non-whole final result read as fraction-as-division ((a × q)/b = (a × q) ÷ b)",
+   "cases": "Proper fractions (1 ≤ a < b, b 2-9), computed multiply-first; divide-first for these cases waits for fractional-intermediate. Restart with q up to 100 (3/4 of 10 = 30/4 = 7 1/2; 2/3 of 7 = 14/3 = 4 2/3). Then larger q with a × q ≤ 9,999 (3/4 of 1,001 = 3,003/4 = 750 3/4). Accept any exact form: fraction or equivalent mixed number; simplifying is optional (P26). No calculator.",
+   "prior": [
+    {
+     "skill": "Equation form of the equivalence",
+     "topic": "subgoal:equation-form-roles",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Interpret a whole-number quotient as an exact fraction (a ÷ b = a/b)",
+     "topic": "primary.fractions.fractions-as-division",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Division facts with remainders",
+     "topic": "primary.numbers.division-facts",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Divide up to a four-digit dividend by one digit with a remainder",
+     "topic": "primary.numbers.long-division",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.fraction-ops.non-whole-unit-share-dropped",
+    "mc.fractions-concept.leftover-not-shared-as-fraction",
+    "mc.mul-div.forces-whole-number-quotient"
+   ],
+   "standards": [
+    "5.NF.B.3",
+    "5.NF.B.4.a",
+    "5.3I",
+    "MA.5.FR.1.1",
+    "MA.5.FR.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "fractional-intermediate",
+   "stage": 2,
+   "order": 6,
+   "title": "Carry an exact fractional intermediate through divide-first",
+   "new_element": "An exact fractional intermediate (q ÷ b written as q/b) inside the divide-first order",
+   "cases": "Proper fractions (1 ≤ a < b), q up to 100. First, non-reduced fractions where b does not divide q but does divide a × q (4/6 of 15: 15 ÷ 6 = 15/6, × 4 = 60/6 = 10), compared with multiply-first. Then a short integration set where the final answer is also non-whole, worked both ways (2/3 of 7: (7/3) × 2 = 14/3 and (7 × 2) ÷ 3 = 14/3 = 4 2/3; 3/4 of 10: (10/4) × 3 = 30/4 = (10 × 3) ÷ 4). Increase q only after both parts are secure.",
+   "prior": [
+    {
+     "skill": "Non-whole results as fraction-as-division",
+     "topic": "subgoal:non-whole-final-answer",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a fraction by a small whole number (4 × 15/6 = 60/6)",
+     "topic": "primary.fractions.multiply-whole-number-by-fraction",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.fraction-ops.non-whole-unit-share-dropped",
+    "mc.fraction-ops.non-whole-intermediate-declared-invalid"
+   ],
+   "standards": [
+    "5.NF.B.4.a",
+    "4.NF.B.4.b",
+    "5.NF.B.3",
+    "5.3I",
+    "MA.5.FR.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "multipliers-at-least-one",
+   "stage": 2,
+   "order": 7,
+   "title": "Apply both orders when the fraction equals or exceeds one",
+   "new_element": "Fraction-of-quantity with a multiplier of at least one (result equal to or larger than q)",
+   "cases": "First introduction of a = b and a > b, with numerators 1-9 and denominators 2-9. Start with exact-division q, keeping a × q ≤ 9,999 when both orders are required (4/4 of 120 = 120; 7/4 of 120: 30 × 7 = 210 and 840 ÷ 4 = 210). Then a short set with non-whole results (5/4 of 9 = 45/4 = 11 1/4). From here on, a = b and a > b (still a ≤ 9) are included in all mixed practice. No mixed-number multipliers (they belong to the fraction-by-fraction topic).",
+   "prior": [
+    {
+     "skill": "Both orders with large exact-division q",
+     "topic": "subgoal:large-q-exact-division",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Non-whole final answers",
+     "topic": "subgoal:non-whole-final-answer",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Fractions of at least one as counts of unit fractions",
+     "topic": "primary.fractions.mixed-numbers-improper-fractions-understand",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.fraction-ops.fraction-factor-always-shrinks",
+    "mc.fractions-concept.fraction-must-be-less-than-one"
+   ],
+   "standards": [
+    "5.NF.B.4.a",
+    "5.NF.B.5.b",
+    "5.3I",
+    "MA.5.FR.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "choose-order",
+   "stage": 2,
+   "order": 8,
+   "title": "Choose the calculation order from the structure of the numbers before computing",
+   "new_element": "Strategy selection by a divisibility check (does b divide q?)",
+   "cases": "Mixed set of already-mastered cases (numerators 1-9): divisible large q (5/7 of 3,500), non-divisible small q (3/4 of 9), fractional-intermediate cases (4/6 of 75), multipliers of at least one (7/4 of 120; 5/4 of 9), and an optional common-factor shortcut (5/6 of 42). Each item is computed in the chosen order only, within the stage-2 range. Whether b divides q must be visible from known facts and a place-value decomposition (3,500 = 7 × 500; 2,408 = 2,400 + 8, both parts multiples of 8). Divisibility rules (for 3, 9 and so on) are an optional extension only.",
+   "prior": [
+    {
+     "skill": "Large-q exact division",
+     "topic": "subgoal:large-q-exact-division",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Non-whole final answers",
+     "topic": "subgoal:non-whole-final-answer",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Fractional intermediates",
+     "topic": "subgoal:fractional-intermediate",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multipliers of at least one",
+     "topic": "subgoal:multipliers-at-least-one",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Decompose q into known multiples of a one-digit b (3,500 = 7 × 500)",
+     "topic": "primary.numbers.partial-quotients-division",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.method-not-chosen-from-numbers"
+   ],
+   "standards": [
+    "5.NF.B.4.a",
+    "5.3I",
+    "MA.5.FR.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "general-justification",
+   "stage": 3,
+   "order": 9,
+   "title": "Justify why the two orders always give the same result",
+   "new_element": "A general structural argument (proof by structure, not by example)",
+   "cases": "Whole-number q and denominator b. Start with a labeled equal-share diagram, then words (÷ b acts as taking 1/b, so (q × 1/b) × a = (q × a) × 1/b; regroup the factors). Must include a case where q ÷ b is not whole and the answer is whole (4/6 of 15), and one where both the intermediate and the answer are non-whole (2/3 of 7). Letter notation is optional. The logic of a general argument versus examples is taught in-topic (P23).",
+   "prior": [
+    {
+     "skill": "Shared-model equivalence",
+     "topic": "subgoal:shared-model-equivalence",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Fractional intermediates, including non-whole final answers",
+     "topic": "subgoal:fractional-intermediate",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Commutative and associative properties of multiplication in words",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.properties.subtraction-division-commutative",
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "5.NF.B.4.a",
+    "5.3I",
+    "5.1G",
+    "MA.5.FR.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "invalid-regrouping-boundary",
+   "stage": 3,
+   "order": 10,
+   "title": "Distinguish the valid equivalence from invalid regrouping of division",
+   "new_element": "The boundary of the rule: which rearrangements keep the value and which do not",
+   "cases": "Small numbers. Valid expressions are compared with expressions that change the divisor, divide by the numerator, or move parentheses across ÷ (24 ÷ 3 × 2 versus 24 ÷ (3 × 2)).",
+   "prior": [
+    {
+     "skill": "General justification",
+     "topic": "subgoal:general-justification",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read grouped numerical expressions",
+     "topic": "primary.numbers.order-of-operations",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.properties.regroups-subtraction-or-division"
+   ],
+   "standards": [
+    "5.OA.A.1",
+    "5.NF.B.4.a",
+    "5.4F",
+    "MA.5.AR.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "efficiency-judgment",
+   "stage": 3,
+   "order": 11,
+   "title": "Explain which valid order is more efficient for given numbers",
+   "new_element": "An efficiency criterion: intermediate-number size and remainder risk, separate from validity",
+   "cases": "Two worked solutions to critique, with all intermediate values supplied. Supplied values may exceed the stage-2 computation range (7 × 4,500 = 31,500); students compare them and do not recompute them. Build one case where multiply-first is better (3/4 of 10; 4/6 of 75) and one where divide-first is better (7/9 of 4,500). Any counter-case a student invents must be computed within the stage-2 range.",
+   "prior": [
+    {
+     "skill": "Choosing the order",
+     "topic": "subgoal:choose-order",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "General justification",
+     "topic": "subgoal:general-justification",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.add-sub.one-strategy-always-most-efficient",
+    "mc.estimation.step-count-determines-speed",
+    "mc.quadratic-polynomial.synthetic-required-because-shorter"
+   ],
+   "standards": [
+    "5.NF.B.4.a",
+    "5.1G",
+    "MA.5.FR.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "scaling-reasonableness-check",
+   "stage": 3,
+   "order": 12,
+   "title": "Check an answer by scaling: less than q when a < b, at least q when a ≥ b",
+   "new_element": "Reasonableness check by comparing the fraction with 1",
+   "cases": "Mixed results from earlier sub-goals, including planted wrong answers (3/4 of 2,400 = 3,200; 7/4 of 120 = 70) and correct ones, with a < b, a = b and a > b. Benchmark-bound reasoning only, no formal rounding (P28).",
+   "prior": [
+    {
+     "skill": "Multipliers of at least one",
+     "topic": "subgoal:multipliers-at-least-one",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Large-q exact division",
+     "topic": "subgoal:large-q-exact-division",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.fraction-ops.fraction-factor-always-shrinks",
+    "mc.mul-div.multiplication-makes-bigger"
+   ],
+   "standards": [
+    "5.NF.B.5.a",
+    "5.NF.B.5.b",
+    "MA.5.FR.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "context-problem",
+   "stage": 3,
+   "order": 13,
+   "title": "Model and solve a fraction-of-quantity word problem with a labeled answer",
+   "new_element": "Translating a context into a fraction-of-quantity calculation (identify the reference whole and the selected parts)",
+   "cases": "Discrete collections with whole-number answers first (240 books, 3/8 checked out). No unit conversion and no extra operations. Distinguish 'of the price' from 'off' if sale language appears (discounts belong to primary.ratios.discounts); price items here use whole-dollar answers (3/4 of $240 = $180). No calculator.",
+   "prior": [
+    {
+     "skill": "Choosing the order",
+     "topic": "subgoal:choose-order",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Reference whole in a set",
+     "topic": "primary.fractions.fraction-as-part-of-set",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.fraction-ops.misreads-of-or-off",
+    "mc.ratio-rate.stops-at-unit-rate",
+    "mc.fractions-concept.shades-denominator-count",
+    "mc.fraction-ops.uses-nonreference-quantity-as-whole"
+   ],
+   "standards": [
+    "5.NF.B.6",
+    "5.3I",
+    "MA.5.FR.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "measured-nonwhole-result",
+   "stage": 3,
+   "order": 14,
+   "title": "Interpret a non-whole result as a measured amount or amount of money with its unit",
+   "new_element": "A non-whole answer interpreted as an exact measured quantity with units (not rounded, not a remainder)",
+   "cases": "Entry check (in-topic, with brief preparation if missed): read a length such as 3 1/2 in or 2 1/4 ft on a ruler or tape as an exact amount between two whole units. Familiar US customary lengths, weights and times first, then metric, with no conversions (3/4 of 125 in = 93 3/4 in; 2/3 of 5 lb = 3 1/3 lb; 3/4 of 10 h = 7 1/2 h). Answers are exact fractions or mixed numbers with the unit. Money items with non-whole results are included in the core assessment, restricted to results whose fractional part is a whole number of cents (denominators 2, 4, 5, 10): 3/4 of $18 = 13 1/2 dollars. An exact fractional-dollar answer (13 1/2 dollars) is fully correct; $13.50 is also accepted but not required. No fractional-cent results (2/3 of $7 is not used). No calculator.",
+   "prior": [
+    {
+     "skill": "Non-whole final answers",
+     "topic": "subgoal:non-whole-final-answer",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Context modeling",
+     "topic": "subgoal:context-problem",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Measurements can take fractional values",
+     "topic": "primary.measurement.length-units-in-ft-yd-cm-m",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.fractions-concept.remainder-written-as-r-or-decimal",
+    "mc.ratio-rate.whole-number-rates-factors-only",
+    "mc.fractions-concept.context-dictates-number-form",
+    "mc.reasoning-language.bare-number-without-meaning"
+   ],
+   "standards": [
+    "5.NF.B.6",
+    "5.NF.B.3",
+    "4.MD.A.2",
+    "5.3I",
+    "MA.5.FR.1.1",
+    "MA.5.FR.2.2"
+   ],
+   "scope": "core"
+  }
+ ]
+}

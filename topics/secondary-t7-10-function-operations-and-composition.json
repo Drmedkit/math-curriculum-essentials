@@ -1,0 +1,925 @@
+{
+ "id": "secondary-t7-10-function-operations-and-composition",
+ "title": "Combining and composing functions",
+ "strand": "Functions & Trigonometry",
+ "grade": "HS",
+ "grade_note": "HS Algebra 2 (core: F-BF.A.1.b combining functions, F-IF.B.5 domains, with F-IF.A.1-2 reviewed); secondary tag Integrated Math III. Composition (CCSSM (+) F-BF.A.1.c) is built now as state-scope content because TEKS (2A.2D, P.2A-C) and B.E.S.T. (MA.912.F.3.4-3.5) require it; it may be taught in Algebra 2 or Precalculus and never gates core paths.",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Using formulas, tables, graphs and context sentences, evaluate f(a) (including simple two-input functions such as C(a,c)=12a+8c), state the domain and range of a function as sets in inequality, interval or set-builder notation, and evaluate (f+g)(a), (f-g)(a), (f·g)(a) and (f/g)(a) as operations on outputs at the same input, identifying undefined quotients; at least 90% correct on mixed items."
+  },
+  {
+   "stage": 2,
+   "text": "Write sums, differences, products and quotients of linear, quadratic, square-root and simple rational functions as single rules and state their domains (zero denominators, negative radicands, intersection of input domains, zeros of a linear divisor, exclusions kept after cancelling a common factor). State scope: evaluate composites as chains, read f∘g inner-first, write f(g(x)) by substituting the whole inner expression, decompose a function into a nontrivial composite, and state composite domains."
+  },
+  {
+   "stage": 3,
+   "text": "Justify why a domain restriction survives simplification (function equality includes the domain). Build a combined function from linear, quadratic, polynomial or exponential models in context, state its domain, and use it to evaluate, solve (e.g. break-even P(x)=0) or find a maximum or minimum, interpreting the answer with units. State scope: model profit, cost and revenue in a spreadsheet; show composition is not commutative; choose between combination and composition in a context and fix the order of a composition by matching quantities and units."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSF-BF.A.1.b",
+   "HSF-BF.A.1.c",
+   "HSF-IF.B.5",
+   "HSF-IF.A.1",
+   "HSF-IF.A.2"
+  ],
+  "teks": [
+   "A.2A",
+   "A.12B",
+   "8A.12C",
+   "2A.2A",
+   "2A.2D",
+   "2A.6K",
+   "2A.7B",
+   "2A.7I",
+   "P.2A",
+   "P.2B",
+   "P.2C"
+  ],
+  "best": [
+   "MA.912.F.1.2",
+   "MA.912.F.3.1",
+   "MA.912.F.3.2",
+   "MA.912.F.3.3",
+   "MA.912.F.3.4",
+   "MA.912.F.3.5",
+   "MA.912.FL.2.2"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t5-32-functions-concept-and-representations",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "function-notation",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-09-algebraic-expressions",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "function-notation",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-30-solving-linear-equations",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "denominator-domain",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "combine-formulas",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-28-square-roots-and-cube-roots",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "radical-domain",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "combine-and-solve-in-context",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-02-reasoning-with-units-and-quantities",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "combine-and-solve-in-context",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "function-notation",
+   "stage": 1,
+   "order": 1,
+   "title": "Read and evaluate function notation: f(a) is the output of f at input a (formula, table, graph, context), extended to simple two-input functions",
+   "new_element": "Function notation f(a) as 'output at input a' (F-IF.A.2), including ordered inputs f(a,b)",
+   "cases": "Single-input first (the introductory Algebra 1 cases stay single-input): formulas with integer and simple fractional inputs, then tables, then graphs, then context sentences (C(5) = cost in dollars of 5 tickets). Read f(a)=b both ways (input a, output b). Nonexample with numbers: f(2+3) vs f(2)+f(3). Last: simple two-input rules f(x,y)=3x-2y and C(a,c)=12a+8c (ticket cost in dollars for a adults and c children): evaluate for an allowed ordered pair, keep the input order straight (f(2,5) is not f(5,2)), and interpret the output with units.",
+   "prior": [
+    {
+     "skill": "Read the output of a function at a given input from a table, graph or formula (function as mapping)",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate an expression at a number, keeping grouping and order of operations",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signed rational arithmetic",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.function-distributes-over-sum",
+    "mc.functions-concept.misreads-input-in-notation",
+    "mc.functions-concept.f-of-x-as-multiplication",
+    "mc.functions-concept.reverses-two-input-arguments"
+   ],
+   "standards": [
+    "HSF-IF.A.2",
+    "A.12B",
+    "8A.12C",
+    "MA.912.F.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "domain-range-sets",
+   "stage": 1,
+   "order": 2,
+   "title": "Describe the domain and range of a function as its sets of allowed inputs and resulting outputs",
+   "new_element": "Domain and range as the input set and output set of a function (F-IF.A.1)",
+   "cases": "Finite mappings and tables (list the sets), complete graphs with closed and open endpoints (inequalities), and a context where only some inputs make sense (number of tickets: whole numbers 0 to 50, a discrete set; elapsed time 0 to 4 hours, a continuous interval).",
+   "prior": [
+    {
+     "skill": "Function as a rule assigning each input exactly one output",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Function notation",
+     "topic": "subgoal:function-notation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read and write simple inequalities such as 0 ≤ x ≤ 4",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.range-from-endpoints-only",
+    "mc.functions-concept.domain-range-swap",
+    "mc.data-displays.cropped-graph-is-whole"
+   ],
+   "standards": [
+    "HSF-IF.A.1",
+    "HSF-IF.B.5",
+    "A.2A",
+    "MA.912.F.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "interval-notation",
+   "stage": 1,
+   "order": 3,
+   "title": "Write a domain or range in interval notation and set-builder notation, translating from inequalities, listed sets and number-line graphs",
+   "new_element": "Interval notation (brackets vs parentheses, ∞ always open) and set-builder notation {x | condition}",
+   "cases": "Bounded intervals with all four endpoint types ([0,4], (2,7], [1,5), (-3,3)); rays with ∞ (x ≥ -2 as [-2,∞)); all real numbers as (-∞,∞); 'all reals except 3' as {x | x ≠ 3} and as (-∞,3) ∪ (3,∞); discrete context sets in set-builder or listed form ({0,1,...,50}), never as an interval. Translate in all directions with a number-line sketch.",
+   "prior": [
+    {
+     "skill": "Domain and range as sets",
+     "topic": "subgoal:domain-range-sets",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read, write and graph inequalities on a number line",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.bracket-at-infinity",
+    "mc.functions-concept.interval-as-ordered-pair",
+    "mc.functions-concept.discrete-quantity-allows-fractions"
+   ],
+   "standards": [
+    "HSF-IF.A.1",
+    "2A.7I",
+    "2A.6K",
+    "MA.912.F.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "pointwise-eval",
+   "stage": 1,
+   "order": 4,
+   "title": "Evaluate arithmetic combinations (f+g)(a), (f-g)(a), (f·g)(a), (f/g)(a) as operations on outputs at the same input",
+   "new_element": "Pointwise notation (f op g)(a) = f(a) op g(a)",
+   "cases": "Formulas first, then tables, then two graphs on one grid. Integer inputs -5..5 with signed and simple fractional outputs. Include one quotient case where g(a)=0 (undefined). No composition here.",
+   "prior": [
+    {
+     "skill": "Function notation f(a)",
+     "topic": "subgoal:function-notation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signed rational arithmetic",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.function-arithmetic-on-inputs",
+    "mc.functions-concept.quotient-divides-input",
+    "mc.mul-div.value-for-division-by-zero"
+   ],
+   "standards": [
+    "HSF-BF.A.1.b",
+    "MA.912.F.3.1",
+    "MA.912.F.3.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "combine-formulas",
+   "stage": 2,
+   "order": 5,
+   "title": "Write and simplify (f+g)(x), (f-g)(x), (f·g)(x) and (f/g)(x) as single rules",
+   "new_element": "Combining two function rules into one new rule",
+   "cases": "Linear ± linear, then linear - quadratic (subtracting a whole polynomial), then linear · quadratic, then a modeling sum such as room temperature + decaying exponential (cooling coffee in °F), then a sum of two given exponential population models.",
+   "prior": [
+    {
+     "skill": "Add, subtract and multiply polynomials, including distributing a minus sign over a polynomial",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Pointwise evaluation",
+     "topic": "subgoal:pointwise-eval",
+     "level": "fluent",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.integers.distribute-negative-first-term-only",
+    "mc.functions-concept.product-as-composition"
+   ],
+   "standards": [
+    "HSF-BF.A.1.b",
+    "2A.7B",
+    "MA.912.F.3.1",
+    "MA.912.F.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "denominator-domain",
+   "stage": 2,
+   "order": 6,
+   "title": "State the domain of a rule with a variable denominator: exclude the inputs that make the denominator zero",
+   "new_element": "Zero-denominator exclusion as a domain condition",
+   "cases": "1/(x-3), 5/(x+4), (x-2)/(2x-6); contrast a zero numerator (allowed) with a zero denominator; write answers as x ≠ a, {x | x ≠ a} and (-∞,a) ∪ (a,∞); read the matching gap from a graph.",
+   "prior": [
+    {
+     "skill": "Domain as the set of allowed inputs",
+     "topic": "subgoal:domain-range-sets",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Interval and set-builder notation",
+     "topic": "subgoal:interval-notation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Division by zero is undefined",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Solve a linear equation such as 2x-6=0",
+     "topic": "secondary-t5-30-solving-linear-equations",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.fractions-concept.zero-numerator-misread"
+   ],
+   "standards": [
+    "HSF-IF.B.5",
+    "2A.6K",
+    "MA.912.F.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "radical-domain",
+   "stage": 2,
+   "order": 7,
+   "title": "State the domain of a square-root rule: the radicand must be nonnegative",
+   "new_element": "Nonnegative-radicand condition for square roots",
+   "cases": "sqrt(x-2), sqrt(2x+6), sqrt(4-x) (solved as 4 ≥ x); answers as an inequality and in interval notation; contrast with the cube root of (x-2), which has all reals as its domain; read radical domains from graphs.",
+   "prior": [
+    {
+     "skill": "Meaning of the square root (no real square root of a negative number; cube roots exist for all reals)",
+     "topic": "secondary-t5-28-square-roots-and-cube-roots",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Solve a one-variable linear inequality",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Domain as the set of allowed inputs",
+     "topic": "subgoal:domain-range-sets",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Interval notation",
+     "topic": "subgoal:interval-notation",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.odd-root-of-negative-undefined",
+    "mc.rational-radical.allows-negative-even-radicand",
+    "mc.rational-radical.strict-inequality-for-radicand"
+   ],
+   "standards": [
+    "HSF-IF.B.5",
+    "2A.2A",
+    "MA.912.F.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "combo-domain",
+   "stage": 2,
+   "order": 8,
+   "title": "Find the domain of a sum, difference or product by intersecting the input domains",
+   "new_element": "Common-input (intersection) rule for combined functions",
+   "cases": "Explicit finite sets, then intervals given both as inequalities and in interval notation (prepared in interval-notation), then formula domains; include an empty intersection and endpoint inclusion.",
+   "prior": [
+    {
+     "skill": "Denominator domains",
+     "topic": "subgoal:denominator-domain",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Radical domains",
+     "topic": "subgoal:radical-domain",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Interval and set-builder notation",
+     "topic": "subgoal:interval-notation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Combining rules",
+     "topic": "subgoal:combine-formulas",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.rational-radical.drops-restriction-after-simplifying",
+    "mc.functions-concept.combined-function-domain-wrong"
+   ],
+   "standards": [
+    "HSF-BF.A.1.b",
+    "HSF-IF.B.5",
+    "2A.7I",
+    "MA.912.F.3.1",
+    "MA.912.F.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "quotient-domain",
+   "stage": 2,
+   "order": 9,
+   "title": "Find the domain of f/g: intersect the domains and also exclude the zeros of g (linear divisors)",
+   "new_element": "Exclusion of inputs where the divisor function is zero",
+   "cases": "Linear divisors only (g(x)=x-4, 2x+6) with f a polynomial or a square-root rule; one case where the zero of g is already outside the domain of f. Quadratic divisors are not taught here; they appear only as optional practice after Solving quadratic equations.",
+   "prior": [
+    {
+     "skill": "Intersection rule for combined domains",
+     "topic": "subgoal:combo-domain",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Zero-denominator exclusion",
+     "topic": "subgoal:denominator-domain",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.rational-radical.division-omits-divisor-zeros"
+   ],
+   "standards": [
+    "HSF-BF.A.1.b",
+    "HSF-IF.B.5",
+    "MA.912.F.3.1",
+    "MA.912.F.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "cancel-common-factor",
+   "stage": 2,
+   "order": 10,
+   "title": "Simplify a quotient by dividing out a common factor only where that factor is nonzero, and keep the exclusion",
+   "new_element": "Cancellation a·b/a = b valid only where a ≠ 0",
+   "cases": "Factored forms given: (x-1)(x+1)/(x-1), 3(x+2)/(x+2), (x-5)/(2(x-5)). Do a numeric check at the excluded value (0/0, undefined) and at another value.",
+   "prior": [
+    {
+     "skill": "Quotient domains",
+     "topic": "subgoal:quotient-domain",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "a/a = 1 only for nonzero a; division by zero is undefined",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Recognize a common factor in factored linear expressions",
+     "topic": "secondary-t5-18-expressions-expand-and-factor",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.rational-radical.drops-restriction-after-simplifying"
+   ],
+   "standards": [
+    "HSF-BF.A.1.b",
+    "HSF-IF.B.5",
+    "MA.912.F.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "composition-chain",
+   "stage": 2,
+   "order": 11,
+   "title": "Evaluate a composition at a number as a chain: input -> g -> f, labeling the intermediate value",
+   "new_element": "Output of one function used as the input of the next (chaining)",
+   "cases": "Arrow diagrams and 'function machines', then tables (build a table of f(g(x)) from tables of f and g), then formulas, then two graphs. Include a chain where g(a) is not in the domain of f (undefined), a request that needs a value the table does not give, and a contrast of (p+q)(a) with p(q(a)).",
+   "prior": [
+    {
+     "skill": "Pointwise evaluation of combinations",
+     "topic": "subgoal:pointwise-eval",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Function as an input-output process acting on any input, not just a computation for one number (FN-02)",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Function notation f(a)",
+     "topic": "subgoal:function-notation",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.composition-as-product",
+    "mc.functions-concept.composite-outer-at-original-input"
+   ],
+   "standards": [
+    "HSF-BF.A.1.c",
+    "MA.912.F.3.4",
+    "MA.912.F.3.5",
+    "P.2A"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "ring-notation-inner-first",
+   "stage": 2,
+   "order": 12,
+   "title": "Read (f∘g)(x) as f(g(x)): the inner (right-hand) function acts first, so f∘g and g∘f are different chains",
+   "new_element": "Ring notation ∘ read right to left (inner function first)",
+   "cases": "Translate between f∘g, f(g(x)) and an arrow diagram; read f∘g aloud as 'f composed with g'. Compute both orders numerically for linear pairs (2x and x+5), then for linear with square.",
+   "prior": [
+    {
+     "skill": "Evaluate a composition as a chain",
+     "topic": "subgoal:composition-chain",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.composition-order-reversed",
+    "mc.functions-concept.composition-as-product"
+   ],
+   "standards": [
+    "HSF-BF.A.1.c",
+    "MA.912.F.3.4",
+    "P.2B"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "compose-symbolic",
+   "stage": 2,
+   "order": 13,
+   "title": "Compose symbolically: write f(g(x)) and g(f(x)) by substituting the whole inner expression, in parentheses, for every x",
+   "new_element": "Substituting a whole expression as the input of a function",
+   "cases": "Taught here from scratch: first linear outer functions with the inner expression boxed and placed in parentheses (f(u)=3u-4 with g(x)=x+5; f(u)=2u+1 with g(x)=x²-3), then an outer function with x appearing twice (f(u)=u²-2u), then quadratic∘linear (squaring a binomial), linear∘quadratic, sqrt∘linear, 1/x∘linear; always write the substituted form before expanding.",
+   "prior": [
+    {
+     "skill": "Polynomial multiplication, including squaring a binomial and distributing over a polynomial (not whole-expression substitution, which is taught here)",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate an expression at a number (numeric substitution)",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "fluent",
+     "role": "foundation"
+    },
+    {
+     "skill": "Chaining numerically",
+     "topic": "subgoal:composition-chain",
+     "level": "fluent",
+     "role": "foundation"
+    },
+    {
+     "skill": "Inner function acts first",
+     "topic": "subgoal:ring-notation-inner-first",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.properties.ignores-grouping-symbols",
+    "mc.functions-concept.composition-as-product",
+    "mc.functions-concept.partial-substitution"
+   ],
+   "standards": [
+    "HSF-BF.A.1.c",
+    "MA.912.F.3.4",
+    "2A.2D",
+    "P.2A"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "decompose-composite",
+   "stage": 2,
+   "order": 14,
+   "title": "Decompose a given function into a nontrivial outer and inner function, h=f∘g, with neither one the identity",
+   "new_element": "Decomposition of a function into a composite",
+   "cases": "(3x-1)⁵, sqrt(x²+4), 2^(x+1), 1/(x-7); include a non-unique decomposition; check by composing. State that h = h∘id is valid but does not meet the 'nontrivial' requirement.",
+   "prior": [
+    {
+     "skill": "Symbolic composition",
+     "topic": "subgoal:compose-symbolic",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.composition-order-reversed"
+   ],
+   "standards": [
+    "HSF-BF.A.1.c",
+    "P.2C",
+    "MA.912.F.3.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "composite-domain",
+   "stage": 2,
+   "order": 15,
+   "title": "Find the domain of a composite: x in the domain of g with g(x) in the domain of f",
+   "new_element": "Two-stage domain condition for composites",
+   "cases": "sqrt∘linear; 1/x∘x² and 1/x∘(x²+1), decided by the fact that x² ≥ 0 (no quadratic solving); then a case where the simplified formula hides the restriction: f(u)=u² with g(x)=sqrt(x-2). Answers in inequality or interval notation.",
+   "prior": [
+    {
+     "skill": "Symbolic composition",
+     "topic": "subgoal:compose-symbolic",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Radical domains",
+     "topic": "subgoal:radical-domain",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Denominator domains",
+     "topic": "subgoal:denominator-domain",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Intersection of input conditions",
+     "topic": "subgoal:combo-domain",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Squares of real numbers are never negative",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.rational-radical.drops-restriction-after-simplifying",
+    "mc.functions-concept.composite-domain-one-layer"
+   ],
+   "standards": [
+    "HSF-BF.A.1.c",
+    "HSF-IF.B.5",
+    "MA.912.F.3.4",
+    "2A.2D"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "justify-hidden-restrictions",
+   "stage": 3,
+   "order": 16,
+   "title": "Justify why domain restrictions of combined (and, in state scope, composite) functions survive simplification",
+   "new_element": "Function equality includes the domain, not just the formula",
+   "cases": "Core: (x²-1)/(x-1) vs x+1 with the factored form given; 3(x+2)/(x+2) vs 3. State-scope cases: f(u)=1/u with g(x)=1/x, where f(g(x)) simplifies to x but x=0 stays excluded; f(u)=u² with g(x)=sqrt(x-2).",
+   "prior": [
+    {
+     "skill": "Cancellation with a retained exclusion",
+     "topic": "subgoal:cancel-common-factor",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Quotient domains",
+     "topic": "subgoal:quotient-domain",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Composite domains (state-scope cases only; not required for the core cases)",
+     "topic": "subgoal:composite-domain",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.rational-radical.drops-restriction-after-simplifying"
+   ],
+   "standards": [
+    "HSF-BF.A.1.b",
+    "HSF-IF.B.5",
+    "MA.912.F.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "combine-and-solve-in-context",
+   "stage": 3,
+   "order": 17,
+   "title": "Build a combined function from linear, quadratic, polynomial or exponential models in context, state its domain, and use it to answer the question",
+   "new_element": "Using a combined function as a model, within its stated domain, to evaluate, solve or optimize in context",
+   "cases": "Total population as the sum of two given exponential models (evaluate; solve 'when does the total reach 50,000?' from a graph or table, calculator item); average cost A(x)=C(x)/x with x > 0 and whole-number limits; profit P(x)=R(x)-C(x) with a quadratic revenue, break-even from a graph, table or given factored form and the maximum at the vertex; a sum of two given polynomial models solved with technology. Domain: intersect the input domains, exclude zeros of any divisor, add contextual limits; write it in inequality, interval or set-builder notation (set-builder or a listed set for whole-number counts). Interpret each answer with units and check it lies in the domain. Each item is marked 'calculator' or 'no calculator'; algebraic quadratic solving is not assumed.",
+   "prior": [
+    {
+     "skill": "Combining rules",
+     "topic": "subgoal:combine-formulas",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Combined and quotient domains",
+     "topic": "subgoal:quotient-domain",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Interval and set-builder notation",
+     "topic": "subgoal:interval-notation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Vertex, zeros and maximum/minimum read from a quadratic's graph or vertex form",
+     "topic": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Track quantities and units through a multistep model",
+     "topic": "secondary-t6-02-reasoning-with-units-and-quantities",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Solve linear equations",
+     "topic": "secondary-t5-30-solving-linear-equations",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.context-domain-all-reals",
+    "mc.linear-functions.drops-start-value"
+   ],
+   "standards": [
+    "MA.912.F.3.2",
+    "MA.912.F.3.3",
+    "HSF-BF.A.1.b",
+    "HSF-IF.B.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "profit-cost-revenue",
+   "stage": 3,
+   "order": 18,
+   "title": "Model profit, cost and revenue in a spreadsheet: tabulate and graph R, C and P to find break-even, target profit, maximum revenue and profit, and minimum average cost",
+   "new_element": "A difference of two functions with business meaning, tabulated and graphed in a spreadsheet",
+   "cases": "Revenue R=px, then a quadratic R from a linear price-demand rule; cost C=F+vx; spreadsheet columns for x, R, C, P=R-C and C/x over sales volumes, then over successive months with changing volumes; graph R, C and P on one chart. Find break-even volumes, the volume for a target profit, maximum revenue, maximum profit (vertex) and the minimum average cost per item on the feasible domain. Calculator/spreadsheet items.",
+   "prior": [
+    {
+     "skill": "Combined functions in context with domain, solving and optimizing",
+     "topic": "subgoal:combine-and-solve-in-context",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Combining rules (difference of functions)",
+     "topic": "subgoal:combine-formulas",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.max-revenue-as-max-profit",
+    "mc.finance.revenue-treated-as-profit",
+    "mc.functions-concept.infeasible-vertex-as-optimum"
+   ],
+   "standards": [
+    "MA.912.FL.2.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "noncommutativity-argument",
+   "stage": 3,
+   "order": 19,
+   "title": "Justify that composition is not commutative in general: give a counterexample and a commuting special pair",
+   "new_element": "Counterexample argument against a universal claim about composition",
+   "cases": "A noncommuting linear pair (x+1 and 2x); a commuting pair of translations (x+2 and x+3); a pair whose two orders have different domains (sqrt(x) and x-3).",
+   "prior": [
+    {
+     "skill": "Symbolic composition",
+     "topic": "subgoal:compose-symbolic",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Inner-first reading of f∘g",
+     "topic": "subgoal:ring-notation-inner-first",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.composition-always-commutes",
+    "mc.functions-concept.composition-never-commutes"
+   ],
+   "standards": [
+    "HSF-BF.A.1.c",
+    "P.2B"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "choose-operation-context",
+   "stage": 3,
+   "order": 20,
+   "title": "Decide from a context whether a model needs an arithmetic combination or a composition",
+   "new_element": "Selecting the function operation from the context",
+   "cases": "Same-input cost components (fixed cost + per-mile cost) versus successive transformations (feet -> inches -> cost); whole-dollar values first.",
+   "prior": [
+    {
+     "skill": "Combining rules",
+     "topic": "subgoal:combine-formulas",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Symbolic composition",
+     "topic": "subgoal:compose-symbolic",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Dependent and independent variables in a context",
+     "topic": "secondary-t5-11-dependent-and-independent-variables",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.defaults-to-composition",
+    "mc.functions-concept.composition-flow-from-mention-order"
+   ],
+   "standards": [
+    "HSF-BF.A.1.b",
+    "HSF-BF.A.1.c",
+    "MA.912.F.3.3",
+    "MA.912.F.3.5",
+    "P.2A"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "context-unit-order",
+   "stage": 3,
+   "order": 21,
+   "title": "Model with composition in context: match the inner output quantity and unit to the outer input, explain why the other order is meaningless or different, and state a context domain",
+   "new_element": "Unit and quantity matching that fixes the order of composition",
+   "cases": "Weather balloon T(h(t)) in °F and feet; p(d)=pounds of dog food in d days with C(p)=cost in dollars; unit chains (inches -> feet -> yards). Discount-then-sales-tax is an optional case once Percent applications is done, with the order and taxable amount stated.",
+   "prior": [
+    {
+     "skill": "Choose combination vs composition",
+     "topic": "subgoal:choose-operation-context",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Track quantities and units through a multistep model",
+     "topic": "secondary-t6-02-reasoning-with-units-and-quantities",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Composite domains",
+     "topic": "subgoal:composite-domain",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.composition-order-reversed",
+    "mc.functions-concept.composition-always-commutes"
+   ],
+   "standards": [
+    "HSF-BF.A.1.c",
+    "MA.912.F.3.5",
+    "P.2A"
+   ],
+   "scope": "state"
+  }
+ ]
+}

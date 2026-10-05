@@ -1,0 +1,1296 @@
+{
+ "id": "secondary-t6-18-transformations-in-geometry",
+ "title": "Compositions of rigid motions (rigid transformations)",
+ "strand": "Geometry",
+ "grade": "HS",
+ "grade_note": "HS Geometry (commonly grades 9-10); early in a transformations-based Geometry sequence, after Grade 8 transformations and congruence (8.G.A.1-3) and the G-CO.A.1 definitions",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Explain a sequence of rigid motions as one mapping of the plane (apply the first motion, then the second to the image), read S∘T notation in the correct order, show with an example that changing the order can change the result, and describe the identity motion and how to undo a single motion and a sequence of motions."
+  },
+  {
+   "stage": 2,
+   "text": "Define each rigid motion precisely; construct a reflection in any line and a rotation about any center by any angle; write coordinate rules for reflections in y = x, y = -x, x = a and y = b and for rotations about any grid point; draw and compute the images of a figure under a sequence of two or three rigid motions, including glide reflections, showing the intermediate images; record what the sequence keeps and changes (lengths, angles, parallelism, orientation, fixed points); state which single motion equals two reflections in parallel or intersecting lines; describe the reflection, rotation and translation symmetries of polygons and patterns; and specify a sequence that maps one figure onto a congruent one."
+  },
+  {
+   "stage": 3,
+   "text": "Taking as given that each single rigid motion preserves distance and angle measure, prove that every finite sequence of rigid motions does as well; give a counterexample showing that a non-rigid map such as (x, y) -> (2x, y) does not; use preservation to decide whether two figures are congruent and to find unknown measures; and compute, undo and find sequences that include dilations about any center, checking the whole mapping with corresponding lengths and angles."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSG-CO.A.2",
+   "HSG-CO.A.3",
+   "HSG-CO.A.4",
+   "HSG-CO.A.5",
+   "HSG-CO.B.6",
+   "8.G.A.1",
+   "8.G.A.2",
+   "8.G.A.3"
+  ],
+  "teks": [
+   "G.3A",
+   "G.3B",
+   "G.3C",
+   "G.3D",
+   "G.6C"
+  ],
+  "best": [
+   "MA.912.GR.2.1",
+   "MA.912.GR.2.2",
+   "MA.912.GR.2.3",
+   "MA.912.GR.2.4",
+   "MA.912.GR.2.5",
+   "MA.912.GR.2.6"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t5-34-transformations-translations-reflections-rotations",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "plane-mapping",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-17-foundations-of-geometry-definitions-postulates-and-reasoning",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "rigid-vs-nonrigid",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-32-functions-concept-and-representations",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "plane-mapping",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t5-34-transformations-translations-reflections-rotations",
+   "from_stage": 3,
+   "to_stage": 2,
+   "to_subgoal": "coordinate-composition",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-35-congruence-via-transformations",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "find-sequence",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t5-36-dilations-and-similarity",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "dilation-compositions",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.geometry.rotational-symmetry-order-angle",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "figure-symmetries",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.geometry.tessellation-pattern",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "translation-symmetry",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "plane-mapping",
+   "stage": 1,
+   "order": 1,
+   "title": "A rigid motion maps every point of the plane",
+   "new_element": "A transformation as a function that assigns exactly one image to every point of the plane, not only to the drawn figure",
+   "cases": "Grade 8 motions only: translation; reflection in the x-axis or y-axis; 90° and 180° rotation about the origin, with the origin on, inside or off the figure; points off the drawn figure; points on the mirror line or at the center. Images under other lines or centers are supplied, not constructed, at this point.",
+   "prior": [
+    {
+     "skill": "Single translations, reflections in the axes and 90/180-degree rotations about the origin, for points and figures (8.G.A.1-3)",
+     "topic": "secondary-t5-34-transformations-translations-reflections-rotations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Function as a rule that gives exactly one output for each input (8.F.A.1)",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.transformation-moves-picture-not-points",
+    "mc.transformations.reflection-jumps-whole-figure",
+    "mc.transformations.rotates-about-wrong-center"
+   ],
+   "standards": [
+    "HSG-CO.A.2",
+    "8.G.A.1",
+    "G.3A",
+    "MA.912.GR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "compose-image-of-image",
+   "stage": 1,
+   "order": 2,
+   "title": "Composition as image of the image",
+   "new_element": "Composition: the second motion acts on the image produced by the first",
+   "cases": "Two motions of the same type; two of different types; labeled point paths P -> P' -> P''; intermediate figures supplied at first, then produced by the student; single-motion rules available on a reference card",
+   "prior": [
+    {
+     "skill": "Plane transformation as a point mapping",
+     "topic": "subgoal:plane-mapping",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Coordinate rules for one translation, axis reflection or 90/180-degree rotation about the origin (reference card allowed)",
+     "topic": "secondary-t5-34-transformations-translations-reflections-rotations",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.applies-sequence-steps-to-original"
+   ],
+   "standards": [
+    "HSG-CO.A.5",
+    "G.3B",
+    "MA.912.GR.2.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "composition-notation",
+   "stage": 1,
+   "order": 3,
+   "title": "Read composition notation in the right order",
+   "new_element": "The notation S∘T, meaning T is applied first",
+   "cases": "Words ('T followed by S'); S∘T notation (right to left, T first); arrow chains A -> A' -> A''; US notation r_line, R_(center, angle), T_vector",
+   "prior": [
+    {
+     "skill": "Composition as image of the image",
+     "topic": "subgoal:compose-image-of-image",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.composition-notation-read-left-to-right"
+   ],
+   "standards": [
+    "HSG-CO.A.5",
+    "G.3B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "order-matters",
+   "stage": 1,
+   "order": 4,
+   "title": "Changing the order can change the result",
+   "new_element": "Non-commutativity of composition: one unequal pair disproves 'order never matters', but commuting depends on the parameters, not only on the motion types",
+   "cases": "Pairs that fail to commute, with stated parameters: reflection in the x-axis and translation by (0,2); reflection in the x-axis and R_(O,90°). Pairs that commute: two translations; two rotations about the same center; reflections in two perpendicular lines; and mixed-type pairs that commute, such as reflection in the x-axis with translation by (3,0) (along the mirror line) and reflection in the x-axis with a 180° rotation about O (a point on the mirror line).",
+   "prior": [
+    {
+     "skill": "Composition notation",
+     "topic": "subgoal:composition-notation",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Single-motion coordinate rules (reference card allowed)",
+     "topic": "secondary-t5-34-transformations-translations-reflections-rotations",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.order-of-motions-always-matters",
+    "mc.transformations.order-of-motions-never-matters",
+    "mc.transformations.commutativity-decided-by-motion-types"
+   ],
+   "standards": [
+    "HSG-CO.A.5",
+    "G.3B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "identity-motion",
+   "stage": 1,
+   "order": 5,
+   "title": "The identity motion fixes every point",
+   "new_element": "The identity transformation as the mapping that fixes every point of the plane",
+   "cases": "Zero translation; 360° rotation; a supplied composition that returns every point; contrast with a symmetry that carries an unlabeled figure onto itself while moving its vertices",
+   "prior": [
+    {
+     "skill": "Plane transformation as a point mapping",
+     "topic": "subgoal:plane-mapping",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Composition as image of the image",
+     "topic": "subgoal:compose-image-of-image",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Line of symmetry (a figure landing on itself)",
+     "topic": "primary.geometry.recognize-symmetry-lines",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.identity-when-outline-lands-on-itself"
+   ],
+   "standards": [
+    "HSG-CO.A.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "single-inverse",
+   "stage": 1,
+   "order": 6,
+   "title": "Undo a single motion",
+   "new_element": "The inverse of a single rigid motion: the motion that, composed with it, gives the identity",
+   "cases": "Translation (opposite vector); rotation (same center and angle, opposite direction); reflection (the same reflection, self-inverse); checked by composing with the original and getting the identity on a labeled point",
+   "prior": [
+    {
+     "skill": "Identity motion",
+     "topic": "subgoal:identity-motion",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Composition as image of the image",
+     "topic": "subgoal:compose-image-of-image",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Parameters of each single motion (vector; center, angle, direction; mirror line)",
+     "topic": "secondary-t5-34-transformations-translations-reflections-rotations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.changes-mirror-line-to-undo-reflection",
+    "mc.transformations.undoes-rotation-by-repeating-it"
+   ],
+   "standards": [
+    "HSG-CO.A.2",
+    "G.3B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "inverse-sequence",
+   "stage": 1,
+   "order": 7,
+   "title": "Undo a sequence in reverse order",
+   "new_element": "The inverse of a composition: undo the steps in reverse order, inverting each one",
+   "cases": "Two-step sequences of the same and of different types; sequences where reverse order and original order happen to agree (two translations) and where they do not; finding a pre-image from a given image and sequence",
+   "prior": [
+    {
+     "skill": "Inverse of a single motion",
+     "topic": "subgoal:single-inverse",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Order matters",
+     "topic": "subgoal:order-matters",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Composition notation",
+     "topic": "subgoal:composition-notation",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.undoes-sequence-wrongly"
+   ],
+   "standards": [
+    "HSG-CO.A.5",
+    "G.3B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "motion-definitions",
+   "stage": 2,
+   "order": 8,
+   "title": "Define the three rigid motions precisely",
+   "new_element": "Precise definitions of reflection, rotation and translation in terms of segments, perpendicular bisectors, parallel lines, circles and angles (G-CO.A.4)",
+   "cases": "Reflection in a line l: l is the perpendicular bisector of PP', and points on l are fixed; rotation about C by angle θ: CP' = CP (P' on the circle centered at C through P) and angle PCP' = θ in the stated direction, C fixed; translation by a vector: every segment PP' is parallel to the vector (or on its line) with the same length and direction; use each definition to accept or reject a proposed image",
+   "prior": [
+    {
+     "skill": "Plane transformation as a point mapping",
+     "topic": "subgoal:plane-mapping",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Defining terms from undefined notions; precise definitions of angle, circle, perpendicular and parallel line, segment (G-CO.A.1); completed ancestor",
+     "topic": "secondary-t6-17-foundations-of-geometry-definitions-postulates-and-reasoning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Identify parallel and perpendicular lines; distance measured along the perpendicular",
+     "topic": "primary.geometry.lines-planes-parallel-perpendicular-intersecting",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Measure and draw angles with a protractor",
+     "topic": "primary.geometry.measuring-angles",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.opposite-sides-suffice-for-reflection",
+    "mc.transformations.names-motion-without-parameters"
+   ],
+   "standards": [
+    "HSG-CO.A.4",
+    "MA.912.GR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "general-reflection",
+   "stage": 2,
+   "order": 9,
+   "title": "Reflect in any line",
+   "new_element": "Constructing the image under a reflection in an arbitrary drawn line (any slope, any position) from the perpendicular-bisector definition",
+   "cases": "Vertical and horizontal lines other than the axes (x = a, y = b); lines of slope 1 or -1; a general drawn line, on and off the coordinate grid (for example y = 2x - 1); points on, near and far from the line; tracing paper, a set square or protractor for the perpendicular, or dynamic geometry; check each image against the definition (midpoint on the line, PP' perpendicular to it). No coordinate rules yet.",
+   "prior": [
+    {
+     "skill": "Definition of reflection via the perpendicular bisector",
+     "topic": "subgoal:motion-definitions",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Reflect a figure in a slanted line with tracing paper (t5-34 stage 2)",
+     "topic": "secondary-t5-34-transformations-translations-reflections-rotations",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Identify and draw perpendicular lines",
+     "topic": "primary.geometry.lines-planes-parallel-perpendicular-intersecting",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.reflects-not-perpendicular-to-line"
+   ],
+   "standards": [
+    "HSG-CO.A.4",
+    "HSG-CO.A.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "general-rotation",
+   "stage": 2,
+   "order": 10,
+   "title": "Rotate about any center by any angle",
+   "new_element": "Constructing the image under a rotation about an arbitrary center by an arbitrary angle from the definition (equal distance to the center, given directed angle)",
+   "cases": "90°, 180° and 270° about a grid point other than the origin, on or off the figure; non-quarter turns (30°, 45°, 60°, 120°) about any marked point, with compass and protractor, tracing paper or dynamic geometry; either direction; check each image with CP' = CP and angle PCP' = θ",
+   "prior": [
+    {
+     "skill": "Definition of rotation (circle about C, directed angle)",
+     "topic": "subgoal:motion-definitions",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Rotate a figure by any angle with tracing paper (t5-34 stage 2)",
+     "topic": "secondary-t5-34-transformations-translations-reflections-rotations",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Measure and draw angles with a protractor",
+     "topic": "primary.geometry.measuring-angles",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.rotation-angle-measured-at-vertex",
+    "mc.transformations.rotates-about-wrong-center"
+   ],
+   "standards": [
+    "HSG-CO.A.4",
+    "HSG-CO.A.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "line-reflection-rules",
+   "stage": 2,
+   "order": 11,
+   "title": "Coordinate rules for reflections in other lines",
+   "new_element": "Coordinate rules derived from the definition for reflections in y = x, y = -x, x = a and y = b",
+   "cases": "Derive (x, y) -> (y, x) for y = x and (x, y) -> (-y, -x) for y = -x from the perpendicular-bisector definition, after the constructions; (x, y) -> (2a - x, y) for x = a and (x, y) -> (x, 2b - y) for y = b; points in all four quadrants and on the line; check each rule against a constructed image",
+   "prior": [
+    {
+     "skill": "Reflect in any line",
+     "topic": "subgoal:general-reflection",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Coordinate rules for reflections in the axes (t5-34 stage 3)",
+     "topic": "secondary-t5-34-transformations-translations-reflections-rotations",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.coordinate-swap-as-motion-rule",
+    "mc.transformations.axis-rule-for-other-lines-or-centers"
+   ],
+   "standards": [
+    "HSG-CO.A.2",
+    "G.3A",
+    "MA.912.GR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "draw-composition",
+   "stage": 2,
+   "order": 12,
+   "title": "Draw the images of a sequence of motions",
+   "new_element": "Constructing intermediate and final images for a given multi-step sequence",
+   "cases": "Two motions, then three; asymmetric triangles and quadrilaterals; graph paper, patty paper or dynamic geometry; centers off the figure and off the origin; oblique mirror lines (y = x, y = -x and a general line); every intermediate image labeled",
+   "prior": [
+    {
+     "skill": "Composition notation",
+     "topic": "subgoal:composition-notation",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Reflect in any line",
+     "topic": "subgoal:general-reflection",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Rotate about any center by any angle",
+     "topic": "subgoal:general-rotation",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.applies-sequence-steps-to-original",
+    "mc.transformations.reflects-not-perpendicular-to-line",
+    "mc.transformations.rotates-about-wrong-center"
+   ],
+   "standards": [
+    "HSG-CO.A.5",
+    "G.3B",
+    "MA.912.GR.2.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "glide-reflection",
+   "stage": 2,
+   "order": 13,
+   "title": "The glide reflection",
+   "new_element": "The glide reflection, defined as a reflection in a line followed by a nonzero translation parallel to that line (the two steps commute)",
+   "cases": "Worked example first (footprints, a strip of letters); mirror line horizontal, vertical and y = x; both orders give the same image; contrast case: a reflection followed by a translation that is not parallel to the mirror line, such as reflection in the x-axis then translation by (0,3), which equals the single reflection in y = 1.5",
+   "prior": [
+    {
+     "skill": "Draw the images of a sequence",
+     "topic": "subgoal:draw-composition",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Order matters (parameters decide commuting)",
+     "topic": "subgoal:order-matters",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.glide-reflection-any-direction"
+   ],
+   "standards": [
+    "HSG-CO.A.5",
+    "G.3B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "coordinate-composition",
+   "stage": 2,
+   "order": 14,
+   "title": "Compute a composition with coordinate rules",
+   "new_element": "Executing a composition symbolically by chaining coordinate rules",
+   "cases": "Integer coordinates within -10 to 10; translations, reflections in the axes, 90° (either direction) and 180° rotations about the origin as the fluency set; reflections in y = x, y = -x, x = a and y = b once derived (accuracy only); record intermediate coordinates before abbreviating; two-step, then three-step sequences",
+   "prior": [
+    {
+     "skill": "Composition as image of the image",
+     "topic": "subgoal:compose-image-of-image",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Single-motion coordinate rules for translations, axis reflections and 90/180-degree rotations about the origin, including the signed addition and opposites they use (t5-34 stage 3)",
+     "topic": "secondary-t5-34-transformations-translations-reflections-rotations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Coordinate rules for reflections in other lines",
+     "topic": "subgoal:line-reflection-rules",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Plot and read points in all four quadrants",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.applies-sequence-steps-to-original",
+    "mc.transformations.reflect-negates-named-coordinate"
+   ],
+   "standards": [
+    "HSG-CO.A.5",
+    "G.3A",
+    "G.3B",
+    "MA.912.GR.2.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "non-origin-center-rules",
+   "stage": 2,
+   "order": 15,
+   "title": "Rules for rotations about any point",
+   "new_element": "Algebraic rules for rotations about a center (a, b) other than the origin, found by translating the center to the origin, rotating, and translating back",
+   "cases": "Given a preimage and its image under a 90°, 180° or 270° rotation (either direction) about a grid point (a, b): find the center (intersection of perpendicular bisectors of corresponding points) and the angle; write the rule with a numeric center first, for example center (1,1): (x, y) -> (2 - y, x), then in general form (x, y) -> (a - (y - b), b + (x - a)) and (x, y) -> (2a - x, 2b - y) for 180°; express it as a function T(x, y) from points to points; check with a third vertex. Dilation rules about (a, b) are owned by dilation-compositions.",
+   "prior": [
+    {
+     "skill": "Compute a composition with coordinate rules",
+     "topic": "subgoal:coordinate-composition",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Rotate about any center",
+     "topic": "subgoal:general-rotation",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Definition of rotation; perpendicular bisector of PP'",
+     "topic": "subgoal:motion-definitions",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Function as an input-output rule",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.rotation-center-shift-not-restored",
+    "mc.transformations.axis-rule-for-other-lines-or-centers"
+   ],
+   "standards": [
+    "MA.912.GR.2.1",
+    "G.3A"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "invariants-record",
+   "stage": 2,
+   "order": 16,
+   "title": "Record what a composition keeps",
+   "new_element": "An invariants table for a composition, based on measurement",
+   "cases": "Measure lengths, angle measures and parallelism before and after two-step and three-step sequences; record what stays the same (lengths, angle measures, betweenness, and parallelism of two lines transformed by the same sequence: if l ∥ m then l'' ∥ m'') and what may change (position, and direction relative to the fixed coordinate axes); note that the identity and fixed points keep their position",
+   "prior": [
+    {
+     "skill": "Draw the images of a sequence",
+     "topic": "subgoal:draw-composition",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Single motions preserve lengths, angles and parallel lines (observed, 8.G.A.1)",
+     "topic": "secondary-t5-34-transformations-translations-reflections-rotations",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Measure angles with a protractor",
+     "topic": "primary.geometry.measuring-angles",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.rigid-motion-always-relocates-figure",
+    "mc.transformations.misjudges-which-properties-are-kept"
+   ],
+   "standards": [
+    "HSG-CO.A.2",
+    "8.G.A.1",
+    "MA.912.GR.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "orientation-parity",
+   "stage": 2,
+   "order": 17,
+   "title": "Orientation under a sequence",
+   "new_element": "Orientation parity: each reflection reverses vertex order; translations and rotations keep it",
+   "cases": "Clockwise vs counterclockwise vertex order of labeled asymmetric triangles; zero, one, two and three reflections; glide reflection; reflection plus rotation; translation plus rotation",
+   "prior": [
+    {
+     "skill": "Invariants table",
+     "topic": "subgoal:invariants-record",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Draw the images of a sequence",
+     "topic": "subgoal:draw-composition",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.turned-or-flipped-copy-not-congruent",
+    "mc.transformations.rotation-or-dilation-reverses-orientation"
+   ],
+   "standards": [
+    "HSG-CO.A.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "fixed-points-composition",
+   "stage": 2,
+   "order": 18,
+   "title": "Fixed points of a composition",
+   "new_element": "The fixed-point set of a composition",
+   "cases": "Nonzero translation and glide reflection with a nonzero glide parallel to the mirror line (no fixed point); non-identity rotation (exactly one, the center); reflection, including a reflection plus a non-parallel translation that reduces to one reflection (a line); identity, such as a zero translation, a 360° rotation or a reflection done twice (the whole plane); no full classification of plane isometries required",
+   "prior": [
+    {
+     "skill": "Identity motion",
+     "topic": "subgoal:identity-motion",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Glide reflection",
+     "topic": "subgoal:glide-reflection",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Compute a composition with coordinate rules",
+     "topic": "subgoal:coordinate-composition",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.identity-when-outline-lands-on-itself",
+    "mc.transformations.every-rigid-motion-has-fixed-point"
+   ],
+   "standards": [
+    "HSG-CO.A.2",
+    "HSG-CO.A.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "two-reflections-parallel",
+   "stage": 2,
+   "order": 19,
+   "title": "Two reflections in parallel lines make a translation",
+   "new_element": "Reflections in two distinct parallel lines equal a translation perpendicular to the lines, by twice the distance between them, directed from the first line toward the second",
+   "cases": "Distinct vertical, horizontal and oblique parallel lines; the order of the lines reversed; coincident lines as the boundary case (the identity)",
+   "prior": [
+    {
+     "skill": "Draw the images of a sequence",
+     "topic": "subgoal:draw-composition",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Definition of reflection via the perpendicular bisector",
+     "topic": "subgoal:motion-definitions",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Identify parallel and perpendicular lines; distance measured along the perpendicular",
+     "topic": "primary.geometry.lines-planes-parallel-perpendicular-intersecting",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.order-of-motions-never-matters",
+    "mc.transformations.two-reflections-half-the-amount"
+   ],
+   "standards": [
+    "HSG-CO.A.4",
+    "HSG-CO.A.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "two-reflections-intersecting",
+   "stage": 2,
+   "order": 20,
+   "title": "Two reflections in intersecting lines make a rotation",
+   "new_element": "Reflections in two lines that meet at C equal a rotation about C by twice the directed angle from the first line to the second, taken modulo 360°",
+   "cases": "Perpendicular lines (180°, either order); the x-axis then y = x (90° counterclockwise) and the reverse order (90° clockwise); lines meeting at 30° (60° rotation), constructed with the general-reflection method",
+   "prior": [
+    {
+     "skill": "Two reflections in parallel lines",
+     "topic": "subgoal:two-reflections-parallel",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Rotate about any center by any angle",
+     "topic": "subgoal:general-rotation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Measure angles with a protractor",
+     "topic": "primary.geometry.measuring-angles",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Angle addition and angle relationships",
+     "topic": "secondary-t5-22-angle-relationships",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.order-of-motions-never-matters",
+    "mc.transformations.two-reflections-half-the-amount"
+   ],
+   "standards": [
+    "HSG-CO.A.4",
+    "HSG-CO.A.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "figure-symmetries",
+   "stage": 2,
+   "order": 21,
+   "title": "Describe the symmetries of a polygon",
+   "new_element": "The full set of rotations and reflections that carry a given figure onto itself, each named by its center and angle or by its mirror line (G-CO.A.3)",
+   "cases": "Non-square rectangle (two reflections, 180° rotation); non-square rhombus (reflections in its two diagonals, 180° rotation); parallelogram that is not a rectangle or rhombus (180° rotation only, no reflections); isosceles trapezoid that is not a parallelogram (one reflection, no nonidentity rotation); trapezoid that is not isosceles and not a parallelogram (no nonidentity symmetry); square; regular pentagon and hexagon (rotations by multiples of 360°/n, n reflections); order of each rotation symmetry",
+   "prior": [
+    {
+     "skill": "Lines of symmetry",
+     "topic": "primary.geometry.recognize-symmetry-lines",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Rotational symmetry: order and angle 360°/n",
+     "topic": "primary.geometry.rotational-symmetry-order-angle",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Rotations through 90°, 180°, 270° and 360°",
+     "topic": "primary.geometry.rotate-in-degrees",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Precise definitions of the three motions",
+     "topic": "subgoal:motion-definitions",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Measure angles with a protractor",
+     "topic": "primary.geometry.measuring-angles",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.every-trapezoid-assumed-reflection-symmetric",
+    "mc.transformations.diagonal-always-symmetry-line",
+    "mc.transformations.tests-only-quarter-and-half-turns"
+   ],
+   "standards": [
+    "HSG-CO.A.3",
+    "G.3D",
+    "MA.912.GR.2.3",
+    "MA.912.GR.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "symmetry-composition",
+   "stage": 2,
+   "order": 22,
+   "title": "Compose symmetries of a polygon",
+   "new_element": "Composing two symmetries of a figure gives another symmetry of that figure (beyond G-CO.A.3)",
+   "cases": "Rectangle, square, regular hexagon; rotation plus rotation, reflection plus reflection, reflection plus rotation; labeled vertices tracked throughout; optional, not required by any core sub-goal; Cayley tables and the classification of plane isometries remain out of scope",
+   "prior": [
+    {
+     "skill": "Symmetries of a polygon",
+     "topic": "subgoal:figure-symmetries",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Identity motion",
+     "topic": "subgoal:identity-motion",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Draw the images of a sequence",
+     "topic": "subgoal:draw-composition",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Two reflections in intersecting lines",
+     "topic": "subgoal:two-reflections-intersecting",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.two-reflections-give-reflection"
+   ],
+   "standards": [
+    "HSG-CO.A.3",
+    "MA.912.GR.2.3"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "translation-symmetry",
+   "stage": 2,
+   "order": 23,
+   "title": "Translation symmetry of patterns",
+   "new_element": "Symmetry of translation: a nonzero translation that maps a whole unbounded pattern onto itself",
+   "cases": "Strip (frieze) patterns and plane tessellations; the shortest translation vectors that map the whole pattern onto itself, their multiples and combinations; contrast with translating a single tile; why a bounded figure has no nonidentity translation symmetry; a tessellation's repeating unit linked to its translation, reflection and rotation symmetries; order of each symmetry: 2 for a reflection, n for a rotation through 360°/n, infinite for a nonzero translation",
+   "prior": [
+    {
+     "skill": "Symmetries of a polygon",
+     "topic": "subgoal:figure-symmetries",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Translation by a vector (definition)",
+     "topic": "subgoal:motion-definitions",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Repeating unit of a tessellation",
+     "topic": "primary.geometry.tessellation-pattern",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.strip-translation-symmetry-misapplied"
+   ],
+   "standards": [
+    "MA.912.GR.2.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "find-sequence",
+   "stage": 2,
+   "order": 24,
+   "title": "Find a sequence that maps one figure onto another",
+   "new_element": "Working backward from a target image to a fully specified sequence",
+   "cases": "Same orientation (translation and/or rotation suffice); opposite orientation (a reflection is needed, possibly a glide reflection); pairs that are not congruent; more than one valid sequence; on and off the coordinate plane; every parameter stated",
+   "prior": [
+    {
+     "skill": "Draw the images of a sequence",
+     "topic": "subgoal:draw-composition",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Compute a composition with coordinate rules (to check vertices)",
+     "topic": "subgoal:coordinate-composition",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Orientation parity",
+     "topic": "subgoal:orientation-parity",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Glide reflection",
+     "topic": "subgoal:glide-reflection",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Congruence as 'obtainable by a sequence of rigid motions' (8.G.A.2)",
+     "topic": "secondary-t5-35-congruence-via-transformations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.partial-match-as-whole-mapping",
+    "mc.transformations.turned-or-flipped-copy-not-congruent",
+    "mc.transformations.reflections-excluded-from-congruence"
+   ],
+   "standards": [
+    "HSG-CO.A.5",
+    "8.G.A.2",
+    "G.3C",
+    "MA.912.GR.2.1",
+    "MA.912.GR.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "rigid-vs-nonrigid",
+   "stage": 3,
+   "order": 25,
+   "title": "Disprove preservation with a counterexample",
+   "new_element": "A counterexample as a disproof that a transformation preserves distance or angle",
+   "cases": "Horizontal stretch (2x, y); dilation with scale factor 2 about the origin (keeps angle measures, doubles distances); shear (x + y, y); an axis-aligned rectangle that hides the failure (it keeps its right angles under (2x, y)); image angles measured with a protractor or software, no trigonometry needed; counterexample logic taught in-topic",
+   "prior": [
+    {
+     "skill": "Invariants table",
+     "topic": "subgoal:invariants-record",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Apply a coordinate rule to points",
+     "topic": "subgoal:coordinate-composition",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Short geometric argument with explicit reasons (t6-17 stage 2)",
+     "topic": "secondary-t6-17-foundations-of-geometry-definitions-postulates-and-reasoning",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "HSG-CO.A.2",
+    "MA.912.GR.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "distance-chain-proof",
+   "stage": 3,
+   "order": 26,
+   "title": "Prove that a composition preserves distance",
+   "new_element": "A general chain-of-equalities argument, d(S(T(P)), S(T(Q))) = d(T(P), T(Q)) = d(P, Q), for arbitrary points",
+   "cases": "Arbitrary points P and Q, including coincident points; two-step, then three-step sequences; preservation by each single motion stated as a premise (CCSSM HS Geometry assumes it)",
+   "prior": [
+    {
+     "skill": "Composition notation",
+     "topic": "subgoal:composition-notation",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Single motions preserve distance (accepted premise)",
+     "topic": "secondary-t5-34-transformations-translations-reflections-rotations",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Short argument with explicit reasons; transitivity of equality; arbitrary objects",
+     "topic": "secondary-t6-17-foundations-of-geometry-definitions-postulates-and-reasoning",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Counterexample vs general argument",
+     "topic": "subgoal:rigid-vs-nonrigid",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.proof-covers-only-drawn-case",
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "HSG-CO.A.2",
+    "MA.912.GR.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "angle-chain-proof",
+   "stage": 3,
+   "order": 27,
+   "title": "Prove that a composition preserves angle measure",
+   "new_element": "The chain argument applied to angle measure, separated from orientation",
+   "cases": "Arbitrary nondegenerate angles given by three points; a sequence containing a reflection; ordinary angle measure distinguished from orientation",
+   "prior": [
+    {
+     "skill": "Distance chain argument",
+     "topic": "subgoal:distance-chain-proof",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Orientation parity",
+     "topic": "subgoal:orientation-parity",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Single motions preserve angle measure (accepted premise)",
+     "topic": "secondary-t5-34-transformations-translations-reflections-rotations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.step-without-reason",
+    "mc.transformations.measures-change-when-figure-faces-another-way"
+   ],
+   "standards": [
+    "HSG-CO.A.2",
+    "MA.912.GR.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "closure-finite",
+   "stage": 3,
+   "order": 28,
+   "title": "Any finite sequence is again a rigid motion",
+   "new_element": "Closure: a composition of finitely many rigid motions is itself a rigid motion",
+   "cases": "Three motions, then any finite number, by repeating the two-step argument; no induction notation; the result need not be a single translation, rotation or reflection (it may be a glide reflection)",
+   "prior": [
+    {
+     "skill": "Distance chain argument",
+     "topic": "subgoal:distance-chain-proof",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Angle chain argument",
+     "topic": "subgoal:angle-chain-proof",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.errors-accumulate-in-compositions",
+    "mc.transformations.composition-must-be-one-basic-motion"
+   ],
+   "standards": [
+    "HSG-CO.A.5",
+    "HSG-CO.B.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "congruence-decision",
+   "stage": 3,
+   "order": 29,
+   "title": "Decide congruence by a witness or an obstruction",
+   "new_element": "Congruence decided by a rigid-motion sequence (witness) or a non-preserved distance (obstruction) (G-CO.B.6)",
+   "cases": "Labeled polygons including mirror-image pairs; positive cases need a mapping sequence; negative cases need a changed distance; equal angles alone are not enough (scaled pairs); naming corresponding sides and angles of congruent figures",
+   "prior": [
+    {
+     "skill": "Find a sequence that maps one figure onto another",
+     "topic": "subgoal:find-sequence",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Closure under finite composition",
+     "topic": "subgoal:closure-finite",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Congruence via transformations (8.G.A.2)",
+     "topic": "secondary-t5-35-congruence-via-transformations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.turned-or-flipped-copy-not-congruent",
+    "mc.transformations.equal-angles-prove-congruence"
+   ],
+   "standards": [
+    "HSG-CO.B.6",
+    "G.6C",
+    "MA.912.GR.2.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "invariance-unknowns",
+   "stage": 3,
+   "order": 30,
+   "title": "Use preserved measures to find unknowns",
+   "new_element": "Invariance as a problem-solving tool: transferring known measures through a sequence instead of recomputing them",
+   "cases": "Missing side or angle in the image after a two-step or three-step sequence; missing measure in the preimage given the image; some items given on coordinates, most solvable without computing images; contexts such as quilt blocks, tile patterns and mini-golf bank shots",
+   "prior": [
+    {
+     "skill": "Closure under finite composition",
+     "topic": "subgoal:closure-finite",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Compute a composition with coordinate rules (coordinate items only)",
+     "topic": "subgoal:coordinate-composition",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.misjudges-which-properties-are-kept",
+    "mc.transformations.remeasures-after-rigid-motion"
+   ],
+   "standards": [
+    "HSG-CO.B.6",
+    "G.6C",
+    "MA.912.GR.2.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "dilation-compositions",
+   "stage": 3,
+   "order": 31,
+   "title": "Compositions that include dilations about any center",
+   "new_element": "The dilation rule about any center, D_(a,b),k: (x, y) -> (a + k(x - a), b + k(y - b)), used inside compositions",
+   "cases": "Positive scale factors only (k > 0). (1) Compute and draw images under two dilations with the same or different centers (the scale factors multiply) and under dilations mixed with translations, reflections or rotations, in either order; (2) find pre-images by applying the inverses (factor 1/k, same center) in reverse order; (3) given a preimage and image, identify the center (where lines through corresponding points meet) and the scale factor, and work backward, on the coordinate plane and in non-coordinate diagrams, to a fully specified dilation and rigid-motion sequence. Verify the whole mapping with corresponding lengths (ratio k) and angles (equal).",
+   "prior": [
+    {
+     "skill": "Dilation about a center: center-ray construction and the origin rule (kx, ky) (t5-36 stage 1)",
+     "topic": "secondary-t5-36-dilations-and-similarity",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Undo a sequence in reverse order",
+     "topic": "subgoal:inverse-sequence",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Find a sequence that maps one figure onto another",
+     "topic": "subgoal:find-sequence",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Translate a center to the origin and back (rules about any point)",
+     "topic": "subgoal:non-origin-center-rules",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Counterexample: dilations are not rigid",
+     "topic": "subgoal:rigid-vs-nonrigid",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.adds-scale-factors-in-composition",
+    "mc.transformations.undoes-sequence-wrongly",
+    "mc.transformations.undoes-single-motion-wrongly",
+    "mc.transformations.dilation-center-ignored"
+   ],
+   "standards": [
+    "G.3B",
+    "G.3C",
+    "MA.912.GR.2.1",
+    "MA.912.GR.2.3"
+   ],
+   "scope": "state"
+  }
+ ]
+}

@@ -1,0 +1,548 @@
+{
+ "id": "secondary-t6-12-solving-quadratic-equations",
+ "title": "Solving quadratic equations by square roots and factoring (real solutions)",
+ "strand": "Algebra & Modeling",
+ "grade": "HS",
+ "grade_note": "HS Algebra 1 (Grade 9; Grade 8 in accelerated pathways, e.g. Texas Grade 8 Algebra I). Real solutions only.",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Identify a quadratic equation and name a, b, c after simplifying; explain why a product equal to 0 forces at least one factor to be 0 and why this fails when the product is not 0; explain why x^2 = q has two, one or no real solutions depending on the sign of q; solve (x - h)^2 = q with q a perfect square by treating x - h as one unit."
+  },
+  {
+   "stage": 2,
+   "text": "Solve quadratic equations with real solutions by taking square roots (isolating the square first) and by factoring (GCF, monic, non-monic, difference of squares, perfect squares), rewriting to zero form first and dividing only by known nonzero quantities; give exact solution sets (any equivalent exact form is correct), rewrite ± radical expressions in simplified radical form, and give decimals to the nearest hundredth when asked."
+  },
+  {
+   "stage": 3,
+   "text": "Check solutions by substitution into the original equation and explain why a successful check verifies a solution but does not show that all solutions were found; solve a supplied contextual quadratic model (factorable or square-root form) and keep or reject each root using the model's domain and units."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSA-REI.B.4",
+   "HSA-REI.B.4.b",
+   "HSA-REI.A.1",
+   "HSA-SSE.A.2",
+   "HSA-SSE.A.1.b"
+  ],
+  "teks": [
+   "A.8A",
+   "A.11A",
+   "8A.8A",
+   "8A.11A",
+   "2A.4D"
+  ],
+  "best": [
+   "MA.912.AR.3.1",
+   "MA.912.NSO.1.4"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t5-30-solving-linear-equations",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "quad-standard-form-id",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-05-factoring-polynomials",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "factor-and-solve",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-03-radicals-and-rational-exponents",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "simplify-radical-solutions",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "quad-standard-form-id",
+   "stage": 1,
+   "order": 1,
+   "title": "Identify a quadratic equation and its coefficients a, b, c",
+   "new_element": "A quadratic equation is classified by a nonzero x^2 coefficient after simplifying",
+   "cases": "Standard form ax^2 + bx + c = 0 with a ≠ 0; missing b or c (2x^2 - 5 = 0, b = 0); negative coefficients; an apparent quadratic that becomes linear after simplifying (x^2 + 3x = x^2 + 7). Integer coefficients, |coefficient| ≤ 12. No calculator.",
+   "prior": [
+    {
+     "skill": "Combine like terms and read the coefficients of a polynomial",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Equivalent equations have the same solutions (A-REI.A.1)",
+     "topic": "secondary-t5-30-solving-linear-equations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.integers.minus-sign-detached-from-term",
+    "mc.quadratic-polynomial.quadratic-when-x2-vanishes"
+   ],
+   "standards": [
+    "HSA-REI.B.4",
+    "HSA-SSE.A.1.a",
+    "A.8A",
+    "MA.912.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "zero-product-property",
+   "stage": 1,
+   "order": 2,
+   "title": "Explain the zero product property and why it works only for a product equal to 0",
+   "new_element": "If AB = 0 then A = 0 or B = 0 (the 'or' logic), and this holds only for 0",
+   "cases": "Numerical products first (a·b = 0 versus a·b = 6); then two symbolic factors; either factor or both factors equal to 0; contrast with a nonzero product, e.g. (x - 3)(x - 5) = 2, and with a sum. No calculator.",
+   "prior": [
+    {
+     "skill": "Signed multiplication; a product with a factor 0 is 0 and a product of nonzero numbers is never 0 (7.NS.A.2)",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.zero-product-nonzero-side"
+   ],
+   "standards": [
+    "HSA-REI.B.4.b",
+    "HSA-REI.A.1",
+    "A.8A",
+    "MA.912.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "square-branches",
+   "stage": 1,
+   "order": 3,
+   "title": "Solve x^2 = p by inspection and explain the two, one or no real solutions",
+   "new_element": "The ± pair of solutions of x^2 = p, with the sign of p deciding two, one or no real solutions",
+   "cases": "p a perfect square (49, 0.25, 9/16): two solutions ±√p; p = 0: one solution; p < 0: no real solution; ax^2 = c with a perfect-square quotient (divide first). Contrast √9 = 3 with the two solutions of x^2 = 9. No calculator.",
+   "prior": [
+    {
+     "skill": "Square roots of perfect squares and the principal square-root symbol (8.EE.A.2)",
+     "topic": "secondary-t5-28-square-roots-and-cube-roots",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "The square of a real number is never negative",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Divide both sides of an equation by a nonzero constant (for ax^2 = c)",
+     "topic": "secondary-t5-30-solving-linear-equations",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.principal-root-as-plus-minus",
+    "mc.quadratic-polynomial.only-positive-root",
+    "mc.quadratic-polynomial.no-solution-vs-no-real"
+   ],
+   "standards": [
+    "HSA-REI.B.4.b",
+    "A.8A",
+    "MA.912.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "binomial-as-unit",
+   "stage": 1,
+   "order": 4,
+   "title": "Solve (x - h)^2 = q by treating x - h as a single unit (q a perfect square)",
+   "new_element": "Treat a binomial as one unit under the square, giving two linear equations x - h = ±√q (A-SSE.A.1.b)",
+   "cases": "q a perfect square giving two rational solutions ((x - 3)^2 = 16); q = 0 (a repeated root); q < 0 (no real solution); signs of h both ways ((x + 2)^2 = 9). Compare once with the valid but longer route of expanding, rearranging and factoring. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:square-branches",
+     "topic": "subgoal:square-branches",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solve one- and two-step linear equations with signed answers",
+     "topic": "secondary-t5-30-solving-linear-equations",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.expressions.multiplies-sums-part-by-part",
+    "mc.quadratic-polynomial.expands-before-solving-squared-binomial",
+    "mc.quadratic-polynomial.only-positive-root"
+   ],
+   "standards": [
+    "HSA-REI.B.4.b",
+    "HSA-SSE.A.1.b",
+    "A.8A",
+    "MA.912.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "solve-factored-form",
+   "stage": 2,
+   "order": 5,
+   "title": "Solve an equation already written as a product of linear factors equal to 0",
+   "new_element": "Turn a zero-product equation into separate linear equations and collect their solutions into a solution set",
+   "cases": "(x - a)(x - b) = 0; x(x - 4) = 0 (zero root); (2x + 3)(x - 1) = 0 (fractional root); (x - 3)^2 = 0 (repeated root); a nonzero constant factor, 3(x - 2)(x + 5) = 0. Optional transfer beyond quadratics, not assessed: three linear factors, x(x - 1)(x + 2) = 0. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:zero-product-property",
+     "topic": "subgoal:zero-product-property",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Solve ax + b = 0 with signed and fractional answers",
+     "topic": "secondary-t5-30-solving-linear-equations",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.all-factors-zero",
+    "mc.quadratic-polynomial.lost-factor-zero",
+    "mc.quadratic-polynomial.wrong-sign-zero-factor",
+    "mc.quadratic-polynomial.constant-factor-as-zero"
+   ],
+   "standards": [
+    "HSA-REI.B.4.b",
+    "A.8A",
+    "MA.912.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "zero-form",
+   "stage": 2,
+   "order": 6,
+   "title": "Rewrite an equation into the form ax^2 + bx + c = 0 before factoring or using the formula",
+   "new_element": "Getting 0 on one side as the required starting form for factoring and the formula",
+   "cases": "Terms on both sides (2x^2 + 3 = 5x); parentheses (x(x + 1) = 6); missing terms; integer coefficients first, then simple rational coefficients; re-check a ≠ 0. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:quad-standard-form-id",
+     "topic": "subgoal:quad-standard-form-id",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Collect like terms and expand products",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Equation-preserving moves on both sides",
+     "topic": "secondary-t5-30-solving-linear-equations",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.abc-before-standard-form",
+    "mc.quadratic-polynomial.zero-product-nonzero-side"
+   ],
+   "standards": [
+    "HSA-REI.A.1",
+    "HSA-REI.B.4.b",
+    "A.8A",
+    "MA.912.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "factor-and-solve",
+   "stage": 2,
+   "order": 7,
+   "title": "Solve monic and difference-of-squares quadratics by factoring",
+   "new_element": "Using a factorization of the expression as a complete route to the solutions of the equation",
+   "cases": "x^2 + x = 6; x^2 - 5x = 14; x^2 = 4x (GCF, keep x = 0); x^2 - 9 = 0; x^2 - 6x + 9 = 0 (repeated root). Integer coefficients, |coefficient| ≤ 30. Method comparison: solve x^2 - 9 = 0 both by factoring and by square roots and discuss which is shorter. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:zero-form",
+     "topic": "subgoal:zero-form",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:solve-factored-form",
+     "topic": "subgoal:solve-factored-form",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Factor GCF, monic trinomials, difference of squares and perfect-square trinomials",
+     "topic": "secondary-t6-05-factoring-polynomials",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.omits-nonzero-divisor-condition",
+    "mc.quadratic-polynomial.no-integer-factors-no-roots"
+   ],
+   "standards": [
+    "HSA-REI.B.4.b",
+    "HSA-SSE.A.2",
+    "A.8A",
+    "MA.912.AR.3.1",
+    "8A.8A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "nonmonic-and-constant-factor",
+   "stage": 2,
+   "order": 8,
+   "title": "Solve non-monic and constant-factor quadratics by factoring, dividing only by known nonzero quantities",
+   "new_element": "Divide an equation only by a known nonzero quantity; before dividing by an expression containing x, separately consider where that expression equals 0",
+   "cases": "2x^2 - 8x - 10 = 0 (divide by the constant 2 first); 3x^2 - 12x = 0 (factor 3x(x - 4) = 0); x^2 = 4x handled by cases: if x = 0 it is a solution; if x ≠ 0, dividing by x gives x = 4; 3x^2 + 5x - 2 = 0 (ac method or grouping); 4x^2 - 25 = 0. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:factor-and-solve",
+     "topic": "subgoal:factor-and-solve",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Factor ax^2 + bx + c with a ≠ 1",
+     "topic": "secondary-t6-05-factoring-polynomials",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.omits-nonzero-divisor-condition",
+    "mc.quadratic-polynomial.constant-factor-as-zero"
+   ],
+   "standards": [
+    "HSA-REI.B.4.b",
+    "HSA-REI.A.1",
+    "HSA-SSE.A.2",
+    "A.8A",
+    "MA.912.AR.3.1",
+    "8A.8A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sqrt-method-nonsquare",
+   "stage": 2,
+   "order": 9,
+   "title": "Solve by taking square roots after isolating the square, including non-perfect-square right sides",
+   "new_element": "Isolate the squared expression before taking square roots",
+   "cases": "x^2 = 12; 2(x - 3)^2 = 10; a(x - h)^2 + k = c; right side positive, zero or negative after isolating; exact answers such as 3 ± √5 or ±√12 are correct (any equivalent exact form; rewriting is taught at simplify-radical-solutions). Method comparison: x^2 - 12 = 0 does not factor over the integers, but square roots still work. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:binomial-as-unit",
+     "topic": "subgoal:binomial-as-unit",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signed and fractional linear steps (add, divide both sides)",
+     "topic": "secondary-t5-30-solving-linear-equations",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.only-positive-root",
+    "mc.exponential-log.operates-on-part-of-side"
+   ],
+   "standards": [
+    "HSA-REI.B.4.b",
+    "A.8A",
+    "MA.912.AR.3.1",
+    "8A.8A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "simplify-radical-solutions",
+   "stage": 2,
+   "order": 10,
+   "title": "Rewrite irrational solutions in simplified radical form and approximate them as decimals",
+   "new_element": "Rewriting a ± radical expression as an equivalent simpler exact form (including dividing every term by a common denominator)",
+   "cases": "±√12 = ±2√3; -2 ± √12 = -2 ± 2√3 ≈ 1.46 or -5.46; (6 ± √20)/2 = 3 ± √5; 3 ± √8 = 3 ± 2√2 (equivalent exact forms); rounding to the nearest hundredth only after the exact form. Exact rewriting: no calculator. Decimal approximation: calculator allowed. Per P26, simplified radical form is the standard presentation taught here, but on solving items any equivalent exact form is scored correct; this sub-goal assesses the rewriting and the equivalence itself.",
+   "prior": [
+    {
+     "skill": "Simplify square roots by taking out square factors (√48 = 4√3) and approximate them",
+     "topic": "secondary-t6-03-radicals-and-rational-exponents",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:sqrt-method-nonsquare",
+     "topic": "subgoal:sqrt-method-nonsquare",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.rounded-value-treated-as-exact",
+    "mc.expressions.divides-a-selected-numerator-term-only",
+    "mc.expressions.rejects-equivalent-non-final-forms"
+   ],
+   "standards": [
+    "HSA-REI.B.4.b",
+    "A.11A",
+    "MA.912.NSO.1.4",
+    "MA.912.AR.3.1",
+    "8A.11A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "check-substitution",
+   "stage": 3,
+   "order": 11,
+   "title": "Check rational solutions by substitution into the original equation and explain why this verifies them",
+   "new_element": "Substitution as an independent check, with each root checked separately",
+   "cases": "Positive, negative, zero and fractional candidates; equations with terms on both sides; deliberately wrong candidates; each root checked as its own value of x. No calculator.",
+   "prior": [
+    {
+     "skill": "Evaluate expressions at signed and fractional values (6.EE.A.2.c)",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "A solution is a value that makes the equation true (6.EE.B.5)",
+     "topic": "secondary-t5-30-solving-linear-equations",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Signed arithmetic with parentheses",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.integers.negative-substitution-without-grouping",
+    "mc.linear-equations.derived-equation-check-proves-original",
+    "mc.systems.variable-different-values"
+   ],
+   "standards": [
+    "HSA-REI.A.1",
+    "HSA-REI.B.4",
+    "A.8A",
+    "MA.912.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "completeness-vs-checking",
+   "stage": 3,
+   "order": 12,
+   "title": "Explain why a successful check does not show that all solutions were found",
+   "new_element": "Completeness requires a solution-preserving, exhaustive argument, not only checks",
+   "cases": "Lost x = 0 after dividing by x without the x = 0 case; lost negative branch after taking square roots; repeated roots; full zero-product and square-root case lists as the completeness argument. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:zero-product-property",
+     "topic": "subgoal:zero-product-property",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal:square-branches",
+     "topic": "subgoal:square-branches",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:nonmonic-and-constant-factor",
+     "topic": "subgoal:nonmonic-and-constant-factor",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:check-substitution",
+     "topic": "subgoal:check-substitution",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.checked-candidates-prove-completeness"
+   ],
+   "standards": [
+    "HSA-REI.A.1",
+    "HSA-REI.B.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "context-interpret",
+   "stage": 3,
+   "order": 13,
+   "title": "Solve a supplied contextual quadratic and interpret or reject its roots",
+   "new_element": "Filtering and interpreting roots with the model's domain and units",
+   "cases": "Equation, variable meaning, units and domain given, solvable by factoring or square roots: projectile h = -16t^2 + 32t + 48 = 0 (feet, seconds; factors as -16(t - 3)(t + 1)); dropped object -16t^2 + 144 = 0 or -4.9t^2 + 20 = 0 (meters, seconds; t ≈ 2.02); rectangle w(w + 3) = 40 (feet, square feet); revenue in dollars with factorable model. Reject negative time or length; keep a negative root when the context allows it (e.g. a temperature or a position left of a reference point). Round to the stated place. Exact solving: no calculator; decimal approximation: calculator allowed. Contexts that need the quadratic formula extend this in secondary-t6-12b (write-quadratic-from-context).",
+   "prior": [
+    {
+     "skill": "subgoal:factor-and-solve",
+     "topic": "subgoal:factor-and-solve",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:sqrt-method-nonsquare",
+     "topic": "subgoal:sqrt-method-nonsquare",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:check-substitution",
+     "topic": "subgoal:check-substitution",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Interpret variables and units in a given expression",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.rejects-valid-context-solutions",
+    "mc.functions-concept.context-domain-all-reals"
+   ],
+   "standards": [
+    "HSA-REI.B.4.b",
+    "HSA-SSE.A.1.a",
+    "A.8A",
+    "MA.912.AR.3.1"
+   ],
+   "scope": "core"
+  }
+ ]
+}

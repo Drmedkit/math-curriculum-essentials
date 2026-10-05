@@ -1,0 +1,865 @@
+{
+ "id": "secondary-t5-17-operations-with-rational-numbers",
+ "title": "Add and subtract rational numbers",
+ "strand": "Algebra & Modeling",
+ "grade": "7",
+ "grade_note": "7 (integer-only slice: Grade 6 on the Texas/Florida path)",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Represent sums and differences of rational numbers as directed moves on a number line and, for integers, with two-color counters (zero pairs); explain why p + (-p) = 0, why p - q = p + (-q), and why the distance between p and q is |p - q| as distinct from the signed change; and describe a real-world situation ($, °F, feet) that a given signed sum or difference represents."
+  },
+  {
+   "stage": 2,
+   "text": "Add and subtract positive and negative rational numbers (integers, fractions, mixed numbers, decimals, and 0) accurately and efficiently without a model, justifying the sign of each result (for example by comparing numerators after rewriting over a common denominator), and use the properties of addition, after rewriting subtraction as adding the opposite, to reorder and regroup a calculation."
+  },
+  {
+   "stage": 3,
+   "text": "Check a claimed sum or difference with a number line, counters or the inverse addition, and say what the check does and does not show; solve one-step real-world addition and subtraction problems with signed rational numbers and interpret the sign and units of the result."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "7.NS.A.1.a",
+   "7.NS.A.1.b",
+   "7.NS.A.1.c",
+   "7.NS.A.1.d",
+   "7.NS.A.3",
+   "7.EE.B.3"
+  ],
+  "teks": [
+   "6.3C",
+   "6.3D",
+   "7.3A",
+   "7.3B",
+   "6A.3E",
+   "6A.3F",
+   "7A.3A",
+   "6A.3D"
+  ],
+  "best": [
+   "MA.6.NSO.4.1",
+   "MA.7.NSO.2.2",
+   "MA.7.NSO.2.3"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t5-07-negative-numbers-and-the-number-line",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "directed-addition",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.fractions.unlike-fractions",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "fraction-add-sub-signed",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "decimal-add-sub-signed",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.fractions.fraction-decimal-simple",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "mixed-format-operands",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "minus-sign-roles",
+   "stage": 1,
+   "order": 1,
+   "title": "[A] Distinguish the three roles of the minus sign",
+   "new_element": "Read each minus sign by its role: binary subtraction, sign of a number, or the opposite of",
+   "cases": "Subtraction (5 - 2), a negative numeral (-3), and opposite-of (-(-0.5)). Expressions mixing them, such as -0.5 - (-1/4) and -(-3). Magnitudes up to 10 with integers, halves, quarters and tenths.",
+   "prior": [
+    {
+     "skill": "Identify opposites and -(-a) = a on a signed number line",
+     "topic": "secondary-t5-07-negative-numbers-and-the-number-line",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read subtraction expressions with parentheses",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.integers.minus-sign-means-negative",
+    "mc.integers.minus-sign-only-subtract"
+   ],
+   "standards": [
+    "7.NS.A.1.b",
+    "7.NS.A.1.c"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "zero-pairs",
+   "stage": 1,
+   "order": 2,
+   "title": "[A] Opposite quantities combine to make 0",
+   "new_element": "Additive inverse: p + (-p) = 0",
+   "cases": "Integers with two-color counters (Grade 6 slice on the TX/FL path). Contexts: owing and paying back dollars, rising and falling in feet. Extend to 3.5 + (-3.5) and -3/4 + 3/4 on the number line. Contrast with -3/4 + (-3/4).",
+   "prior": [
+    {
+     "skill": "Signed numbers describe opposite quantities relative to 0 (6.NS.C.5)",
+     "topic": "primary.numbers.negative-numbers-introduction",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Opposites on the number line",
+     "topic": "secondary-t5-07-negative-numbers-and-the-number-line",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Roles of the minus sign",
+     "topic": "subgoal:minus-sign-roles",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.integers.adds-magnitudes-with-unfixed-sign",
+    "mc.integers.two-negatives-positive-in-addition"
+   ],
+   "standards": [
+    "7.NS.A.1.a",
+    "7.NS.A.1.b",
+    "6.3C",
+    "MA.6.NSO.4.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "directed-addition",
+   "stage": 1,
+   "order": 3,
+   "title": "[A] Add signed numbers as directed moves on the number line",
+   "new_element": "Directed-segment model: p + q is the point |q| from p, moving right if q > 0 and left if q < 0",
+   "cases": "(a) both positive; (b) both negative; (c) opposite signs with |p| > |q|; (d) opposite signs crossing 0; (e) result 0; (f) adding 0. Integers -20..20 first (Grade 6 slice on the TX/FL path), then halves, quarters and tenths on a scaled line. Horizontal and vertical (thermometer) lines.",
+   "prior": [
+    {
+     "skill": "Additive inverse",
+     "topic": "subgoal:zero-pairs",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Locate and order signed rationals; absolute value as distance from 0",
+     "topic": "secondary-t5-07-negative-numbers-and-the-number-line",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Locate fractions on a scaled number line",
+     "topic": "primary.fractions.fractions-on-number-line",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Simple positive fraction lengths (halves, quarters)",
+     "topic": "primary.fractions.add-subtract-like-denominators",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.integers.jump-direction-single-cue",
+    "mc.integers.addition-direction-from-first-addend",
+    "mc.integers.jump-not-from-first-number"
+   ],
+   "standards": [
+    "7.NS.A.1.b",
+    "6.3C",
+    "MA.6.NSO.4.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "subtract-as-add-opposite",
+   "stage": 1,
+   "order": 4,
+   "title": "[A] Subtraction as adding the opposite",
+   "new_element": "Rewrite p - q as p + (-q)",
+   "cases": "(a) positive minus a larger positive (3 - 8); (b) negative minus positive (-3 - 5); (c) positive minus negative (4 - (-6)); (d) negative minus negative, both orders (-2 - (-7), -7 - (-2)); (e) subtracting 0. Integer cases first (Grade 6 slice on the TX/FL path), then halves and quarters. Shown on the number line, with two-color counters (add zero pairs so there is something to take away), and through the unknown addend.",
+   "prior": [
+    {
+     "skill": "Directed-segment addition",
+     "topic": "subgoal:directed-addition",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Roles of the minus sign",
+     "topic": "subgoal:minus-sign-roles",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Subtraction as an unknown addend",
+     "topic": "primary.numbers.number-bonds",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Opposite of the opposite, -(-a) = a",
+     "topic": "secondary-t5-07-negative-numbers-and-the-number-line",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.integers.jump-direction-single-cue",
+    "mc.integers.minus-sign-only-subtract"
+   ],
+   "standards": [
+    "7.NS.A.1.c",
+    "6.3C",
+    "MA.6.NSO.4.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "distance-abs-difference",
+   "stage": 1,
+   "order": 5,
+   "title": "[A] Distance between two rational numbers is |p - q|, contrasted with signed change",
+   "new_element": "Distance as the absolute value of a difference, distinct from the signed change final - initial",
+   "cases": "Points on the same side of 0 (-9 and -2) and on opposite sides (-4 and 7). Each context item asks for the signed change (final minus initial), which can be negative, and the distance |p - q|, which never is. Falling temperatures in °F, a decreasing account balance in $, rising and falling elevations in feet (Death Valley -282 ft, Mount Whitney 14,505 ft).",
+   "prior": [
+    {
+     "skill": "Subtraction as adding the opposite",
+     "topic": "subgoal:subtract-as-add-opposite",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Absolute value as distance from 0",
+     "topic": "secondary-t5-07-negative-numbers-and-the-number-line",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.integers.records-negative-quantity-unsigned",
+    "mc.integers.distance-reported-negative",
+    "mc.integers.gap-across-zero-subtracts-magnitudes"
+   ],
+   "standards": [
+    "7.NS.A.1.c"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "negative-mixed-number-meaning",
+   "stage": 1,
+   "order": 6,
+   "title": "[A] A negative mixed number is the opposite of the whole mixed number",
+   "new_element": "A leading negative sign applies to the whole mixed numeral",
+   "cases": "Magnitudes below 10, denominators 2, 3, 4, 5, 8 and 10. Locate between consecutive integers; convert to an improper fraction with explicit parentheses: -2 1/4 = -(2 + 1/4) = -9/4.",
+   "prior": [
+    {
+     "skill": "Roles of the minus sign",
+     "topic": "subgoal:minus-sign-roles",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Convert positive mixed numbers to improper fractions",
+     "topic": "primary.fractions.convert-mixed-improper",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Locate negatives between integers",
+     "topic": "secondary-t5-07-negative-numbers-and-the-number-line",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.integers.negative-mixed-number-split"
+   ],
+   "standards": [
+    "7.NS.A.1.d",
+    "7.EE.B.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "context-meaning-add-sub",
+   "stage": 1,
+   "order": 7,
+   "title": "[A] Interpret a signed sum or difference in a real-world context",
+   "new_element": "Map signs to directions in a context for sums and differences",
+   "cases": "Sums and differences only: $ (debts, overdrafts, refunds), °F readings and changes, elevation in feet. Read a given expression and write a matching situation; say what each number and the result mean. Include a subtraction of a negative (removing a debt).",
+   "prior": [
+    {
+     "skill": "Directed addition and subtraction",
+     "topic": "subgoal:subtract-as-add-opposite",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Signed change versus distance",
+     "topic": "subgoal:distance-abs-difference",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Signed quantities relative to 0 in context",
+     "topic": "primary.numbers.negative-numbers-introduction",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.integers.inconsistent-sign-convention",
+    "mc.integers.sign-meaning-in-context"
+   ],
+   "standards": [
+    "7.NS.A.1.a",
+    "7.NS.A.1.b",
+    "7.NS.A.1.c",
+    "7.3B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "int-add-same-sign",
+   "stage": 2,
+   "order": 8,
+   "title": "[A] Add same-sign integers without a model",
+   "new_element": "Same-sign rule: add magnitudes and keep the common sign",
+   "cases": "Positive + positive and negative + negative, magnitudes within ±50, then sums of three terms. Adding 0. Grade 6 slice on the TX/FL path. No calculator.",
+   "prior": [
+    {
+     "skill": "Directed-segment addition",
+     "topic": "subgoal:directed-addition",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Addition facts within 20",
+     "topic": "primary.numbers.addition-across-ten",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Mental addition of two-digit magnitudes",
+     "topic": "primary.numbers.mental-addition-to-1000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.integers.two-negatives-positive-in-addition"
+   ],
+   "standards": [
+    "7.NS.A.1.d",
+    "6.3D",
+    "MA.6.NSO.4.1",
+    "7.3A",
+    "MA.7.NSO.2.2",
+    "6A.3E",
+    "7A.3A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "int-add-opposite-sign",
+   "stage": 2,
+   "order": 9,
+   "title": "[A] Add opposite-sign integers without a model",
+   "new_element": "Opposite-sign rule: subtract magnitudes and take the sign of the larger magnitude",
+   "cases": "Positive addend larger, negative addend larger, equal magnitudes (result 0), either order (7 + (-12), -12 + 7). Within ±50, so magnitude differences up to 49 come from mental subtraction. Grade 6 slice on the TX/FL path. No calculator.",
+   "prior": [
+    {
+     "skill": "Same-sign integer addition",
+     "topic": "subgoal:int-add-same-sign",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Additive inverse (cancellation)",
+     "topic": "subgoal:zero-pairs",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Subtraction facts within 20",
+     "topic": "primary.numbers.subtraction-across-ten",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Mental subtraction of two-digit magnitudes",
+     "topic": "primary.numbers.mental-subtraction-to-1000",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Compare whole-number magnitudes",
+     "topic": "primary.numbers.number-sense-to-1000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.integers.two-negatives-positive-in-addition",
+    "mc.integers.sum-sign-from-first-addend"
+   ],
+   "standards": [
+    "7.NS.A.1.b",
+    "7.NS.A.1.d",
+    "6.3D",
+    "MA.6.NSO.4.1",
+    "7.3A",
+    "MA.7.NSO.2.2",
+    "6A.3E",
+    "7A.3A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "int-subtract",
+   "stage": 2,
+   "order": 10,
+   "title": "[A] Subtract integers by rewriting as addition",
+   "new_element": "Run the subtraction-to-addition rewrite inside computation, without a model",
+   "cases": "All four sign combinations (a)-(d) from subtract-as-add-opposite, within ±50. Subtracting 0. Chains such as 5 - (-3) - 8. Grade 6 slice on the TX/FL path. No calculator.",
+   "prior": [
+    {
+     "skill": "Subtraction as adding the opposite",
+     "topic": "subgoal:subtract-as-add-opposite",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Same-sign addition",
+     "topic": "subgoal:int-add-same-sign",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Opposite-sign addition",
+     "topic": "subgoal:int-add-opposite-sign",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.integers.subtract-changes-both-signs",
+    "mc.integers.subtract-negative-as-positive"
+   ],
+   "standards": [
+    "7.NS.A.1.c",
+    "7.NS.A.1.d",
+    "6.3D",
+    "MA.6.NSO.4.1",
+    "7.3A",
+    "MA.7.NSO.2.2",
+    "6A.3E",
+    "7A.3A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "model-to-algorithm-add-sub",
+   "stage": 2,
+   "order": 11,
+   "title": "[A] Connect counter and number-line actions to the integer addition and subtraction algorithms",
+   "new_element": "Match each action in a concrete model to a step of the standard integer rule: removing zero pairs is subtracting the magnitudes, the color of the counters left over is the sign of the larger magnitude, and adding zero pairs so the subtrahend can be taken away is rewriting p - q as p + (-q)",
+   "cases": "Two-color counters and the number line shown side by side with the symbolic computation, integers within ±12 so every counter can be laid out. Same-sign sums (-5 + (-3): combine, no zero pairs, keep the common sign). Opposite-sign sums with either magnitude larger and with equal magnitudes (-7 + 4, 9 + (-2), -6 + 6). Subtraction of a positive and of a negative where the mat lacks the counters to remove (2 - 5, 3 - (-5), -4 - (-6)). Record in three columns: model action, symbolic step, rule step. On the number line, the part of the jump that cancels back toward 0 matches subtracting magnitudes, and the side of 0 where the jump ends matches the sign. Also work in reverse: given a rule step, describe the counter action it stands for. The multiplication and division counterpart is concrete-mul-div-models (Multiply and divide rational numbers). Grade 6 slice on the TX/FL path. No calculator.",
+   "prior": [
+    {
+     "skill": "Additive inverse with two-color counters (zero pairs)",
+     "topic": "subgoal:zero-pairs",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Directed-segment addition on the number line",
+     "topic": "subgoal:directed-addition",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Subtraction as adding the opposite, modeled with counters and the number line",
+     "topic": "subgoal:subtract-as-add-opposite",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Opposite-sign rule: subtract magnitudes, take the sign of the larger magnitude",
+     "topic": "subgoal:int-add-opposite-sign",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Integer subtraction by rewriting as addition",
+     "topic": "subgoal:int-subtract",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.integers.adding-zero-pairs-changes-value",
+    "mc.integers.zero-pair-not-zero",
+    "mc.integers.model-and-rule-unconnected"
+   ],
+   "standards": [
+    "6A.3D",
+    "6.3C"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "fraction-add-sub-signed",
+   "stage": 2,
+   "order": 12,
+   "title": "[A] Add and subtract signed fractions",
+   "new_element": "Coordinate the sign decision with the common-denominator procedure: after rewriting, compare numerators to choose the sign of an opposite-sign sum",
+   "cases": "Like and unlike denominators up to 12. Same sign; opposite sign with either magnitude larger; result crossing 0 (-2/3 + 5/6); subtracting a negative fraction (1/4 - (-2/3)); improper fractions. For opposite-sign sums, rewrite both magnitudes over a common denominator and compare numerators to choose the sign. Benchmark comparison (to 0, 1/2 or 1) is an optional shortcut when it decides the sign. Any equivalent form of the answer is accepted. No calculator.",
+   "prior": [
+    {
+     "skill": "Integer addition and subtraction sign rules, applied reliably (untimed)",
+     "topic": "subgoal:int-subtract",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Add and subtract fractions with unlike denominators",
+     "topic": "primary.fractions.unlike-fractions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Rewrite fractions over a common denominator",
+     "topic": "primary.fractions.create-common-denominators",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.fraction-ops.adds-or-subtracts-denominators",
+    "mc.integers.add-magnitudes-mixed-signs"
+   ],
+   "standards": [
+    "7.NS.A.1.d",
+    "7.3A",
+    "MA.7.NSO.2.2",
+    "6A.3F",
+    "7A.3A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "mixed-number-add-sub-signed",
+   "stage": 2,
+   "order": 13,
+   "title": "[A] Add and subtract negative mixed numbers",
+   "new_element": "Carry the sign of a negative mixed number through the conversion to an improper fraction and back",
+   "cases": "-2 1/4 + 1 1/2; -3 1/3 - 1 1/2; -1 1/2 - (-2/3). Required method: convert to improper fractions with the sign applied to the whole number (-2 1/4 = -9/4), then use signed fraction arithmetic. Keeping whole and fractional parts together with the same sign is an optional alternative. Answers as mixed numbers or improper fractions are both accepted unless the item asks for a form.",
+   "prior": [
+    {
+     "skill": "Negative mixed number as the opposite of the whole",
+     "topic": "subgoal:negative-mixed-number-meaning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Signed fraction addition and subtraction, including improper fractions",
+     "topic": "subgoal:fraction-add-sub-signed",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Convert between mixed numbers and improper fractions",
+     "topic": "primary.fractions.convert-mixed-improper",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.integers.negative-mixed-number-split"
+   ],
+   "standards": [
+    "7.NS.A.1.d",
+    "7.EE.B.3",
+    "7.3A",
+    "MA.7.NSO.2.2",
+    "6A.3F"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "decimal-add-sub-signed",
+   "stage": 2,
+   "order": 14,
+   "title": "[A] Add and subtract signed decimals",
+   "new_element": "Coordinate the sign decision with decimal place alignment",
+   "cases": "Same and different numbers of decimal places (-4.5 + 2.75), crossing 0, subtracting a negative decimal, $ balances to hundredths, decimals to thousandths. No calculator.",
+   "prior": [
+    {
+     "skill": "Integer addition and subtraction sign rules, applied reliably (untimed)",
+     "topic": "subgoal:int-subtract",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multi-digit decimal addition and subtraction",
+     "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Compare decimal magnitudes by place value",
+     "topic": "primary.numbers.decimals-place-value",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.aligns-by-last-digit",
+    "mc.decimals.unlike-sign-sum-uses-negative-magnitude-difference"
+   ],
+   "standards": [
+    "7.NS.A.1.d",
+    "7.3A",
+    "MA.7.NSO.2.2",
+    "6A.3F",
+    "7A.3A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "mixed-format-operands",
+   "stage": 2,
+   "order": 15,
+   "title": "[A] Add and subtract when fractions and decimals are mixed",
+   "new_element": "Choose a common representation (fraction or decimal) before computing",
+   "cases": "Familiar terminating equivalences (halves, quarters, fifths, eighths, tenths, hundredths). One addition or subtraction per item: -0.75 + 2/5, 1.2 - (-3/4). Keep answers exact; fraction or decimal answers both accepted when exact.",
+   "prior": [
+    {
+     "skill": "Convert familiar fractions and terminating decimals",
+     "topic": "primary.fractions.fraction-decimal-simple",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signed fraction addition and subtraction",
+     "topic": "subgoal:fraction-add-sub-signed",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signed decimal addition and subtraction",
+     "topic": "subgoal:decimal-add-sub-signed",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.reports-estimate-as-exact-answer",
+    "mc.decimals.fraction-decimal-unrelated-procedures"
+   ],
+   "standards": [
+    "7.NS.A.1.d",
+    "7.EE.B.3",
+    "7.3A",
+    "MA.7.NSO.2.2",
+    "6A.3F"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "additive-properties-strategies",
+   "stage": 2,
+   "order": 16,
+   "title": "[A] Use properties of addition as strategies with signed rationals",
+   "new_element": "Reorder and regroup signed addends, after rewriting any subtraction as addition, to simplify a calculation",
+   "cases": "Reorder and regroup sums to make opposite pairs or whole numbers (-3.7 + 5 + 3.7; -3/4 + 2/5 + 3/4). Rewrite subtraction as adding the opposite before reordering (4.6 - 7 - (-2.4) = 4.6 + 2.4 + (-7)). Contrast items where reordering a subtraction without rewriting changes the value. The property used is named and assessed.",
+   "prior": [
+    {
+     "skill": "Commutative and associative properties of addition as strategies (1.OA.B.3)",
+     "topic": "primary.numbers.mental-addition-to-1000",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Additive inverse",
+     "topic": "subgoal:zero-pairs",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Signed integer subtraction as addition",
+     "topic": "subgoal:int-subtract",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signed mixed-format addition and subtraction",
+     "topic": "subgoal:mixed-format-operands",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.properties.regroups-subtraction-or-division"
+   ],
+   "standards": [
+    "7.NS.A.1.d",
+    "7.EE.B.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "model-check-add-sub",
+   "stage": 3,
+   "order": 17,
+   "title": "[A] Use a model to test a claimed addition or subtraction result",
+   "new_element": "Use the correspondence between a model and a symbolic claim as evidence",
+   "cases": "Correct and incorrect claims: subtracting negatives, crossing 0, same-sign addition. Integers with two-color counters or the number line, recording each counter action next to the symbolic step (integer cases are the Grade 6 slice on the TX/FL path). Fractions mainly on the number line, because unit-valued chips do not represent non-integers (Progressions p. 204); chips standing for a fixed fractional unit (each chip = 1/4) are an optional adaptation.",
+   "prior": [
+    {
+     "skill": "Directed-segment addition",
+     "topic": "subgoal:directed-addition",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Subtraction as adding the opposite",
+     "topic": "subgoal:subtract-as-add-opposite",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Integer addition and subtraction (integer claims)",
+     "topic": "subgoal:int-subtract",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Signed fraction addition and subtraction (fraction claims)",
+     "topic": "subgoal:fraction-add-sub-signed",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.examples-as-proof",
+    "mc.statistics.simulation-output-as-data"
+   ],
+   "standards": [
+    "7.NS.A.1.b",
+    "7.NS.A.1.c",
+    "6.3C",
+    "MA.6.NSO.4.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "inverse-check-difference",
+   "stage": 3,
+   "order": 18,
+   "title": "[A] Check a difference by adding the subtrahend back",
+   "new_element": "Build the inverse equality that tests a proposed difference",
+   "cases": "All sign combinations; integers (Grade 6 slice on the TX/FL path), then fractions and decimals; correct and incorrect proposals. Example: 5 - (-2) = 7 checked by 7 + (-2) = 5.",
+   "prior": [
+    {
+     "skill": "Subtraction as an unknown addend",
+     "topic": "primary.numbers.number-bonds",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Integer addition and subtraction",
+     "topic": "subgoal:int-subtract",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signed decimal addition and subtraction",
+     "topic": "subgoal:decimal-add-sub-signed",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signed fraction addition and subtraction",
+     "topic": "subgoal:fraction-add-sub-signed",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.add-sub.checks-subtraction-with-wrong-pair",
+    "mc.reasoning-language.check-by-repeating-same-steps"
+   ],
+   "standards": [
+    "7.NS.A.1.c",
+    "7.NS.A.1.d",
+    "MA.6.NSO.4.1",
+    "7.3A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "apply-one-step-add-sub",
+   "stage": 3,
+   "order": 19,
+   "title": "[A] Solve and interpret a one-step signed addition or subtraction problem in context",
+   "new_element": "Translate a context into a signed sum or difference and interpret the sign of the result",
+   "cases": "Balances in $, elevations in feet, temperature readings and changes in °F, fractional lengths. Addition and subtraction only, numbers in mixed forms. Distinguish a temperature reading from a temperature change. Units required in every answer. Marked no calculator unless an item states otherwise.",
+   "prior": [
+    {
+     "skill": "Map signs to directions for sums and differences",
+     "topic": "subgoal:context-meaning-add-sub",
+     "level": "understood",
+     "role": "transfer"
+    },
+    {
+     "skill": "Mixed-format signed addition and subtraction",
+     "topic": "subgoal:mixed-format-operands",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.integers.negative-result-rejected",
+    "mc.integers.result-sign-has-no-contextual-meaning"
+   ],
+   "standards": [
+    "7.NS.A.3",
+    "7.EE.B.3",
+    "7.3B",
+    "MA.7.NSO.2.3"
+   ],
+   "scope": "core"
+  }
+ ]
+}

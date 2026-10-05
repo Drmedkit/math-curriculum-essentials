@@ -1,0 +1,634 @@
+{
+ "id": "secondary-t7-07-radical-equations-and-functions",
+ "title": "Square-root and cube-root functions: domain, range, graphs",
+ "strand": "Functions & Trigonometry",
+ "grade": "HS",
+ "grade_note": "HS Algebra 2",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Identify square-root and cube-root functions (variable under the root, or exponent 1/2 or 1/3), find their real domain (radicand >= 0 for square roots; all real numbers for cube roots) in inequality and interval notation, and explain why the principal square root sqrt(u) is never negative wherever it is defined, while an outside negative factor or translation (as in -sqrt(x) or sqrt(x) - 2) can still make a square-root function's outputs negative. Measured: at least 7 of 8 classifications and 9 of 10 domains correct, with a written reason for each range item."
+  },
+  {
+   "stage": 2,
+   "text": "Graph the parent functions y = sqrt(x) and y = cbrt(x) from anchor points, graph transformed functions y = a*sqrt(b(x - h)) + k and y = a*cbrt(b(x - h)) + k for specific positive and negative a, b, h, k (including b < 0), describe the effect of each parameter on the graph, and state the domain and range. Measured: at least 4 of 5 graphs with correct endpoint (square root) or center anchor plus anchors on both sides (cube root), and correct domain and range."
+  },
+  {
+   "stage": 3,
+   "text": "Justify the domain and range of a root function from the structure of its rule without a graph; for a square-root or cube-root model of a situation, derive the contextual domain, graph the model on that domain and interpret its key features (intercepts, increasing/decreasing, sign, extrema, end behavior) in inequality, interval or set-builder notation; and (Florida B.E.S.T.) extend this to radical models with index n > 3 or a quadratic radicand such as sqrt(r^2 - x^2). Measured: complete written justifications (rubric 2/2) on at least 3 of 4 rules and correct bounds and key features on at least 3 of 4 models."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSF-IF.A.1",
+   "HSF-IF.B.4",
+   "HSF-IF.B.5",
+   "HSF-IF.C.7.b",
+   "HSF-BF.B.3"
+  ],
+  "teks": [
+   "2A.2A",
+   "2A.4C",
+   "2A.6A",
+   "2A.7I",
+   "P.2F",
+   "P.2G"
+  ],
+  "best": [
+   "MA.912.F.1.1",
+   "MA.912.F.2.5",
+   "MA.912.AR.7.2",
+   "MA.912.AR.7.3",
+   "MA.912.AR.7.4"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t5-32-functions-concept-and-representations",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "identify-root-function",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t6-03-radicals-and-rational-exponents",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "identify-root-function",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t6-07-solving-linear-equations-and-inequalities-algebra-i",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "sqrt-domain",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t7-11-transformations-of-functions-general",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "transform-root-graphs",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-12-solving-quadratic-equations",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "quadratic-radicand-models",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "identify-root-function",
+   "stage": 1,
+   "order": 1,
+   "title": "Recognize a root function: the input variable is under a square or cube root, or carries exponent 1/2 or 1/3",
+   "new_element": "Definition of a root function: variable in the radicand, one (principal) output per input",
+   "cases": "Examples: sqrt(x), sqrt(x+1), cbrt(2x), x^(1/2), x^(1/3), 3*sqrt(x) - 4. Non-examples: sqrt(5)*x (linear), x^2 + sqrt(2), 1/x. Includes the question of whether sqrt(9) gives one output or two. No calculator.",
+   "prior": [
+    {
+     "skill": "Function as one output per permitted input; domain as the set of allowed inputs",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Notation x^(1/n) as the nth root",
+     "topic": "secondary-t6-03-radicals-and-rational-exponents",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Principal square root and real cube root meaning",
+     "topic": "secondary-t5-28-square-roots-and-cube-roots",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.fractional-exponent-not-seen-as-root",
+    "mc.exponents-roots.principal-root-as-plus-minus",
+    "mc.rational-radical.radical-function-by-radical-sign"
+   ],
+   "standards": [
+    "HSF-IF.A.1",
+    "MA.912.F.1.1",
+    "MA.912.AR.7.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sqrt-domain",
+   "stage": 1,
+   "order": 2,
+   "title": "Find the real domain of a square-root function by requiring radicand >= 0",
+   "new_element": "Radicand-non-negative condition for an even-index root",
+   "cases": "sqrt(x), sqrt(x-3), sqrt(x+3), sqrt(6-2x) (the inequality reverses: x <= 3), 2*sqrt(x-1)+5 (outer constants do not change the domain). Small integer coefficients first, then simple fractional endpoints. Answers in inequality and interval notation (set-builder accepted), endpoint included. No calculator.",
+   "prior": [
+    {
+     "skill": "Recognize a root function",
+     "topic": "subgoal:identify-root-function",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Solve one-variable linear inequalities, including reversal when dividing by a negative",
+     "topic": "secondary-t6-07-solving-linear-equations-and-inequalities-algebra-i",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Square roots of negative numbers are not real numbers",
+     "topic": "secondary-t6-01-real-number-properties-and-classification",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.no-reversal-for-negative",
+    "mc.linear-equations.moves-term-without-sign-change",
+    "mc.functions-concept.domain-wrong-under-transformation",
+    "mc.rational-radical.strict-inequality-for-radicand"
+   ],
+   "standards": [
+    "HSF-IF.A.1",
+    "HSF-IF.B.5",
+    "2A.2A",
+    "2A.7I",
+    "MA.912.AR.7.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "cbrt-domain",
+   "stage": 1,
+   "order": 3,
+   "title": "Find the domain of a cube-root function: all real numbers",
+   "new_element": "Index parity decides whether the domain is restricted (odd index: no restriction)",
+   "cases": "cbrt(x), cbrt(x-5), cbrt(ax+b) with negative, zero and positive radicands. Paired contrast with sqrt(x-4) vs cbrt(x-4). Evaluate at an input that makes the radicand negative. No calculator.",
+   "prior": [
+    {
+     "skill": "Square-root domain condition",
+     "topic": "subgoal:sqrt-domain",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Real cube roots of negative numbers exist (cbrt(-8) = -2)",
+     "topic": "secondary-t5-28-square-roots-and-cube-roots",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Signed substitution and arithmetic",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.odd-root-of-negative-undefined"
+   ],
+   "standards": [
+    "HSF-IF.A.1",
+    "2A.2A",
+    "MA.912.AR.7.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "principal-root-range",
+   "stage": 1,
+   "order": 4,
+   "title": "Explain why the principal square root sqrt(u) is never negative wherever it is defined, and use this to state the range of simple square-root functions",
+   "new_element": "Principal root as an output restriction (range)",
+   "cases": "y = sqrt(x) (y >= 0), y = sqrt(x) - 2 (y >= -2), y = -sqrt(x) (y <= 0). The root expression itself is >= 0, but an outside translation or a negative multiplier can make the function's outputs negative. Contrast with cube root (all real outputs). Question: can sqrt(x-1) equal -2? No calculator.",
+   "prior": [
+    {
+     "skill": "Square-root domain condition",
+     "topic": "subgoal:sqrt-domain",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Principal square root meaning: sqrt(9) = 3, as distinct from the solutions of x^2 = 9",
+     "topic": "secondary-t5-28-square-roots-and-cube-roots",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.principal-root-as-plus-minus",
+    "mc.functions-concept.range-copied-from-parent"
+   ],
+   "standards": [
+    "HSF-IF.A.1",
+    "HSF-IF.C.7.b",
+    "2A.2A",
+    "MA.912.AR.7.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "parent-sqrt-graph",
+   "stage": 2,
+   "order": 5,
+   "title": "Graph the parent function y = sqrt(x) from a table of perfect squares",
+   "new_element": "Shape of the square-root parent curve (endpoint at the origin, one branch, increasingly flat)",
+   "cases": "Anchors (0,0), (1,1), (4,2), (9,3), (16,4). Non-integer inputs show that the curve is continuous. Hand sketch first (no calculator), then a Desmos/TI-84 check (calculator).",
+   "prior": [
+    {
+     "skill": "Square-root domain",
+     "topic": "subgoal:sqrt-domain",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Non-negative outputs",
+     "topic": "subgoal:principal-root-range",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Square roots of perfect squares up to 16",
+     "topic": "primary.numbers.square-roots-of-perfect-squares",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Plot and read ordered pairs",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.straight-segments-for-curve",
+    "mc.rational-radical.root-graph-as-power-graph",
+    "mc.rational-radical.allows-negative-even-radicand"
+   ],
+   "standards": [
+    "HSF-IF.C.7.b",
+    "2A.2A",
+    "P.2F",
+    "MA.912.AR.7.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "parent-cbrt-graph",
+   "stage": 2,
+   "order": 6,
+   "title": "Graph the parent function y = cbrt(x) from a table of perfect cubes",
+   "new_element": "Shape of the cube-root parent curve (passes through the origin as its center anchor, extends both ways, no endpoint)",
+   "cases": "Anchors x = -8, -1, 0, 1, 8. The curve continues in both directions with no endpoint. Hand sketch (no calculator), technology check optional.",
+   "prior": [
+    {
+     "skill": "Cube-root domain is all reals",
+     "topic": "subgoal:cbrt-domain",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Cube roots of small perfect cubes, including negatives",
+     "topic": "secondary-t5-28-square-roots-and-cube-roots",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Plot and read ordered pairs",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.rational-radical.root-function-copies-power-graph",
+    "mc.exponents-roots.odd-root-of-negative-undefined"
+   ],
+   "standards": [
+    "HSF-IF.C.7.b",
+    "2A.2A",
+    "2A.6A",
+    "P.2F",
+    "MA.912.AR.7.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "transform-root-graphs",
+   "stage": 2,
+   "order": 7,
+   "title": "Graph y = a*sqrt(b(x - h)) + k and y = a*cbrt(b(x - h)) + k by transforming parent anchor points, and describe the effect of each parameter",
+   "new_element": "Applying known graph transformations (including horizontal scaling) to the root parent graphs",
+   "cases": "One parameter at a time, then combinations: vertical shift k; horizontal shift h, positive and negative (sqrt(x+4) moves left); vertical stretch, compression and reflection with a in {-2, -1, -1/2, 1/2, 2}; horizontal scaling with b in {2, 1/2, -1, -2} is required, not optional, including b < 0 (reflection across the y-axis before the shift; for square roots the graph then opens to the left from its endpoint). Parent point (u, sqrt(u)) maps to (h + u/b, a*sqrt(u) + k); choose anchors that make b(x - h) a perfect square or cube (y = sqrt(2x): x = 0, 2, 8). The square-root endpoint moves to (h, k); the cube-root center anchor moves to (h, k). Students describe in words what each of a, b, h, k does to the graph (TEKS letters: af(x), f(bx), f(x - c), f(x) + d). Hand graphs no calculator; Desmos/TI-84 check allowed.",
+   "prior": [
+    {
+     "skill": "Parent square-root graph",
+     "topic": "subgoal:parent-sqrt-graph",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Parent cube-root graph",
+     "topic": "subgoal:parent-cbrt-graph",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Translations, reflections and stretches of a known graph: f(x)+k, a*f(x), f(x-h), f(bx)",
+     "topic": "secondary-t7-11-transformations-of-functions-general",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signed rational arithmetic on anchor coordinates",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.inside-outside-confusion",
+    "mc.functions-concept.reflection-axis-swap",
+    "mc.exponents-roots.odd-root-of-negative-undefined",
+    "mc.quadratic-polynomial.wrong-sign-zero-factor",
+    "mc.rational-radical.shifted-root-start-ignores-h"
+   ],
+   "standards": [
+    "HSF-BF.B.3",
+    "HSF-IF.C.7.b",
+    "2A.4C",
+    "2A.6A",
+    "P.2G",
+    "MA.912.F.2.5",
+    "MA.912.AR.7.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "transformed-domain-range",
+   "stage": 2,
+   "order": 8,
+   "title": "State the domain and range of a transformed root function from its parameters and graph, and describe how each parameter affects them",
+   "new_element": "Reading the domain and range boundaries (h, k, sign of a, sign of b) of a transformed root function",
+   "cases": "Square root y = a*sqrt(b(x - h)) + k: domain x >= h when b > 0 and x <= h when b < 0; range y >= k when a > 0 and y <= k when a < 0. Cube root: all reals for both, for every a, b, h, k. Parameter effects stated explicitly: h moves the domain boundary, the sign of b flips its direction, k moves the range boundary, the sign of a flips it, and |a|, |b| change neither boundary. Includes a vertical shift only, which does not change the domain. Answers in inequality and interval notation (set-builder accepted). No calculator.",
+   "prior": [
+    {
+     "skill": "Transform root graphs",
+     "topic": "subgoal:transform-root-graphs",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Principal root as output restriction",
+     "topic": "subgoal:principal-root-range",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Square-root domain",
+     "topic": "subgoal:sqrt-domain",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.vertical-shift-moves-domain",
+    "mc.functions-concept.domain-wrong-under-transformation",
+    "mc.functions-concept.domain-range-swap",
+    "mc.functions-concept.range-copied-from-parent"
+   ],
+   "standards": [
+    "HSF-IF.C.7.b",
+    "HSF-BF.B.3",
+    "2A.2A",
+    "2A.4C",
+    "2A.6A",
+    "2A.7I",
+    "MA.912.AR.7.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "justify-domain-range",
+   "stage": 3,
+   "order": 9,
+   "title": "Justify the domain and range of a root function from the structure of its rule, without relying on the graph",
+   "new_element": "A written domain-and-range justification built from the rule's structure (radicand condition plus the principal-root sign)",
+   "cases": "y = a*sqrt(x-h) + k with a > 0 and a < 0, y = -sqrt(6-2x) + 3, y = sqrt(x) - 2, and a cube-root contrast. The written argument names the radicand condition for the domain, then uses sqrt(u) >= 0 and the effect of a and k for the range. Includes explaining why -sqrt(x) and sqrt(x) - 2 can output negative numbers although sqrt(u) cannot. No calculator.",
+   "prior": [
+    {
+     "skill": "Domain and range of transformed root functions",
+     "topic": "subgoal:transformed-domain-range",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Principal root as output restriction",
+     "topic": "subgoal:principal-root-range",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Square-root domain",
+     "topic": "subgoal:sqrt-domain",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.sketch-only-domain-range-justification",
+    "mc.functions-concept.range-copied-from-parent"
+   ],
+   "standards": [
+    "HSF-IF.A.1",
+    "HSF-IF.C.7.b",
+    "2A.7I",
+    "MA.912.AR.7.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "context-domain",
+   "stage": 3,
+   "order": 10,
+   "title": "Compare the algebraic domain of a supplied root model with its contextual domain",
+   "new_element": "Context can restrict the domain beyond the algebraic domain",
+   "cases": "Supplied models with supplied bounds, no equation solving: h(t) = sqrt(t+1), valid only for 0 <= t <= 8 (algebraic domain t >= -1); pendulum T = 2*pi*sqrt(L/32) with L in feet (algebraic L >= 0; contextual L > 0 and realistic lengths); horizon distance as a root of height (algebraic h >= 0; contextual h up to a stated maximum). State both domains in inequality or interval notation and explain which inputs are excluded and why. Formulas are always supplied. Calculator allowed for decimal evaluations.",
+   "prior": [
+    {
+     "skill": "Square-root domain",
+     "topic": "subgoal:sqrt-domain",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Domain and range of transformed root functions",
+     "topic": "subgoal:transformed-domain-range",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Inequalities and interval membership",
+     "topic": "secondary-t6-07-solving-linear-equations-and-inequalities-algebra-i",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.context-domain-all-reals"
+   ],
+   "standards": [
+    "HSF-IF.B.5",
+    "MA.912.AR.7.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "radical-model-features",
+   "stage": 3,
+   "order": 11,
+   "title": "Derive the contextual bounds of a square-root or cube-root model, graph it on that domain, and interpret its key features in context",
+   "new_element": "Deriving the constraints of a root model from the situation (not receiving them) and reading its key features on the restricted domain",
+   "cases": "Supplied rules, bounds derived by the student from the situation: fall time t = sqrt(h)/4 for drops from 0 to a 144 ft roof (derive 0 <= h <= 144, so 0 <= t <= 3); side length s = cbrt(V) of a cube-shaped tank holding at most 27 cubic feet; speed from skid length s = sqrt(30*d*f) with f supplied and d limited by a stated road length; a cube-root model whose output changes sign (temperature-type model y = 2*cbrt(x - 8), x from 0 to 16). Graph the model on its domain only. Interpret domain, range, intercepts, increasing/decreasing intervals, sign intervals, relative and endpoint extrema on a closed domain, and end behavior only where the domain is unbounded. State constraints in inequality, interval or set-builder notation. Values asked for an output are read from the graph or by substitution; solving for an input algebraically belongs to the radical-equations topic. Calculator allowed.",
+   "prior": [
+    {
+     "skill": "Algebraic vs contextual domain of a supplied model",
+     "topic": "subgoal:context-domain",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Transform root graphs",
+     "topic": "subgoal:transform-root-graphs",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Domain and range of transformed root functions",
+     "topic": "subgoal:transformed-domain-range",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Solve linear inequalities to turn a context condition into input bounds",
+     "topic": "secondary-t6-07-solving-linear-equations-and-inequalities-algebra-i",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Move between formula, table and graph; read features from a graph",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.context-domain-all-reals",
+    "mc.functions-concept.extremum-only-at-turning-points",
+    "mc.functions-concept.end-behavior-on-closed-interval"
+   ],
+   "standards": [
+    "HSF-IF.B.4",
+    "HSF-IF.B.5",
+    "HSF-IF.C.7.b",
+    "2A.2A",
+    "2A.7I",
+    "MA.912.AR.7.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "nth-root-models",
+   "stage": 3,
+   "order": 12,
+   "title": "Graph and interpret radical functions y = a*(x - h)^(1/n) + k with index n > 3, using index parity",
+   "new_element": "Generalizing the index-parity rule and the root graph shape to any index n",
+   "cases": "y = x^(1/4) (anchors x = 0, 1, 16, 81), y = 2*(x - 1)^(1/5) + 3, y = -(x + 2)^(1/4) + 1. Even n: domain restricted like square roots (endpoint, one branch); odd n: all reals, through a center anchor, like cube roots. Larger n flattens faster for x > 1. One context: a supplied fourth-root model (e.g. a scaling law) with derived contextual bounds and key features as in radical-model-features. Technology graphing allowed for n > 4 (calculator).",
+   "prior": [
+    {
+     "skill": "Notation x^(1/n) as the nth root",
+     "topic": "secondary-t6-03-radicals-and-rational-exponents",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Index parity decides the domain",
+     "topic": "subgoal:cbrt-domain",
+     "level": "accurate",
+     "role": "transfer"
+    },
+    {
+     "skill": "Transform root graphs",
+     "topic": "subgoal:transform-root-graphs",
+     "level": "accurate",
+     "role": "transfer"
+    },
+    {
+     "skill": "Context bounds and key features of a root model",
+     "topic": "subgoal:radical-model-features",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.same-domain-for-even-and-odd-roots"
+   ],
+   "standards": [
+    "MA.912.AR.7.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "quadratic-radicand-models",
+   "stage": 3,
+   "order": 13,
+   "title": "Graph and interpret a square-root model with a simple quadratic radicand, such as the semicircle height sqrt(r^2 - x^2) or a distance sqrt(x^2 + c^2)",
+   "new_element": "Domain of a quadratic radicand found by reasoning x^2 <= r^2 <=> -r <= x <= r, and the resulting non-monotonic shape",
+   "cases": "y = sqrt(25 - x^2): height of a semicircular arch of radius 5 ft; domain -5 <= x <= 5, range 0 <= y <= 5, increasing on [-5, 0], decreasing on [0, 5], maximum 5 at x = 0, zeros at x = +/-5, symmetric. y = sqrt(x^2 + 9): distance from a point 3 miles off a straight road to a car at position x; domain all reals, minimum 3 at x = 0, decreasing then increasing, grows without bound. Derive any contextual bounds (e.g. the car stays on a 4-mile stretch). Constraints in inequality, interval or set-builder notation. Calculator allowed.",
+   "prior": [
+    {
+     "skill": "Context bounds and key features of a root model",
+     "topic": "subgoal:radical-model-features",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Square-root domain condition",
+     "topic": "subgoal:sqrt-domain",
+     "level": "fluent",
+     "role": "transfer"
+    },
+    {
+     "skill": "x^2 = k has the two solutions +/-sqrt(k) for k > 0",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.quad-ineq-like-linear",
+    "mc.functions-concept.domain-wrong-under-transformation",
+    "mc.functions-concept.square-root-composite-always-increasing"
+   ],
+   "standards": [
+    "MA.912.AR.7.4"
+   ],
+   "scope": "state"
+  }
+ ]
+}

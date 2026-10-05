@@ -1,0 +1,595 @@
+{
+ "id": "primary.ratios.discounts",
+ "title": "Calculate a discount",
+ "strand": "Ratios & Percentages",
+ "grade": "7",
+ "grade_note": "7",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Given a sale (dollars off or percent off), identify the original price (the 100% whole), the discount amount and the sale price; show them on a bar (tape) model; explain that original price = discount + sale price; and find the missing whole-dollar amount when two of the three are given (at least 4 of 5 varied items correct, including one where the discount is larger than the sale price)."
+  },
+  {
+   "stage": 2,
+   "text": "Given an original price and a percent off (any whole-number percent, prices with cents), calculate and label the dollar discount, then subtract it from the original price to find the sale price before tax, rounded to the nearest cent under the stated policy (at least 90% correct, labeled, on two checks 1 week apart)."
+  },
+  {
+   "stage": 3,
+   "text": "Check a sale price by calculating (100 - p)% of the original price for a p% discount; explain with parts of the same whole (or P - 0.15P = 0.85P) why this agrees with subtracting the discount; judge reasonableness with estimates and bounds; and find and correct errors in proposed sale prices (at least 4 of 5 proposed solutions correctly accepted or rejected, with every conceptual error identified)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "7.RP.A.3",
+   "6.RP.A.3.c",
+   "7.EE.A.2",
+   "7.EE.B.3"
+  ],
+  "teks": [
+   "7.4D",
+   "6.5B",
+   "7.13F"
+  ],
+  "best": [
+   "MA.7.AR.3.1",
+   "MA.6.AR.3.4",
+   "MA.7.AR.1.2"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.measurement.money-decimals-dollars-cents",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "name-sale-amounts",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.ratios.percentage-concept-introduction",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "original-is-100",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.ratios.percent-of-quantity",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "discount-amount",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.decimal-arithmetic",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "subtract-discount",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.decimal-multiplication-advanced",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "multiply-cents-prices",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.round-decimals",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "round-to-cent",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "name-sale-amounts",
+   "stage": 1,
+   "order": 1,
+   "title": "Label original price, discount and sale price as parts of the original",
+   "new_element": "The sale-context partition: original price = discount + sale price",
+   "cases": "Dollar-off sales with no percent: '$10 off a $40 game'. Whole dollars first, then supplied prices with cents (read only, no computation with cents). Show them on a price tag, a receipt and a bar (tape) model. Include a case where the discount is larger than the sale price ($30 off $40), so students cannot label by size. All items 'no calculator'. US terms: original (regular) price, discount (amount off, savings), sale price (before tax); items say 'ignore sales tax'.",
+   "prior": [
+    {
+     "skill": "Read and interpret dollar-and-cent notation on price tags and receipts",
+     "topic": "primary.measurement.money-decimals-dollars-cents",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Additive part-part-whole structure",
+     "topic": "primary.numbers.number-bonds",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.smaller-amount-always-discount",
+    "mc.percent.change-reported-as-final-amount"
+   ],
+   "standards": [
+    "7.RP.A.3",
+    "7.4D",
+    "7.13F",
+    "MA.7.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "find-missing-amount",
+   "stage": 1,
+   "order": 2,
+   "title": "Find the missing amount when two of the three are given",
+   "new_element": "Reversing the relation: the unknown in a different position (add for the original price, subtract for the discount or the sale price)",
+   "cases": "Whole-dollar amounts only, small enough to do mentally (resolution 84-Q1). Unknown sale price (easy); unknown discount ('was $35, now $28: how much did you save?'); unknown original price (reverse direction, so you add). No cents, no half-dollars and no subtraction across zeros in stage 1; prices with cents come in stage 2, after the decimal-subtraction gate. All items 'no calculator'.",
+   "prior": [
+    {
+     "skill": "Original = discount + sale price structure",
+     "topic": "subgoal:name-sale-amounts",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Mental subtraction within 1,000 (whole numbers)",
+     "topic": "primary.numbers.mental-subtraction-to-1000",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Mental addition within 1,000 (whole numbers)",
+     "topic": "primary.numbers.mental-addition-to-1000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.equal-sign.always-subtracts-visible-numbers-for-unknown"
+   ],
+   "standards": [
+    "7.RP.A.3",
+    "7.4D",
+    "7.13F",
+    "MA.7.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "original-is-100",
+   "stage": 1,
+   "order": 3,
+   "title": "Identify the original price as the 100% whole for a percent discount",
+   "new_element": "Choosing the original price as the reference whole (base) of the percent",
+   "cases": "One percent discount; original prices from $1 to $200, mostly not $100; whole-number rates 0% to 100%. Give verbal descriptions and say what the percent refers to, with no calculation. Contrast '20% off' with '$20 off'. All items 'no calculator'.",
+   "prior": [
+    {
+     "skill": "Percent as a rate per 100 of a specified whole",
+     "topic": "primary.ratios.percentage-concept-introduction",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Sale-context partition",
+     "topic": "subgoal:name-sale-amounts",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.percent-as-fixed-amount",
+    "mc.percent.new-or-estimate-as-base"
+   ],
+   "standards": [
+    "7.RP.A.3",
+    "6.RP.A.3.c",
+    "7.4D",
+    "6.5B",
+    "MA.6.AR.3.4",
+    "MA.7.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "percent-split-model",
+   "stage": 1,
+   "order": 4,
+   "title": "Show a percent discount on a tape diagram of the original price",
+   "new_element": "The tape-diagram representation of a percent discount: the discount percent shaded as part of the 100% original-price bar, with the unshaded remainder identified as the sale price",
+   "cases": "Benchmark discounts (50%, 25%, 10%, 20%) on a bar whose whole is labeled '100% = original price'. Shade and label the discount part 'p% off' and label the unshaded rest 'sale price' (a word label, no numerical remaining-percent label; calculating 100 - p is reserved for percent-paid). No dollar computation: a dollar figure appears only as the label of the 100% whole and in error-analysis items, where students judge, not compute. All items 'no calculator'.",
+   "prior": [
+    {
+     "skill": "Original price is the 100% whole",
+     "topic": "subgoal:original-is-100",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Percent as a part of 100",
+     "topic": "primary.ratios.percentage-concept-introduction",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.adds-or-subtracts-percent-numeral"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "7.RP.A.3",
+    "6.5B",
+    "MA.6.AR.3.4",
+    "MA.7.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "discount-amount",
+   "stage": 2,
+   "order": 5,
+   "title": "Compute the dollar discount as p% of a whole-dollar original price",
+   "new_element": "The discount amount as p% of the original price",
+   "cases": "Benchmarks first, done mentally or with a ratio table ('no calculator'): 10%, 50%, 25%, 20% and 5% (half of 10%), plus 15% or 30% built from 10% and 5%. Then non-benchmark whole-number rates (12%, 35%, 40%, 65%) and single-digit rates (5% = 0.05, not 0.5) by retrieving the already-fluent decimal-multiplier method (varied practice, not new instruction); these appear in both 'no calculator' and 'calculator' versions. Whole-dollar prices up to $200, chosen so results are exact cents. Include 0% and 100% as boundary cases. Calculate and label only the discount.",
+   "prior": [
+    {
+     "skill": "Find a percent of a quantity, including benchmark percents and any whole-number percent as a decimal multiplier p/100",
+     "topic": "primary.ratios.percent-of-quantity",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Original price is the 100% whole",
+     "topic": "subgoal:original-is-100",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.percent-as-fixed-amount",
+    "mc.percent.change-reported-as-final-amount",
+    "mc.decimals.dollars-cents-point-misplaced"
+   ],
+   "standards": [
+    "6.RP.A.3.c",
+    "7.RP.A.3",
+    "6.5B",
+    "7.4D",
+    "MA.6.AR.3.4",
+    "MA.7.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "subtract-discount",
+   "stage": 2,
+   "order": 6,
+   "title": "Find the sale price: subtract the computed discount from the original",
+   "new_element": "Chaining the two steps: subtracting the computed discount from the original price",
+   "cases": "First benchmark percents with whole-dollar prices, then non-benchmark rates and results with cents (15% off $30 = $25.50). Include subtraction across zeros ($45.00 - $6.75) and discounts both below and above 50%. Benchmark items 'no calculator'; non-benchmark items in both versions. Answers labeled 'amount saved' and 'sale price (before tax)'.",
+   "prior": [
+    {
+     "skill": "Discount amount as p% of the original",
+     "topic": "subgoal:discount-amount",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract money decimals, including regrouping across zeros",
+     "topic": "primary.numbers.decimal-arithmetic",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Sale-context partition",
+     "topic": "subgoal:name-sale-amounts",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.wrong-direction-of-change",
+    "mc.percent.change-reported-as-final-amount",
+    "mc.percent.adds-or-subtracts-percent-numeral"
+   ],
+   "standards": [
+    "7.RP.A.3",
+    "7.EE.B.3",
+    "7.4D",
+    "7.13F",
+    "MA.7.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "multiply-cents-prices",
+   "stage": 2,
+   "order": 7,
+   "title": "Find the exact discount on prices with cents (such as $15.99)",
+   "new_element": "Treating a discount with fractions of a cent (such as $2.3985) as a valid exact intermediate dollar amount that is kept unrounded",
+   "cases": "Prices ending in .99, .49 and .95 times one- or two-place multipliers (0.15 x $15.99 = $2.3985). The multiplication itself is an established skill (Decimal multiplication: advanced) applied in the sale context; what is taught here is that the exact discount can contain fractions of a cent and is kept, unrounded, as an intermediate dollar amount. Items come in 'no calculator' (hand calculation) and 'calculator' versions.",
+   "prior": [
+    {
+     "skill": "Multiply multi-digit decimals, including products beyond hundredths (needed for independent hand calculation)",
+     "topic": "primary.numbers.decimal-multiplication-advanced",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Discount amount as p% of the original",
+     "topic": "subgoal:discount-amount",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.money-only-two-places",
+    "mc.decimals.product-decimal-scale-not-preserved"
+   ],
+   "standards": [
+    "7.RP.A.3",
+    "7.EE.B.3",
+    "7.4D",
+    "7.3B",
+    "MA.7.AR.3.1",
+    "MA.7.NSO.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "round-to-cent",
+   "stage": 2,
+   "order": 8,
+   "title": "Round the final sale price to the nearest cent under a stated policy",
+   "new_element": "Choosing the rounding point by the stated money policy (round the final price, not the intermediate discount)",
+   "cases": "Results with fractions of a cent. Every item states the policy: keep exact intermediate values and round only the final sale price to the nearest cent, rounding halfway cases up. Include a halfway case ($19.95 at 10% off gives $19.95 - $1.995 = $17.955, so $17.96). Contrast this with rounding the discount first ($2.00, giving $17.95). Hand-calculated subtractions with up to four decimal places (15.9900 - 2.3985 = 13.5915) are used only once decimal-arithmetic fluency is assessed through four decimal places (annexing zeros); otherwise the item is marked 'calculator' for the subtraction or supplies the exact difference, so it tests the rounding point only. The policy is presented as this course's convention, not as universal retail practice.",
+   "prior": [
+    {
+     "skill": "Round decimals to the nearest hundredth",
+     "topic": "primary.numbers.round-decimals",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Exact discount on cents prices",
+     "topic": "subgoal:multiply-cents-prices",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract decimals with up to four decimal places, annexing zeros (15.9900 - 2.3985)",
+     "topic": "primary.numbers.decimal-arithmetic",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.more-digits-more-accurate",
+    "mc.decimals.truncates-instead-of-rounding",
+    "mc.decimals.intermediate-precision-always-invalid"
+   ],
+   "standards": [
+    "7.RP.A.3",
+    "7.EE.B.3",
+    "7.4D",
+    "7.13F",
+    "MA.7.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "percent-paid",
+   "stage": 3,
+   "order": 9,
+   "title": "State the percent paid as 100% minus the discount percent",
+   "new_element": "The complement percent 100 - p, calculated and read as 'the percent of the original price you pay'",
+   "cases": "Benchmarks (25% off: pay 75%); non-benchmarks (15% off: pay 85%; 35% off: pay 65%); single-digit (5% off: pay 95%); 0%, 50%, 100% and discounts above 50%. Write the calculated percent on the unshaded 'sale price' part of the same original-price bar used in stage 1. All items 'no calculator'.",
+   "prior": [
+    {
+     "skill": "Complement to 100 for whole numbers (100 - p)",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Discount percent and sale-price remainder fill one 100% bar",
+     "topic": "subgoal:percent-split-model",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Original price is the 100% whole",
+     "topic": "subgoal:original-is-100",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.complement-miscomputed",
+    "mc.fraction-ops.uses-nonreference-quantity-as-whole",
+    "mc.percent.change-reported-as-final-amount"
+   ],
+   "standards": [
+    "7.RP.A.3",
+    "7.EE.A.2",
+    "7.4D",
+    "MA.7.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "one-step-remaining",
+   "stage": 3,
+   "order": 10,
+   "title": "Compute the sale price in one step as (100 - p)% of the original",
+   "new_element": "The one-step remaining-percent method (sale price = 0.85 x original)",
+   "cases": "Benchmarks first (75% of $48, 'no calculator'), then non-benchmarks on whole-dollar prices, then cents prices under the stated round-to-cent policy (both 'calculator' and 'no calculator' versions). Always apply the multiplier to the original price.",
+   "prior": [
+    {
+     "skill": "Percent paid = 100% - discount %",
+     "topic": "subgoal:percent-paid",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Percent of a quantity, any whole-number percent, as a decimal multiplier p/100",
+     "topic": "primary.ratios.percent-of-quantity",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Rounding policy for fractions of a cent",
+     "topic": "subgoal:round-to-cent",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.change-reported-as-final-amount",
+    "mc.percent.double-subtracts-discount",
+    "mc.fraction-ops.uses-nonreference-quantity-as-whole"
+   ],
+   "standards": [
+    "7.RP.A.3",
+    "7.EE.A.2",
+    "7.4D",
+    "MA.7.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "explain-equivalence",
+   "stage": 3,
+   "order": 11,
+   "title": "Explain why subtracting the discount and taking the remaining percent agree",
+   "new_element": "A same-whole (distributive) justification that the two methods are equivalent",
+   "cases": "Whole-price bars and exact-cent examples. A verbal or diagram explanation is enough; the symbolic form P - 0.15P = (1 - 0.15)P = 0.85P is optional (7.EE.A.2) and is taught inline, with no gate on an algebra topic. All items 'no calculator'.",
+   "prior": [
+    {
+     "skill": "Two-step sale price",
+     "topic": "subgoal:subtract-discount",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "One-step remaining-percent method",
+     "topic": "subgoal:one-step-remaining",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Percent paid as complement on the same bar",
+     "topic": "subgoal:percent-paid",
+     "level": "fluent",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.methods-can-disagree",
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "7.EE.A.2",
+    "7.RP.A.3",
+    "7.4D",
+    "MA.7.AR.1.2",
+    "MA.7.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "check-and-correct",
+   "stage": 3,
+   "order": 12,
+   "title": "Use the remaining-percent method to check and correct a proposed sale price",
+   "new_element": "Using an independent method and its meaning to diagnose and fix a proposed result",
+   "cases": "Mix correct answers with these errors: the discount reported as the price, the percent number subtracted as dollars, the wrong base, 0.5 used for 5%, and a 1-cent difference from rounding the discount first. Begin with exact cents. Every assessed fractional-cent item states the rounding policy (exact intermediate values, round only the final price, halves up); under that policy, rounding the discount first is a policy violation to identify and correct. In discussion items with no stated policy, an answer from a different but stated and justified rounding point is accepted. Include discounts above 50%, so 'lower than the original' alone cannot validate an answer. Items marked 'calculator' for the check on cents prices, 'no calculator' otherwise. Optional apply task (not assessed here, resolution 84-Q4): compare '$15 off' with '20% off' for a given price; the assessed version lives in primary.measurement.money-price-comparison-best-buy.",
+   "prior": [
+    {
+     "skill": "One-step remaining-percent method",
+     "topic": "subgoal:one-step-remaining",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Equivalence justification",
+     "topic": "subgoal:explain-equivalence",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Sale-context partition",
+     "topic": "subgoal:name-sale-amounts",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Rounding policy",
+     "topic": "subgoal:round-to-cent",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.one-sided-bound-check",
+    "mc.estimation.rounding-gap-treated-as-error"
+   ],
+   "standards": [
+    "7.RP.A.3",
+    "7.EE.B.3",
+    "7.4D",
+    "MA.7.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "estimate-reasonableness",
+   "stage": 3,
+   "order": 13,
+   "title": "Judge reasonableness by estimation and bounds",
+   "new_element": "Estimation and bounds as a quick check of a sale price",
+   "cases": "Prices $5 to $200, whole-number rates; all items 'no calculator'. Estimation method: round the price to a compatible whole-dollar amount and multiply by the percent paid, rounded to a multiple of 5% or 10% if needed (30% off $79.99 is about 70% of $80 = $56). Bounds: 0 <= sale price <= original price, with sale price = original at 0% off and sale price = $0 at 100% off; for 0% < p < 100% the exact sale price is strictly between $0 and the original (discussion only: cent rounding can hide a tiny discount on a cheap item outside the assessed range, such as 1% off $0.49). Half-price comparisons describe the EXACT, unrounded sale price: for p < 50% it is above half the original, at 50% it equals half, above 50% it is below half. For receipt checks at 50% off, compare the receipt with half the original rounded to the cent under the stated policy, and include an odd-cent original price: 50% off $5.01 is exactly $2.505, so a correct receipt shows $2.51, not exactly half. Decide whether a receipt amount is plausible.",
+   "prior": [
+    {
+     "skill": "Mental benchmark discounts",
+     "topic": "subgoal:discount-amount",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Percent paid",
+     "topic": "subgoal:percent-paid",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Round prices to whole dollars",
+     "topic": "primary.numbers.round-decimals",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.accepts-result-without-size-check",
+    "mc.estimation.rounding-gap-treated-as-error",
+    "mc.percent.discount-always-strictly-lowers-price"
+   ],
+   "standards": [
+    "7.EE.B.3",
+    "7.RP.A.3",
+    "7.4D",
+    "MA.7.AR.3.1"
+   ],
+   "scope": "core"
+  }
+ ]
+}

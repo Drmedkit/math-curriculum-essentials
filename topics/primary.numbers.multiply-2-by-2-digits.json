@@ -1,0 +1,886 @@
+{
+ "id": "primary.numbers.multiply-2-by-2-digits",
+ "title": "Multi-digit multiplication: 2-digit by 2-digit and beyond (partial products and standard algorithm)",
+ "strand": "Numbers & Operations",
+ "grade": "4",
+ "grade_note": "4 (introduced: 4.NBT.B.5 strategies and place-value explanation, stage 1 and stage 3 explanation; TEKS 4.4C-4.4D and B.E.S.T. MA.4.NSO.2.2-2.3 put 2-digit x 2-digit, including the algorithm, in Grade 4). Separate fluency target: Grade 5 (5.NBT.B.5 standard-algorithm fluency for multi-digit whole numbers; TEKS 5.3B 3-digit x 2-digit; B.E.S.T. MA.5.NSO.2.1), which covers sub-goals compact-tens-row through multi-digit-extension.",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "For two factors from 10 to 99, split the multiplier into its tens value and ones value and write the product as the sum of two partial products with an equation and an area model, array or equal-groups drawing (34 x 27 = 34 x 20 + 34 x 7), including square arrays 11 x 11 through 15 x 15 (13 x 13 = 100 + 30 + 30 + 9 = 169); find the tens partial product as (34 x 2) x 10 = 68 tens = 680 and the ones partial product by any established method; at least 4 of 5 unfamiliar items correct with the model or equation shown (provisional cutoff, to calibrate in pilot)."
+  },
+  {
+   "stage": 2,
+   "text": "Without a calculator, multiply with the standard algorithm (Florida route: any reliable place-value method for 3-digit x 2-digit): 2-digit x 2-digit with regrouping in either row or in the sum and zeros in either factor, at least 19 of 20 correct pooled across two mixed sets; then 3-digit x 2-digit (347 x 26 = 9,022) and multi-digit cases up to 4-digit x 2-digit and 3-digit x 3-digit (312 x 205 = 63,960), at least 9 of 10 correct on each mixed set; untimed, with every cutoff provisional, to calibrate in pilot."
+  },
+  {
+   "stage": 3,
+   "text": "Explain with an equation and an area model, array or place-value drawing why the tens row equals the other factor times the tens digit times 10 (34 x 20 = (34 x 2) x 10 = 680); find and fix a wrongly shifted row; use an estimate or bounds to reject implausible products without claiming a plausible one is verified; solve one-step equal-groups, price and 'n times as many' problems (unknown product, unknown smaller quantity, unknown multiplier) with an equation or tape diagram and state what the answer and each partial product count; at least 4 of 5 per item type (provisional cutoff, to calibrate in pilot)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "4.NBT.B.5",
+   "5.NBT.B.5",
+   "4.NBT.A.1",
+   "5.NBT.A.2",
+   "3.NBT.A.3",
+   "4.OA.A.3",
+   "4.OA.A.2"
+  ],
+  "teks": [
+   "4.4B",
+   "4.4C",
+   "4.4D",
+   "4.4G",
+   "4.4H",
+   "4.5A",
+   "5.3A",
+   "5.3B"
+  ],
+  "best": [
+   "MA.3.NSO.2.3",
+   "MA.4.NSO.2.2",
+   "MA.4.NSO.2.3",
+   "MA.4.NSO.2.5",
+   "MA.4.AR.1.1",
+   "MA.5.NSO.2.1"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.numbers.multiply-1-by-2-3-digits",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "distribute-multiplier",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.multiply-1-by-2-3-digits",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "compact-tens-row",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.column-addition",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "add-partial-products",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.multiplication-facts-1-10",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "compact-tens-row",
+   "kind": "required",
+   "role": "component",
+   "level": "automatic"
+  },
+  {
+   "topic": "primary.numbers.estimation-multiplication-division",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "estimate-check",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.measurement.area-rectangle-formula",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "apply-context",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.multiplicative-comparison",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "comparison-context",
+   "kind": "required",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.partial-quotients-division",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "comparison-context",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.partial-quotients-division",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "comparison-context",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "times-ten-check",
+   "stage": 1,
+   "order": 1,
+   "title": "Check and teach: whole number x 10 and one-digit x multiples of ten",
+   "new_element": "Local entry check (with targeted reteach) of the whole-number x10 conversion and one-digit x multiple-of-ten products, by regrouping factors",
+   "cases": "Entry probe first; students who pass go straight on, others get the teach sequence. (a) Whole number x 10 read as a number of tens: 34 x 10 = 34 tens = 340; 72 tens = 720; 100 tens = 1,000. (b) One-digit x multiple of ten by regrouping factors: 9 x 80 = 9 x (8 x 10) = (9 x 8) x 10 = 72 tens = 720; 6 x 40 = 240; either order (40 x 6). (c) Extra-zero cases where the fact already ends in 0: 5 x 60 = 30 tens = 300; 4 x 50 = 200; 5 x 80 = 400. Whole numbers only; no decimals, no division, no exponents. The associative regrouping a x (b x 10) = (a x b) x 10 is stated and assessed explicitly here.",
+   "prior": [
+    {
+     "skill": "Single-digit multiplication facts",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read a 3- or 4-digit number as a number of tens (720 = 72 tens)",
+     "topic": "primary.numbers.number-sense-to-1000",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.accepts-point-placement-without-scale-check",
+    "mc.decimals.product-decimal-scale-not-preserved"
+   ],
+   "standards": [
+    "3.NBT.A.3",
+    "4.NBT.A.1",
+    "5.NBT.A.2",
+    "4.4B",
+    "MA.3.NSO.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "distribute-multiplier",
+   "stage": 1,
+   "order": 2,
+   "title": "Split a 2-digit x 2-digit product by the tens and ones of the multiplier",
+   "new_element": "Distributing a product over the tens-value + ones-value split of a 2-digit factor",
+   "cases": "Both factors 10-99, multiplier ones digit nonzero. Keep the first factor whole. Equation form 34 x 27 = 34 x 20 + 34 x 7, shown with a two-part area model (one rectangle split 20 | 7), an array, or an equal-groups drawing (student's choice). The tens partial product is left as an expression (34 x 20) or its value is supplied; it is calculated only after tens-partial-product. The ones partial product may be computed by any established method (34 x 7 = 210 + 28). (a) Neither partial product needs regrouping (23 x 12, 21 x 24). (b) Regrouping inside the ones partial product (34 x 27). (c) Perfect squares 11 x 11 through 15 x 15: build a square array or square area model with both sides split into ten and ones, record the four parts and the equation (13 x 13 = 100 + 30 + 30 + 9 = 169; 11 x 11 = 121; 12 x 12 = 144; 14 x 14 = 196; 15 x 15 = 225), and name the results square numbers. The distributive property is named and assessed explicitly here.",
+   "prior": [
+    {
+     "skill": "Distribute a product over place values in 2-digit x 1-digit cases and so find the product (34 x 7 = 30 x 7 + 4 x 7 = 238)",
+     "topic": "primary.numbers.multiply-1-by-2-3-digits",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read a 2-digit number as tens value + ones value (27 = 20 + 7)",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "fluent",
+     "role": "foundation"
+    },
+    {
+     "skill": "Multiplication as equal groups / array",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Ten x one-digit and ten x ten products for the square-array parts (10 x 3 = 30, 10 x 10 = 100)",
+     "topic": "subgoal:times-ten-check",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.firsts-and-lasts-only",
+    "mc.place-value.digit-face-value"
+   ],
+   "standards": [
+    "4.NBT.B.5",
+    "4.4C",
+    "4.4D",
+    "MA.4.NSO.2.2",
+    "MA.4.NSO.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "tens-partial-product",
+   "stage": 1,
+   "order": 3,
+   "title": "Find the tens partial product as (number x tens digit) x 10",
+   "new_element": "Reading the tens partial product as a number of tens and converting it to its value",
+   "cases": "2-digit x 20...90 where the digit product does not end in 0: 34 x 20 = (34 x 2) x 10 = 68 tens = 680; 23 x 30 = 690; 24 x 30 = 72 tens = 720. Begin with the digit product given, then computed by any established 2-digit x 1-digit method. Representations: equation chain, place-value chart of 68 tens. Students say informally why the value is ten times the digit product (4.NBT.B.5 explanation begins here).",
+   "prior": [
+    {
+     "skill": "Whole number x 10 as a number of tens and one-digit x multiple of ten by regrouping factors (9 x 80 = 72 tens = 720)",
+     "topic": "subgoal:times-ten-check",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "2-digit x 1-digit product by any established method, partial products or written algorithm (24 x 3 = 72; 34 x 7 = 238)",
+     "topic": "primary.numbers.multiply-1-by-2-3-digits",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Split of the multiplier into tens and ones",
+     "topic": "subgoal:distribute-multiplier",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.treats-multiple-of-ten-as-ones"
+   ],
+   "standards": [
+    "4.NBT.B.5",
+    "4.NBT.A.1",
+    "4.4D",
+    "MA.4.NSO.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "extra-zero-products",
+   "stage": 1,
+   "order": 4,
+   "title": "Preserve existing trailing zeros when multiplying by ten",
+   "new_element": "Distinguishing zeros produced by the digit product from the zero produced by the factor of ten",
+   "cases": "Digit product already ends in one or more zeros: 25 x 20 = 50 tens = 500, 45 x 20 = 900, 15 x 60 = 900, 25 x 40 = 100 tens = 1,000 (three trailing zeros). Mixed with ordinary cases from tens-partial-product so the student must notice the difference.",
+   "prior": [
+    {
+     "skill": "Tens partial product as (number x digit) x 10",
+     "topic": "subgoal:tens-partial-product",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply when the basic fact already ends in 0 (5 x 60 = 300, 4 x 50 = 200)",
+     "topic": "subgoal:times-ten-check",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.product-decimal-scale-not-preserved"
+   ],
+   "standards": [
+    "4.NBT.B.5",
+    "5.NBT.A.2",
+    "4.4B",
+    "MA.4.NSO.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "align-partial-products",
+   "stage": 2,
+   "order": 5,
+   "title": "Record the two partial products in full, vertically aligned by place value",
+   "new_element": "Vertical place-value recording of multiplication partial products",
+   "cases": "First supplied values (48 and 720 for 24 x 32), with a place-value chart, then without; then the student computes both rows in full (238 and 680 for 34 x 27; 348 and 1,740 for 58 x 36). Rows of 2-4 digits.",
+   "prior": [
+    {
+     "skill": "Partial products found by splitting the multiplier",
+     "topic": "subgoal:distribute-multiplier",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Tens partial product value",
+     "topic": "subgoal:tens-partial-product",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "2-digit x 1-digit product by any established method (ones partial product 34 x 7 = 238)",
+     "topic": "primary.numbers.multiply-1-by-2-3-digits",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Identify ones, tens, hundreds, thousands places in numbers up to 4 digits",
+     "topic": "primary.numbers.number-sense-to-10000",
+     "level": "fluent",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.partial-product-columns-not-preserved",
+    "mc.mul-div.partial-product-wrong-place-value"
+   ],
+   "standards": [
+    "4.NBT.B.5",
+    "5.NBT.B.5",
+    "4.4D",
+    "MA.4.NSO.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "add-partial-products",
+   "stage": 2,
+   "order": 6,
+   "title": "Finish the product by adding the aligned partial products in columns",
+   "new_element": "Completing the multiplication as the column sum of its partial products",
+   "cases": "(a) Sum without regrouping (48 + 720). (b) Sum regrouping once or repeatedly, into the thousands (238 + 680 = 918; 348 + 1,740 = 2,088; 891 + 8,910 = 9,801). Products 100-9,801.",
+   "prior": [
+    {
+     "skill": "Aligned partial products",
+     "topic": "subgoal:align-partial-products",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Column addition with regrouping, 3- and 4-digit addends",
+     "topic": "primary.numbers.column-addition",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.partial-product-columns-not-preserved",
+    "mc.mul-div.leaves-out-one-nonzero-partial-product",
+    "mc.mul-div.stops-before-adding-partial-products"
+   ],
+   "standards": [
+    "4.NBT.B.5",
+    "5.NBT.B.5",
+    "4.4D",
+    "MA.4.NSO.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "three-by-two-partial-products",
+   "stage": 2,
+   "order": 7,
+   "title": "Multiply a 3-digit number by a 2-digit number reliably with partial products",
+   "new_element": "Extending the partial-products record to a 3-digit multiplicand (rows of three to five digits, products up to five digits)",
+   "cases": "236 x 47 = 236 x 7 + 236 x 40 = 1,652 + 9,440 = 11,092; 305 x 28 = 2,440 + 6,100 = 8,540 (internal zero); 640 x 35 = 3,200 + 19,200 = 22,400 (trailing zero). Place-value partial products or an area model (300 | 20 | 5 regions are allowed for the multiplicand), recording a ones row and a shifted tens row, with regrouping. Connect each record to the distributive-property equation, then use one chosen reliable method (partial products or the standard algorithm) independently on mixed cases.",
+   "prior": [
+    {
+     "skill": "Aligned and summed 2-digit x 2-digit partial products",
+     "topic": "subgoal:add-partial-products",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Tens partial product as (number x digit) x 10, including extra-zero cases",
+     "topic": "subgoal:extra-zero-products",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "3-digit x 1-digit product by any established method (236 x 7 = 1,652)",
+     "topic": "primary.numbers.multiply-1-by-2-3-digits",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Column addition of 4- and 5-digit addends with regrouping",
+     "topic": "primary.numbers.column-addition",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.skips-internal-zero-in-factor",
+    "mc.mul-div.partial-product-wrong-place-value"
+   ],
+   "standards": [
+    "MA.4.NSO.2.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "compact-tens-row",
+   "stage": 2,
+   "order": 8,
+   "title": "Standard algorithm: multiply by the tens digit and write the row one place to the left",
+   "new_element": "Compressing x20 to x2 with a one-place shift (placeholder zero)",
+   "cases": "In this order: no regrouping in either row (12 x 23 -> 36 and 240; 21 x 32 -> 42 and 630); regrouping only in the ones row (34 x 27 -> 238 and 680); regrouping only in the tens row (24 x 32 -> 48 and 720, where 4 x 3 = 12 carries). Placeholder 0 written in the ones place. Students say what the shifted row is worth (68 tens = 680), so tens-row reasoning accompanies the compact layout from the start.",
+   "prior": [
+    {
+     "skill": "2-digit x 1-digit standard algorithm with regrouping",
+     "topic": "primary.numbers.multiply-1-by-2-3-digits",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Single-digit multiplication facts",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Tens partial product as (number x digit) x 10",
+     "topic": "subgoal:tens-partial-product",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Aligned and summed partial products",
+     "topic": "subgoal:add-partial-products",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.scales-tens-row-twice",
+    "mc.mul-div.partial-product-wrong-place-value"
+   ],
+   "standards": [
+    "5.NBT.B.5",
+    "4.4D",
+    "MA.4.NSO.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "carries-across-rows",
+   "stage": 2,
+   "order": 9,
+   "title": "Keep separate carry records for the two rows",
+   "new_element": "Carry bookkeeping across two multiplication rows (clearing the first row's carries)",
+   "cases": "Regrouping in both rows (68 x 47 -> 476 and 2,720; 47 x 36 -> 282 and 1,410; 89 x 76 -> 534 and 6,230); a carry that creates a new leading digit (95 x 87 -> 665 and 7,600 = 8,265); final sum regrouping into the thousands.",
+   "prior": [
+    {
+     "skill": "Compact tens row",
+     "topic": "subgoal:compact-tens-row",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Single-digit multiplication facts",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Column addition with regrouping",
+     "topic": "primary.numbers.column-addition",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.carry-before-multiplying",
+    "mc.mul-div.carry-in-wrong-column"
+   ],
+   "standards": [
+    "5.NBT.B.5",
+    "4.4D",
+    "MA.4.NSO.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "zero-in-multiplier",
+   "stage": 2,
+   "order": 10,
+   "title": "Multiplier with a zero ones digit",
+   "new_element": "Preserving the tens shift when the ones partial product is zero",
+   "cases": "Multipliers 10, 20, ..., 90 (46 x 30 = 1,380; 34 x 20 = 680): first show the all-zero ones row, then allow skipping it while keeping the tens shift.",
+   "prior": [
+    {
+     "skill": "Compact tens row recorded with the one-place shift",
+     "topic": "subgoal:compact-tens-row",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Tens partial product as (number x digit) x 10",
+     "topic": "subgoal:tens-partial-product",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiplication by 0",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.partial-product-wrong-place-value"
+   ],
+   "standards": [
+    "5.NBT.B.5",
+    "4.4D",
+    "MA.4.NSO.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "zero-in-multiplicand",
+   "stage": 2,
+   "order": 11,
+   "title": "Multiplicand with a zero, and both factors ending in zero",
+   "new_element": "Tracking the multiplicand's zero through both rows, distinct from the placeholder zero",
+   "cases": "70 x 58 = 4,060; 40 x 23 = 120 + 800 = 920; then both factors ending in 0 (40 x 50 = 2,000), which also revisits the extra-zero case.",
+   "prior": [
+    {
+     "skill": "Zero ones digit in the multiplier",
+     "topic": "subgoal:zero-in-multiplier",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Extra-zero products",
+     "topic": "subgoal:extra-zero-products",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "2-digit x 1-digit with a zero ones digit (40 x 3)",
+     "topic": "primary.numbers.multiply-1-by-2-3-digits",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.miscounts-zeros-in-product"
+   ],
+   "standards": [
+    "5.NBT.B.5",
+    "4.4D",
+    "MA.4.NSO.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "mixed-algorithm-fluency",
+   "stage": 2,
+   "order": 12,
+   "title": "Run the full algorithm reliably on mixed, unsignalled 2-digit x 2-digit cases",
+   "new_element": "Choosing the right case handling without the worksheet signalling the case (interleaved practice)",
+   "cases": "Interleaved factors 10-99: no regrouping, regrouping in either or both rows, regrouping in the sum, zeros in either factor, extra-zero products, 4-digit products (99 x 99 = 9,801). No place-value chart and no case headings.",
+   "prior": [
+    {
+     "skill": "Carries across two rows",
+     "topic": "subgoal:carries-across-rows",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Zero in the multiplicand",
+     "topic": "subgoal:zero-in-multiplicand",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Single-digit multiplication facts",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.needs-case-cue"
+   ],
+   "standards": [
+    "5.NBT.B.5",
+    "4.4D",
+    "MA.4.NSO.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "three-by-two-algorithm",
+   "stage": 2,
+   "order": 13,
+   "title": "Run the standard algorithm fluently for a 3-digit by 2-digit product",
+   "new_element": "A hundreds step in each partial-product row (3-digit multiplicand), with carries running across the hundreds and products up to five digits",
+   "cases": "347 x 26 = 2,082 + 6,940 = 9,022; 805 x 34 = 3,220 + 24,150 = 27,370 (internal zero in the multiplicand); 999 x 99 = 8,991 + 89,910 = 98,901 (consecutive carries in every column); internal or trailing zeros in either factor (406 x 30, 250 x 48); each item closed with an estimate check (347 x 26 is about 350 x 25 = 8,750).",
+   "prior": [
+    {
+     "skill": "Full 2-digit x 2-digit standard algorithm on mixed cases",
+     "topic": "subgoal:mixed-algorithm-fluency",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "3-digit x 1-digit standard algorithm with chained regrouping and zeros",
+     "topic": "primary.numbers.multiply-1-by-2-3-digits",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Column addition of 4- and 5-digit addends with regrouping",
+     "topic": "primary.numbers.column-addition",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Single-digit multiplication facts",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.add-sub.drops-final-carry",
+    "mc.mul-div.drops-the-carry"
+   ],
+   "standards": [
+    "5.NBT.B.5",
+    "5.3B",
+    "MA.5.NSO.2.1",
+    "MA.4.NSO.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "multi-digit-extension",
+   "stage": 2,
+   "order": 14,
+   "title": "Extend the standard algorithm to a 3-digit multiplier and to 4-digit multiplicands",
+   "new_element": "A third partial-product row for the hundreds digit of the multiplier, shifted two places (one row for each multiplier place)",
+   "cases": "312 x 205 = 1,560 + 0 + 62,400 = 63,960 (internal zero in the multiplier: the tens row may be skipped but the hundreds row keeps its two-place shift); 3-digit x 3-digit with all nonzero digits (243 x 156); 4-digit x 2-digit with longer rows and chained regrouping (2,315 x 48 = 18,520 + 92,600 = 111,120); 436 x 27 = 3,052 + 8,720 = 11,772 as a mixed-in 3 x 2 review. Each result checked by estimation (2,315 x 48 is about 2,000 x 50 = 100,000).",
+   "prior": [
+    {
+     "skill": "3-digit x 2-digit standard algorithm",
+     "topic": "subgoal:three-by-two-algorithm",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Preserving a shift when a partial product is zero",
+     "topic": "subgoal:zero-in-multiplier",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "4-digit x 1-digit standard algorithm",
+     "topic": "primary.numbers.multiply-1-by-2-3-digits",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Column addition of three addends up to six digits",
+     "topic": "primary.numbers.column-addition",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.partial-product-wrong-place-value"
+   ],
+   "standards": [
+    "5.NBT.B.5",
+    "MA.5.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "justify-tens-row",
+   "stage": 3,
+   "order": 15,
+   "title": "Explain why the tens row is the multiplicand times the tens digit times 10",
+   "new_element": "A verbal place-value justification of the shift (2 tens x 34 = 68 tens = 680)",
+   "cases": "Equation chain 34 x 27 = 34 x 7 + (34 x 2) x 10; match each row to its part of a model of the student's choice (area model region, array part, or equal-groups / place-value drawing); identify the tens row by meaning even when the row order is reversed; unequal tens and ones digits; one extension item explains the two-place shift of a hundreds row (312 x 200 = (312 x 2) x 100). Formal assessment of the Grade 4 explanation begun informally in tens-partial-product and compact-tens-row.",
+   "prior": [
+    {
+     "skill": "Tens partial product as a number of tens",
+     "topic": "subgoal:tens-partial-product",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Compact layout: which row is the shifted tens row",
+     "topic": "subgoal:compact-tens-row",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Regrouping factors: a x (b x 10) = (a x b) x 10",
+     "topic": "subgoal:times-ten-check",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.tens-row-is-ten-times-ones-row",
+    "mc.reasoning-language.memorized-rule-as-justification"
+   ],
+   "standards": [
+    "4.NBT.B.5",
+    "4.NBT.A.1",
+    "4.4C",
+    "MA.4.NSO.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "diagnose-shift-error",
+   "stage": 3,
+   "order": 16,
+   "title": "Find and repair a wrongly valued tens row",
+   "new_element": "Using the place-value justification to diagnose someone else's algorithm",
+   "cases": "Supplied worked examples with one isolated error per item: omitted shift (23 x 14 = 92 + 23 = 115 instead of 322), extra shift, misplaced digits, a stale carry reused in the second row; digit products otherwise correct. Includes one 3-digit x 2-digit example.",
+   "prior": [
+    {
+     "skill": "Justification of the tens row",
+     "topic": "subgoal:justify-tens-row",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Compact layout of the standard algorithm",
+     "topic": "subgoal:compact-tens-row",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Column addition to re-total the repaired rows",
+     "topic": "primary.numbers.column-addition",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.correct-arithmetic-validates-setup"
+   ],
+   "standards": [
+    "4.NBT.B.5",
+    "5.NBT.B.5",
+    "MA.4.NSO.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "estimate-check",
+   "stage": 3,
+   "order": 17,
+   "title": "Judge whether a product is plausible by estimation or bounds",
+   "new_element": "Estimation as a plausibility screen on an algorithm result (rejects, never confirms)",
+   "cases": "Bounds from the tens on each side, taught here (30 x 20 = 600 < 34 x 27 < 40 x 30 = 1,200); rounding both factors (34 x 27 is about 30 x 30 = 900), rounding one factor (34 x 30 = 1,020) or compatible numbers are all accepted. Classify given answers as 'implausible' (clearly outside the estimate or bounds: 306, 9,180) or 'plausible but unverified' (918, and also the wrong 928). Missing-shift errors: the tens partial product becomes one tenth of its proper value, so the total error varies (34 x 27 gives 306 instead of 918, about a third; 91 x 21 gives 91 + 182 = 273 instead of 1,911). One 3-digit x 2-digit case with bounds (300 x 20 = 6,000 < 347 x 26 < 400 x 30 = 12,000). Product estimation only; no quotient estimation.",
+   "prior": [
+    {
+     "skill": "Locate a 2-digit number between consecutive multiples of ten (34 is between 30 and 40)",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Products of multiples of ten (30 x 30, 70 x 50, 40 x 30)",
+     "topic": "subgoal:extra-zero-products",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Whole number x 10 and one-digit x multiple of ten",
+     "topic": "subgoal:times-ten-check",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.estimate-agreement-proves-exact",
+    "mc.estimation.estimating-means-exact-recalculation"
+   ],
+   "standards": [
+    "4.OA.A.3",
+    "4.4G",
+    "5.3A",
+    "MA.4.NSO.2.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "apply-context",
+   "stage": 3,
+   "order": 18,
+   "title": "Solve one-step equal-groups and price problems and say what each partial product counts",
+   "new_element": "Mapping the product and its partial products onto quantities in a context",
+   "cases": "Gate cases with products up to 3-digit x 2-digit: equal groups (24 boxes of 32 pencils = 768 pencils), whole-dollar prices (28 students x $15 tickets = $420), rows of seats (24 rows of 125 seats = 3,000 seats). Answer stated with its unit and interpreted in context. Rectangle-area contexts (18 ft by 25 ft room, or 18 m by 25 m) only for students who have completed area-rectangle-formula, or after area and square units are explicitly taught and checked; not part of the gate otherwise. One-step only; no cents, sales tax or unit conversion.",
+   "prior": [
+    {
+     "skill": "Full 2-digit x 2-digit standard algorithm",
+     "topic": "subgoal:mixed-algorithm-fluency",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "3-digit x 2-digit product by the standard algorithm (or, on the Florida route, a chosen reliable method)",
+     "topic": "subgoal:three-by-two-algorithm",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Justification of the tens row",
+     "topic": "subgoal:justify-tens-row",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Write a multiplication equation for an equal-groups story",
+     "topic": "primary.numbers.multiply-1-by-2-3-digits",
+     "level": "accurate",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.keyword-operation-choice",
+    "mc.reasoning-language.bare-number-without-meaning"
+   ],
+   "standards": [
+    "4.NBT.B.5",
+    "5.NBT.B.5",
+    "4.4H",
+    "MA.4.AR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "comparison-context",
+   "stage": 3,
+   "order": 19,
+   "title": "Solve 'n times as many' problems with larger numbers using a tape diagram or equation",
+   "new_element": "Applying the multiplicative-comparison structure with multi-digit numbers, including unknown smaller quantity and unknown multiplier",
+   "cases": "Unknown larger quantity, multiplier up to two digits: 'A bike costs $85. A used car costs 46 times as much. How much does the car cost?' (85 x 46 = $3,910). Unknown smaller quantity, division four-digit by one-digit only: 'A truck carries 2,736 lb, 8 times as much as a trailer. How much does the trailer carry?' (2,736 / 8 = 342 lb). Unknown multiplier, division four-digit by one-digit only: 'A case holds 1,240 crayons and a box holds 8. How many times as many crayons are in the case?' (155 times). Each item needs a tape diagram (strip diagram) or equation with a symbol for the unknown, the computation, and an answer interpreted in context; the student distinguishes 'times as many' from 'more than'. Core items use exact quotients; when an item needs a remainder decision, it follows the conventions of partial-quotients-division stage 3.",
+   "prior": [
+    {
+     "skill": "Multiplicative comparison: interpret and solve 'n times as many/as much' with a tape diagram or equation (4.OA.A.1-2)",
+     "topic": "primary.numbers.multiplicative-comparison",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "4-digit by 1-digit division with partial quotients (exact quotients)",
+     "topic": "primary.numbers.partial-quotients-division",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Equal-groups and price problems with products up to 3-digit x 2-digit",
+     "topic": "subgoal:apply-context",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.times-as-many-read-as-more",
+    "mc.reasoning-language.keyword-operation-choice"
+   ],
+   "standards": [
+    "MA.4.AR.1.1",
+    "4.OA.A.2",
+    "4.4H",
+    "4.5A"
+   ],
+   "scope": "core"
+  }
+ ]
+}

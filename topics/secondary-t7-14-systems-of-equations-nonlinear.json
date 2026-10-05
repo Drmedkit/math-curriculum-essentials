@@ -1,0 +1,1099 @@
+{
+ "id": "secondary-t7-14-systems-of-equations-nonlinear",
+ "title": "Systems of nonlinear equations and inequalities",
+ "strand": "Algebra & Modeling",
+ "grade": "HS",
+ "grade_note": "HS Algebra 2 in the default schedule (TEKS 2A.3 and B.E.S.T. MA.912.AR.9.2-9.7 place it there); CCSSM Appendix A places linear-quadratic systems (A-REI.C.7) in Algebra I, integrated pathway tag: Mathematics II. A line-parabola-only first pass can come late in Algebra 1.",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Explain, using equations and graphs, why an ordered pair solves a system of a linear and a quadratic equation (parabola or circle) exactly when it satisfies both equations, shown as an intersection point; test given points in both equations; and predict from a supplied sketch whether the graphs meet in 0, 1 or 2 points (tangency counts as one)."
+  },
+  {
+   "stage": 2,
+   "text": "Find all real ordered-pair solutions of line-parabola and line-circle systems algebraically (by substitution, no calculator) and graphically (by hand and with technology to a stated precision), including vertical lines and 0, 1 or 2 intersections, and solve systems of two quadratic functions. For Florida B.E.S.T. (scope state): also solve circle-circle and circle-parabola systems, approximate a line paired with an absolute-value, exponential, radical or simple rational equation, graph and write two-variable quadratic inequalities, and graph systems of inequalities that include a quadratic inequality."
+  },
+  {
+   "stage": 3,
+   "text": "Verify every candidate in both original equations; justify that the solution set is complete, explaining how extra candidates arise (computing a coordinate from only one original equation, or squaring an equation) and how solutions are lost (dividing by a variable expression); judge rounded answers against a tolerance; and in a context, write or use a system (for B.E.S.T., also quadratic and linear inequality constraints), solve it and label each solution or option viable or non-viable with a reason."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSA-REI.C.7",
+   "HSA-REI.D.10",
+   "HSA-REI.D.11 (partial: linear and quadratic/polynomial function pairs; other families owned by their function topics)",
+   "HSA-REI.A.1",
+   "HSA-CED.A.3"
+  ],
+  "teks": [
+   "2A.3A",
+   "2A.3C",
+   "2A.3D"
+  ],
+  "best": [
+   "MA.912.AR.9.2",
+   "MA.912.AR.9.3",
+   "MA.912.AR.9.5",
+   "MA.912.AR.9.7",
+   "MA.912.AR.3.9",
+   "MA.912.AR.3.10",
+   "MA.912.FL.3.12"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t6-08-solving-systems-of-equations-algebra-i",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "equate-expressions",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-12-solving-quadratic-equations",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "equate-expressions",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "graphical-approximate-solving",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-28-equations-of-circles",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "substitute-into-circle",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-06-creating-equations-and-inequalities",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "model-with-system",
+   "kind": "required",
+   "role": "transfer",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-31-systems-of-linear-equations",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "test-point-both-equations",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t6-33-graphing-linear-inequalities-two-variables",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "graph-quadratic-inequality",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-33-graphing-linear-inequalities-two-variables",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "model-nonlinear-constraints",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-13-exponential-functions-and-growth-decay",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "line-other-families",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t7-13-absolute-value-functions-and-equations",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "line-other-families",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t7-07-radical-equations-and-functions",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "line-other-families",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "classify-nonlinear-system",
+   "stage": 1,
+   "order": 1,
+   "title": "Identify a system as nonlinear when at least one equation is nonlinear",
+   "new_element": "Classification of a system as nonlinear (one nonlinear equation is enough)",
+   "cases": "Two-variable systems with small integer coefficients. Pairs: line + line, line + parabola y = ax^2 + bx + c, line + circle x^2 + y^2 = r^2, parabola + parabola. Include vertical and horizontal lines. No calculator.",
+   "prior": [
+    {
+     "skill": "Recognize a linear equation in two variables, including vertical and horizontal lines",
+     "topic": "secondary-t5-29-proportional-relationships-lines-and-linear-equations",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.systems.nonlinear-needs-all-nonlinear"
+   ],
+   "standards": [
+    "HSA-REI.C.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "test-point-both-equations",
+   "stage": 1,
+   "order": 2,
+   "title": "Decide whether an ordered pair solves a line-parabola or line-circle system by testing it in both equations",
+   "new_element": "A solution of a system containing a nonlinear equation is a pair that satisfies both equations at once",
+   "cases": "Integer coordinates from -6 to 6, including negative x-values that are squared. Four cases: the point is on both curves, only on the line, only on the curve, or on neither. No calculator.",
+   "prior": [
+    {
+     "skill": "Substitute signed integers into expressions with squares and evaluate them, e.g. (-3)^2 = 9",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "A solution of a linear system satisfies both equations (8.EE.C.8.a)",
+     "topic": "secondary-t5-31-systems-of-linear-equations",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.integers.even-power-of-negative-negative",
+    "mc.systems.one-condition-enough"
+   ],
+   "standards": [
+    "HSA-REI.C.7",
+    "HSA-REI.D.10",
+    "2A.3D",
+    "MA.912.AR.9.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "intersection-as-solution",
+   "stage": 1,
+   "order": 3,
+   "title": "Read the solutions of a line-parabola or line-circle system from a graph as intersection points, and explain why they are exactly the solutions",
+   "new_element": "An intersection point of two graphs as a common element of the two solution sets",
+   "cases": "Graphs given on a grid. Two integer intersections, then a tangent point, then no intersection, then intersections off grid points, where the read-off values are estimates. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:test-point-both-equations",
+     "topic": "subgoal:test-point-both-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "The graph of an equation is its solution set (HSA-REI.D.10), shown for lines",
+     "topic": "secondary-t5-31-systems-of-linear-equations",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read coordinates from a graph in all four quadrants",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.systems.stops-before-all-variables",
+    "mc.systems.one-graph-intercept-as-system-solution",
+    "mc.quadratic-polynomial.approximation-as-exact"
+   ],
+   "standards": [
+    "HSA-REI.D.10",
+    "HSA-REI.D.11",
+    "HSA-REI.C.7",
+    "MA.912.AR.9.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "predict-solution-count",
+   "stage": 1,
+   "order": 4,
+   "title": "Predict 0, 1 or 2 real solutions of a line-parabola or line-circle system from a supplied sketch, including tangency",
+   "new_element": "The possible solution counts 0, 1 or 2 for a line with a quadratic curve, with tangency counted as one point",
+   "cases": "Sketches are supplied (on paper or in a graphing tool); students do not construct graphs from equations in this stage. Fixed parabola with a family of horizontal lines y = k; lines with a fixed slope and changing intercept; circle x^2 + y^2 = r^2 with lines at different distances. Contrast with linear-linear counts (0, 1, infinitely many). Do not generalize the bound of 2 to all nonlinear systems. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:intersection-as-solution",
+     "topic": "subgoal:intersection-as-solution",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.exactly-one-solution",
+    "mc.quadratic-polynomial.repeated-root-two-solutions"
+   ],
+   "standards": [
+    "HSA-REI.C.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "constraints-in-context",
+   "stage": 1,
+   "order": 5,
+   "title": "Interpret a two-condition context as an intersection: say which equation encodes which condition and what an intersection point means",
+   "new_element": "Each equation as one condition of a context; a system solution meets all conditions at once",
+   "cases": "Line-parabola contexts with both equations already given and graphed, e.g. revenue R = 20x - x^2 dollars and cost C = 4x + 39 dollars for x items (break-even where the graphs meet, at (3, 51) and (13, 91)), or a ball's height h = -16t^2 + 32t + 5 ft against a ledge at h = 17 ft (meeting at t = 0.5 s and t = 1.5 s). The task asks only for interpretation; students do not write the equations. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:intersection-as-solution",
+     "topic": "subgoal:intersection-as-solution",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Interpret the variables and solution of a linear system in a real-world context (8.EE.C.8.c)",
+     "topic": "secondary-t5-31-systems-of-linear-equations",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.systems.one-condition-enough"
+   ],
+   "standards": [
+    "HSA-CED.A.3",
+    "2A.3A",
+    "MA.912.AR.9.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "equate-expressions",
+   "stage": 2,
+   "order": 6,
+   "title": "Reduce y = f(x) and y = g(x) to f(x) = g(x) and write the result in standard form",
+   "new_element": "Eliminating the shared y by setting the two expressions equal, giving a one-variable quadratic",
+   "cases": "Line-parabola systems with integer coefficients of magnitude at most 10. At first only the reduced standard-form equation is asked for, not the full solution. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:intersection-as-solution",
+     "topic": "subgoal:intersection-as-solution",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Substitution as a method for systems (narrowed L1)",
+     "topic": "secondary-t6-08-solving-systems-of-equations-algebra-i",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Rewrite a quadratic equation in standard form ax^2 + bx + c = 0 and collect like terms (narrowed L3, gated at stage-2 entry)",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.zero-product-nonzero-side",
+    "mc.systems.intercept-as-solution"
+   ],
+   "standards": [
+    "HSA-REI.C.7",
+    "HSA-REI.D.11",
+    "2A.3C",
+    "MA.912.AR.9.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "recover-ordered-pairs",
+   "stage": 2,
+   "order": 7,
+   "title": "Solve the reduced quadratic and pair each root with its own y-value, reporting all solutions as ordered pairs",
+   "new_element": "Lifting each root of the reduced equation to its own ordered-pair solution",
+   "cases": "Factorable with two integer roots; a perfect square (one root, tangent); quadratic formula with irrational roots; y-values that are fractions or simple radicals. Back-substitution goes into the LINEAR equation. Exact answers in any equivalent form. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:equate-expressions",
+     "topic": "subgoal:equate-expressions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solve one-variable quadratics by factoring, square roots or the quadratic formula, keeping every real root",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Compute with signed fractions and simple radicals",
+     "topic": "secondary-t6-03-radicals-and-rational-exponents",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.systems.mismatched-coordinate-pairs",
+    "mc.systems.swaps-corresponding-y-values",
+    "mc.systems.stops-before-all-variables"
+   ],
+   "standards": [
+    "HSA-REI.C.7",
+    "2A.3C",
+    "MA.912.AR.9.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "discriminant-count",
+   "stage": 2,
+   "order": 8,
+   "title": "Use the discriminant of the reduced quadratic to give the number of intersection points, and report 'no real solution' when the line misses the curve",
+   "new_element": "The discriminant of the reduced equation as the number of intersection points",
+   "cases": "Discriminant positive, zero or negative. Contrast a parabola with no x-intercepts that still meets the line. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:recover-ordered-pairs",
+     "topic": "subgoal:recover-ordered-pairs",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:predict-solution-count",
+     "topic": "subgoal:predict-solution-count",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Discriminant and the number of real roots (HSA-REI.B.4.b)",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.systems.non-real-roots-as-points",
+    "mc.systems.one-graph-intercept-as-system-solution"
+   ],
+   "standards": [
+    "HSA-REI.C.7",
+    "2A.3C",
+    "MA.912.AR.9.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "substitute-into-circle",
+   "stage": 2,
+   "order": 9,
+   "title": "Solve a line-circle system by isolating a variable in the linear equation and substituting it into the squared variable",
+   "new_element": "Substituting a binomial into a squared variable of an implicit quadratic relation",
+   "cases": "First a reduction-only item: substitute y = x + 1 into x^2 + y^2 = 25 and write the result in standard form. Then complete systems: integer intersections (x^2 + y^2 = 25, x - y = -1); fractional intersections (x^2 + y^2 = 1, y = (x + 1)/2 gives (3/5, 4/5) and (-1, 0)); a line that misses the circle. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:recover-ordered-pairs",
+     "topic": "subgoal:recover-ordered-pairs",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Isolate a variable in a linear equation",
+     "topic": "secondary-t6-07-solving-linear-equations-and-inequalities-algebra-i",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Expand (ax + b)^2 and collect like terms",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize and sketch x^2 + y^2 = r^2 as a circle",
+     "topic": "secondary-t6-28-equations-of-circles",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.properties.ignores-grouping-symbols",
+    "mc.functions-concept.function-distributes-over-sum"
+   ],
+   "standards": [
+    "HSA-REI.C.7",
+    "2A.3C",
+    "MA.912.AR.9.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "vertical-line-case",
+   "stage": 2,
+   "order": 10,
+   "title": "Solve a system with a vertical line x = c by finding all matching y-values",
+   "new_element": "One x-value can give several solutions (y^2 = k gives both signs)",
+   "cases": "x = c with a circle or a parabola. Include two points sharing one x-coordinate, tangency, and no real point (y^2 = k with k = 0 and k < 0). No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:substitute-into-circle",
+     "topic": "subgoal:substitute-into-circle",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solve y^2 = k over the reals, keeping both signs",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.only-positive-root",
+    "mc.exponents-roots.counts-one-point-per-reduced-coordinate"
+   ],
+   "standards": [
+    "HSA-REI.C.7",
+    "2A.3C",
+    "MA.912.AR.9.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "graphical-approximate-solving",
+   "stage": 2,
+   "order": 11,
+   "title": "Solve a line-parabola or line-circle system graphically, by hand and with technology, approximating the coordinates to a stated precision",
+   "new_element": "Numerical approximation of intersections (window choice, rounding to a stated precision)",
+   "cases": "Hand graphs with readable integer intersections (no calculator); then technology for irrational coordinates (y = x^2 and y = 2 to the nearest hundredth); a window that hides one intersection; a tangent case (calculator: graphing tool). Line-parabola pairs also serve HSA-REI.D.11 (f(x) = g(x) read from intersections, tables or successive approximation).",
+   "prior": [
+    {
+     "skill": "subgoal:predict-solution-count",
+     "topic": "subgoal:predict-solution-count",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Graph lines and parabolas by hand and with a graphing tool",
+     "topic": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Sketch a circle from its center-radius equation",
+     "topic": "secondary-t6-28-equations-of-circles",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.systems.decides-from-sketch",
+    "mc.quadratic-polynomial.approximation-as-exact"
+   ],
+   "standards": [
+    "HSA-REI.C.7",
+    "HSA-REI.D.10",
+    "HSA-REI.D.11",
+    "MA.912.AR.9.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "two-quadratic-functions",
+   "stage": 2,
+   "order": 12,
+   "title": "Solve a system of two quadratic functions by setting them equal",
+   "new_element": "Equal-output reduction for two nonlinear function graphs, including the contradiction and identity cases",
+   "cases": "y = ax^2 + bx + c paired with another quadratic function. Their difference is quadratic (e.g. it reduces to x^2 = k), linear, a nonzero constant (no solution) or identically zero (infinitely many). Algebraic items no calculator; one graphical check with technology.",
+   "prior": [
+    {
+     "skill": "subgoal:equate-expressions",
+     "topic": "subgoal:equate-expressions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:recover-ordered-pairs",
+     "topic": "subgoal:recover-ordered-pairs",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Interpret 0 = c and 0 = 0 as no solution and infinitely many solutions",
+     "topic": "secondary-t5-30-solving-linear-equations",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.only-positive-root",
+    "mc.linear-equations.cancellation-outcome-misread",
+    "mc.systems.two-quadratics-four-points"
+   ],
+   "standards": [
+    "HSA-REI.D.11",
+    "MA.912.AR.9.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "two-circles-by-subtraction",
+   "stage": 2,
+   "order": 13,
+   "title": "Reduce two circle equations to a line-circle system by subtracting them",
+   "new_element": "Cancelling the squared terms by subtraction while keeping one circle equation",
+   "cases": "Circles whose x^2 and y^2 coefficients are equal; distinct circles first (two points, tangent, disjoint), then concentric and identical circles. No calculator. Built for B.E.S.T. MA.912.AR.9.3; not part of CCSSM core mastery.",
+   "prior": [
+    {
+     "skill": "subgoal:vertical-line-case",
+     "topic": "subgoal:vertical-line-case",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Elimination: replace one equation by its difference with the other, keeping the other equation (HSA-REI.C.5)",
+     "topic": "secondary-t6-08-solving-systems-of-equations-algebra-i",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.systems.keeps-only-combined-equation"
+   ],
+   "standards": [
+    "MA.912.AR.9.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "circle-parabola-system",
+   "stage": 2,
+   "order": 14,
+   "title": "Solve a circle-parabola system by substituting the squared variable, recovering up to four intersection points",
+   "new_element": "Eliminating a squared variable between two quadratic relations, where one root of the reduced equation can give two, one or no points",
+   "cases": "Circle x^2 + y^2 = r^2 with a parabola y = x^2 + c (substitute x^2 = y - c): x^2 + y^2 = 25 with y = x^2 - 5 (three points, tangent at the bottom); x^2 + y^2 = 4 with y = x^2 - 4 (four points: (2, 0), (-2, 0), (sqrt(3), -1), (-sqrt(3), -1)); x^2 + y^2 = 1 with y = x^2 + 2 (y-roots exist but x^2 < 0, so no real point). Graphical solving as a check (calculator: graphing tool); algebraic work no calculator. Contexts state any restriction (e.g. x >= 0). Built for B.E.S.T. MA.912.AR.9.3.",
+   "prior": [
+    {
+     "skill": "subgoal:substitute-into-circle",
+     "topic": "subgoal:substitute-into-circle",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:vertical-line-case",
+     "topic": "subgoal:vertical-line-case",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:two-quadratic-functions",
+     "topic": "subgoal:two-quadratic-functions",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.counts-one-point-per-reduced-coordinate",
+    "mc.systems.non-real-roots-as-points"
+   ],
+   "standards": [
+    "MA.912.AR.9.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "line-other-families",
+   "stage": 2,
+   "order": 15,
+   "title": "Solve a line paired with an absolute-value, exponential, radical or simple rational equation graphically and with technology, and algebraically when accessible",
+   "new_element": "Intersections of a line with a non-quadratic function graph, located with technology and checked against each equation's domain",
+   "cases": "Calculator: graphing tool for every item; algebra only where accessible. Absolute value: y = |x - 1| and y = 0.5x + 1 (by cases: (4, 3) and (0, 1)). Exponential: y = 2^x and y = x + 2 ((2, 4) exactly and about (-1.69, 0.31)). Radical: y = sqrt(x + 3) and y = x + 1 (squaring gives x = 1 or x = -2; only (1, 2) checks). Simple rational, limited to y = k/x with x != 0 stated: y = 6/x and y = x + 1 ((2, 3) and (-3, -2)). Each answer checked in both equations, against the domains, and against any contextual restriction. Built for B.E.S.T. MA.912.AR.9.2; CCSSM HSA-REI.D.11 practice for these families is owned by the family topics.",
+   "prior": [
+    {
+     "skill": "subgoal:graphical-approximate-solving",
+     "topic": "subgoal:graphical-approximate-solving",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:test-point-both-equations",
+     "topic": "subgoal:test-point-both-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate and graph y = a*b^x",
+     "topic": "secondary-t6-13-exponential-functions-and-growth-decay",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Graph y = a|x - h| + k and solve absolute value equations by cases",
+     "topic": "secondary-t7-13-absolute-value-functions-and-equations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Square-root domain and solving by squaring with a check in the original equation",
+     "topic": "secondary-t7-07-radical-equations-and-functions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.line-exponential-at-most-one-intersection",
+    "mc.linear-equations.derived-equation-check-proves-original",
+    "mc.quadratic-polynomial.approximation-as-exact"
+   ],
+   "standards": [
+    "MA.912.AR.9.2",
+    "HSA-REI.D.11"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "graph-quadratic-inequality",
+   "stage": 2,
+   "order": 16,
+   "title": "Graph a two-variable quadratic inequality with a dashed or solid parabola boundary and shading chosen by a test point",
+   "new_element": "A parabola as the boundary of an inequality's solution region",
+   "cases": "y <, <=, >, >= a quadratic in standard, factored or vertex form, e.g. y > x^2 - 4, y <= -(x - 1)^2 + 3, y < (x + 2)(x - 1). Test point not on the curve, including a case where (0, 0) lies on the boundary so another point is needed. Interpret given points in context (e.g. points under an arch). No calculator. Built for B.E.S.T. MA.912.AR.3.10.",
+   "prior": [
+    {
+     "skill": "Dashed or solid boundary and choosing the side with an off-boundary test point (linear inequalities)",
+     "topic": "secondary-t6-33-graphing-linear-inequalities-two-variables",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Graph a parabola from standard, factored or vertex form",
+     "topic": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.endpoint-style-convention",
+    "mc.linear-equations.test-point-misused",
+    "mc.linear-equations.less-than-shades-inside-parabola"
+   ],
+   "standards": [
+    "MA.912.AR.3.10"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "write-quadratic-inequality",
+   "stage": 2,
+   "order": 17,
+   "title": "Write a two-variable quadratic inequality from a shaded graph or a contextual description",
+   "new_element": "Recovering the boundary equation and the inequality symbol from a shaded graph or a description",
+   "cases": "Graphs with an integer vertex and one more grid point (vertex form) or two integer x-intercepts and one more point (factored form); dashed or solid boundary; shading above or below. Descriptions such as 'the region under an arch h = -0.5x^2 + 8 (feet), arch included'. Interpret points in context. No calculator. Built for B.E.S.T. MA.912.AR.3.9.",
+   "prior": [
+    {
+     "skill": "subgoal:graph-quadratic-inequality",
+     "topic": "subgoal:graph-quadratic-inequality",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Write a quadratic in vertex or factored form from its graph",
+     "topic": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Write the linear inequality represented by a shaded graph",
+     "topic": "secondary-t6-33-graphing-linear-inequalities-two-variables",
+     "level": "accurate",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.assumes-a-is-1",
+    "mc.linear-equations.ignores-boundary-inclusion",
+    "mc.linear-equations.equation-for-a-bound"
+   ],
+   "standards": [
+    "MA.912.AR.3.9"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "quadratic-inequality-system",
+   "stage": 2,
+   "order": 18,
+   "title": "Graph a system of two-variable inequalities that includes a quadratic inequality, with boundary intersections found algebraically",
+   "new_element": "The overlap region of a quadratic inequality with a linear or second quadratic inequality, bounded at the boundaries' intersection points",
+   "cases": "A parabola with a line: y >= x^2 - 4 and y < x + 2 (corners at (-2, 0) and (3, 5), found by solving the related equation system). Two parabolas: y >= x^2 - 4 and y <= -x^2 + 4 (corners (+/-2, 0)). Empty set: y < x^2 and y > x^2 + 1. Disconnected set: y < x^2 and y > 1. Verify corners and interior points with test points, minding dashed boundaries. No calculator. Built for B.E.S.T. MA.912.AR.9.5.",
+   "prior": [
+    {
+     "skill": "subgoal:graph-quadratic-inequality",
+     "topic": "subgoal:graph-quadratic-inequality",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:recover-ordered-pairs",
+     "topic": "subgoal:recover-ordered-pairs",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:two-quadratic-functions",
+     "topic": "subgoal:two-quadratic-functions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Graph a system of linear inequalities, including empty and strip intersections",
+     "topic": "secondary-t6-33-graphing-linear-inequalities-two-variables",
+     "level": "accurate",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.coarse-estimate-overtrusted",
+    "mc.linear-equations.strict-includes-boundary",
+    "mc.systems.solution-region-connected"
+   ],
+   "standards": [
+    "MA.912.AR.9.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "verify-both-equations",
+   "stage": 3,
+   "order": 19,
+   "title": "Check every candidate pair in BOTH original equations and accept or reject it",
+   "new_element": "Systematic validation of a candidate list against both original equations",
+   "cases": "Integer, fractional and simple-radical coordinates. A candidate list that mixes valid pairs, wrongly paired coordinates, and points that satisfy only one equation. Exact checks for surds; decimal checks only as a plausibility test. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:test-point-both-equations",
+     "topic": "subgoal:test-point-both-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:recover-ordered-pairs",
+     "topic": "subgoal:recover-ordered-pairs",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate exact expressions with signed fractions and simple radicals",
+     "topic": "secondary-t6-03-radicals-and-rational-exponents",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.derived-equation-check-proves-original",
+    "mc.systems.one-condition-enough"
+   ],
+   "standards": [
+    "HSA-REI.C.7",
+    "HSA-REI.A.1",
+    "2A.3D",
+    "MA.912.AR.9.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "extraneous-candidates",
+   "stage": 3,
+   "order": 20,
+   "title": "Explain why computing a coordinate from only one original equation, or squaring an equation, can create candidates that are not solutions",
+   "new_element": "A replacement system that is implied by the original but not equivalent to it (one original condition dropped, or an equation squared) can have extra solutions",
+   "cases": "(a) Dropped condition: putting x = 3 into the circle x^2 + y^2 = 25 gives y = 4 or y = -4; both are genuine circle points, but only (3, 4) also satisfies y = x + 1, because the line condition was never applied. (b) Squaring: replacing y = x by y^2 = x^2 in the system with x^2 + y^2 = 2 gives four pairs (+/-1, +/-1), of which only (1, 1) and (-1, -1) satisfy y = x; squaring enlarges the solution set of an equation. Contrast: solving y^2 = 16 as y = +/-4 is reversible and loses or adds nothing. Radical and rational equation families are not introduced here. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:verify-both-equations",
+     "topic": "subgoal:verify-both-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solving an equation as a chain of reversible steps (HSA-REI.A.1)",
+     "topic": "secondary-t6-07-solving-linear-equations-and-inequalities-algebra-i",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.any-same-operation-preserves",
+    "mc.systems.one-condition-enough",
+    "mc.rational-radical.extraneous-blamed-on-valid-root-step"
+   ],
+   "standards": [
+    "HSA-REI.A.1",
+    "2A.3D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "completeness-check",
+   "stage": 3,
+   "order": 21,
+   "title": "Justify that a reported solution set is complete by matching it to all roots of the reversibly reduced equation and to the predicted count",
+   "new_element": "Completeness argument: every root of the reduced equation is lifted to a solution, and none are missing",
+   "cases": "Core systems reduced reversibly to a nonzero quadratic or linear equation; a repeated root counted as one point; a check of the count against a sketch or the discriminant. For B.E.S.T. learners, also a circle-parabola system with three or four points. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:verify-both-equations",
+     "topic": "subgoal:verify-both-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:discriminant-count",
+     "topic": "subgoal:discriminant-count",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:predict-solution-count",
+     "topic": "subgoal:predict-solution-count",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.exactly-one-solution",
+    "mc.systems.nonlinear-at-most-two"
+   ],
+   "standards": [
+    "HSA-REI.A.1",
+    "HSA-REI.C.7",
+    "2A.3D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "lost-by-division",
+   "stage": 3,
+   "order": 22,
+   "title": "Detect and recover solutions lost by dividing by an expression that can be zero",
+   "new_element": "Keeping the zero case when dividing by a variable expression",
+   "cases": "Quadratic-core reductions with a common variable factor: y = x^2 with y = 2x gives x^2 = 2x; y = x^2 with y = 3x gives x^2 = 3x, kept as x(x - 3) = 0. The zero-factor case is kept by factoring instead of dividing. Include one case where division is allowed by a stated restriction (x > 0 in context). No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal:completeness-check",
+     "topic": "subgoal:completeness-check",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Zero-product property",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.omits-nonzero-divisor-condition"
+   ],
+   "standards": [
+    "HSA-REI.A.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "approximate-check-tolerance",
+   "stage": 3,
+   "order": 23,
+   "title": "Decide whether rounded intersection coordinates agree with both equations within a tolerance, and distinguish that from an exact solution",
+   "new_element": "Tolerance-based interpretation of a numerical check, as distinct from exact equality",
+   "cases": "Rounded coordinates from graphical solving with a stated residual tolerance; exact symbolic checks contrasted with decimal residuals. Calculator allowed for residuals.",
+   "prior": [
+    {
+     "skill": "subgoal:graphical-approximate-solving",
+     "topic": "subgoal:graphical-approximate-solving",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:verify-both-equations",
+     "topic": "subgoal:verify-both-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Exact (irrational) values versus their decimal approximations",
+     "topic": "secondary-t5-26-the-number-system-rational-and-irrational-numbers",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.rounding-gap-treated-as-error",
+    "mc.estimation.equal-after-rounding-means-equal"
+   ],
+   "standards": [
+    "HSA-REI.D.11",
+    "2A.3D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "context-viability",
+   "stage": 3,
+   "order": 24,
+   "title": "Interpret the mathematical solutions of a supplied model under its context domain and decide which are viable",
+   "new_element": "Contextual admissibility of system solutions (viable or nonviable)",
+   "cases": "Supplied line-parabola models with defined quantities and units: projectile height h = -16t^2 + v0 t + h0 (feet, seconds) against a constant height or a line; revenue R = 20x - x^2 against a cost line in dollars, where the quantity x must be a whole number of items. Includes a negative-time solution to reject and a t = 0 solution to interpret. No calculator unless marked.",
+   "prior": [
+    {
+     "skill": "subgoal:constraints-in-context",
+     "topic": "subgoal:constraints-in-context",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal:verify-both-equations",
+     "topic": "subgoal:verify-both-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read inequalities as domain restrictions, e.g. t > 0",
+     "topic": "secondary-t6-07-solving-linear-equations-and-inequalities-algebra-i",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.context-domain-all-reals",
+    "mc.reasoning-language.rejects-valid-context-solutions"
+   ],
+   "standards": [
+    "HSA-CED.A.3",
+    "2A.3D",
+    "MA.912.AR.9.2",
+    "MA.912.AR.9.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "model-with-system",
+   "stage": 3,
+   "order": 25,
+   "title": "Write a linear-quadratic system for a two-condition context, solve it and report the viable solutions",
+   "new_element": "Translating two context conditions into a linear-quadratic system",
+   "cases": "All contexts reduce to line-parabola systems: a ball h = -16t^2 + 48t + 4 against a drone rising from 4 ft at 16 ft/s; revenue R = 20x - x^2 against a cost made of a fixed cost plus a per-item cost (dollars); a ball's path against a straight ramp or roof line. Quantities and units are defined in the problem; no unit conversion is required. No calculator unless the item is marked for a graphing tool.",
+   "prior": [
+    {
+     "skill": "subgoal:context-viability",
+     "topic": "subgoal:context-viability",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal:recover-ordered-pairs",
+     "topic": "subgoal:recover-ordered-pairs",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Write equations for constraints in a context (HSA-CED.A.3)",
+     "topic": "secondary-t6-06-creating-equations-and-inequalities",
+     "level": "accurate",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.one-determinable-answer"
+   ],
+   "standards": [
+    "HSA-CED.A.3",
+    "HSA-REI.C.7",
+    "2A.3A",
+    "2A.3C",
+    "2A.3D",
+    "MA.912.AR.9.2",
+    "MA.912.AR.9.7",
+    "MA.912.FL.3.12"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "model-nonlinear-constraints",
+   "stage": 3,
+   "order": 26,
+   "title": "Write quadratic and linear constraints (equations or inequalities) from a context with a given quadratic model, add implicit bounds, and label options viable or non-viable",
+   "new_element": "Quadratic inequality constraints combined with linear ones and implicit bounds, used to test candidate options",
+   "cases": "A given quadratic model in each item. Projectile h = -16t^2 + 64t + 4 (feet, seconds) required above 52 ft (1 < t < 3) while under a sloped roofline given as a line; a fence-against-a-wall pen with area A = w(30 - 2w) square feet required to be at least 100 with a panel limit w <= 8 ft; implicit bounds such as 0 < w < 15 and t >= 0; discrete restrictions (whole-foot panels, whole items). Options tested against every constraint, or read from a graph of the system (calculator: graphing tool allowed for the graph). Solving a one-variable quadratic inequality in full is not required. Built for B.E.S.T. MA.912.AR.9.7.",
+   "prior": [
+    {
+     "skill": "subgoal:model-with-system",
+     "topic": "subgoal:model-with-system",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal:quadratic-inequality-system",
+     "topic": "subgoal:quadratic-inequality-system",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal:context-viability",
+     "topic": "subgoal:context-viability",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Write inequalities for constraints in a context (HSA-CED.A.3)",
+     "topic": "secondary-t6-06-creating-equations-and-inequalities",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Formulate linear constraints, interpret feasible points and restrict to whole-number solutions",
+     "topic": "secondary-t6-33-graphing-linear-inequalities-two-variables",
+     "level": "accurate",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.context-domain-all-reals",
+    "mc.systems.one-condition-enough"
+   ],
+   "standards": [
+    "MA.912.AR.9.7",
+    "HSA-CED.A.3"
+   ],
+   "scope": "state"
+  }
+ ]
+}

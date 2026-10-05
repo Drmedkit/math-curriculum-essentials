@@ -1,0 +1,910 @@
+{
+ "id": "secondary-t6-29-area-and-perimeter-of-composite-figures",
+ "title": "Area and perimeter of composite figures",
+ "strand": "Geometry",
+ "grade": "7",
+ "grade_note": "7",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Given a figure made of polygons with whole circles, semicircles or quarter circles, the student shades the region whose area is measured and traces its boundary (outer edges and hole edges, never shared seams). The student says whether a real-world question asks for perimeter (a length, in linear units) or area (square units), and explains that a semicircular or quarter-circle edge is 1/2 or 1/4 of the circle's circumference, comparing its length with the chord and with the two radii it replaces. Target: at least 4 of 5 unfamiliar figures correct, untimed."
+  },
+  {
+   "stage": 2,
+   "text": "The student finds the area, perimeter and outer perimeter of figures made of rectangles, squares, triangles, parallelograms, trapezoids, whole circles, semicircles and quarter circles, including routine cut-outs. This means writing circle measures exactly in terms of pi, working out unlabeled lengths and radii from how the parts are joined, adding parts for area, summing each exposed segment and arc once for perimeter, subtracting removed areas, updating the perimeter for notches, combining pi terms, and giving answers both exactly and rounded (usually to the nearest tenth) with correct linear or square units. Target: at least 4 of 5 routine multi-part items correct, each with a written decomposition or boundary inventory."
+  },
+  {
+   "stage": 3,
+   "text": "The student explains and justifies how holes and cut-outs change area and perimeter: a hole subtracts area but adds its edge to the perimeter, leaving the outer perimeter unchanged, and a notch can lower the area but raise the perimeter. The student justifies composite calculations with a parts table that rules out double counting, builds counterexamples to 'less area means less perimeter', and decides in unfamiliar real-world contexts which region and which edges (outer perimeter or full perimeter including hole edges) to measure. Target: 3 of 4 unfamiliar tasks correct with a written reason, at an immediate check and again at one week."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "7.G.B.4",
+   "7.G.B.6",
+   "7.EE.B.3"
+  ],
+  "teks": [
+   "7.9C",
+   "7A.11B",
+   "7.9B",
+   "G.11B"
+  ],
+  "best": [
+   "MA.7.GR.1.3",
+   "MA.7.GR.1.4",
+   "MA.912.GR.4.4"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t5-12-area-of-polygons",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "s2-composite-area-add",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-21-area-and-circumference-of-circles",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "s2-exact-pi-notation",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-21-area-and-circumference-of-circles",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "s1-arc-part-of-circumference",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t6-27-arc-length-and-sector-area",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "s2-arc-length",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.measurement.perimeter-non-rectangular-shapes",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "s1-region-vs-boundary",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.measurement.perimeter-non-rectangular-shapes",
+   "from_stage": 3,
+   "to_stage": 2,
+   "to_subgoal": "s2-infer-dimensions",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.fractions.fraction-of-quantity",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "s2-fraction-circle-area",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.order-of-operations",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "s2-composite-area-add",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.decimal-arithmetic",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "s2-combine-pi-terms",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.round-decimals",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "s2-exact-and-approx",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-23-cross-sections-and-composite-area-volume",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "s2-composite-area-add",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "s1-region-vs-boundary",
+   "stage": 1,
+   "order": 1,
+   "title": "Shade the region and trace the boundary of a composite figure with circular parts",
+   "new_element": "The area/perimeter distinction applied to a composite region with a curved edge",
+   "cases": "Rectangle with one semicircle attached; rotated versions; solid shading versus outline only. Then square with a quarter circle, and triangle with a semicircle. No numbers. Calculator: no.",
+   "prior": [
+    {
+     "skill": "Perimeter as length around a polygon, in linear units",
+     "topic": "primary.measurement.perimeter-non-rectangular-shapes",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Area as the covered region, and area is additive",
+     "topic": "primary.measurement.area-composite-shapes",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Recognize circles, rectangles and triangles in any orientation",
+     "topic": "primary.geometry.recognize-2d-shapes-basic",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.omits-curved-edges-from-perimeter",
+    "mc.area-perimeter.thinks-area-and-perimeter-are-the-same-attribute"
+   ],
+   "standards": [
+    "7.G.B.4",
+    "7.G.B.6",
+    "7.9C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-context-measure-unit",
+   "stage": 1,
+   "order": 2,
+   "title": "Decide whether a real-world question asks for perimeter or area, and name the unit",
+   "new_element": "Matching a context and its unit (linear versus square) to the measure it asks for",
+   "cases": "Fence, edging, trim, ribbon (perimeter: in, ft, cm, m) versus mulch, paint, carpet, tablecloth (area: in², ft², cm², m²). Customary and metric contexts, one unit system per item, no conversions. Calculator: no.",
+   "prior": [
+    {
+     "skill": "Shade the region and trace the boundary",
+     "topic": "subgoal:s1-region-vs-boundary",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Area is measured in square units",
+     "topic": "primary.measurement.area-unit-squares",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.size-word-selects-area",
+    "mc.measurement-units.wrong-unit-dimension"
+   ],
+   "standards": [
+    "7.G.B.4",
+    "7.G.B.6",
+    "7.9C",
+    "MA.7.GR.1.3",
+    "MA.7.GR.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-seam-exclusion",
+   "stage": 1,
+   "order": 3,
+   "title": "Leave the shared side (seam) out of the perimeter of a joined figure",
+   "new_element": "A side shared by two joined parts is inside the figure, so it is not on the boundary and not in the perimeter",
+   "cases": "Seam drawn dashed, drawn solid, or not drawn. Full-side attachment first, then partial-side attachment. Then two curved parts, like a track shape with semicircles on both ends. Calculator: no.",
+   "prior": [
+    {
+     "skill": "Shade the region and trace the boundary",
+     "topic": "subgoal:s1-region-vs-boundary",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Splitting a region into non-overlapping parts keeps its area the same",
+     "topic": "primary.measurement.area-composite-shapes",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.includes-inside-segments-in-perimeter"
+   ],
+   "standards": [
+    "7.G.B.4",
+    "7.G.B.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-hole-boundary",
+   "stage": 1,
+   "order": 4,
+   "title": "Tell a hole's edge apart from a seam, and the perimeter apart from the outer perimeter",
+   "new_element": "An enclosed hole adds a separate inner edge that belongs to the region's boundary (and so to its perimeter), unlike a seam; the outer perimeter leaves it out",
+   "cases": "One circular hole fully inside a rectangle or circle, with a dashed seam also drawn. Trace the outer perimeter (outer edge only) and the perimeter (all boundary edges, including the hole's edge). Calculator: no.",
+   "prior": [
+    {
+     "skill": "Seams are not on the boundary",
+     "topic": "subgoal:s1-seam-exclusion",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.cutting-out-shrinks-perimeter"
+   ],
+   "standards": [
+    "7.G.B.4",
+    "7.G.B.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-arc-part-of-circumference",
+   "stage": 1,
+   "order": 5,
+   "title": "See a semicircular or quarter-circle edge as part of a circle's circumference and compare it with the straight edges it replaces",
+   "new_element": "An arc is a fraction (1/2, 1/4) of the circle's circumference, and its length differs from the straight path with the same endpoints: longer than the chord, but a quarter arc is shorter than the two radii (2r) of its corner",
+   "cases": "Semicircle: the arc versus the diameter joining its ends (the diameter is the chord; the arc is longer). Quarter circle: the arc versus the chord joining its ends (arc longer) and versus the two radii that bound the quarter-circle region (together 2r; the arc, about 1.6r, is shorter). Three-quarter circle. Estimate with string or pi ≈ 3; no formal computation yet. Calculator: no.",
+   "prior": [
+    {
+     "skill": "Circumference as the distance around a circle; radius and diameter",
+     "topic": "secondary-t5-21-area-and-circumference-of-circles",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Halves and fourths of a whole circle",
+     "topic": "primary.fractions.fraction-as-part-of-whole",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Shade the region and trace the boundary",
+     "topic": "subgoal:s1-region-vs-boundary",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.circles.arc-always-longer",
+    "mc.circles.arc-length-adds-straight-edges",
+    "mc.circles.distance-around-as-across"
+   ],
+   "standards": [
+    "7.G.B.4",
+    "7.9B",
+    "MA.7.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-exact-pi-notation",
+   "stage": 2,
+   "order": 6,
+   "title": "Write a circle's area and circumference exactly in terms of pi",
+   "new_element": "Exact-pi notation: a measure written as a number times pi (k*pi) is a finished, exact answer",
+   "cases": "Whole circles, whole-number radii 1-10 or even diameters: A = 36pi, C = 12pi. Read 36pi as '36 times pi'. Contrast 36pi with 36 + pi and with 113.04. Units on every answer. Equivalent forms accepted (pi*36, 36pi). Calculator: no.",
+   "prior": [
+    {
+     "skill": "A = pi*r^2, C = pi*d = 2*pi*r, d = 2r",
+     "topic": "secondary-t5-21-area-and-circumference-of-circles",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Square a whole number",
+     "topic": "primary.numbers.squares-powers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.circles.pi-must-be-multiplied-out",
+    "mc.circles.pi-coefficient-read-as-sum"
+   ],
+   "standards": [
+    "7.G.B.4",
+    "7.9B",
+    "MA.7.GR.1.3",
+    "MA.7.GR.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-fraction-circle-area",
+   "stage": 2,
+   "order": 7,
+   "title": "Find the area of a semicircle or quarter circle",
+   "new_element": "Area of a fraction of a circle: take the fraction of pi*r^2, not of the radius",
+   "cases": "Radius given, then diameter given. Whole-number radii 1-10 first (calculator: no); then half-unit radii from odd diameters (calculator: yes, for squaring and halving the coefficient). Exact answers in terms of pi; 4.5pi, (9/2)pi and 9pi/2 all accepted.",
+   "prior": [
+    {
+     "skill": "A = pi*r^2 and d = 2r",
+     "topic": "secondary-t5-21-area-and-circumference-of-circles",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Exact answers in terms of pi",
+     "topic": "subgoal:s2-exact-pi-notation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a quantity by 1/2 or 1/4",
+     "topic": "primary.fractions.fraction-of-quantity",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.circles.part-circle-halves-radius"
+   ],
+   "standards": [
+    "7.G.B.4",
+    "7.9C",
+    "7A.11B",
+    "G.11B",
+    "MA.7.GR.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-arc-length",
+   "stage": 2,
+   "order": 8,
+   "title": "Find the length of a semicircular or quarter-circle arc",
+   "new_element": "Computing an arc length as 1/2 or 1/4 of C",
+   "cases": "Half and quarter of a circumference from r or d. Whole-number radii 1-10 first (calculator: no); then half-unit radii (calculator: yes, for the coefficient). Keep the arc separate from a semicircle's full perimeter (arc + diameter) and a quarter circle's full perimeter (arc + 2r).",
+   "prior": [
+    {
+     "skill": "C = pi*d = 2*pi*r",
+     "topic": "secondary-t5-21-area-and-circumference-of-circles",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Exact answers in terms of pi",
+     "topic": "subgoal:s2-exact-pi-notation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a quantity by 1/2 or 1/4",
+     "topic": "primary.fractions.fraction-of-quantity",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "An arc is a fraction of the circumference",
+     "topic": "subgoal:s1-arc-part-of-circumference",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.skips-part-of-curved-boundary",
+    "mc.area-perimeter.confuses-area-with-perimeter"
+   ],
+   "standards": [
+    "7.G.B.4",
+    "7.9B",
+    "MA.7.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-infer-dimensions",
+   "stage": 2,
+   "order": 9,
+   "title": "Work out unlabeled lengths and the radius from how the parts are joined",
+   "new_element": "Matching dimensions across joined parts (a shared side fixes the diameter)",
+   "cases": "Shared side = diameter; quarter circle in a square corner (radius = side); circle inscribed in a square (d = side); partial attachments that need subtraction. Whole-number lengths 1-30 units (halving may give half-units), taken from labels and markings, never from the drawing's scale. Calculator: no.",
+   "prior": [
+    {
+     "skill": "d = 2r",
+     "topic": "secondary-t5-21-area-and-circumference-of-circles",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Deduce missing straight side lengths by adding or subtracting labeled lengths; equal marked sides",
+     "topic": "primary.measurement.perimeter-non-rectangular-shapes",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Seams are not on the boundary",
+     "topic": "subgoal:s1-seam-exclusion",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.circles.diameter-for-radius"
+   ],
+   "standards": [
+    "7.G.B.4",
+    "7.G.B.6",
+    "7.9C"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-combine-pi-terms",
+   "stage": 2,
+   "order": 10,
+   "title": "Combine pi terms and keep number terms separate",
+   "new_element": "Pi terms combine with pi terms (like terms), while number terms and pi terms stay separate in a + b*pi",
+   "cases": "Sums of two or three pi terms with whole, half and decimal coefficients (8pi + 8pi, 4.5pi + 2pi); differences (25pi - 4pi); expressions mixing number terms and pi terms (20 + 20 + 8pi + 8pi = 40 + 16pi). Contrast with 24 + 6pi, which does not combine. Term order is free (16pi + 40 accepted). Calculator: no.",
+   "prior": [
+    {
+     "skill": "Exact answers in terms of pi",
+     "topic": "subgoal:s2-exact-pi-notation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add and subtract decimal coefficients",
+     "topic": "primary.numbers.decimal-arithmetic",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.expressions.combines-unlike-terms",
+    "mc.expressions.multiplies-when-adding-like-terms"
+   ],
+   "standards": [
+    "7.G.B.4",
+    "MA.7.GR.1.3",
+    "MA.7.GR.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-composite-area-add",
+   "stage": 2,
+   "order": 11,
+   "title": "Find composite area by adding polygon and fractional-circle parts",
+   "new_element": "Adding polygon areas and fractional-circle areas into one composite area",
+   "cases": "Two parts before three. Rectangle + semicircle, square + quarter circle, triangle + semicircle, track shape (rectangle + two semicircles = rectangle + one circle); then a parallelogram or trapezoid with a semicircle (TEKS 7.9C range). Whole numbers before decimals. No overlapping circles. Calculator: no for exact answers.",
+   "prior": [
+    {
+     "skill": "Semicircle and quarter-circle area",
+     "topic": "subgoal:s2-fraction-circle-area",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Infer dimensions from the attachment",
+     "topic": "subgoal:s2-infer-dimensions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Combine pi terms, keep number terms separate",
+     "topic": "subgoal:s2-combine-pi-terms",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Area of rectangles, triangles, parallelograms and trapezoids",
+     "topic": "secondary-t5-12-area-of-polygons",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate expressions like lw + pi*r^2/2 in the conventional order",
+     "topic": "primary.numbers.order-of-operations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Composite polygon area by adding non-overlapping parts",
+     "topic": "secondary-t5-23-cross-sections-and-composite-area-volume",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.circles.full-circle-for-part",
+    "mc.area-perimeter.confuses-area-with-perimeter"
+   ],
+   "standards": [
+    "7.G.B.4",
+    "7.G.B.6",
+    "7.9C",
+    "7A.11B",
+    "G.11B",
+    "MA.7.GR.1.4",
+    "MA.912.GR.4.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-composite-perimeter",
+   "stage": 2,
+   "order": 12,
+   "title": "Find composite perimeter by adding each exposed segment and arc once",
+   "new_element": "A boundary inventory: list every exposed straight segment and arc exactly once, then sum",
+   "cases": "One arc (rectangle + semicircle), two arcs (track shape), quarter-circle arcs. A detached semicircle as a contrast. Figures without holes, so perimeter and outer perimeter agree. Whole numbers before decimals. Calculator: no for exact answers.",
+   "prior": [
+    {
+     "skill": "Seams are not on the boundary",
+     "topic": "subgoal:s1-seam-exclusion",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Arc length",
+     "topic": "subgoal:s2-arc-length",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Infer dimensions from the attachment",
+     "topic": "subgoal:s2-infer-dimensions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Combine pi terms, keep number terms separate",
+     "topic": "subgoal:s2-combine-pi-terms",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Sum the side lengths of a polygon",
+     "topic": "primary.measurement.perimeter-non-rectangular-shapes",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.adds-full-perimeters-of-joined-parts",
+    "mc.area-perimeter.skips-part-of-curved-boundary"
+   ],
+   "standards": [
+    "7.G.B.4",
+    "MA.7.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-cutout-area",
+   "stage": 2,
+   "order": 13,
+   "title": "Find the area left after a part is cut out",
+   "new_element": "Subtracting a removed area from the area of the containing shape",
+   "cases": "Quarter-circle notch in a square corner; semicircle notch in an edge; circular hole inside; region between a square and an inscribed circle; circular ring (pi*R^2 - pi*r^2). Routine, familiar figures only. Calculator: no for exact answers.",
+   "prior": [
+    {
+     "skill": "Composite area by adding",
+     "topic": "subgoal:s2-composite-area-add",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Semicircle and quarter-circle area",
+     "topic": "subgoal:s2-fraction-circle-area",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Whole-circle area",
+     "topic": "secondary-t5-21-area-and-circumference-of-circles",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Combine pi terms (25pi - 4pi)",
+     "topic": "subgoal:s2-combine-pi-terms",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.adds-cutout-area",
+    "mc.area-perimeter.mixes-lengths-into-area-sums",
+    "mc.circles.ring-area-subtract-radii-first"
+   ],
+   "standards": [
+    "7.G.B.4",
+    "7.G.B.6",
+    "7.9C",
+    "7A.11B",
+    "G.11B",
+    "MA.7.GR.1.4",
+    "MA.912.GR.4.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-notch-perimeter",
+   "stage": 2,
+   "order": 14,
+   "title": "Update the perimeter when a notch replaces straight edge with an arc",
+   "new_element": "Perimeter after an edge cut-out: remove the cut-away straight length and add the new arc",
+   "cases": "Semicircular notch inside one side (remove the diameter 2r, add the arc pi*r: perimeter goes up). Quarter-circle corner cut centered at the corner (remove r from each of two sides, 2r in total, add the arc pi*r/2: perimeter goes down). Compute before and after for routine figures. Calculator: no for exact answers.",
+   "prior": [
+    {
+     "skill": "Composite perimeter by boundary inventory",
+     "topic": "subgoal:s2-composite-perimeter",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Arc length",
+     "topic": "subgoal:s2-arc-length",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "A quarter arc is shorter than the two radii it replaces; a semicircular arc is longer than its diameter",
+     "topic": "subgoal:s1-arc-part-of-circumference",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.cutting-out-shrinks-perimeter",
+    "mc.area-perimeter.removes-only-one-radius-at-corner-cut"
+   ],
+   "standards": [
+    "7.G.B.4",
+    "MA.7.GR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-exact-and-approx",
+   "stage": 2,
+   "order": 15,
+   "title": "Turn an exact answer into a rounded approximation at the end",
+   "new_element": "Substituting a value for pi only in the final step and rounding once, writing the result with ≈",
+   "cases": "Expressions a + b*pi and a - b*pi from earlier items; pi ≈ 3.14, then the calculator pi key (calculator: yes, for the products); nearest tenth or whole number as the item states; round only at the end; use ≈, not =, for approximations. Reasonableness check by bounds: with 3 < pi < 3.2, 24 + 6pi lies between 42 and 43.2. One unit per item.",
+   "prior": [
+    {
+     "skill": "Composite area",
+     "topic": "subgoal:s2-composite-area-add",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Composite perimeter",
+     "topic": "subgoal:s2-composite-perimeter",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Area after a cut-out",
+     "topic": "subgoal:s2-cutout-area",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add and subtract decimals",
+     "topic": "primary.numbers.decimal-arithmetic",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Round a decimal to a stated place",
+     "topic": "primary.numbers.round-decimals",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.intermediate-precision-always-invalid",
+    "mc.estimation.rounded-value-treated-as-exact"
+   ],
+   "standards": [
+    "7.G.B.4",
+    "7.EE.B.3",
+    "7.9B",
+    "MA.7.GR.1.3",
+    "MA.7.GR.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-hole-area-and-boundary",
+   "stage": 3,
+   "order": 16,
+   "title": "Explain how an enclosed hole changes area and perimeter in opposite ways",
+   "new_element": "Coordinating a hole: subtract its area but add its edge to the perimeter, while the outer perimeter stays the same",
+   "cases": "Circular hole inside a polygon or a circle (concentric ring). Report the remaining area, the perimeter (outer edge plus hole edge) and the outer perimeter. Calculator: no for exact answers.",
+   "prior": [
+    {
+     "skill": "A hole's edge is part of the boundary",
+     "topic": "subgoal:s1-hole-boundary",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Area after a cut-out",
+     "topic": "subgoal:s2-cutout-area",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Composite perimeter",
+     "topic": "subgoal:s2-composite-perimeter",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.cutting-out-shrinks-perimeter"
+   ],
+   "standards": [
+    "7.G.B.4",
+    "7.G.B.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-parts-inventory-justification",
+   "stage": 3,
+   "order": 17,
+   "title": "Justify a composite calculation with a parts table, including why seams are not double-counted",
+   "new_element": "A written parts table that marks each piece +area/-area and on-boundary/not-on-boundary as the justification",
+   "cases": "Critique a worked solution with an error. A rectangle and semicircle sharing a diameter (adding separate perimeters counts the seam twice, so 2 x seam must be subtracted). Several non-overlapping shared segments. Calculator: no.",
+   "prior": [
+    {
+     "skill": "Composite perimeter",
+     "topic": "subgoal:s2-composite-perimeter",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Area after a cut-out",
+     "topic": "subgoal:s2-cutout-area",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Perimeter after a notch",
+     "topic": "subgoal:s2-notch-perimeter",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Hole effects on area and perimeter",
+     "topic": "subgoal:s3-hole-area-and-boundary",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.omits-required-decomposition-coverage-check",
+    "mc.area-perimeter.removes-shared-part-only-once"
+   ],
+   "standards": [
+    "7.G.B.4",
+    "7.G.B.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-counterexample-area-perimeter",
+   "stage": 3,
+   "order": 18,
+   "title": "Use a cut-out as a counterexample to 'less area means less perimeter'",
+   "new_element": "Counterexample reasoning: area and perimeter can change in opposite directions",
+   "cases": "Core: an enclosed hole (area down, perimeter up by the hole's circumference, outer perimeter unchanged), then a semicircular edge notch (area down, perimeter up); compare the same figure before and after. Contrast: a quarter-circle corner cut, where both go down, so neither direction is a rule. Optional case with different circle collections: one circle of radius 2 versus four separate circles of radius 1 have equal total area (4pi) but total perimeter 4pi versus 8pi. Counterexample logic is taught in this sub-goal. Calculator: no.",
+   "prior": [
+    {
+     "skill": "Area after a cut-out",
+     "topic": "subgoal:s2-cutout-area",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Perimeter after a notch",
+     "topic": "subgoal:s2-notch-perimeter",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Hole effects on area and perimeter",
+     "topic": "subgoal:s3-hole-area-and-boundary",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.area-and-perimeter-change-together"
+   ],
+   "standards": [
+    "7.G.B.4",
+    "7.G.B.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-context-model",
+   "stage": 3,
+   "order": 19,
+   "title": "Model a real-world problem: choose the region or the edges the context needs",
+   "new_element": "Choosing from the context which region and which boundary pieces (outer perimeter only, or the full perimeter including hole edges) to measure",
+   "cases": "Floor covering, painting, fencing, edging, sealing; pool deck, running-track lane, Norman window, basketball key, unfamiliar layouts. Outer perimeter versus full perimeter. Customary and metric contexts, one system per item; no unit conversion. Calculator: yes when an approximate amount is asked; a formula reference sheet may be shown.",
+   "prior": [
+    {
+     "skill": "Context to measure and unit",
+     "topic": "subgoal:s1-context-measure-unit",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Composite area",
+     "topic": "subgoal:s2-composite-area-add",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Composite perimeter",
+     "topic": "subgoal:s2-composite-perimeter",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Area after a cut-out",
+     "topic": "subgoal:s2-cutout-area",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Hole effects on area and perimeter",
+     "topic": "subgoal:s3-hole-area-and-boundary",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.ignores-context-on-which-surfaces-count",
+    "mc.area-perimeter.fixed-boundary-set-regardless-of-context"
+   ],
+   "standards": [
+    "7.G.B.4",
+    "7.G.B.6",
+    "7.9C",
+    "7A.11B",
+    "G.11B",
+    "MA.7.GR.1.3",
+    "MA.7.GR.1.4",
+    "MA.912.GR.4.4"
+   ],
+   "scope": "core"
+  }
+ ]
+}

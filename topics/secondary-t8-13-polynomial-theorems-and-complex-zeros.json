@@ -1,0 +1,830 @@
+{
+ "id": "secondary-t8-13-polynomial-theorems-and-complex-zeros",
+ "title": "Remainder and Factor Theorems; Complex Zeros and the Fundamental Theorem of Algebra",
+ "strand": "Algebra & Modeling",
+ "grade": "HS",
+ "grade_note": "HS Algebra 2 (integrated pathway: Math III). Core: Remainder and Factor Theorems, zeros from factors, deflation, and finishing with a quadratic, including non-real solutions (N-CN.C.7). State scope (built now): the Rational Root Theorem as an Algebra 2 candidate-generation option and solving polynomial equations in context (TEKS Precalculus P.5J; B.E.S.T. MA.912.AR.6.x). (+) extension: FTA, complex linear factorization, conjugate pairs (N-CN.C.8-9). These are taught in honors Algebra 2 or Precalculus; AP Precalculus Topic 1.5 (1.5.A.2, 1.5.A.4) contains the FTA count and conjugate zeros. HSA-APR.B.3 is covered here only for identifying zeros. The rough-graph part is completed in secondary-t7-04-polynomial-functions-graphing-and-behavior, stage 2, in the same course.",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Given a polynomial in factored form with real linear factors (and possibly an irreducible real quadratic factor), state its degree and each real zero with its multiplicity, and write a linear factor for a proposed zero. Write the polynomial of least degree with given zeros and multiplicities through a given point that is not a zero. Using supplied factorizations, explain why such a polynomial has at most n real zeros counted with multiplicity, and why it can have fewer x-intercepts (repeated real zeros or factors with no real zeros). The general bound is stated here and proved in stage 2. (+) Extension track only: explain why a nonconstant degree-n polynomial has exactly n complex zeros counted with multiplicity (Fundamental Theorem of Algebra)."
+  },
+  {
+   "stage": 2,
+   "text": "Core: for real-coefficient cubics where a first linear factor is supplied, or suggested by a graph and then verified exactly, and for quartics where every candidate needed to reach a quadratic is supplied or made accessible (including the second candidate after the first deflation, or a supplied quadratic factorization): use the Remainder and Factor Theorems to test candidates, divide out each verified factor, retest for multiplicity, and solve the remaining quadratic, including non-real solutions (N-CN.C.7). List all zeros exactly, with multiplicities, at 80-90% accuracy (provisional). State option: generate rational candidates with the Rational Root Theorem for integer-coefficient polynomials. (+) Extension: test non-real candidates and write the complete linear factorization over the complex numbers."
+  },
+  {
+   "stage": 3,
+   "text": "Apply (state scope, TEKS P.5J / B.E.S.T. MA.912.AR.6.6): write a polynomial equation from a context (box volume, revenue or cost equal to a target), solve it with a chosen technique (factoring, substitution, Factor Theorem with synthetic division, Rational Root Theorem, or graphing technology for irrational roots), verify the roots, and report only real solutions that fit the context, with units and suitable precision. Justify ((+) extension): for a real-coefficient polynomial, certify that a list of zeros is complete by verifying each zero and its multiplicity and showing the multiplicities sum to the degree (FTA). Use the conjugate-pair rule (with equal multiplicities) to work from a given non-real zero, explain why degree count and pairing alone do not prove a list correct, and show the complex zero count for real quadratics with the three discriminant cases."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSA-APR.B.2",
+   "HSA-APR.B.3",
+   "HSN-CN.C.7",
+   "HSN-CN.C.8",
+   "HSN-CN.C.9"
+  ],
+  "teks": [
+   "2A.7C",
+   "2A.7D",
+   "P.5J"
+  ],
+  "best": [
+   "MA.912.AR.6.1",
+   "MA.912.AR.6.2",
+   "MA.912.AR.6.3",
+   "MA.912.AR.6.5",
+   "MA.912.AR.6.6"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t7-04-polynomial-functions-graphing-and-behavior",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "completeness-certificate",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t7-01-complex-numbers",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "test-complex-candidate",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t7-05-polynomial-division-long-and-synthetic",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "remainder-theorem",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t7-09-solving-quadratic-equations-with-complex-solutions",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "finish-with-quadratic",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t7-01-complex-numbers",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "fta-count",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t6-12-solving-quadratic-equations",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "factor-to-zero",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "v2.extension.factors-primes",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "candidate-generation",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t7-04-polynomial-functions-graphing-and-behavior",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "solve-in-context",
+   "kind": "recommended",
+   "role": "component",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "factor-to-zero",
+   "stage": 1,
+   "order": 1,
+   "title": "Read zeros from supplied linear factors and write a candidate linear factor for a proposed zero",
+   "new_element": "Factor-zero translation for a supplied factored form: the factor (ax - b) gives the zero b/a by the zero-product property, and a proposed zero r gives the candidate factor (x - r). The general theorem for unfactored polynomials is reserved for factor-theorem-test.",
+   "cases": "Monic factors (x - 4), (x + 3); non-monic (2x - 1), (3x + 2); the factor x (zero 0); integer and fraction zeros; a constant leading factor that contributes no zero; writing (x - r) or (qx - p) for a proposed zero r = p/q. Real factors only; complex linear factors are deferred to complex-linear-factorization. No calculator.",
+   "prior": [
+    {
+     "skill": "Zero-product property and solving linear factor equations, including non-monic and sign cases",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize factored forms of higher-degree polynomials",
+     "topic": "secondary-t7-03-factoring-higher-degree-polynomials",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.zero-of-bx-c-as-b",
+    "mc.quadratic-polynomial.wrong-sign-zero-factor",
+    "mc.quadratic-polynomial.constant-factor-as-zero"
+   ],
+   "standards": [
+    "HSA-APR.B.3",
+    "2A.7D",
+    "MA.912.AR.6.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "multiplicity",
+   "stage": 1,
+   "order": 2,
+   "title": "Read degree and multiplicity from a factored form; in a supplied complete linear factorization the multiplicities sum to the degree",
+   "new_element": "Multiplicity: the exponent of a maximal repeated linear factor",
+   "cases": "Repeated factors (x - 2)^3; mixed (x - 2)^2(x + 1); constant leading factor 3x^2(x - 1)^2; supplied complete real linear factorizations where the multiplicities sum to the degree; a contrast with an irreducible real quadratic factor (x^2 + 1), which adds 2 to the degree but no real zero, so the real multiplicities sum to less than the degree; distinct zeros vs zeros counted with multiplicity. No calculator.",
+   "prior": [
+    {
+     "skill": "Factor-to-zero translation",
+     "topic": "subgoal:factor-to-zero",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Degree of a product equals the sum of the factors' degrees",
+     "topic": "secondary-t7-02-polynomial-operations-and-identities",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.ignores-multiplicity-count",
+    "mc.quadratic-polynomial.zero-multiplied-by-factor-exponent"
+   ],
+   "standards": [
+    "HSA-APR.B.3",
+    "MA.912.AR.6.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "build-from-zeros",
+   "stage": 1,
+   "order": 3,
+   "title": "Write the polynomial of least degree with given zeros and multiplicities through one extra point",
+   "new_element": "The leading coefficient is a free scale factor that the zeros do not determine, and one compatible point fixes it",
+   "cases": "Integer zeros; a double zero; a fraction zero; the given zeros with multiplicities form the complete zero list (least degree); the extra point has an input different from every zero and a nonzero output (the y-intercept or another point); contrast: a point at a zero says nothing about the scale factor, and a point at a zero with nonzero output is impossible. Accept factored or expanded answers (equivalent forms). No calculator.",
+   "prior": [
+    {
+     "skill": "Multiplicity from factored form",
+     "topic": "subgoal:multiplicity",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply polynomials and evaluate at a point",
+     "topic": "secondary-t7-02-polynomial-operations-and-identities",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Solve a one-step equation k*a = y for the scale factor a, including fraction results (guaranteed transitively through the secondary-t6-12 link)",
+     "topic": "secondary-t5-10-one-step-equations-and-inequalities",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.assumes-a-is-1",
+    "mc.quadratic-polynomial.scale-from-a-zero",
+    "mc.quadratic-polynomial.wrong-sign-zero-factor"
+   ],
+   "standards": [
+    "HSA-APR.B.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "real-zero-bound",
+   "stage": 1,
+   "order": 4,
+   "title": "A degree-n polynomial has at most n real zeros counted with multiplicity, and its distinct real zeros (x-intercepts) can be fewer: shown for supplied factorizations",
+   "new_element": "Real zero bound with its two reasons for fewer x-intercepts: real zeros counted with multiplicity are at most n, and distinct real zeros can be fewer because of repeated real zeros or factors with no real zeros. In stage 1 the bound is explained for supplied complete factorizations into real linear and irreducible quadratic factors, and the general bound is stated without proof. The general proof follows in deflate.",
+   "cases": "x^2 + 1 (no real zeros); x^3 + x = x(x^2 + 1) (1 real); x^3 - x (3 real); (x - 1)^4 (all zeros real but only 1 distinct, multiplicity 4); (x - 1)^2(x^2 + 4) (1 distinct real zero, multiplicity 2); every explanation uses the supplied factored form; the general statement for unfactored polynomials is given, not proved. No calculator.",
+   "prior": [
+    {
+     "skill": "Multiplicity and degree",
+     "topic": "subgoal:multiplicity",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Zeros of a function as x-intercepts",
+     "topic": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.n-real-zeros",
+    "mc.quadratic-polynomial.intercept-deficit-implies-nonreal"
+   ],
+   "standards": [
+    "HSA-APR.B.3",
+    "MA.912.AR.6.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "fta-count",
+   "stage": 1,
+   "order": 5,
+   "title": "(+) State and interpret the Fundamental Theorem of Algebra count",
+   "new_element": "A nonconstant degree-n polynomial has exactly n complex zeros counted with multiplicity (FTA, (+))",
+   "cases": "Nonconstant polynomials of degree 1-6; repeated real and non-real zeros; real numbers counted as complex; contrast nonzero constants and the zero polynomial; the theorem guarantees zeros but is not a method to find them; first place in the topic where complex zero counts are asked",
+   "prior": [
+    {
+     "skill": "Real zero bound",
+     "topic": "subgoal:real-zero-bound",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Meaning of a + bi, i^2 = -1, real numbers as a subset of the complex numbers",
+     "topic": "secondary-t7-01-complex-numbers",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.n-real-zeros",
+    "mc.quadratic-polynomial.complex-zeros-language"
+   ],
+   "standards": [
+    "HSN-CN.C.9",
+    "MA.912.AR.6.3"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "remainder-theorem",
+   "stage": 2,
+   "order": 6,
+   "title": "Remainder Theorem: the remainder of p(x) divided by (x - a) is p(a), explained from p(x) = (x - a)q(x) + r",
+   "new_element": "Evaluating the division identity at a gives the remainder (remainder = p(a))",
+   "cases": "Opens stage 2 (stage 1 reads zeros from supplied factors only). Divisors x - a with a > 0, a < 0 (x + 2) and a fraction; polynomials with missing terms; nonzero and zero remainders; start from a supplied identity, then compute the remainder by evaluation or synthetic division. Taught as a theorem, not a synthetic-division trick. No calculator.",
+   "prior": [
+    {
+     "skill": "Divide a polynomial by (x - a), long or synthetic, with zero placeholders",
+     "topic": "secondary-t7-05-polynomial-division-long-and-synthetic",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate a polynomial at negative integers and simple fractions",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.wrong-sign-zero-factor",
+    "mc.quadratic-polynomial.evaluation-as-quotient",
+    "mc.quadratic-polynomial.remainder-theorem-only-a-synthetic-trick"
+   ],
+   "standards": [
+    "HSA-APR.B.2",
+    "2A.7C",
+    "MA.912.AR.6.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "factor-theorem-test",
+   "stage": 2,
+   "order": 7,
+   "title": "Factor Theorem: for any polynomial, p(a) = 0 exactly when (x - a) is a factor; accept or reject real candidates",
+   "new_element": "The Factor Theorem as a general equivalence derived from the Remainder Theorem: zero remainder is equivalent to divisibility by (x - a). This turns stage 1's reading of supplied factors into a test for any polynomial.",
+   "cases": "Polynomials given in expanded (unfactored) form; supplied integer candidates, then halves; graph-suggested candidates verified exactly; degrees 2-4; candidates that fail (nonzero remainder) as well as ones that work; both directions of the equivalence. No calculator.",
+   "prior": [
+    {
+     "skill": "Remainder Theorem",
+     "topic": "subgoal:remainder-theorem",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Factor-to-zero translation",
+     "topic": "subgoal:factor-to-zero",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.every-candidate-is-zero",
+    "mc.quadratic-polynomial.approximation-as-exact",
+    "mc.quadratic-polynomial.factor-theorem-one-way"
+   ],
+   "standards": [
+    "HSA-APR.B.2",
+    "2A.7D",
+    "MA.912.AR.6.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "deflate",
+   "stage": 2,
+   "order": 8,
+   "title": "Divide out a verified factor, keep the removed zero in the record, and use deflation to prove the real-zero bound",
+   "new_element": "Deflation: the quotient is the reduced polynomial of degree n - 1 whose zeros are the remaining zeros",
+   "cases": "Cubic or quartic divided by (x - a); positive, negative, zero and rational a; missing coefficients; monic and non-monic dividends; closing argument completing real-zero-bound: each verified zero removes one linear factor and lowers the degree by 1, so a degree-n polynomial has at most n zeros counted with multiplicity. No calculator.",
+   "prior": [
+    {
+     "skill": "Factor Theorem test",
+     "topic": "subgoal:factor-theorem-test",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Polynomial division by (x - a)",
+     "topic": "secondary-t7-05-polynomial-division-long-and-synthetic",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Real zero bound (statement)",
+     "topic": "subgoal:real-zero-bound",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.lost-factor-zero",
+    "mc.quadratic-polynomial.placeholder-zero-omitted",
+    "mc.quadratic-polynomial.quotient-degree-wrong"
+   ],
+   "standards": [
+    "HSA-APR.B.2",
+    "HSA-APR.B.3",
+    "2A.7C",
+    "2A.7D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "candidate-generation",
+   "stage": 2,
+   "order": 9,
+   "title": "Algebra 2 option: generate rational candidate zeros with the Rational Root Theorem and verify them exactly",
+   "new_element": "Rational Root Theorem: if a polynomial with integer coefficients and nonzero constant term has a rational zero p/q in lowest terms, then p divides the constant term and q divides the leading coefficient",
+   "cases": "Integer coefficients only; clear denominators first when coefficients are rational; if the constant term is 0, factor out x^k first and list candidates for the remaining factor; monic leading coefficient (integer candidates); non-monic (fraction candidates in lowest terms, both signs); a graph- or table-suggested candidate that must still be verified with the Factor Theorem; a cubic with no rational zero (x^3 - x - 1), where ruling out every candidate does not mean there are no real zeros. Assessed only as a separate check of this sub-goal, outside the core assessment. No calculator.",
+   "prior": [
+    {
+     "skill": "List all positive and negative divisors of an integer",
+     "topic": "v2.extension.factors-primes",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Factor Theorem test",
+     "topic": "subgoal:factor-theorem-test",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.rrt-conditions-ignored",
+    "mc.quadratic-polynomial.every-candidate-is-zero",
+    "mc.quadratic-polynomial.no-integer-factors-no-roots",
+    "mc.quadratic-polynomial.rational-candidates-positive-only",
+    "mc.quadratic-polynomial.approximation-as-exact"
+   ],
+   "standards": [
+    "P.5J",
+    "2A.7D",
+    "MA.912.AR.6.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "finish-with-quadratic",
+   "stage": 2,
+   "order": 10,
+   "title": "After one deflation of a cubic, solve the quadratic quotient, writing non-real zeros as a +/- bi",
+   "new_element": "Chaining deflation with quadratic solving to finish a cubic",
+   "cases": "Real-coefficient cubics with an accessible first linear factor (supplied, graph-suggested and verified, or found with the Rational Root Theorem option); quotients with two rational zeros, irrational zeros (exact radical form), a double zero, or non-real zeros (core content under N-CN.C.7, not (+)). No calculator.",
+   "prior": [
+    {
+     "skill": "Deflation",
+     "topic": "subgoal:deflate",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solve real-coefficient quadratics over C (quadratic formula, all discriminant cases)",
+     "topic": "secondary-t7-09-solving-quadratic-equations-with-complex-solutions",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.no-solution-vs-no-real"
+   ],
+   "standards": [
+    "HSN-CN.C.7",
+    "HSA-APR.B.3",
+    "2A.7D",
+    "MA.912.AR.6.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "repeated-deflation",
+   "stage": 2,
+   "order": 11,
+   "title": "Quartics: repeat deflation and retest a found zero to establish its multiplicity",
+   "new_element": "Iterated deflation with retesting to find exact multiplicity",
+   "cases": "Only quartics that reduce to a quadratic, and in core items every candidate needed to reach the quadratic is supplied or accessible, including the second candidate after the first deflation (or a supplied quadratic factorization). Two rational zeros plus a quadratic; a double rational zero found by retesting the same candidate; zero as a root; quadratic-in-form shortcut (x^4 - 5x^2 + 4); stop when the quotient no longer vanishes at a; contrast items: (x - 1)(x^3 - x - 1), where one rational zero leaves a cubic the taught methods cannot finish exactly, and 7x^4 - 3x^3 - 7x + 3, where supplying only the zero 1 leaves 7x^3 + 4x^2 + 4x - 3, whose zero 3/7 must also be supplied (or reached by grouping as (x^3 - 1)(7x - 3), or by the Rational Root Theorem option). No calculator.",
+   "prior": [
+    {
+     "skill": "Deflation",
+     "topic": "subgoal:deflate",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiplicity",
+     "topic": "subgoal:multiplicity",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Finish with the quadratic quotient",
+     "topic": "subgoal:finish-with-quadratic",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.quartic-finishes-exactly",
+    "mc.quadratic-polynomial.multiplicity-unverified",
+    "mc.quadratic-polynomial.multiplicity-copies-not-collected"
+   ],
+   "standards": [
+    "HSA-APR.B.3",
+    "2A.7D",
+    "MA.912.AR.6.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "test-complex-candidate",
+   "stage": 2,
+   "order": 12,
+   "title": "(+) Apply the remainder/factor test to a non-real candidate",
+   "new_element": "The Remainder and Factor Theorems hold for non-real inputs a",
+   "cases": "Candidates +/- i and a +/- bi with small integer parts; degrees 2-3; real coefficients plus one complex-coefficient contrast",
+   "prior": [
+    {
+     "skill": "Factor Theorem test",
+     "topic": "subgoal:factor-theorem-test",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add and multiply complex numbers, reduce powers of i",
+     "topic": "secondary-t7-01-complex-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.i-cubed-reduced-to-one-or-i",
+    "mc.quadratic-polynomial.theorems-only-real"
+   ],
+   "standards": [
+    "HSA-APR.B.2",
+    "HSN-CN.C.8"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "complex-linear-factorization",
+   "stage": 2,
+   "order": 13,
+   "title": "(+) Write the complete linear factorization over the complex numbers",
+   "new_element": "Complex linear factors (x - (a + bi))(x - (a - bi)) (N-CN.C.8, (+))",
+   "cases": "x^2 + 4; 2x^2 + 8 (keep the leading coefficient); x^4 - 16; a cubic with a conjugate pair; a repeated-root case; reading the zero 1 + 2i from the factor (x - (1 + 2i)) and writing a complex factor for a given non-real zero",
+   "prior": [
+    {
+     "skill": "Finish a cubic with the quadratic quotient",
+     "topic": "subgoal:finish-with-quadratic",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Factor-to-zero translation",
+     "topic": "subgoal:factor-to-zero",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Complex multiplication with i^2 = -1",
+     "topic": "secondary-t7-01-complex-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.factoring-discards-factor",
+    "mc.quadratic-polynomial.squares-compound-chunk-termwise",
+    "mc.quadratic-polynomial.wrong-sign-zero-factor"
+   ],
+   "standards": [
+    "HSN-CN.C.8",
+    "MA.912.AR.6.1"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "solve-in-context",
+   "stage": 3,
+   "order": 14,
+   "title": "Write and solve a polynomial equation from a context and keep only the solutions that fit",
+   "new_element": "Modeling cycle for polynomial equations: build the equation from the context, choose a solving technique, verify the roots, and filter them by the context's domain, with units and suitable precision",
+   "cases": "Box volume = target (x(L - 2x)(W - 2x) = V); revenue or cost = target; technique choice: factoring or grouping, substitution (quadratic in form), Factor Theorem with synthetic division on a supplied or Rational-Root candidate, graphing technology for irrational roots (rounded to a stated precision); exact verification of rational roots by substitution; rejecting negative, out-of-domain and non-real roots with a stated reason; unit checks taught in-topic (in, in^3, dollars). Each item is marked 'calculator' or 'no calculator'. Real coefficients only.",
+   "prior": [
+    {
+     "skill": "Finish a cubic with the quadratic quotient",
+     "topic": "subgoal:finish-with-quadratic",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Repeated deflation with multiplicity",
+     "topic": "subgoal:repeated-deflation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Generate rational candidates with the Rational Root Theorem",
+     "topic": "subgoal:candidate-generation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply polynomials to write the model expression",
+     "topic": "secondary-t7-02-polynomial-operations-and-identities",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read a likely real zero from a polynomial graph or graphing technology",
+     "topic": "secondary-t7-04-polynomial-functions-graphing-and-behavior",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.intermediate-precision-always-invalid",
+    "mc.functions-concept.context-domain-all-reals",
+    "mc.linear-equations.omits-nonzero-divisor-condition",
+    "mc.quadratic-polynomial.approximation-as-exact",
+    "mc.reasoning-language.bare-number-without-meaning"
+   ],
+   "standards": [
+    "P.5J",
+    "MA.912.AR.6.6",
+    "MA.912.AR.6.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "fta-quadratic-justification",
+   "stage": 3,
+   "order": 15,
+   "title": "(+) Show the FTA count for real quadratics using the three discriminant cases",
+   "new_element": "Exhaustive discriminant-case argument that every real quadratic has two complex zeros counted with multiplicity",
+   "cases": "ax^2 + bx + c with real coefficients, a != 0; positive, zero and negative discriminant; this is the quadratic demonstration CCSSM asks for, not a general proof",
+   "prior": [
+    {
+     "skill": "Quadratic formula and discriminant interpretation over C",
+     "topic": "secondary-t7-09-solving-quadratic-equations-with-complex-solutions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "FTA count",
+     "topic": "subgoal:fta-count",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Complex linear factorization",
+     "topic": "subgoal:complex-linear-factorization",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.no-solution-vs-no-real",
+    "mc.quadratic-polynomial.ignores-multiplicity-count"
+   ],
+   "standards": [
+    "HSN-CN.C.9"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "conjugate-pair-rule",
+   "stage": 3,
+   "order": 16,
+   "title": "(+) Conjugate pair rule and its real-coefficient condition",
+   "new_element": "For real coefficients, non-real zeros come in conjugate pairs because p(conj z) = conj p(z)",
+   "cases": "Real coefficients (rule applies); non-real coefficients such as x - i (rule fails); real zeros are their own conjugates; irrational pairs a +/- sqrt(b) need rational coefficients and are a different rule",
+   "prior": [
+    {
+     "skill": "Find the conjugate a - bi and distinguish it from the additive inverse",
+     "topic": "secondary-t7-01-complex-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "FTA count",
+     "topic": "subgoal:fta-count",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.conjugate-negates-wrong-part",
+    "mc.quadratic-polynomial.conjugate-rule-overextended",
+    "mc.quadratic-polynomial.radical-vs-complex-conjugates"
+   ],
+   "standards": [
+    "HSN-CN.C.9",
+    "MA.912.AR.6.3"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "conjugate-multiplicity",
+   "stage": 3,
+   "order": 17,
+   "title": "(+) Conjugate zeros have equal multiplicities",
+   "new_element": "For real coefficients, a + bi and a - bi have the same multiplicity",
+   "cases": "Real polynomials of degree 4-6 with a repeated non-real zero; factor information supplied so no extra root-finding is needed",
+   "prior": [
+    {
+     "skill": "Conjugate pair rule",
+     "topic": "subgoal:conjugate-pair-rule",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Multiplicity",
+     "topic": "subgoal:multiplicity",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.conjugate-added-only-once"
+   ],
+   "standards": [
+    "HSN-CN.C.9"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "odd-degree-real-zero",
+   "stage": 3,
+   "order": 18,
+   "title": "(+) An odd-degree real polynomial has at least one real zero",
+   "new_element": "Parity argument: non-real zeros come in conjugate pairs of equal multiplicity, so together they account for an even total, and an odd degree leaves at least one real zero",
+   "cases": "Real cubics and quintics, with zeros counted with multiplicity; claimed lists such as i, -i, 2i for a real cubic; a claimed list with a repeated non-real zero whose conjugate appears only once",
+   "prior": [
+    {
+     "skill": "Conjugate pair rule",
+     "topic": "subgoal:conjugate-pair-rule",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Conjugate multiplicities",
+     "topic": "subgoal:conjugate-multiplicity",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "FTA count",
+     "topic": "subgoal:fta-count",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.odd-real-degree-can-have-no-real-zero"
+   ],
+   "standards": [
+    "HSN-CN.C.9"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "use-given-complex-zero",
+   "stage": 3,
+   "order": 19,
+   "title": "(+) Use a given non-real zero: build the real quadratic factor from the conjugate pair, divide, and find the remaining zeros",
+   "new_element": "Real quadratic factor x^2 - 2ax + (a^2 + b^2) from the pair a +/- bi",
+   "cases": "Cubic with one given non-real zero; quartic with one given non-real zero; build a real polynomial from zeros 2 and 1 + 2i; real quadratic deflation is taught as the efficient strategy, and correct complex synthetic division by (x - (a + bi)) is also accepted",
+   "prior": [
+    {
+     "skill": "Conjugate pair rule",
+     "topic": "subgoal:conjugate-pair-rule",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Conjugate product (a + bi)(a - bi) = a^2 + b^2",
+     "topic": "secondary-t7-01-complex-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Long division by a quadratic divisor",
+     "topic": "secondary-t7-05-polynomial-division-long-and-synthetic",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.conjugate-factor-sign",
+    "mc.quadratic-polynomial.conjugate-partner-missing",
+    "mc.functions-concept.function-distributes-over-sum"
+   ],
+   "standards": [
+    "HSN-CN.C.8",
+    "HSN-CN.C.9",
+    "MA.912.AR.6.3"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "completeness-certificate",
+   "stage": 3,
+   "order": 20,
+   "title": "(+) Certify that a zero list is complete: verified zeros whose multiplicities sum to the degree",
+   "new_element": "A completeness proof = every listed zero verified (by factorization or division) + multiplicity total equal to the degree; count and pairing alone are necessary, not sufficient",
+   "cases": "Real polynomials of degree 2-6; a correct complete list; a list missing a repeated zero; a list with a wrong extra zero; a count-only claim with the right length and conjugate pairing but unverified entries; graph crossing/touching used only as a parity consistency check",
+   "prior": [
+    {
+     "skill": "Repeated deflation with multiplicity",
+     "topic": "subgoal:repeated-deflation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "FTA count",
+     "topic": "subgoal:fta-count",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Conjugate multiplicities",
+     "topic": "subgoal:conjugate-multiplicity",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Expand polynomial products, including conjugate linear factors, to verify an identity",
+     "topic": "secondary-t7-02-polynomial-operations-and-identities",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.ignores-multiplicity-count",
+    "mc.advanced-algebra.any-conjugate-pair-solves"
+   ],
+   "standards": [
+    "HSN-CN.C.9",
+    "HSA-APR.B.3"
+   ],
+   "scope": "extension"
+  }
+ ]
+}

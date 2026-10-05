@@ -1,0 +1,1021 @@
+{
+ "id": "secondary.matrix-methods-for-linear-systems",
+ "title": "Matrix methods for linear systems",
+ "strand": "Algebra & Modeling",
+ "grade": "HS",
+ "grade_note": "High school, advanced (+) content in CCSSM (HSA-REI.C.8-9, determinant/invertibility part of HSN-VM.C.10); required in Texas Algebra II for 3-variable systems by Gaussian elimination and technology with matrices (2A.3B); B.E.S.T. MA.912.NSO.4.2/4.4 (grades 9-12); also AP Precalculus Unit 4 (not assessed on the exam). Integrated-pathway tag: Mathematics III/IV (course mapping parked, P31).",
+ "scope": "extension",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Write a 2- or 3-variable linear system in standard form with a fixed variable order and explicit zero coefficients, and translate it to and from AX = B and the augmented matrix [A | B]; at least 9 of 10 translations correct in both directions, retained after one week."
+  },
+  {
+   "stage": 2,
+   "text": "Solve 2- and 3-variable systems by Gaussian elimination with back-substitution and read the solution status (unique, none, infinitely many) from reduced rows; compute 2x2 determinants and inverses by hand and 3x3 determinants by cofactor expansion; solve AX = B as X = A^-1 B with each step justified, solve 2x2 systems by Cramer's rule, and solve 3x3 systems with technology, checking every solution by substitution; at least 4 of 5 complete solutions correct."
+  },
+  {
+   "stage": 3,
+   "text": "Justify on which side to multiply in a matrix equation, explain what det A = 0 does and does not decide about a system, and choose a solution method from its conditions (square, det not 0, dimensions). Model a context as a linear system, solve it with a justified matrix method, and interpret and check the answer in the original conditions; use determinants for triangle areas and collinearity and inverse matrices to decode messages; at least 3 of 4 contextual tasks fully correct, including a new context after one week."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSA-REI.C.8",
+   "HSA-REI.C.9",
+   "HSN-VM.C.10",
+   "HSN-VM.C.8",
+   "HSN-VM.C.12"
+  ],
+  "teks": [
+   "2A.3A",
+   "2A.3B"
+  ],
+  "best": [
+   "MA.912.AR.9.9",
+   "MA.912.NSO.4.2",
+   "MA.912.NSO.4.4"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t6-08-solving-systems-of-equations-algebra-i",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "align-system",
+   "kind": "required",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-09-matrices-operations-and-applications",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "system-to-matrix-equation",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t8-09-matrices-operations-and-applications",
+   "from_stage": 3,
+   "to_stage": 2,
+   "to_subgoal": "solve-by-inverse",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "align-system",
+   "stage": 1,
+   "order": 1,
+   "title": "Write each equation of a 2- or 3-variable system in standard form with a fixed variable order and explicit zero coefficients (readiness bridge)",
+   "new_element": "A fixed variable order with explicit zero coefficients, extended to three variables",
+   "cases": "Short readiness check first; two-variable equations in mixed forms (y = 3x - 5, y - 4x = 1); then three-variable systems with missing variables (2z + x = 7, 4 = y - z). Items: no calculator.",
+   "prior": [
+    {
+     "skill": "Rewrite linear equations in standard form; solve 2x2 systems",
+     "topic": "secondary-t6-08-solving-systems-of-equations-algebra-i",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Rearrange a linear equation using reversible operations",
+     "topic": "secondary-t6-07-solving-linear-equations-and-inequalities-algebra-i",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.system-columns-misaligned"
+   ],
+   "standards": [
+    "HSA-REI.C.8",
+    "MA.912.NSO.4.2",
+    "2A.3B"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "system-to-matrix-equation",
+   "stage": 1,
+   "order": 2,
+   "title": "Translate between a linear system and AX = B",
+   "new_element": "Splitting a system into coefficient matrix, variable vector and constant vector",
+   "cases": "Aligned two-variable systems first; then three-variable systems with zero coefficients; translating back from AX = B to equations. Items: no calculator.",
+   "prior": [
+    {
+     "skill": "Matrix times column vector (topic A sub-goal full-product)",
+     "topic": "secondary-t8-09-matrices-operations-and-applications",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Aligned standard form with zero coefficients",
+     "topic": "subgoal:align-system",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "A solution satisfies every equation at once",
+     "topic": "secondary-t5-31-systems-of-linear-equations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.system-columns-misaligned",
+    "mc.advanced-algebra.constants-as-coefficients"
+   ],
+   "standards": [
+    "HSA-REI.C.8",
+    "MA.912.NSO.4.2",
+    "2A.3B"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "augmented-matrix",
+   "stage": 1,
+   "order": 3,
+   "title": "Encode and decode an augmented matrix [A | B]",
+   "new_element": "Augmented-matrix notation",
+   "cases": "2x3 augmented matrices for two-variable systems, then 3x4 for three variables; distinguishing A from [A | B]. Items: no calculator.",
+   "prior": [
+    {
+     "skill": "System to AX = B",
+     "topic": "subgoal:system-to-matrix-equation",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.constants-as-coefficients"
+   ],
+   "standards": [
+    "HSA-REI.C.8",
+    "MA.912.NSO.4.2",
+    "2A.3B"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "row-swap",
+   "stage": 2,
+   "order": 4,
+   "title": "Swap two entire rows of an augmented matrix",
+   "new_element": "Row interchange as a solution-preserving step",
+   "cases": "Two-variable systems with a zero leading coefficient; every entry moves, including the constants. Items: no calculator.",
+   "prior": [
+    {
+     "skill": "Augmented matrix",
+     "topic": "subgoal:augmented-matrix",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "All equations of a system hold at once",
+     "topic": "secondary-t5-31-systems-of-linear-equations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.row-operation-skips-constants"
+   ],
+   "standards": [
+    "2A.3B",
+    "MA.912.NSO.4.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "row-scale",
+   "stage": 2,
+   "order": 5,
+   "title": "Scale an entire row by a nonzero number",
+   "new_element": "Nonzero row scaling",
+   "cases": "Integer and simple fractional factors; contrast with multiplying by 0. Items: no calculator.",
+   "prior": [
+    {
+     "skill": "Augmented matrix",
+     "topic": "subgoal:augmented-matrix",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Scalar multiplication (topic A sub-goal scalar-multiply)",
+     "topic": "secondary-t8-09-matrices-operations-and-applications",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Reversible equation operations",
+     "topic": "secondary-t6-07-solving-linear-equations-and-inequalities-algebra-i",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.row-operation-skips-constants",
+    "mc.advanced-algebra.multiply-row-by-zero"
+   ],
+   "standards": [
+    "2A.3B",
+    "MA.912.NSO.4.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "row-replace",
+   "stage": 2,
+   "order": 6,
+   "title": "Replace a row by itself plus a multiple of another row",
+   "new_element": "Elementary row replacement",
+   "cases": "Small integer multiples first; one replacement at a time; the source row stays unchanged. Items: no calculator.",
+   "prior": [
+    {
+     "skill": "Row scaling",
+     "topic": "subgoal:row-scale",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Matrix subtraction (topic A sub-goal subtract-matrices)",
+     "topic": "secondary-t8-09-matrices-operations-and-applications",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Why adding a multiple of one equation to another preserves solutions (A-REI.C.5)",
+     "topic": "secondary-t6-08-solving-systems-of-equations-algebra-i",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.row-operation-skips-constants",
+    "mc.advanced-algebra.row-replacement-changes-both-rows"
+   ],
+   "standards": [
+    "2A.3B",
+    "MA.912.NSO.4.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "row-reduce-solve",
+   "stage": 2,
+   "order": 7,
+   "title": "Coordinate row operations to reach triangular (row echelon) form and back-substitute in a two-variable system",
+   "new_element": "A complete elimination strategy (Gaussian elimination: echelon form, then back-substitution)",
+   "cases": "Faded worked examples first: fully worked, then with the last step blank, then the plan given and the steps blank; then independent solving. Nonsingular two-variable systems, first without a swap, then with a swap; integer, then simple fractional solutions. Items: no calculator.",
+   "prior": [
+    {
+     "skill": "Row swap",
+     "topic": "subgoal:row-swap",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Row scaling",
+     "topic": "subgoal:row-scale",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Row replacement",
+     "topic": "subgoal:row-replace",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solve a one- or two-step linear equation with integer coefficients (back-substitution); brief readiness check",
+     "topic": "secondary-t6-07-solving-linear-equations-and-inequalities-algebra-i",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.systems.stops-before-all-variables"
+   ],
+   "standards": [
+    "2A.3B",
+    "MA.912.NSO.4.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "gaussian-3var",
+   "stage": 2,
+   "order": 8,
+   "title": "Solve a three-variable system by Gaussian elimination and back-substitution",
+   "new_element": "Extending elimination to a 3x3 system: pivot-by-pivot elimination below the diagonal, then two-stage back-substitution",
+   "cases": "3x4 augmented matrices with integer solutions; column-by-column elimination below the pivots; one case needing a swap; partially completed examples before independent work; contrast with Gauss-Jordan reduction to rref (used only through technology). Items: no calculator.",
+   "prior": [
+    {
+     "skill": "Two-variable elimination strategy",
+     "topic": "subgoal:row-reduce-solve",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Aligned 3-variable standard form",
+     "topic": "subgoal:align-system",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Augmented matrix",
+     "topic": "subgoal:augmented-matrix",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.elimination-order-broken"
+   ],
+   "standards": [
+    "2A.3B",
+    "MA.912.NSO.4.2",
+    "MA.912.AR.9.9"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "reduced-row-status",
+   "stage": 2,
+   "order": 9,
+   "title": "Read the solution status from a reduced augmented matrix",
+   "new_element": "A two-step reading: an all-zero row imposes no constraint; first check the whole system for a contradiction, and if it is consistent, decide whether every variable is determined or at least one is free",
+   "cases": "Unique solution; a row [0 0 | c] with c not 0 (no solution); a consistent system with a free variable (infinitely many); [[0,0|1],[0,0|0]] (a zero row plus a contradiction: no solution); three equations in two unknowns with a redundant zero row ([[1,0|2],[0,1|3],[0,0|0]]: unique). Items: no calculator.",
+   "prior": [
+    {
+     "skill": "Augmented matrix",
+     "topic": "subgoal:augmented-matrix",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Elimination strategy",
+     "topic": "subgoal:row-reduce-solve",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Meaning of one, none or infinitely many solutions",
+     "topic": "secondary-t5-31-systems-of-linear-equations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.zero-row-misread",
+    "mc.systems.missing-variable-is-zero",
+    "mc.advanced-algebra.zero-row-implies-no-solution"
+   ],
+   "standards": [
+    "2A.3B",
+    "MA.912.NSO.4.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "det-2x2",
+   "stage": 2,
+   "order": 10,
+   "title": "Compute the determinant of a 2x2 matrix (ad - bc)",
+   "new_element": "The 2x2 determinant as a computed number",
+   "cases": "Integer entries from -5 to 5; positive, negative and zero results; fractional entries; det A is a number, not a matrix. Items: no calculator.",
+   "prior": [
+    {
+     "skill": "Locate entries (topic A sub-goal entry-index)",
+     "topic": "secondary-t8-09-matrices-operations-and-applications",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signed differences of products",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.2x2-determinant-wrong-product-rule",
+    "mc.integers.subtract-negative-as-positive"
+   ],
+   "standards": [
+    "HSN-VM.C.10",
+    "MA.912.NSO.4.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "inverse-meaning",
+   "stage": 2,
+   "order": 11,
+   "title": "Explain what an inverse matrix must do (AA^-1 = A^-1A = I) and test a candidate",
+   "new_element": "The inverse matrix as multiplicative undoing, defined through I",
+   "cases": "2x2 matrices with supplied candidates; contrast the true inverse with the negative and the entry-by-entry reciprocal; note that A and A^-1 are a commuting pair. Items: no calculator.",
+   "prior": [
+    {
+     "skill": "Identity matrix (topic A sub-goal identity-matrix)",
+     "topic": "secondary-t8-09-matrices-operations-and-applications",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Full product (topic A sub-goal full-product)",
+     "topic": "secondary-t8-09-matrices-operations-and-applications",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiplicative inverse of a number (a * 1/a = 1)",
+     "topic": "secondary-t5-04-dividing-fractions-by-fractions",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.properties.opposite-reciprocal-confused",
+    "mc.advanced-algebra.inverse-as-entrywise-opposite-or-reciprocal"
+   ],
+   "standards": [
+    "HSN-VM.C.10",
+    "HSA-REI.C.9",
+    "MA.912.NSO.4.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "singular-detect",
+   "stage": 2,
+   "order": 12,
+   "title": "Use the determinant to decide whether a 2x2 matrix is invertible",
+   "new_element": "The invertibility criterion: det A ≠ 0 (otherwise A is singular)",
+   "cases": "Zero and nonzero determinants; an invertible matrix with zero entries ([[0,1],[1,0]]); proportional rows. Items: no calculator.",
+   "prior": [
+    {
+     "skill": "2x2 determinant",
+     "topic": "subgoal:det-2x2",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Meaning of the inverse",
+     "topic": "subgoal:inverse-meaning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Division by zero is undefined",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.singular-confused-with-zeros",
+    "mc.advanced-algebra.zero-entry-implies-singular"
+   ],
+   "standards": [
+    "HSN-VM.C.10",
+    "MA.912.NSO.4.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "inverse-formula",
+   "stage": 2,
+   "order": 13,
+   "title": "Find a 2x2 inverse with (1/det)[[d,-b],[-c,a]] and verify it",
+   "new_element": "The swap/negate/scale-by-1/det procedure for the 2x2 inverse",
+   "cases": "det = ±1 (integer inverse); other nonzero determinants (fractional entries); singular matrices rejected before dividing. Items: no calculator.",
+   "prior": [
+    {
+     "skill": "Invertibility criterion",
+     "topic": "subgoal:singular-detect",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Scalar multiplication (topic A sub-goal scalar-multiply)",
+     "topic": "secondary-t8-09-matrices-operations-and-applications",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Full product, for verification (topic A sub-goal full-product)",
+     "topic": "secondary-t8-09-matrices-operations-and-applications",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Reciprocals and fraction arithmetic",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.2x2-inverse-formula-wrong",
+    "mc.advanced-algebra.2x2-inverse-negates-main-diagonal",
+    "mc.advanced-algebra.inverse-as-entrywise-opposite-or-reciprocal"
+   ],
+   "standards": [
+    "HSA-REI.C.9",
+    "MA.912.NSO.4.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "solve-by-inverse",
+   "stage": 2,
+   "order": 14,
+   "title": "Solve AX = B as X = A^-1 B by left-multiplying, and justify each step",
+   "new_element": "Left-multiplying both sides of a matrix equation by A^-1",
+   "cases": "Justify A^-1(AX) = (A^-1A)X = IX = X step by step; 2x2 with a supplied inverse; then an integer inverse; then a fractional inverse; check the answer in the original equations. Items: no calculator.",
+   "prior": [
+    {
+     "skill": "System to AX = B",
+     "topic": "subgoal:system-to-matrix-equation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "2x2 inverse",
+     "topic": "subgoal:inverse-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Associativity, regrouping without reordering (topic A sub-goal associativity)",
+     "topic": "secondary-t8-09-matrices-operations-and-applications",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Non-commutativity, multiplication order matters (topic A sub-goal non-commutativity)",
+     "topic": "secondary-t8-09-matrices-operations-and-applications",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Product compatibility (topic A sub-goal product-compatibility)",
+     "topic": "secondary-t8-09-matrices-operations-and-applications",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solve and check a 2x2 system by elimination or substitution",
+     "topic": "secondary-t6-08-solving-systems-of-equations-algebra-i",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.inverse-on-wrong-side",
+    "mc.advanced-algebra.divides-by-a-matrix"
+   ],
+   "standards": [
+    "HSA-REI.C.9",
+    "MA.912.NSO.4.2",
+    "MA.912.NSO.4.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "technology-3x3",
+   "stage": 2,
+   "order": 15,
+   "title": "Solve 3x3 systems with a graphing calculator or CAS (A^-1 B or rref) and interpret a singular-matrix error",
+   "new_element": "The technology matrix workflow (enter A and B, compute A^-1 B or rref, read errors)",
+   "cases": "Nonsingular 3x3 systems with exact answers, by A^-1 B and by rref of [A | B] (Gauss-Jordan); one singular system that produces the calculator error, followed by an rref or elimination check; checking the output by substitution. Items: calculator (graphing calculator or CAS).",
+   "prior": [
+    {
+     "skill": "Solve by inverse",
+     "topic": "subgoal:solve-by-inverse",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "System to AX = B for three variables",
+     "topic": "subgoal:system-to-matrix-equation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Reading reduced rows",
+     "topic": "subgoal:reduced-row-status",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.trusts-technology-output",
+    "mc.advanced-algebra.constants-as-coefficients",
+    "mc.advanced-algebra.singular-means-no-solution"
+   ],
+   "standards": [
+    "HSA-REI.C.9",
+    "2A.3B",
+    "MA.912.NSO.4.2",
+    "MA.912.NSO.4.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "det-3x3",
+   "stage": 2,
+   "order": 16,
+   "title": "Compute a 3x3 determinant by cofactor expansion along a row, and with technology, and use it to decide whether a 3x3 matrix is invertible",
+   "new_element": "Cofactor expansion of a 3x3 determinant (2x2 minors with the + - + sign pattern), extending the det ≠ 0 invertibility test to 3x3",
+   "cases": "Expansion along the first row, then along a row containing zeros to save work; integer entries from -4 to 4; one nonsingular and one singular matrix (a row that is a sum or multiple of others); the same determinant checked with technology. Items: no calculator for hand expansion; calculator for the technology check",
+   "prior": [
+    {
+     "skill": "2x2 determinant",
+     "topic": "subgoal:det-2x2",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Invertibility criterion det A ≠ 0",
+     "topic": "subgoal:singular-detect",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Technology matrix workflow (enter a matrix, read output and errors)",
+     "topic": "subgoal:technology-3x3",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Locate entries a_ij (topic A sub-goal entry-index)",
+     "topic": "secondary-t8-09-matrices-operations-and-applications",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.two-by-two-subarray-determinant-as-whole",
+    "mc.advanced-algebra.minor-deletes-mismatched-indices",
+    "mc.advanced-algebra.cofactor-signs-dropped"
+   ],
+   "standards": [
+    "HSN-VM.C.10",
+    "MA.912.NSO.4.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "cramers-rule",
+   "stage": 2,
+   "order": 17,
+   "title": "Solve a 2x2 system with Cramer's rule",
+   "new_element": "Cramer's rule: x = det(A_x)/det A and y = det(A_y)/det A, where A_x and A_y replace the x- or y-column by the constants",
+   "cases": "det A ≠ 0 with integer solutions, then fractional solutions; a system with det A = 0, where the rule does not apply and elimination is used instead; check by substitution. Items: no calculator",
+   "prior": [
+    {
+     "skill": "2x2 determinant",
+     "topic": "subgoal:det-2x2",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "System to AX = B",
+     "topic": "subgoal:system-to-matrix-equation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Invertibility criterion det A ≠ 0",
+     "topic": "subgoal:singular-detect",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Fraction arithmetic and division",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.matrix-method-conditions-ignored",
+    "mc.advanced-algebra.cramer-rule-misapplied",
+    "mc.advanced-algebra.cramer-replaces-other-variable-column"
+   ],
+   "standards": [
+    "MA.912.NSO.4.4",
+    "MA.912.NSO.4.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "side-specific-multiplication",
+   "stage": 3,
+   "order": 18,
+   "title": "Solve matrix equations by multiplying on the correct side (AX = B versus XA = C)",
+   "new_element": "Side-specific (left or right) multiplication in matrix equations",
+   "cases": "AX = B gives X = A^-1 B; XA = C gives X = C A^-1; a noncommuting example in which A^-1 C ≠ C A^-1; contrast both with 'X = B/A'. Items: no calculator.",
+   "prior": [
+    {
+     "skill": "Associativity (topic A sub-goal associativity)",
+     "topic": "secondary-t8-09-matrices-operations-and-applications",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Solve by inverse",
+     "topic": "subgoal:solve-by-inverse",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Non-commutativity (topic A sub-goal non-commutativity)",
+     "topic": "secondary-t8-09-matrices-operations-and-applications",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.inverse-on-wrong-side",
+    "mc.advanced-algebra.matrix-division-without-side"
+   ],
+   "standards": [
+    "HSA-REI.C.9",
+    "MA.912.NSO.4.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "singular-vs-consistency",
+   "stage": 3,
+   "order": 19,
+   "title": "Explain why a singular coefficient matrix does not decide between 'no solution' and 'infinitely many'",
+   "new_element": "Separating singularity of A from consistency of the system (the right-hand side decides)",
+   "cases": "The same singular A paired with different right-hand sides; proportional rows with consistent constants (coincident lines) and inconsistent constants (parallel lines). Items: no calculator.",
+   "prior": [
+    {
+     "skill": "Invertibility criterion",
+     "topic": "subgoal:singular-detect",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read the solution status from reduced rows",
+     "topic": "subgoal:reduced-row-status",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Number of solutions linked to intersecting, parallel and coincident lines",
+     "topic": "secondary-t5-31-systems-of-linear-equations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.singular-means-no-solution"
+   ],
+   "standards": [
+    "HSN-VM.C.10",
+    "HSA-REI.C.9",
+    "MA.912.NSO.4.2",
+    "MA.912.NSO.4.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "method-applicability",
+   "stage": 3,
+   "order": 20,
+   "title": "Choose a matrix method from its conditions and justify the choice",
+   "new_element": "Method-applicability decision (dimensions, square, det ≠ 0)",
+   "cases": "Square nonsingular (inverse, Cramer's rule for 2x2, or elimination); square singular (elimination only); non-square, e.g. 3 equations in 2 unknowns (no ordinary inverse, no Cramer's rule; elimination still works). Items: no calculator.",
+   "prior": [
+    {
+     "skill": "Product compatibility (topic A sub-goal product-compatibility)",
+     "topic": "secondary-t8-09-matrices-operations-and-applications",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Singularity versus consistency",
+     "topic": "subgoal:singular-vs-consistency",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Solve by inverse",
+     "topic": "subgoal:solve-by-inverse",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Gaussian elimination",
+     "topic": "subgoal:row-reduce-solve",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Cramer's rule",
+     "topic": "subgoal:cramers-rule",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.matrix-method-conditions-ignored",
+    "mc.advanced-algebra.singular-means-no-solution"
+   ],
+   "standards": [
+    "HSA-REI.C.9",
+    "MA.912.NSO.4.2",
+    "MA.912.NSO.4.4",
+    "2A.3B"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "contextual-system",
+   "stage": 3,
+   "order": 21,
+   "title": "Model a context as a linear system, solve it with a justified matrix method, and interpret and check the result",
+   "new_element": "Coordinating a matrix method within a complete contextual solution",
+   "cases": "Two unknown unit prices in dollars (tickets, items); integer totals; a 3-unknown version (mixture or nutrition quantities) with technology; checks against the original conditions. Items: no calculator for the two-unknown version; calculator for the three-unknown version.",
+   "prior": [
+    {
+     "skill": "Write a system of equations from a context",
+     "topic": "secondary-t5-31-systems-of-linear-equations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "System to AX = B",
+     "topic": "subgoal:system-to-matrix-equation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Method choice",
+     "topic": "subgoal:method-applicability",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Solve by inverse with a substitution check",
+     "topic": "subgoal:solve-by-inverse",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.solution-variable-order-not-preserved",
+    "mc.reasoning-language.bare-number-without-meaning"
+   ],
+   "standards": [
+    "HSA-REI.C.9",
+    "MA.912.NSO.4.2",
+    "MA.912.NSO.4.4",
+    "2A.3A",
+    "2A.3B"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "det-area-collinear",
+   "stage": 3,
+   "order": 22,
+   "title": "Use a determinant to find the area of a triangle from its vertices and to test three points for collinearity",
+   "new_element": "Area = (1/2)|det [[x1,y1,1],[x2,y2,1],[x3,y3,1]]|, with a zero determinant meaning the points are collinear",
+   "cases": "Lattice-point triangles checked against base x height on a grid; vertices listed in either orientation (the absolute value removes the sign); three collinear points (determinant 0); last, finding an unknown coordinate that makes three points collinear. Items: no calculator",
+   "prior": [
+    {
+     "skill": "3x3 determinant by cofactor expansion",
+     "topic": "subgoal:det-3x3",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Plot and read points in all four quadrants",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Absolute value",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.triangle-determinant-half-forgotten",
+    "mc.advanced-algebra.zero-determinant-area-meaning",
+    "mc.advanced-algebra.signed-value-as-area"
+   ],
+   "standards": [
+    "MA.912.NSO.4.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "decode-message",
+   "stage": 3,
+   "order": 23,
+   "title": "Decode a message encoded with a key matrix by multiplying by the inverse key on the correct side",
+   "new_element": "Encoding and decoding as an inverse pair: if C = KM, then M = K^-1 C",
+   "cases": "Convention stated once: A = 1, ..., Z = 26, space = 0, message written in column vectors and coded as C = KM. 2x2 keys with det = ±1 (integer inverse), by hand; then a row-vector convention (C = MK) that needs right-multiplication; a singular key that cannot be decoded uniquely; a 3x3 key with technology. Items: no calculator for 2x2 keys; calculator for 3x3 keys",
+   "prior": [
+    {
+     "skill": "2x2 inverse",
+     "topic": "subgoal:inverse-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Side-specific multiplication",
+     "topic": "subgoal:side-specific-multiplication",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Full matrix product (topic A sub-goal full-product)",
+     "topic": "secondary-t8-09-matrices-operations-and-applications",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Technology matrix workflow",
+     "topic": "subgoal:technology-3x3",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.inverse-on-wrong-side",
+    "mc.advanced-algebra.decodes-with-key-not-inverse"
+   ],
+   "standards": [
+    "MA.912.NSO.4.4",
+    "HSN-VM.C.8"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "det-area-scale-factor",
+   "stage": 3,
+   "order": 24,
+   "title": "Interpret |det A| as the area scale factor of the 2x2 transformation A",
+   "new_element": "|det A| is the factor by which the transformation A multiplies every area (the unit square maps to a parallelogram of area |ad - bc|); a negative determinant means orientation is reversed, and det A = 0 means the plane collapses onto a line or a point",
+   "cases": "Find the image of the unit square, compute its area with an enclosing rectangle minus right triangles and rectangles, and compare with |det A|. Apply to a rectangle or triangle of known area (image area = |det A| x original area). Rotations and reflections: |det| = 1, area kept; reflections have det = -1 (orientation reversed, area still positive). Dilation kI: det = k^2. Shears: det = 1, so area is kept although the shape changes. Stretches [[k,0],[0,1]]: det = k. Singular matrices: det = 0, the image is a segment, line or point with area 0, which is why the transformation cannot be undone. Integer entries. Items: no calculator.",
+   "prior": [
+    {
+     "skill": "Compute a 2x2 determinant ad - bc",
+     "topic": "subgoal:det-2x2",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "2x2 matrices as plane transformations (sub-goal matrix-plane-transformation)",
+     "topic": "secondary-t8-09-matrices-operations-and-applications",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "A zero determinant means the matrix is not invertible",
+     "topic": "subgoal:singular-detect",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Area of a triangle from its vertices with a determinant",
+     "topic": "subgoal:det-area-collinear",
+     "level": "understood",
+     "role": "transfer"
+    },
+    {
+     "skill": "Area of triangles and composite figures by decomposing or subtracting (6.G.A.1)",
+     "topic": "secondary-t5-12-area-of-polygons",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.signed-value-as-area",
+    "mc.advanced-algebra.area-factor-from-determinant-square-or-entry-sum",
+    "mc.area-perimeter.thinks-rearranging-changes-area"
+   ],
+   "standards": [
+    "HSN-VM.C.12"
+   ],
+   "scope": "extension"
+  }
+ ]
+}

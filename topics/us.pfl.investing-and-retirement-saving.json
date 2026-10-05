@@ -1,0 +1,825 @@
+{
+ "id": "us.pfl.investing-and-retirement-saving",
+ "title": "Investing and retirement saving",
+ "strand": "Personal Financial Literacy",
+ "grade": "HS",
+ "grade_note": "HS Financial Literacy",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Understand: for savings accounts, CDs, bonds, stocks and funds, state what the investor owns or is owed and how the return is paid, and use supplied annual-return data to compare typical return and risk (average, range, worst year), including the effect of the time horizon. Explain diversification. Define cost basis and realized vs unrealized gain. Distinguish 401(k)/403(b) plans with an employer match, traditional vs Roth IRAs, pensions and annuities by contributions, investment risk, fees and supplied tax treatment."
+  },
+  {
+   "stage": 2,
+   "text": "Perform (calculator or spreadsheet): compute a portfolio's weighted return and the multi-year growth of a concentrated and a diversified portfolio from supplied returns. Simulate buying whole shares with a fixed budget and per-trade fees, track the portfolio from dated prices and compute net proceeds and realized gain after selling. Project a retirement balance with FV = PMT((1 + i)^n - 1)/i, including an employer match, an annual fee and tax at withdrawal. Compute the monthly contribution needed for an inflation-adjusted goal, and run a one-factor scenario table (later start, lower return, higher fee or inflation). Every answer is checked against bounds and given to the cent."
+  },
+  {
+   "stage": 3,
+   "text": "Justify and apply: show when traditional and Roth contributions give the same after-tax result and decide which fits a stated tax outlook. Compare retirement plans and salary-plus-benefit offers with total-compensation and projected-balance evidence. Collect and organize plan data and recommend a defended plan for a fictional saver's stated goals. Compare diversification strategies for different horizons and risk tolerances using supplied return data, and evaluate a simulated portfolio's after-fee performance against a benchmark."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSA-SSE.B.4",
+   "HSS-ID.A.2",
+   "HSS-ID.A.3"
+  ],
+  "teks": [],
+  "best": [
+   "MA.912.FL.4.3",
+   "MA.912.FL.4.4",
+   "MA.912.FL.4.5",
+   "MA.912.FL.4.6"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.ratios.calculate-percentage-change",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "percent-return",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.ratios.calculate-percentage-change",
+   "from_stage": 3,
+   "to_stage": 2,
+   "to_subgoal": "concentrated-vs-diversified",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-15-statistics-summarizing-and-interpreting-data-algebra-i",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "risk-as-variability",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t6-15-statistics-summarizing-and-interpreting-data-algebra-i",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "weighted-portfolio-return",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-13-exponential-functions-and-growth-decay",
+   "from_stage": 3,
+   "to_stage": 2,
+   "to_subgoal": "fv-regular-contributions",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t7-15-sequences-and-series",
+   "from_stage": 3,
+   "to_stage": 2,
+   "to_subgoal": "fv-regular-contributions",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "v2.extension.technology-projects",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "track-portfolio",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "v2.extension.technology-projects",
+   "from_stage": 3,
+   "to_stage": 2,
+   "to_subgoal": "scenario-testing",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  },
+  {
+   "topic": "us.pfl.budgets-net-worth-and-income-tax",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "tax-treatment",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "us.pfl.credit-saving-and-paying-for-college",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "fv-regular-contributions",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "investment-types",
+   "stage": 1,
+   "order": 1,
+   "title": "Tell what an investor owns or is owed in a savings account, CD, bond, stock or fund, and how each pays a return",
+   "new_element": "Lender vs owner as the source of return: interest (savings account, CD, bond) vs dividends and price change (stock, stock fund)",
+   "cases": "Five vehicles: savings account, CD, government or corporate bond, single stock, mutual or index fund (holding many stocks or bonds); for each say lender or owner, the return source and whether the dollar amount can fall. Include an FDIC-insured savings account vs a stock that can lose value. No calculator",
+   "prior": [
+    {
+     "skill": "Percent change of an amount as a relative increase or decrease from the starting value",
+     "topic": "primary.ratios.calculate-percentage-change",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.diversification-guarantees-no-loss",
+    "mc.finance.investment-purchase-implies-company-ownership"
+   ],
+   "standards": [
+    "MA.912.FL.4.5",
+    "MA.912.FL.4.6"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "percent-return",
+   "stage": 1,
+   "order": 2,
+   "title": "Compute an investment's return over a period in dollars and as a percent of the amount invested, including income received",
+   "new_element": "Total return = (ending value + income received - amount invested) / amount invested",
+   "cases": "Single holdings with price change only, then with dividends or interest received; gains and losses; friendly numbers without a calculator first, then decimal prices with a calculator; percents to the nearest 0.1%",
+   "prior": [
+    {
+     "skill": "Calculate a percent increase or decrease from two amounts, with the original amount as the base",
+     "topic": "primary.ratios.calculate-percentage-change",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Return sources (interest, dividends, price change)",
+     "topic": "subgoal:investment-types",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.return-omits-dividends",
+    "mc.percent.new-or-estimate-as-base"
+   ],
+   "standards": [
+    "MA.912.FL.4.6",
+    "MA.912.FL.4.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "risk-as-variability",
+   "stage": 1,
+   "order": 3,
+   "title": "Use supplied annual-return data to compare asset classes by average return and by variability (range, worst year, standard deviation)",
+   "new_element": "Investment risk measured as the year-to-year variability of returns, not only the chance of a loss",
+   "cases": "Supplied tables of 10-20 annual returns for cash, bonds, large-company stocks and one single stock (labeled illustrative or sourced with dates); compute or read the mean, range and worst year; standard deviation from technology; conclude that higher average return comes with higher variability. Calculator or spreadsheet",
+   "prior": [
+    {
+     "skill": "Center and spread of a distribution; standard deviation as the typical distance from the mean",
+     "topic": "secondary-t6-15-statistics-summarizing-and-interpreting-data-algebra-i",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Percent return over a period",
+     "topic": "subgoal:percent-return",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.one-investment-best-for-everyone",
+    "mc.finance.risk-means-total-loss"
+   ],
+   "standards": [
+    "MA.912.FL.4.5",
+    "HSS-ID.A.2",
+    "HSS-ID.A.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "horizon-effect",
+   "stage": 1,
+   "order": 4,
+   "title": "Explain with supplied rolling-period data how the time horizon changes the spread of average annual returns",
+   "new_element": "Time horizon: average annual returns over longer holding periods vary less than one-year returns, while a loss over a long period remains possible",
+   "cases": "Supplied summary of 1-year, 5-year and 20-year rolling average annual returns for stocks and bonds (best, worst, share of periods with a loss); short-horizon goals (car in 2 years) vs long-horizon goals (retirement in 40 years). No calculator",
+   "prior": [
+    {
+     "skill": "Risk as variability of returns",
+     "topic": "subgoal:risk-as-variability",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.misjudges-horizon-effect-on-risk",
+    "mc.finance.investment-risk-independent-of-horizon"
+   ],
+   "standards": [
+    "MA.912.FL.4.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "diversification-idea",
+   "stage": 1,
+   "order": 5,
+   "title": "Explain diversification: spreading money over assets that do not all fall together makes the worst case less extreme",
+   "new_element": "Diversification as reducing variability by combining holdings whose returns do not move together, without removing all risk",
+   "cases": "Two or three stocks in the same industry vs different industries; stocks plus bonds; a fund holding hundreds of stocks; a market-wide drop that hits all stocks (risk that remains). No calculator",
+   "prior": [
+    {
+     "skill": "Risk as variability of returns",
+     "topic": "subgoal:risk-as-variability",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.diversification-guarantees-no-loss",
+    "mc.probability.ignores-linked-outcomes-in-long-run"
+   ],
+   "standards": [
+    "MA.912.FL.4.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "cost-basis-gains",
+   "stage": 1,
+   "order": 6,
+   "title": "Define cost basis, market value, and unrealized vs realized gain or loss",
+   "new_element": "Cost basis (shares x purchase price + buy fees) and the distinction between an unrealized gain (market value - cost basis, still held) and a realized gain (net sale proceeds - cost basis)",
+   "cases": "One holding bought in one trade with a flat fee; held vs sold; gains and losses; friendly numbers without a calculator",
+   "prior": [
+    {
+     "skill": "Percent return over a period",
+     "topic": "subgoal:percent-return",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.unrealized-gain-counted-as-realized",
+    "mc.finance.trade-fees-left-out"
+   ],
+   "standards": [
+    "MA.912.FL.4.6"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "retirement-plan-types",
+   "stage": 1,
+   "order": 7,
+   "title": "Distinguish defined-contribution plans (401(k), 403(b), IRA) from pensions and annuities",
+   "new_element": "Retirement plan features: who contributes (employee, employer match), who bears the investment risk, what is paid out, vesting, and fees as an annual expense ratio",
+   "cases": "401(k) (private employer) and 403(b) (schools, nonprofits) with a match rule; IRA opened by an individual; a defined-benefit pension paying a formula benefit; an annuity bought from an insurer that pays a fixed amount for life or a term; a vesting schedule; an expense ratio of 0.05%-1.5%. Self-employed plans named only. No calculator",
+   "prior": [
+    {
+     "skill": "Lender vs owner and the sources of return",
+     "topic": "subgoal:investment-types",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.401k-guarantees-fixed-income",
+    "mc.finance.employer-match-vests-immediately"
+   ],
+   "standards": [
+    "MA.912.FL.4.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "tax-treatment",
+   "stage": 1,
+   "order": 8,
+   "title": "Compare traditional and Roth accounts by when tax is paid, using a supplied flat tax rate",
+   "new_element": "Timing of tax: traditional contributions are pre-tax and withdrawals are taxed; Roth contributions are after tax and qualified withdrawals are tax-free",
+   "cases": "A single contribution grown by a supplied growth factor (x2, x5, x10); supplied flat tax rates (12%, 22%, 24%); after-tax value at withdrawal; a supplied early-withdrawal penalty (10%) as one case. Contribution limits and tax rules are supplied per item with a stated tax year. Calculator allowed",
+   "prior": [
+    {
+     "skill": "Apply a percent decrease with one multiplier (1 - r)",
+     "topic": "primary.ratios.calculate-percentage-change",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Retirement plan types",
+     "topic": "subgoal:retirement-plan-types",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.roth-always-ends-with-more",
+    "mc.finance.traditional-tax-on-contributions-only"
+   ],
+   "standards": [
+    "MA.912.FL.4.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "weighted-portfolio-return",
+   "stage": 2,
+   "order": 9,
+   "title": "Compute a portfolio's one-year return as the weighted average of its holdings' returns",
+   "new_element": "Portfolio return = sum of (allocation weight x asset return), with weights from allocation percents that sum to 100%",
+   "cases": "Two to four asset classes; allocations as percents or as dollar amounts converted to weights; negative returns included; by hand and in a spreadsheet (SUMPRODUCT); check that the result lies between the lowest and highest asset returns",
+   "prior": [
+    {
+     "skill": "Weighted average sum(w*x)/sum(w) with stated weights, by hand and with SUMPRODUCT",
+     "topic": "secondary-t6-15-statistics-summarizing-and-interpreting-data-algebra-i",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Percent return over a period",
+     "topic": "subgoal:percent-return",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.unweighted-average"
+   ],
+   "standards": [
+    "MA.912.FL.4.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "concentrated-vs-diversified",
+   "stage": 2,
+   "order": 10,
+   "title": "Compare the multi-year growth of a concentrated and a diversified portfolio from supplied annual returns",
+   "new_element": "Multi-year portfolio growth by chaining annual growth factors (1 + r1)(1 + r2)..., with yearly rebalancing to fixed weights",
+   "cases": "$10,000 over 3-10 years; one stock vs a diversified mix; ending value, best and worst year, range; a case where the concentrated portfolio has the higher average annual return but the lower ending value. Spreadsheet or calculator",
+   "prior": [
+    {
+     "skill": "Compose successive percent changes into one net multiplier",
+     "topic": "primary.ratios.calculate-percentage-change",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Weighted portfolio return for one year",
+     "topic": "subgoal:weighted-portfolio-return",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Diversification idea",
+     "topic": "subgoal:diversification-idea",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.higher-arithmetic-average-return-guarantees-more-money",
+    "mc.percent.adds-successive-percent-changes"
+   ],
+   "standards": [
+    "MA.912.FL.4.5",
+    "HSS-ID.A.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "buy-whole-shares",
+   "stage": 2,
+   "order": 11,
+   "title": "Simulate buying whole shares with a fixed budget and a per-trade fee",
+   "new_element": "Largest whole number of shares = floor((budget - fee) / price), with cost basis and leftover cash",
+   "cases": "One stock, then 3-5 stocks with a budget split by target percents; flat per-trade fees ($0, $4.95); whole shares only unless fractional shares are stated; leftover cash kept as part of the portfolio. Calculator or spreadsheet (ROUNDDOWN/INT)",
+   "prior": [
+    {
+     "skill": "Cost basis including buy fees",
+     "topic": "subgoal:cost-basis-gains",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.trade-fees-left-out",
+    "mc.estimation.rounds-nearest-when-context-needs-direction"
+   ],
+   "standards": [
+    "MA.912.FL.4.6"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "track-portfolio",
+   "stage": 2,
+   "order": 12,
+   "title": "Track a simulated portfolio in a spreadsheet from dated prices: value, unrealized gain or loss and percent return",
+   "new_element": "A portfolio tracking table: holdings x dated closing prices + cash = total value, compared with total cost basis over time",
+   "cases": "3-5 holdings over 4-12 dated observations (weekly or monthly closing prices, supplied or collected from a public quote site with the date recorded); a line graph of total value; cell formulas with absolute references; an implementation check by hand for one row",
+   "prior": [
+    {
+     "skill": "Spreadsheet model run over a range of inputs with traceable formulas, plus an implementation check",
+     "topic": "v2.extension.technology-projects",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Unrealized gain or loss",
+     "topic": "subgoal:cost-basis-gains",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Whole-share purchase with fees",
+     "topic": "subgoal:buy-whole-shares",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.adds-share-prices-not-values",
+    "mc.finance.gain-from-first-price-not-cost-basis"
+   ],
+   "standards": [
+    "MA.912.FL.4.6"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "sell-net-proceeds",
+   "stage": 2,
+   "order": 13,
+   "title": "Sell shares: compute net proceeds, realized gain or loss and total return after all fees",
+   "new_element": "Net proceeds = shares x sale price - sell fee, and realized return including both trade fees and any dividends",
+   "cases": "Full and partial sales (cost basis of the shares sold only); gains and losses; dividends received while held; a supplied capital-gains tax rate as an optional final step (short-term vs long-term rates supplied). Calculator or spreadsheet",
+   "prior": [
+    {
+     "skill": "Realized gain or loss",
+     "topic": "subgoal:cost-basis-gains",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Portfolio tracking table",
+     "topic": "subgoal:track-portfolio",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.trade-fees-left-out",
+    "mc.finance.whole-cost-basis-on-partial-sale"
+   ],
+   "standards": [
+    "MA.912.FL.4.6"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "fv-regular-contributions",
+   "stage": 2,
+   "order": 14,
+   "title": "Project a retirement balance from regular contributions with FV = PMT((1 + i)^n - 1)/i and check it",
+   "new_element": "Retirement projection: period rate i = annual rate / 12, n = 12 x years, end-of-month contributions, total contributions separated from growth",
+   "cases": "Monthly contributions $50-$1,000; annual returns 4%-8%; 10-45 years; formula on the reference sheet; check against a row-by-row spreadsheet for the first months and against the bounds PMT x n < FV < PMT x n x (1 + i)^n. Calculator or spreadsheet (FV function as a second check)",
+   "prior": [
+    {
+     "skill": "Future value of regular end-of-period deposits as a finite geometric series, FV = PMT((1 + i)^n - 1)/i",
+     "topic": "secondary-t7-15-sequences-and-series",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Convert a nominal annual rate to a period rate and period count (r/n, nt)",
+     "topic": "secondary-t6-13-exponential-functions-and-growth-decay",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Spreadsheet model with an implementation check",
+     "topic": "v2.extension.technology-projects",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.confuses-interest-and-balance",
+    "mc.measurement-units.combine-mismatched-units"
+   ],
+   "standards": [
+    "MA.912.FL.4.4",
+    "MA.912.FL.4.3",
+    "HSA-SSE.B.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "employer-match",
+   "stage": 2,
+   "order": 15,
+   "title": "Compute an employer match under a capped rule and include it in the projection",
+   "new_element": "Capped match: match = match rate x min(employee contribution %, cap %) x salary, added to the periodic contribution",
+   "cases": "Rules such as 100% up to 3%, 50% up to 6%, dollar-for-dollar up to 4%; employee rates below, at and above the cap; annual salary converted to monthly contributions; the match given up by contributing below the cap; a vesting schedule as a final case. Calculator or spreadsheet",
+   "prior": [
+    {
+     "skill": "Retirement projection with FV = PMT((1 + i)^n - 1)/i",
+     "topic": "subgoal:fv-regular-contributions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Plan features: match and vesting",
+     "topic": "subgoal:retirement-plan-types",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.ignores-stated-cap",
+    "mc.finance.misreads-capped-match-rule"
+   ],
+   "standards": [
+    "MA.912.FL.4.3",
+    "MA.912.FL.4.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "fee-drag",
+   "stage": 2,
+   "order": 16,
+   "title": "Project the effect of an annual fee (expense ratio) on a balance and find the dollar cost of fees",
+   "new_element": "Net growth after an annual fee: net rate = r - f (course convention), and the cost of fees as the difference between the projections with and without the fee",
+   "cases": "Expense ratios 0.05%, 0.5%, 1%, 1.5%; a one-time deposit (P(1 + r)^t) and regular contributions (FV formula with net i); 10-40 years; the exact factor (1 + r)(1 - f) shown once as a check. Calculator or spreadsheet",
+   "prior": [
+    {
+     "skill": "Retirement projection with FV = PMT((1 + i)^n - 1)/i",
+     "topic": "subgoal:fv-regular-contributions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Exponential growth model a(1 + r)^t evaluated at whole numbers of periods",
+     "topic": "secondary-t6-13-exponential-functions-and-growth-decay",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.fee-percent-of-final-balance"
+   ],
+   "standards": [
+    "MA.912.FL.4.3",
+    "MA.912.FL.4.6"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "contribution-for-goal",
+   "stage": 2,
+   "order": 17,
+   "title": "Compute the monthly contribution needed to reach an inflation-adjusted retirement goal",
+   "new_element": "Solving the future-value formula for the payment, PMT = FV x i / ((1 + i)^n - 1), with the goal first converted to future dollars by goal x (1 + inflation)^years",
+   "cases": "Goals stated in future dollars, then in today's dollars with 2%-3% supplied inflation; 15-45 years; check by projecting forward with the computed payment; formula on the reference sheet. Calculator or spreadsheet (PMT function as a second check)",
+   "prior": [
+    {
+     "skill": "Retirement projection with FV = PMT((1 + i)^n - 1)/i",
+     "topic": "subgoal:fv-regular-contributions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Exponential growth model a(1 + r)^t",
+     "topic": "secondary-t6-13-exponential-functions-and-growth-decay",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.payments-times-periods-ignores-interest",
+    "mc.finance.todays-dollars-goal-as-future-amount"
+   ],
+   "standards": [
+    "MA.912.FL.4.4",
+    "HSA-SSE.B.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "scenario-testing",
+   "stage": 2,
+   "order": 18,
+   "title": "Test retirement scenarios one factor at a time in a spreadsheet scenario table",
+   "new_element": "A one-factor scenario table: change one input (start age, return, fee, inflation, contribution rate) and report the change in the projected balance or the required payment",
+   "cases": "Start at 25 vs 35; return 6% vs 4%; fee 0.1% vs 1%; contribution 6% vs 10% of salary; each change in dollars and percent of the base case; one row checked by hand",
+   "prior": [
+    {
+     "skill": "Spreadsheet scenario table over a specified input range",
+     "topic": "v2.extension.technology-projects",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Payment needed for a goal",
+     "topic": "subgoal:contribution-for-goal",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Fee drag projection",
+     "topic": "subgoal:fee-drag",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.early-start-advantage-ignored"
+   ],
+   "standards": [
+    "MA.912.FL.4.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "roth-vs-traditional",
+   "stage": 3,
+   "order": 19,
+   "title": "Justify when traditional and Roth contributions give the same after-tax result, and choose one for a stated tax outlook",
+   "new_element": "Argument from the commutative property: C(1 - t)G = CG(1 - t), so with equal tax rates the two accounts tie, and the comparison depends only on today's rate vs the rate at withdrawal",
+   "cases": "The same pre-tax income devoted to each account; equal rates; a lower rate now (early career) vs a higher rate later and the reverse; a counterexample when the comparison wrongly uses equal after-tax contributions. Calculator allowed",
+   "prior": [
+    {
+     "skill": "Traditional vs Roth tax timing",
+     "topic": "subgoal:tax-treatment",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Retirement projection",
+     "topic": "subgoal:fv-regular-contributions",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.roth-always-ends-with-more"
+   ],
+   "standards": [
+    "MA.912.FL.4.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "compare-offers",
+   "stage": 3,
+   "order": 20,
+   "title": "Compare retirement plans and salary-plus-benefit offers with total-compensation and projected-income evidence",
+   "new_element": "Total compensation = salary + employer retirement contribution + other supplied benefits, and pension benefit = multiplier x years of service x final average salary, compared with a projected defined-contribution balance",
+   "cases": "Two or three job offers (higher salary with no match vs lower salary with a match or a pension); vesting and portability when changing jobs early; a 401(k) vs a 403(b) vs an IRA for a self-employed worker; an advantages-and-disadvantages table supported by numbers. Spreadsheet",
+   "prior": [
+    {
+     "skill": "Employer match under a capped rule",
+     "topic": "subgoal:employer-match",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "One-factor scenario table",
+     "topic": "subgoal:scenario-testing",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Plan types, vesting and who bears the risk",
+     "topic": "subgoal:retirement-plan-types",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.salary-only-offer-choice"
+   ],
+   "standards": [
+    "MA.912.FL.4.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "recommend-plan",
+   "stage": 3,
+   "order": 21,
+   "title": "Collect and organize plan data and recommend a defended retirement plan for a fictional saver's stated goals",
+   "new_element": "A data-based plan recommendation: organized plan and fund data, stated assumptions, a projection that meets the goal, and a sensitivity check",
+   "cases": "Fictional personas (age, salary, goal, horizon, risk tolerance, tax outlook); data supplied, or collected from current public sources (plan summaries, fund fact sheets, the IRS limit for a stated year) with source and date recorded; recommendation = account type, contribution rate, allocation; includes a business-owner persona. Spreadsheet",
+   "prior": [
+    {
+     "skill": "Payment needed for a goal",
+     "topic": "subgoal:contribution-for-goal",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Roth vs traditional decision",
+     "topic": "subgoal:roth-vs-traditional",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Compare offers and plans",
+     "topic": "subgoal:compare-offers",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.projection-treated-as-guarantee"
+   ],
+   "standards": [
+    "MA.912.FL.4.4",
+    "MA.912.FL.4.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "diversification-strategies",
+   "stage": 3,
+   "order": 22,
+   "title": "Compare ways to diversify a portfolio for different horizons and risk tolerances using supplied return data",
+   "new_element": "Choosing among diversification strategies (across stocks, across industries, across asset classes, index or target-date funds, international) by matching evidence on worst year, range and ending value to a horizon and risk tolerance",
+   "cases": "Three or four strategies with supplied 10-20 year return data; investors with 3-year, 15-year and 40-year horizons and low, medium or high risk tolerance; allocation rules of thumb (such as stock percent decreasing with age) presented as heuristics, not rules. Spreadsheet",
+   "prior": [
+    {
+     "skill": "Concentrated vs diversified multi-year comparison",
+     "topic": "subgoal:concentrated-vs-diversified",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Time horizon and spread of returns",
+     "topic": "subgoal:horizon-effect",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.diversification-raises-ev",
+    "mc.finance.one-investment-best-for-everyone"
+   ],
+   "standards": [
+    "MA.912.FL.4.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "evaluate-simulation",
+   "stage": 3,
+   "order": 23,
+   "title": "Evaluate a simulated portfolio's after-fee performance against a benchmark",
+   "new_element": "Benchmark evaluation: the after-fee total return of the simulated portfolio compared with the same money in an index fund and in a savings account over the same dates, with fees as a share of the gain",
+   "cases": "The student's own tracked portfolio from track-portfolio and sell-net-proceeds; benchmarks supplied for the same dates; total fees paid; a short horizon where luck dominates; a written evaluation. Spreadsheet",
+   "prior": [
+    {
+     "skill": "Net proceeds and realized return after fees",
+     "topic": "subgoal:sell-net-proceeds",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Diversification strategies",
+     "topic": "subgoal:diversification-strategies",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.any-gain-beats-market",
+    "mc.finance.short-term-gains-prove-investing-skill"
+   ],
+   "standards": [
+    "MA.912.FL.4.6"
+   ],
+   "scope": "state"
+  }
+ ]
+}

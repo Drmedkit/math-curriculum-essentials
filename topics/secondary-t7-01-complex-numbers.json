@@ -1,0 +1,962 @@
+{
+ "id": "secondary-t7-01-complex-numbers",
+ "title": "Complex numbers: meaning and arithmetic",
+ "strand": "Algebra & Modeling",
+ "grade": "HS",
+ "grade_note": "Algebra 2 (traditional pathway, per CCSSM Appendix A; Texas Algebra II 2A.7A; Florida B.E.S.T. MA.912.NSO.2.1). Secondary integrated-pathway tag: Mathematics II. Conjugates and division by a complex number are CCSS (+) (HSN-CN.A.3) but required by Florida B.E.S.T.; course placement of the (+) parts varies by curriculum.",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Explain why no real number has a square of -1, define i by i^2 = -1, and write the principal square root of a negative number as sqrt(-k) = i·sqrt(k) for k > 0 (e.g., sqrt(-9) = 3i, although both 3i and -3i square to -9). Write numbers in the form a + bi, name the real part a and the imaginary part b, recognize every real number as a complex number with b = 0, and decide equality of two complex numbers by comparing parts; measured by at least 4 of 5 correct classifications, rewrites and explanations."
+  },
+  {
+   "stage": 2,
+   "text": "Add, subtract and multiply complex numbers using i^2 = -1 and the commutative, associative and distributive properties (including powers of i and products of square roots of negative numbers), and divide a complex number by a nonzero real number, writing each answer in a + bi form with at least 9 of 10 items correct. Florida B.E.S.T. (state scope; CCSS (+)): find the conjugate and divide by a nonzero complex number by multiplying numerator and denominator by the denominator's conjugate."
+  },
+  {
+   "stage": 3,
+   "text": "Find, correct and explain the first invalid step in a worked complex product, and tell such an error apart from a correct but unfinished expression; check a claimed quotient by multiplying it back by the divisor (state scope). Extension (+): prove that (a + bi)(a - bi) = a^2 + b^2 is a nonnegative real number, and use it to explain why multiplying numerator and denominator by the denominator's conjugate gives an equivalent quotient with a nonzero real denominator."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSN-CN.A.1",
+   "HSN-CN.A.2",
+   "HSN-CN.A.3"
+  ],
+  "teks": [
+   "2A.7A"
+  ],
+  "best": [
+   "MA.912.NSO.2.1",
+   "MA.912.NSO.2.2",
+   "MA.912.NSO.2.4",
+   "MA.912.AR.1.8"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t6-01-real-number-properties-and-classification",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "define-i",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t5-17-operations-with-rational-numbers",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "define-i",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-28-square-roots-and-cube-roots",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "sqrt-neg-perfect",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-03-radicals-and-rational-exponents",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "sqrt-neg-nonperfect",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-09-algebraic-expressions",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "standard-form",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-01-real-number-properties-and-classification",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "reals-in-complex",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "add-complex",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-17-operations-with-rational-numbers",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "add-complex",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "subtract-complex",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-17-operations-with-rational-numbers",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "multiply-by-imaginary",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "multiply-by-imaginary",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "multiply-complex",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-27-integer-exponents-and-scientific-notation",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "powers-of-i",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-07-negative-numbers-and-the-number-line",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "conjugate",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "conjugate-product",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-17-operations-with-rational-numbers",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "divide-by-real",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.fractions.simplify-fractions",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "divide-by-real",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.fractions.equivalent-fractions",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "divide-by-imaginary",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "justify-conjugate-identity",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.division-facts",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "verify-quotient-by-multiplying",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.fractions.equivalent-fractions",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "justify-division-method",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "define-i",
+   "stage": 1,
+   "order": 1,
+   "title": "Explain why no real number squares to -1 and define i by i^2 = -1",
+   "new_element": "the imaginary unit i, a number outside the reals defined by i^2 = -1",
+   "cases": "Motivation from x^2 = -1 and x^2 = -9 (no general quadratic-solving methods), contrasted with x^2 = 1 and x^2 = 4; squares of positive numbers, negative numbers and zero; graph view: y = x^2 + 1 never crosses the x-axis. No calculator.",
+   "prior": [
+    {
+     "skill": "Real numbers as a number system built by successive extensions; nested number sets (N-RN.B.3, 8.NS.A.1)",
+     "topic": "secondary-t6-01-real-number-properties-and-classification",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Sign rule for products: the square of any real number is nonnegative (7.NS.A.2)",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.i-equals-negative-one",
+    "mc.advanced-algebra.i-as-variable",
+    "mc.integers.even-power-of-negative-negative"
+   ],
+   "standards": [
+    "HSN-CN.A.1",
+    "MA.912.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sqrt-neg-perfect",
+   "stage": 1,
+   "order": 2,
+   "title": "Write the principal square root of a negative perfect square as a multiple of i",
+   "new_element": "the principal square root sqrt(-k) = i·sqrt(k) for real k > 0, one of the two numbers ±i·sqrt(k) whose square is -k",
+   "cases": "sqrt(-9) = 3i, sqrt(-1) = i, -sqrt(-25) = -5i; contrast -sqrt(9) = -3 with sqrt(-9) = 3i. Principal-root convention: sqrt(-k) names i·sqrt(k) for real k > 0, while both 3i and -3i square to -9. Contrast item: 'sqrt(-9)' (one number, 3i) vs 'the numbers whose square is -9' (3i and -3i), checked by squaring, with no general quadratic-solving methods. Perfect squares up to 144. No calculator.",
+   "prior": [
+    {
+     "skill": "i^2 = -1",
+     "topic": "subgoal:define-i",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Square roots of perfect squares up to 144; sqrt(p) names the principal (nonnegative) root (8.EE.A.2)",
+     "topic": "secondary-t5-28-square-roots-and-cube-roots",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.root-of-negative-as-negative-real",
+    "mc.exponents-roots.principal-root-as-plus-minus"
+   ],
+   "standards": [
+    "HSN-CN.A.1",
+    "MA.912.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sqrt-neg-nonperfect",
+   "stage": 1,
+   "order": 3,
+   "title": "Rewrite square roots of negative non-perfect squares as i times a simplified radical",
+   "new_element": "combining i-extraction with simplifying the remaining radical",
+   "cases": "Optional, non-gating branch: no later sub-goal of this topic depends on it (fluency is built downstream in secondary-t7-09). sqrt(-12) = 2i·sqrt(3), sqrt(-50) = 5i·sqrt(2), sqrt(-72) = 6i·sqrt(2); i written before the radical. Scoring: on items that explicitly ask to simplify, the extraction is the assessed skill; i·sqrt(18) is recorded as equivalent and correct but not fully simplified, never as wrong. No calculator.",
+   "prior": [
+    {
+     "skill": "sqrt(-k) = i·sqrt(k)",
+     "topic": "subgoal:sqrt-neg-perfect",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Simplify sqrt(k) for positive non-perfect squares by extracting perfect-square factors, e.g. sqrt(48) = 4·sqrt(3) (N-RN.A.2); this radical sub-skill only, no rational exponents (L1 repointed; required for this optional sub-goal)",
+     "topic": "secondary-t6-03-radicals-and-rational-exponents",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.drops-i-from-root-of-negative",
+    "mc.advanced-algebra.i-under-the-radical"
+   ],
+   "standards": [
+    "HSN-CN.A.1",
+    "MA.912.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "standard-form",
+   "stage": 1,
+   "order": 4,
+   "title": "Read and write complex numbers in the form a + bi and name the real and imaginary parts",
+   "new_element": "the two-part form a + bi with real a and b, where the imaginary part is the real number b",
+   "cases": "3 - 4i (real part 3, imaginary part -4); -i + 3 rewritten as 3 - i; omitted coefficients (i, -i); integer coefficients from -10 to 10, then simple fractional and radical coefficients without computing with them. Convention: the imaginary part is b, not bi. No calculator.",
+   "prior": [
+    {
+     "skill": "i as a number with i^2 = -1",
+     "topic": "subgoal:define-i",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Reading coefficients, implicit multiplication and omitted coefficients of 1 (7.EE.A.1)",
+     "topic": "secondary-t5-09-algebraic-expressions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.imaginary-part-not-signed-coefficient",
+    "mc.advanced-algebra.i-as-variable"
+   ],
+   "standards": [
+    "HSN-CN.A.1",
+    "MA.912.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "reals-in-complex",
+   "stage": 1,
+   "order": 5,
+   "title": "Place real, purely imaginary and non-real numbers inside the complex numbers",
+   "new_element": "the inclusion R ⊂ C (every real number is a complex number with b = 0)",
+   "cases": "7 (b = 0), -2i (a = 0, b ≠ 0), 0, 3 - 4i; nested-set diagram N ⊂ Z ⊂ Q ⊂ R ⊂ C. Convention: 'purely imaginary' means a = 0 and b ≠ 0, so 0 is real but not purely imaginary. No calculator.",
+   "prior": [
+    {
+     "skill": "Standard form a + bi",
+     "topic": "subgoal:standard-form",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Classification of real numbers and nested number sets",
+     "topic": "secondary-t6-01-real-number-properties-and-classification",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.dismisses-non-real-numbers",
+    "mc.advanced-algebra.reals-not-complex"
+   ],
+   "standards": [
+    "HSN-CN.A.1",
+    "MA.912.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "equal-by-parts",
+   "stage": 1,
+   "order": 6,
+   "title": "Decide whether two complex numbers are equal by comparing corresponding parts",
+   "new_element": "equality of complex numbers means equal real parts and equal imaginary parts",
+   "cases": "Reordered terms (4i + 2 vs 2 + 4i), missing zero parts (5 vs 5 + 0i), equal coefficient sums but unequal numbers (2 + 3i vs 4 + i); no systems of equations. No calculator.",
+   "prior": [
+    {
+     "skill": "Naming real and imaginary parts",
+     "topic": "subgoal:standard-form",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Real numbers as complex numbers with b = 0",
+     "topic": "subgoal:reals-in-complex",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.complex-equality-by-coefficient-sum"
+   ],
+   "standards": [
+    "HSN-CN.A.1",
+    "MA.912.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "add-complex",
+   "stage": 2,
+   "order": 7,
+   "title": "Add complex numbers by combining real parts and imaginary parts",
+   "new_element": "treating real parts and imaginary parts as separate like terms",
+   "cases": "No negatives; signed integer coefficients from -10 to 10; results that cancel to a real or purely imaginary number; then simple fractions with denominators 2, 3, 4. Property items (P30): name the commutative and associative properties used to regroup real with real and imaginary with imaginary. No calculator.",
+   "prior": [
+    {
+     "skill": "Naming real and imaginary parts",
+     "topic": "subgoal:standard-form",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Combining like terms (7.EE.A.1, A-APR.A.1)",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signed integer and fraction addition (7.NS.A.1)",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.combines-real-and-imaginary-terms"
+   ],
+   "standards": [
+    "HSN-CN.A.2",
+    "2A.7A",
+    "MA.912.NSO.2.1",
+    "MA.912.NSO.2.2",
+    "MA.912.NSO.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "subtract-complex",
+   "stage": 2,
+   "order": 8,
+   "title": "Subtract complex numbers, applying the minus sign to both parts",
+   "new_element": "distributing a subtraction over both parts of a complex number",
+   "cases": "(3 + 2i) - (1 - 5i) = 2 + 7i; negative subtrahend coefficients; zero parts; 4 - (2 - 3i); then simple fractional coefficients. No calculator.",
+   "prior": [
+    {
+     "skill": "Adding complex numbers",
+     "topic": "subgoal:add-complex",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Distributing a minus sign over a binomial (7.EE.A.1)",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.integers.distribute-negative-first-term-only"
+   ],
+   "standards": [
+    "HSN-CN.A.2",
+    "2A.7A",
+    "MA.912.NSO.2.1",
+    "MA.912.NSO.2.2",
+    "MA.912.NSO.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "multiply-by-imaginary",
+   "stage": 2,
+   "order": 9,
+   "title": "Multiply imaginary terms and a complex number by a real or purely imaginary factor, replacing i^2 with -1",
+   "new_element": "replacing i^2 with -1 after multiplying",
+   "cases": "(2i)(-5i) = 10; (-3i)(2i) = 6; 3(2 - 5i); 3i(4 - 2i) = 6 + 12i; factors i and -i; integer coefficients from -10 to 10. No calculator.",
+   "prior": [
+    {
+     "skill": "i^2 = -1",
+     "topic": "subgoal:define-i",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Signed multiplication (7.NS.A.2)",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Distributive property over a binomial",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.i-times-i-as-i",
+    "mc.advanced-algebra.stops-before-a-plus-bi-form",
+    "mc.advanced-algebra.i-squared-as-plus-one"
+   ],
+   "standards": [
+    "HSN-CN.A.2",
+    "2A.7A",
+    "MA.912.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "multiply-complex",
+   "stage": 2,
+   "order": 10,
+   "title": "Multiply two complex numbers and write the product in a + bi form",
+   "new_element": "collecting a four-term product into a + bi",
+   "cases": "(2 + 3i)(4 + i); with negatives (2 - 3i)(-1 + 4i); squares (1 + i)^2 = 2i; cross terms that sum to zero; area model and distribution; integer coefficients from -5 to 5, later simple fractions. Property items (P30): name the distributive property for the expansion and the commutative property for i·3 = 3i. No calculator.",
+   "prior": [
+    {
+     "skill": "Replacing i^2 with -1",
+     "topic": "subgoal:multiply-by-imaginary",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Combining real and imaginary parts",
+     "topic": "subgoal:add-complex",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiplying two binomials with signed terms (A-APR.A.1)",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.stops-before-a-plus-bi-form",
+    "mc.quadratic-polynomial.firsts-and-lasts-only"
+   ],
+   "standards": [
+    "HSN-CN.A.2",
+    "2A.7A",
+    "MA.912.NSO.2.1",
+    "MA.912.NSO.2.2",
+    "MA.912.NSO.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "radical-product-trap",
+   "stage": 2,
+   "order": 11,
+   "title": "Multiply square roots of negative numbers by converting to i-form first",
+   "new_element": "the rule sqrt(a)·sqrt(b) = sqrt(ab) fails when both radicands are negative",
+   "cases": "Non-gating for stage 3 (274-Q4). Perfect-square radicands only: sqrt(-4)·sqrt(-9) = 2i·3i = -6 (not sqrt(36) = 6); sqrt(-1)·sqrt(-1) = -1; sqrt(-4)·sqrt(9) = 6i; sqrt(-16)·sqrt(-1) = -4; mixed items with and without negative radicands. Non-perfect radicands (e.g. sqrt(-2)·sqrt(8)) are not assessed here. No calculator.",
+   "prior": [
+    {
+     "skill": "sqrt(-k) = i·sqrt(k) for perfect-square k",
+     "topic": "subgoal:sqrt-neg-perfect",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiplying imaginary terms with i^2 = -1",
+     "topic": "subgoal:multiply-by-imaginary",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.product-rule-for-negative-radicands"
+   ],
+   "standards": [
+    "HSN-CN.A.1",
+    "HSN-CN.A.2",
+    "MA.912.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "powers-of-i",
+   "stage": 2,
+   "order": 12,
+   "title": "Simplify powers of i using the cycle of 4",
+   "new_element": "the period-4 cycle of powers of i",
+   "cases": "Non-gating for stage 3 (274-Q4). i^0 = 1, i^3 = -i, i^4 = 1, i^10 = -1, i^27 = -i; exponents up to about 100. No calculator.",
+   "prior": [
+    {
+     "skill": "Replacing i^2 with -1",
+     "topic": "subgoal:multiply-by-imaginary",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Exponent properties x^m·x^n = x^(m+n), (x^m)^n (8.EE.A.1)",
+     "topic": "secondary-t5-27-integer-exponents-and-scientific-notation",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.powers-of-i-cycle-wrong"
+   ],
+   "standards": [
+    "HSN-CN.A.2",
+    "MA.912.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "conjugate",
+   "stage": 2,
+   "order": 13,
+   "title": "Find the conjugate of a complex number",
+   "new_element": "the conjugate a - bi",
+   "cases": "CCSS (+) HSN-CN.A.3; required by B.E.S.T. MA.912.NSO.2.1 (division) and NSO.2.2 (conjugation). conj(3 + 4i) = 3 - 4i; conj(-3 - 4i) = -3 + 4i; conj(5) = 5; conj(-2i) = 2i; conj(0) = 0; conjugate of a conjugate. No calculator.",
+   "prior": [
+    {
+     "skill": "Naming real and imaginary parts",
+     "topic": "subgoal:standard-form",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Opposite of a signed number",
+     "topic": "secondary-t5-07-negative-numbers-and-the-number-line",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.conjugate-negates-wrong-part",
+    "mc.advanced-algebra.conjugate-negates-real-only"
+   ],
+   "standards": [
+    "HSN-CN.A.3",
+    "MA.912.NSO.2.1",
+    "MA.912.NSO.2.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "conjugate-product",
+   "stage": 2,
+   "order": 14,
+   "title": "Compute a number times its conjugate and recognize the result a^2 + b^2",
+   "new_element": "the pattern z·conj(z) = a^2 + b^2, a real number",
+   "cases": "CCSS (+) HSN-CN.A.3; required for B.E.S.T. division. (3 + 4i)(3 - 4i) = 25; (-2 + 5i)(-2 - 5i) = 29; real, purely imaginary and zero cases; integer coefficients from -10 to 10; reading a^2 + b^2 as the product (a + bi)(a - bi). The general proof is extension content in stage 3. No calculator.",
+   "prior": [
+    {
+     "skill": "Multiplying two complex numbers",
+     "topic": "subgoal:multiply-complex",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Finding the conjugate",
+     "topic": "subgoal:conjugate",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Special product (a + b)(a - b) = a^2 - b^2 (A-APR.A.1, A-SSE.A.2)",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.i-squared-as-plus-one"
+   ],
+   "standards": [
+    "HSN-CN.A.3",
+    "MA.912.NSO.2.1",
+    "MA.912.AR.1.8"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "divide-by-real",
+   "stage": 2,
+   "order": 15,
+   "title": "Divide a complex number by a nonzero real number and write the result in a + bi form",
+   "new_element": "dividing both parts by a real divisor",
+   "cases": "Core (not (+)): needed to write quadratic solutions such as (2 ± 4i)/2 in a + bi form. (6 + 4i)/2 = 3 + 2i; (7 - i)/5 = 7/5 - (1/5)i; (6 - 4i)/(-2); exact fractions; integer numerators and denominators from -10 to 10. Answer form (P26): the real and imaginary parts must be separated (a + bi); unreduced but equivalent fractions such as 4/8 are accepted, and reducing is shown in worked examples but not scored. No calculator.",
+   "prior": [
+    {
+     "skill": "Naming real and imaginary parts",
+     "topic": "subgoal:standard-form",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Signed division and fraction arithmetic (7.NS.A.2)",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Reducing fractions to lowest terms",
+     "topic": "primary.fractions.simplify-fractions",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.expressions.divides-only-first-numerator-term"
+   ],
+   "standards": [
+    "HSN-CN.A.2",
+    "MA.912.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "divide-by-imaginary",
+   "stage": 2,
+   "order": 16,
+   "title": "Divide by a purely imaginary number by multiplying numerator and denominator by i",
+   "new_element": "multiplying numerator and denominator by the same factor to clear i from the denominator",
+   "cases": "CCSS (+) HSN-CN.A.3; required by B.E.S.T. MA.912.NSO.2.1. 5/i = -5i; (6 + 4i)/(2i) = 2 - 3i; divisors i, -i, 2i, -3i. No calculator.",
+   "prior": [
+    {
+     "skill": "Multiplying by i and replacing i^2",
+     "topic": "subgoal:multiply-by-imaginary",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Dividing by a real number",
+     "topic": "subgoal:divide-by-real",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiplying numerator and denominator by the same nonzero number gives an equivalent fraction",
+     "topic": "primary.fractions.equivalent-fractions",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.stops-before-a-plus-bi-form",
+    "mc.rational-radical.one-part-times-form-of-one"
+   ],
+   "standards": [
+    "HSN-CN.A.3",
+    "MA.912.NSO.2.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "divide-complex",
+   "stage": 2,
+   "order": 17,
+   "title": "Divide by a nonzero complex number using its conjugate",
+   "new_element": "multiplying numerator and denominator by the conjugate of the denominator",
+   "cases": "CCSS (+) HSN-CN.A.3; required by B.E.S.T. MA.912.NSO.2.1. (5 + 5i)/(1 + 2i) = 3 - i (integer answer); (1 + i)/(1 - i) = i; (2 + i)/(3 - i) = 1/2 + (1/2)i; zero numerator; explicit rejection of a zero divisor. Equivalent unreduced fractional parts accepted (P26). No calculator.",
+   "prior": [
+    {
+     "skill": "z·conj(z) = a^2 + b^2",
+     "topic": "subgoal:conjugate-product",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiplying two complex numbers",
+     "topic": "subgoal:multiply-complex",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Dividing by a real number",
+     "topic": "subgoal:divide-by-real",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Clearing i from a denominator by a form of 1",
+     "topic": "subgoal:divide-by-imaginary",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.conjugate-of-numerator",
+    "mc.expressions.divides-sum-by-sum-term-by-term",
+    "mc.rational-radical.one-part-times-form-of-one"
+   ],
+   "standards": [
+    "HSN-CN.A.3",
+    "MA.912.NSO.2.1",
+    "MA.912.NSO.2.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "diagnose-product-error",
+   "stage": 3,
+   "order": 18,
+   "title": "Find, fix and explain the first invalid step in a worked complex product",
+   "new_element": "locating and naming the first invalid equality in a complex computation, as distinct from a correct but unfinished expression",
+   "cases": "Core route (no state or (+) prerequisites). Supplied work with one invalid equality: an omitted cross term, a coefficient sign error, or i^2 replaced by +1. Small integer coefficients. Contrast items: correct but unfinished work (e.g. stopping at 6 - 2i + 3i - i^2); students classify these as containing no invalid step and then finish the conversion to a + bi. Students name the property or rule that the invalid step broke. No calculator.",
+   "prior": [
+    {
+     "skill": "Multiplying two complex numbers",
+     "topic": "subgoal:multiply-complex",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Equality of complex numbers by parts",
+     "topic": "subgoal:equal-by-parts",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.expressions.rejects-equivalent-non-final-forms",
+    "mc.reasoning-language.check-by-repeating-same-steps",
+    "mc.reasoning-language.changes-answer-without-locating-error"
+   ],
+   "standards": [
+    "HSN-CN.A.2",
+    "2A.7A",
+    "MA.912.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "justify-conjugate-identity",
+   "stage": 3,
+   "order": 19,
+   "title": "(+) Prove that a complex number times its conjugate is the nonnegative real number a^2 + b^2",
+   "new_element": "a general symbolic argument for (a + bi)(a - bi) = a^2 + b^2 ≥ 0, which is 0 only when a = b = 0",
+   "cases": "Extension (CCSS (+)). a and b arbitrary reals; the cases a = 0, b = 0 and a = b = 0; nonnegative vs strictly positive; examples-vs-proof taught inline (P23): 'do three numerical examples prove it?'. No calculator.",
+   "prior": [
+    {
+     "skill": "Numerical conjugate products",
+     "topic": "subgoal:conjugate-product",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Expanding binomials with symbolic coefficients and cancelling opposite terms",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Squares of real numbers are nonnegative",
+     "topic": "subgoal:define-i",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.sum-of-squares-forgets-zero",
+    "mc.advanced-algebra.i-squared-as-plus-one",
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "HSN-CN.A.3"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "verify-quotient-by-multiplying",
+   "stage": 3,
+   "order": 20,
+   "title": "Check a claimed complex quotient by multiplying it back by the divisor",
+   "new_element": "using complex multiplication as the inverse check for complex division (q = z/w exactly when q·w = z, w ≠ 0)",
+   "cases": "CCSS (+) HSN-CN.A.3; state scope for B.E.S.T. MA.912.NSO.2.1/2.4. Introduced alongside divide-by-imaginary and divide-complex practice as a self-check; stage 3 assesses it on supplied claims. Verify (5 + 5i)/(1 + 2i) = 3 - i by computing (3 - i)(1 + 2i) = 5 + 5i. Detect a wrong claimed quotient. Equivalent but unfinished claim: (5 + 5i)/(1 + 2i) = (15 - 5i)/5; multiply the supplied answer by 1 + 2i to recover 5 + 5i, accept the equality, and separately note that the conversion to a + bi (3 - i) is still to be done. Verification judges equality; standard-form compliance is recorded separately (P26). Items are no calculator; a calculator a+bi check (item flag 'calculator') is allowed only as a third method after a check by hand.",
+   "prior": [
+    {
+     "skill": "Multiplying two complex numbers",
+     "topic": "subgoal:multiply-complex",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Equality of complex numbers by parts",
+     "topic": "subgoal:equal-by-parts",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Meaning of a quotient: multiplication and division as inverse operations, q = z/w means q·w = z for nonzero w (3.OA.B.6)",
+     "topic": "primary.numbers.division-facts",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.expressions.rejects-equivalent-non-final-forms",
+    "mc.reasoning-language.accepts-answer-that-looks-right",
+    "mc.reasoning-language.check-by-repeating-same-steps"
+   ],
+   "standards": [
+    "HSN-CN.A.3",
+    "MA.912.NSO.2.1",
+    "MA.912.NSO.2.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "justify-division-method",
+   "stage": 3,
+   "order": 21,
+   "title": "(+) Explain why multiplying numerator and denominator by the denominator's conjugate produces an equivalent quotient with a nonzero real denominator",
+   "new_element": "justifying the conjugate method: multiplying by a form of 1 that turns the denominator into the positive real c^2 + d^2",
+   "cases": "Extension (CCSS (+)). A nonzero divisor c + di; the factor (c - di)/(c - di) equals 1; the new denominator c^2 + d^2 is a positive real; why c + di ≠ 0 is required. No calculator.",
+   "prior": [
+    {
+     "skill": "Conjugate-product identity",
+     "topic": "subgoal:justify-conjugate-identity",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Dividing by a complex number",
+     "topic": "subgoal:divide-complex",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiplying by n/n preserves value; division needs a nonzero divisor",
+     "topic": "primary.fractions.equivalent-fractions",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.fractions-concept.surface-check-as-proof",
+    "mc.advanced-algebra.conjugate-factor-described-as-division",
+    "mc.fraction-ops.multiplying-by-one-changes-fraction"
+   ],
+   "standards": [
+    "HSN-CN.A.3"
+   ],
+   "scope": "extension"
+  }
+ ]
+}

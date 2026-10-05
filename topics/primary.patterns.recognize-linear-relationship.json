@@ -1,0 +1,835 @@
+{
+ "id": "primary.patterns.recognize-linear-relationship",
+ "title": "Recognize a linear relationship",
+ "strand": "Data & Patterns",
+ "grade": "8",
+ "grade_note": "8",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "In an input-output table with equal input steps, find the output change for every step and decide whether that change is constant, including constant decreases, zero change, and input steps of 2, 5 or 10 (stating both the change per row and the change per 1 input unit); at least 9 of 10 mixed tables correct (provisional, to calibrate in pilot)."
+  },
+  {
+   "stage": 2,
+   "text": "Given a linear pattern as a table, a graph or a verbal description, produce or choose the matching other two representations and identify the start value (output at input 0) and the constant change per input unit in each; words-table, table-graph and graph-words translations are assessed separately, and students compare two lines by change per unit (steepness) rather than height."
+  },
+  {
+   "stage": 3,
+   "text": "Decide whether a relationship given as a table, graph or situation could be linear (or must be, when a constant-change rule is stated) by checking for equal output changes over equal input steps; justify the decision in writing with the changes or one conflicting step, including nonlinear cases whose differences grow, shrink or are irregular, and use a stated linear rule to predict a far-off value as start + number of steps x change."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "4.OA.C.5",
+   "5.OA.B.3",
+   "6.EE.C.9",
+   "8.F.A.2",
+   "8.F.A.3",
+   "8.F.B.4",
+   "8.F.B.5",
+   "HSF-LE.A.1.b"
+  ],
+  "teks": [
+   "4.5B",
+   "5.4C",
+   "5.4D",
+   "6.6C",
+   "7.7",
+   "7A.9",
+   "8.4C"
+  ],
+  "best": [
+   "MA.5.AR.3.1",
+   "MA.5.AR.3.2",
+   "MA.8.AR.3.2",
+   "MA.8.AR.3.4",
+   "MA.8.AR.3.5",
+   "MA.8.F.1.2",
+   "MA.8.F.1.3"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.patterns.number-sequence-addition-pattern",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "change-between-rows",
+   "kind": "required",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.patterns.table-to-graph",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "table-to-graph-line",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.division-facts",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "equal-steps-larger-than-one",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.ratios.understand-rates",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "equal-steps-larger-than-one",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.numbers.multiplication-facts-1-10",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "far-prediction",
+   "kind": "required",
+   "role": "component",
+   "level": "automatic"
+  },
+  {
+   "topic": "primary.patterns.number-sequence-changing-pattern",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "growing-differences",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.patterns.graph-to-description",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "graph-to-words",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "change-between-rows",
+   "stage": 1,
+   "order": 1,
+   "title": "Find the output change between consecutive rows of an input-output table",
+   "new_element": "Covariation: the change in the output paired with a +1 change in the input (first difference)",
+   "cases": "Labeled 2-column tables with 4-6 rows; consecutive inputs (0,1,2,... or 1,2,3,...); constant changes of 1-10; outputs within 100; nonzero start value from the beginning. Students record changes between rows, not values within a row. No calculator.",
+   "prior": [
+    {
+     "skill": "Read paired values from a simple table without swapping input and output",
+     "topic": "primary.data.read-table-simple",
+     "level": "fluent",
+     "role": "foundation"
+    },
+    {
+     "skill": "Subtract within 100",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Find the common difference of an arithmetic sequence",
+     "topic": "primary.patterns.number-sequence-addition-pattern",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.row-correspondence-as-change",
+    "mc.linear-functions.output-value-as-change"
+   ],
+   "standards": [
+    "4.OA.C.5",
+    "5.OA.B.3",
+    "HSF-LE.A.1.b",
+    "4.5B",
+    "MA.5.AR.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "constant-or-not",
+   "stage": 1,
+   "order": 2,
+   "title": "Decide whether the change is the same for every step by checking all steps",
+   "new_element": "Judging constancy across all displayed equal input steps",
+   "cases": "Constant tables; tables whose first two changes agree but a later change differs (middle or last step); outputs within 100, inputs step by 1. Items are worded 'could this table represent a linear relationship / same change every step?' per the topic convention.",
+   "prior": [
+    {
+     "skill": "Find output change between consecutive rows",
+     "topic": "subgoal:change-between-rows",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.illusion-of-linearity",
+    "mc.reasoning-language.checks-only-some-given-cases"
+   ],
+   "standards": [
+    "8.F.A.3",
+    "HSF-LE.A.1.b",
+    "MA.8.F.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "constant-decrease-and-zero",
+   "stage": 1,
+   "order": 3,
+   "title": "Recognize a constant decrease and zero change as constant change",
+   "new_element": "Constant change can be a decrease or zero, not only an increase",
+   "cases": "Decreasing by 2, 5 or 10 with outputs staying at or above 0 (dollars left from $50, a candle 10 in. tall burning 2 in. per hour); a constant table (5, 5, 5, 5); mixed sets of increasing, decreasing and zero-change tables.",
+   "prior": [
+    {
+     "skill": "Judge constancy across all steps",
+     "topic": "subgoal:constant-or-not",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract within 100",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.constant-change-must-increase"
+   ],
+   "standards": [
+    "8.F.B.5",
+    "HSF-LE.A.1.b",
+    "MA.8.F.1.2",
+    "MA.8.F.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "equal-steps-larger-than-one",
+   "stage": 1,
+   "order": 4,
+   "title": "Find the change per row and the change per 1 input unit when the equal input step is 2, 5 or 10",
+   "new_element": "Change per displayed row versus change per 1 input unit",
+   "cases": "Inputs 0, 2, 4, 6 or 0, 5, 10, 15 or 10, 20, 30; change per row = step x a whole-number change per unit of 1-10, so every division (change per row / step) is a basic division fact (at most 20/2, 50/5, 100/10); outputs within 100. No calculator.",
+   "prior": [
+    {
+     "skill": "Judge constancy across all steps",
+     "topic": "subgoal:constant-or-not",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Division facts (divisor 2, 5 or 10, quotient 1-10)",
+     "topic": "primary.numbers.division-facts",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Meaning of a rate as an amount per one unit ('per hour')",
+     "topic": "primary.ratios.understand-rates",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.ignores-input-step"
+   ],
+   "standards": [
+    "8.F.B.4",
+    "HSF-LE.A.1.b",
+    "8.4C",
+    "MA.8.AR.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "start-value",
+   "stage": 2,
+   "order": 5,
+   "title": "Identify the start value (output at input 0) separately from the constant change, when the same change is stated to hold back to input 0",
+   "new_element": "Start value as the output at input 0, independent of the constant change",
+   "cases": "Table starting at input 0; table starting at input 1 or 2 (stepping back needed), for both increasing tables (step back: subtract the increase) and decreasing tables (step back: add the decrease); tables with the same change but different starts; nonzero starts are the norm, proportional (start 0) is one case among several. Every inferred start is a whole number from 0 to 100. Whenever the start must be inferred (input 0 not in the table), the item states that the same change holds back to input 0, or asks conditionally ('If the cost goes up by the same amount every hour from 0 hours on, ...'); this condition applies to every later task that infers an unobserved start.",
+   "prior": [
+    {
+     "skill": "Find output change between consecutive rows",
+     "topic": "subgoal:change-between-rows",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize constant decreases (reversing a decrease adds it back)",
+     "topic": "subgoal:constant-decrease-and-zero",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Subtract within 100 (reverse an increase)",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add within 100 (reverse a decrease)",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.linear-means-proportional",
+    "mc.linear-functions.first-output-as-intercept",
+    "mc.sequences-series.forward-op-when-backward"
+   ],
+   "standards": [
+    "6.EE.C.9",
+    "8.F.B.4",
+    "8.4C",
+    "MA.8.AR.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "words-to-table",
+   "stage": 2,
+   "order": 6,
+   "title": "Translate between a verbal rule ('starts at __, goes up __ each __') and its table",
+   "new_element": "Equivalence between a verbal start-plus-change rule and a table",
+   "cases": "Words to table and table to words; whole-dollar costs, item counts, elapsed minutes, inches; distractors that share only the start or only the change; decreasing rules ('a candle 10 in. tall burns 2 in. each hour'). Table-to-words items whose table does not include input 0 state that the change holds back to input 0.",
+   "prior": [
+    {
+     "skill": "Identify start value",
+     "topic": "subgoal:start-value",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Turn a description into a table",
+     "topic": "primary.patterns.description-to-table",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Add within 100",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.matches-on-one-feature",
+    "mc.linear-functions.drops-start-value"
+   ],
+   "standards": [
+    "5.OA.B.3",
+    "6.EE.C.9",
+    "8.F.B.4",
+    "6.6C",
+    "7.7",
+    "7A.9",
+    "MA.5.AR.3.2",
+    "MA.8.AR.3.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "table-to-graph-line",
+   "stage": 2,
+   "order": 7,
+   "title": "Plot a constant-change table on a first-quadrant grid and see that the points lie on a straight line",
+   "new_element": "Constant change in a table corresponds to points on a straight line",
+   "cases": "Axes scaled by 1, then y-axis by 2, 5 or 10 (scales read by skip counting, from the line-graphs ancestor); increasing, decreasing and horizontal examples; nonzero starts; matching a table to one of two graphs by coordinates. Input on the horizontal axis, quadrant 1 only.",
+   "prior": [
+    {
+     "skill": "Show a table as a graph (plot the value pairs)",
+     "topic": "primary.patterns.table-to-graph",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Plot and read ordered pairs in the first quadrant",
+     "topic": "primary.geometry.coordinates-first-quadrant",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read a line graph with scaled axes",
+     "topic": "primary.data.line-graphs",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Find output change between rows",
+     "topic": "subgoal:change-between-rows",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.coordinate-geometry.reverses-coordinate-order",
+    "mc.functions-concept.graph-as-picture",
+    "mc.linear-functions.steepness-ignores-scale"
+   ],
+   "standards": [
+    "5.OA.B.3",
+    "6.EE.C.9",
+    "8.F.A.3",
+    "5.4C",
+    "6.6C",
+    "7.7",
+    "7A.9",
+    "MA.8.AR.3.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "change-on-graph",
+   "stage": 2,
+   "order": 8,
+   "title": "Read the constant change per step from a graph using the axis scale",
+   "new_element": "Change per input step read from a graph (rise per step right), using the scale",
+   "cases": "Scale 1; y-scale 5 or 10; x-step 2 (change per unit = rise / 2, kept to division facts with quotient 1-10); increasing and decreasing lines.",
+   "prior": [
+    {
+     "skill": "Table-to-graph straight-line link",
+     "topic": "subgoal:table-to-graph-line",
+     "level": "fluent",
+     "role": "foundation"
+    },
+    {
+     "skill": "Read a line graph with scaled axes",
+     "topic": "primary.data.line-graphs",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Change per row vs change per unit",
+     "topic": "subgoal:equal-steps-larger-than-one",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.misjudges-interval-value",
+    "mc.linear-functions.output-value-as-change"
+   ],
+   "standards": [
+    "8.F.B.4",
+    "8.F.B.5",
+    "8.4C",
+    "MA.8.AR.3.2",
+    "MA.8.F.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "graph-to-words",
+   "stage": 2,
+   "order": 9,
+   "title": "Describe a graph in words by reading its output at input 0 and its change per input unit, so that table, graph and words all agree",
+   "new_element": "Graph-to-words translation via the output at input 0 and the change per input unit, closing the three-way table/graph/words connection",
+   "cases": "Explicit routine: (1) read the point at input 0 = start; (2) read the change per 1 input unit using the scale; (3) say 'starts at __, goes up/down __ each __'. Descriptions with the same change but different starts and the same start but different changes; three-way matching sets (one table, one graph and one description must match); money, distance and height contexts; first-quadrant graphs that show the point at input 0. Optional extra practice: graph-to-description (recommended, non-blocking).",
+   "prior": [
+    {
+     "skill": "Words-table translation",
+     "topic": "subgoal:words-to-table",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Change read from a graph",
+     "topic": "subgoal:change-on-graph",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Start value as output at input 0",
+     "topic": "subgoal:start-value",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read the coordinates of a point in the first quadrant (the point at input 0)",
+     "topic": "primary.geometry.coordinates-first-quadrant",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.one-feature-sufficient-for-match",
+    "mc.linear-functions.swaps-m-and-b"
+   ],
+   "standards": [
+    "6.EE.C.9",
+    "8.F.A.2",
+    "8.F.B.4",
+    "7.7",
+    "7A.9",
+    "MA.8.AR.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "compare-two-lines",
+   "stage": 2,
+   "order": 10,
+   "title": "Compare two increasing linear patterns on the same axes: the larger change per unit gives the steeper line, whatever the start",
+   "new_element": "Steepness as the graphical sign of a larger constant change, distinct from height",
+   "cases": "Positive rates only, both lines on the same axes with the same scales. Sequence: (a) same start, different change; (b) same change, different start, giving equal steepness (parallel lines); (c) a higher start with a smaller change, comparing rate with height at a named input. Intersection questions are not assessed here. Note for teachers: for decreasing lines, steepness reflects the size of the decrease; this is mentioned but not assessed.",
+   "prior": [
+    {
+     "skill": "Change read from a graph",
+     "topic": "subgoal:change-on-graph",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Three-way representation matching",
+     "topic": "subgoal:graph-to-words",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.slope-as-height"
+   ],
+   "standards": [
+    "8.F.A.2",
+    "8.F.B.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "discrete-vs-continuous",
+   "stage": 2,
+   "order": 11,
+   "title": "Decide from the context whether to connect the plotted points",
+   "new_element": "The context decides whether a graph is a set of points or a connected line",
+   "cases": "Whole items (notebooks, tables and chairs) versus continuously measured time, length or water volume; same constant rate in both. Tabulated values are whole numbers; in-between values are discussed qualitatively ('a time between 2 and 3 minutes', 'part of a notebook') and not computed.",
+   "prior": [
+    {
+     "skill": "Table-to-graph straight-line link",
+     "topic": "subgoal:table-to-graph-line",
+     "level": "fluent",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.discrete-quantity-allows-fractions"
+   ],
+   "standards": [
+    "6.EE.C.9",
+    "8.F.B.5",
+    "MA.8.AR.3.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "growing-differences",
+   "stage": 3,
+   "order": 12,
+   "title": "Compute successive differences in a nonlinear table and see that they grow",
+   "new_element": "Growing (non-constant) differences in an input-output table as a counterexample to linearity",
+   "cases": "Equal input steps of 1; outputs within 100; square numbers 1, 4, 9, 16, 25; staircase patterns 1, 2, 4, 7, 11; doubling 1, 2, 4, 8, 16. Students do not need to name the function families. Taught directly here; students who completed the changing-pattern sequence topic recognize these sequences, but this sub-goal's new element is using them as non-examples of a linear relationship, not extending them.",
+   "prior": [
+    {
+     "skill": "Find output change between rows",
+     "topic": "subgoal:change-between-rows",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Judge constancy across all steps",
+     "topic": "subgoal:constant-or-not",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.illusion-of-linearity"
+   ],
+   "standards": [
+    "8.F.A.3",
+    "MA.8.F.1.2",
+    "5.4D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "other-nonconstant",
+   "stage": 3,
+   "order": 13,
+   "title": "Recognize that nonlinear differences need not grow: shrinking or irregular differences are also nonlinear",
+   "new_element": "Non-constant differences include shrinking and irregular differences, not only growing ones",
+   "cases": "Equal input steps; shrinking differences (0, 8, 12, 14); irregular differences; nonnegative outputs within 100.",
+   "prior": [
+    {
+     "skill": "Growing differences in a table",
+     "topic": "subgoal:growing-differences",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Constant decrease and zero change",
+     "topic": "subgoal:constant-decrease-and-zero",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.nonlinear-only-curving-up"
+   ],
+   "standards": [
+    "8.F.A.3",
+    "MA.8.F.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "curve-vs-line",
+   "stage": 3,
+   "order": 14,
+   "title": "Connect non-constant differences to plotted points that do not lie on one straight line, and constant differences to points on a straight line",
+   "new_element": "Points not lying on one straight line linked to non-constant differences",
+   "cases": "General criterion: the points do not all lie on one straight line. Curved examples (1, 4, 9, 16 curving upward; a leveling-off pattern with shrinking differences, taught after other-nonconstant); a piecewise-straight (bent) example such as 0, 2, 4, 7, 10; points that look almost straight over a short interval.",
+   "prior": [
+    {
+     "skill": "Growing differences in a table",
+     "topic": "subgoal:growing-differences",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Shrinking and irregular differences",
+     "topic": "subgoal:other-nonconstant",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Table-to-graph straight-line link",
+     "topic": "subgoal:table-to-graph-line",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.graph-as-picture",
+    "mc.linear-functions.nonlinear-requires-smooth-curve",
+    "mc.linear-functions.approximate-straightness-proves-linearity"
+   ],
+   "standards": [
+    "8.F.A.3",
+    "8.F.B.5",
+    "MA.8.F.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "unequal-gaps",
+   "stage": 3,
+   "order": 15,
+   "title": "Decide whether a table with unequal input steps could be linear by finding the change per 1 input unit for each gap",
+   "new_element": "Normalizing each output change by its input gap before comparing",
+   "cases": "Sorted inputs with gaps of 1-5 and whole-number rates of 1-10, so each output change / gap is a basic division fact (x: 1, 2, 4, 7; y: 5, 8, 14, 23); a nonlinear counterpart with unequal gaps. No fractional rates. No calculator.",
+   "prior": [
+    {
+     "skill": "Change per row vs change per unit",
+     "topic": "subgoal:equal-steps-larger-than-one",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Judge constancy across all steps",
+     "topic": "subgoal:constant-or-not",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Division facts (divisor 1-5, quotient 1-10)",
+     "topic": "primary.numbers.division-facts",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.ignores-input-step"
+   ],
+   "standards": [
+    "8.F.B.4",
+    "HSF-LE.A.1.b",
+    "8.4C",
+    "MA.8.AR.3.2",
+    "MA.8.F.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "classify-from-context",
+   "stage": 3,
+   "order": 16,
+   "title": "Classify a situation given only in words as constant change or not, before computing",
+   "new_element": "Classifying from a verbal rule or context without a given table",
+   "cases": "Pay $8 per hour (linear, proportional); a plant that grows 2 in. per week (linear); a taxi fare of $3 plus $2 per mile (linear, non-proportional); savings that double each week (nonlinear); adding $1 more each week than the week before (nonlinear).",
+   "prior": [
+    {
+     "skill": "Growing differences in a table",
+     "topic": "subgoal:growing-differences",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Shrinking and irregular differences",
+     "topic": "subgoal:other-nonconstant",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Words-table translation",
+     "topic": "subgoal:words-to-table",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.illusion-of-linearity"
+   ],
+   "standards": [
+    "8.F.A.3",
+    "HSF-LE.A.1.b"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "justify-with-changes",
+   "stage": 3,
+   "order": 17,
+   "title": "Justify in writing why a relationship could be linear or is not linear, citing equal input steps and output changes, or one conflicting step",
+   "new_element": "Argument form: equal input steps plus equal changes as evidence, one conflicting step as a counterexample",
+   "cases": "Table, graph or words; evaluating a fictional student's claim; nonlinear cases refuted by one conflicting interval. Every table item shows its inputs (or states the equal spacing) so students can cite the input steps. Counterexample logic is taught here, inline.",
+   "prior": [
+    {
+     "skill": "Judge constancy across all steps",
+     "topic": "subgoal:constant-or-not",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Growing differences",
+     "topic": "subgoal:growing-differences",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Shrinking and irregular differences",
+     "topic": "subgoal:other-nonconstant",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Points on or off one straight line",
+     "topic": "subgoal:curve-vs-line",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.justifies-by-appearance"
+   ],
+   "standards": [
+    "8.F.A.3",
+    "HSF-LE.A.1.b",
+    "MA.8.F.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "table-could-be-linear",
+   "stage": 3,
+   "order": 18,
+   "title": "Distinguish 'could be linear' (a finite table) from 'must be linear' (a stated rule)",
+   "new_element": "A finite table only supports a possible linear relationship; a stated rule guarantees it",
+   "cases": "Short tables with 3-4 pairs and no rule; contrasted with contexts that state a constant change ('$3 per hour'). Makes explicit the wording used since the first classification tasks ('could represent a linear relationship' / 'cannot be linear') and the condition stated in start-value items (extending back to input 0 needs the same assumption as extending forward).",
+   "prior": [
+    {
+     "skill": "Written justification with changes",
+     "topic": "subgoal:justify-with-changes",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Classify from a verbal rule",
+     "topic": "subgoal:classify-from-context",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "8.F.A.3",
+    "MA.8.F.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "far-prediction",
+   "stage": 3,
+   "order": 19,
+   "title": "Use a stated constant-change rule to predict a far-off value as start + number of steps x change",
+   "new_element": "Explicit rule start + n x change for prediction",
+   "cases": "The constant-change rule is always stated ('each step adds 3 toothpicks') and step numbers are labeled. Toothpick and tile patterns; cost tables; tables starting at input 1, so the start must be found first. Steps n up to 10 use one-digit facts or x10 (e.g., 10 x 3); steps 20 use 2 x (10 x change) or the step-10 value + 10 x change; every product and final value is within 100 (start + n x change <= 100). No calculator.",
+   "prior": [
+    {
+     "skill": "Identify start value",
+     "topic": "subgoal:start-value",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Words-table translation (start-plus-change rule)",
+     "topic": "subgoal:words-to-table",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiplication facts 1-10, including x10 products (one-digit products from memory)",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Add within 100 (including doubling 10 x change)",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "A finite table only suggests linearity; a stated rule guarantees it",
+     "topic": "subgoal:table-could-be-linear",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.drops-start-value",
+    "mc.ratio-rate.scales-non-proportional"
+   ],
+   "standards": [
+    "4.OA.C.5",
+    "5.OA.B.3",
+    "8.F.B.4",
+    "4.5B"
+   ],
+   "scope": "core"
+  }
+ ]
+}

@@ -1,0 +1,825 @@
+{
+ "id": "primary.geometry.recognize-cube-net",
+ "title": "Recognize and fold a cube net",
+ "strand": "Geometry",
+ "grade": "6",
+ "grade_note": "6",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Show that a cube has six equal square faces, including hidden ones. Show that each face shares an edge with four faces and is opposite one, and that three faces meet at every corner. Match each face of an unfolded cube to exactly one square of the flat shape, with the squares still joined along full edges."
+  },
+  {
+   "stage": 2,
+   "text": "Fold supplied cube nets into closed cubes. Predict, before checking, which arrangements of six same-size squares joined along full edges (in any turned or flipped position) fold into a cube, using the test that every face is covered exactly once. Name the three pairs of opposite faces in a net."
+  },
+  {
+   "stage": 3,
+   "text": "Explain why a six-square arrangement cannot fold into a cube. Either name the two squares forced onto the same face and the face left open, or, when the arrangement contains a 2-by-2 block, show that four faces would have to meet at one cube corner where only three can. Use the argument to reject a proposed closed cube-box template."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "6.G.A.4",
+   "2.G.A.1",
+   "K.G.B.4",
+   "K.G.A.3",
+   "K.G.B.6"
+  ],
+  "teks": [
+   "7.9D"
+  ],
+  "best": [
+   "MA.6.GR.2.4"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.geometry.recognize-3d-shapes-basic",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "cube-six-faces",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.geometry.3d-shape-properties-faces-edges-vertices",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "cube-six-faces",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.geometry.recognize-2d-shapes-basic",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "cube-six-faces",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.number-sense-to-10",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "cube-six-faces",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.geometry.2d-shape-properties-sides-angles",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "edge-vs-corner-contact",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.geometry.spatial-words-basic",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "hinge-fold",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.geometry.rotate-quarter-half-turns",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "turn-flip-cutout",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.geometry.reflect-2d-shapes",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "turn-flip-cutout",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "cube-six-faces",
+   "stage": 1,
+   "order": 1,
+   "title": "A cube has six equal square faces, including the hidden ones",
+   "new_element": "The complete six-face structure of a cube: 6 congruent squares, some hidden from any one view",
+   "cases": "Physical cube or die turned in the hand; photo; oblique line drawing with 3 visible faces; cube resting on a vertex. The oblique-drawing convention (squares drawn as parallelograms) is taught here, not required at entry.",
+   "prior": [
+    {
+     "skill": "Recognize a cube as a solid, distinct from a flat square",
+     "topic": "primary.geometry.recognize-3d-shapes-basic",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Point to and count faces of a solid, using the words face, edge, vertex",
+     "topic": "primary.geometry.3d-shape-properties-faces-edges-vertices",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize a square in any size or orientation",
+     "topic": "primary.geometry.recognize-2d-shapes-basic",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Count a collection to 6 without omissions or double counting",
+     "topic": "primary.numbers.number-sense-to-10",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.counts-only-visible-parts-of-solid",
+    "mc.shapes.solid-drawing-read-as-flat-polygons"
+   ],
+   "standards": [
+    "K.G.B.4",
+    "2.G.A.1",
+    "6.G.A.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "adjacent-opposite-faces",
+   "stage": 1,
+   "order": 2,
+   "title": "Adjacent and opposite faces of a cube",
+   "new_element": "Face relation: each face shares an edge with exactly 4 faces and is opposite exactly 1",
+   "cases": "Standard die; cube with colored faces; labeled drawing",
+   "prior": [
+    {
+     "skill": "Six-face structure of a cube",
+     "topic": "subgoal:cube-six-faces",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Face and edge vocabulary",
+     "topic": "primary.geometry.3d-shape-properties-faces-edges-vertices",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.cube-face-has-multiple-opposites",
+    "mc.shapes.cube-face-adjacency"
+   ],
+   "standards": [
+    "K.G.B.4",
+    "6.G.A.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "three-faces-at-vertex",
+   "stage": 1,
+   "order": 3,
+   "title": "Exactly three faces meet at each corner of a cube",
+   "new_element": "Vertex incidence: exactly 3 faces meet at every vertex of a cube",
+   "cases": "Physical cube or die: put a finger on a corner and count the faces touching it, at several corners; colored cube; contrast with a flat picture of four squares meeting at one point",
+   "prior": [
+    {
+     "skill": "Six-face structure of a cube",
+     "topic": "subgoal:cube-six-faces",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Vertex vocabulary (point to the vertices of a solid)",
+     "topic": "primary.geometry.3d-shape-properties-faces-edges-vertices",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.four-faces-at-cube-corner"
+   ],
+   "standards": [
+    "K.G.B.4",
+    "2.G.A.1",
+    "6.G.A.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "edge-vs-corner-contact",
+   "stage": 1,
+   "order": 4,
+   "title": "Full-edge connection versus corner-only contact",
+   "new_element": "Full-edge connectivity: two squares are joined only when a whole side is shared (a paper hinge)",
+   "cases": "Pairs and groups of same-size squares: joined along a full edge, touching only at a corner, offset half an edge, disconnected",
+   "prior": [
+    {
+     "skill": "Identify the sides and corners of a square",
+     "topic": "primary.geometry.2d-shape-properties-sides-angles",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize a square in any orientation",
+     "topic": "primary.geometry.recognize-2d-shapes-basic",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.corner-contact-as-hinge"
+   ],
+   "standards": [
+    "K.G.B.4",
+    "K.G.B.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "unfold-face-correspondence",
+   "stage": 1,
+   "order": 5,
+   "title": "Unfold a cube: each face becomes exactly one square of the net",
+   "new_element": "A net is the cube's surface laid flat: one-to-one correspondence between cube faces and net squares, joined along full edges",
+   "cases": "Prepared cube shell or cube-shaped tissue box with a symbol on each face and predetermined cuts that give a valid net; hinged tiles (e.g., Polydron). Precut, precreased materials; any tabs are assembly aids, not faces.",
+   "prior": [
+    {
+     "skill": "Six-face structure",
+     "topic": "subgoal:cube-six-faces",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Full-edge connectivity",
+     "topic": "subgoal:edge-vs-corner-contact",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Distinguish a flat shape from a solid",
+     "topic": "primary.geometry.recognize-3d-shapes-basic",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.unfolding-changes-face-inventory",
+    "mc.shapes.net-as-perspective-drawing"
+   ],
+   "standards": [
+    "6.G.A.4",
+    "K.G.A.3",
+    "MA.6.GR.2.4",
+    "7.9D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "many-nets-one-cube",
+   "stage": 1,
+   "order": 6,
+   "title": "One cube can unfold into different nets",
+   "new_element": "A cube has more than one net; the cut edges determine the flat shape",
+   "cases": "Two or three different cuttings of identical cube boxes compared side by side, each refolded into the original box",
+   "prior": [
+    {
+     "skill": "Face-to-square correspondence in an unfolding",
+     "topic": "subgoal:unfold-face-correspondence",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.only-familiar-net-layout",
+    "mc.shapes.right-faces-connected-make-a-net"
+   ],
+   "standards": [
+    "6.G.A.4",
+    "MA.6.GR.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "hinge-fold",
+   "stage": 2,
+   "order": 7,
+   "title": "Fold one square about its shared edge",
+   "new_element": "A fold is a turn of one square about the fixed shared edge",
+   "cases": "Two hinged equal squares; move from flat to the position of two adjacent cube faces; different hinge orientations on the page. Gestures may replace position words; left/right is not required.",
+   "prior": [
+    {
+     "skill": "Full-edge connectivity",
+     "topic": "subgoal:edge-vs-corner-contact",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Spatial relations around a fixed object (above, below, beside, behind), in words or gestures",
+     "topic": "primary.geometry.spatial-words-basic",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.net-fold-ignores-rigid-hinge"
+   ],
+   "standards": [
+    "6.G.A.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "assemble-supplied-net",
+   "stage": 2,
+   "order": 8,
+   "title": "Fold a supplied valid net into a closed cube",
+   "new_element": "Coordinating successive hinged folds so all six squares close into one cube",
+   "cases": "Precut, precreased nets: cross (1-4-1 with caps opposite), 1-4-1 with caps at the ends, a 2-3-1 net; no glue tabs assessed",
+   "prior": [
+    {
+     "skill": "Single hinge fold",
+     "topic": "subgoal:hinge-fold",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Face-to-square correspondence",
+     "topic": "subgoal:unfold-face-correspondence",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.cube-net-requires-one-central-hub"
+   ],
+   "standards": [
+    "6.G.A.4",
+    "MA.6.GR.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "hexomino-screen",
+   "stage": 2,
+   "order": 9,
+   "title": "Screen a candidate: one flat piece of six equal, edge-joined, non-overlapping squares",
+   "new_element": "The necessary-but-not-sufficient screen: exactly 6 congruent squares, not overlapping in the plane, forming one full-edge-connected piece",
+   "cases": "Valid hexomino; squares of unequal size; two squares overlapping in the plane; corner-only contact; 5 squares; 7 squares; a piece with a gap; mixed orientations",
+   "prior": [
+    {
+     "skill": "Full-edge connectivity",
+     "topic": "subgoal:edge-vs-corner-contact",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Face-to-square correspondence (6 faces, once each)",
+     "topic": "subgoal:unfold-face-correspondence",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.net-pieces-fit-regardless-of-size",
+    "mc.shapes.corner-contact-as-hinge",
+    "mc.shapes.right-faces-connected-make-a-net"
+   ],
+   "standards": [
+    "6.G.A.4",
+    "K.G.B.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "exactly-once-coverage",
+   "stage": 2,
+   "order": 10,
+   "title": "Test a candidate by folding: every face covered exactly once",
+   "new_element": "Validity criterion: a candidate is a net exactly when it can be folded, with every connection kept, so that each cube face is covered once (no overlap, no opening)",
+   "cases": "Paper cut-outs of valid nets. Tree-shaped invalid candidates: 5 in a row plus 1; a row of 4 with both extra squares on the same side. Candidates containing a 2x2 block: a 2x3 rectangle; a 2x2 block plus 2. The 2x2-block candidates cannot be closed at all without separating a connection or creasing through a square.",
+   "prior": [
+    {
+     "skill": "Assemble supplied nets",
+     "topic": "subgoal:assemble-supplied-net",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Six-square screen",
+     "topic": "subgoal:hexomino-screen",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.every-invalid-net-has-one-overlapping-pair",
+    "mc.shapes.right-faces-connected-make-a-net"
+   ],
+   "standards": [
+    "6.G.A.4",
+    "MA.6.GR.2.4",
+    "7.9D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "track-face-through-folds",
+   "stage": 2,
+   "order": 11,
+   "title": "Predict where a labeled square lands after folding",
+   "new_element": "Tracking one face's final position through successive folds",
+   "cases": "One reference face held fixed. First an adjacent square, then a square reached through 2 or more folds, including bent (L-shaped) paths. Arrows and partial models before unsupported visualization.",
+   "prior": [
+    {
+     "skill": "Exactly-once coverage test",
+     "topic": "subgoal:exactly-once-coverage",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Adjacent/opposite face relation",
+     "topic": "subgoal:adjacent-opposite-faces",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Spatial relations around a fixed object",
+     "topic": "primary.geometry.spatial-words-basic",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.keeps-net-arrow-direction-fixed-through-folds"
+   ],
+   "standards": [
+    "6.G.A.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "turn-flip-cutout",
+   "stage": 2,
+   "order": 12,
+   "title": "Turning or flipping a cut-out net does not change whether it folds",
+   "new_element": "Orientation invariance: a turned or flipped copy is the same piece of paper, so it folds (or fails) the same way",
+   "cases": "Unmarked cut-out nets physically given a quarter or half turn and flipped over, then matched to drawings in other orientations, with a near-miss drawing that differs by one square. Later, drawings only. Taught in-topic by physically turning and flipping nets; no rotation or reflection topic is required.",
+   "prior": [
+    {
+     "skill": "Assemble supplied nets",
+     "topic": "subgoal:assemble-supplied-net",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Exactly-once coverage test",
+     "topic": "subgoal:exactly-once-coverage",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.orientation-changes-shape-name",
+    "mc.shapes.turning-net-changes-folding"
+   ],
+   "standards": [
+    "6.G.A.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "fold-strip-family",
+   "stage": 2,
+   "order": 13,
+   "title": "Predict folding for the 1-4-1 family",
+   "new_element": "Folding rule for strip nets: the row of 4 wraps into a ring of side faces, and one square on each side caps the top and bottom",
+   "cases": "All 6 nets with a row of 4 and one cap on each side, turned and flipped, mixed with row-of-4 shapes whose caps are on the same side",
+   "prior": [
+    {
+     "skill": "Track a face through folds",
+     "topic": "subgoal:track-face-through-folds",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Adjacent/opposite face relation",
+     "topic": "subgoal:adjacent-opposite-faces",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Orientation invariance of a cut-out net",
+     "topic": "subgoal:turn-flip-cutout",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.cube-strip-caps-must-align",
+    "mc.shapes.cube-strip-same-side-caps-accepted"
+   ],
+   "standards": [
+    "6.G.A.4",
+    "MA.6.GR.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "classify-non-strip-nets",
+   "stage": 2,
+   "order": 14,
+   "title": "Classify nets without a row of four",
+   "new_element": "Valid nets need not contain a row of 4; classification by coordinating face predictions",
+   "cases": "2-3-1 nets (3), the 2-2-2 staircase (1), the 3-3 net (1), turned and flipped, mixed with invalid hexominoes; predict first, then check by folding",
+   "prior": [
+    {
+     "skill": "Folding rule for the 1-4-1 family",
+     "topic": "subgoal:fold-strip-family",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Track a face through folds",
+     "topic": "subgoal:track-face-through-folds",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.cube-net-requires-four-square-row"
+   ],
+   "standards": [
+    "6.G.A.4",
+    "MA.6.GR.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "opposite-faces-in-net",
+   "stage": 2,
+   "order": 15,
+   "title": "Find opposite faces in a flat net",
+   "new_element": "Reading the three opposite-face pairs directly from a flat net",
+   "cases": "Faces marked with letters or colors (no numbers). Squares sharing an edge in the net always stay adjacent. In a straight run of three squares, the two end squares are opposite. Along bends, track successive folds with a labeled model: the ends of an L-shaped chain of three become adjacent, and the ends of a Z-shaped path of four become opposite (checked on a model, not assumed). Covers 1-4-1, 2-3-1 and staircase nets.",
+   "prior": [
+    {
+     "skill": "Adjacent/opposite face relation",
+     "topic": "subgoal:adjacent-opposite-faces",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Track a face through folds, including bent paths",
+     "topic": "subgoal:track-face-through-folds",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Folding rule for the 1-4-1 family",
+     "topic": "subgoal:fold-strip-family",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Classify non-strip nets",
+     "topic": "subgoal:classify-non-strip-nets",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.net-positions-read-off-flat-layout"
+   ],
+   "standards": [
+    "6.G.A.4",
+    "MA.6.GR.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "label-die-net",
+   "stage": 2,
+   "order": 16,
+   "title": "Extension: number a net so it folds into a standard die",
+   "new_element": "Applying a supplied opposite-pairs convention to number a die net",
+   "cases": "1-4-1 and 2-3-1 nets. The convention is stated to the student with the pairs supplied: on a standard die, 1 is opposite 6, 2 is opposite 5, and 3 is opposite 4 (each pair adds to 7); each number 1-6 is used exactly once. No arithmetic is required to find the pairs.",
+   "prior": [
+    {
+     "skill": "Find opposite faces in a flat net",
+     "topic": "subgoal:opposite-faces-in-net",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.edge-sharing-net-faces-can-be-opposite"
+   ],
+   "standards": [
+    "6.G.A.4"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "all-eleven-nets",
+   "stage": 2,
+   "order": 17,
+   "title": "Extension: find all 11 distinct cube nets",
+   "new_element": "Exhaustive classification: counting turned and flipped copies as the same, there are exactly 11 cube nets",
+   "cases": "Sorting a set of drawings that includes turned and flipped copies, all four listed families (1-4-1: 6, 2-3-1: 3, 2-2-2: 1, 3-3: 1; 6 + 3 + 1 + 1 = 11) and near-miss non-nets",
+   "prior": [
+    {
+     "skill": "Orientation invariance of a cut-out net",
+     "topic": "subgoal:turn-flip-cutout",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Classify non-strip nets",
+     "topic": "subgoal:classify-non-strip-nets",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.turned-copy-counted-as-new"
+   ],
+   "standards": [
+    "6.G.A.4"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "name-overlap-pair",
+   "stage": 3,
+   "order": 18,
+   "title": "Name the two squares that land on one face, and the open face",
+   "new_element": "Specific evidence for invalidity of a tree-shaped candidate: the overlapping pair and the face left uncovered",
+   "cases": "Tree-shaped invalid candidates only (no 2x2 block): a row of 4 with both extra squares on the same side; 5 in a row plus 1. Uses a labeled model or an annotated folding sequence.",
+   "prior": [
+    {
+     "skill": "Folding rule for the 1-4-1 family",
+     "topic": "subgoal:fold-strip-family",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Exactly-once coverage criterion",
+     "topic": "subgoal:exactly-once-coverage",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Track a face through folds",
+     "topic": "subgoal:track-face-through-folds",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.one-failed-attempt-impossible",
+    "mc.shapes.net-overlap-and-vacancy-independent"
+   ],
+   "standards": [
+    "6.G.A.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "forced-overlap-argument",
+   "stage": 3,
+   "order": 19,
+   "title": "Explain why the overlap is forced, whatever the folding order",
+   "new_element": "Necessity-based refutation for tree-shaped candidates: with one square fixed and every hinge folded a quarter turn inward, each square's destination is determined, so no folding order removes the overlap",
+   "cases": "Tree-shaped candidates where a student claims a different folding order would help, including a proposed closed gift-box template with six panels (no tabs, dimensions or costs). Distinguish a temporary collision from a forced final overlap.",
+   "prior": [
+    {
+     "skill": "Name the overlap pair and open face",
+     "topic": "subgoal:name-overlap-pair",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Exactly-once coverage criterion",
+     "topic": "subgoal:exactly-once-coverage",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.misreads-why-nets-fail",
+    "mc.shapes.right-faces-connected-make-a-net"
+   ],
+   "standards": [
+    "6.G.A.4",
+    "MA.6.GR.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "row-of-five-rule",
+   "stage": 3,
+   "order": 20,
+   "title": "Justify the rule: no five squares in a straight row",
+   "new_element": "General rule: a straight row wraps into a ring of only 4 side faces, so a fifth square in the row always lands on the first",
+   "cases": "Any hexomino with 5 or 6 squares in a straight row, compared with valid 1-4-1 nets",
+   "prior": [
+    {
+     "skill": "Forced-overlap argument",
+     "topic": "subgoal:forced-overlap-argument",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Folding rule for the 1-4-1 family",
+     "topic": "subgoal:fold-strip-family",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.overgeneralizes-to-new-cases",
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "6.G.A.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "two-by-two-vertex-rule",
+   "stage": 3,
+   "order": 21,
+   "title": "Justify the rule: no 2x2 block",
+   "new_element": "General rule: the four squares of a 2x2 block meet at one point and would all have to meet at one cube vertex, but only three faces meet at a vertex",
+   "cases": "2x3 rectangle; 2x2 block plus 2 squares in various positions; contrast with valid nets that have an L-shaped corner of three squares",
+   "prior": [
+    {
+     "skill": "Exactly three faces meet at each cube vertex",
+     "topic": "subgoal:three-faces-at-vertex",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Exactly-once coverage test (observed failure of 2x2-block candidates)",
+     "topic": "subgoal:exactly-once-coverage",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.one-failed-attempt-impossible",
+    "mc.shapes.every-invalid-net-has-one-overlapping-pair"
+   ],
+   "standards": [
+    "6.G.A.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "repair-invalid-net",
+   "stage": 3,
+   "order": 22,
+   "title": "Extension: repair an invalid net by moving one square",
+   "new_element": "Designing a valid net by relocating one square and verifying the repair",
+   "cases": "Invalid nets one move from valid; the moved square must stay edge-joined",
+   "prior": [
+    {
+     "skill": "Name the overlap pair and open face",
+     "topic": "subgoal:name-overlap-pair",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Folding rule for the 1-4-1 family",
+     "topic": "subgoal:fold-strip-family",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Classify non-strip nets",
+     "topic": "subgoal:classify-non-strip-nets",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.corner-contact-as-hinge",
+    "mc.shapes.net-repair-introduces-another-overlap"
+   ],
+   "standards": [
+    "6.G.A.4"
+   ],
+   "scope": "extension"
+  }
+ ]
+}

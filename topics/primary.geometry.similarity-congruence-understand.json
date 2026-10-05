@@ -1,0 +1,676 @@
+{
+ "id": "primary.geometry.similarity-congruence-understand",
+ "title": "Similarity and congruence: same shape, same size",
+ "strand": "Geometry",
+ "grade": "7-8",
+ "grade_note": "7-8",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Explain that congruent figures have all corresponding sides and all corresponding angles equal (one can be slid, turned or flipped to fit exactly on the other), and that similar figures have equal corresponding angles and all corresponding sides multiplied by the same scale factor; explain why congruent figures are also similar (scale factor 1). Measured by: correct example/non-example decisions with a sides-and-angles reason, and a correct three-way sort (congruent / similar but not congruent / neither)."
+  },
+  {
+   "stage": 2,
+   "text": "For pairs of triangles and quadrilaterals given on grid paper (lengths read only from horizontal or vertical segments) or with exact labeled lengths and angles (every oblique side and every non-right angle labeled), chosen so that the factor from the smaller to the larger figure is a whole number (1, 2, 3 or 4) and the supplied correspondence is the only admissible one: match corresponding parts, check whether every pair of corresponding sides is equal or multiplied by that same number and whether corresponding angles are equal, and classify the pair as congruent, similar but not congruent, or neither. A failed check shows non-similarity only under that correspondence; pairs with a fractional factor are classified in stage 3, so not finding a whole-number multiplier does not by itself show that two figures are not similar."
+  },
+  {
+   "stage": 3,
+   "text": "Compute the directed scale factor for every pair of corresponding sides (including fractional factors such as 1/2, 3/2 or 5/2, with whole-number lengths in one unit) and compare within-figure ratios (a/b vs a'/b') with between-figure ratios (a'/a, b'/b); together with the angle check, write a justification of a similarity claim or refute a false one with a counterexample (telling a false claim apart from an incomplete argument); decide whether a real resizing keeps the shape; and find a missing length with the scale factor or a within-figure ratio. Measured by rubric-scored arguments and correct missing lengths with exact supplied data, no calculator."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "7.G.A.1",
+   "7.RP.A.2.a",
+   "8.G.A.2",
+   "8.G.A.4"
+  ],
+  "teks": [
+   "7.5A",
+   "7A.5B",
+   "7.5C",
+   "7A.5C",
+   "8.3A",
+   "8.10B"
+  ],
+  "best": [
+   "MA.7.GR.1.5",
+   "MA.8.GR.2.2",
+   "MA.8.GR.2.4"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.geometry.enlarge-reduce-scale-factor",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "similarity-meaning",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.geometry.2d-shape-properties-sides-angles",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "correspondence",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.geometry.measuring-angles",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "similarity-meaning",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.geometry.measuring-angles",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "angle-check",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.geometry.reflect-2d-shapes",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "correspondence",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.geometry.rotate-quarter-half-turns",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "correspondence",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.fractions.fractions-as-division",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "directed-scale-factor",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.multiplication-facts-1-10",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "side-pairs-common-multiplier",
+   "kind": "required",
+   "role": "component",
+   "level": "automatic"
+  },
+  {
+   "topic": "primary.numbers.division-facts",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "side-pairs-common-multiplier",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.ratios.equivalent-ratios",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "non-integer-scale-factor",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.geometry.enlarge-reduce-scale-factor",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "missing-length",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "v2.extension.logical-reasoning",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "refute-with-counterexample",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "correspondence",
+   "stage": 1,
+   "order": 1,
+   "title": "Match corresponding vertices, sides and angles of two figures",
+   "new_element": "Correspondence between the parts of two figures",
+   "cases": "Same orientation; rotated copy; reflected (mirror) copy; labeled vertices (ABC vs PQR) and unlabeled grid figures; triangles and convex quadrilaterals. Adjacency is preserved; orientation reverses under reflection. Every item gives enough information (distinct exact side-length labels, a marked angle plus a second vertex match, or a diagram) to make the intended correspondence unique; on unlabeled grid figures only horizontal and vertical segments are read as lengths, and oblique sides carry exact labels when their length matters. In symmetric figures (isosceles triangle, rectangle, square) every valid complete correspondence is accepted. No calculator.",
+   "prior": [
+    {
+     "skill": "Identify sides, vertices and angles of a polygon in any orientation",
+     "topic": "primary.geometry.2d-shape-properties-sides-angles",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "A flipped copy is the same figure, mirrored",
+     "topic": "primary.geometry.reflect-2d-shapes",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "A turned copy is the same figure",
+     "topic": "primary.geometry.rotate-quarter-half-turns",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.statement-vertex-order-ignored",
+    "mc.transformations.matches-parts-by-position-or-letters"
+   ],
+   "standards": [
+    "8.G.A.2",
+    "8.G.A.4",
+    "7.5A",
+    "7A.5B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "congruence-meaning",
+   "stage": 1,
+   "order": 2,
+   "title": "Congruence: all corresponding sides and all corresponding angles equal; one figure can be slid, turned or flipped to fit exactly on the other",
+   "new_element": "Congruence as equality of all corresponding parts (exact fit)",
+   "cases": "Translated, rotated and reflected copies (congruent); same angles but different size (not congruent); two rectangles made of the same number of grid squares but not congruent (2x6 vs 3x4, counted on the grid along horizontal and vertical sides, no area formula needed); grid L-shapes with only horizontal and vertical sides; tracing-paper overlay as an informal check. Notation: the symbol ≅ is introduced. No calculator.",
+   "prior": [
+    {
+     "skill": "Match corresponding parts",
+     "topic": "subgoal:correspondence",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Reflection keeps lengths and angles",
+     "topic": "primary.geometry.reflect-2d-shapes",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.turned-or-flipped-copy-not-congruent",
+    "mc.transformations.congruent-by-appearance-or-area"
+   ],
+   "standards": [
+    "8.G.A.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "similarity-meaning",
+   "stage": 1,
+   "order": 3,
+   "title": "Similarity: corresponding angles equal and every length multiplied by the same number (uniform resizing)",
+   "new_element": "Similarity as equal angles plus one common multiplier for all lengths",
+   "cases": "Enlargement (k = 2, 3); reduction (k = 1/2); unchanged size; additive change (every side +2) as non-example; stretch in one direction only (2x3 vs 4x7, 2x4 vs 4x4) as non-example; two rectangles that are not similar. Grid figures use horizontal and vertical sides; angles are right-angle marks or exact labels. Wording: 'enlarged or shrunk by one scale factor (a dilation), then moved'; the terms 'scale copy' and 'dilation' and the symbol ~ are introduced. No calculator.",
+   "prior": [
+    {
+     "skill": "Match corresponding parts",
+     "topic": "subgoal:correspondence",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Enlarging or reducing by a factor changes all lengths by the same multiplier and keeps the angles",
+     "topic": "primary.geometry.enlarge-reduce-scale-factor",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Angle size is a measure that does not depend on arm length",
+     "topic": "primary.geometry.measuring-angles",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.additive-keep-difference",
+    "mc.transformations.same-name-means-similar",
+    "mc.transformations.scales-angles"
+   ],
+   "standards": [
+    "8.G.A.4",
+    "7.G.A.1",
+    "7.5A",
+    "7A.5B",
+    "8.3A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "congruent-within-similar",
+   "stage": 1,
+   "order": 4,
+   "title": "Congruent figures are similar with scale factor 1; sort pairs as congruent, similar but not congruent, or neither",
+   "new_element": "Congruence as the scale-factor-1 subcategory of similarity",
+   "cases": "Three-way sort of 9-12 pairs (middle category always labeled 'similar but not congruent'); inclusion diagram (congruent inside similar); true/false items in both directions; contrast of slides/turns/flips (keep size) with resizing (changes size unless k = 1); always at least one pair of non-similar rectangles.",
+   "prior": [
+    {
+     "skill": "Meaning of congruence",
+     "topic": "subgoal:congruence-meaning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Meaning of similarity",
+     "topic": "subgoal:similarity-meaning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Multiplying by 1 keeps the size",
+     "topic": "primary.geometry.enlarge-reduce-scale-factor",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.special-case-excluded-from-class"
+   ],
+   "standards": [
+    "8.G.A.2",
+    "8.G.A.4",
+    "8.10B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "side-pairs-common-multiplier",
+   "stage": 2,
+   "order": 5,
+   "title": "Check every pair of corresponding sides against one whole-number multiplier (all equal for congruence), for pairs whose smaller-to-larger factor is a whole number",
+   "new_element": "Procedure: test every corresponding side pair against one multiplier",
+   "cases": "Only pairs whose candidate factor from smaller to larger, read from the first corresponding pair, is a whole number (k = 1, 2, 3, 4). Grid figures are read only along horizontal and vertical segments (counted squares); figures with exact labeled lengths in one unit (inches or centimeters) have every oblique side labeled. One pair deliberately off by one unit; additive change on every side. The correspondence is supplied and items are built so it is the only admissible one (sides matched in size order, shortest with shortest). A failed pair shows the figures are not similar under that correspondence; students conclude 'not similar' only because no other admissible correspondence exists (other correspondences are handled in refute-with-counterexample). A pair whose candidate factor is not a whole number is NOT classified as 'not similar' here: it is set aside until fractional factors are taught in stage 3. No calculator.",
+   "prior": [
+    {
+     "skill": "Meaning of similarity",
+     "topic": "subgoal:similarity-meaning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Match corresponding parts",
+     "topic": "subgoal:correspondence",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Recall one-digit products ('is 15 three times 5?')",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Divide within 100 efficiently using known multiplication facts ('15 / 5 = 3')",
+     "topic": "primary.numbers.division-facts",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.forms-ratios-from-noncorresponding-lengths",
+    "mc.ratio-rate.equivalence-requires-whole-number-factor",
+    "mc.transformations.checks-one-side-ratio"
+   ],
+   "standards": [
+    "7.RP.A.2.a",
+    "8.G.A.4",
+    "8.3A",
+    "7.5A",
+    "7A.5B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "angle-check",
+   "stage": 2,
+   "order": 6,
+   "title": "Check corresponding angles as well: equal side ratios are not enough for quadrilaterals",
+   "new_element": "The equal-angle condition as a separate, required check",
+   "cases": "Square vs non-square rhombus (all side ratios 2, angles differ); rectangle vs parallelogram; equal angles but non-proportional sides (two rectangles); triangles, where side ratios happen to suffice (informal remark only). Angles are given as exact degree labels or marked right angles (right angles on the grid only where both sides are horizontal/vertical); every non-right angle is labeled. Protractor-measured drawings are not used, because measured values are approximate and cannot establish equality. No calculator.",
+   "prior": [
+    {
+     "skill": "Check all side pairs for one multiplier",
+     "topic": "subgoal:side-pairs-common-multiplier",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read and compare supplied degree labels (60 degrees vs 90 degrees) as angle measures",
+     "topic": "primary.geometry.measuring-angles",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.transformations.equal-angles-make-polygons-similar",
+    "mc.transformations.equal-ratios-make-polygons-similar"
+   ],
+   "standards": [
+    "8.G.A.4",
+    "7.5A",
+    "7A.5B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "directed-scale-factor",
+   "stage": 3,
+   "order": 7,
+   "title": "Compute a scale factor with a direction: image length / original length, for enlargements and reductions",
+   "new_element": "Scale factor as a single number with a direction (target / source)",
+   "cases": "k = 2, 3, 1/2, 1/3, 1/4; direction stated ('from A to B' vs 'from B to A'); k = 1 means congruent; whole-number lengths already in the same unit. Any equivalent form of the factor is accepted (1/3, 4/12); simplest form is not required. A drawing scale such as '1 in = 4 ft' is not used here. No calculator.",
+   "prior": [
+    {
+     "skill": "Check all side pairs for one multiplier",
+     "topic": "subgoal:side-pairs-common-multiplier",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "k > 1 enlarges, k < 1 reduces",
+     "topic": "primary.geometry.enlarge-reduce-scale-factor",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "A quotient of whole numbers as a fraction (4 / 12 = 1/3)",
+     "topic": "primary.fractions.fractions-as-division",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Divide within 100 efficiently using known multiplication facts",
+     "topic": "primary.numbers.division-facts",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.scale-factor-inverted",
+    "mc.ratio-rate.scale-always-one-direction",
+    "mc.mul-div.factor-reported-as-difference"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "8.G.A.4",
+    "8.3A",
+    "MA.7.GR.1.5",
+    "MA.8.GR.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "non-integer-scale-factor",
+   "stage": 3,
+   "order": 8,
+   "title": "Non-integer scale factors: compute factors such as 3/2, 5/2 or 2/3 and recognize equivalent quotients as the same factor",
+   "new_element": "Non-integer scale factor and equality of differently written quotients",
+   "cases": "Whole-number lengths only (up to about 30); fractional factors written as fractions (3/2, 5/2, 2/3), no decimal computation required (a decimal or mixed-number answer such as 2.5 or 2 1/2 is accepted as equivalent); equivalent forms that must be recognized as equal (15/6 = 10/4 = 20/8 = 5/2); a near miss (14/6 = 7/3 vs 5/2). Pairs set aside in stage 2 (e.g. 4x6 vs 6x9) are now classified. All example triangles satisfy the triangle inequality. No calculator.",
+   "prior": [
+    {
+     "skill": "Directed scale factor",
+     "topic": "subgoal:directed-scale-factor",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Fraction as division",
+     "topic": "primary.fractions.fractions-as-division",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize equivalent ratios (6:15 and 4:10 both equal 2:5)",
+     "topic": "primary.ratios.equivalent-ratios",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.nearby-ratios-treated-as-equal",
+    "mc.fractions-concept.different-forms-different-numbers"
+   ],
+   "standards": [
+    "7.RP.A.2.a",
+    "7.G.A.1",
+    "8.3A",
+    "MA.8.GR.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "within-figure-ratios",
+   "stage": 3,
+   "order": 9,
+   "title": "Ratios within a figure: compare a/b in one figure with a'/b' in the other and explain why uniform scaling keeps the within-figure ratio equal",
+   "new_element": "The within-figure ratio (two sides of the same figure) as an equivalent similarity test alongside the between-figure ratios a'/a and b'/b",
+   "cases": "Rectangles (right angles given) and triangles with exact whole-number lengths in one unit; within-figure ratios written as fractions (6/4 = 15/10 = 3/2); a two-column table that shows within-figure ratios (a/b, a'/b') next to between-figure ratios (a'/a, b'/b); the explanation 'if a' = k x a and b' = k x b, then a'/b' = (k x a)/(k x b) = a/b'; a non-example where both kinds of ratio fail together (4x6 vs 6x8: 6/4 = 3/2 but 8/6 = 4/3); the same order of sides (long/short) in both figures. For quadrilaterals other than rectangles, equal within-figure ratios still need the angle check. No calculator.",
+   "prior": [
+    {
+     "skill": "Meaning of similarity",
+     "topic": "subgoal:similarity-meaning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Match corresponding parts",
+     "topic": "subgoal:correspondence",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Non-integer scale factors and equal quotients",
+     "topic": "subgoal:non-integer-scale-factor",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize equivalent ratios",
+     "topic": "primary.ratios.equivalent-ratios",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.confuses-between-and-within-multipliers",
+    "mc.ratio-rate.mixed-rate-orientation",
+    "mc.right-triangles-trig.ratio-depends-on-size"
+   ],
+   "standards": [
+    "7.5A",
+    "7A.5B",
+    "8.3A",
+    "7.RP.A.2.a",
+    "8.G.A.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "justify-similarity-claim",
+   "stage": 3,
+   "order": 10,
+   "title": "Justify a similarity claim: state the correspondence, give the evidence for every side pair (between-figure factor or within-figure ratios), check the angles, conclude",
+   "new_element": "Written argument structure: claim, evidence for all pairs and angles, conclusion",
+   "cases": "Claim true (all ratios equal plus equal angles); claim about congruence (k = 1); rectangles (right angles given) and triangles and quadrilaterals with exact labeled measures; whole-number lengths with whole or fractional factors. Evidence may be one between-figure factor for every corresponding pair (a'/a = b'/b) or equal within-figure ratios for every pair of sides (a/b = a'/b', same order in both figures); at least one task asks for both forms and shows they give the same conclusion. No calculator.",
+   "prior": [
+    {
+     "skill": "Angle check",
+     "topic": "subgoal:angle-check",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Non-integer scale factors",
+     "topic": "subgoal:non-integer-scale-factor",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Check all side pairs",
+     "topic": "subgoal:side-pairs-common-multiplier",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Within-figure ratios as similarity evidence",
+     "topic": "subgoal:within-figure-ratios",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.restates-or-asserts-instead-of-reason",
+    "mc.transformations.checks-one-side-ratio",
+    "mc.transformations.similarity-judged-by-appearance"
+   ],
+   "standards": [
+    "8.G.A.4",
+    "7.5A",
+    "7A.5B",
+    "8.3A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "refute-with-counterexample",
+   "stage": 3,
+   "order": 11,
+   "title": "Refute a false similarity claim with a decisive counter-pair or counterexample, and tell this apart from showing an argument is merely incomplete",
+   "new_element": "A counterexample as refutation of a similarity claim, distinct from rejecting an argument as insufficient",
+   "cases": "(a) Specific false claim with the correspondence supplied: one unequal ratio or one unequal angle pair refutes it. (b) General claim ('any two quadrilaterals whose side ratios are all 2 are similar'; 'two rectangles are always similar'): one counterexample refutes it. (c) Insufficient argument whose conclusion is actually true ('6/3 = 2, so similar' for truly similar figures): reject the argument's sufficiency without calling the figures non-similar. (d) Correspondence not supplied: before declaring two figures non-similar, check every admissible correspondence (e.g. both orientations of a rectangle: 2x4 vs 4x8 fails short-to-long but is similar short-to-short). The logic (one counterexample refutes a general claim) is taught here in context. No calculator.",
+   "prior": [
+    {
+     "skill": "Angle check",
+     "topic": "subgoal:angle-check",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Justifying a similarity claim",
+     "topic": "subgoal:justify-similarity-claim",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.stops-after-some-conditions",
+    "mc.geometric-proof.failed-argument-as-disproof",
+    "mc.transformations.failed-search-proves-impossible"
+   ],
+   "standards": [
+    "8.G.A.4",
+    "7.5A",
+    "7A.5B"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "resizing-decision",
+   "stage": 3,
+   "order": 12,
+   "title": "Decide whether a practical resizing keeps the shape or distorts it, with a scale-factor argument",
+   "new_element": "Interpreting a real resizing decision as a similarity claim",
+   "cases": "Resizing a photo, screen image or sign; inches in one task, centimeters in a separate one; both sizes already in the same unit with whole-number lengths; one proportional and one distorted option; either ratio form (between or within) accepted as the argument. No calculator.",
+   "prior": [
+    {
+     "skill": "Non-integer scale factors",
+     "topic": "subgoal:non-integer-scale-factor",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Justifying a similarity claim",
+     "topic": "subgoal:justify-similarity-claim",
+     "level": "accurate",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.additive-keep-difference",
+    "mc.transformations.stretched-copy-is-enlargement"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "7.5C",
+    "7A.5C",
+    "MA.7.GR.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "missing-length",
+   "stage": 3,
+   "order": 13,
+   "title": "Find a missing length in a similar figure: get the factor from one corresponding pair (or a within-figure ratio), then apply it to find the unknown side",
+   "new_element": "Using one corresponding pair to get the directed factor, then applying it to a different corresponding side to find an unknown length",
+   "cases": "Transfer application with familiar factors: whole-number enlargements (2, 3, 4) and unit-fraction reductions (1/2, 1/3, 1/4); factors such as 3/2 or 5/2 only on lengths divisible by the denominator, computed as 'divide, then multiply'; contexts (model, photo enlargement, sign); all lengths given in one common unit. Alternative method: use a within-figure ratio of the known figure (6/4 = 3/2) and apply it to the given side of the other figure (10 x 3/2 = 15); at least one item is solved both ways and the answers are checked against each other. Area scaling and unit conversion are NOT part of this sub-goal (area scaling belongs to primary.ratios.scale-area; mixed units wait for later conversion work). No equations are required. No calculator.",
+   "prior": [
+    {
+     "skill": "Directed scale factor",
+     "topic": "subgoal:directed-scale-factor",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Non-integer scale factors",
+     "topic": "subgoal:non-integer-scale-factor",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Within-figure ratios",
+     "topic": "subgoal:within-figure-ratios",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a length by a given scale factor (retained component fluency from the resizing ancestor)",
+     "topic": "primary.geometry.enlarge-reduce-scale-factor",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.scale-factor-wrong-operation",
+    "mc.ratio-rate.scale-factor-without-side-correspondence",
+    "mc.ratio-rate.confuses-between-and-within-multipliers",
+    "mc.ratio-rate.additive-keep-difference"
+   ],
+   "standards": [
+    "7.G.A.1",
+    "7.5C",
+    "7A.5C",
+    "7.5A",
+    "7A.5B",
+    "MA.7.GR.1.5",
+    "MA.8.GR.2.4"
+   ],
+   "scope": "core"
+  }
+ ]
+}

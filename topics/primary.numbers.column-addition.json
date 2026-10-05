@@ -1,0 +1,893 @@
+{
+ "id": "primary.numbers.column-addition",
+ "title": "Add whole numbers with the standard algorithm",
+ "strand": "Numbers & Operations",
+ "grade": "4",
+ "grade_note": "4",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Use base-ten blocks or a place-value drawing to show that, when adding, 10 ones become 1 ten and 10 tens become 1 hundred without changing the total (e.g., 38 + 26, 274 + 153), and explain what the written regrouping digit stands for, correct on at least 4 of 5 varied items (provisional cutoff, to calibrate in pilot)."
+  },
+  {
+   "stage": 2,
+   "text": "Fluently add two whole numbers with the standard algorithm, with sums up to 1,000,000 (Grade 3 tier: addends of at most 3 digits, sums up to 1,000; Grade 4 tier: sums up to 1,000,000). Align by place value, add from right to left, and carry out and record every regrouping, including consecutive regroupings, zero result digits and a new leading place. Mastery means reliable, efficient execution without drawings or counting on interleaved mixed cases: at least 90% correct on two balanced mixed sets one week apart (provisional cutoff, to calibrate in pilot; untimed). Adding three or four addends is an optional extension outside this goal."
+  },
+  {
+   "stage": 3,
+   "text": "Find and correct both an alignment error and a regrouping error (including a dropped zero) in worked additions, explaining in place-value units (ones, tens, hundreds, thousands) how each error changes the sum, on at least 4 of 5 unfamiliar items per error family. Apply the algorithm to one-step addition word problems: write an equation, solve it, and use a benchmark-bounds estimate (or rounding) to judge whether the answer is reasonable, stating when an estimate cannot catch an error (provisional cutoffs, to calibrate in pilot)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "4.NBT.B.4",
+   "3.NBT.A.2",
+   "2.NBT.B.7",
+   "1.NBT.C.4",
+   "4.NBT.A.1",
+   "2.NBT.B.9",
+   "2.NBT.B.6",
+   "4.OA.A.3",
+   "3.OA.D.8"
+  ],
+  "teks": [
+   "2.2A",
+   "2.4B",
+   "3.4A",
+   "3.4B",
+   "3.5A",
+   "4.4A",
+   "4.4G"
+  ],
+  "best": [
+   "MA.1.NSO.2.4",
+   "MA.2.NSO.1.2",
+   "MA.2.NSO.2.3",
+   "MA.2.NSO.2.4",
+   "MA.3.NSO.2.1",
+   "MA.K12.MTR.6.1"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.numbers.addition-to-100",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "model-like-units-vertical",
+   "kind": "required",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.number-sense-to-1000",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "compose-hundred",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.numbers.number-sense-to-10000",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "align-by-place",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.addition-across-ten",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "column-routine-no-regroup",
+   "kind": "required",
+   "role": "component",
+   "level": "automatic"
+  },
+  {
+   "topic": "primary.numbers.addition-to-10",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "column-routine-no-regroup",
+   "kind": "required",
+   "role": "component",
+   "level": "automatic"
+  },
+  {
+   "topic": "primary.numbers.number-sense-to-1000000",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "extend-large-numbers",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.mental-addition-to-1000",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "one-regrouping",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.numbers.round-to-tens-hundreds",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "estimate-reasonableness",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.addition-to-100",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "estimate-reasonableness",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "model-like-units-vertical",
+   "stage": 1,
+   "order": 1,
+   "title": "Record a modeled 2-digit sum in vertical columns (no regrouping)",
+   "new_element": "Vertical (column) recording of like units matched to a base-ten model",
+   "cases": "Grade 1-2 content (1.NBT.C.4, 2.NBT.B.7). 2-digit + 2-digit without regrouping (34 + 25) and 2-digit + 1-digit (43 + 5); base-ten blocks, then quick drawing, then vertical numerals beside the drawing. No calculator.",
+   "prior": [
+    {
+     "skill": "Add two-digit numbers by combining tens with tens and ones with ones using models (1.NBT.C.4, 2.NBT.B.5)",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Ten as a unit of ten ones",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.adds-or-subtracts-in-wrong-place",
+    "mc.place-value.digit-face-value"
+   ],
+   "standards": [
+    "1.NBT.C.4",
+    "2.NBT.B.7",
+    "2.4B",
+    "MA.1.NSO.2.4",
+    "MA.2.NSO.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "compose-ten",
+   "stage": 1,
+   "order": 2,
+   "title": "Compose a ten: trade 10 ones for 1 ten in a modeled sum, preserving the total",
+   "new_element": "Value-preserving exchange of 10 ones for 1 ten during addition",
+   "cases": "Ones total 11-18 (38 + 26 gives 14 ones) and exactly 10 (37 + 23 gives 10 ones, ones digit 0); sums below 100; objects or base-ten drawings. No calculator.",
+   "prior": [
+    {
+     "skill": "Column recording of a modeled sum",
+     "topic": "subgoal:model-like-units-vertical",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Make-a-ten: split a teen sum into 1 ten and ones with a strategy (8 + 6 = 10 + 4; 1.OA.C.6 strategy part)",
+     "topic": "primary.numbers.addition-across-ten",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Ten as a unit of ten ones",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.add-sub.drops-composed-ten",
+    "mc.add-sub.writes-two-digit-place-sum",
+    "mc.place-value.regrouping-changes-total"
+   ],
+   "standards": [
+    "1.NBT.C.4",
+    "2.NBT.B.7",
+    "2.4B",
+    "MA.1.NSO.2.4",
+    "MA.2.NSO.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "regroup-notation",
+   "stage": 1,
+   "order": 3,
+   "title": "Interpret the written regrouping mark as one new unit of the next place",
+   "new_element": "Meaning of the compact regrouping notation (the 'little 1' is one ten)",
+   "cases": "Worked, prealigned 2-digit examples with exactly one regrouping; the mark written above the tens or below the line ('new groups below'), both accepted. No calculator.",
+   "prior": [
+    {
+     "skill": "Compose a ten in a model",
+     "topic": "subgoal:compose-ten",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.digit-rules-without-place-meaning",
+    "mc.add-sub.carry-mark-without-quantity",
+    "mc.add-sub.carries-ones-digit"
+   ],
+   "standards": [
+    "2.NBT.B.7",
+    "2.NBT.B.9",
+    "2.4B",
+    "MA.2.NSO.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "compose-hundred",
+   "stage": 1,
+   "order": 4,
+   "title": "Compose a hundred: 10 or more tens become 1 hundred (the same exchange one place up)",
+   "new_element": "Generalizing the exchange to the next place (10 tens = 1 hundred)",
+   "cases": "Regrouping only in the tens (274 + 153 gives 12 tens; 260 + 170 gives 13 tens); tens total exactly 10 (250 + 350); totals below 1,000; base-ten blocks or drawings. No calculator.",
+   "prior": [
+    {
+     "skill": "Hundred as a bundle of ten tens; 3-digit numbers as hundreds, tens and ones (2.NBT.A.1)",
+     "topic": "primary.numbers.number-sense-to-1000",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Meaning of the regrouping notation",
+     "topic": "subgoal:regroup-notation",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.every-regrouped-unit-is-a-ten",
+    "mc.add-sub.writes-two-digit-place-sum"
+   ],
+   "standards": [
+    "2.NBT.B.7",
+    "2.2A",
+    "MA.2.NSO.1.2",
+    "MA.2.NSO.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "align-by-place",
+   "stage": 2,
+   "order": 5,
+   "title": "Set up a vertical addition of two addends (up to 3 digits) with like places right-aligned",
+   "new_element": "Right-alignment by place value for addends of unequal length",
+   "cases": "Grade 3 tier, addends of at most 3 digits: equal and unequal lengths, 3-digit + 1-digit (456 + 7), 1-digit + 3-digit (7 + 245), 3-digit + 2-digit with an internal zero (406 + 32), 2-digit + 3-digit (52 + 304); set up without calculating. Four-digit setups are in extend-four-digit. No calculator.",
+   "prior": [
+    {
+     "skill": "Read and write numbers and name the value of each digit, including internal zeros (used here only through the hundreds)",
+     "topic": "primary.numbers.number-sense-to-10000",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Column recording matched to a model",
+     "topic": "subgoal:model-like-units-vertical",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.adds-or-subtracts-in-wrong-place"
+   ],
+   "standards": [
+    "3.NBT.A.2",
+    "4.NBT.B.4",
+    "3.4A",
+    "4.4A",
+    "MA.3.NSO.2.1",
+    "MA.2.NSO.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "column-routine-no-regroup",
+   "stage": 2,
+   "order": 6,
+   "title": "Run the right-to-left column routine when no column regroups",
+   "new_element": "Right-to-left column-by-column calculate-and-record routine",
+   "cases": "Two addends; 2- and 3-digit numbers; every column total 0-9; unequal lengths and zero digits (304 + 52). Entry probe before this sub-goal starts: all 100 facts 0 + 0 through 9 + 9, including facts with 0 and sums at or below 10 (a check of skills owned by the addition/subtraction facts topic, not new content here). No calculator.",
+   "prior": [
+    {
+     "skill": "Right-alignment of unequal-length addends",
+     "topic": "subgoal:align-by-place",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Recall sums of two one-digit numbers with totals 0-10, including facts with 0 (part of 2.OA.B.2); checked by the 100-fact entry probe",
+     "topic": "primary.numbers.addition-to-10",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Recall sums of two one-digit numbers with totals 11-18 (part of 2.OA.B.2), as recall rather than the make-a-ten strategy; checked by the 100-fact entry probe",
+     "topic": "primary.numbers.addition-across-ten",
+     "level": "automatic",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.column-positions-without-unit-meaning",
+    "mc.place-value.zero-placeholder-omitted"
+   ],
+   "standards": [
+    "3.NBT.A.2",
+    "4.NBT.B.4",
+    "3.4A",
+    "4.4A",
+    "MA.3.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "add-incoming-unit",
+   "stage": 2,
+   "order": 7,
+   "title": "Add the regrouped 1 to a column of two digits mentally (a + b + 1)",
+   "new_element": "Three-addend column sum with an incoming 1",
+   "cases": "1 + a + b with a + b from 0 to 18, including results of exactly 10 (1 + 4 + 5) and 19 (1 + 9 + 9); spoken and written drill outside the algorithm. No calculator.",
+   "prior": [
+    {
+     "skill": "Recall sums of two one-digit numbers, totals 0-10 including 0",
+     "topic": "primary.numbers.addition-to-10",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Recall sums of two one-digit numbers, totals 11-18",
+     "topic": "primary.numbers.addition-across-ten",
+     "level": "automatic",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.add-sub.counts-new-ten-twice",
+    "mc.add-sub.drops-composed-ten"
+   ],
+   "standards": [
+    "3.NBT.A.2",
+    "3.4A",
+    "MA.3.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "split-column-total",
+   "stage": 2,
+   "order": 8,
+   "title": "Split a column total of 10-19 at once into the digit to write and the ten to regroup",
+   "new_element": "Fluent decomposition of a column total into result digit and composed unit",
+   "cases": "Column totals 10 through 19 given as bare numbers and as column sums (14: write 4, regroup 1 ten; 10: write 0, regroup 1; 19: write 9, regroup 1); same check one place up (13 tens: write 3 tens, regroup 1 hundred). No calculator.",
+   "prior": [
+    {
+     "skill": "Compose a ten in a model",
+     "topic": "subgoal:compose-ten",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Teen numbers as one ten and some ones (1.NBT.B.2b)",
+     "topic": "primary.numbers.number-sense-to-20",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Make-a-ten decomposition of a teen sum (1.OA.C.6 strategy part)",
+     "topic": "primary.numbers.addition-across-ten",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.add-sub.carries-ones-digit",
+    "mc.place-value.zero-placeholder-omitted"
+   ],
+   "standards": [
+    "3.NBT.A.2",
+    "4.NBT.A.1",
+    "3.4A",
+    "MA.3.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "one-regrouping",
+   "stage": 2,
+   "order": 9,
+   "title": "Execute the algorithm with one regrouping, recording the new unit and using it exactly once",
+   "new_element": "Executing a regrouping inside the column routine (record, then add into the next column)",
+   "cases": "2- and 3-digit addends; exactly one regrouping, in the ones (358 + 127, 47 + 25) or in the tens (274 + 153); column totals 11-18; no new leading place. Either regrouping notation accepted. No calculator.",
+   "prior": [
+    {
+     "skill": "Meaning of the regrouping notation",
+     "topic": "subgoal:regroup-notation",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Compose a hundred",
+     "topic": "subgoal:compose-hundred",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "No-regroup column routine",
+     "topic": "subgoal:column-routine-no-regroup",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add the incoming 1",
+     "topic": "subgoal:add-incoming-unit",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Split a column total into written digit and regrouped unit",
+     "topic": "subgoal:split-column-total",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.add-sub.drops-composed-ten",
+    "mc.add-sub.left-to-right-column-algorithm"
+   ],
+   "standards": [
+    "3.NBT.A.2",
+    "4.NBT.B.4",
+    "3.4A",
+    "4.4A",
+    "MA.3.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "zero-result-digit",
+   "stage": 2,
+   "order": 10,
+   "title": "Write the 0 when a column totals exactly ten",
+   "new_element": "Zero result digit in a regrouped column",
+   "cases": "Exactly one regrouping with a zero result digit: first in the ones (46 + 24), then in the tens (250 + 350, 162 + 145). No calculator.",
+   "prior": [
+    {
+     "skill": "One regrouping inside the algorithm",
+     "topic": "subgoal:one-regrouping",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Zero as a place-value placeholder (2.NBT.A.1, 2.NBT.A.3)",
+     "topic": "primary.numbers.number-sense-to-1000",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.add-sub.writes-two-digit-place-sum",
+    "mc.place-value.drops-one-zero-from-computed-result"
+   ],
+   "standards": [
+    "3.NBT.A.2",
+    "4.NBT.B.4",
+    "3.4A",
+    "4.4A",
+    "MA.3.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "cascading-regroup",
+   "stage": 2,
+   "order": 11,
+   "title": "Regroup in consecutive columns, including when the incoming 1 itself triggers a regrouping",
+   "new_element": "Propagating regrouping: include the incoming unit before deciding whether to regroup again",
+   "cases": "All within existing columns (no new leading place): regrouping in ones and tens (478 + 356 = 834); a column of 9 + 0 plus an incoming 1 (295 + 107 = 402); cascades through 9s and zeros (195 + 105 = 300, 406 + 394 = 800). No calculator.",
+   "prior": [
+    {
+     "skill": "Zero result digit",
+     "topic": "subgoal:zero-result-digit",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add the incoming 1",
+     "topic": "subgoal:add-incoming-unit",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.add-sub.misses-cascading-regroup",
+    "mc.add-sub.at-most-one-exchange-per-addition"
+   ],
+   "standards": [
+    "3.NBT.A.2",
+    "4.NBT.B.4",
+    "3.4A",
+    "4.4A",
+    "MA.3.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "new-leading-place",
+   "stage": 2,
+   "order": 12,
+   "title": "Write a new leading digit when the leftmost column regroups (sums up to 1,000)",
+   "new_element": "A final regrouped unit becomes a new leading digit of the sum",
+   "cases": "Grade 3 tier: 2-digit addends giving hundreds (85 + 37 = 122; 76 + 58 = 134); exact hundreds (65 + 35 = 100; 99 + 1 = 100); 3-digit addends reaching exactly 1,000 (587 + 413 = 1,000; 999 + 1 = 1,000). Sums above 1,000 are in extend-four-digit. No calculator.",
+   "prior": [
+    {
+     "skill": "Cascading regroupings",
+     "topic": "subgoal:cascading-regroup",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read and write numbers through 1,000",
+     "topic": "primary.numbers.number-sense-to-10000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.add-sub.drops-final-carry"
+   ],
+   "standards": [
+    "3.NBT.A.2",
+    "4.NBT.B.4",
+    "3.4A",
+    "4.4A",
+    "MA.3.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "extend-four-digit",
+   "stage": 2,
+   "order": 13,
+   "title": "Extend setup and regrouping to a thousands column (sums above 1,000 up to 10,000)",
+   "new_element": "The thousands column in alignment and regrouping",
+   "cases": "Grade 4 tier start (Florida: still Grade 3, MA.3.NSO.2.1 with numbers to 10,000): 3-digit addends with sums above 1,000 (785 + 437 = 1,222); 4-digit + 2-digit setup (4,068 + 57 = 4,125); 4-digit + 4-digit with regrouping into the thousands (3,786 + 2,457 = 6,243); 9,999 + 1 = 10,000; commas optional for 4-digit numbers, accepted either way. No calculator.",
+   "prior": [
+    {
+     "skill": "New leading place",
+     "topic": "subgoal:new-leading-place",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Right-alignment of unequal-length addends",
+     "topic": "subgoal:align-by-place",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read and write 4-digit numbers and name the value of each digit, including internal zeros",
+     "topic": "primary.numbers.number-sense-to-10000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.adds-or-subtracts-in-wrong-place",
+    "mc.add-sub.drops-final-carry"
+   ],
+   "standards": [
+    "4.NBT.B.4",
+    "4.NBT.A.1",
+    "4.4A",
+    "MA.3.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "extend-large-numbers",
+   "stage": 2,
+   "order": 14,
+   "title": "Extend the routine across the thousands period to 5- and 6-digit addends written with commas (sums up to 1,000,000)",
+   "new_element": "Running the column routine across the comma-separated thousands period",
+   "cases": "Grade 4 tier: 5- and 6-digit addends of unequal length, sums up to 1,000,000; regrouping in the thousands, ten-thousands and hundred-thousands; items rewritten from horizontal form with commas (48,706 + 7,589 = 56,295; 356,817 + 47,295 = 404,112; 268,459 + 731,541 = 1,000,000); internal zeros. No calculator.",
+   "prior": [
+    {
+     "skill": "Thousands column in alignment and regrouping",
+     "topic": "subgoal:extend-four-digit",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read and write numbers to 1,000,000 with comma separators and name each digit's value (4.NBT.A.2)",
+     "topic": "primary.numbers.number-sense-to-1000000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.add-sub.comma-breaks-regrouping",
+    "mc.add-sub.comma-counted-as-place"
+   ],
+   "standards": [
+    "4.NBT.B.4",
+    "4.4A"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "mixed-case-fluency",
+   "stage": 2,
+   "order": 15,
+   "title": "Choose and execute the right regroupings reliably on interleaved mixed cases (mastery gate)",
+   "new_element": "Discriminating which columns need regrouping under interleaved (non-blocked) practice",
+   "cases": "Two addends; interleave no regrouping, one regrouping, zero result digits, cascades, new leading places and unequal lengths across both tiers, sums up to 1,000,000 (243 + 126, 246 + 124, 999 + 1, 785 + 437, 356,817 + 47,295). No calculator.",
+   "prior": [
+    {
+     "skill": "All stage-2 cases, align-by-place through extend-large-numbers",
+     "topic": "subgoal:extend-large-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.add-sub.drops-composed-ten",
+    "mc.add-sub.carries-without-threshold"
+   ],
+   "standards": [
+    "4.NBT.B.4",
+    "3.NBT.A.2",
+    "3.4A",
+    "4.4A",
+    "MA.3.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "chain-digit-sums",
+   "stage": 2,
+   "order": 16,
+   "title": "Optional branch (outside the mastery gate): add a column of 3-4 single digits plus an incoming unit of up to 3 mentally, totals up to 39",
+   "new_element": "Mental sum of 3-4 one-digit addends beyond 20, with an incoming unit greater than 1",
+   "cases": "Three or four one-digit addends (8 + 7 + 9 = 24; 9 + 8 + 7 + 6 = 30), with and without an incoming 1, 2 or 3 (2 + 6 + 5 + 7 = 20; 3 + 9 + 9 + 9 + 9 = 39, the maximum four-addend column). Grade 2 supporting alignment (2.NBT.B.6) for the column sums that occur in four two-digit addends. No calculator.",
+   "prior": [
+    {
+     "skill": "Add the incoming 1",
+     "topic": "subgoal:add-incoming-unit",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Recall sums of two one-digit numbers (totals 0-18)",
+     "topic": "primary.numbers.addition-across-ten",
+     "level": "automatic",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.add-sub.always-carries-one",
+    "mc.add-sub.counts-by-ones-instead-of-strategy",
+    "mc.add-sub.loses-running-total"
+   ],
+   "standards": [
+    "2.NBT.B.6",
+    "2.4B"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "multi-addend-regroup",
+   "stage": 2,
+   "order": 17,
+   "title": "Optional branch (outside the mastery gate): add three or four addends in columns, where the regrouped digit can be 2 or 3",
+   "new_element": "A regrouped digit greater than 1",
+   "cases": "Grade 2 cases (2.NBT.B.6, TEKS 2.4B): three 2-digit addends (68 + 57 + 79 = 204: ones total 24, regroup 2 tens); four 2-digit addends, including one that regroups 3 (99 + 99 + 99 + 99 = 396: ones total 36, regroup 3; tens total 3 + 36 = 39). Later-extension case, not part of the Grade 2 alignment: three 3-digit addends with a tens total of 20 or more (Grade 3-4 range). No calculator.",
+   "prior": [
+    {
+     "skill": "Cascading regroupings",
+     "topic": "subgoal:cascading-regroup",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Chain sums of 3-4 one-digit numbers plus an incoming unit up to 3",
+     "topic": "subgoal:chain-digit-sums",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.add-sub.always-carries-one"
+   ],
+   "standards": [
+    "2.NBT.B.6",
+    "2.4B"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "explain-alignment-error",
+   "stage": 3,
+   "order": 18,
+   "title": "Find, explain in place-value terms, and correct an alignment error",
+   "new_element": "Diagnosing an alignment error by tracing which quantity was actually added",
+   "cases": "One planted alignment error with unequal-length addends, starting with no-regrouping items so the error stands alone (352 + 46 = 812; 406 + 32 = 726; 45 + 7 = 115); then a comma misalignment in 5-digit numbers. No calculator.",
+   "prior": [
+    {
+     "skill": "Right-alignment of unequal-length addends",
+     "topic": "subgoal:align-by-place",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Mixed-case fluency",
+     "topic": "subgoal:mixed-case-fluency",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Express a digit's value with its place-value unit",
+     "topic": "primary.numbers.number-sense-to-10000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.restates-or-asserts-instead-of-reason"
+   ],
+   "standards": [
+    "2.NBT.B.9",
+    "4.NBT.A.1",
+    "4.NBT.B.4",
+    "4.4A",
+    "MA.3.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "explain-regrouping-error",
+   "stage": 3,
+   "order": 19,
+   "title": "Find, explain and correct a missing, duplicated or misplaced regrouped unit, using a model as evidence",
+   "new_element": "Diagnosing a regrouping error by checking that each composed unit is counted exactly once and at the right place",
+   "cases": "Regrouped ten dropped (38 + 26 = 54; 47 + 25 = 62); whole column total written (38 + 26 = 514); ones digit regrouped instead of the ten; regrouped unit added twice; cascade missed (195 + 105 = 290); final leading unit lost (785 + 437 = 222). No calculator.",
+   "prior": [
+    {
+     "skill": "Meaning of the regrouping notation",
+     "topic": "subgoal:regroup-notation",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Compose a hundred",
+     "topic": "subgoal:compose-hundred",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Mixed-case fluency",
+     "topic": "subgoal:mixed-case-fluency",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Equal sign as 'the same value as' (1.OA.D.7), taught in Addition within 100 (equal-sign-same-value)",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.labels-as-justification",
+    "mc.reasoning-language.answer-swap-as-error-explanation"
+   ],
+   "standards": [
+    "2.NBT.B.9",
+    "4.NBT.B.4",
+    "4.4A",
+    "MA.3.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "explain-dropped-zero",
+   "stage": 3,
+   "order": 20,
+   "title": "Explain why dropping a zero result digit changes the sum",
+   "new_element": "Diagnosing lost place value when a zero placeholder is left out of the result",
+   "cases": "A 0 left out after a regrouping (46 + 24 written as 7); then items with several zeros (587 + 413 written as 1). No calculator.",
+   "prior": [
+    {
+     "skill": "Zero result digit",
+     "topic": "subgoal:zero-result-digit",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Zero as a placeholder",
+     "topic": "primary.numbers.number-sense-to-1000",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.zero-placeholder-omitted"
+   ],
+   "standards": [
+    "2.NBT.B.9",
+    "4.NBT.B.4",
+    "MA.3.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "estimate-reasonableness",
+   "stage": 3,
+   "order": 21,
+   "title": "Solve a one-step addition context with the algorithm and judge reasonableness with a benchmark-bounds estimate",
+   "new_element": "Using an estimate as a check on an algorithm result",
+   "cases": "Entry checkpoint first (2 items, not new content): write an addition equation for a one-step add-to or put-together story, with a box or letter for the unknown total; below criterion, a short review from Addition within 100 (apply-in-word-problems) before continuing. Then one-step whole-number and whole-dollar contexts ($347 + $289; 385 + 947 people): write the equation, solve with the algorithm, and check with benchmark bounds (347 is between 300 and 400 and 289 between 200 and 300, so the sum is between 500 and 700); rounding to the nearest 10 or 100 is accepted as an alternative, not required. Include worked answers off by a place ($3,237 from adding 2,890 instead of 289) and answers only slightly wrong (not detectable by estimation). Answer key accepts any correct bounds or rounding estimate. No calculator.",
+   "prior": [
+    {
+     "skill": "Represent a one-step add-to or put-together word problem with an addition equation (2.OA.A.1, addition part), taught in Addition within 100 stage 3 (apply-in-word-problems); entry-checked",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Name the hundreds (or thousands) a number lies between from its digits (347 lies between 300 and 400)",
+     "topic": "primary.numbers.number-sense-to-10000",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Round to the nearest ten and hundred (3.NBT.A.1); accepted alternative to bounds, not required",
+     "topic": "primary.numbers.round-to-tens-hundreds",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Mixed-case fluency",
+     "topic": "subgoal:mixed-case-fluency",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.accepts-result-without-size-check",
+    "mc.estimation.estimate-agreement-proves-exact"
+   ],
+   "standards": [
+    "4.OA.A.3",
+    "3.OA.D.8",
+    "3.4B",
+    "3.5A",
+    "4.4G",
+    "MA.K12.MTR.6.1"
+   ],
+   "scope": "core"
+  }
+ ]
+}

@@ -1,0 +1,871 @@
+{
+ "id": "us.algebra.propositional-logic-truth-tables-equivalence-and-indirect-pr",
+ "title": "Propositional logic: truth tables, equivalence and indirect proof",
+ "strand": "Algebra & Modeling",
+ "grade": "HS",
+ "grade_note": "HS Discrete Mathematics (Florida B.E.S.T. Logic and Discrete Theory strand, MA.912.LT.4; typically grades 11-12, after Geometry and Algebra 1). No CCSSM content standard covers propositional logic; the CCSSM link is through MP3 and MP6 only. No TEKS counterpart (TEKS formal logic is limited to Geometry G.4B, owned by 'Logic and formal reasoning').",
+ "scope": "extension",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Translate English statements into symbols with propositional variables and the connectives NOT, AND, OR, XOR, NOR, implies and iff, and translate symbols back into English; state the truth table of each connective; build complete truth tables for compound statements in 2-3 variables; classify a statement as a tautology, a contradiction or a contingency; and decide whether two statements are logically equivalent by checking that they agree in every row."
+  },
+  {
+   "stage": 2,
+   "text": "Show that two statements are equivalent with a chain of named laws (De Morgan, p → q ≡ ~p ∨ q, distributive, double negation, contrapositive), or show they are not with one row, and use the laws to negate compound statements correctly in words; model logic gates, switching networks and search queries as compound statements, find their outputs or matches, and simplify them with equivalences; and test categorical arguments with Euler diagrams, drawing a countermodel diagram for an invalid one."
+  },
+  {
+   "stage": 3,
+   "text": "Translate an English argument into symbols and judge its validity with a truth table, naming the countermodel row when it is invalid; prove conditionals through the contrapositive and claims by contradiction (sqrt(2) is irrational; there are infinitely many primes); and choose between a direct proof, a proof by contraposition and a proof by contradiction for a given claim and justify the choice."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "MP3",
+   "MP6"
+  ],
+  "teks": [],
+  "best": [
+   "MA.912.LT.4.1",
+   "MA.912.LT.4.2",
+   "MA.912.LT.4.4",
+   "MA.912.LT.4.5",
+   "MA.912.LT.4.6",
+   "MA.912.LT.4.8",
+   "MA.912.LT.4.9"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "v2.extension.logical-reasoning",
+   "from_stage": 3,
+   "to_stage": 1,
+   "to_subgoal": "symbolize-statements",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "v2.extension.logical-reasoning",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "conditional-biconditional-tables",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "v2.extension.logical-reasoning",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "equivalence-by-table",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "v2.extension.logical-reasoning",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "euler-diagrams",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "v2.extension.logical-reasoning",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "validity-by-table",
+   "kind": "required",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "v2.extension.logical-reasoning",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "proof-by-contraposition",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-28-square-roots-and-cube-roots",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "sqrt2-irrational",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-17-foundations-of-geometry-definitions-postulates-and-reasoning",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "contradiction-structure",
+   "kind": "required",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "v2.extension.factors-primes",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "infinitely-many-primes",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "proof-by-contraposition",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "symbolize-statements",
+   "stage": 1,
+   "order": 1,
+   "title": "Translate English statements into symbols with propositional variables and connectives, and back",
+   "new_element": "A compound statement as atomic propositions joined by connectives, with one main connective that fixes its logical form",
+   "cases": "Assign a letter to each atomic statement (p: 'It is raining'); write a negated atomic statement with ~ instead of a new letter ('It is not cold' = ~c); 'not', 'and', 'but' (= and), 'or', 'if ... then', 'only if', 'if and only if', 'unless' (p unless q = ~q → p); scope and grouping: 'not both p and q' = ~(p ∧ q) vs 'not p and not q' = ~p ∧ ~q; 'if p and q, then r' = (p ∧ q) → r; symbols back into English; name the main connective; 2-3 variables. 'Either ... or' is flagged as ambiguous until xor-nor. Truth values are not assessed here.",
+   "prior": [
+    {
+     "skill": "Write a conditional in if-then form, including 'q if p' and 'p only if q' (necessary and sufficient readings)",
+     "topic": "v2.extension.logical-reasoning",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Negate a simple statement",
+     "topic": "v2.extension.logical-reasoning",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.de-morgan-without-switching",
+    "mc.geometric-proof.negation-as-independent-variable",
+    "mc.geometric-proof.necessary-sufficient-confused"
+   ],
+   "standards": [
+    "MA.912.LT.4.1",
+    "MP6"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "not-and-or-tables",
+   "stage": 1,
+   "order": 2,
+   "title": "State the truth tables of NOT, AND and inclusive OR",
+   "new_element": "A connective is defined by its truth table: ~p flips the value, p ∧ q is true only when both are true, and p ∨ q (inclusive) is true when at least one is true",
+   "cases": "One-variable table for ~ (2 rows); two-variable tables for ∧ and ∨ in the standard row order TT, TF, FT, FF; inclusive 'or' in mathematics vs exclusive everyday readings; statements about numbers whose truth the student settles first ('7 is prime', '10 is odd').",
+   "prior": [
+    {
+     "skill": "Translate statements into symbols",
+     "topic": "subgoal:symbolize-statements",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Statements have exactly one truth value",
+     "topic": "v2.extension.logical-reasoning",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.or-read-as-exclusive",
+    "mc.linear-equations.and-or-confused"
+   ],
+   "standards": [
+    "MA.912.LT.4.2",
+    "MA.912.LT.4.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "conditional-biconditional-tables",
+   "stage": 1,
+   "order": 3,
+   "title": "State the truth tables of the conditional and the biconditional",
+   "new_element": "Tabular definitions of → (false only in the row p true, q false) and ↔ (true exactly when p and q have the same value)",
+   "cases": "Review of the truth condition of a conditional, now as a 4-row table; both false-hypothesis rows (F → T, F → F are true), explained with the 'broken promise' argument; direction matters: p → q and q → p differ in rows TF and FT; ↔ checked row by row as (p → q) ∧ (q → p).",
+   "prior": [
+    {
+     "skill": "Decide when a conditional is true or false, including false-hypothesis cases",
+     "topic": "v2.extension.logical-reasoning",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Interpret 'if and only if' as both directions",
+     "topic": "v2.extension.logical-reasoning",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Truth tables of ~, ∧, ∨",
+     "topic": "subgoal:not-and-or-tables",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.false-hypothesis-breaks-conditional",
+    "mc.geometric-proof.converse-assumed-true"
+   ],
+   "standards": [
+    "MA.912.LT.4.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "xor-nor",
+   "stage": 1,
+   "order": 4,
+   "title": "Use exclusive OR and NOR, and write them with NOT, AND and OR",
+   "new_element": "Exclusive or p ⊕ q (exactly one is true) and NOR p ↓ q (neither is true) as connectives: p ⊕ q ≡ (p ∨ q) ∧ ~(p ∧ q) and p ↓ q ≡ ~(p ∨ q)",
+   "cases": "'Soup or salad' and 'either ... or, but not both' (XOR) vs inclusive 'or'; 'neither ... nor' (NOR); truth tables of ⊕ and ↓; XOR as ~(p ↔ q); NAND as an optional case; deciding from context which 'or' is meant.",
+   "prior": [
+    {
+     "skill": "Truth tables of ~, ∧, ∨",
+     "topic": "subgoal:not-and-or-tables",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Truth table of ↔",
+     "topic": "subgoal:conditional-biconditional-tables",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.or-read-as-exclusive",
+    "mc.geometric-proof.de-morgan-without-switching"
+   ],
+   "standards": [
+    "MA.912.LT.4.4",
+    "MA.912.LT.4.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "evaluate-compound",
+   "stage": 1,
+   "order": 5,
+   "title": "Find the truth value of a compound statement for given truth values",
+   "new_element": "Evaluating a nested compound statement from the inside out, following the scope of each connective (parentheses first, then ~, then ∧ and ∨, then → and ↔)",
+   "cases": "Given values of p, q, r; 2-4 connectives; negation scope: ~p ∨ q vs ~(p ∨ q); mixed ∧ and ∨ always parenthesized in items; atomic statements about numbers whose values the student settles first ('12 is a multiple of 5').",
+   "prior": [
+    {
+     "skill": "Main connective and grouping",
+     "topic": "subgoal:symbolize-statements",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Truth tables of ~, ∧, ∨, →, ↔",
+     "topic": "subgoal:conditional-biconditional-tables",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "XOR and NOR",
+     "topic": "subgoal:xor-nor",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.group-negation-applied-to-first-letter",
+    "mc.geometric-proof.ignores-grouping-main-connective"
+   ],
+   "standards": [
+    "MA.912.LT.4.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "full-truth-table",
+   "stage": 1,
+   "order": 6,
+   "title": "Build a complete truth table for a compound statement in 2 or 3 variables",
+   "new_element": "Systematic listing of all 2^n truth assignments (4 rows for 2 variables, 8 for 3) with one column for each subformula",
+   "cases": "Standard row order (first variable TTTTFFFF, second TTFFTTFF, third TFTFTFTF); helper columns built from the inside out; 2-variable then 3-variable statements; checking the row count before filling; reading off the rows where a statement is true.",
+   "prior": [
+    {
+     "skill": "Evaluate a compound statement for one assignment",
+     "topic": "subgoal:evaluate-compound",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read and complete a table with labeled rows and columns",
+     "topic": "v2.extension.logical-reasoning",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.truth-table-missing-rows",
+    "mc.geometric-proof.omits-required-truth-table-helper-columns"
+   ],
+   "standards": [
+    "MA.912.LT.4.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "tautology-contradiction",
+   "stage": 1,
+   "order": 7,
+   "title": "Classify a statement as a tautology, a contradiction or a contingency",
+   "new_element": "Classification by the final column: a tautology is true in every row, a contradiction is false in every row, and a contingency is neither",
+   "cases": "p ∨ ~p (tautology); p ∧ ~p (contradiction); (p ∧ q) → p and p → (p ∨ q) (tautologies); [(p → q) ∧ p] → q (the law of detachment as a tautology); [(p → q) ∧ (q → r)] → (p → r) (the law of syllogism); contingencies such as p → q; one false row is enough to deny 'tautology'.",
+   "prior": [
+    {
+     "skill": "Build a complete truth table",
+     "topic": "subgoal:full-truth-table",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Laws of detachment and syllogism as inference rules",
+     "topic": "v2.extension.logical-reasoning",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.examples-as-proof",
+    "mc.geometric-proof.one-false-case-means-contradiction"
+   ],
+   "standards": [
+    "MA.912.LT.4.9",
+    "MA.912.LT.4.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "equivalence-by-table",
+   "stage": 1,
+   "order": 8,
+   "title": "Decide whether two statements are logically equivalent with a truth table",
+   "new_element": "Two statements are logically equivalent (P ≡ Q) exactly when their final columns agree in every row, that is, when P ↔ Q is a tautology; one disagreeing row shows they are not",
+   "cases": "p → q vs ~q → ~p (equivalent); p → q vs q → p and vs ~p → ~q (not); ~(p ∧ q) vs ~p ∧ ~q (not); ~(p ∧ q) vs ~p ∨ ~q (equivalent); a 3-variable pair such as p ∧ (q ∨ r) vs (p ∧ q) ∨ (p ∧ r); a pair that agrees in 3 of 4 rows; equivalence vs equal truth value in one row.",
+   "prior": [
+    {
+     "skill": "Build a complete truth table",
+     "topic": "subgoal:full-truth-table",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Tautology classification",
+     "topic": "subgoal:tautology-contradiction",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Equivalence means agreement in every case, not in one case",
+     "topic": "v2.extension.logical-reasoning",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.expressions.chooses-non-separating-test-value",
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "MA.912.LT.4.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "de-morgan",
+   "stage": 2,
+   "order": 9,
+   "title": "Use De Morgan's laws to negate AND and OR statements",
+   "new_element": "De Morgan's laws: ~(p ∧ q) ≡ ~p ∨ ~q and ~(p ∨ q) ≡ ~p ∧ ~q, used to rewrite the negation of a compound statement in words",
+   "cases": "Both laws verified once by table, then used without a table; everyday sentences ('It is not true that it is cold and windy'); number conditions with boundaries ('not (x > 2 and x < 5)' becomes 'x ≤ 2 or x ≥ 5'); negating 'neither ... nor'; a three-part extension ~(p ∧ q ∧ r).",
+   "prior": [
+    {
+     "skill": "Equivalence by truth table",
+     "topic": "subgoal:equivalence-by-table",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Negate a simple statement, including inequality boundaries",
+     "topic": "v2.extension.logical-reasoning",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.de-morgan-without-switching",
+    "mc.linear-equations.negation-keeps-strictness"
+   ],
+   "standards": [
+    "MA.912.LT.4.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "conditional-as-disjunction",
+   "stage": 2,
+   "order": 10,
+   "title": "Rewrite a conditional as a disjunction and negate a conditional",
+   "new_element": "The conditional law p → q ≡ ~p ∨ q, and from it ~(p → q) ≡ p ∧ ~q (the negation of a conditional is not a conditional)",
+   "cases": "Verify p → q ≡ ~p ∨ q by table; rewrite conditionals in 'or' form ('Either it does not rain, or the game is canceled'); negate conditionals in words ('It rains and the game is not canceled'), contrasted with the false negation 'If it rains, the game is not canceled'; p ↔ q ≡ (p ∧ q) ∨ (~p ∧ ~q).",
+   "prior": [
+    {
+     "skill": "Equivalence by truth table",
+     "topic": "subgoal:equivalence-by-table",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "De Morgan's laws",
+     "topic": "subgoal:de-morgan",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.negates-conditional-as-conditional"
+   ],
+   "standards": [
+    "MA.912.LT.4.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "equivalence-by-laws",
+   "stage": 2,
+   "order": 11,
+   "title": "Show equivalence with a chain of named laws, or refute it with one row",
+   "new_element": "Proving an equivalence by a chain of substitutions, each justified by a named law (double negation, commutative, associative, distributive, De Morgan, conditional law, contrapositive, p ∨ ~p ≡ T, p ∧ ~p ≡ F)",
+   "cases": "Show ~(p → q) ≡ p ∧ ~q; (p → q) ∧ (p → r) ≡ p → (q ∧ r); ~(~p ∨ q) ≡ p ∧ ~q; simplify p ∨ (p ∧ q) to p (absorption, also confirmed by table); claims that are false, refuted with one row instead of a chain; a law table is supplied as a reference.",
+   "prior": [
+    {
+     "skill": "De Morgan's laws",
+     "topic": "subgoal:de-morgan",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Conditional law",
+     "topic": "subgoal:conditional-as-disjunction",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "A conditional is equivalent to its contrapositive",
+     "topic": "v2.extension.logical-reasoning",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Justify each step of a chain with a reason",
+     "topic": "secondary-t6-17-foundations-of-geometry-definitions-postulates-and-reasoning",
+     "level": "accurate",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.logic-law-pattern-scope-ignored",
+    "mc.geometric-proof.false-equivalence-accepted-without-validation"
+   ],
+   "standards": [
+    "MA.912.LT.4.5",
+    "MP3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "logic-gates",
+   "stage": 2,
+   "order": 12,
+   "title": "Model logic gate circuits as compound statements",
+   "new_element": "A logic gate circuit as a compound expression, with 1 for true and 0 for false and each gate (AND, OR, NOT, XOR, NOR; NAND optional) as a connective",
+   "cases": "Compute the output for given inputs; write the expression for a 2-3 gate circuit; draw a circuit from an expression; build the input-output table; design a small circuit from a rule ('the alarm sounds if the door is open and the system is armed, or if there is smoke'); two circuits with the same table are equivalent.",
+   "prior": [
+    {
+     "skill": "Evaluate a compound statement",
+     "topic": "subgoal:evaluate-compound",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "XOR and NOR",
+     "topic": "subgoal:xor-nor",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Translate English rules into symbols",
+     "topic": "subgoal:symbolize-statements",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.gate-signal-path-misread",
+    "mc.geometric-proof.logic-values-added-as-numbers"
+   ],
+   "standards": [
+    "MA.912.LT.4.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "switching-networks",
+   "stage": 2,
+   "order": 13,
+   "title": "Model switching networks with AND (series) and OR (parallel)",
+   "new_element": "Switches in series model ∧ and switches in parallel model ∨; the lamp lights exactly when the network's statement is true",
+   "cases": "Given a network, state when the lamp lights; write its expression; draw a network for an expression; a switch and its complement (p and ~p, which are always in opposite states); simplify a network with the distributive law ((p ∧ q) ∨ (p ∧ r) ≡ p ∧ (q ∨ r) uses fewer switches) or absorption; the two-way hallway light as XOR.",
+   "prior": [
+    {
+     "skill": "Evaluate a compound statement",
+     "topic": "subgoal:evaluate-compound",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Show equivalence with named laws",
+     "topic": "subgoal:equivalence-by-laws",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.and-or-confused",
+    "mc.geometric-proof.negation-as-independent-variable"
+   ],
+   "standards": [
+    "MA.912.LT.4.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "search-queries",
+   "stage": 2,
+   "order": 14,
+   "title": "Write and interpret Boolean search queries",
+   "new_element": "A Boolean search query as a compound condition that selects exactly the records for which it is true",
+   "cases": "AND narrows, OR widens, NOT (AND NOT) excludes; grouping: (cats OR dogs) AND adoption vs cats OR (dogs AND adoption); predict which of a short list of records or titles match; write a query for a stated request; equivalent queries via De Morgan (NOT (cats OR dogs) = NOT cats AND NOT dogs); shade the matching region in a 2- or 3-circle diagram as a support.",
+   "prior": [
+    {
+     "skill": "Translate English into symbols with grouping",
+     "topic": "subgoal:symbolize-statements",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "De Morgan's laws",
+     "topic": "subgoal:de-morgan",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.and-or-confused",
+    "mc.geometric-proof.ignores-grouping-main-connective"
+   ],
+   "standards": [
+    "MA.912.LT.4.4",
+    "MA.912.LT.4.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "euler-diagrams",
+   "stage": 2,
+   "order": 15,
+   "title": "Test categorical arguments with Euler diagrams",
+   "new_element": "Euler diagram test: a categorical argument is valid when every diagram that fits the premises also shows the conclusion; one fitting diagram where the conclusion fails is a countermodel",
+   "cases": "'All A are B' (A inside B), 'No A are B' (separate circles), 'Some A are B' (overlap with a marked point x), 'x is an A' (a point); 2-premise arguments: valid (All A are B; All B are C; so all A are C; All A are B; x is A; so x is B) and invalid (All A are B; x is B; so x is A; Some A are B; Some B are C; so some A are C); draw a second diagram as a countermodel; valid arguments with false premises and invalid ones with true conclusions.",
+   "prior": [
+    {
+     "skill": "Interpret 'all' and 'some' statements over a domain",
+     "topic": "v2.extension.logical-reasoning",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Laws of detachment and syllogism; rejecting invalid forms with a countermodel",
+     "topic": "v2.extension.logical-reasoning",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.single-existential-diagram-as-only-case",
+    "mc.geometric-proof.validity-judged-by-truth"
+   ],
+   "standards": [
+    "MA.912.LT.4.9"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "validity-by-table",
+   "stage": 3,
+   "order": 16,
+   "title": "Judge the validity of an argument with a truth table",
+   "new_element": "Truth-table validity test: an argument is valid exactly when no row makes all premises true and the conclusion false (that is, [premises joined by ∧] → conclusion is a tautology); such a row is a countermodel",
+   "cases": "Translate an English argument into symbols first; valid forms: detachment, syllogism, modus tollens, disjunctive syllogism (p ∨ q, ~p, so q); invalid forms: affirming the consequent and denying the antecedent, with the countermodel row named; 3-variable arguments with 2-3 premises; a valid argument with a false premise; an invalid argument with a true conclusion.",
+   "prior": [
+    {
+     "skill": "Build a complete truth table",
+     "topic": "subgoal:full-truth-table",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Tautology classification",
+     "topic": "subgoal:tautology-contradiction",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Translate English into symbols",
+     "topic": "subgoal:symbolize-statements",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Validity is separate from the truth of the conclusion; modus tollens vs denying the antecedent",
+     "topic": "v2.extension.logical-reasoning",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.false-premise-makes-argument-invalid",
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "MA.912.LT.4.6",
+    "MA.912.LT.4.9",
+    "MA.912.LT.4.1",
+    "MP3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "proof-by-contraposition",
+   "stage": 3,
+   "order": 17,
+   "title": "Prove a conditional by proving its contrapositive",
+   "new_element": "Proof by contraposition: to prove p → q, state ~q → ~p explicitly and prove it directly, which is valid because the two are equivalent",
+   "cases": "'If n^2 is even, then n is even' (prove 'if n is odd, then n^2 is odd' with n = 2k + 1 and (2k + 1)^2 = 2(2k^2 + 2k) + 1); 'If 3n + 2 is odd, then n is odd'; 'If x + y ≥ 10, then x ≥ 5 or y ≥ 5' (negating the 'or' conclusion with De Morgan); 'If ab is even, then a is even or b is even'; the binomial expansion is supplied in the item when the student has not completed polynomial multiplication; claims where a direct proof is awkward.",
+   "prior": [
+    {
+     "skill": "Form the contrapositive and know it is equivalent to the original",
+     "topic": "v2.extension.logical-reasoning",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Write a short direct proof with letters for arbitrary integers (even = 2k, odd = 2k + 1)",
+     "topic": "v2.extension.logical-reasoning",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "De Morgan's laws",
+     "topic": "subgoal:de-morgan",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Equivalence by truth table (p → q ≡ ~q → ~p)",
+     "topic": "subgoal:equivalence-by-table",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Square of a binomial",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.de-morgan-without-switching",
+    "mc.geometric-proof.converse-assumed-true"
+   ],
+   "standards": [
+    "MA.912.LT.4.6",
+    "MA.912.LT.4.8",
+    "MP3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "contradiction-structure",
+   "stage": 3,
+   "order": 18,
+   "title": "Write a short proof by contradiction",
+   "new_element": "Proof by contradiction: assume the negation of the claim, derive a statement together with its negation (r ∧ ~r, a contradiction), and conclude that the claim is true",
+   "cases": "'There is no largest integer'; 'No integer is both even and odd'; 'There is no smallest positive rational number'; 'If a is rational and b is irrational, then a + b is irrational' (assume a + b is rational; negation of a conditional = p ∧ ~q); write-up form 'Assume, for contradiction, that ...' and 'This contradicts ..., so ...'; negations of 'all', 'some' and conditional claims set up correctly; contrasted with proof by contraposition.",
+   "prior": [
+    {
+     "skill": "Negate 'all' and 'some' statements",
+     "topic": "v2.extension.logical-reasoning",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Negate a conditional (p ∧ ~q)",
+     "topic": "subgoal:conditional-as-disjunction",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "A contradiction is false in every row",
+     "topic": "subgoal:tautology-contradiction",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Separate givens from the target and build a justified chain of steps",
+     "topic": "secondary-t6-17-foundations-of-geometry-definitions-postulates-and-reasoning",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.contradiction-confirms-rejected-assumption",
+    "mc.geometric-proof.not-all-means-none",
+    "mc.geometric-proof.contradiction-proof-frame"
+   ],
+   "standards": [
+    "MA.912.LT.4.8",
+    "MA.912.LT.4.6",
+    "MA.912.LT.4.9",
+    "MP3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "sqrt2-irrational",
+   "stage": 3,
+   "order": 19,
+   "title": "Prove that sqrt(2) is irrational",
+   "new_element": "The irrationality argument: assume sqrt(2) = a/b with integers a, b (b ≠ 0) not both even, and show from a^2 = 2b^2 that a and b must both be even",
+   "cases": "Full proof that uses the contraposition lemma 'n^2 even implies n even'; 'not both even' justified by cancelling common factors of 2 (lowest terms is not needed as a separate answer form); first a fill-in-the-step version, then an independent write-up; explain why the same argument fails for sqrt(4) (no contradiction appears); optional case: sqrt(3), with 'n^2 a multiple of 3 implies n a multiple of 3' supplied.",
+   "prior": [
+    {
+     "skill": "Rational numbers as a/b with integers a, b, b ≠ 0; (sqrt(2))^2 = 2; sqrt(2) was stated as irrational without proof",
+     "topic": "secondary-t5-28-square-roots-and-cube-roots",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Lemma: if n^2 is even, then n is even",
+     "topic": "subgoal:proof-by-contraposition",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Proof-by-contradiction structure",
+     "topic": "subgoal:contradiction-structure",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.full-calculator-display-implies-irrationality",
+    "mc.geometric-proof.contradiction-proof-frame",
+    "mc.geometric-proof.step-without-reason"
+   ],
+   "standards": [
+    "MA.912.LT.4.8",
+    "MP3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "infinitely-many-primes",
+   "stage": 3,
+   "order": 20,
+   "title": "Prove that there are infinitely many primes",
+   "new_element": "Euclid's construction: for a supposed complete list of primes p1, ..., pk, the number N = p1 · p2 · ... · pk + 1 leaves remainder 1 when divided by each listed prime, so its prime factors are missing from the list",
+   "cases": "Assume the primes are only p1, ..., pk; build N; N > 1 has a prime factor; that factor cannot be any pi (remainder 1); contradiction. Numerical checks: 2 · 3 + 1 = 7, 2 · 3 · 5 · 7 + 1 = 211 (prime), 2 · 3 · 5 · 7 · 11 · 13 + 1 = 30031 = 59 · 509 (not prime, but its prime factors are new); phrase the claim as 'no finite list contains every prime'.",
+   "prior": [
+    {
+     "skill": "Every whole number greater than 1 is prime or has a prime factor (prime factorization)",
+     "topic": "v2.extension.factors-primes",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Proof-by-contradiction structure",
+     "topic": "subgoal:contradiction-structure",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.factors.euclid-number-always-prime",
+    "mc.factors.euclid-constructs-next-prime"
+   ],
+   "standards": [
+    "MA.912.LT.4.8",
+    "MP3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "choose-proof-method",
+   "stage": 3,
+   "order": 21,
+   "title": "Choose between direct and indirect proof and audit indirect proofs",
+   "new_element": "Choosing a proof method from the claim's form: direct when the hypothesis gives something to compute with, contraposition when the negated conclusion is more concrete than the hypothesis, contradiction for 'not', 'no' and 'infinitely many' claims",
+   "cases": "Sort a mixed set of claims by the most suitable method and justify each choice; prove one claim two ways (direct and by contraposition) and compare; audit flawed indirect proofs: proves the converse, assumes the wrong negation ('none' for 'not all'), reaches a statement that is not a contradiction, or concludes from the assumption itself (circular); a correct proof as a control.",
+   "prior": [
+    {
+     "skill": "Proof by contraposition",
+     "topic": "subgoal:proof-by-contraposition",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Proof by contradiction",
+     "topic": "subgoal:contradiction-structure",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Write a direct proof; audit a proof for circular or unjustified steps",
+     "topic": "v2.extension.logical-reasoning",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.geometric-proof.indirect-proof-wrong-negation-accepted",
+    "mc.geometric-proof.overuses-contradiction"
+   ],
+   "standards": [
+    "MA.912.LT.4.6",
+    "MP3"
+   ],
+   "scope": "state"
+  }
+ ]
+}

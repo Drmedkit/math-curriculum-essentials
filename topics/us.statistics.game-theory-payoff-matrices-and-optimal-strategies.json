@@ -1,0 +1,648 @@
+{
+ "id": "us.statistics.game-theory-payoff-matrices-and-optimal-strategies",
+ "title": "Game theory: payoff matrices and optimal strategies",
+ "strand": "Statistics & Probability",
+ "grade": "HS",
+ "grade_note": "HS Discrete Mathematics (grades 11-12; FL Discrete Mathematics Honors / Mathematics for College Liberal Arts; TX Discrete Mathematics for Problem Solving elective). No CCSSM standard; elective extension content.",
+ "scope": "extension",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Represent two-player games: tell a game against an opponent from a decision against chance, build and read zero-sum payoff matrices and nonzero-sum bimatrices, classify a game as zero-sum or nonzero-sum, mark best responses, decide whether one strategy dominates another, and explain what a mixed strategy is and why predictable play can be exploited. Target: correct on at least 4 of 5 varied items per sub-goal (provisional cutoff, to calibrate in pilot)."
+  },
+  {
+   "stage": 2,
+   "text": "Solve games: remove dominated strategies step by step; find saddle points by comparing maximin with minimax and state the value and both optimal pure strategies; find all pure-strategy equilibria of a bimatrix game by marking best responses; and compute both players' optimal mixed strategies and the value of a 2x2 zero-sum game with no saddle point by equalizing expected payoffs (for example [[5, -1], [-2, 2]] gives Row (2/5, 3/5), Column (3/10, 7/10), value 4/5). Target: at least 90% accuracy on a mixed set of untimed items (provisional cutoff, to calibrate in pilot)."
+  },
+  {
+   "stage": 3,
+   "text": "Justify and apply: use a weighted-average argument to explain why an optimal mixed strategy guarantees the value against any opponent strategy, including a check that (1/3, 1/3, 1/3) is optimal in Rock-Paper-Scissors; tell the equilibrium apart from the best collective outcome in the Prisoner's Dilemma and contrast it with Chicken; and model a sports, business or pricing situation as a game, solve it, make a recommendation and state at least two limits of the model."
+  }
+ ],
+ "standards": {
+  "ccss": [],
+  "teks": [
+   "DMPS.6A",
+   "DMPS.6B",
+   "DMPS.6C",
+   "DMPS.6D",
+   "DMPS.6E",
+   "DMPS.6F",
+   "DMPS.6G",
+   "DMPS.6H",
+   "DMPS.6I",
+   "DMPS.6J",
+   "DMPS.6K"
+  ],
+  "best": [
+   "MA.912.LT.2.7"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t8-19-expected-value-and-probability-distributions",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "mixed-strategy-concept",
+   "kind": "required",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-19-expected-value-and-probability-distributions",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "mixed-expected-payoff",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-19-expected-value-and-probability-distributions",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "guarantee-value",
+   "kind": "required",
+   "role": "component",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t6-08-solving-systems-of-equations-algebra-i",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "equalize-row-optimal",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-20-using-probability-for-decisions",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "mixed-expected-payoff",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-08-solving-systems-of-equations-algebra-i",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "graphical-2xn",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-20-using-probability-for-decisions",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "strategic-vs-chance",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t8-20-using-probability-for-decisions",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "model-and-limits",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t8-09-matrices-operations-and-applications",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "zero-sum-payoff-matrix",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "strategic-vs-chance",
+   "stage": 1,
+   "order": 1,
+   "title": "Recognize a strategic game situation: players whose payoffs depend on each other's choices, unlike a decision against chance",
+   "new_element": "Interdependence: an opponent who chooses and can respond, in contrast to chance outcomes with fixed probabilities",
+   "cases": "(a) Sort scenarios: lottery ticket and insurance (chance) vs penalty kick, two stores setting prices, Rock-Paper-Scissors and sealed bidding (strategic). (b) Name the players, each player's strategies and what the payoff is in each game. (c) Name one-shot vs repeated play; do not analyze it. (d) Vocabulary: player, strategy, outcome, payoff, rational player (aims at its own payoff). Core: two-player games only. No calculator.",
+   "prior": [
+    {
+     "skill": "Lay out a decision as choices you control vs chance outcomes in a table or tree (314 s1-decision-structure)",
+     "topic": "secondary-t8-20-using-probability-for-decisions",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.adaptive-opponent-as-chance"
+   ],
+   "standards": [
+    "MA.912.LT.2.7",
+    "DMPS.6A",
+    "DMPS.6C"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "zero-sum-payoff-matrix",
+   "stage": 1,
+   "order": 2,
+   "title": "Represent a two-player zero-sum game as a payoff matrix of the row player's payoffs",
+   "new_element": "Payoff-matrix convention: rows are Row's strategies, columns are Column's strategies, and each entry is Row's gain, which is Column's loss",
+   "cases": "(a) Build from a verbal rule (matching pennies: Row gets +1 on a match, -1 otherwise). (b) Build from a points or yards context (offense run/pass vs defense run/pass, yards gained). (c) Read an entry and state, in words, what it means for each player. (d) Sizes 2x2, 2x3 and 3x3. (e) Negative entries mean Row loses. Integer payoffs. No calculator.",
+   "prior": [
+    {
+     "skill": "Locate and interpret an entry of a labeled table/matrix, row first then column (303 entry-index, data-matrix)",
+     "topic": "secondary-t8-09-matrices-operations-and-applications",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Players, strategies and payoffs of a strategic situation",
+     "topic": "subgoal:strategic-vs-chance",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.payoff-perspective-mixed",
+    "mc.advanced-algebra.positive-zero-sum-payoff-benefits-both"
+   ],
+   "standards": [
+    "MA.912.LT.2.7",
+    "DMPS.6B",
+    "DMPS.6C"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "bimatrix-zero-sum-classify",
+   "stage": 1,
+   "order": 3,
+   "title": "Represent a nonzero-sum game as a bimatrix of payoff pairs and classify games as zero-sum or nonzero-sum",
+   "new_element": "Bimatrix with (Row's payoff, Column's payoff) in every cell, and the zero-sum test that the two payoffs in every cell add to 0",
+   "cases": "(a) Build a bimatrix from a story (two firms' profits at high or low prices; two drivers). (b) Classify a game by checking every cell. (c) Convert a zero-sum bimatrix to the one-entry form and back. (d) Constant-sum games (market shares that add to 100%) are named as strategically equivalent to zero-sum and are not assessed in the core. (e) Ordinal payoffs (ranks 1-4) are allowed. No calculator.",
+   "prior": [
+    {
+     "skill": "Zero-sum payoff-matrix convention",
+     "topic": "subgoal:zero-sum-payoff-matrix",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.zero-sum-misclassified",
+    "mc.advanced-algebra.zero-sum-from-designated-cell"
+   ],
+   "standards": [
+    "MA.912.LT.2.7",
+    "DMPS.6B",
+    "DMPS.6G"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "best-response",
+   "stage": 1,
+   "order": 4,
+   "title": "Find a player's best response to each pure strategy of the opponent",
+   "new_element": "Best response: the strategy with the best payoff for that player once the opponent's strategy is fixed. Row maximizes its entry; in a zero-sum matrix Column minimizes Row's entry",
+   "cases": "(a) Zero-sum matrix: Row's best response in each column (largest entry) and Column's best response in each row (smallest entry). (b) Bimatrix: compare only the payoffs of the player who is choosing. (c) Ties, giving two best responses. (d) Mark every best response (underline or circle) in every row and column. Sizes 2x2 to 3x3. No calculator.",
+   "prior": [
+    {
+     "skill": "Read zero-sum matrices and bimatrices for each player",
+     "topic": "subgoal:bimatrix-zero-sum-classify",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.column-maximizes-row-payoff",
+    "mc.advanced-algebra.best-response-from-within-cell-comparison"
+   ],
+   "standards": [
+    "MA.912.LT.2.7",
+    "DMPS.6C",
+    "DMPS.6K"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "dominance-compare",
+   "stage": 1,
+   "order": 5,
+   "title": "Decide whether one of a player's strategies dominates another",
+   "new_element": "Strict dominance: strategy A is better than strategy B against every strategy of the opponent, found by comparing two rows (or two columns) entry by entry from the choosing player's view",
+   "cases": "(a) Compare two rows entry by entry (for Row, larger is better). (b) Compare two columns in a zero-sum matrix (for Column, smaller is better). (c) Bimatrix: compare the choosing player's own payoffs. (d) Non-examples where each strategy is better against something, so neither dominates. (e) Dominant strategy: one that dominates all of that player's other strategies. Weak dominance (with ties) is named but not used for removal in the core. No calculator.",
+   "prior": [
+    {
+     "skill": "Best response with the correct direction (Row maximizes, Column minimizes in zero-sum)",
+     "topic": "subgoal:best-response",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.column-maximizes-row-payoff",
+    "mc.advanced-algebra.checks-row-dominance-within-row",
+    "mc.advanced-algebra.dominance-from-single-entries"
+   ],
+   "standards": [
+    "MA.912.LT.2.7",
+    "DMPS.6C"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "mixed-strategy-concept",
+   "stage": 1,
+   "order": 6,
+   "title": "Explain what a mixed strategy is and why a player may need one",
+   "new_element": "Mixed strategy: playing each pure strategy with a chosen probability, so the choice on any single play is unpredictable",
+   "cases": "(a) Write a mixed strategy as a probability vector such as (2/5, 3/5) and check that it is nonnegative and sums to 1. (b) Matching pennies or a penalty kick: a best response can exploit any predictable pure strategy. (c) A pure strategy is the special case (1, 0). (d) How a mixed strategy is carried out: with a random device, not by alternating in a fixed pattern. No calculator.",
+   "prior": [
+    {
+     "skill": "Valid probability distribution: nonnegative probabilities that sum to 1 (313 distribution-concept, validity-check)",
+     "topic": "secondary-t8-19-expected-value-and-probability-distributions",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Best response to a fixed pure strategy",
+     "topic": "subgoal:best-response",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.fifty-fifty-always-optimal",
+    "mc.advanced-algebra.mixed-strategy-as-pattern"
+   ],
+   "standards": [
+    "MA.912.LT.2.7",
+    "DMPS.6C",
+    "DMPS.6E"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "iterated-dominance",
+   "stage": 2,
+   "order": 7,
+   "title": "Reduce a game by removing dominated strategies step by step",
+   "new_element": "Iterated removal: after each removal, recheck both players in the smaller matrix",
+   "cases": "(a) One removal. (b) Alternating row and column removals down to 2x2 or 1x1. (c) Removal that leaves a single cell, which is then the solution. (d) Removal that stops with no further dominance; hand over to the saddle-point or mixed-strategy methods. (e) Bimatrix games, including finding the outcome when both players have a dominant strategy. Strict dominance only in the core. Matrices up to 3x4. No calculator.",
+   "prior": [
+    {
+     "skill": "Strict dominance between two strategies, from each player's view",
+     "topic": "subgoal:dominance-compare",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.column-maximizes-row-payoff",
+    "mc.advanced-algebra.simultaneous-dominance-deletion-observation",
+    "mc.advanced-algebra.dominated-elimination-mistimed"
+   ],
+   "standards": [
+    "MA.912.LT.2.7",
+    "DMPS.6C",
+    "DMPS.6D"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "saddle-point-minimax",
+   "stage": 2,
+   "order": 8,
+   "title": "Find a saddle point with row minima and column maxima (maximin = minimax) and state the value and optimal pure strategies",
+   "new_element": "Minimax test: compare the maximin of the row minima with the minimax of the column maxima. If they are equal, the game has a saddle point (it is strictly determined)",
+   "cases": "(a) Games from 2x2 to 4x4 with a saddle point. (b) No saddle point (maximin < minimax): state that the game is not strictly determined and that the value lies between the two numbers. (c) More than one saddle point, all with the same value. (d) Negative entries. (e) Check that the saddle entry is the smallest in its row and the largest in its column, so each player's strategy is a best response to the other's. No calculator.",
+   "prior": [
+    {
+     "skill": "Best response with the correct direction for each player",
+     "topic": "subgoal:best-response",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Reduce by dominance where it simplifies the matrix (optional first step)",
+     "topic": "subgoal:iterated-dominance",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.pure-saddle-point-always-exists",
+    "mc.advanced-algebra.value-from-largest-entry",
+    "mc.advanced-algebra.maximin-as-value-without-saddle"
+   ],
+   "standards": [
+    "MA.912.LT.2.7",
+    "DMPS.6D"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "pure-nash-equilibrium",
+   "stage": 2,
+   "order": 9,
+   "title": "Find pure-strategy Nash equilibria in a bimatrix game by marking best responses",
+   "new_element": "Equilibrium: a strategy pair in which each strategy is a best response to the other, so neither player gains by changing alone",
+   "cases": "(a) One equilibrium (pricing game). (b) Two equilibria (coordination, stag hunt). (c) No pure equilibrium (matching pennies written as a bimatrix). (d) Connection: the saddle point of a zero-sum game is its equilibrium. (e) Check a proposed pair by testing each player's one-sided changes. Sizes 2x2 and 3x3. No calculator.",
+   "prior": [
+    {
+     "skill": "Mark best responses in a bimatrix",
+     "topic": "subgoal:best-response",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Saddle point as mutual best responses in a zero-sum game",
+     "topic": "subgoal:saddle-point-minimax",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.one-equilibrium-always",
+    "mc.advanced-algebra.equilibrium-as-best-joint-outcome"
+   ],
+   "standards": [
+    "MA.912.LT.2.7",
+    "DMPS.6G",
+    "DMPS.6K"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "mixed-expected-payoff",
+   "stage": 2,
+   "order": 10,
+   "title": "Compute the expected payoff of a mixed strategy against each of the opponent's pure strategies, and find a best response to a known mix",
+   "new_element": "Expected payoff of (p, 1 - p) against one fixed opponent strategy, written as a number or as a linear expression in p",
+   "cases": "(a) Numeric p against each column. (b) An expression in p (against C1: 5p - 2(1 - p) = 7p - 2). (c) Best response to a known opponent mix (Column plays C1 70% of the time: compare Row's pure strategies by expected payoff). (d) Negative payoffs. (e) Entry check before this sub-goal: E(X) for a two-value distribution. Fractions or decimals. No calculator for bare items; calculator allowed for context items.",
+   "prior": [
+    {
+     "skill": "Compute E(X) = sum of x * P(x) for a given distribution, including negative values (313 compute-ev); entry-checked",
+     "topic": "secondary-t8-19-expected-value-and-probability-distributions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Choose the option with the highest expected payoff under a stated objective (314 s2-ev-decision-rule)",
+     "topic": "secondary-t8-20-using-probability-for-decisions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Mixed strategy as a probability vector",
+     "topic": "subgoal:mixed-strategy-concept",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.drops-complementary-term",
+    "mc.probability.wrong-player-probabilities"
+   ],
+   "standards": [
+    "MA.912.LT.2.7",
+    "DMPS.6E",
+    "DMPS.6F"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "equalize-row-optimal",
+   "stage": 2,
+   "order": 11,
+   "title": "Compute Row's optimal mixed strategy and the value of a 2x2 zero-sum game without a saddle point by equalizing expected payoffs",
+   "new_element": "Equalizing: choose p so that Row's expected payoff is the same against both Column strategies; that common payoff is the value of the game",
+   "cases": "(a) Always confirm first that there is no saddle point. (b) Answers with p = 1/2 and with p other than 1/2. (c) Negative, zero and positive values. (d) A 2x2 game left after removing dominated strategies from a larger game. (e) Check that p lies in [0, 1]; a p outside that range means a saddle point or dominance was missed. (f) Optional shortcut formula, used only after the equalizing method is understood. Solve as one linear equation in p, or as a system in p and v. No calculator for integer payoffs.",
+   "prior": [
+    {
+     "skill": "Expected payoff of (p, 1 - p) as a linear expression in p",
+     "topic": "subgoal:mixed-expected-payoff",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solve a linear equation with the variable on both sides, or a 2x2 linear system by substitution (246 stage 2)",
+     "topic": "secondary-t6-08-solving-systems-of-equations-algebra-i",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Saddle-point test (run first)",
+     "topic": "subgoal:saddle-point-minimax",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.equalizing-with-saddle-point",
+    "mc.advanced-algebra.equalizes-own-strategies"
+   ],
+   "standards": [
+    "MA.912.LT.2.7",
+    "DMPS.6F"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "column-optimal-mixed",
+   "stage": 2,
+   "order": 12,
+   "title": "Compute Column's optimal mixed strategy and confirm that it gives the same value",
+   "new_element": "Column's equalizing: choose q so that Row's expected payoff is the same whichever row Row plays; the result equals Row's value (the minimax theorem in the 2x2 case)",
+   "cases": "(a) The same games as for Row. (b) In general q differs from p. (c) Interpretation: Row can guarantee at least the value, and Column can hold Row to it. (d) The value read from Column's side as a loss (or as a gain if it is negative). No calculator.",
+   "prior": [
+    {
+     "skill": "Row's equalizing method",
+     "topic": "subgoal:equalize-row-optimal",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.column-solution-misjudged",
+    "mc.advanced-algebra.game-value-depends-on-solving-player"
+   ],
+   "standards": [
+    "MA.912.LT.2.7",
+    "DMPS.6F"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "graphical-2xn",
+   "stage": 2,
+   "order": 13,
+   "title": "(Extension) Solve a 2 x n zero-sum game graphically by maximizing the lower envelope of Row's expected-payoff lines",
+   "new_element": "Lower envelope of the expected-payoff lines; Row's optimal p is at its highest point",
+   "cases": "2x3 and 2x4 games with no saddle point. Identify the two active columns, then equalize them. m x 2 games for Column work the same way. Graphing technology allowed. Calculator or graphing tool allowed.",
+   "prior": [
+    {
+     "skill": "Equalizing method for 2x2 games",
+     "topic": "subgoal:equalize-row-optimal",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Graph two linear equations and find their intersection (246 stage 2 solve-by-graphing)",
+     "topic": "secondary-t6-08-solving-systems-of-equations-algebra-i",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.graphical-solution-wrong-envelope"
+   ],
+   "standards": [
+    "MA.912.LT.2.7"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "guarantee-value",
+   "stage": 3,
+   "order": 14,
+   "title": "Explain why an optimal mixed strategy guarantees the value whatever the opponent does, and verify a proposed optimal strategy",
+   "new_element": "Guarantee argument: against any opponent mix, Row's expected payoff is a weighted average of equal pure-strategy payoffs, so it equals the value. Verify a proposed strategy by checking it against every pure strategy of the opponent",
+   "cases": "(a) The 2x2 games from stage 2, against an arbitrary opponent mix q. (b) Rock-Paper-Scissors: verify that (1/3, 1/3, 1/3) gives 0 against R, P and S, so the value is 0 and the game is fair. (c) Guarantee vs exploitation: against a known non-optimal opponent, a best response can earn more than the value but can itself be exploited. (d) The value is a long-run average per play; a single play can differ. No calculator.",
+   "prior": [
+    {
+     "skill": "Both players' optimal strategies and the common value",
+     "topic": "subgoal:column-optimal-mixed",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Interpret E(X) as the long-run average per trial over independent repetitions (313 long-run-average)",
+     "topic": "secondary-t8-19-expected-value-and-probability-distributions",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.ev-as-guaranteed-outcome",
+    "mc.advanced-algebra.minimax-strategy-best-against-every-opponent"
+   ],
+   "standards": [
+    "MA.912.LT.2.7",
+    "DMPS.6E",
+    "DMPS.6F"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "prisoners-dilemma",
+   "stage": 3,
+   "order": 15,
+   "title": "Analyze the Prisoner's Dilemma: a dominant-strategy equilibrium that is worse for both players than mutual cooperation",
+   "new_element": "Individual vs collective optimality: an equilibrium outcome that both players would rather change together",
+   "cases": "(a) Classic prison-years version (negative payoffs). (b) Pricing duopoly (6, 6), (2, 8), (8, 2), (4, 4). (c) Arms races, advertising, climate agreements, doping in sport. (d) Recognize the pattern from ordinal ranks (temptation > reward > punishment > sucker's payoff). (e) Repeated play and enforceable agreements are named as ways out; they are not analyzed formally. No calculator.",
+   "prior": [
+    {
+     "skill": "Pure-strategy equilibria by best responses",
+     "topic": "subgoal:pure-nash-equilibrium",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Dominant strategies and iterated removal in bimatrix games",
+     "topic": "subgoal:iterated-dominance",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.equilibrium-as-best-joint-outcome"
+   ],
+   "standards": [
+    "MA.912.LT.2.7",
+    "DMPS.6H",
+    "DMPS.6J",
+    "DMPS.6K"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "chicken-game",
+   "stage": 3,
+   "order": 16,
+   "title": "Analyze the game of Chicken and contrast it with the Prisoner's Dilemma",
+   "new_element": "Chicken structure: no dominant strategy, two pure equilibria in which one player gives way, and a disastrous outcome if both refuse",
+   "cases": "(a) Driving game: (0, 0), (-1, 1), (1, -1), (-10, -10). (b) Labor strikes, brinkmanship, budget standoffs, merging traffic. (c) Compare with the Prisoner's Dilemma by marking best responses. (d) Discuss commitment (visibly giving up the option to swerve) as a way to win. (e) Optional, not assessed: Chicken's mixed-strategy equilibrium. No calculator.",
+   "prior": [
+    {
+     "skill": "Pure-strategy equilibria by best responses",
+     "topic": "subgoal:pure-nash-equilibrium",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Prisoner's Dilemma structure",
+     "topic": "subgoal:prisoners-dilemma",
+     "level": "accurate",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.dominant-strategy-assumed",
+    "mc.advanced-algebra.equilibrium-as-best-joint-outcome"
+   ],
+   "standards": [
+    "MA.912.LT.2.7",
+    "DMPS.6I",
+    "DMPS.6J",
+    "DMPS.6K"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "model-and-limits",
+   "stage": 3,
+   "order": 17,
+   "title": "Model a sports, business or pricing situation as a game, solve it and state the model's limits",
+   "new_element": "Full modeling cycle for a strategic situation, ending in a recommendation qualified by the model's assumptions",
+   "cases": "(a) Sports: penalty kick or run/pass with scoring or success probabilities as payoffs (zero-sum, mixed strategy). (b) Business: pricing or advertising (bimatrix, equilibrium, Prisoner's Dilemma check). (c) Choose the solution method (dominance, saddle point, equalizing, best responses) from the matrix. (d) Limits: estimated payoff numbers; players assumed rational and payoff-maximizing; one-shot vs repeated play; more than two players; communication or binding agreements; risk preference (the expected-value-maximizer assumption). (e) Compare the model's prediction with supplied observed behavior (such as published kick-direction data). Calculator allowed.",
+   "prior": [
+    {
+     "skill": "Guarantee interpretation of the value and optimal mixed strategies",
+     "topic": "subgoal:guarantee-value",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Prisoner's Dilemma and Chicken as named game models",
+     "topic": "subgoal:chicken-game",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Audit the assumptions behind an expected-value comparison and explain how risk preference can change a choice (314 s2-assumption-audit, s3-risk-preference)",
+     "topic": "secondary-t8-20-using-probability-for-decisions",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.transfers-game-strategy-across-model-assumptions",
+    "mc.probability.uncertain-inputs-treated-as-exact"
+   ],
+   "standards": [
+    "MA.912.LT.2.7",
+    "DMPS.6A",
+    "DMPS.6J"
+   ],
+   "scope": "state"
+  }
+ ]
+}

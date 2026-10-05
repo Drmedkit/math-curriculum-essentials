@@ -1,0 +1,1312 @@
+{
+ "id": "secondary-t8-02-graphing-trigonometric-functions",
+ "title": "Graphing trigonometric functions and modeling periodic phenomena",
+ "strand": "Functions & Trigonometry",
+ "grade": "HS",
+ "grade_note": "HS Algebra 2 to Precalculus, pathway-dependent. Sine/cosine graphs with amplitude, period, midline, frequency and sinusoidal modeling are CCSS Algebra II (F-IF.C.7.e, F-TF.B.5). Combined scaling with phase shift (factoring bx - c with b != 1) appears in some Algebra II courses and in Precalculus (TX Precalculus P.2F, P.2G, P.2I, P.2O; FL MA.912.T.3). Tangent graphing and asymptotes are a Precalculus component or an Algebra II extension; secant, cosecant and cotangent graphs are state-only (TX P.2F/P.2I, FL MA.912.T.3.2).",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Given y = a sin(b(x - h)) + k or y = a cos(b(x - h)) + k (a != 0, b != 0, radian axis), identify the amplitude |a|, the midline y = k (vertical shift), the period 2pi/|b|, the frequency |b|/(2pi) = 1/period and the phase shift h with its direction, and predict how changing one parameter changes the graph."
+  },
+  {
+   "stage": 2,
+   "text": "(a) Sketch y = a sin(b(x - h)) + k and the cosine form by hand over at least one period on a radian axis, rewriting bx - c as b(x - c/b) and marking the midline, maximum, minimum and five key points; (b) derive one valid sine or cosine equation from a graph, a table of values or a written description of its features, accepting equivalent forms; (c) graph y = tan x and transformed a tan(b(x - h)) + k between adjacent asymptotes (and, for Texas and Florida, y = sec x, csc x and cot x from their reciprocals); (d) state each graph's key features (domain, range, intercepts, increasing/decreasing and positive/negative intervals, relative extrema, symmetry, period, midline, amplitude or vertical scale factor, asymptotes) in interval, inequality or set notation, checking complex cases with graphing technology."
+  },
+  {
+   "stage": 3,
+   "text": "Use the unit circle and tan x = sin x / cos x to justify why sine and cosine are defined for all real numbers and have no asymptotes (boundedness excludes vertical asymptotes; persistent oscillation excludes horizontal ones) while tangent excludes x = pi/2 + n pi (n an integer) and has vertical asymptotes there, and apply this to transformed functions such as y = 2 tan(3(x - pi/6)) + 4; build a sinusoidal model (or a tangent model for a rotating beam) of a periodic phenomenon from its amplitude, frequency or period, midline and starting state, check it against two given data points, and interpret its key features and domain constraints in context units."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSF-IF.C.7.e",
+   "HSF-BF.B.3",
+   "HSF-TF.A.2",
+   "HSF-TF.A.4",
+   "HSF-TF.B.5",
+   "HSF-IF.B.4",
+   "HSF-IF.B.5"
+  ],
+  "teks": [
+   "P.2F",
+   "P.2G",
+   "P.2I",
+   "P.2O"
+  ],
+  "best": [
+   "MA.912.T.3.1",
+   "MA.912.T.3.2",
+   "MA.912.T.3.3"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "parent-graphs",
+   "kind": "required",
+   "role": "foundation",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t7-11-transformations-of-functions-general",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "midline",
+   "kind": "required",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t7-21-function-notation-and-analysis-advanced",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "key-features",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-04-trigonometric-identities",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "reciprocal-graphs",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "radian-axis",
+   "stage": 1,
+   "order": 1,
+   "title": "Place and read rational multiples of pi on a radian-scaled x-axis",
+   "new_element": "A horizontal axis scaled in rational multiples of pi",
+   "cases": "Ticks every pi/6, pi/4 or pi/2; positive and negative inputs; two full cycles (-2pi to 2pi); integer-scaled axes (period 4) for contrast. No calculator.",
+   "prior": [
+    {
+     "skill": "Plot and read points in all four quadrants",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Radian measure of an angle as a real-number input",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Radian as arc length over radius",
+     "topic": "secondary-t6-27-arc-length-and-sector-area",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.fractions-concept.larger-denominator-larger-fraction",
+    "mc.trig-functions.pi-as-one-unit-on-axis"
+   ],
+   "standards": [
+    "HSF-TF.A.2",
+    "HSF-IF.C.7.e",
+    "P.2G"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "pi-arithmetic",
+   "stage": 1,
+   "order": 2,
+   "title": "Compute with rational multiples of pi (2pi/b, quarter period, sums of pi-fractions)",
+   "new_element": "Treating pi as a unit inside fraction arithmetic",
+   "cases": "2pi divided by an integer or unit fraction; one quarter of a period; sums and differences such as pi/4 + pi/6; h + T/4 steps. No calculator.",
+   "prior": [
+    {
+     "skill": "Fraction and signed-number operations",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Combine like terms",
+     "topic": "secondary-t5-18-expressions-expand-and-factor",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.fraction-ops.adds-or-subtracts-denominators",
+    "mc.fraction-ops.multiplies-by-divisor-without-inverting"
+   ],
+   "standards": [
+    "HSF-IF.C.7.e",
+    "P.2G"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "parent-graphs",
+   "stage": 1,
+   "order": 3,
+   "title": "Unwrap unit-circle coordinates into the parent graphs y = sin x and y = cos x",
+   "new_element": "Plotting unit-circle coordinates against the angle to obtain a periodic function graph",
+   "cases": "[0, 2pi] first with the five quadrantal key points of each parent; then periodic extension to negative inputs and a second cycle ([-2pi, 2pi], nine quarter-period points); range [-1, 1]; period 2pi, explained by the unit-circle point returning after a full turn. No calculator.",
+   "prior": [
+    {
+     "skill": "Sine and cosine as unit-circle coordinates for any real input",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Sine and cosine at quadrantal angles",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Radian-scaled axis",
+     "topic": "subgoal:radian-axis",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.every-sinusoid-starts-at-origin",
+    "mc.functions-concept.sine-graph-as-circular-path"
+   ],
+   "standards": [
+    "HSF-TF.A.2",
+    "HSF-IF.C.7.e",
+    "P.2F",
+    "MA.912.T.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "midline",
+   "stage": 1,
+   "order": 4,
+   "title": "Midline y = k as the vertical shift of y = sin x + k and y = cos x + k",
+   "new_element": "Midline as the vertical center of a periodic graph",
+   "cases": "k positive, negative and zero; from an equation; from a graph whose midline is already drawn and labelled (interpret the vertical translation); resulting maximum and minimum. Deriving an unknown midline from a graph's extrema is reserved for recover-midline (stage 2).",
+   "prior": [
+    {
+     "skill": "Parent sine and cosine graphs",
+     "topic": "subgoal:parent-graphs",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Vertical translation f(x) + k",
+     "topic": "secondary-t7-11-transformations-of-functions-general",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.inside-outside-confusion",
+    "mc.trig-functions.midline-is-x-axis",
+    "mc.trig-functions.minimum-as-midline"
+   ],
+   "standards": [
+    "HSF-IF.C.7.e",
+    "HSF-BF.B.3",
+    "HSF-TF.B.5",
+    "P.2G"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "amplitude",
+   "stage": 1,
+   "order": 5,
+   "title": "Amplitude |a| as the distance from the midline to a maximum",
+   "new_element": "Amplitude |a| as the nonnegative vertical distance from the midline to a maximum",
+   "cases": "From an equation: a > 1, 0 < a < 1 (a positive first); combined with k; resulting maximum k + |a| and minimum k - |a|. Recovering the amplitude from a graph's extrema alone is reserved for recover-amplitude.",
+   "prior": [
+    {
+     "skill": "Midline",
+     "topic": "subgoal:midline",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Vertical stretch k f(x)",
+     "topic": "secondary-t7-11-transformations-of-functions-general",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Signed differences and absolute value",
+     "topic": "secondary-t5-07-negative-numbers-and-the-number-line",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.amplitude-as-maximum"
+   ],
+   "standards": [
+    "HSF-IF.C.7.e",
+    "HSF-BF.B.3",
+    "HSF-TF.B.5",
+    "P.2G"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "period",
+   "stage": 1,
+   "order": 6,
+   "title": "Period 2pi/|b| of y = sin(bx) and y = cos(bx)",
+   "new_element": "Period as 2pi/|b| (larger |b| compresses the graph)",
+   "cases": "From an equation: b integer > 1, b = 1/2, b = pi (period 2). The inverse direction (period or graph given, b asked) is reserved for recover-period.",
+   "prior": [
+    {
+     "skill": "pi-fraction arithmetic",
+     "topic": "subgoal:pi-arithmetic",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Radian-scaled axis",
+     "topic": "subgoal:radian-axis",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Horizontal stretch f(kx)",
+     "topic": "secondary-t7-11-transformations-of-functions-general",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.horizontal-scale-not-reciprocal",
+    "mc.functions-concept.period-equals-sine-coefficient"
+   ],
+   "standards": [
+    "HSF-IF.C.7.e",
+    "HSF-BF.B.3",
+    "HSF-TF.B.5",
+    "P.2G"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "frequency",
+   "stage": 1,
+   "order": 7,
+   "title": "Frequency f = 1/period = |b|/(2pi) and b from a given frequency",
+   "new_element": "Frequency as cycles per unit of input, the reciprocal of the period (|b| = 2pi f for sine and cosine)",
+   "cases": "From an equation to frequency (y = sin(4pi t): f = 2 cycles per unit); from a stated frequency or 'cycles per minute' to |b|; period given in context units (seconds, hours, days) to frequency; frequencies below 1 (one cycle every 12 hours = 1/12 cycle per hour); frequency versus angular coefficient b distinguished. No calculator.",
+   "prior": [
+    {
+     "skill": "Period 2pi/|b|",
+     "topic": "subgoal:period",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Reciprocals and unit rates with fractions",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.frequency-confused-with-period",
+    "mc.trig-functions.frequency-as-b"
+   ],
+   "standards": [
+    "HSF-TF.B.5",
+    "MA.912.T.3.1",
+    "P.2O"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sign-reflection",
+   "stage": 1,
+   "order": 8,
+   "title": "Negative a or b as reflections, while amplitude and period stay positive",
+   "new_element": "Reflection effect of a negative coefficient sign",
+   "cases": "a < 0 with b > 0 first, then b < 0, read from the graphs: the cosine graph is symmetric about the y-axis, so cos(-x) = cos x (even) and -3 acts like 3 inside cosine; the sine graph is symmetric about the origin, so sin(-x) = -sin x (odd); a = 0 and b = 0 excluded. The unit-circle explanation of this parity is the optional extension parity-unit-circle.",
+   "prior": [
+    {
+     "skill": "Amplitude",
+     "topic": "subgoal:amplitude",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Period",
+     "topic": "subgoal:period",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Reflections -f(x) and f(-x)",
+     "topic": "secondary-t7-11-transformations-of-functions-general",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.signed-coefficients-as-amplitude-or-period"
+   ],
+   "standards": [
+    "HSF-BF.B.3",
+    "HSF-IF.C.7.e",
+    "P.2G"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "parity-unit-circle",
+   "stage": 1,
+   "order": 9,
+   "title": "(+) Explain the even/odd behavior of cosine and sine from unit-circle symmetry",
+   "new_element": "Unit-circle reflection argument for parity: the points for x and -x are mirror images across the horizontal axis, (cos x, sin x) and (cos x, -sin x)",
+   "cases": "Parent sine and cosine; then tangent as a quotient (tan(-x) = -tan x); used to justify the reflections read from graphs in sign-reflection",
+   "prior": [
+    {
+     "skill": "Sign and reflection read from graphs",
+     "topic": "subgoal:sign-reflection",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Sine and cosine as unit-circle coordinates for any real input",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.parity-restricted-to-polynomials",
+    "mc.trig-functions.negation-as-y-axis-reflection"
+   ],
+   "standards": [
+    "HSF-TF.A.4"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "phase-shift",
+   "stage": 1,
+   "order": 10,
+   "title": "Phase shift h in y = sin(x - h): direction and size relative to the parent",
+   "new_element": "Horizontal (phase) shift direction for a periodic graph",
+   "cases": "h positive or negative, h a pi-fraction; sine and cosine; track a parent key point (sine zero at 0, cosine max at 0). No calculator.",
+   "prior": [
+    {
+     "skill": "Horizontal translation f(x + k)",
+     "topic": "secondary-t7-11-transformations-of-functions-general",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Parent sine and cosine graphs",
+     "topic": "subgoal:parent-graphs",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "pi-fraction arithmetic",
+     "topic": "subgoal:pi-arithmetic",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.wrong-sign-zero-factor"
+   ],
+   "standards": [
+    "HSF-BF.B.3",
+    "P.2G",
+    "MA.912.T.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "four-parameters",
+   "stage": 1,
+   "order": 11,
+   "title": "Distinguish all four parameters in y = a sin(b(x - h)) + k and predict the effect of changing one",
+   "new_element": "Coordinating the four parameters in one model form",
+   "cases": "Equation to features; one changed parameter to graph change; graph pairs stated to differ in exactly one parameter, with a > 0 and b > 0 stipulated whenever a parameter's value (not only its magnitude) is asked",
+   "prior": [
+    {
+     "skill": "Midline",
+     "topic": "subgoal:midline",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Amplitude",
+     "topic": "subgoal:amplitude",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Period",
+     "topic": "subgoal:period",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Sign and reflection",
+     "topic": "subgoal:sign-reflection",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Phase shift",
+     "topic": "subgoal:phase-shift",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.sinusoid-parameters-assigned-to-wrong-features"
+   ],
+   "standards": [
+    "HSF-BF.B.3",
+    "HSF-IF.C.7.e",
+    "HSF-TF.B.5",
+    "P.2G",
+    "MA.912.T.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "unfactored-phase",
+   "stage": 2,
+   "order": 12,
+   "title": "Read the phase shift from an unfactored argument: bx - c = b(x - c/b)",
+   "new_element": "Factoring out b to expose the true horizontal shift c/b",
+   "cases": "b = 2, 3, 1/2; c a pi-multiple; already factored versus not; sign of c. No calculator.",
+   "prior": [
+    {
+     "skill": "Phase shift in factored form",
+     "topic": "subgoal:phase-shift",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Factor a coefficient out of a linear expression",
+     "topic": "secondary-t5-18-expressions-expand-and-factor",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solve bx - c = 0",
+     "topic": "secondary-t5-30-solving-linear-equations",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.zero-of-bx-c-as-c"
+   ],
+   "standards": [
+    "HSF-BF.B.3",
+    "P.2G"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "graph-sinusoid",
+   "stage": 2,
+   "order": 13,
+   "title": "Graph y = a sin(b(x - h)) + k or the cosine form by hand with a quarter-period grid",
+   "new_element": "Quarter-period grid for placing the five transformed key points",
+   "cases": "Sine versus cosine start points; a < 0; pi-multiple period versus integer period (b = pi/2); h = 0 then h != 0; one cycle, then periodic extension; by hand for simple cases. No calculator.",
+   "prior": [
+    {
+     "skill": "Four parameters",
+     "topic": "subgoal:four-parameters",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Unfactored phase shift",
+     "topic": "subgoal:unfactored-phase",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Five key points of the parents",
+     "topic": "subgoal:parent-graphs",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Map points under translations, stretches and reflections",
+     "topic": "secondary-t7-11-transformations-of-functions-general",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.ignores-rising-vs-falling",
+    "mc.trig-functions.key-points-pi-over-2-apart",
+    "mc.trig-functions.every-sinusoid-starts-at-origin"
+   ],
+   "standards": [
+    "HSF-IF.C.7.e",
+    "HSF-BF.B.3",
+    "P.2F",
+    "P.2G",
+    "MA.912.T.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "recover-midline",
+   "stage": 2,
+   "order": 14,
+   "title": "Recover the midline k from a graph's extrema",
+   "new_element": "k as the average of maximum and minimum",
+   "cases": "Labelled extrema with integer or half-integer outputs; no midline drawn; y-intercept distractor. No calculator.",
+   "prior": [
+    {
+     "skill": "Midline",
+     "topic": "subgoal:midline",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Average two signed numbers",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.y-intercept-as-vertical-shift"
+   ],
+   "standards": [
+    "HSF-BF.B.3",
+    "HSF-IF.C.7.e",
+    "HSF-TF.B.5",
+    "P.2O"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "recover-amplitude",
+   "stage": 2,
+   "order": 15,
+   "title": "Recover the amplitude from a graph's extrema",
+   "new_element": "The inverse, graph-to-parameter direction: amplitude as (max - min)/2 when only the extrema are known",
+   "cases": "Only max and min given (no midline or equation); positive, negative and mixed output ranges; a > 0 as reconstruction convention. No calculator.",
+   "prior": [
+    {
+     "skill": "Amplitude",
+     "topic": "subgoal:amplitude",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract signed numbers and halve",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.amplitude-as-max-minus-min"
+   ],
+   "standards": [
+    "HSF-BF.B.3",
+    "HSF-IF.C.7.e",
+    "HSF-TF.B.5",
+    "P.2O"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "recover-period",
+   "stage": 2,
+   "order": 16,
+   "title": "Recover the period and b from a graph",
+   "new_element": "The inverse, graph-to-parameter direction: measure T between matching points, then solve b = 2pi/T",
+   "cases": "Consecutive maxima or same-direction midline crossings (matching points one full cycle apart); two consecutive midline crossings as only half a period (zeros only when the midline is y = 0; for a shifted sinusoid such as sin x + 1/2, consecutive zeros are not half a period apart); period given and b asked; periods pi, 2pi, 4pi and integer periods; b > 0 convention. No calculator.",
+   "prior": [
+    {
+     "skill": "Period",
+     "topic": "subgoal:period",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solve a simple quotient equation",
+     "topic": "secondary-t5-30-solving-linear-equations",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.midline-is-x-axis",
+    "mc.trig-functions.half-cycle-as-period"
+   ],
+   "standards": [
+    "HSF-BF.B.3",
+    "HSF-IF.C.7.e",
+    "HSF-TF.B.5",
+    "P.2O"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "recover-phase",
+   "stage": 2,
+   "order": 17,
+   "title": "Recover the phase shift h from a parent-specific anchor point",
+   "new_element": "Choosing a parent-specific anchor point to read h",
+   "cases": "Cosine form anchored at a maximum; sine form anchored at a rising midline crossing; a > 0 and b > 0; 0 <= h < T when one representative is required. No calculator.",
+   "prior": [
+    {
+     "skill": "Phase shift",
+     "topic": "subgoal:phase-shift",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Recover midline",
+     "topic": "subgoal:recover-midline",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Recover period",
+     "topic": "subgoal:recover-period",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.ignores-rising-vs-falling",
+    "mc.trig-functions.midline-is-x-axis"
+   ],
+   "standards": [
+    "HSF-BF.B.3",
+    "HSF-TF.B.5",
+    "P.2O"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "write-equation",
+   "stage": 2,
+   "order": 18,
+   "title": "Write and check one equation for a sinusoidal graph, accepting equivalent forms",
+   "new_element": "Non-uniqueness of a sinusoid's equation (several correct parameter sets)",
+   "cases": "pi-scaled and integer-scaled axes; graph starting at a max (cosine natural) or rising midline crossing (sine natural); compare h with h + T and sine with cosine forms. No calculator.",
+   "prior": [
+    {
+     "skill": "Recover midline",
+     "topic": "subgoal:recover-midline",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Recover amplitude",
+     "topic": "subgoal:recover-amplitude",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Recover period",
+     "topic": "subgoal:recover-period",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Recover phase shift",
+     "topic": "subgoal:recover-phase",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Graph a sinusoid",
+     "topic": "subgoal:graph-sinusoid",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.unique-equation-for-graph"
+   ],
+   "standards": [
+    "HSF-BF.B.3",
+    "HSF-TF.B.5",
+    "P.2O",
+    "MA.912.T.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "graph-from-table-description",
+   "stage": 2,
+   "order": 19,
+   "title": "Graph a sinusoid given by a table of values or a written description of its features",
+   "new_element": "Reading the parameters from a table or a verbal feature list (instead of an equation or a drawn graph) and producing both the graph and one equation",
+   "cases": "Written descriptions ('max 12 at t = 3, min 4, period 8'; 'midline 5, amplitude 2, frequency 1/4 cycle per unit, rising through the midline at t = 0'); tables sampled at quarter-period spacing; tables that start between key points (locate max/min and matching points first); one description that does not fix the phase, where an assumed phase is stated. No calculator for quarter-period tables.",
+   "prior": [
+    {
+     "skill": "Write an equation for a sinusoidal graph",
+     "topic": "subgoal:write-equation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Graph a sinusoid with a quarter-period grid",
+     "topic": "subgoal:graph-sinusoid",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Frequency and period",
+     "topic": "subgoal:frequency",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.first-table-row-must-be-phase-landmark",
+    "mc.trig-functions.half-cycle-as-period"
+   ],
+   "standards": [
+    "MA.912.T.3.2",
+    "HSF-IF.B.4",
+    "HSF-TF.B.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "tan-exclusions",
+   "stage": 2,
+   "order": 20,
+   "title": "Locate tangent's excluded inputs from the zeros of cosine",
+   "new_element": "Excluded inputs of tan x = sin x / cos x where cos x = 0",
+   "cases": "Parent tangent on [-2pi, 2pi]; zeros of tan at multiples of pi versus exclusions at pi/2 + multiples of pi. No calculator.",
+   "prior": [
+    {
+     "skill": "tan x = sin x / cos x on the unit circle",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Zeros of cos x from the parent graph",
+     "topic": "subgoal:parent-graphs",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.reciprocal-asymptotes-wrong-zeros",
+    "mc.functions-concept.undefined-input-gives-zero"
+   ],
+   "standards": [
+    "HSF-TF.A.2",
+    "HSF-IF.C.7.e",
+    "P.2I",
+    "MA.912.T.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "tan-asymptote-behavior",
+   "stage": 2,
+   "order": 21,
+   "title": "Describe tangent's one-sided unbounded behavior near an excluded input (vertical asymptote)",
+   "new_element": "Vertical asymptote as unbounded growth of a quotient whose denominator approaches 0",
+   "cases": "Approach pi/2 from the left and right using quotient signs and a numerical table; repeat at -pi/2. The vertical-asymptote idea is taught here in full; no ancestor is assumed to have taught it.",
+   "prior": [
+    {
+     "skill": "Tangent exclusions",
+     "topic": "subgoal:tan-exclusions",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Sign and size of a quotient with a small denominator",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.connects-across-jump-or-asymptote",
+    "mc.calculus.infinity-as-a-number"
+   ],
+   "standards": [
+    "HSF-IF.C.7.e",
+    "P.2I",
+    "MA.912.T.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "tan-period",
+   "stage": 2,
+   "order": 22,
+   "title": "Tangent's period pi and the period pi/|b| of tan(bx)",
+   "new_element": "Period pi for tangent (versus 2pi for sine and cosine)",
+   "cases": "Parent tangent; tan(bx) for b = 1/2, 1, 2. No calculator.",
+   "prior": [
+    {
+     "skill": "Unit-circle points separated by pi",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Period of sinusoids",
+     "topic": "subgoal:period",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.every-trig-period-2pi"
+   ],
+   "standards": [
+    "HSF-TF.A.4",
+    "HSF-IF.C.7.e",
+    "P.2I"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "tan-graph",
+   "stage": 2,
+   "order": 23,
+   "title": "Graph y = tan x and transformations a tan(b(x - h)) + k between adjacent asymptotes",
+   "new_element": "The tangent branch template (center, two reference points, adjacent asymptotes) and its point-by-point transformed map",
+   "cases": "Parent first, with its template mapped explicitly: center (0, 0), asymptotes x = -pi/2 and x = pi/2, reference points (-pi/4, -1) and (pi/4, 1); tan(pi/4) = 1 is justified because the terminal point lies on the line y = x, so y/x = 1 (no exact coordinates needed). Then one changed parameter at a time. Then the explicit transformed map for b > 0: T = pi/b, center (h, k), adjacent asymptotes x = h - T/2 and x = h + T/2, reference points (h - T/4, k - a) and (h + T/4, k + a). Then one fully worked combined example before independent combined items that change several parameters. Increasing or reflected branches; a called a vertical scale factor, not an amplitude. Recovering a tangent equation from a graph is limited to graphs with the center, an asymptote and a quarter-period reference point marked (a = y_ref - k); recovering the scale from an arbitrary off-center point is excluded. The full exclusion set over all integers is left to transformed-domain. No calculator.",
+   "prior": [
+    {
+     "skill": "Asymptote behavior",
+     "topic": "subgoal:tan-asymptote-behavior",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Tangent period",
+     "topic": "subgoal:tan-period",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "tan at 0 and +/- pi/4",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Graph a sinusoid with point mapping",
+     "topic": "subgoal:graph-sinusoid",
+     "level": "fluent",
+     "role": "transfer"
+    },
+    {
+     "skill": "Map points and vertical lines under translations, stretches and reflections",
+     "topic": "secondary-t7-11-transformations-of-functions-general",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.every-trig-period-2pi",
+    "mc.trig-functions.tangent-bounded-like-sine"
+   ],
+   "standards": [
+    "HSF-IF.C.7.e",
+    "HSF-BF.B.3",
+    "P.2F",
+    "MA.912.T.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "reciprocal-graphs",
+   "stage": 2,
+   "order": 24,
+   "title": "Graph y = csc x, sec x and cot x (and simple transformations) from the graphs of sin, cos and tan",
+   "new_element": "Graphing a reciprocal 1/f from the graph of f: vertical asymptotes at the zeros of f, each max/min of f becomes a relative min/max of a reciprocal branch, and branches stay outside the band between -1 and 1",
+   "cases": "sec x from cos x and csc x from sin x first (U-shaped branches touching the parent at its extrema); cot x = cos x / sin x from the zeros of sin x (asymptotes at n pi, zeros at pi/2 + n pi, decreasing branches, period pi); then simple transformations a csc(b(x - h)) + k with the reciprocal sinusoid drawn as a guide; state domain, range (e.g. (-inf, -1] U [1, inf)), period, symmetry (sec even; csc and cot odd), relative extrema, zeros (cot only) and asymptotes; check with technology. No calculator for parents.",
+   "prior": [
+    {
+     "skill": "Graph a sinusoid",
+     "topic": "subgoal:graph-sinusoid",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Graph tangent and locate vertical asymptotes",
+     "topic": "subgoal:tan-graph",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Definitions sec = 1/cos, csc = 1/sin, cot = cos/sin and their domains",
+     "topic": "secondary-t8-04-trigonometric-identities",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.cotangent-as-shifted-tangent",
+    "mc.trig-functions.reciprocal-keeps-original-range",
+    "mc.trig-functions.reciprocal-asymptotes-wrong-zeros"
+   ],
+   "standards": [
+    "P.2F",
+    "P.2I",
+    "MA.912.T.3.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "key-features",
+   "stage": 2,
+   "order": 25,
+   "title": "State the key features of a trigonometric graph in interval, inequality or set notation",
+   "new_element": "Reporting the repeating key features of a periodic graph over a stated window (and over all reals using the period), in interval, inequality or set-builder notation",
+   "cases": "Sinusoids and tangent (reciprocal functions for TX/FL items): domain and range; zeros and y-intercept; increasing/decreasing and positive/negative intervals over a given window; relative maxima and minima with location and value; symmetry (even/odd); end behavior (keeps oscillating, approaches no value); period, midline, amplitude or vertical scale factor; asymptotes. Windows chosen so key points fall at quadrantal or quarter-period inputs (no (+) special-angle values required). No calculator.",
+   "prior": [
+    {
+     "skill": "Interval notation",
+     "topic": "secondary-t7-21-function-notation-and-analysis-advanced",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Increasing/decreasing and positive/negative intervals; relative extrema",
+     "topic": "secondary-t7-21-function-notation-and-analysis-advanced",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Graph a sinusoid",
+     "topic": "subgoal:graph-sinusoid",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Graph tangent",
+     "topic": "subgoal:tan-graph",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.domain-range-swap",
+    "mc.functions-concept.domain-ignores-excluded-inputs",
+    "mc.functions-concept.one-period-interval-only"
+   ],
+   "standards": [
+    "HSF-IF.B.4",
+    "HSF-IF.C.7.e",
+    "P.2I",
+    "MA.912.T.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "technology-check",
+   "stage": 2,
+   "order": 26,
+   "title": "Check a graphing-technology display against analytically predicted features",
+   "new_element": "Validating a technology graph against predicted period, midline, domain and asymptotes",
+   "cases": "Radian versus degree mode; window showing two periods; connected-mode line at a tangent (or reciprocal) asymptote; sinusoid and tangent examples. Calculator items.",
+   "prior": [
+    {
+     "skill": "Graph a sinusoid",
+     "topic": "subgoal:graph-sinusoid",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Graph tangent",
+     "topic": "subgoal:tan-graph",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Choose a graphing window",
+     "topic": "secondary-t7-21-function-notation-and-analysis-advanced",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.connects-across-jump-or-asymptote"
+   ],
+   "standards": [
+    "HSF-IF.C.7.e",
+    "MA.912.T.3.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "domain-contrast",
+   "stage": 3,
+   "order": 27,
+   "title": "Justify the domains of sine and cosine (all reals) versus tangent (x != pi/2 + n pi)",
+   "new_element": "Describing a two-sided repeating exclusion set (x != pi/2 + n pi, n an integer)",
+   "cases": "Parent functions on the whole real line; unit-circle argument and graph argument; domain versus range distinguished; verbal, set (n an integer, or n in Z once Z is introduced) or interval-union notation over a window",
+   "prior": [
+    {
+     "skill": "Tangent exclusions",
+     "topic": "subgoal:tan-exclusions",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Domain versus range of a function",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Every real angle has a unit-circle point",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.unbounded-range-implies-all-real-domain",
+    "mc.functions-concept.domain-range-swap"
+   ],
+   "standards": [
+    "HSF-TF.A.2",
+    "P.2I",
+    "MA.912.T.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "asymptote-justify",
+   "stage": 3,
+   "order": 28,
+   "title": "Justify why tangent has vertical asymptotes and sine and cosine have no asymptotes",
+   "new_element": "Separating the two no-asymptote arguments for sine and cosine: boundedness rules out vertical asymptotes; persistent nonconstant oscillation rules out horizontal asymptotes",
+   "cases": "Parent functions; one-sided quotient behavior for tangent; two separate arguments for sine and cosine: (1) they are defined and bounded (|y| <= 1) everywhere, so no vertical asymptote; (2) they keep oscillating without settling, e.g. sin(pi/2 + 2n pi) = 1 and sin(3pi/2 + 2n pi) = -1 for arbitrarily large inputs, so no single value is approached and there is no horizontal asymptote (the midline included)",
+   "prior": [
+    {
+     "skill": "Asymptote behavior",
+     "topic": "subgoal:tan-asymptote-behavior",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Domain contrast",
+     "topic": "subgoal:domain-contrast",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Midline and amplitude",
+     "topic": "subgoal:four-parameters",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.periodicity-implies-asymptotes",
+    "mc.functions-concept.midline-as-asymptote",
+    "mc.functions-concept.boundedness-rules-out-asymptote",
+    "mc.trig-functions.reciprocal-asymptotes-wrong-zeros"
+   ],
+   "standards": [
+    "HSF-IF.C.7.e",
+    "P.2I"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "transformed-domain",
+   "stage": 3,
+   "order": 29,
+   "title": "Apply the domain and asymptote argument to transformed functions",
+   "new_element": "Deriving the complete transformed exclusion set by solving b(x - h) = pi/2 + n pi, n an integer, so x = h + (pi/2 + n pi)/b",
+   "cases": "a tan(b(x - h)) + k versus a sin(b(x - h)) + k; tan(2x) halves the asymptote spacing; vertical shift does not move asymptotes; the integer index is written n so it cannot be confused with the vertical shift k",
+   "prior": [
+    {
+     "skill": "Domain contrast",
+     "topic": "subgoal:domain-contrast",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Graph tangent",
+     "topic": "subgoal:tan-graph",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Solve linear equations",
+     "topic": "secondary-t5-30-solving-linear-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "pi-fraction arithmetic",
+     "topic": "subgoal:pi-arithmetic",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.vertical-shift-moves-vertical-asymptotes",
+    "mc.functions-concept.domain-wrong-under-transformation"
+   ],
+   "standards": [
+    "HSF-BF.B.3",
+    "P.2I",
+    "MA.912.T.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "model-sinusoid-context",
+   "stage": 3,
+   "order": 30,
+   "title": "Build a sinusoidal model of a periodic phenomenon from a verbal or tabular description",
+   "new_element": "Translating context quantities (max/min levels, cycle time or frequency, starting state) into the parameters of a sine or cosine model with units",
+   "cases": "Ferris wheel height, tide depth, daylight hours, a spring or pendulum, a rotating beacon's light intensity; midline = average of max and min, amplitude = half the range, b from period or frequency (|b| = 2pi f = 2pi/T); choose cosine when the quantity starts at a max or min (negative a for a min start) and sine when it starts on the midline rising (or falling), or state an assumed phase when none is given; h from a stated starting time; context units and a meaningful domain; check against two given data points; equivalent equations accepted. Calculator allowed only for decimal data.",
+   "prior": [
+    {
+     "skill": "Graph from a table or description",
+     "topic": "subgoal:graph-from-table-description",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Frequency and period",
+     "topic": "subgoal:frequency",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Write and check an equation",
+     "topic": "subgoal:write-equation",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.always-starts-model-at-rising-midline",
+    "mc.trig-functions.amplitude-as-max-minus-min",
+    "mc.functions-concept.period-equals-sine-coefficient"
+   ],
+   "standards": [
+    "HSF-TF.B.5",
+    "P.2O",
+    "MA.912.T.3.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "model-tangent-context",
+   "stage": 3,
+   "order": 31,
+   "title": "Choose and build a tangent model for a rotating-beam situation",
+   "new_element": "Choosing tangent (not a sinusoid) when the quantity is a position along a line swept by a rotating ray, with a vertical scale factor instead of an amplitude",
+   "cases": "Lighthouse or police-light beam on a straight wall at distance D: position = D tan(theta); angle theta = 2pi (rotation rate) t, so b = 2pi times the rotations per unit time; the tangent's own period pi/|b| (frequency f = |b|/pi) is half the rotation period, and only inputs where the beam faces the wall belong to the domain; asymptotes as the beam turns parallel to the wall; contrast with a quantity that should be modeled by sine or cosine. No calculator.",
+   "prior": [
+    {
+     "skill": "Graph a transformed tangent",
+     "topic": "subgoal:tan-graph",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Transformed exclusion set",
+     "topic": "subgoal:transformed-domain",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Build a sinusoidal model",
+     "topic": "subgoal:model-sinusoid-context",
+     "level": "accurate",
+     "role": "transfer"
+    },
+    {
+     "skill": "Tangent as opposite over adjacent in a right triangle",
+     "topic": "secondary-t6-23-right-triangle-trigonometry",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.calls-tangent-stretch-factor-amplitude",
+    "mc.trig-functions.every-trig-period-2pi"
+   ],
+   "standards": [
+    "MA.912.T.3.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "interpret-periodic-model",
+   "stage": 3,
+   "order": 32,
+   "title": "Graph a trigonometric model over its context domain and interpret its key features",
+   "new_element": "Interpreting key features and domain constraints of a trigonometric model in context units to answer and check contextual questions",
+   "cases": "Supplied or self-built models; graph by hand or with technology over the domain the context allows; domain, range and constraints in inequality, interval or set-builder notation; midline as average level, amplitude, period and frequency, times and values of maxima and minima, intercepts, increasing/decreasing and positive/negative intervals, asymptotes where they occur; read threshold times from the graph or technology (exact solving of trig equations belongs to Solving trigonometric equations). Calculator items marked.",
+   "prior": [
+    {
+     "skill": "Key features in interval notation",
+     "topic": "subgoal:key-features",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Build a sinusoidal model",
+     "topic": "subgoal:model-sinusoid-context",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Technology check",
+     "topic": "subgoal:technology-check",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Domain restricted by a context",
+     "topic": "secondary-t7-21-function-notation-and-analysis-advanced",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.context-domain-all-reals",
+    "mc.trig-functions.period-as-time-of-maximum"
+   ],
+   "standards": [
+    "MA.912.T.3.3",
+    "HSF-IF.B.4",
+    "HSF-IF.B.5",
+    "HSF-TF.B.5",
+    "P.2O"
+   ],
+   "scope": "core"
+  }
+ ]
+}

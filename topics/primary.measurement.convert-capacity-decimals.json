@@ -1,0 +1,776 @@
+{
+ "id": "primary.measurement.convert-capacity-decimals",
+ "title": "Convert capacity with decimals",
+ "strand": "Measurement",
+ "grade": "5",
+ "grade_note": "5",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Explain with a model what a decimal capacity means in a smaller unit and back. With a gallon drawn as 4 quarts: 0.5 gal = 2 qt, 1.5 gal = 1 gal 2 qt = 6 qt, 7 qt = 1 gal + 3/4 gal = 1.75 gal, 19 qt = 16 qt + 3 qt = 4.75 gal. With a 1-liter beaker, an enlarged scale or a metric place-value chart: 0.1 L = 100 mL, 0.375 L = 375 mL, 2.05 L = 2 L 50 mL. Success: 4 of 5 model items correct with units (threshold provisional)."
+  },
+  {
+   "stage": 2,
+   "text": "Convert capacities with decimals in both directions within one system, then in mixed customary/metric practice, without a model. Customary: gal and qt in quarters (0.25 to 5 gal, 1 to 20 qt); qt and pt, pt and c in halves (0.5 to 10 of the larger unit, 1 to 20 of the smaller); smaller-unit amounts are always whole numbers (2.25 gal = 9 qt; 7 qt = 1.75 gal; 13 pt = 6.5 qt). Metric: L and mL to thousandths (1.5 L = 1,500 mL; 375 mL = 0.375 L; 50 mL = 0.05 L). Success: at least 9 of 10 (or 90% of 20) correct with units, no counting or drawing, retained after one week (thresholds provisional)."
+  },
+  {
+   "stage": 3,
+   "text": "Check a capacity conversion for a power-of-ten error (tenfold or hundredfold) or a wrong customary factor or direction, using a scaled beaker, a double number line or benchmark containers, and explain the correction; use one conversion plus one subtraction in a real-world problem and check the result (e.g., how many mL remain in a 0.8 L bottle after 300 mL is poured out). Success: correct verdict or answer plus a unit- or model-based justification on 4 of 5 items (threshold provisional)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "5.MD.A.1",
+   "4.MD.A.1",
+   "4.MD.A.2",
+   "5.NBT.A.2",
+   "5.NBT.A.3.a",
+   "5.NBT.A.3.b",
+   "4.NF.C.6"
+  ],
+  "teks": [
+   "5.7",
+   "4.8A",
+   "4.8B",
+   "4.8C",
+   "4.2G",
+   "5.2A",
+   "5.2B",
+   "5.3A"
+  ],
+  "best": [
+   "MA.4.M.1.1",
+   "MA.4.M.1.2",
+   "MA.5.M.1.1",
+   "MA.5.NSO.1.1",
+   "MA.5.NSO.1.3",
+   "MA.5.NSO.1.4"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.measurement.capacity-units-cups-pints-quarts-gallons-ml",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "cust-benchmark-part",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.decimals-place-value",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "cust-benchmark-part",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.fractions.fraction-decimal-simple",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "cust-benchmark-part",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.addition-across-ten",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "cust-whole-plus-part",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.subtraction-across-ten",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "cust-regroup-model",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.multiply-by-10-100-1000",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "metric-l-to-ml",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.divide-by-10-100-1000",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "metric-ml-to-l",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.multiplication-facts-1-10",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "cust-larger-to-smaller",
+   "kind": "recommended",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.mental-subtraction-to-1000",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "multistep-apply",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "cust-benchmark-part",
+   "stage": 1,
+   "order": 1,
+   "title": "Read a benchmark decimal part of a customary unit as smaller units",
+   "new_element": "A decimal part of a unit that is not split into tens, read as a count of the smaller unit",
+   "cases": "0.25 gal = 1 qt, 0.5 gal = 2 qt, 0.75 gal = 3 qt (quarters only for gal); 0.5 qt = 1 pt, 0.5 pt = 1 c (halves only for qt and pt); amounts below one unit only; model: gallon drawn as 4 quart bottles or a gallon strip partitioned into quarts, quart strip in 2 pints, pint strip in 2 cups; fraction label (0.25 gal = 1/4 gal) supplied next to the decimal. Topic entry diagnostic given before this sub-goal: decimals 0.375, 2.05, 1.005, 0.007 and compare 0.25 with 0.5 (thousandths bridge before metric-place-anchor for students who fail).",
+   "prior": [
+    {
+     "skill": "Whole-unit equivalences 1 gal = 4 qt, 1 qt = 2 pt, 1 pt = 2 c (table allowed)",
+     "topic": "primary.measurement.capacity-units-cups-pints-quarts-gallons-ml",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Benchmark equivalents 0.5 = 1/2, 0.25 = 1/4, 0.75 = 3/4",
+     "topic": "primary.fractions.fraction-decimal-simple",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read decimals 0.25, 0.5, 0.75 and compare them with 0.5 and 1 (topic entry diagnostic also checks thousandths)",
+     "topic": "primary.numbers.decimals-place-value",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Fraction as equal parts of one whole",
+     "topic": "primary.fractions.fraction-as-part-of-whole",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.decimal-part-as-smaller-unit"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "4.MD.A.1",
+    "4.NF.C.6",
+    "4.8B",
+    "4.2G",
+    "MA.4.M.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "cust-whole-plus-part",
+   "stage": 1,
+   "order": 2,
+   "title": "Combine whole units and a benchmark decimal part in a customary model",
+   "new_element": "Recombining the converted whole part and the converted decimal part into one amount",
+   "cases": "With the model, totals within 10: gal to qt 1.25 to 2.5 gal in quarter steps; qt to pt and pt to c 1.5 to 4.5 in half steps. Then totals 11 to 20 as a written recombination with the strip available: 3.75 gal = 12 qt + 3 qt = 15 qt; 4.75 gal = 16 qt + 3 qt = 19 qt; 7.5 pt = 14 c + 1 c = 15 c; 9.5 qt = 18 pt + 1 pt = 19 pt. Record as mixed unit (1 gal 2 qt) and single unit (6 qt); the mixed-number label (1 1/2 gal) is supplied next to the model and read, not produced independently. Entry probe on addition within 20 (8 + 3, 12 + 2, 16 + 3, 18 + 1); narrow bridge for students who fail; the load of this sub-goal assumes the probe was passed or the bridge given.",
+   "prior": [
+    {
+     "skill": "cust-benchmark-part",
+     "topic": "subgoal:cust-benchmark-part",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Whole-number larger-to-smaller conversion (2 gal = 8 qt)",
+     "topic": "primary.measurement.capacity-units-cups-pints-quarts-gallons-ml",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Add small whole numbers within 10 (4 + 2, 8 + 1)",
+     "topic": "primary.numbers.addition-to-10",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add a multiple of 2 or 4 and a leftover of 1 to 3 within 20, including across ten (8 + 3, 16 + 3, 18 + 1)",
+     "topic": "primary.numbers.addition-across-ten",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.fraction-ops.mixed-numbers-multiplied-part-by-part",
+    "mc.measurement-units.decimal-part-as-smaller-unit"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "4.MD.A.1",
+    "4.8B",
+    "MA.4.M.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "cust-regroup-model",
+   "stage": 1,
+   "order": 3,
+   "title": "Regroup smaller customary units into full larger units plus a leftover part, with a model",
+   "new_element": "Regrouping a whole number of smaller units into full larger units and a leftover that is a part of one larger unit (the inverse of whole-plus-part)",
+   "cases": "Whole-number smaller-unit amounts within 20. Within 10 with gallon strip or bottles first: 6 qt = 4 qt + 2 qt = 1 gal + 1/2 gal = 1.5 gal; 7 qt = 4 qt + 3 qt = 1.75 gal; 3 qt = 0.75 gal; 5 c = 4 c + 1 c = 2.5 pt; 3 pt = 1.5 qt. Then 11 to 20 as a written decomposition with the strip available (full larger units found by grouping the strip into 4s or 2s): 11 qt = 8 qt + 3 qt = 2.75 gal; 19 qt = 16 qt + 3 qt = 4 gal + 3/4 gal = 4.75 gal; 13 pt = 12 pt + 1 pt = 6.5 qt; 17 c = 16 c + 1 c = 8.5 pt. Leftovers are 1, 2 or 3 fourths of a gallon or one half of a quart or pint; fraction label supplied. Entry probe on decomposition and subtraction within 20 (19 = 16 + __; 11 - 8; 13 - 12); narrow bridge for students who fail; the load of this sub-goal assumes the probe was passed or the bridge given.",
+   "prior": [
+    {
+     "skill": "cust-whole-plus-part",
+     "topic": "subgoal:cust-whole-plus-part",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "cust-benchmark-part, read in reverse (3 qt is 0.75 of a gallon)",
+     "topic": "subgoal:cust-benchmark-part",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Split a number within 10 into a multiple of 2 or 4 plus a leftover using addition facts (7 = 4 + 3)",
+     "topic": "primary.numbers.addition-to-10",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Decompose a number within 20 into a part and a leftover and find the leftover by subtraction, including across ten (19 = 16 + 3; 11 - 8 = 3)",
+     "topic": "primary.numbers.subtraction-across-ten",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.drops-leftover",
+    "mc.measurement-units.decimal-part-as-smaller-unit"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "4.MD.A.1",
+    "4.NF.C.6",
+    "4.8B",
+    "MA.4.M.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "capacity-scale-read",
+   "stage": 1,
+   "order": 4,
+   "title": "Find the value of one interval on a graduated capacity scale and read a level from it",
+   "new_element": "The value of one interval on a graduated scale is found from the labels and the number of intervals between them (not from the number of tick marks)",
+   "cases": "Metric beakers or cylinders labeled every 100 mL with 2, 5 or 10 intervals between labels (50, 20, 10 mL per interval); a zoomed 0-100 mL scale with 10-mL marks; a 0-10 mL syringe or dropper scale with 1-mL marks; customary measuring cup in 1/4 c and a quart pitcher with pint marks; levels on marks only. Given as an entry diagnostic first; students who pass skip the instruction. The diagnostic includes the counting sequences (by 10s, 20s, 50s, 100s to 1,000) and the interval facts 100 / 2 = 50, 100 / 5 = 20, 100 / 10 = 10, checked as 'which count reaches the next label in this many jumps'; students who fail get these facts on a support card and a short counting bridge before reading subdivided scales independently.",
+   "prior": [
+    {
+     "skill": "Recognize liters, milliliters, cups and quarts as capacity units and compare container capacities",
+     "topic": "primary.measurement.capacity-recognize-estimate",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Skip-count by 10s, 20s, 50s and 100s within 1,000 (confirmed by the entry diagnostic; support card if missing)",
+     "topic": "primary.numbers.number-sense-to-1000",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Fraction as equal parts of one whole (1/4 c marks)",
+     "topic": "primary.fractions.fraction-as-part-of-whole",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.data-displays.counting-step-conflicts-with-axis-labels",
+    "mc.count.counts-points-not-intervals"
+   ],
+   "standards": [
+    "4.MD.A.2",
+    "5.MD.A.1",
+    "MA.4.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "metric-place-anchor",
+   "stage": 1,
+   "order": 5,
+   "title": "Match the decimal places of a liter to milliliter amounts",
+   "new_element": "Each decimal place of a liter corresponds to a fixed milliliter value (tenth = 100 mL, hundredth = 10 mL, thousandth = 1 mL)",
+   "cases": "0.1 L = 100 mL and its multiples on a 1-L beaker marked every 100 mL; 0.01 L = 10 mL on an enlarged 0-100 mL scale with 10-mL marks; 0.001 L = 1 mL on an enlarged 0-10 mL scale; mixed amounts such as 0.375 L only on a metric place-value chart (L | tenths | hundredths | thousandths aligned to 1,000 | 100 | 10 | 1 mL), because a beaker with 100-mL marks cannot show 375 mL or 1 mL precisely",
+   "prior": [
+    {
+     "skill": "1 L = 1,000 mL",
+     "topic": "primary.measurement.capacity-units-cups-pints-quarts-gallons-ml",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read and decompose decimals through thousandths (0.375 = 3 tenths 7 hundredths 5 thousandths), confirmed by the topic entry diagnostic; short thousandths bridge before this sub-goal if the source topic stops at hundredths",
+     "topic": "primary.numbers.decimals-place-value",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "capacity-scale-read",
+     "topic": "subgoal:capacity-scale-read",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.wrong-power-of-ten-metric"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "5.NBT.A.3.a",
+    "5.2A",
+    "4.8A",
+    "MA.5.NSO.1.3",
+    "MA.4.M.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "metric-decimal-to-ml-model",
+   "stage": 1,
+   "order": 6,
+   "title": "Express any decimal liter amount as milliliters and as liters plus milliliters with a model",
+   "new_element": "Composing the place-value parts of a decimal liter amount into one milliliter amount",
+   "cases": "(a) one non-zero digit: 0.5 L, 0.03 L, 0.007 L; (b) two non-zero digits: 0.25 L, 0.45 L; (c) three non-zero digits: 0.375 L = 300 + 70 + 5 mL; (d) whole + decimal: 1.2 L, 2.6 L; (e) internal zeros: 2.05 L = 2 L 50 mL = 2,050 mL, 1.005 L; range 0.001 to 10 L; place-value chart for amounts that need hundredths or thousandths",
+   "prior": [
+    {
+     "skill": "metric-place-anchor",
+     "topic": "subgoal:metric-place-anchor",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Whole-number conversion 3 L = 3,000 mL",
+     "topic": "primary.measurement.capacity-units-cups-pints-quarts-gallons-ml",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Decimals through thousandths with internal zeros (entry diagnostic: 2.05, 1.005, 0.007; bridge if missing)",
+     "topic": "primary.numbers.decimals-place-value",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.decimal-part-as-smaller-unit"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "5.NBT.A.3.a",
+    "5.2A",
+    "5.7",
+    "MA.5.NSO.1.3",
+    "MA.4.M.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "cust-larger-to-smaller",
+   "stage": 2,
+   "order": 7,
+   "title": "Convert a decimal customary amount to a smaller unit without a drawing",
+   "new_element": "Turning the model into a procedure: whole part times the factor plus the benchmark part",
+   "cases": "Pair-specific ranges, all results whole numbers within 20: gal to qt from 0.25 to 5 gal in quarter steps (0.75 gal = 3 qt; 1.5 gal = 6 qt; 2.25 gal = 9 qt; 4.75 gal = 19 qt; 5 gal = 20 qt); qt to pt and pt to c from 0.5 to 10 in half steps (0.5 qt = 1 pt; 3.5 qt = 7 pt; 1.5 pt = 3 c; 6.5 pt = 13 c; 9.5 qt = 19 pt). Whole-number and below-one larger-unit amounts are included. Entry probe on x2 and x4 facts (owned by the multiplication facts topic); two-step chains (gal to pt or c) are an optional stretch, owned elsewhere.",
+   "prior": [
+    {
+     "skill": "cust-whole-plus-part",
+     "topic": "subgoal:cust-whole-plus-part",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Facts x2 and x4 (entry probe; targeted practice if the facts have drifted)",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add the whole-part product and the leftover within 20 (16 + 3, 8 + 2)",
+     "topic": "primary.numbers.addition-across-ten",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Customary equivalences (reference table allowed)",
+     "topic": "primary.measurement.capacity-units-cups-pints-quarts-gallons-ml",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.customary-as-base-ten",
+    "mc.measurement-units.wrong-factor-for-unit-pair"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "4.MD.A.1",
+    "5.7",
+    "4.8B",
+    "MA.4.M.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "cust-smaller-to-larger",
+   "stage": 2,
+   "order": 8,
+   "title": "Convert a whole number of smaller customary units to a larger unit with a benchmark decimal result",
+   "new_element": "Turning the regrouping model into a procedure: find the full larger units from the x2 or x4 facts and write the leftover as .25, .5 or .75 of the larger unit",
+   "cases": "Exact inverses of cust-larger-to-smaller: whole-number smaller-unit amounts from 1 to 20. qt to gal with results from 0.25 to 5 gal ending in .25, .5, .75 or whole (3 qt = 0.75 gal; 6 qt = 1.5 gal; 7 qt = 1.75 gal; 18 qt = 4.5 gal; 19 qt = 4.75 gal); c to pt and pt to qt with results from 0.5 to 10 ending in .5 or whole (1 c = 0.5 pt; 5 c = 2.5 pt; 3 pt = 1.5 qt; 13 pt = 6.5 qt; 19 pt = 9.5 qt). Answer in decimal form; equivalent mixed-number form is matched from supplied options, not required.",
+   "prior": [
+    {
+     "skill": "cust-regroup-model",
+     "topic": "subgoal:cust-regroup-model",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "cust-larger-to-smaller",
+     "topic": "subgoal:cust-larger-to-smaller",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiples of 2 and 4 up to 20 from the x2 and x4 facts (largest multiple of 4 not above 19 is 16)",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Leftover of 1, 2 or 3 fourths written as .25, .5, .75 (one half as .5)",
+     "topic": "primary.fractions.fraction-decimal-simple",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.wrong-direction-for-quantity",
+    "mc.measurement-units.decimal-part-as-smaller-unit"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "4.MD.A.1",
+    "4.NF.C.6",
+    "5.7",
+    "4.8B",
+    "MA.4.M.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "metric-l-to-ml",
+   "stage": 2,
+   "order": 9,
+   "title": "Convert liters to milliliters by multiplying by 1,000",
+   "new_element": "Applying the x1,000 decimal shift to a capacity quantity",
+   "cases": "(a) whole + one decimal: 1.5 L, 2.6 L; (b) thousandths: 0.375 L; (c) placeholder zeros: 0.04 L = 40 mL, 0.006 L = 6 mL, 1.205 L; (d) whole liters; range 0.001 to 50 L; no model. Opens with an entry diagnostic (0.375 x 1,000, 0.04 x 1,000, 0.006 x 1,000) and a bridge for students who fail, until the source topic covers decimal inputs.",
+   "prior": [
+    {
+     "skill": "Multiply decimals through thousandths by 1,000 by shifting digits, with placeholder zeros (entry diagnostic; bridge if the source covers whole numbers only)",
+     "topic": "primary.numbers.multiply-by-10-100-1000",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "metric-decimal-to-ml-model",
+     "topic": "subgoal:metric-decimal-to-ml-model",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.appends-zero-to-multiply-by-ten",
+    "mc.decimals.shift-mishandles-zeros"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "5.NBT.A.2",
+    "5.7",
+    "MA.5.NSO.1.1",
+    "MA.4.M.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "metric-ml-to-l",
+   "stage": 2,
+   "order": 10,
+   "title": "Convert milliliters to liters by dividing by 1,000",
+   "new_element": "Reversing the metric conversion: dividing by 1,000 to write mL as decimal liters",
+   "cases": "(a) three-digit mL: 375 mL = 0.375 L; (b) two- and one-digit: 50 mL = 0.05 L, 5 mL = 0.005 L; (c) over 1,000: 1,250 mL = 1.25 L, 1,005 mL = 1.005 L, 3,750 mL; range 1 to 10,000 mL; directions mixed with metric-l-to-ml",
+   "prior": [
+    {
+     "skill": "Divide whole numbers by 1,000 to a decimal result with placeholder zeros",
+     "topic": "primary.numbers.divide-by-10-100-1000",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "metric-l-to-ml",
+     "topic": "subgoal:metric-l-to-ml",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Write decimals through thousandths (covered by the entry diagnostic at metric-place-anchor)",
+     "topic": "primary.numbers.decimals-place-value",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.shift-mishandles-zeros",
+    "mc.measurement-units.wrong-direction-for-quantity",
+    "mc.measurement-units.wrong-power-of-ten-metric"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "5.NBT.A.2",
+    "5.7",
+    "MA.5.NSO.1.1",
+    "MA.4.M.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "mixed-selection",
+   "stage": 2,
+   "order": 11,
+   "title": "Choose system, factor and direction in interleaved customary and metric practice",
+   "new_element": "Selecting the conversion procedure without a blocked-practice cue",
+   "cases": "Interleave all unit pairs and both directions from the four previous sub-goals, each within its own scope (gal<->qt in quarters, 0.25 to 5 gal; qt<->pt and pt<->c in halves, 0.5 to 10; smaller-unit amounts whole numbers 1 to 20; metric to thousandths); customary reference table supplied",
+   "prior": [
+    {
+     "skill": "cust-larger-to-smaller",
+     "topic": "subgoal:cust-larger-to-smaller",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "cust-smaller-to-larger",
+     "topic": "subgoal:cust-smaller-to-larger",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "metric-l-to-ml",
+     "topic": "subgoal:metric-l-to-ml",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "metric-ml-to-l",
+     "topic": "subgoal:metric-ml-to-l",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.reuses-previous-calculation-procedure",
+    "mc.measurement-units.wrong-factor-for-unit-pair"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "4.MD.A.1",
+    "5.7",
+    "4.8B",
+    "MA.4.M.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "magnitude-check",
+   "stage": 3,
+   "order": 12,
+   "title": "Screen a conversion result for plausibility with unit size and benchmark containers",
+   "new_element": "Using a benchmark bound (smaller or larger than one unit, about the size of a known container) as an independent check",
+   "cases": "(a) warm-up direction checks with the known relation 'smaller unit, larger number' (12 pt = 24 qt is impossible); (b) benchmark-bound checks, the new element: wrong answers off by x10, x100, /10 and a wrong answer whose direction looks plausible, judged against a benchmark (more or less than 1 L, more or less than 1/2 L, about a teaspoon, about a gallon jug); a benchmark card is supplied (teaspoon about 5 mL, water bottle about 500 mL = 0.5 L, milk jug 1 gal) whenever the containers are unfamiliar",
+   "prior": [
+    {
+     "skill": "Unit-size relationships: 1 mL is one thousandth of a liter; a larger unit gives fewer units",
+     "topic": "subgoal:metric-place-anchor",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Relative size of capacity units (larger unit, fewer units)",
+     "topic": "primary.measurement.capacity-units-cups-pints-quarts-gallons-ml",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Compare a decimal with the relevant benchmarks 0.001, 0.5 and 1 (is 2.5 mL more or less than 5 mL; is 0.25 L less than 1/2 L)",
+     "topic": "primary.numbers.decimals-place-value",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Compare container capacities (more or less than); benchmark values supplied on a card when unfamiliar",
+     "topic": "primary.measurement.capacity-recognize-estimate",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.accepts-result-without-size-check",
+    "mc.measurement-units.conversion-changes-amount"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "5.NBT.A.3.b",
+    "4.8A",
+    "5.2B",
+    "5.3A",
+    "MA.5.NSO.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "metric-factor-ten-error",
+   "stage": 3,
+   "order": 13,
+   "title": "Diagnose and correct a power-of-ten error (tenfold or hundredfold) in a metric conversion with a scaled model",
+   "new_element": "Explaining which unit relationship a power-of-ten slip violates, and by how much, from the model",
+   "cases": "Tenfold errors in L to mL and mL to L: 0.45 L = 45 mL (correct 450 mL); 375 mL = 3.75 L (divided by 100 instead of 1,000; correct 0.375 L); 2,500 mL = 25 L (divided by 100 instead of 1,000; correct 2.5 L). Hundredfold errors: 0.45 L = 4.5 mL (correct 450 mL); 2,500 mL = 250 L (divided by 10 instead of 1,000; correct 2.5 L). Models: 1-L beaker labeled every 100 mL with 10-mL marks, double number line L/mL, metric place-value chart; milliliter amounts only (no other units)",
+   "prior": [
+    {
+     "skill": "magnitude-check",
+     "topic": "subgoal:magnitude-check",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "metric-place-anchor",
+     "topic": "subgoal:metric-place-anchor",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "capacity-scale-read",
+     "topic": "subgoal:capacity-scale-read",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "metric-ml-to-l",
+     "topic": "subgoal:metric-ml-to-l",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.guesses-conversion-decimal-position"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "5.NBT.A.2",
+    "5.7",
+    "MA.5.NSO.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "customary-wrong-factor",
+   "stage": 3,
+   "order": 14,
+   "title": "Diagnose a wrong customary factor or direction and justify the correction with unit-size reasoning",
+   "new_element": "Justifying factor and direction from 'one larger unit is n times as much as one smaller unit'",
+   "cases": "Errors: factor 2 used for gal to qt, factor 10 used, multiplied instead of divided (12 pt = 24 qt); amounts within the pair-specific ranges of stage 2; models: double number line gal/qt, gallon strip of quarts, two-column table",
+   "prior": [
+    {
+     "skill": "cust-whole-plus-part",
+     "topic": "subgoal:cust-whole-plus-part",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "mixed-selection",
+     "topic": "subgoal:mixed-selection",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Relative size of capacity units (larger unit, fewer units)",
+     "topic": "primary.measurement.capacity-units-cups-pints-quarts-gallons-ml",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.customary-as-base-ten",
+    "mc.measurement-units.wrong-factor-for-unit-pair"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "4.MD.A.1",
+    "4.8A",
+    "4.8B",
+    "MA.4.M.1.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "multistep-apply",
+   "stage": 3,
+   "order": 15,
+   "title": "Use one decimal capacity conversion inside a two-step real-world problem and check the result",
+   "new_element": "Embedding a conversion as one step of a contextual solution, in a common unit",
+   "cases": "Core: one conversion plus one subtraction in a common unit, with friendly numbers (whole quarts within 20, round hundreds of mL within 1,000): 1.5 gal of punch minus 2 qt served (6 qt - 2 qt = 4 qt); a 0.8 L bottle with 300 mL poured out (800 mL - 300 mL = 500 mL); customary first, then metric. Optional stretch (not required for mastery), within the same arithmetic gate: 0.9 L minus two 300-mL pours (900 - 300 - 300 = 300 mL), then the result written back in liters (0.3 L).",
+   "prior": [
+    {
+     "skill": "mixed-selection",
+     "topic": "subgoal:mixed-selection",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "magnitude-check",
+     "topic": "subgoal:magnitude-check",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract round hundreds within 1,000 and whole numbers within 20 (800 - 300, 6 - 2, 18 - 5)",
+     "topic": "primary.numbers.mental-subtraction-to-1000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.arithmetic-on-unconverted-unit-numerals",
+    "mc.reasoning-language.reports-intermediate-result"
+   ],
+   "standards": [
+    "5.MD.A.1",
+    "4.MD.A.2",
+    "5.7",
+    "4.8C",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  }
+ ]
+}

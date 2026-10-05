@@ -1,0 +1,649 @@
+{
+ "id": "secondary-t5-13-volume-of-rectangular-prisms-fractional-edges",
+ "title": "Volume of rectangular prisms with fractional edges",
+ "strand": "Geometry",
+ "grade": "6",
+ "grade_note": "6",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Explain the volume of a right rectangular prism with fractional edge lengths (for example 1 1/2 in × 2 in × 2 1/2 in) by packing it in layers with unit-fraction cubes (for example 1/2-in cubes, each 1/8 in^3), and show that (number of small cubes) × (volume of one small cube) equals length × width × height."
+  },
+  {
+   "stage": 2,
+   "text": "Find the volume of a right rectangular prism whose edge lengths are fractions, mixed numbers or decimals (all in one unit), using V = l × w × h or V = B × h (B = base area), and give the answer in cubic units (for example 2 1/2 in × 3 1/2 in × 2 in = 17 1/2 in^3; 2.5 m × 1.2 m × 0.8 m = 2.4 m^3)."
+  },
+  {
+   "stage": 3,
+   "text": "Justify, with a cube-packing model, why multiplying fractional edge lengths gives the volume; solve real-world problems with fractional and decimal edges, deciding whether the question asks for volume (fill, cubic units) or area (cover, square units) and justifying the unit; and find a missing edge from the volume and the other two edges (or the base area), checking the answer with V = l × w × h."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "6.G.A.2"
+  ],
+  "teks": [
+   "6.8C",
+   "6.8D"
+  ],
+  "best": [
+   "MA.6.GR.2.3"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "v2.extension.volume-foundation",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "unit-fraction-cube-volume",
+   "kind": "required",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.fractions.multiply-fraction-by-fraction",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "count-to-volume",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.fractions.convert-mixed-improper",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "pack-count-fraction-cubes",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "formula-several-fraction-edges",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-04-dividing-fractions-by-fractions",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "missing-edge-from-volume",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "missing-edge-from-volume",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "missing-edge-from-volume",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "unit-fraction-cube-volume",
+   "stage": 1,
+   "order": 1,
+   "title": "Volume of one unit-fraction cube",
+   "new_element": "A cube with unit-fraction edge 1/b as a new measuring unit: b × b × b of them fill one unit cube, so each has volume 1/(b × b × b) cubic unit",
+   "cases": "Edge 1/2 (main case): eight 1/2-in cubes fill a 1-in cube, so each is 1/8 in^3. Then 1/3 (27 per unit cube, 1/27) and 1/4 (64, 1/64). Physical 2×2×2 snap-cube model, then an isometric drawing, then the symbolic form (1/2)^3 = 1 ÷ (2 × 2 × 2). Inches first, centimeters second. Linked to the 2-D analogue: four (1/2 × 1/2)-unit squares per unit square. No calculator.",
+   "prior": [
+    {
+     "skill": "Unit cube = 1 cubic unit; packing without gaps or overlaps (5.MD.C.3)",
+     "topic": "v2.extension.volume-foundation",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Unit fraction 1/b as one of b equal parts of a whole",
+     "topic": "primary.fractions.fraction-as-part-of-whole",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Area model of a fraction product: tiling a unit square with unit-fraction squares (5.NF.B.4.b)",
+     "topic": "primary.fractions.multiply-fraction-by-fraction",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.volume.multiplies-only-two-dimensions",
+    "mc.area-perimeter.gives-side-length-as-square-area"
+   ],
+   "standards": [
+    "6.G.A.2",
+    "MA.6.GR.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "pack-count-fraction-cubes",
+   "stage": 1,
+   "order": 2,
+   "title": "Pack a fractional-edge prism with unit-fraction cubes and count by layers",
+   "new_element": "Converting each fractional edge length into a count of unit-fraction cube edges (2 1/2 in = five 1/2-in edges)",
+   "cases": "(a) Every edge a multiple of 1/2 with the same denominator: 1 1/2 × 2 × 2 1/2 in gives 3 × 4 × 5 = 60 half-inch cubes. (b) Edges in thirds. (c) One edge less than 1 (a 1/2-in-tall box is a single layer). Physical model, then an isometric drawing with hidden cubes, then dimension labels only. Students may write the layer count and intermediate products (cubes per row, per layer, then layers × per layer) on paper; a multiplication chart may be used during the first physical exploration only. At most 120 small cubes. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal: unit-fraction cube volume",
+     "topic": "subgoal:unit-fraction-cube-volume",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Layer structure of a whole-number prism (cubes per layer × number of layers)",
+     "topic": "v2.extension.volume-foundation",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Fraction as a length on a number line, including lengths greater than 1 (inherited through convert-mixed-improper)",
+     "topic": "primary.fractions.fractions-on-number-line",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Rewrite a mixed-number edge as a count of unit fractions (2 1/2 = 5/2, five halves)",
+     "topic": "primary.fractions.convert-mixed-improper",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "One-digit multiplication facts from memory (3.OA.C.7) for cubes per row and per layer",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Multi-factor products of small counts (3 × 4 × 5 = 60), computed correctly with written intermediate products allowed, as in whole-number l × w × h",
+     "topic": "v2.extension.volume-foundation",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.shapes.counts-visible-faces-as-cubes",
+    "mc.volume.fractional-edge-as-whole-cube-count"
+   ],
+   "standards": [
+    "6.G.A.2",
+    "MA.6.GR.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "common-edge-subdivision",
+   "stage": 1,
+   "order": 3,
+   "title": "Choose one small cube edge that fits all three edges",
+   "new_element": "A common length subdivision so that congruent cubes pack the prism exactly",
+   "cases": "Unlike denominators on different edges (1/2, 3/4 and 1 in: use 1/4-in cubes, giving 2, 3 and 4 along the edges). Denominators 2 and 4 first, then 2 and 3. A valid subdivision is supplied at first. The least denominator is not required. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal: pack and count with one denominator",
+     "topic": "subgoal:pack-count-fraction-cubes",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Rename fractions with a supplied common denominator",
+     "topic": "primary.fractions.equivalent-fractions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.volume.unequal-subcube-edges"
+   ],
+   "standards": [
+    "6.G.A.2",
+    "MA.6.GR.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "count-to-volume",
+   "stage": 1,
+   "order": 4,
+   "title": "Convert a small-cube count into volume in the original cubic unit",
+   "new_element": "Volume = (number of small cubes) × (volume of one small cube)",
+   "cases": "60 half-inch cubes give 60 × 1/8 = 60/1 × 1/8 = 60/8 = 7 1/2 in^3. 24 quarter-inch cubes give 24 × 1/64 = 3/8 in^3. At most 120 small cubes. Volumes below and above 1 cubic unit. Equivalent exact answers (60/8, 15/2, 7 1/2) are all accepted; the mixed number is the preferred reporting form, not a requirement. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal: unit-fraction cube volume (a recorded value or diagram may be used)",
+     "topic": "subgoal:unit-fraction-cube-volume",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: small-cube count by layers",
+     "topic": "subgoal:pack-count-fraction-cubes",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply fractions, writing a whole number n as n/1 (60 × 1/8 = 60/1 × 1/8 = 60/8); readiness for the n = n/1 step is checked before this sub-goal",
+     "topic": "primary.fractions.multiply-fraction-by-fraction",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Rewrite an improper fraction as a mixed number when reporting (60/8 = 7 1/2)",
+     "topic": "primary.fractions.convert-mixed-improper",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.bundle-counted-as-one"
+   ],
+   "standards": [
+    "6.G.A.2",
+    "MA.6.GR.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "packing-equals-edge-product",
+   "stage": 1,
+   "order": 5,
+   "title": "Show that packing and multiplying the fractional edges give the same volume",
+   "new_element": "Equivalence of (count × small-cube volume) with the product of the fractional edge lengths",
+   "cases": "Same prism two ways: 60 × 1/8 versus 3/2 × 2 × 5/2 = 60/8. Then a thirds example and an unlike-denominator example (24 × 1/64 versus 1/2 × 3/4 × 1). The model and the written equation side by side. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal: count to volume",
+     "topic": "subgoal:count-to-volume",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply two fractions (equivalent results accepted)",
+     "topic": "primary.fractions.multiply-fraction-by-fraction",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Whole-number V = l × w × h as a product of three edge counts",
+     "topic": "v2.extension.volume-foundation",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.volume.formula-unlinked-to-packing",
+    "mc.volume.packing-and-edge-product-believed-unrelated"
+   ],
+   "standards": [
+    "6.G.A.2",
+    "MA.6.GR.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "formula-one-fraction-edge",
+   "stage": 2,
+   "order": 6,
+   "title": "V = l × w × h with one fractional edge",
+   "new_element": "One fractional factor inside the three-factor volume formula, computed without a cube model",
+   "cases": "One proper-fraction edge with two whole edges (6 × 4 × 1/2, 5 × 3 × 2/3). All edges in the same unit. Customary units (in, ft, yd) first, then cm. Answer in cubic units. The formula V = l × w × h is shown on a reference card for the first items and then faded; mastery is shown without the card (recall expected, as a formula derived in this topic). Stage-2 entry check: whole-number V = l × w × h, accurate and without counting cubes; students who miss it get short practice and are reassessed before fractional items. No calculator.",
+   "prior": [
+    {
+     "skill": "Whole-number V = l × w × h, computed correctly without counting cubes (formula reference allowed at first)",
+     "topic": "v2.extension.volume-foundation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "One-digit multiplication facts from memory (3.OA.C.7)",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Whole number × fraction as a fraction product with n = n/1",
+     "topic": "primary.fractions.multiply-fraction-by-fraction",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: packing equals edge product (why the formula still works)",
+     "topic": "subgoal:packing-equals-edge-product",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.fraction-ops.omits-fractional-factor",
+    "mc.fraction-ops.appends-fractional-factor-to-whole-product"
+   ],
+   "standards": [
+    "6.G.A.2",
+    "6.8D",
+    "MA.6.GR.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "formula-several-fraction-edges",
+   "stage": 2,
+   "order": 7,
+   "title": "V = l × w × h with two or three fractional or decimal edges",
+   "new_element": "A product of two or three fractional (or decimal) factors inside the formula, so the volume is found for any positive rational edge lengths",
+   "cases": "(a) Two fractions and one whole edge (3/4 × 2/3 × 6). (b) Three fractions (3/4 × 2/3 × 1/2 = 1/4). (c) Cancel common factors before multiplying (a strategy; unsimplified equivalent answers are accepted). Denominators 2, 3, 4, 5, 6 and 8. (d) Required, after the fraction cases: decimal edges with at most two decimal places, all in one unit (2.5 × 1.2 × 0.8 m = 2.4 m^3; 3.5 × 2 × 1.25 ft = 8.75 ft^3), with the decimal product checked by an estimate. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal: formula with one fractional edge",
+     "topic": "subgoal:formula-one-fraction-edge",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply fractions, including cancelling common factors",
+     "topic": "primary.fractions.multiply-fraction-by-fraction",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply multi-digit decimals with the standard algorithm (5.NBT.B.7, 6.NS.B.3), for the decimal-edge case",
+     "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.product-decimal-scale-not-preserved",
+    "mc.area-perimeter.adds-dimensions-for-area",
+    "mc.volume.multiplies-only-two-dimensions"
+   ],
+   "standards": [
+    "6.G.A.2",
+    "6.8D",
+    "MA.6.GR.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "reasonableness-small-edges",
+   "stage": 2,
+   "order": 8,
+   "title": "Predict whether a volume is more or less than a reference volume",
+   "new_element": "Reasonableness check by scaling: with two edges held fixed, multiplying the third edge by a factor less than 1 (or greater than 1) makes the volume smaller (or larger) by that factor",
+   "cases": "Reference volumes only, never a volume compared with an edge: (a) against 1 cubic unit when all edges are less than 1 (3/4 × 1/2 × 2/3 = 1/4 in^3 < 1 in^3); (b) against a reference prism with two edges held fixed (a 1 × 1/2 × 2/3 in box is 1/3 in^3, so shrinking the first edge to 3/4 in gives less than 1/3 in^3); (c) mixed cases with one edge greater than 1, including a decimal-edge case (0.8 m height). Students estimate by benchmark bounds before computing; no formal rounding is required. Where the bare numbers are compared, it is made explicit that these are numerical measures in one fixed unit system. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal: formula with several fractional edges",
+     "topic": "subgoal:formula-several-fraction-edges",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiplication by a fraction less than 1 as scaling down (5.NF.B.5)",
+     "topic": "primary.fractions.multiply-fraction-by-fraction",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.multiplication-makes-bigger",
+    "mc.area-perimeter.adds-dimensions-for-area"
+   ],
+   "standards": [
+    "6.G.A.2",
+    "MA.6.GR.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "formula-mixed-number-edges",
+   "stage": 2,
+   "order": 9,
+   "title": "V = l × w × h with mixed-number edges",
+   "new_element": "A mixed-number factor inside the volume formula, handled as one number (taught by rewriting it as an improper fraction)",
+   "cases": "One mixed-number edge (4 × 3 × 2 1/2), then two (2 1/2 × 3 1/2 × 2), then three. Edges up to 5 units, denominators 2, 3 and 4. The taught method is rewriting each mixed number as an improper fraction, chosen as the efficient method for this sequence. Valid distributive strategies (2 1/2 × 4 = 2 × 4 + 1/2 × 4) are accepted. Answer in cubic units as a mixed number or any equivalent exact fraction. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal: formula with several fractional edges",
+     "topic": "subgoal:formula-several-fraction-edges",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Convert between mixed numbers and improper fractions",
+     "topic": "primary.fractions.convert-mixed-improper",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.firsts-and-lasts-only"
+   ],
+   "standards": [
+    "6.G.A.2",
+    "6.8D",
+    "MA.6.GR.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "formula-base-area",
+   "stage": 2,
+   "order": 10,
+   "title": "V = B × h with a fractional base area",
+   "new_element": "Base area as a single grouped factor B in V = B × h",
+   "cases": "(a) B given (B = 5 1/4 in^2, h = 2/3 in). (b) B computed first from fractional base edges (1 1/2 × 3 1/2). (c) The same box standing on different faces, to show that any face can serve as the base and h is the edge perpendicular to it (the commutative and associative properties of multiplication, named and assessed). Heights less than 1. B is always defined in words as base area. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal: mixed-number edges",
+     "topic": "subgoal:formula-mixed-number-edges",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Area of a rectangle as length × width (meaning of base area)",
+     "topic": "primary.measurement.area-rectangle-formula",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Fractional rectangle area by multiplying the sides",
+     "topic": "primary.fractions.multiply-fraction-by-fraction",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.labels-length-with-cubic-units",
+    "mc.volume.repeats-both-base-edges-after-given-area",
+    "mc.volume.base-edge-as-base-area"
+   ],
+   "standards": [
+    "6.G.A.2",
+    "6.8D",
+    "MA.6.GR.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "square-vs-cubic-units",
+   "stage": 3,
+   "order": 11,
+   "title": "Justify square versus cubic units from the measured attribute",
+   "new_element": "Unit dimension tracking: the number of length factors determines square versus cubic units",
+   "cases": "(a) Same box: area of one face or the base (in^2) versus the space inside (in^3). (b) A cube with edge 1/2 ft: face 1/4 ft^2, volume 1/8 ft^3. (c) Words (square feet, cubic feet) and symbols (ft^2, ft^3), with cm^2/cm^3 second. No full surface-area calculation (that contrast lives in 'Surface area and nets' or 'Cross-sections and composite area and volume'). No calculator.",
+   "prior": [
+    {
+     "skill": "Square unit as a 1-by-1 unit square that tiles area",
+     "topic": "primary.measurement.area-unit-squares",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Cubic unit and packing",
+     "topic": "v2.extension.volume-foundation",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal: unit-fraction cube volume",
+     "topic": "subgoal:unit-fraction-cube-volume",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.gives-side-length-as-square-area",
+    "mc.measurement-units.solid-object-implies-cubic-units"
+   ],
+   "standards": [
+    "6.G.A.2",
+    "MA.6.GR.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "justify-packing-argument",
+   "stage": 3,
+   "order": 12,
+   "title": "Construct a packing justification for an unfamiliar fractional prism",
+   "new_element": "Independent choice of the small cube to build the justification without scaffolding",
+   "cases": "Scaffolded practice first: 3/2 × 1 × 1/2 in with half-inch cubes supplied (3 × 2 × 1 = 6 cubes, 6 × 1/8 = 3/4 in^3). Then independent items that give only the prism dimensions, including unlike denominators (2/3 × 1 1/3 × 1/2 in: choose 1/6-in cubes, 4 × 8 × 3 = 96 cubes, each 1/216 in^3, 96/216 = 4/9 in^3 = 2/3 × 4/3 × 1/2). The student chooses the small cube, finds its volume and the count, and connects the result to the edge product. Models may be drawn. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal: packing equals edge product",
+     "topic": "subgoal:packing-equals-edge-product",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal: common edge subdivision",
+     "topic": "subgoal:common-edge-subdivision",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: formula with several fractional edges",
+     "topic": "subgoal:formula-several-fraction-edges",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.restates-or-asserts-instead-of-reason"
+   ],
+   "standards": [
+    "6.G.A.2",
+    "MA.6.GR.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "context-fill-vs-cover",
+   "stage": 3,
+   "order": 13,
+   "title": "Model and solve real-world fractional-edge problems, choosing fill (volume) or cover (area)",
+   "new_element": "Choosing the attribute (volume or area) from a context and writing a prism model for it",
+   "cases": "Fill: soil in a raised planter, sand in a sandbox (ft^3), half-inch cubes in a gift box, inside dimensions of a storage bin. Cover: the base or one face of a box (in^2) only. Mixed problems that ask for both. Fraction, mixed-number and decimal edges. Single right rectangular prism, all edges in one unit, no unit conversion. 'How much it holds' always uses inside dimensions. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal: mixed-number edges",
+     "topic": "subgoal:formula-mixed-number-edges",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: V = B × h",
+     "topic": "subgoal:formula-base-area",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: square vs cubic units",
+     "topic": "subgoal:square-vs-cubic-units",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.area-perimeter.confuses-surface-area-with-volume",
+    "mc.volume.outside-for-inside"
+   ],
+   "standards": [
+    "6.G.A.2",
+    "6.8C",
+    "6.8D",
+    "MA.6.GR.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "missing-edge-from-volume",
+   "stage": 3,
+   "order": 14,
+   "title": "Find a missing edge of a rectangular prism from its volume, with fraction and decimal edges",
+   "new_element": "The inverse volume problem: the missing edge = V ÷ (l × w), or V ÷ B with a given base area",
+   "cases": "Given V and two edges, find the third as V ÷ (l × w); given V and base area B, find h as V ÷ B. Connect to the layer model (how many layers of base B fill V) and verify by computing V = l × w × h with the answer. The equation may be written with a letter for the unknown edge (22.5 = 2.5 × 3 × h) and solved by the related division. Fraction, mixed-number and decimal edges in context, all in one unit (a planter of 22.5 ft^3 with a base of 2.5 ft by 3 ft has height 22.5 ÷ 7.5 = 3 ft; a box of 7 1/2 in^3 with base 2 1/2 in by 2 in has height 7 1/2 ÷ 5 = 1 1/2 in; then bases with fractional area, e.g. 3/8 in^3 on a 1/2 in by 1 in base). Whole-number-divisor cases first, then fraction and decimal divisors. Decimal-edge forward items are required here as the verification step. No calculator.",
+   "prior": [
+    {
+     "skill": "subgoal: V = B × h and base area as a grouped factor (layer meaning of V ÷ B)",
+     "topic": "subgoal:formula-base-area",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal: V = l × w × h with fractional and decimal edges (forward check)",
+     "topic": "subgoal:formula-several-fraction-edges",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Divide a fraction or mixed number by a fraction (6.NS.A.1)",
+     "topic": "secondary-t5-04-dividing-fractions-by-fractions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Divide multi-digit decimals (6.NS.B.3)",
+     "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Write and solve a one-step equation with a letter for the unknown (6.EE.B.7), for recording V = l × w × h with an unknown edge",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.volume.divides-by-part-of-base",
+    "mc.measurement-units.labels-length-with-cubic-units",
+    "mc.volume.missing-edge-by-subtracting-known-edges"
+   ],
+   "standards": [
+    "MA.6.GR.2.3",
+    "6.8C",
+    "6.8D"
+   ],
+   "scope": "state"
+  }
+ ]
+}

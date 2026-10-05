@@ -1,0 +1,1045 @@
+{
+ "id": "secondary-t8-04-trigonometric-identities",
+ "title": "Trigonometric identities: fundamental identities and domain-aware proof",
+ "strand": "Functions & Trigonometry",
+ "grade": "HS",
+ "grade_note": "Precalculus (sub-goals 1-9, the F-TF.C.8 core, are also Algebra II in the CCSSM traditional pathway; Integrated Math III in the integrated pathway)",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Classify a trigonometric equation as an identity (true for every angle where both sides are defined), a conditional equation (true for only some angles) or never true; state the common domain on which an identity claim is made; and reject a false identity claim with one counterexample, explaining why agreement at a few angles or overlapping graphs does not prove an identity. At least 5 of 6 mixed statements correct, untimed (provisional cutoff, to calibrate in pilot)."
+  },
+  {
+   "stage": 2,
+   "text": "Prove sin²θ + cos²θ = 1 from the unit circle and use it to find the other values from a given sin θ, cos θ or tan θ and the quadrant; define sec, csc and cot with their natural domains; rewrite expressions with the quotient, reciprocal, Pythagorean and cofunction identities (and, on TEKS/B.E.S.T. items, the negative-angle identities and reciprocal-function values), factoring and common denominators; and prove short identities (2 to 4 steps) as a chain of justified rewrites that never assumes the claim, stating the restrictions. At least 4 of 5 short proofs valid and at least 4 of 5 value-finding items correct with quadrant signs (provisional cutoffs, untimed)."
+  },
+  {
+   "stage": 3,
+   "text": "Prove unfamiliar 3- to 6-step identities by choosing a strategy (including multiplying by a conjugate) and use identities to rewrite a supplied model in context with its valid angle range. State the angles for which an identity is valid, recognizing that cancelling a common factor keeps the original exclusions while the simplified formula may define a function with a larger domain. In a proposed proof, identify and repair three different kinds of faulty step: introducing an intermediate expression that adds exclusions (multiplying by (1 + cos x)/(1 + cos x)); dividing an equation by an expression that can be 0, which loses cases; and steps that do not preserve equivalence (squaring, or multiplying both sides by an expression that can be 0), which establish only a consequence of the claim. When an identity leads to an equation with a common trig factor, factor instead of dividing. At least 4 of 5 audit items handled correctly on an initial and a delayed check (provisional cutoff)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSF-TF.C.8",
+   "HSA-SSE.A.2",
+   "HSF-IF.A.1",
+   "HSG-SRT.C.7",
+   "HSF-TF.A.4"
+  ],
+  "teks": [
+   "P.5M",
+   "P.5N",
+   "P.4E"
+  ],
+  "best": [
+   "MA.912.T.1.5",
+   "MA.912.T.1.7",
+   "MA.912.T.2.2",
+   "MA.912.T.2.3",
+   "MA.912.T.2.5"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "counterexample-vs-proof",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t7-02-polynomial-operations-and-identities",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "identity-meaning",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t7-02-polynomial-operations-and-identities",
+   "from_stage": 3,
+   "to_stage": 2,
+   "to_subgoal": "identity-proof-structure",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t5-30-solving-linear-equations",
+   "from_stage": 3,
+   "to_stage": 1,
+   "to_subgoal": "identity-meaning",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t5-32-functions-concept-and-representations",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "common-domain",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t7-06-rational-expressions-and-equations",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "common-denominator-trig",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t6-03-radicals-and-rational-exponents",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "pythagorean-find-values",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-34-transformations-translations-reflections-rotations",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "cofunction-identities",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t6-12-solving-quadratic-equations",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "no-divide-by-trig-factor",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t7-06-rational-expressions-and-equations",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "domain-after-cancellation",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "trig-notation",
+   "stage": 1,
+   "order": 1,
+   "title": "Read trigonometric notation for powers and arguments correctly",
+   "new_element": "Function-notation conventions for powers and arguments of trig functions (sin is a function, not a factor)",
+   "cases": "sin²x = (sin x)² vs sin(x²); sin 2x vs 2 sin x; sin x / x cannot be 'cancelled'; degrees and radians; cos²x + sin²x written in either order. No calculator.",
+   "prior": [
+    {
+     "skill": "Evaluate sin, cos, tan at special angles in all quadrants",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Exponent notation for squares",
+     "topic": "primary.numbers.squares-powers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.f-of-x-as-multiplication",
+    "mc.trig-functions.sin-squared-as-sin-of-square"
+   ],
+   "standards": [
+    "HSA-SSE.A.2",
+    "HSF-TF.C.8",
+    "MA.912.T.1.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "identity-meaning",
+   "stage": 1,
+   "order": 2,
+   "title": "Classify a trig equation as an identity, a conditional equation, or never true",
+   "new_element": "An identity is an equation true for every input in its common domain (universal quantifier), as opposed to true for some or for no inputs",
+   "cases": "Identities (sin²x + cos²x = 1, shown on the unit-circle picture as the first example and informal reason, with the proof in pythagorean-proof; tan x = sin x/cos x); conditional equations (sin x = 1/2, sin 2x = 2 sin x); never-true statements (sin x = 2, sin x + cos x = 3)",
+   "prior": [
+    {
+     "skill": "Classify equations as having one, none, or infinitely many solutions (8.EE.C.7a; justify-and-apply stage of the linear-equations topic)",
+     "topic": "secondary-t5-30-solving-linear-equations",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Equivalent expressions produced by expanding and combining like terms are equal for every value of the variable (6.EE.A.4, 7.EE.A.1)",
+     "topic": "secondary-t5-18-expressions-expand-and-factor",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Unit-circle meaning of sin and cos for any real angle",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Polynomial identities hold for all values (familiar analogy; recommended, not a gate)",
+     "topic": "secondary-t7-02-polynomial-operations-and-identities",
+     "level": "understood",
+     "role": "transfer"
+    },
+    {
+     "skill": "Read trig notation",
+     "topic": "subgoal:trig-notation",
+     "level": "automatic",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.examples-as-proof",
+    "mc.trig-functions.identity-vs-conditional-equation"
+   ],
+   "standards": [
+    "HSF-TF.C.8",
+    "P.5M",
+    "MA.912.T.1.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "counterexample-vs-proof",
+   "stage": 1,
+   "order": 3,
+   "title": "Disprove a proposed identity with a counterexample; know that finite checks do not prove",
+   "new_element": "Asymmetry between counterexample (one value disproves) and universal claim (agreement at a few values or overlapping graphs does not prove)",
+   "cases": "Exact inputs 0, π/6, π/4, π/2, π and angles in quadrants II-IV; traps that agree at 0 and π (sin 2x = 2 sin x) or at 0 and π/2 (sin x + cos x = 1); a graphing-tool overlay as supporting evidence only (calculator item); counterexample items are no-calculator.",
+   "prior": [
+    {
+     "skill": "Identity vs conditional equation",
+     "topic": "subgoal:identity-meaning",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate sin, cos, tan of any angle, exact values",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "HSF-TF.C.8",
+    "MA.912.T.1.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "common-domain",
+   "stage": 1,
+   "order": 4,
+   "title": "State the common domain on which an identity claim is made",
+   "new_element": "Common-domain qualification of an identity: an input where a side is undefined is excluded, not a counterexample",
+   "cases": "Denominators sin x, cos x, 1 - cos x, 1 + sin x; tan x = sin x/cos x; first on [0, 2π), then as x ≠ π/2 + kπ with k an integer. Why tan x is undefined at π/2 + kπ is taught here (explaining undefined values is not assumed from the unit-circle topic).",
+   "prior": [
+    {
+     "skill": "Identity vs conditional equation",
+     "topic": "subgoal:identity-meaning",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Domain of a function as its allowed inputs",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Division by zero is undefined (7.NS.A.2b)",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Zeros of sin and cos and where they equal ±1 (kπ, π/2 + kπ, 2kπ)",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.rational-radical.drops-restriction-after-simplifying",
+    "mc.trig-functions.undefined-input-disproves-identity"
+   ],
+   "standards": [
+    "HSF-IF.A.1",
+    "HSF-TF.C.8",
+    "MA.912.T.1.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "pythagorean-proof",
+   "stage": 2,
+   "order": 5,
+   "title": "Prove sin²θ + cos²θ = 1 from the unit circle for every angle",
+   "new_element": "Derivation of an identity from the unit-circle equation x² + y² = 1",
+   "cases": "Acute angle (right triangle) vs any angle via P = (cos θ, sin θ); axis angles 0, π/2, π, 3π/2; quadrant III and negative angles",
+   "prior": [
+    {
+     "skill": "Unit-circle coordinate definitions of sin and cos",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Pythagorean theorem / x² + y² = 1 for points at distance 1 from the origin",
+     "topic": "secondary-t5-38-pythagorean-theorem",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read trig notation",
+     "topic": "subgoal:trig-notation",
+     "level": "automatic",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.negative-coordinate-invalidates-pythagorean-identity",
+    "mc.trig-functions.identities-only-for-acute-angles"
+   ],
+   "standards": [
+    "HSF-TF.C.8",
+    "MA.912.T.1.5",
+    "P.5M"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "pythagorean-forms",
+   "stage": 2,
+   "order": 6,
+   "title": "Recognize and substitute the rearranged Pythagorean forms",
+   "new_element": "Pythagorean-pattern substitution in either direction",
+   "cases": "1 - sin²x = cos²x, 1 - cos²x = sin²x; with coefficients (3 - 3cos²x); with a composite argument already understood (sin²2x + cos²2x)",
+   "prior": [
+    {
+     "skill": "Pythagorean identity proved",
+     "topic": "subgoal:pythagorean-proof",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Rearranging equalities, distributing, factoring out a constant",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.distributes-root-over-sum",
+    "mc.trig-functions.drops-squares-in-pythagorean-substitution"
+   ],
+   "standards": [
+    "HSF-TF.C.8",
+    "HSA-SSE.A.2",
+    "MA.912.T.1.5",
+    "P.5M"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "pythagorean-find-values",
+   "stage": 2,
+   "order": 7,
+   "title": "Use the Pythagorean identity to find the other two values from sin θ or cos θ and the quadrant",
+   "new_element": "Sign selection by quadrant after taking a square root",
+   "cases": "Given sin θ or cos θ only (given-tangent cases come in tangent-find-values); all four quadrants. First rational results from Pythagorean triples and perfect-square fractions (sin θ = 3/5 gives cos θ = ±√(16/25) = ±4/5; sin θ = √5/3 gives cos θ = ±√(4/9) = ±2/3). Then radical results (sin θ = 2/3 gives cos θ = ±√5/3; sin θ = 1/3 gives cos θ = ±2√2/3; tan θ = -2/√5). Any equivalent exact form is accepted (-2/√5 or -2√5/5). No calculator.",
+   "prior": [
+    {
+     "skill": "Rearranged Pythagorean forms",
+     "topic": "subgoal:pythagorean-forms",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signs of sin, cos, tan by quadrant (part of finding the values of any angle)",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Square roots of perfect squares and perfect-square fractions (√(16/25) = 4/5)",
+     "topic": "secondary-t5-28-square-roots-and-cube-roots",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Simplify radical expressions: √(a/b) = √a/√b, √8 = 2√2, rewriting 2/√5 (N-RN.A.2); needed only for the radical-result cases",
+     "topic": "secondary-t6-03-radicals-and-rational-exponents",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.drops-negative-root-of-even-power",
+    "mc.trig-functions.leaves-plus-minus-unresolved"
+   ],
+   "standards": [
+    "HSF-TF.C.8",
+    "MA.912.T.1.5",
+    "MA.912.T.2.5",
+    "P.4E"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "tan-quotient-rewrite",
+   "stage": 2,
+   "order": 8,
+   "title": "Use tan x = sin x / cos x as a rewriting strategy",
+   "new_element": "Quotient conversion as an identity-rewriting move that keeps the original restriction",
+   "cases": "tan x to sin x/cos x and back; products such as tan x cos x; single-angle expressions; keep cos x ≠ 0",
+   "prior": [
+    {
+     "skill": "tan as sin/cos on the unit circle",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "State the common domain",
+     "topic": "subgoal:common-domain",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.rational-radical.drops-restriction-after-simplifying"
+   ],
+   "standards": [
+    "HSA-SSE.A.2",
+    "HSF-TF.C.8",
+    "P.5M",
+    "MA.912.T.1.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "tangent-find-values",
+   "stage": 2,
+   "order": 9,
+   "title": "Find sin θ and cos θ from a given tan θ and the quadrant",
+   "new_element": "Chaining from a tangent value to cosine and sine through the quotient identity and the Pythagorean identity",
+   "cases": "tan θ given in each quadrant (tan θ = -2 with π/2 < θ < π; tan θ = 3/4 in quadrant III; tan θ = -1/2 in quadrant IV). Route: substitute sin θ = tan θ · cos θ into sin²θ + cos²θ = 1 to get cos²θ = 1/(1 + tan²θ), choose the sign of cos θ from the quadrant, then sin θ = tan θ · cos θ; check with sin²θ + cos²θ = 1. A reference-triangle sketch with signed coordinates (x, y) and r = √(x² + y²) is an accepted equivalent method. Given sec, csc or cot (and the sec route for given tangent) come later, in derived-pythagorean. No calculator.",
+   "prior": [
+    {
+     "skill": "Quotient rewriting with tan",
+     "topic": "subgoal:tan-quotient-rewrite",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Quadrant sign selection after a square root",
+     "topic": "subgoal:pythagorean-find-values",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Simplify radicals (√(1/5) = 1/√5 = √5/5)",
+     "topic": "secondary-t6-03-radicals-and-rational-exponents",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.wrong-quadrant-sign",
+    "mc.trig-functions.tangent-value-as-sine-with-cosine-1"
+   ],
+   "standards": [
+    "HSF-TF.C.8",
+    "MA.912.T.1.5",
+    "MA.912.T.2.5",
+    "P.4E"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "reciprocal-functions",
+   "stage": 2,
+   "order": 10,
+   "title": "Define sec, csc and cot and rewrite them in sin and cos, each with its own domain",
+   "new_element": "The reciprocal functions sec, csc and cot, each defined on its own natural domain",
+   "cases": "sec x = 1/cos x (cos x ≠ 0); csc x = 1/sin x (sin x ≠ 0); cot x = cos x/sin x (sin x ≠ 0). cot x = 1/tan x holds only where sin x and cos x are both nonzero: at x = π/2 + kπ, cot x = 0 but 1/tan x is undefined. Products such as cot x sec x = csc x, with the original product's domain x ≠ kπ/2. sin⁻¹x does not mean 1/sin x.",
+   "prior": [
+    {
+     "skill": "Quotient rewriting with tan",
+     "topic": "subgoal:tan-quotient-rewrite",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Reciprocals and dividing by a fraction",
+     "topic": "secondary-t5-04-dividing-fractions-by-fractions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "State the common domain",
+     "topic": "subgoal:common-domain",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.inverse-as-reciprocal",
+    "mc.trig-functions.secant-cosecant-swapped",
+    "mc.trig-functions.cot-equals-one-over-tan-everywhere"
+   ],
+   "standards": [
+    "P.5M",
+    "MA.912.T.2.2",
+    "MA.912.T.1.7",
+    "HSA-SSE.A.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "evaluate-reciprocal-functions",
+   "stage": 2,
+   "order": 11,
+   "title": "Evaluate sec, csc and cot exactly at special angles and approximately with technology",
+   "new_element": "Values of the reciprocal functions computed as reciprocals of sin, cos and tan values: exact at special angles (telling 0 from undefined) and approximate by technology as 1/cos, 1/sin, 1/tan",
+   "cases": "Exact (no calculator): 0, π/6, π/4, π/3 and their multiples in all four quadrants, including negative and coterminal angles (-π/4, 7π/3, 210°), in radians and degrees, from the special-triangle sin and cos values of secondary-t8-01; rationalized answers practiced (sec(π/6) = 2/√3 = 2√3/3). Axis angles: tell 0 (cot(π/2) = 0, cot(3π/2) = 0) from undefined (csc 0, sec(π/2), cot π). Technology (calculator items): sec 200° ≈ 1/cos 200°, csc 2.5 ≈ 1/sin 2.5 in radian mode, cot 1 ≈ 1/tan 1, never the cos⁻¹, sin⁻¹ or tan⁻¹ keys; set the mode to match the angle unit and check the sign against the quadrant.",
+   "prior": [
+    {
+     "skill": "Reciprocal functions and their domains",
+     "topic": "subgoal:reciprocal-functions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Exact sin and cos at special angles in all quadrants, including negative and coterminal angles",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Rationalize a denominator such as 2/√3",
+     "topic": "secondary-t6-03-radicals-and-rational-exponents",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.inverse-as-reciprocal",
+    "mc.trig-functions.reciprocal-flips-sign",
+    "mc.trig-functions.cot-equals-one-over-tan-everywhere"
+   ],
+   "standards": [
+    "MA.912.T.2.3",
+    "MA.912.T.2.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "derived-pythagorean",
+   "stage": 2,
+   "order": 12,
+   "title": "Derive 1 + tan²x = sec²x and 1 + cot²x = csc²x, naming the restriction introduced",
+   "new_element": "Domain-restricted derivation of a secondary identity",
+   "cases": "Divide sin²x + cos²x = 1 by cos²x (needs x ≠ π/2 + kπ) or by sin²x (needs x ≠ kπ); use the derived forms in one-step rewrites; use them to find the other values from a given sec θ, csc θ or cot θ and the quadrant (sec θ = -3 in quadrant III gives cos θ = -1/3, sin θ = -2√2/3, tan θ = 2√2); the route tan θ → sec θ → cos θ is accepted as an alternative for given-tangent items. No calculator.",
+   "prior": [
+    {
+     "skill": "Rearranged Pythagorean forms",
+     "topic": "subgoal:pythagorean-forms",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Reciprocal functions",
+     "topic": "subgoal:reciprocal-functions",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Quotient rewriting",
+     "topic": "subgoal:tan-quotient-rewrite",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Quadrant sign selection after a square root",
+     "topic": "subgoal:pythagorean-find-values",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.rational-radical.division-preserves-identity-domain"
+   ],
+   "standards": [
+    "MA.912.T.1.5",
+    "P.5M",
+    "HSA-SSE.A.2",
+    "MA.912.T.2.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "even-odd-identities",
+   "stage": 2,
+   "order": 13,
+   "title": "Negative-angle (even/odd) identities from unit-circle symmetry",
+   "new_element": "Negative-angle identities from reflecting the unit-circle point across the x-axis",
+   "cases": "sin(-θ) = -sin θ, cos(-θ) = cos θ, tan(-θ) = -tan θ, with csc, sec, cot following; inside simplifications; degrees and radians",
+   "prior": [
+    {
+     "skill": "Unit-circle symmetry of points",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Quotient rewriting",
+     "topic": "subgoal:tan-quotient-rewrite",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Reciprocal functions",
+     "topic": "subgoal:reciprocal-functions",
+     "level": "automatic",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.negative-input-negative-output",
+    "mc.trig-functions.every-trig-function-even"
+   ],
+   "standards": [
+    "HSF-TF.A.4",
+    "P.5M",
+    "MA.912.T.1.7"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "cofunction-identities",
+   "stage": 2,
+   "order": 14,
+   "title": "Cofunction identities for every angle",
+   "new_element": "All-angle cofunction identities from mapping the unit-circle point P(θ) to P(π/2 - θ) by an x-axis reflection followed by a 90° rotation (the coordinate swap)",
+   "cases": "sin(π/2 - θ) = cos θ and cos(π/2 - θ) = sin θ. First for complementary acute angles in a right triangle. Then for any real θ: reflect P(θ) = (cos θ, sin θ) across the x-axis, (a, b) → (a, -b), giving the point at angle -θ; rotate it 90° counterclockwise about the origin, (a, b) → (-b, a), giving (sin θ, cos θ), the point at angle -θ + π/2. The composite is the coordinate swap (a, b) → (b, a), the reflection across y = x; the swap is stated and checked as a lemma on numeric points before it is used. Check with an obtuse angle (θ = 2π/3) and a negative angle (θ = -π/4). tan(π/2 - θ) = cot θ where both are defined. Degrees and radians.",
+   "prior": [
+    {
+     "skill": "Sine and cosine of complementary angles (G-SRT.C.7)",
+     "topic": "secondary-t6-23-right-triangle-trigonometry",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Unit-circle coordinate definitions of sin and cos",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Reflect a point across the x-axis, (a, b) → (a, -b), and rotate it 90° counterclockwise about the origin, (a, b) → (-b, a) (8.G.A.3)",
+     "topic": "secondary-t5-34-transformations-translations-reflections-rotations",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Reciprocal functions",
+     "topic": "subgoal:reciprocal-functions",
+     "level": "automatic",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.function-distributes-over-sum",
+    "mc.trig-functions.identities-only-for-acute-angles"
+   ],
+   "standards": [
+    "HSG-SRT.C.7",
+    "P.5M",
+    "MA.912.T.1.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "factor-trig-chunks",
+   "stage": 2,
+   "order": 15,
+   "title": "Treat sin x and cos x as algebraic chunks: factor and expand",
+   "new_element": "Structural substitution of a trig expression into familiar factoring and expansion patterns",
+   "cases": "Common factor (sin x - sin x cos²x); difference of squares (1 - sin²x, sin⁴x - cos⁴x); trinomial in sin x (2sin²x - sin x - 1); expanding (sin x + cos x)² = 1 + 2 sin x cos x",
+   "prior": [
+    {
+     "skill": "Common factor, difference of squares, quadratic trinomials",
+     "topic": "secondary-t6-05-factoring-polynomials",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply polynomials, including squaring a binomial: (a + b)² = a² + 2ab + b², not a² + b²",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Rearranged Pythagorean forms",
+     "topic": "subgoal:pythagorean-forms",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.function-distributes-over-sum",
+    "mc.trig-functions.trig-notation-changes-factoring"
+   ],
+   "standards": [
+    "HSA-SSE.A.2",
+    "P.5M",
+    "MA.912.T.1.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "common-denominator-trig",
+   "stage": 2,
+   "order": 16,
+   "title": "Combine trig fractions with a common denominator and cancel only factors",
+   "new_element": "Common-denominator strategy to expose a known identity",
+   "cases": "Two fractions with sin x, cos x or factored denominators (sin x/cos x + cos x/sin x; 1/(1 - sin x) + 1/(1 + sin x)); complex fractions with sec and csc; results written as one fraction or as a product of already-taught reciprocal functions; list every exclusion",
+   "prior": [
+    {
+     "skill": "Rational-expression arithmetic: common denominators, complex fractions, cancelling factors not terms",
+     "topic": "secondary-t7-06-rational-expressions-and-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Trig chunks: factoring",
+     "topic": "subgoal:factor-trig-chunks",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Reciprocal functions",
+     "topic": "subgoal:reciprocal-functions",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "State the common domain",
+     "topic": "subgoal:common-domain",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.fraction-ops.adds-or-subtracts-denominators",
+    "mc.rational-radical.cancels-terms-not-factors",
+    "mc.rational-radical.incomplete-excluded-value-list"
+   ],
+   "standards": [
+    "HSA-SSE.A.2",
+    "P.5M",
+    "MA.912.T.1.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "identity-proof-structure",
+   "stage": 2,
+   "order": 17,
+   "title": "Write a valid identity proof as a chain of justified rewrites",
+   "new_element": "Proof structure for an identity: a chain of justified equalities that starts from known expressions and never assumes the claim",
+   "cases": "The taught format is a one-sided chain: left to right, right to left, or each side rewritten separately to a common expression. Proofs are 2 to 4 familiar steps, with a reason named for each equality. Contrast this with an argument that starts from the unproven claim and derives a true statement by one-way steps, which does not prove the claim. Arguments with reversible both-side steps are recognized as a different structure that is studied in proof-audit. The proof logic is taught here, not gated on a separate logic topic.",
+   "prior": [
+    {
+     "skill": "Counterexample vs proof logic",
+     "topic": "subgoal:counterexample-vs-proof",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Trig chunk factoring",
+     "topic": "subgoal:factor-trig-chunks",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Common-denominator rewriting",
+     "topic": "subgoal:common-denominator-trig",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Quotient and reciprocal rewriting",
+     "topic": "subgoal:reciprocal-functions",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Proving a polynomial identity by transforming one side (A-APR.C.4); recommended, not a gate",
+     "topic": "secondary-t7-02-polynomial-operations-and-identities",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.works-both-sides-to-true-statement"
+   ],
+   "standards": [
+    "HSF-TF.C.8",
+    "P.5M",
+    "MA.912.T.1.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "conjugate-multiply",
+   "stage": 3,
+   "order": 18,
+   "title": "Multiply by a conjugate as 'multiplying by a form of 1'",
+   "new_element": "Conjugate multiplication to create a Pythagorean difference of squares",
+   "cases": "(1 - cos x)/sin x = sin x/(1 + cos x); 1/(1 + sin x) rewritten using 1 - sin x; note the extra restriction the multiplier can bring in (studied in restriction-introducing-steps)",
+   "prior": [
+    {
+     "skill": "Difference of squares with trig chunks",
+     "topic": "subgoal:factor-trig-chunks",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Common-denominator rewriting",
+     "topic": "subgoal:common-denominator-trig",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Rearranged Pythagorean forms",
+     "topic": "subgoal:pythagorean-forms",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.scale-only-one-term"
+   ],
+   "standards": [
+    "HSA-SSE.A.2",
+    "P.5M",
+    "MA.912.T.1.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "proof-strategy-choice",
+   "stage": 3,
+   "order": 19,
+   "title": "Choose a proof strategy for an unfamiliar identity, including one context rewrite",
+   "new_element": "Strategy selection across the identity repertoire",
+   "cases": "Start on the more complicated side; convert to sin/cos; combine fractions; conjugate; Pythagorean substitution; cofunction step; 3- to 6-step textbook identities. Negative-angle steps appear only in items tagged for TEKS/B.E.S.T. (they use the state-scope even-odd-identities sub-goal). Context item: rewrite a supplied model and state where it is defined, e.g. a Ferris-wheel rider at (r cos θ, r sin θ) is always r ft from the hub, or the trajectory y = x tan θ - (g x²/(2v²)) sec²θ rewritten with sec²θ = 1 + tan²θ as a quadratic in tan θ, valid for 0° ≤ θ < 90°.",
+   "prior": [
+    {
+     "skill": "Valid proof structure",
+     "topic": "subgoal:identity-proof-structure",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Conjugate multiplication",
+     "topic": "subgoal:conjugate-multiply",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Derived Pythagorean forms",
+     "topic": "subgoal:derived-pythagorean",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Cofunction identities",
+     "topic": "subgoal:cofunction-identities",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.fixed-procedure-for-every-proof"
+   ],
+   "standards": [
+    "P.5M",
+    "MA.912.T.1.7",
+    "HSA-SSE.A.2",
+    "HSF-TF.C.8"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "domain-after-cancellation",
+   "stage": 3,
+   "order": 20,
+   "title": "Track how simplifying changes the domain: an equivalent restricted formula vs a function extension",
+   "new_element": "Domain change through cancellation (cancelling keeps the original exclusions; the simplified formula defines a larger-domain function)",
+   "cases": "sin²x/sin x = sin x (x ≠ kπ); sin²x/(1 - cos x) = 1 + cos x (x ≠ 2kπ); tan x cos x = sin x (x ≠ π/2 + kπ); the excluded set given with integer-k notation",
+   "prior": [
+    {
+     "skill": "State the common domain",
+     "topic": "subgoal:common-domain",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Trig chunk factoring",
+     "topic": "subgoal:factor-trig-chunks",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "State the excluded values of a rational expression from its denominator and keep them when simplifying",
+     "topic": "secondary-t7-06-rational-expressions-and-equations",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.rational-radical.drops-restriction-after-simplifying",
+    "mc.rational-radical.division-preserves-identity-domain"
+   ],
+   "standards": [
+    "HSF-IF.A.1",
+    "HSA-SSE.A.2",
+    "MA.912.T.1.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "restriction-introducing-steps",
+   "stage": 3,
+   "order": 21,
+   "title": "Find and repair proof steps that add an extra restriction",
+   "new_element": "Recovering valid cases lost through an intermediate restriction",
+   "cases": "Multiplying by (1 + cos x)/(1 + cos x), which is undefined at x = π + 2kπ; dividing by cos²x; check the omitted angles directly or choose another route",
+   "prior": [
+    {
+     "skill": "Conjugate multiplication",
+     "topic": "subgoal:conjugate-multiply",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Domain change through cancellation",
+     "topic": "subgoal:domain-after-cancellation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Valid proof structure",
+     "topic": "subgoal:identity-proof-structure",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.smaller-domain-proves-identity"
+   ],
+   "standards": [
+    "HSF-IF.A.1",
+    "MA.912.T.1.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "proof-audit",
+   "stage": 3,
+   "order": 22,
+   "title": "Audit a complete proposed proof: repair its first invalid step, or confirm that it needs none",
+   "new_element": "Independent audit of a complete identity proof: the difference between an equivalence chain and an implication chain",
+   "cases": "Numerical-only arguments; arguments that start from the claim and reach a true statement by one-way steps; squaring the claim, which yields only a consequence and can 'prove' a false statement; multiplying both sides by an expression that can be 0; cancelling terms; unlicensed division. Each set also includes at least one valid proof, either one-sided or with both-side steps whose reversibility on the stated domain is justified.",
+   "prior": [
+    {
+     "skill": "Counterexample vs proof logic",
+     "topic": "subgoal:counterexample-vs-proof",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Valid proof structure",
+     "topic": "subgoal:identity-proof-structure",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Repair of restriction-introducing steps",
+     "topic": "subgoal:restriction-introducing-steps",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.judges-work-by-final-answer",
+    "mc.trig-functions.both-sides-manipulation-forbidden"
+   ],
+   "standards": [
+    "HSF-TF.C.8",
+    "P.5M",
+    "MA.912.T.1.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "no-divide-by-trig-factor",
+   "stage": 3,
+   "order": 23,
+   "title": "Factor instead of dividing by sin x or cos x when an identity-rewritten equation has a common trig factor",
+   "new_element": "Lost solutions from dividing by a variable trig expression that can be 0",
+   "cases": "sin²x = sin x; sin x cos x = sin x; tan x sin x = tan x (sin x = 1 is excluded because tan x is undefined there); answers on [0, 2π) using only the value families 0, ±1 from the common-domain sub-goal. No inverse trig; squaring and extraneous-root checks belong to Solving trigonometric equations (secondary-t8-05).",
+   "prior": [
+    {
+     "skill": "Trig chunk factoring",
+     "topic": "subgoal:factor-trig-chunks",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "State the common domain (zeros and ±1 families of sin and cos)",
+     "topic": "subgoal:common-domain",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Zero-product property: solving a factored equation by setting each factor to 0 (A-SSE.B.3a, A-REI.B.4b)",
+     "topic": "secondary-t6-12-solving-quadratic-equations",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.omits-nonzero-divisor-condition"
+   ],
+   "standards": [
+    "P.5N",
+    "HSA-SSE.A.2"
+   ],
+   "scope": "core"
+  }
+ ]
+}

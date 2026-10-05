@@ -1,0 +1,930 @@
+{
+ "id": "v2.extension.statistical-investigation",
+ "title": "Estimating a population proportion or mean with a margin of error",
+ "strand": "Statistics & Probability",
+ "grade": "HS",
+ "grade_note": "HS Algebra 2 / Integrated Math III (CCSSM S-IC, simulation-based inference)",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Distinguish a sample statistic from a population parameter and a description of the sample from a claim about the population; compare sampling methods and the three study designs by purpose; and decide from how the data were collected (random selection, random assignment) whether a population claim or a cause-and-effect claim is warranted, correctly on at least 4 of 5 mixed scenarios."
+  },
+  {
+   "stage": 2,
+   "text": "Using data from a random sample, first check that the simulation model matches how the data were produced, then estimate a population proportion, mean or total and develop a margin of error by simulation from a model justified for the observed data (plausible population values for a proportion, resampling for a mean), and report and interpret the interval estimate in context."
+  },
+  {
+   "stage": 3,
+   "text": "Explain what a margin of error does and does not capture (random sampling error vs. bias such as nonresponse or undercoverage), and predict and justify with simulation evidence how sample size and confidence level change the interval width."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSS-IC.A.1",
+   "HSS-IC.B.3",
+   "HSS-IC.B.4",
+   "HSS-IC.B.6",
+   "7.SP.A.1"
+  ],
+  "teks": [],
+  "best": [
+   "MA.912.DP.1.3",
+   "MA.912.DP.1.4",
+   "MA.912.DP.1.5",
+   "MA.912.DP.5.1",
+   "MA.912.DP.5.2",
+   "MA.912.DP.5.3",
+   "MA.912.DP.5.4",
+   "MA.912.DP.5.5",
+   "MA.912.DP.5.6",
+   "MA.912.DP.5.7",
+   "MA.912.DP.5.9",
+   "MA.912.DP.5.11"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t5-25-sampling-and-comparative-inferences",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "s1-sampling-variability",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t5-17-operations-with-rational-numbers",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "s2-estimation-error",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "s2-interval",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t7-18-statistical-inference-normal-distribution",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "s2-two-sd-shortcut",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-19-expected-value-and-probability-distributions",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "s2-sampling-distribution",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "s1-statistic-parameter",
+   "stage": 1,
+   "order": 1,
+   "title": "Identify population, parameter, sample and statistic in a study description, and distinguish the statistic from the parameter",
+   "new_element": "Statistic vs. parameter distinction",
+   "cases": "Proportion contexts (poll: % who support) then mean contexts (average hours of sleep); populations of people, objects and repeated processes; verbal labels first, then notation p-hat vs. p and x-bar vs. mu; samples of 20-1,000; no calculation needed at first",
+   "prior": [
+    {
+     "skill": "A random sample can represent a population; sample vs. population (7.SP.A.1)",
+     "topic": "secondary-t5-25-sampling-and-comparative-inferences",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Interpret a mean or a proportion as a summary of a specified group (including the denominator)",
+     "topic": "primary.data.interpret-mean",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.sample-statistic-as-exact-parameter"
+   ],
+   "standards": [
+    "HSS-IC.A.1",
+    "7.SP.A.1",
+    "MA.912.DP.5.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-claim-scope",
+   "stage": 1,
+   "order": 2,
+   "title": "Distinguish a description of the sample from an inferential claim about the population",
+   "new_element": "Inferential scope of a statement (describes the data vs. goes beyond the data)",
+   "cases": "Matched pairs of statements with identical numbers but different referents ('62% of respondents...' vs. 'about 62% of district students...'); both supported and unsupported population claims count as inferential",
+   "prior": [
+    {
+     "skill": "Statistic vs. parameter",
+     "topic": "subgoal:s1-statistic-parameter",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.sample-statistic-as-exact-parameter",
+    "mc.statistics.population-claim-as-sample-description"
+   ],
+   "standards": [
+    "HSS-IC.A.1",
+    "MA.912.DP.5.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-sampling-variability",
+   "stage": 1,
+   "order": 3,
+   "title": "Explain that a statistic varies from random sample to random sample while the parameter stays fixed",
+   "new_element": "Sampling variability of a statistic around a fixed parameter",
+   "cases": "Several random samples of the same size from one population (physical or applet draws); proportion first, then mean; contrast with the single fixed parameter",
+   "prior": [
+    {
+     "skill": "Generate several samples of the same size and gauge variation in estimates (7.SP.A.2)",
+     "topic": "secondary-t5-25-sampling-and-comparative-inferences",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Statistic vs. parameter",
+     "topic": "subgoal:s1-statistic-parameter",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.sample-should-mirror-population"
+   ],
+   "standards": [
+    "HSS-IC.A.1",
+    "MA.912.DP.5.2",
+    "MA.912.DP.5.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-sampling-methods",
+   "stage": 1,
+   "order": 4,
+   "title": "Describe and compare sampling methods (simple random, stratified, cluster, systematic with a random start, judgement, quota, convenience) by how units are selected, whether each unit's selection probability is known, practicality, bias and the variability of estimates",
+   "new_element": "Sampling-method taxonomy: probability vs. non-probability sampling and its effect on bias and on the variability of estimates",
+   "cases": "One method at a time, then mixed scenarios; how units are selected and whether each unit's selection probability is known (the link between probability and sampling); when each method is practical (no full list available, spread-out populations, cost); effect on bias (judgement, quota and convenience samples) and on variability (stratifying on a related variable lowers it, clustering similar units raises it); paired contrasts stratified vs. cluster (sample within every group vs. sample whole groups) and quota vs. randomized stratified (filled by interviewer choice vs. random selection within strata)",
+   "prior": [
+    {
+     "skill": "Sampling variability of a statistic",
+     "topic": "subgoal:s1-sampling-variability",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Random vs. convenience/voluntary samples and bias (7.SP.A.1)",
+     "topic": "secondary-t5-25-sampling-and-comparative-inferences",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Probability of a simple event as a fraction of equally likely outcomes",
+     "topic": "secondary-t5-24-probability-concepts",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.quota-as-stratified",
+    "mc.statistics.systematic-never-random",
+    "mc.statistics.stratified-equals-cluster"
+   ],
+   "standards": [
+    "MA.912.DP.5.3",
+    "MA.912.DP.5.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "s1-observational-vs-experiment",
+   "stage": 1,
+   "order": 5,
+   "title": "Classify a study as an experiment (the researcher imposes a treatment) or an observational study, identify a sample survey by how its information is collected, and explain why a group difference in an observational study can have another cause (confounding)",
+   "new_element": "Observational study vs. experiment: whether the treatment is imposed by the researcher",
+   "cases": "First sort imposed-treatment vs. no-imposed-treatment designs. Then identify sample surveys by how information is collected (questions asked of a sample from a population by questionnaire or interview); include a survey that compares two subgroups (juniors vs. seniors) and accept the compatible labels 'sample survey' and 'observational study' for it. Observational studies comparing self-chosen groups (app users vs. non-users, coffee drinkers vs. not); experiments in which the researcher assigns the treatment; for each observational comparison, name one plausible lurking variable",
+   "prior": [
+    {
+     "skill": "Random vs. convenience/voluntary samples and bias (7.SP.A.1)",
+     "topic": "secondary-t5-25-sampling-and-comparative-inferences",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Judge whether a data set is reliable (who was measured, how)",
+     "topic": "primary.data.evaluate-data-set-reliability",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.correlation-implies-causation",
+    "mc.statistics.survey-cannot-compare-groups",
+    "mc.statistics.misclassifies-study-type"
+   ],
+   "standards": [
+    "HSS-IC.B.3",
+    "MA.912.DP.5.7",
+    "MA.912.DP.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-selection-vs-assignment",
+   "stage": 1,
+   "order": 6,
+   "title": "Distinguish random selection of units from a population from random assignment of units to treatments",
+   "new_element": "Random selection vs. random assignment as the two randomization roles in data production",
+   "cases": "Random sample with no treatment, randomized experiment with volunteers, randomized experiment on a random sample, observational study on a random sample, convenience sample with no assignment",
+   "prior": [
+    {
+     "skill": "Observational study vs. experiment",
+     "topic": "subgoal:s1-observational-vs-experiment",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Random vs. convenience/voluntary samples (7.SP.A.1)",
+     "topic": "secondary-t5-25-sampling-and-comparative-inferences",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.sampling-vs-assignment",
+    "mc.statistics.random-sampling-makes-study-experiment"
+   ],
+   "standards": [
+    "HSS-IC.B.3",
+    "MA.912.DP.5.6",
+    "MA.912.DP.5.7",
+    "MA.912.DP.5.9"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-design-for-purpose",
+   "stage": 1,
+   "order": 7,
+   "title": "Given a research purpose, choose a sample survey, an observational study or an experiment and justify the choice by the question each design answers and the conclusions it permits",
+   "new_element": "Matching a study design to its purpose: a survey estimates or describes population characteristics (and can compare subgroups), an observational study explores associations, an experiment tests cause and effect",
+   "cases": "Purpose statements to match to a design; compare and contrast the three designs by purpose, role of randomization (random selection in surveys, random assignment in experiments), confounding, ethical and practical limits (treatments that cannot be assigned, such as smoking), and the conclusions each permits; one purpose per item, then three related purposes in one context",
+   "prior": [
+    {
+     "skill": "Observational study vs. experiment; identifying a sample survey",
+     "topic": "subgoal:s1-observational-vs-experiment",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Random selection vs. random assignment",
+     "topic": "subgoal:s1-selection-vs-assignment",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Sampling methods",
+     "topic": "subgoal:s1-sampling-methods",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.survey-cannot-compare-groups",
+    "mc.statistics.design-not-matched-to-purpose",
+    "mc.statistics.random-assignment-required-for-population-description"
+   ],
+   "standards": [
+    "HSS-IC.B.3",
+    "MA.912.DP.5.6",
+    "MA.912.DP.5.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s1-scope-of-inference",
+   "stage": 1,
+   "order": 8,
+   "title": "Decide from how the data were collected whether a population claim and/or a cause-and-effect claim is warranted",
+   "new_element": "Scope-of-inference grid (selection licenses population claims, assignment licenses causal claims)",
+   "cases": "Four-cell grid: random selection yes/no x random assignment yes/no; large self-selected samples; observational 'link' headlines; a random-sample observational study supports a population estimate but not a causal claim",
+   "prior": [
+    {
+     "skill": "Random selection vs. random assignment",
+     "topic": "subgoal:s1-selection-vs-assignment",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Sample description vs. inferential claim",
+     "topic": "subgoal:s1-claim-scope",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.correlation-implies-causation",
+    "mc.statistics.large-sample-cures-bias"
+   ],
+   "standards": [
+    "HSS-IC.B.3",
+    "MA.912.DP.1.3",
+    "MA.912.DP.5.7"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-simulation-tool",
+   "stage": 2,
+   "order": 9,
+   "title": "Run a supplied chance model in the class simulation tool, repeat it many times, and record one statistic per repetition",
+   "new_element": "Tool workflow for repeated simulation (repeat, store one statistic per run, display)",
+   "cases": "Applet, graphing calculator or spreadsheet; model supplied by the teacher; 100 then 1,000+ repetitions; store and display the results as a dot plot or histogram",
+   "prior": [
+    {
+     "skill": "Long-run relative frequency; design and use a simulation for a chance event (7.SP.C.6-8)",
+     "topic": "secondary-t5-24-probability-concepts",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.more-simulations-more-precision"
+   ],
+   "standards": [
+    "HSS-IC.A.2",
+    "HSS-IC.B.4",
+    "MA.912.DP.5.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-point-estimate",
+   "stage": 2,
+   "order": 10,
+   "title": "Use a sample proportion or mean as a point estimate of the matching population parameter, and for a known population size N estimate a population total or count",
+   "new_element": "Point estimation (statistic used as an estimate of a named parameter, including N x estimate for a population total)",
+   "cases": "One population proportion, then one population mean; counts up to 1,000; data given raw, in a table or in software; then a known population size N: a quantitative total as N x sample mean (TVs per household x 5,500 households) contrasted with a category count as N x sample proportion (households with a pet)",
+   "prior": [
+    {
+     "skill": "Statistic vs. parameter",
+     "topic": "subgoal:s1-statistic-parameter",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Calculate a mean",
+     "topic": "primary.data.calculate-mean",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Find what percent / proportion a part is of a whole",
+     "topic": "primary.ratios.what-percentage-is-this",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.mean-vs-proportion-in-estimates",
+    "mc.statistics.sample-statistic-as-exact-parameter"
+   ],
+   "standards": [
+    "HSS-IC.B.4",
+    "MA.912.DP.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-sampling-distribution",
+   "stage": 2,
+   "order": 11,
+   "title": "Build and read a simulated sampling distribution in which each dot is the statistic of one whole sample",
+   "new_element": "A distribution whose observations are sample statistics (sampling distribution)",
+   "cases": "Repeated samples of fixed size from a supplied population model; proportions first, then means; 1,000+ repetitions",
+   "prior": [
+    {
+     "skill": "Run repeated simulations in the tool",
+     "topic": "subgoal:s2-simulation-tool",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Statistic varies, parameter fixed",
+     "topic": "subgoal:s1-sampling-variability",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Describe a distribution by center and spread (including SD)",
+     "topic": "secondary-t6-15-statistics-summarizing-and-interpreting-data-algebra-i",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "A random quantity has a probability distribution (concept only; no expected-value calculation)",
+     "topic": "secondary-t8-19-expected-value-and-probability-distributions",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.sampling-dot-as-individual"
+   ],
+   "standards": [
+    "HSS-IC.B.4",
+    "MA.912.DP.5.4",
+    "MA.912.DP.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-estimation-error",
+   "stage": 2,
+   "order": 12,
+   "title": "Express how far one simulated estimate falls from a known model parameter as a signed estimation error",
+   "new_element": "Sampling error = estimate minus parameter",
+   "cases": "Known simulated parameter; estimates above and below it (negative and positive errors such as 0.54 - 0.60 = -0.06); size of the error as the distance |estimate - parameter|; proportions and means",
+   "prior": [
+    {
+     "skill": "Read a sampling distribution",
+     "topic": "subgoal:s2-sampling-distribution",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract rational numbers, including a larger decimal from a smaller one, interpret the sign, and read the absolute value of a difference as the distance between two numbers (7.NS.A.1c)",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.residual-sign-errors",
+    "mc.statistics.individual-spread-as-estimate-error"
+   ],
+   "standards": [
+    "HSS-IC.B.4",
+    "MA.912.DP.5.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-margin-of-error",
+   "stage": 2,
+   "order": 13,
+   "title": "Develop an approximate 95% margin of error from a simulated sampling distribution as the error bound that contains about 95% of the simulated absolute errors",
+   "new_element": "Margin of error as a repeated-sampling error bound (95% of absolute errors fall within it)",
+   "cases": "Supplied population model with known parameter; any shape of sampling distribution, including skewed and boundary cases (p near 0 or 1, small n); proportions first, then means; read the bound from sorted absolute errors or a cumulative count",
+   "prior": [
+    {
+     "skill": "Estimation error",
+     "topic": "subgoal:s2-estimation-error",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Absolute value of a difference as distance on the number line (7.NS.A.1c)",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Express a part as a percent of a whole (e.g. 951 of 1,000)",
+     "topic": "primary.ratios.what-percentage-is-this",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.margin-as-largest-error",
+    "mc.statistics.margin-equals-individual-response-sd"
+   ],
+   "standards": [
+    "HSS-IC.B.4",
+    "MA.912.DP.1.4",
+    "MA.912.DP.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-two-sd-shortcut",
+   "stage": 2,
+   "order": 14,
+   "title": "Use margin of error = about 2 SD of the simulated statistics only when the sampling distribution is approximately normal and centered on the parameter",
+   "new_element": "Normal-shape condition for the 2-SD shortcut",
+   "cases": "Mound-shaped, roughly symmetric simulated distributions centered on the model parameter (compare 2 SD with the direct 95% error bound: they agree); then skewed or boundary cases (p = 0.05 with n = 20) where the shortcut and the direct bound disagree, so the direct bound is used",
+   "prior": [
+    {
+     "skill": "Margin of error as a 95% error bound",
+     "topic": "subgoal:s2-margin-of-error",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Empirical rule: about 95% of values within 2 SD of the mean in a normal model (S-ID.A.4)",
+     "topic": "secondary-t7-18-statistical-inference-normal-distribution",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Standard deviation of a distribution",
+     "topic": "secondary-t6-15-statistics-summarizing-and-interpreting-data-algebra-i",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.any-distribution-95-within-2sd",
+    "mc.statistics.two-sd-rule-defines-margin"
+   ],
+   "standards": [
+    "HSS-IC.B.4",
+    "MA.912.DP.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-design-check",
+   "stage": 2,
+   "order": 15,
+   "title": "Before using a simulation model on real data, check that it matches how the data were produced: random selection or assignment present, independent units, same sample size (or group sizes) and same statistic as the actual study",
+   "new_element": "Design-model compatibility check before a simulation-based procedure",
+   "cases": "Survey designs first (random sample of individuals; clustered or repeated responses from the same household; simulated n different from actual n; convenience sample); later, experiment designs (random assignment present, shuffle keeps the actual group sizes); one mismatch at a time",
+   "prior": [
+    {
+     "skill": "Scope of inference",
+     "topic": "subgoal:s1-scope-of-inference",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Random selection vs. random assignment",
+     "topic": "subgoal:s1-selection-vs-assignment",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Sampling distribution",
+     "topic": "subgoal:s2-sampling-distribution",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.any-simulation-valid-model",
+    "mc.statistics.checks-model-after-procedure"
+   ],
+   "standards": [
+    "HSS-IC.B.3",
+    "HSS-IC.B.4",
+    "MA.912.DP.5.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-plausible-values-proportion",
+   "stage": 2,
+   "order": 16,
+   "title": "When the population proportion is unknown, simulate random samples of the actual size from candidate population proportions and identify the plausible values as those whose middle 95% contains the observed sample proportion",
+   "new_element": "Plausible parameter values: candidate proportions whose simulated sampling distribution puts the observed statistic within its middle 95%",
+   "cases": "Random sample of size 50-1,000 with observed p-hat; simulate at p-hat and at candidate values about one margin above and below it, reading each candidate's simulated middle-95% bounds; see that the spread is nearly the same across plausible values for moderate p and n, so the margin found at one candidate applies to the observed estimate; boundary cases (p-hat near 0 or 1) flagged",
+   "prior": [
+    {
+     "skill": "Margin of error as a 95% error bound",
+     "topic": "subgoal:s2-margin-of-error",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Design-model compatibility check",
+     "topic": "subgoal:s2-design-check",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Point estimate",
+     "topic": "subgoal:s2-point-estimate",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Run repeated simulations in the tool",
+     "topic": "subgoal:s2-simulation-tool",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.margin-independent-of-n",
+    "mc.statistics.simulate-at-observed-statistic"
+   ],
+   "standards": [
+    "HSS-IC.B.4",
+    "MA.912.DP.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-unknown-mean-model",
+   "stage": 2,
+   "order": 17,
+   "title": "When the population mean is unknown, estimate the sampling variability of the sample mean by resampling the observed data (same n, with replacement) as a stand-in population",
+   "new_element": "Stand-in population for an unknown mean: resampling the observed sample to estimate the variability of x-bar",
+   "cases": "Random samples of 30-100 measurements without extreme outliers (outlier = beyond 1.5 x IQR from the quartiles); check against a known-population demonstration that resampling gives a similar spread; small or strongly skewed samples flagged as unreliable stand-ins whose interval may not reach its stated coverage",
+   "prior": [
+    {
+     "skill": "Plausible-values reasoning for a proportion",
+     "topic": "subgoal:s2-plausible-values-proportion",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Margin of error as a 95% error bound",
+     "topic": "subgoal:s2-margin-of-error",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Design-model compatibility check",
+     "topic": "subgoal:s2-design-check",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Run repeated simulations in the tool",
+     "topic": "subgoal:s2-simulation-tool",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.more-simulations-more-precision",
+    "mc.statistics.margin-independent-of-n"
+   ],
+   "standards": [
+    "HSS-IC.B.4",
+    "MA.912.DP.1.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-interval",
+   "stage": 2,
+   "order": 18,
+   "title": "Construct an interval estimate as estimate plus or minus a margin of error obtained from a justified model",
+   "new_element": "Interval construction from estimate plus or minus margin",
+   "cases": "Symmetric intervals inside the possible range; proportions between 0 and 1, means with units; percent and decimal forms (either form accepted)",
+   "prior": [
+    {
+     "skill": "Point estimate",
+     "topic": "subgoal:s2-point-estimate",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Plausible values for a proportion",
+     "topic": "subgoal:s2-plausible-values-proportion",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Resampling model for a mean",
+     "topic": "subgoal:s2-unknown-mean-model",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Add and subtract decimals fluently (6.NS.B.3)",
+     "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.margin-interval-construction",
+    "mc.statistics.margin-as-whole-interval-width"
+   ],
+   "standards": [
+    "HSS-IC.B.4",
+    "MA.912.DP.1.4",
+    "MA.912.DP.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-interval-interpretation",
+   "stage": 2,
+   "order": 19,
+   "title": "Interpret an interval as a range of plausible values for the parameter, and the confidence level as long-run coverage of the method",
+   "new_element": "Confidence level as long-run capture rate of the interval method",
+   "cases": "Intervals that do and do not contain a claimed value (e.g. 50%); repeated-interval displays at 95%, then 90% and 99%",
+   "prior": [
+    {
+     "skill": "Construct an interval",
+     "topic": "subgoal:s2-interval",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Sampling distribution",
+     "topic": "subgoal:s2-sampling-distribution",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Probability as long-run relative frequency",
+     "topic": "secondary-t5-24-probability-concepts",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.ci-contains-individuals",
+    "mc.statistics.ci-probability-this-interval"
+   ],
+   "standards": [
+    "HSS-IC.B.4",
+    "MA.912.DP.1.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s2-population-total",
+   "stage": 2,
+   "order": 20,
+   "title": "Turn an interval estimate for a mean or proportion into an interval estimate for a population total or count by multiplying the estimate, the margin of error and the endpoints by the known population size N",
+   "new_element": "Scaling an interval estimate by the population size N",
+   "cases": "Margin of error given (Algebra 1 level items) first, then a margin from the student's own simulation; totals from a mean (3.5 +/- 0.6 TVs per household for 5,500 households gives 19,250 +/- 3,300, i.e. 15,950 to 22,550 TVs) and counts from a proportion (0.59 +/- 0.07 of 3,000 households own a pet); contrast N x mean (a quantity) with N x proportion (a category count); interpret in context",
+   "prior": [
+    {
+     "skill": "Construct an interval",
+     "topic": "subgoal:s2-interval",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Point estimate of a population total or count",
+     "topic": "subgoal:s2-point-estimate",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Interpret an interval and its confidence level",
+     "topic": "subgoal:s2-interval-interpretation",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.total-estimate-margin-unscaled",
+    "mc.statistics.mean-vs-proportion-in-estimates"
+   ],
+   "standards": [
+    "MA.912.DP.1.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "s3-sampling-error-vs-bias",
+   "stage": 3,
+   "order": 21,
+   "title": "Distinguish random sampling error (what the margin of error measures) from bias (nonresponse, undercoverage, question wording, non-probability sampling)",
+   "new_element": "Limits of the margin of error: sampling error vs. systematic bias",
+   "cases": "Polls with low response rates, leading questions, undercoverage, quota or convenience samples; reported margins of error",
+   "prior": [
+    {
+     "skill": "Margin of error",
+     "topic": "subgoal:s2-margin-of-error",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Design-model compatibility check",
+     "topic": "subgoal:s2-design-check",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Sampling methods and their bias",
+     "topic": "subgoal:s1-sampling-methods",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Random vs. convenience/voluntary samples and bias (7.SP.A.1)",
+     "topic": "secondary-t5-25-sampling-and-comparative-inferences",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Sources of unreliable data",
+     "topic": "primary.data.evaluate-data-set-reliability",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.sampling-margin-covers-bias"
+   ],
+   "standards": [
+    "HSS-IC.B.4",
+    "HSS-IC.B.6",
+    "MA.912.DP.1.5",
+    "MA.912.DP.5.2",
+    "MA.912.DP.5.3",
+    "MA.912.DP.5.11"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-sample-size-precision",
+   "stage": 3,
+   "order": 22,
+   "title": "Explain how sample size changes the margin of error under a fixed valid design, separating sample size from the number of simulation repetitions",
+   "new_element": "Sample size as the driver of sampling precision",
+   "cases": "Compare simulated sampling distributions for n = 25, 100, 400 from the same population; optional extension: quadrupling n roughly halves the margin",
+   "prior": [
+    {
+     "skill": "Sampling distribution",
+     "topic": "subgoal:s2-sampling-distribution",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Margin of error",
+     "topic": "subgoal:s2-margin-of-error",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Sampling error vs. bias",
+     "topic": "subgoal:s3-sampling-error-vs-bias",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.large-sample-cures-bias",
+    "mc.statistics.doubling-n-halves-margin",
+    "mc.statistics.more-simulations-more-precision"
+   ],
+   "standards": [
+    "HSS-IC.B.4",
+    "MA.912.DP.1.5",
+    "MA.912.DP.5.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-confidence-width",
+   "stage": 3,
+   "order": 23,
+   "title": "Explain the trade-off between confidence level and interval width for the same data and method",
+   "new_element": "Confidence-width trade-off",
+   "cases": "Nested 90%, 95% and 99% intervals from the same data",
+   "prior": [
+    {
+     "skill": "Confidence level as coverage",
+     "topic": "subgoal:s2-interval-interpretation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Construct an interval",
+     "topic": "subgoal:s2-interval",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.higher-confidence-narrower"
+   ],
+   "standards": [
+    "HSS-IC.B.4",
+    "MA.912.DP.1.5"
+   ],
+   "scope": "core"
+  }
+ ]
+}

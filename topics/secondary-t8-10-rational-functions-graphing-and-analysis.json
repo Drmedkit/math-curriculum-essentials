@@ -1,0 +1,1135 @@
+{
+ "id": "secondary-t8-10-rational-functions-graphing-and-analysis",
+ "title": "Rational functions: graphs and analysis",
+ "strand": "Functions & Trigonometry",
+ "grade": "HS",
+ "grade_note": "Precalculus (AP Precalculus Unit 1, Topics 1.7-1.10); introductory sub-goals (definition, excluded x-values, zeros, holes, simple vertical and horizontal asymptotes, y = a/(x-h) + k, inverse variation, domain and range) are Algebra 2 accessible. Integrated-pathway tag: Mathematics III (A-APR.D.6). CCSSM introduces the content in high school (F-IF.C.7.d is a (+) standard); TEKS Precalculus P.2/P.5, TEKS Algebra II 2A.6 and B.E.S.T. MA.912.AR.8 require it.",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Given a rational function P(x)/Q(x) (factored, or factorable with degree at most 3), classify it as rational, find its excluded x-values and its zeros, and explain in writing why each real zero of the original denominator is excluded and why a numerator zero is a zero of the function (an x-intercept) only when the denominator is not 0 there; at least 9 of 10 correct on a mixed set."
+  },
+  {
+   "stage": 2,
+   "text": "For a rational function with a nonzero numerator and factorable numerator and denominator of degree at most 3: keep the original domain; locate holes (with coordinates), intercepts and vertical asymptotes (with the branch direction on each side); compare degrees to select the end-behavior case (horizontal asymptote y = 0, horizontal asymptote at the ratio of leading coefficients, or no horizontal asymptote with unbounded tails); when the numerator degree exceeds the denominator degree by exactly one, rewrite as q(x) + r(x)/b(x) to find the slant asymptote y = q(x) (dividing by linear divisors; for quadratic divisors dividing when ready, otherwise using a supplied quotient form); combine these features with a sign chart into a labeled sketch, state domain and range in interval, inequality and set-builder notation, and check a technology graph against the algebra. All features correct on 4 of 5 sketches."
+  },
+  {
+   "stage": 3,
+   "text": "Justify whether a rational function has a hole or a vertical asymptote at x = a by comparing the multiplicity of (x - a) in numerator and denominator (values near a only corroborate), and refute 'every canceled factor gives a hole' with a counterexample; construct a function with given holes and asymptotes; model a context with a rational function, including inverse variation y = k/x and average cost, answer target questions and interpret the asymptotes, intercepts, domain and range with units; and solve rational inequalities with a sign chart, writing the solution set in interval notation. Rubric-scored: correct claim, argument and units on at least 2 of 2 tasks per type."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSF-IF.C.7.d",
+   "HSF-IF.B.4",
+   "HSF-IF.B.5",
+   "HSF-IF.A.1",
+   "HSA-APR.D.6",
+   "HSA-SSE.B.3",
+   "HSA-CED.A.1",
+   "HSA-CED.A.2"
+  ],
+  "teks": [
+   "P.2F",
+   "P.2G",
+   "P.2I",
+   "P.2J",
+   "P.2K",
+   "P.2L",
+   "P.2M",
+   "P.2N",
+   "P.5L",
+   "2A.6G",
+   "2A.6H",
+   "2A.6K",
+   "2A.6L"
+  ],
+  "best": [
+   "MA.912.AR.8.2",
+   "MA.912.AR.8.3"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t7-06-rational-expressions-and-equations",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "reduce-keep-domain",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t7-04-polynomial-functions-graphing-and-behavior",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "excluded-values",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t7-05-polynomial-division-long-and-synthetic",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "slant-asymptote",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t7-06-rational-expressions-and-equations",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "model-rational-context",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-06-creating-equations-and-inequalities",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "model-rational-context",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t7-11-transformations-of-functions-general",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "assemble-sketch",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "rational-function-definition",
+   "stage": 1,
+   "order": 1,
+   "title": "Recognize a rational function as a quotient of two polynomial functions",
+   "new_element": "Rational-function family: P(x)/Q(x) with polynomial P and Q",
+   "cases": "Polynomials written over 1; denominators with no real zeros, e.g. (x+1)/(x^2+1); non-examples such as sqrt(x)/(x+1); the denominator is never the zero polynomial.",
+   "prior": [
+    {
+     "skill": "Recognize polynomial expressions, degree and terms",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Function as an input-output rule with a domain",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.rational-radical.rational-needs-variable-denominator",
+    "mc.rational-radical.fraction-shape-implies-rational-function"
+   ],
+   "standards": [
+    "HSF-IF.C.7.d",
+    "P.2F",
+    "MA.912.AR.8.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "excluded-values",
+   "stage": 1,
+   "order": 2,
+   "title": "Find the excluded x-values: the real zeros of the original denominator",
+   "new_element": "Excluded value = real zero of the original (unsimplified) denominator",
+   "cases": "Denominator already factored; linear denominator; quadratic denominator that must be factored; cubic denominator with a common monomial factor or grouping (otherwise the factorization is supplied); repeated factor (x-2)^2 (one excluded value); no real zeros (x^2+1); simple fractional roots such as 2x+1. No quadratic formula or completing the square required.",
+   "prior": [
+    {
+     "skill": "Read the zeros of a polynomial from its factored form (zero-product reasoning)",
+     "topic": "secondary-t7-04-polynomial-functions-graphing-and-behavior",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Factor quadratic expressions (GCF, trinomials, difference of squares)",
+     "topic": "secondary-t6-05-factoring-polynomials",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Factor simple cubics (common monomial factor, grouping)",
+     "topic": "secondary-t7-03-factoring-higher-degree-polynomials",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Domain as the set of allowed inputs; division by zero is undefined",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Rational-function definition",
+     "topic": "subgoal:rational-function-definition",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.rational-radical.drops-restriction-after-simplifying",
+    "mc.fractions-concept.zero-numerator-misread"
+   ],
+   "standards": [
+    "HSF-IF.B.5",
+    "HSF-IF.C.7.d",
+    "2A.6K",
+    "P.2I",
+    "MA.912.AR.8.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "zeros-in-domain",
+   "stage": 1,
+   "order": 3,
+   "title": "Find the zeros: numerator zeros that are in the domain (numerator 0 and denominator not 0)",
+   "new_element": "Domain filter on numerator zeros (P(a) = 0 and Q(a) not 0)",
+   "cases": "Nonzero constant numerator (no zeros); one or several zeros; a numerator root shared with the denominator (0/0, not a zero); repeated numerator root. Boundary note handled separately: a zero-polynomial numerator, 0/Q(x), makes f = 0 at every allowed input (the graph is y = 0 with holes at the excluded values); all later routines in this topic assume a nonzero numerator.",
+   "prior": [
+    {
+     "skill": "Excluded values",
+     "topic": "subgoal:excluded-values",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read the zeros of a polynomial from its factored form",
+     "topic": "secondary-t7-04-polynomial-functions-graphing-and-behavior",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Factor quadratic expressions",
+     "topic": "secondary-t6-05-factoring-polynomials",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Zeros correspond to x-intercepts",
+     "topic": "secondary-t6-11-quadratic-functions-graphing-and-key-features",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Evaluate expressions at signed rational inputs",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.rational-radical.hole-counted-as-intercept"
+   ],
+   "standards": [
+    "HSF-IF.C.7.d",
+    "HSF-IF.B.4",
+    "P.2I",
+    "MA.912.AR.8.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "reduce-keep-domain",
+   "stage": 2,
+   "order": 4,
+   "title": "Simplify by dividing out common factors while keeping the original excluded values",
+   "new_element": "Domain-qualified equivalence: the reduced form equals the original only for x not excluded",
+   "cases": "One or several common factors; equal and unequal multiplicities; integer coefficients up to 10; contrast with invalid canceling of terms across + ((x+3)/x is not 3). Students who enter at only 'accurate' for canceling common factors get factored forms supplied in the first hole tasks (304-Q1).",
+   "prior": [
+    {
+     "skill": "Simplify rational expressions by dividing out common multiplicative factors",
+     "topic": "secondary-t7-06-rational-expressions-and-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Excluded values",
+     "topic": "subgoal:excluded-values",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.rational-radical.cancels-terms-not-factors",
+    "mc.rational-radical.drops-restriction-after-simplifying"
+   ],
+   "standards": [
+    "HSA-APR.D.6",
+    "HSA-SSE.B.3",
+    "P.2L"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "hole-coordinates",
+   "stage": 2,
+   "order": 5,
+   "title": "Locate a hole: an open circle at (a, value of the reduced expression at a)",
+   "new_element": "Hole (removable discontinuity) as a missing point, with its y-coordinate taken from the reduced form",
+   "cases": "Complete cancellation of a linear factor, e.g. (x^2-4)/(x-2) gives a hole at (2,4); a hole on the x-axis, e.g. (x-2)^2/((x-2)(x+1)) gives (2,0); a hole and a vertical asymptote in the same function. Factored forms supplied first for students at 'accurate' on canceling (304-Q1).",
+   "prior": [
+    {
+     "skill": "Reduce while keeping the domain",
+     "topic": "subgoal:reduce-keep-domain",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate a quotient at signed rational inputs",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Plot ordered pairs in four quadrants",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.rational-radical.hole-reported-as-input-only",
+    "mc.rational-radical.hole-height-from-original-value"
+   ],
+   "standards": [
+    "HSF-IF.C.7.d",
+    "HSA-SSE.B.3",
+    "P.2L",
+    "MA.912.AR.8.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "vertical-asymptote-behavior",
+   "stage": 2,
+   "order": 6,
+   "title": "Explore a vertical asymptote: unbounded values near a denominator zero that does not cancel (table of values)",
+   "new_element": "Unbounded growth of |f(x)| near an excluded value (vertical asymptote x = a)",
+   "cases": "1/(x-2) with x = 1.9, 1.99, 2.01, 2.1; denominator with two distinct zeros.",
+   "prior": [
+    {
+     "skill": "Excluded values",
+     "topic": "subgoal:excluded-values",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Divide by small decimals and compute with decimal inputs",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.infinity-as-a-number",
+    "mc.rational-radical.vertical-asymptote-allows-finite-point"
+   ],
+   "standards": [
+    "HSF-IF.C.7.d",
+    "HSF-IF.B.4",
+    "P.2K",
+    "P.2M"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "residual-denominator-rule",
+   "stage": 2,
+   "order": 7,
+   "title": "Classify each excluded value: a hole if (x-a) cancels completely, a vertical asymptote if it remains in the fully reduced denominator",
+   "new_element": "Residual-denominator (multiplicity comparison) criterion for hole vs. vertical asymptote",
+   "cases": "No cancellation; equal multiplicity (hole); numerator multiplicity greater (hole on the x-axis); denominator multiplicity greater, e.g. (x-1)/(x-1)^2 (vertical asymptote even though a factor cancels).",
+   "prior": [
+    {
+     "skill": "Hole coordinates",
+     "topic": "subgoal:hole-coordinates",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Vertical asymptote behavior",
+     "topic": "subgoal:vertical-asymptote-behavior",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Multiplicity of a polynomial zero",
+     "topic": "secondary-t7-04-polynomial-functions-graphing-and-behavior",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.rational-radical.every-cancelled-factor-is-hole"
+   ],
+   "standards": [
+    "HSF-IF.C.7.d",
+    "P.2K",
+    "P.2L"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "one-sided-direction",
+   "stage": 2,
+   "order": 8,
+   "title": "Determine the direction of each branch (up or down) on both sides of a vertical asymptote",
+   "new_element": "One-sided unbounded behavior decided by the sign of the remaining factors",
+   "cases": "Residual power 1, 2 and 3; positive and negative remaining factors; negative leading coefficient. Behavior stated in words and arrow notation (as x -> 2+, f(x) -> +infinity).",
+   "prior": [
+    {
+     "skill": "Residual-denominator rule",
+     "topic": "subgoal:residual-denominator-rule",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Sign of products, quotients, and odd/even powers of signed numbers",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Odd/even multiplicity: graph crosses vs. touches at a zero",
+     "topic": "secondary-t7-04-polynomial-functions-graphing-and-behavior",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.asymptote-fixed-opposite-infinities"
+   ],
+   "standards": [
+    "HSF-IF.C.7.d",
+    "P.2K",
+    "P.2M"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "y-intercept-domain",
+   "stage": 2,
+   "order": 9,
+   "title": "Decide whether a y-intercept exists and locate it",
+   "new_element": "Domain-filtered y-intercept (exists only if x = 0 is allowed)",
+   "cases": "0 in the domain; a hole at x = 0; a vertical asymptote at x = 0; exact fractional outputs.",
+   "prior": [
+    {
+     "skill": "Excluded values",
+     "topic": "subgoal:excluded-values",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Reduce while keeping the domain",
+     "topic": "subgoal:reduce-keep-domain",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate a function at 0",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.assumes-y-intercept-always-exists",
+    "mc.rational-radical.y-axis-hole-counted-as-intercept"
+   ],
+   "standards": [
+    "HSF-IF.B.4",
+    "HSF-IF.C.7.d",
+    "MA.912.AR.8.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "ha-smaller-degree",
+   "stage": 2,
+   "order": 10,
+   "title": "End behavior when deg numerator < deg denominator: horizontal asymptote y = 0",
+   "new_element": "Horizontal asymptote y = 0 from the dominance of the denominator's leading term",
+   "cases": "Nonzero numerator; degree difference 1 and 2; positive and negative leading coefficients; both tails; a graph that crosses y = 0, e.g. x/(x^2+1).",
+   "prior": [
+    {
+     "skill": "Identify degree and leading coefficient; leading-term end behavior of a polynomial",
+     "topic": "secondary-t7-04-polynomial-functions-graphing-and-behavior",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Zeros in the domain",
+     "topic": "subgoal:zeros-in-domain",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.limit-must-be-reached",
+    "mc.rational-radical.horizontal-asymptote-never-crossed"
+   ],
+   "standards": [
+    "HSF-IF.C.7.d",
+    "HSF-IF.B.4",
+    "P.2J",
+    "P.2K",
+    "MA.912.AR.8.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "ha-equal-degree",
+   "stage": 2,
+   "order": 11,
+   "title": "End behavior when the degrees are equal: horizontal asymptote y = ratio of leading coefficients",
+   "new_element": "Leading-coefficient ratio as the horizontal asymptote",
+   "cases": "Degrees 1 to 3; negative or unequal leading coefficients; expanded and factored forms (leading coefficient hidden in factors such as (2x-1)(x+3)).",
+   "prior": [
+    {
+     "skill": "Smaller-degree case",
+     "topic": "subgoal:ha-smaller-degree",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Identify degree and leading coefficient",
+     "topic": "secondary-t7-04-polynomial-functions-graphing-and-behavior",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signed fraction division",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.rational-radical.equal-degree-asymptote-always-one",
+    "mc.rational-radical.inverted-leading-coefficient-ratio",
+    "mc.rational-radical.constant-terms-for-asymptote"
+   ],
+   "standards": [
+    "HSF-IF.C.7.d",
+    "HSF-IF.B.4",
+    "P.2J",
+    "P.2K",
+    "MA.912.AR.8.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "no-ha-larger-degree",
+   "stage": 2,
+   "order": 12,
+   "title": "End behavior when deg numerator > deg denominator: no horizontal asymptote, unbounded tails",
+   "new_element": "Dominant-power end behavior for an improper rational function (no horizontal asymptote)",
+   "cases": "Degree difference 1 and 2; positive and negative leading-coefficient ratios; tails with the same and with opposite signs. Degree comparison only selects the case: a gap of two or more has neither a horizontal nor a slant asymptote.",
+   "prior": [
+    {
+     "skill": "Leading-term end behavior of a polynomial",
+     "topic": "secondary-t7-04-polynomial-functions-graphing-and-behavior",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Equal-degree case",
+     "topic": "subgoal:ha-equal-degree",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.rational-radical.horizontal-asymptote-assumed-exists"
+   ],
+   "standards": [
+    "HSF-IF.C.7.d",
+    "HSF-IF.B.4",
+    "P.2J",
+    "P.2K",
+    "MA.912.AR.8.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "slant-asymptote",
+   "stage": 2,
+   "order": 13,
+   "title": "Find a slant (oblique) asymptote when deg numerator = deg denominator + 1, by rewriting as q(x) + r(x)/b(x)",
+   "new_element": "Slant asymptote y = q(x): the line the graph approaches because r(x)/b(x) -> 0",
+   "cases": "Entry diagnostic first (304-Q3): plot y = x+2 and y = -2x+1 from two computed points; students who miss it get two-point plotting practice before continuing, and introductory examples show the plotted quotient line. Then quadratic over linear (student divides, long or synthetic); then cubic over quadratic, where the student divides only once fluent with quadratic divisors and otherwise works from a supplied quotient form q(x) + r(x)/b(x) (304-Q2). Zero-remainder boundary case: f coincides with the quotient line on its original domain, with holes only at real denominator zeros, e.g. (x^2-1)/(x-1) = x+1 with a hole at (1,2), while (x^3+x)/(x^2+1) = x has no exclusions; by the topic convention these have no slant asymptote (the graph is the line itself, minus any holes).",
+   "prior": [
+    {
+     "skill": "Polynomial long or synthetic division by a linear divisor, giving quotient and remainder",
+     "topic": "secondary-t7-05-polynomial-division-long-and-synthetic",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Polynomial long division by a quadratic divisor with dividend of degree at most 3 (required only when the student performs the cubic-over-quadratic division; otherwise the quotient form is supplied)",
+     "topic": "secondary-t7-05-polynomial-division-long-and-synthetic",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Larger-degree end behavior",
+     "topic": "subgoal:no-ha-larger-degree",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Smaller-degree case (the remainder term tends to 0)",
+     "topic": "subgoal:ha-smaller-degree",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate a linear rule y = mx + b at two inputs",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Plot the two points and draw the line through them",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.rational-radical.slant-asymptote-includes-remainder",
+    "mc.rational-radical.slant-asymptote-drops-constant"
+   ],
+   "standards": [
+    "HSA-APR.D.6",
+    "HSF-IF.C.7.d",
+    "P.2K"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sign-chart",
+   "stage": 2,
+   "order": 14,
+   "title": "Sign chart: the sign of f on the intervals cut by all zeros and all excluded x-values (vertical asymptotes and holes)",
+   "new_element": "Interval sign analysis for a quotient, with sign changes decided by the parity of each boundary factor's net power after reduction",
+   "cases": "Two to four boundary values; partition at every zero and every excluded value, read signs from the fully reduced expression while keeping the exclusions; a sign changes at a boundary exactly when the net power of (x-a) after reduction is odd: no change at an even-multiplicity zero or even-power vertical asymptote; at a hole the sign changes only when the reduced numerator has an odd-multiplicity zero there, e.g. (x-2)^2/((x-2)(x+1)) changes sign across the hole at (2,0), while (x^2-4)/(x-2) does not change across the hole at (2,4); negative leading coefficient. Results stated as intervals where f is positive or negative.",
+   "prior": [
+    {
+     "skill": "Excluded values",
+     "topic": "subgoal:excluded-values",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Zeros in the domain",
+     "topic": "subgoal:zeros-in-domain",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Reduce while keeping the domain",
+     "topic": "subgoal:reduce-keep-domain",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Residual-denominator rule (net multiplicity at each excluded value)",
+     "topic": "subgoal:residual-denominator-rule",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "One-sided direction",
+     "topic": "subgoal:one-sided-direction",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Sign of products and quotients of signed numbers",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.sign-flips-every-zero",
+    "mc.rational-radical.sign-never-changes-across-hole"
+   ],
+   "standards": [
+    "HSF-IF.B.4",
+    "HSF-IF.C.7.d",
+    "P.2I",
+    "MA.912.AR.8.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "assemble-sketch",
+   "stage": 2,
+   "order": 15,
+   "title": "Assemble all features into one consistent sketch",
+   "new_element": "Coordinating established features into one graph",
+   "cases": "y = a/(x-h) + k, read as the parent 1/x changed by af(x), f(bx), f(x-c) and f(x)+d (asymptotes move to x = h and y = k); quotient of two quadratics; a function with a hole and a vertical asymptote; a function with a slant asymptote (only after slant-asymptote; cubic-over-quadratic cases may use a supplied quotient form). Degree at most 3; nonzero numerator; no extrema or concavity required.",
+   "prior": [
+    {
+     "skill": "Hole coordinates",
+     "topic": "subgoal:hole-coordinates",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Residual-denominator rule",
+     "topic": "subgoal:residual-denominator-rule",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "One-sided direction at each vertical asymptote",
+     "topic": "subgoal:one-sided-direction",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Zeros in the domain (x-intercepts)",
+     "topic": "subgoal:zeros-in-domain",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "y-intercept",
+     "topic": "subgoal:y-intercept-domain",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "End behavior, smaller degree",
+     "topic": "subgoal:ha-smaller-degree",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "End behavior, equal degree",
+     "topic": "subgoal:ha-equal-degree",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "End behavior, larger degree",
+     "topic": "subgoal:no-ha-larger-degree",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Sign chart",
+     "topic": "subgoal:sign-chart",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Slant asymptote (required only for sketches that have one)",
+     "topic": "subgoal:slant-asymptote",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Plot points and scale axes",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Transformations af(x), f(bx), f(x-c), f(x)+d of a parent function (non-blocking recommendation, 304-Q4)",
+     "topic": "secondary-t7-11-transformations-of-functions-general",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.connects-across-jump-or-asymptote",
+    "mc.rational-radical.feature-list-as-graph"
+   ],
+   "standards": [
+    "HSF-IF.C.7.d",
+    "P.2F",
+    "P.2G",
+    "2A.6G",
+    "MA.912.AR.8.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "domain-range-notation",
+   "stage": 2,
+   "order": 16,
+   "title": "State the domain and range of a rational function in interval, inequality and set-builder notation",
+   "new_element": "Range of a rational function read from its features (excluded output at a horizontal asymptote that is never reached, missing hole heights), written alongside the asymptote-restricted domain",
+   "cases": "y = a/(x-h) + k (domain x not h, range y not k); (ax+b)/(cx+d) with no common factor; a line with a hole such as (x^2-4)/(x-2) (range excludes 4); a graph that crosses its horizontal asymptote, so that value is in the range; range cases limited to those readable from the sketch without extrema (others read from a supplied graph). Each answer in all three notations.",
+   "prior": [
+    {
+     "skill": "Assembled sketch",
+     "topic": "subgoal:assemble-sketch",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Excluded values",
+     "topic": "subgoal:excluded-values",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Interval, inequality and set-builder notation for sets of real numbers (owned by the function-notation topic per P14)",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.rational-radical.horizontal-asymptote-never-crossed",
+    "mc.rational-radical.hole-height-in-range"
+   ],
+   "standards": [
+    "HSF-IF.B.5",
+    "HSF-IF.A.1",
+    "2A.6K",
+    "P.2I",
+    "MA.912.AR.8.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "technology-reconcile",
+   "stage": 2,
+   "order": 17,
+   "title": "Check a graphing-technology display against the algebra (hidden holes, connected-mode lines, misleading window)",
+   "new_element": "Algebraic verification of a technology-generated graph",
+   "cases": "A hole too small to display; a renderer connecting points across a vertical asymptote; a window that hides the end behavior.",
+   "prior": [
+    {
+     "skill": "Assembled sketch",
+     "topic": "subgoal:assemble-sketch",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Residual-denominator rule",
+     "topic": "subgoal:residual-denominator-rule",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.connects-across-jump-or-asymptote",
+    "mc.rational-radical.unbroken-screen-proves-no-hole"
+   ],
+   "standards": [
+    "HSF-IF.C.7.d",
+    "P.2L"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "limit-notation",
+   "stage": 2,
+   "order": 18,
+   "title": "Read and write limit notation for horizontal asymptotes, vertical asymptotes and hole heights (AP Precalculus)",
+   "new_element": "Limit notation as a second representation of features already found in arrow notation",
+   "cases": "lim as x -> +/-infinity of r(x) = b for a horizontal asymptote; one-sided limits lim as x -> a+ / a- of r(x) = +/-infinity near a vertical asymptote; lim as x -> c of r(x) = L for the height of a hole. Translation both ways between limit statements, arrow statements and graph features.",
+   "prior": [
+    {
+     "skill": "End behavior, smaller and equal degree",
+     "topic": "subgoal:ha-equal-degree",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "One-sided direction",
+     "topic": "subgoal:one-sided-direction",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Hole coordinates",
+     "topic": "subgoal:hole-coordinates",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.limit-equals-function-value"
+   ],
+   "standards": [
+    "AP Precalculus CED 1.7.A.6",
+    "AP Precalculus CED 1.9.A.2",
+    "AP Precalculus CED 1.10.A.2"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "justify-multiplicity",
+   "stage": 3,
+   "order": 19,
+   "title": "Justify hole vs. vertical asymptote at x = a from factor structure (multiplicities), corroborated by values near a",
+   "new_element": "General written argument from factor structure for hole vs. vertical asymptote, with numeric values near a as corroboration only",
+   "cases": "P = (x-a)^m U(x), Q = (x-a)^n V(x) with integer m >= 0, integer n >= 1 (so a is excluded) and U(a)V(a) not 0; then f = (x-a)^(m-n) U/V away from a, with U/V finite and nonzero near a: m < n (including m = 0) gives a vertical asymptote, m = n a hole at height U(a)/V(a), m > n a hole at height 0; refute 'every canceled factor gives a hole' with a counterexample (taught in-topic, P23); a case given only as a graph or table is treated as a conjecture to interpret, then confirmed from a formula.",
+   "prior": [
+    {
+     "skill": "Residual-denominator rule",
+     "topic": "subgoal:residual-denominator-rule",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Vertical asymptote behavior",
+     "topic": "subgoal:vertical-asymptote-behavior",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Hole coordinates",
+     "topic": "subgoal:hole-coordinates",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.rational-radical.unbroken-screen-proves-no-hole",
+    "mc.rational-radical.every-cancelled-factor-is-hole",
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "HSF-IF.C.7.d",
+    "HSA-SSE.B.3",
+    "P.2L"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "domain-sensitive-equivalence",
+   "stage": 3,
+   "order": 20,
+   "title": "Judge claims that canceling leaves 'the same function', using domain plus rule",
+   "new_element": "Function equality requires the same domain, not only equivalent formulas",
+   "cases": "Natural domains vs. an explicitly restricted domain; complete cancellation; a hole on an otherwise linear graph.",
+   "prior": [
+    {
+     "skill": "Reduce while keeping the domain",
+     "topic": "subgoal:reduce-keep-domain",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Function defined by its domain and rule",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.rational-radical.drops-restriction-after-simplifying"
+   ],
+   "standards": [
+    "HSF-IF.A.1",
+    "HSA-APR.D.6",
+    "P.2L"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "construct-from-features",
+   "stage": 3,
+   "order": 21,
+   "title": "Construct a rational function with prescribed holes and vertical asymptotes and verify it",
+   "new_element": "Reverse construction from graph features",
+   "cases": "One hole and one vertical asymptote at small integers; then a prescribed hole height; then a prescribed horizontal asymptote.",
+   "prior": [
+    {
+     "skill": "Justify by multiplicity",
+     "topic": "subgoal:justify-multiplicity",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Equal-degree horizontal asymptote",
+     "topic": "subgoal:ha-equal-degree",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solve a linear equation for a coefficient",
+     "topic": "secondary-t6-07-solving-linear-equations-and-inequalities-algebra-i",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.rational-radical.every-cancelled-factor-is-hole"
+   ],
+   "standards": [
+    "HSF-IF.C.7.d",
+    "P.2K",
+    "P.2L"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "interpret-in-context",
+   "stage": 3,
+   "order": 22,
+   "title": "Interpret the asymptotes, holes and domain of a supplied rational model in context",
+   "new_element": "Contextual meaning of an asymptote (a limiting value with units)",
+   "cases": "Models are supplied, not formulated (formulation is the next sub-goal): average cost C(x) = (1200 + 3.5x)/x dollars per shirt (horizontal asymptote $3.50); mixture concentration c(x) = (10 + x)/(50 + x) after adding x gallons; combined work rate; contextual domain (x > 0, whole numbers) vs. algebraic exclusions.",
+   "prior": [
+    {
+     "skill": "Equal-degree horizontal asymptote",
+     "topic": "subgoal:ha-equal-degree",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Assembled sketch",
+     "topic": "subgoal:assemble-sketch",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Domain and range in notation",
+     "topic": "subgoal:domain-range-notation",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.context-domain-all-reals",
+    "mc.functions-concept.unattained-bound-treated-as-reached",
+    "mc.reasoning-language.bare-number-without-meaning"
+   ],
+   "standards": [
+    "HSF-IF.B.4",
+    "HSF-IF.B.5",
+    "P.2N",
+    "MA.912.AR.8.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "model-rational-context",
+   "stage": 3,
+   "order": 23,
+   "title": "Model a context with a rational function, including inverse variation, and use the model to answer questions",
+   "new_element": "Inverse variation (constant product xy = k) and average-cost or rate quotients as rational-function models",
+   "cases": "Recognize a constant product xy = k in tables and descriptions (speed and time for a fixed distance in miles, cost per person when a $240 bill is shared), find k from one data point and write y = k/x or a shifted y = k/(x - h) + c; write average cost (fixed cost + cost per item * x)/x and simple rate models; solve target questions such as k/x = 12 or (1200 + 3.5x)/x = 5 by multiplying by the nonzero denominator and checking against the domain; graph the model on its contextual domain and interpret domain, range, intercepts, intervals, asymptotes and end behavior, writing constraints in inequality, interval or set-builder notation.",
+   "prior": [
+    {
+     "skill": "Interpret a supplied rational model in context",
+     "topic": "subgoal:interpret-in-context",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Write a linear total-cost expression from a verbal description",
+     "topic": "secondary-t6-07-solving-linear-equations-and-inequalities-algebra-i",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Solve a simple rational equation by clearing a nonzero denominator and checking excluded values",
+     "topic": "secondary-t7-06-rational-expressions-and-equations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Domain and range in notation",
+     "topic": "subgoal:domain-range-notation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Assembled sketch",
+     "topic": "subgoal:assemble-sketch",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.context-domain-all-reals",
+    "mc.ratio-rate.inverse-variation-as-constant-decrease"
+   ],
+   "standards": [
+    "MA.912.AR.8.3",
+    "2A.6L",
+    "2A.6H",
+    "P.2N",
+    "HSA-CED.A.1",
+    "HSA-CED.A.2",
+    "HSF-IF.B.4",
+    "HSF-IF.B.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "solve-rational-inequality",
+   "stage": 3,
+   "order": 24,
+   "title": "Solve rational inequalities with a sign chart and write the solution set in interval notation",
+   "new_element": "Rational inequality solved as a single fraction compared with 0, with every original excluded value as a cut point",
+   "cases": "Rewrite as a single fraction compared with 0 (never multiply by a variable denominator); cut points are numerator zeros and every original excluded value; non-strict inequalities include only eligible numerator zeros (in the domain); holes and poles are always excluded; examples (x-3)/(x+2) >= 0, (x+1)/(x-2) <= 1, 2/(x-1) < 1/(x+1), a repeated factor, and a hole case such as ((x-1)(x+2))/((x-1)(x-4)) > 0 (x = 1 excluded); context: average cost (1200 + 3.5x)/x below a $5 target.",
+   "prior": [
+    {
+     "skill": "Sign chart",
+     "topic": "subgoal:sign-chart",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Excluded values",
+     "topic": "subgoal:excluded-values",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add and subtract rational expressions to form a single fraction",
+     "topic": "secondary-t7-06-rational-expressions-and-equations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Interval notation (owned by the function-notation topic per P14)",
+     "topic": "secondary-t5-32-functions-concept-and-representations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Rational model in context",
+     "topic": "subgoal:model-rational-context",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.rational-radical.excluded-value-in-inequality-solution",
+    "mc.linear-equations.unknown-sign-scaling-as-positive",
+    "mc.rational-radical.sign-chart-omits-excluded-values"
+   ],
+   "standards": [
+    "P.5L"
+   ],
+   "scope": "state"
+  }
+ ]
+}

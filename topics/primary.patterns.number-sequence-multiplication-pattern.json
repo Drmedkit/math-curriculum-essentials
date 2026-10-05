@@ -1,0 +1,580 @@
+{
+ "id": "primary.patterns.number-sequence-multiplication-pattern",
+ "title": "Number sequences: multiply the previous term by the same number",
+ "strand": "Data & Patterns",
+ "grade": "4",
+ "grade_note": "4",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "For whole-number sequences within 100 whose steps are multiplication facts or doublings, generate terms from a stated 'multiply the previous term by n' rule, then label each step of a given sequence and decide whether it has a constant difference (the same number is added each step), a constant factor (each term is the same number times the one before), both, or neither. Explain the decision using every step, including multiples such as 3, 6, 9, 12 compared with 1, 3, 9, 27."
+  },
+  {
+   "stage": 2,
+   "text": "When told that each term is the same whole number times (or divided by) the one before, find that number from one complete pair of consecutive terms (a further pair, if shown, is used as a check), then extend the sequence or fill in missing terms. Increasing sequences have terms up to 1,000, with products beyond the facts done by any written place-value method; decreasing sequences stay within 100, inside the division facts or undoing known doubles, and stop when the next term would not be a whole number."
+  },
+  {
+   "stage": 3,
+   "text": "Check a proposed multiplying rule against every pair of consecutive terms with one written equation per pair, and name the first pair that breaks a wrong rule. Explain why a feature the rule does not state keeps holding (such as why every term after the first in a doubling sequence is even). Explain why the shown terms alone do not fix the rule, and use one more term to decide between a stated adding rule and a stated multiplying rule. Use and check a stated multiplying rule in a simple counting or whole-cent / whole-dollar money context."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "4.OA.C.5",
+   "4.OA.A.1",
+   "4.OA.A.2"
+  ],
+  "teks": [],
+  "best": [
+   "MA.4.AR.3.2"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.numbers.multiplication-facts-1-10",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "times-as-many-step",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.division-facts",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "recover-earlier-term",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.patterns.number-sequence-addition-pattern",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "classify-difference-factor-neither",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.multiply-1-by-2-3-digits",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "extend-with-inferred-factor",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.multiplicative-comparison",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "times-as-many-step",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "times-as-many-step",
+   "stage": 1,
+   "order": 1,
+   "title": "Describe one step between two consecutive terms as 'n times as many' and contrast it with 'n more than'",
+   "new_element": "Multiplicative comparison applied to two consecutive terms (b = n x a) as distinct from additive comparison (b = a + d)",
+   "cases": "Single pairs within 100 whose factor is within the facts (6 -> 18, 4 -> 20, 5 -> 50). For each pair, state both descriptions ('18 is 3 times 6' and '18 is 12 more than 6'). Use labelled arrows, and tape diagrams if needed. Multiplicative comparison itself (4.OA.A.1-2) is owned by the Grade 4 multiplicative comparison topic (P05); here it is reviewed and applied to consecutive terms of a sequence. No calculator.",
+   "prior": [
+    {
+     "skill": "Products and missing factors with factors 1-10",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Find how many more by subtracting within 100",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Interpret and state a multiplicative comparison ('n times as many')",
+     "topic": "primary.numbers.multiplicative-comparison",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.times-as-many-read-as-more",
+    "mc.mul-div.factor-reported-as-difference"
+   ],
+   "standards": [
+    "4.OA.A.1",
+    "4.OA.C.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "constant-factor-meaning",
+   "stage": 1,
+   "order": 2,
+   "title": "Explain a constant factor as the same multiplier on every step of a sequence",
+   "new_element": "Constancy of the multiplier across all consecutive steps (term-to-term rule: each term = previous term x n)",
+   "cases": "Given sequences of 3-5 whole-number terms within 100 in which every step is a multiplication fact or a doubling: x2 (3, 6, 12, 24, 48), x3 (1, 3, 9, 27), x4 (1, 4, 16), x5 (2, 10, 50), x10 (1, 10, 100). Label every arrow 'x n'. Doubling steps above the facts (12 -> 24, 24 -> 48) are done by adding the number to itself. No other products beyond the facts. Student-facing wording: 'same multiplier each step' (never 'geometric').",
+   "prior": [
+    {
+     "skill": "Times-as-many description of one step",
+     "topic": "subgoal:times-as-many-step",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Products with factors 1-10",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Doubling two-digit numbers within 100 by adding",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.applies-step-to-first-term"
+   ],
+   "standards": [
+    "4.OA.C.5",
+    "MA.4.AR.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "generate-from-given-rule",
+   "stage": 1,
+   "order": 3,
+   "title": "Generate terms from a given start and the rule 'multiply the previous term by n'",
+   "new_element": "Iterating a stated multiplying rule on the latest term to produce new terms",
+   "cases": "Rules x2, x3, x4, x5, x10, and x1 once. Starts are chosen so that every product is a fact or a doubling within 100. The stopping condition is always stated: 'continue until the next term would be more than 100' (for x2 and x10 only), or 'write the next k terms' with k chosen to stay within the facts. Sequence length therefore depends on start and factor: x2 from 3 gives 3, 6, 12, 24, 48, 96 (six terms); x3 from 1 gives 1, 3, 9, 27; x4 from 1 gives 1, 4, 16; x5 from 1 gives 1, 5, 25; x10 from 1 gives 1, 10, 100, and from 2-9 only two terms (2, 20). Move from arrow diagrams to plain lists.",
+   "prior": [
+    {
+     "skill": "Constant factor as the same multiplier each step",
+     "topic": "subgoal:constant-factor-meaning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Products with factors 1-10",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Doubling two-digit numbers within 100 by adding",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.adds-stated-multiplication-factor",
+    "mc.sequences-series.applies-step-to-first-term"
+   ],
+   "standards": [
+    "4.OA.C.5",
+    "MA.4.AR.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "find-factor-between-terms",
+   "stage": 1,
+   "order": 4,
+   "title": "Find the factor between two consecutive terms as an unknown-factor problem (8 x ? = 32)",
+   "new_element": "The step between consecutive terms treated as a missing-factor equation",
+   "cases": "Pairs whose factor is within the facts (6 -> 18, 8 -> 32, 9 -> 27, 7 -> 70), and doubling pairs within 100 checked by adding (12 -> 24, 24 -> 48, 48 -> 96). Include factor 10 on one-digit terms. No testing of candidate factors on two-digit terms other than doubling.",
+   "prior": [
+    {
+     "skill": "Find missing factors with factors 1-10",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize a doubling pair by adding (24 + 24 = 48)",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Constant factor as the same multiplier each step",
+     "topic": "subgoal:constant-factor-meaning",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.factor-reported-as-difference"
+   ],
+   "standards": [
+    "4.OA.C.5",
+    "4.OA.A.1",
+    "MA.4.AR.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "classify-difference-factor-neither",
+   "stage": 1,
+   "order": 5,
+   "title": "Classify a sequence as constant difference, constant factor, or neither by testing every consecutive pair both ways",
+   "new_element": "Deciding between the two tests (constant difference vs constant factor) on the same sequence",
+   "cases": "Matched sequences from the same start (4, 8, 12, 16 vs 4, 8, 16, 32; 5, 10, 15, 20 vs 5, 10, 20, 40). Multiples sequences that look like 'times' patterns but have a constant difference (3, 6, 9, 12 vs 1, 3, 9, 27). 'Neither' cases (1, 2, 4, 7, 11). Students also notice that the differences of a times-sequence keep growing, and that describing them ('add 2, add 4, add 8') is correct but is not a constant difference. All terms within 100. Every factor step is a fact or a doubling. Dutch-origin content beyond CCSSM K-5 wording (nearest CCSSM statement HSF-LE.A.1.a), kept in core per P16.",
+   "prior": [
+    {
+     "skill": "Recognize and explain a constant difference between consecutive numbers",
+     "topic": "primary.patterns.number-sequence-addition-pattern",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Subtract two-digit numbers to find consecutive differences",
+     "topic": "primary.numbers.subtraction-to-100",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Find the factor between consecutive terms",
+     "topic": "subgoal:find-factor-between-terms",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.checks-only-some-given-cases",
+    "mc.linear-functions.illusion-of-linearity",
+    "mc.sequences-series.rule-types-mutually-exclusive",
+    "mc.sequences-series.multiples-mean-multiply-rule"
+   ],
+   "standards": [
+    "4.OA.C.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "constant-sequence-both",
+   "stage": 1,
+   "order": 6,
+   "title": "Recognize that a constant sequence (7, 7, 7, 7) fits both 'add 0' and 'multiply by 1'",
+   "new_element": "Overlap of the two categories (x1 and +0 describe the same sequence)",
+   "cases": "Positive repeated terms only. Exclude zero terms from factor-finding.",
+   "prior": [
+    {
+     "skill": "Classify difference / factor / neither",
+     "topic": "subgoal:classify-difference-factor-neither",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.multiplication-makes-bigger",
+    "mc.sequences-series.rule-types-mutually-exclusive"
+   ],
+   "standards": [
+    "4.OA.C.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "extend-with-inferred-factor",
+   "stage": 2,
+   "order": 7,
+   "title": "Extend an increasing sequence after working out its factor, when told that each term is the same number times the one before",
+   "new_element": "Applying a factor the student has inferred (not been given) to continue the sequence",
+   "cases": "The rule family is always stated ('each term is the same number times the one before'). The factor comes from one complete consecutive pair within the facts or a doubling (2 -> 6, 1 -> 4, 3 -> 6); under the stated rule family one complete pair fixes the factor. A further displayed pair, when present, is an optional consistency check and is not needed to find the factor. The number of terms asked for keeps every term within 1,000. First, items that need only facts and doubling within 100: 3, 6, 12, 24, __, __ (48, 96); 1, 3, __, __ (9, 27). Then items whose new terms need products beyond the facts with a one-digit factor, where any written place-value or standard-algorithm method is allowed: 1, 3, 9, __, __ (27, 81); 2, 6, 18, __, __ (54, 162); 1, 4, 16, __, __ (64, 256); 2, 10, 50, __ (250). Optional enrichment, not core: x10 beyond the facts (4, 40, __ -> 400; 3, 30, __ -> 300), only after a place-value strategy for multiplying by 10 is established. No calculator.",
+   "prior": [
+    {
+     "skill": "Find the factor between consecutive terms",
+     "topic": "subgoal:find-factor-between-terms",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Classify difference / factor / neither",
+     "topic": "subgoal:classify-difference-factor-neither",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Generate terms from a given rule",
+     "topic": "subgoal:generate-from-given-rule",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a 2-3 digit number by a one-digit number (any correct place-value or written method)",
+     "topic": "primary.numbers.multiply-1-by-2-3-digits",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.freezes-changing-step",
+    "mc.sequences-series.any-continuation-acceptable"
+   ],
+   "standards": [
+    "4.OA.C.5",
+    "MA.4.AR.3.2",
+    "4.NBT.B.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "fill-interior-gap",
+   "stage": 2,
+   "order": 8,
+   "title": "Fill a missing interior term by applying the factor forward from the term before it",
+   "new_element": "Applying the factor at a missing interior position",
+   "cases": "The rule family is stated, and the factor is taken from one complete consecutive pair within the facts or a doubling: one interior gap (2, 6, __, 54; 1, 4, __, 64; 3, 6, 12, __, 48), then two separated gaps (1, 3, __, 27, __). Check the filled term against the next term when one is shown (products beyond the facts by written method). Exclude gaps with no complete pair, which would need a square root (2, __, 18). Terms within 1,000.",
+   "prior": [
+    {
+     "skill": "Extend with an inferred factor",
+     "topic": "subgoal:extend-with-inferred-factor",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponential-log.constant-factor-as-constant-amount"
+   ],
+   "standards": [
+    "4.OA.C.5",
+    "MA.4.AR.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "recover-earlier-term",
+   "stage": 2,
+   "order": 9,
+   "title": "Find a missing earlier term by dividing by the factor",
+   "new_element": "Inverse step: previous term = term ÷ factor",
+   "cases": "Missing first term with the factor from a later pair within the facts or a doubling (__, 9, 27, 81; __, 8, 16, 32; __, 5, 25). The division needed stays inside the division facts. Use '÷' or 'divide by', never ':' or '/'.",
+   "prior": [
+    {
+     "skill": "Solve division facts and find a missing factor",
+     "topic": "primary.numbers.division-facts",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Fill a missing interior term",
+     "topic": "subgoal:fill-interior-gap",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.missing-factor-by-subtraction",
+    "mc.sequences-series.forward-op-when-backward"
+   ],
+   "standards": [
+    "4.OA.C.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "repeated-division-sequence",
+   "stage": 2,
+   "order": 10,
+   "title": "Extend a decreasing sequence in which each term is the previous term divided by the same whole number",
+   "new_element": "Repeated division by a fixed whole number as the reverse direction of a times-sequence, with a whole-number stopping condition",
+   "cases": "Core within 100. The divisor is stated, or found from a consecutive pair whose quotient is a division fact. Divide by 2 on doubling chains students generated earlier (96, 48, 24, __, __ -> 12, 6, 3), so each half is the undoing of a known double and can be checked by adding (48 + 48 = 96). Divide by 3: 27, 9, __, __ (3, 1), divisor found from 27 -> 9; 81, 27, __, __ (9, 3) only with the divisor stated. Divide by 4: 16, 4, __ (1), divisor found from 16 -> 4; 64, 16, __ (4) only with the divisor stated. Continue down to the last whole number (often 1), then stop and say why when the next quotient would not be a whole number (3 ÷ 2, 1 ÷ 3). No fractions. Division by 10 (700, 70, 7) and terms above 100 are optional enrichment, only after the 'Divide by 10, 100, and 1,000' topic.",
+   "prior": [
+    {
+     "skill": "Recover an earlier term by dividing",
+     "topic": "subgoal:recover-earlier-term",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solve division facts",
+     "topic": "primary.numbers.division-facts",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Check a half by doubling within 100",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.continues-whole-number-sequence-past-domain",
+    "mc.exponential-log.constant-factor-as-constant-amount"
+   ],
+   "standards": [
+    "4.OA.C.5",
+    "MA.4.AR.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "verify-every-transition",
+   "stage": 3,
+   "order": 11,
+   "title": "Write a pair-by-pair justification that a proposed multiplying rule fits every displayed pair of consecutive terms",
+   "new_element": "A systematic written justification record (one equation per pair) as evidence that the rule fits all displayed terms",
+   "cases": "Four to six terms up to 1,000. The proposed factor is either supplied or comes from extend-with-inferred-factor. Sequences that fit everywhere. One written multiplication equation per pair; products beyond the facts with a one-digit factor may be computed in writing. Classification in stage 1 already looked at every step informally; this sub-goal adds the systematic written record.",
+   "prior": [
+    {
+     "skill": "Find the factor between consecutive terms",
+     "topic": "subgoal:find-factor-between-terms",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Extend with an inferred factor",
+     "topic": "subgoal:extend-with-inferred-factor",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.checks-only-some-given-cases",
+    "mc.sequences-series.applies-step-to-first-term"
+   ],
+   "standards": [
+    "4.OA.C.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "counterexample-reject",
+   "stage": 3,
+   "order": 12,
+   "title": "Reject a proposed rule by naming the first pair that breaks it",
+   "new_element": "A single failing pair as a counterexample that rejects an 'every step' claim",
+   "cases": "Early and late breaks (3, 6, 12, 24, 46, 92), a sequence that fits x2 on the first pair only (2, 4, 6, 8), and near-misses (46 vs 48). The counterexample logic is taught in this sub-goal (P23), with no separate logic prerequisite.",
+   "prior": [
+    {
+     "skill": "Check a rule against every pair",
+     "topic": "subgoal:verify-every-transition",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.counterexample-as-exception",
+    "mc.estimation.close-estimate-always-good-enough"
+   ],
+   "standards": [
+    "4.OA.C.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "explain-derived-feature",
+   "stage": 3,
+   "order": 13,
+   "title": "Explain why a feature that the stated rule does not mention keeps holding in the generated terms",
+   "new_element": "Explaining from the rule why an unstated feature of the terms must persist (4.OA.C.5 'features not explicit in the rule')",
+   "cases": "Given-rule sequences: x2 from any whole-number start (every term after the first is even, even when the start is odd); x10 (every term after the first ends in 0); x5 from an odd start (every term after the first ends in 5, including starts that do not end in 5: 3, 15, 75; 7, 35); contrast x3 from an odd start (all odd) with x3 from an even start (all even: 2, 6, 18). Ordinary-language explanations from what the multiplication does ('any number times 2 is two equal groups, so it is even'). No formal proof. Terms within 1,000; products beyond the facts by written method.",
+   "prior": [
+    {
+     "skill": "Generate terms from a given rule",
+     "topic": "subgoal:generate-from-given-rule",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Products of 2, 5 and 10 and their patterns (even, ends in 5 or 0)",
+     "topic": "primary.numbers.multiplication-facts-2-5-10-introduction",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.later-term-property-applied-to-start",
+    "mc.sequences-series.overgeneralizes-pattern-property",
+    "mc.sequences-series.justifies-by-appearance"
+   ],
+   "standards": [
+    "4.OA.C.5",
+    "MA.4.AR.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "few-terms-underdetermine",
+   "stage": 3,
+   "order": 14,
+   "title": "Explain why the shown terms do not fix the rule by themselves, and use one more term to decide between a stated adding rule and a stated multiplying rule",
+   "new_element": "Underdetermination: displayed terms do not fix the continuation unless the rule (or rule family) is stated; an extra term can only rule out specified candidates",
+   "cases": "Two-term starts, each with two specified candidate rules (2, 4: 'add 2' or 'multiply by 2'; 3, 6: 'add 3' or 'multiply by 2'; 1, 3: 'add 2' or 'multiply by 3'). The student writes each candidate's next term and names the third term that rules one candidate out. Also: a list such as 2, 4, 8 fits x2 but also 'add 2, then 4, then 6 ...' (next 14), so agreement with the shown terms does not establish later terms unless the rule is stated. Contrast a list with a stated rule against the same list without one. No formal proof.",
+   "prior": [
+    {
+     "skill": "Classify difference / factor / neither",
+     "topic": "subgoal:classify-difference-factor-neither",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Reject a rule with a counterexample",
+     "topic": "subgoal:counterexample-reject",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.examples-as-proof",
+    "mc.sequences-series.few-terms-fix-unique-rule"
+   ],
+   "standards": [
+    "4.OA.C.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "apply-in-context",
+   "stage": 3,
+   "order": 15,
+   "title": "Use and check a stated multiplying rule in a simple counting or money context",
+   "new_element": "Translating a verbal 'n times as many each step' situation into the sequence model",
+   "cases": "Discrete counts in successive rounds (tokens doubled each round, a plant that triples each week) and whole-cent or whole-dollar money (1 cent, 2 cents, 4 cents ... doubled each day; $3, $6, $12). No decimals in dollars, percents, unit conversions or graphs. Terms within 1,000. No calculator.",
+   "prior": [
+    {
+     "skill": "Times-as-many description of one step",
+     "topic": "subgoal:times-as-many-step",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Check a rule against every pair",
+     "topic": "subgoal:verify-every-transition",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Extend with an inferred factor",
+     "topic": "subgoal:extend-with-inferred-factor",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.times-as-many-read-as-more",
+    "mc.sequences-series.applies-step-to-first-term"
+   ],
+   "standards": [
+    "4.OA.A.2",
+    "4.OA.C.5",
+    "MA.4.AR.3.2"
+   ],
+   "scope": "core"
+  }
+ ]
+}

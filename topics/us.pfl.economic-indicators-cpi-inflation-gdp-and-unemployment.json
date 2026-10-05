@@ -1,0 +1,693 @@
+{
+ "id": "us.pfl.economic-indicators-cpi-inflation-gdp-and-unemployment",
+ "title": "Economic indicators: CPI, inflation, GDP and unemployment",
+ "strand": "Personal Financial Literacy",
+ "grade": "HS",
+ "grade_note": "HS Financial Literacy (Florida Financial Literacy course, typically grades 11-12)",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "With friendly supplied numbers and no calculator, explain what each indicator measures and how it is built: read an index number as a percent of its base-period value (base = 100), describe the CPI as the cost of a fixed basket compared with the base period, classify people as employed, unemployed or not in the labor force and find the unemployment rate as unemployed / labor force, find the trade balance as exports - imports (a deficit when negative), compute GDP as C + I + G + (X - M) after deciding which spending counts, find a price-weighted stock index as the sum of share prices / divisor, and state that each indicator is an estimate from sampled data. Untimed; at least 9 of 10 correct per indicator with a correct one-sentence explanation of the denominator or base on sampled items (provisional, to calibrate in pilot)."
+  },
+  {
+   "stage": 2,
+   "text": "From supplied, dated data tables (calculator or spreadsheet allowed), compute a CPI from a price-quantity basket, the inflation rate between two periods, a wage or price expressed in another year's dollars, real GDP and the nominal and real GDP growth rates, the unemployment rate from labor counts, the change in a rate in percentage points and in percent, and a price-weighted index value with its point and percent change, each rounded to the stated precision and checked against an estimate. Untimed; at least 9 of 10 correct with labeled units on a mixed set, repeated on a parallel set 1-2 weeks later (provisional, to calibrate in pilot)."
+  },
+  {
+   "stage": 3,
+   "text": "Interpret indicator levels and changes in context: decide with evidence whether a raise or a price change beat inflation, critique claims that use the wrong base, nominal values across years, index points as percents or percentage points as percents, and explain how sampling error, revisions and definitional limits (fixed basket, discouraged workers, what GDP leaves out, a 30-stock index) affect what a reported value can support. Assessed with written explanations scored on a rubric (claim, calculation, limitation)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "7.RP.A.3",
+   "6.RP.A.3.c",
+   "HSN-Q.A.1",
+   "HSN-Q.A.2",
+   "HSN-Q.A.3",
+   "HSS-IC.A.1"
+  ],
+  "teks": [],
+  "best": [
+   "MA.912.FL.2.3"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.ratios.what-percentage-is-this",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "index-number-base",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.ratios.what-percentage-is-this",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "labor-force-rate",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.ratios.calculate-percentage-change",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "inflation-rate",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.ratios.calculate-percentage-change",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "raise-beat-inflation",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.data.calculate-mean",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "price-weighted-index",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-15-statistics-summarizing-and-interpreting-data-algebra-i",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "data-limitations",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t5-25-sampling-and-comparative-inferences",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "estimates-from-samples",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t5-17-operations-with-rational-numbers",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "trade-balance-sign",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.calculator-reasoned-use",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "compute-cpi",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "compute-cpi",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.round-decimals",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "unemployment-rate-compute",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "index-number-base",
+   "stage": 1,
+   "order": 1,
+   "title": "Read an index number as a percent of its base-period value (base = 100)",
+   "new_element": "Index = (value in a period / value in the base period) x 100, so the base period is 100 and an index of 125 means 25% above the base, 90 means 10% below",
+   "cases": "Single-item price indices with friendly values (base $40 and later $50 -> 125; base $40 and later $36 -> 90); index above, equal to and below 100; base period that is not the first year in the table; two series that are both 100 at the base, so equal index values do not mean equal prices. No calculator.",
+   "prior": [
+    {
+     "skill": "Find what percent one quantity is of a reference quantity, including results above 100%",
+     "topic": "primary.ratios.what-percentage-is-this",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Identify the reference whole (100%) a comparison is made against",
+     "topic": "primary.ratios.what-percentage-is-this",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.base-year-assumed-first-listed",
+    "mc.finance.index-value-read-as-dollars",
+    "mc.percent.percent-of-read-as-percent-change"
+   ],
+   "standards": [
+    "MA.912.FL.2.3",
+    "6.RP.A.3.c",
+    "HSN-Q.A.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "cpi-fixed-basket",
+   "stage": 1,
+   "order": 2,
+   "title": "Describe the CPI as the cost of a fixed basket compared with its base-period cost",
+   "new_element": "The CPI holds the basket's quantities fixed, so CPI = (cost of the base basket at current prices / cost of the same basket at base-period prices) x 100 measures price change only",
+   "cases": "Basket totals supplied for both periods ($40 base, $49 now -> 122.5); 2-3 item baskets with friendly prices; explain why quantities are held fixed; contrast with a family's total spending, which can rise because they buy more. No calculator.",
+   "prior": [
+    {
+     "skill": "Index number relative to a base period",
+     "topic": "subgoal:index-number-base",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.adds-share-prices-not-values",
+    "mc.finance.current-quantities-in-index"
+   ],
+   "standards": [
+    "MA.912.FL.2.3",
+    "HSN-Q.A.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "labor-force-rate",
+   "stage": 1,
+   "order": 3,
+   "title": "Classify the adult population and find the unemployment rate as a share of the labor force",
+   "new_element": "Labor force = employed + unemployed (without a job, available, and looking); unemployment rate = unemployed / labor force, not / population",
+   "cases": "Classify short descriptions (full-time student not looking, retiree, part-time worker, laid-off worker applying for jobs, discouraged worker who stopped looking); friendly counts (labor force 600, 30 unemployed -> 5%); contrast with the labor force participation rate = labor force / adult population. No calculator.",
+   "prior": [
+    {
+     "skill": "Identify the reference whole and find a part as a percent of it",
+     "topic": "primary.ratios.what-percentage-is-this",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.nonseekers-counted-as-unemployed",
+    "mc.finance.unemployment-rate-wrong-reference-group"
+   ],
+   "standards": [
+    "MA.912.FL.2.3",
+    "6.RP.A.3.c",
+    "HSN-Q.A.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "trade-balance-sign",
+   "stage": 1,
+   "order": 4,
+   "title": "Find the trade balance as exports minus imports and name a deficit or surplus",
+   "new_element": "Trade balance = exports - imports; a negative balance is a trade deficit, reported as a positive amount (deficit = imports - exports)",
+   "cases": "Monthly and annual national totals in billions of dollars; surplus, deficit and balanced trade; one bilateral case (trade with one country); amounts given in billions and trillions that must be put in the same unit. Contrast with a government budget deficit (a different quantity). No calculator.",
+   "prior": [
+    {
+     "skill": "Add and subtract signed decimals and interpret the sign in context",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.trade-balance-imports-minus-exports",
+    "mc.finance.trade-deficit-vs-budget-deficit",
+    "mc.place-value.misnames-periods"
+   ],
+   "standards": [
+    "MA.912.FL.2.3",
+    "HSN-Q.A.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "gdp-expenditure",
+   "stage": 1,
+   "order": 5,
+   "title": "Compute GDP with the expenditure identity C + I + G + (X - M) after deciding what counts",
+   "new_element": "GDP = consumption + investment + government purchases + net exports, counting only final goods and services produced in the country in the period",
+   "cases": "Classify items: a new car bought by a household (C), a new factory machine or new house (I), a city buying a bus (G), steel bought by an automaker (intermediate, not counted separately), a used car (not counted), Social Security checks (transfer, not G), buying shares of stock (financial, not counted). Compute GDP from supplied components in trillions to tenths, with negative net exports. No calculator.",
+   "prior": [
+    {
+     "skill": "Trade balance X - M as a signed quantity",
+     "topic": "subgoal:trade-balance-sign",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Add and subtract signed decimals",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.imports-sign-in-gdp-and-trade-balance",
+    "mc.finance.gdp-counts-non-production"
+   ],
+   "standards": [
+    "MA.912.FL.2.3",
+    "HSN-Q.A.1",
+    "HSN-Q.A.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "price-weighted-index",
+   "stage": 1,
+   "order": 6,
+   "title": "Find a price-weighted stock index as the sum of share prices divided by a divisor",
+   "new_element": "Price-weighted index = (sum of the component share prices) / divisor; a $1 move in any stock moves the index by 1/divisor points, so higher-priced stocks carry more weight",
+   "cases": "3-5 stocks with friendly prices; divisor equal to the number of stocks first (the index is then the mean price), then a supplied divisor other than n (as after stock splits); compare the effect of the same percent move in a high-priced and a low-priced stock. Market-cap weighting (S&P 500) is named only for contrast, not computed. No calculator.",
+   "prior": [
+    {
+     "skill": "Calculate the mean of a list of decimal (money) values as sum / number of values",
+     "topic": "primary.data.calculate-mean",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.price-weighted-index-supplied-divisor-ignored",
+    "mc.finance.price-weighted-stocks-count-equally"
+   ],
+   "standards": [
+    "MA.912.FL.2.3",
+    "HSN-Q.A.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "estimates-from-samples",
+   "stage": 1,
+   "order": 7,
+   "title": "Recognize each indicator as an estimate from sampled data that has error and can be revised",
+   "new_element": "Reported indicator values are statistics estimated from samples (household survey for unemployment, sampled prices for the CPI, early GDP estimates later revised), so a small change can lie within the sampling error",
+   "cases": "The monthly household survey (about 60,000 households) behind the unemployment rate; CPI prices collected from sampled stores in urban areas; advance vs revised GDP estimates; supplied margins of error for a monthly change (hypothetical values labeled as such); decide whether a reported change is larger than the margin of error. No calculator.",
+   "prior": [
+    {
+     "skill": "A sample statistic estimates a population parameter and varies from sample to sample",
+     "topic": "secondary-t5-25-sampling-and-comparative-inferences",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.sample-statistic-as-exact-parameter",
+    "mc.statistics.any-sample-difference-is-real"
+   ],
+   "standards": [
+    "MA.912.FL.2.3",
+    "HSS-IC.A.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "compute-cpi",
+   "stage": 2,
+   "order": 8,
+   "title": "Compute a CPI from a price-quantity basket table",
+   "new_element": "Build each period's basket cost as the sum of (base quantity x price) over the items, then CPI = current cost / base cost x 100, rounded to the stated place",
+   "cases": "3-6 items with prices in dollars and cents and fixed base quantities; base period first or in the middle of the table; CPI below 100 for a falling-price basket; rounding to the nearest tenth at the end only; spreadsheet formulas (SUMPRODUCT or a cost column) as an option. Calculator allowed; estimate first.",
+   "prior": [
+    {
+     "skill": "CPI as a fixed-basket cost ratio",
+     "topic": "subgoal:cpi-fixed-basket",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply and add decimal money amounts",
+     "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Use a calculator with an estimate check and correct entry of a multi-step computation",
+     "topic": "primary.numbers.calculator-reasoned-use",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.intermediate-precision-always-invalid",
+    "mc.statistics.unweighted-average",
+    "mc.finance.adds-share-prices-not-values",
+    "mc.finance.current-quantities-in-index"
+   ],
+   "standards": [
+    "MA.912.FL.2.3",
+    "HSN-Q.A.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "inflation-rate",
+   "stage": 2,
+   "order": 9,
+   "title": "Compute the inflation rate as the percent change in the CPI",
+   "new_element": "Inflation rate = (CPI_later - CPI_earlier) / CPI_earlier x 100, the percent change of the index, not its point change",
+   "cases": "Annual and 12-month rates from supplied CPI-U values (dated, source labeled); index values near 300 so the point change and the percent change differ visibly; a negative result named deflation; the special case where the earlier period is the base, so the percent change equals index - 100; result to the nearest tenth of a percent. Calculator allowed.",
+   "prior": [
+    {
+     "skill": "Calculate the percent increase or decrease from two amounts",
+     "topic": "primary.ratios.calculate-percentage-change",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Index number relative to a base period",
+     "topic": "subgoal:index-number-base",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.percent.new-or-estimate-as-base",
+    "mc.percent.difference-number-as-percent",
+    "mc.finance.subtracts-one-hundred-for-any-index-change"
+   ],
+   "standards": [
+    "MA.912.FL.2.3",
+    "7.RP.A.3",
+    "HSN-Q.A.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "real-value-adjust",
+   "stage": 2,
+   "order": 10,
+   "title": "Express a wage or price in another year's dollars with the CPI",
+   "new_element": "Amount in year-B dollars = amount in year-A dollars x CPI_B / CPI_A; a real (constant-dollar) value labeled with its reference year",
+   "cases": "Hourly wages, rents and single prices moved forward and backward in time; real wage in base-period dollars (nominal / CPI x 100); results to the cent with the label 'in 2024 dollars'; an estimate from the CPI ratio before computing. Calculator allowed.",
+   "prior": [
+    {
+     "skill": "Index number relative to a base period",
+     "topic": "subgoal:index-number-base",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Write a percent change as a single multiplier and apply it",
+     "topic": "primary.ratios.calculate-percentage-change",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.adds-cpi-point-change",
+    "mc.finance.inverts-price-index-conversion",
+    "mc.finance.real-value-without-reference-year"
+   ],
+   "standards": [
+    "MA.912.FL.2.3",
+    "7.RP.A.3",
+    "HSN-Q.A.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "real-gdp-growth",
+   "stage": 2,
+   "order": 11,
+   "title": "Separate nominal and real GDP and compute both growth rates",
+   "new_element": "Real GDP = nominal GDP / price index x 100 removes price change, so real growth (output change) differs from nominal growth",
+   "cases": "Two consecutive years with a supplied GDP price index (deflator) and nominal GDP in trillions; nominal growth and real growth to a tenth of a percent; the approximation real growth ~ nominal growth - inflation used only as an estimate check; chained-dollar methods are teacher-facing only. Calculator allowed.",
+   "prior": [
+    {
+     "skill": "GDP from the expenditure identity",
+     "topic": "subgoal:gdp-expenditure",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Deflate a dollar amount with a price index",
+     "topic": "subgoal:real-value-adjust",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Percent change between two amounts",
+     "topic": "subgoal:inflation-rate",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.inverts-price-index-conversion",
+    "mc.finance.nominal-change-taken-as-real"
+   ],
+   "standards": [
+    "MA.912.FL.2.3",
+    "7.RP.A.3",
+    "HSN-Q.A.2"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "unemployment-rate-compute",
+   "stage": 2,
+   "order": 12,
+   "title": "Compute the unemployment rate and related counts from labor data in millions",
+   "new_element": "Build the labor force from employed and unemployed counts in millions, give the rate to the nearest tenth of a percent, and reverse it (unemployed = rate x labor force)",
+   "cases": "National and state counts in thousands or millions (supplied, dated); labor force not given directly; reverse items (labor force and rate given, find the number unemployed); the participation rate from a supplied adult population. Calculator allowed.",
+   "prior": [
+    {
+     "skill": "Unemployment rate as a share of the labor force",
+     "topic": "subgoal:labor-force-rate",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Find a percent by part / whole for any whole, rounded to a stated precision",
+     "topic": "primary.ratios.what-percentage-is-this",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Round decimals to a stated place",
+     "topic": "primary.numbers.round-decimals",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.unemployment-rate-wrong-reference-group"
+   ],
+   "standards": [
+    "MA.912.FL.2.3",
+    "6.RP.A.3.c",
+    "HSN-Q.A.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "rate-change-points",
+   "stage": 2,
+   "order": 13,
+   "title": "Report a change in a rate in percentage points and as a percent change",
+   "new_element": "The difference of two rates is a change in percentage points; the same change divided by the earlier rate is a percent (relative) change",
+   "cases": "Unemployment rate 4.0% -> 5.0% (+1.0 percentage point, a 25% increase); inflation rate 6.0% -> 3.0% (-3.0 points, and prices are still rising); interest-rate and participation-rate changes; headline wording to classify as correct or not. Calculator allowed.",
+   "prior": [
+    {
+     "skill": "Compute an unemployment rate",
+     "topic": "subgoal:unemployment-rate-compute",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Absolute vs relative (percent) change",
+     "topic": "primary.ratios.calculate-percentage-change",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.falling-inflation-means-falling-prices",
+    "mc.percent.difference-number-as-percent"
+   ],
+   "standards": [
+    "MA.912.FL.2.3",
+    "7.RP.A.3",
+    "HSN-Q.A.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "index-point-percent-change",
+   "stage": 2,
+   "order": 14,
+   "title": "Compute a price-weighted index on two days and its point and percent change",
+   "new_element": "Point change = index_new - index_old and percent change = point change / index_old x 100 for an index computed with a supplied, non-integer divisor",
+   "cases": "4-5 stocks with dollars-and-cents prices on two days; divisor below 1 (as for the Dow Jones Industrial Average, value supplied); one stock unchanged and one falling; percent change to the nearest hundredth of a percent for daily moves; spreadsheet option. Calculator allowed.",
+   "prior": [
+    {
+     "skill": "Price-weighted index as sum of prices / divisor",
+     "topic": "subgoal:price-weighted-index",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Percent change between two amounts",
+     "topic": "primary.ratios.calculate-percentage-change",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.fraction-ops.multiplies-by-divisor-without-inverting",
+    "mc.percent.new-or-estimate-as-base",
+    "mc.percent.difference-number-as-percent"
+   ],
+   "standards": [
+    "MA.912.FL.2.3",
+    "7.RP.A.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "raise-beat-inflation",
+   "stage": 3,
+   "order": 15,
+   "title": "Decide with evidence whether a raise or a price change beat inflation",
+   "new_element": "Purchasing power rises only when the nominal percent change exceeds the inflation rate over the same period; the real change is measured in constant dollars",
+   "cases": "Wage raises, rent and tuition increases, savings-account interest vs inflation; equal periods required (a 2-year raise compared with 2-year inflation, using the CPI values at both ends rather than adding yearly rates); a raise that loses to inflation; report the real change in constant dollars and as a percent. Calculator allowed.",
+   "prior": [
+    {
+     "skill": "Express an amount in another year's dollars",
+     "topic": "subgoal:real-value-adjust",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Inflation rate from CPI values",
+     "topic": "subgoal:inflation-rate",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Overall percent change across successive changes (no adding of percents on different bases)",
+     "topic": "primary.ratios.calculate-percentage-change",
+     "level": "accurate",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.combine-mismatched-units",
+    "mc.finance.raw-change-alone-decides-economic-gain",
+    "mc.percent.adds-successive-percent-changes"
+   ],
+   "standards": [
+    "MA.912.FL.2.3",
+    "7.RP.A.3"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "critique-indicator-claims",
+   "stage": 3,
+   "order": 16,
+   "title": "Critique indicator claims that use the wrong base, nominal values, or points as percents",
+   "new_element": "Diagnose and correct the specific reporting error (wrong base, nominal comparison across years, index points read as percent, percentage points read as percent, falling inflation read as falling prices, level confused with change)",
+   "cases": "'Gas cost $1.20 in 1980 and $3.50 now, so it is almost 3 times as expensive' with CPI values supplied; 'Record 500-point drop' at an index level of 40,000 vs a historic drop of about 500 points on a much smaller index; record-high nominal GDP or wages; a percent change computed from the new value; what a CPI of 310 means relative to the base. Calculator allowed.",
+   "prior": [
+    {
+     "skill": "Real-value conversion with the CPI",
+     "topic": "subgoal:real-value-adjust",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Index point vs percent change",
+     "topic": "subgoal:index-point-percent-change",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Percentage points vs percent change",
+     "topic": "subgoal:rate-change-points",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate percent claims by making the reference whole explicit",
+     "topic": "primary.ratios.what-percentage-is-this",
+     "level": "accurate",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.raw-change-alone-decides-economic-gain"
+   ],
+   "standards": [
+    "MA.912.FL.2.3",
+    "7.RP.A.3",
+    "HSN-Q.A.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "data-limitations",
+   "stage": 3,
+   "order": 17,
+   "title": "Explain how data limitations affect what an indicator can support",
+   "new_element": "Judge a conclusion against the indicator's limits: sampling error and revisions, fixed-basket substitution and quality change in the CPI, discouraged workers outside the labor force, what GDP leaves out (unpaid household work, distribution), and the narrow coverage of a 30-stock price-weighted index",
+   "cases": "A falling unemployment rate while participation also falls; a CPI basket that does not match one household's spending (a renter vs a homeowner, a family that switched to cheaper goods); an advance GDP estimate later revised; a price-weighted index moved mainly by one high-priced stock; propose a second indicator to check. Calculator allowed where a calculation supports the argument.",
+   "prior": [
+    {
+     "skill": "Indicators as estimates from sampled data",
+     "topic": "subgoal:estimates-from-samples",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Scope of generalization from a sample; bias vs variability",
+     "topic": "secondary-t5-25-sampling-and-comparative-inferences",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Summarize a data set in context with units and n",
+     "topic": "secondary-t6-15-statistics-summarizing-and-interpreting-data-algebra-i",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.finance.definitional-limits-as-errors",
+    "mc.finance.one-indicator-complete-measure"
+   ],
+   "standards": [
+    "MA.912.FL.2.3",
+    "HSS-IC.A.1"
+   ],
+   "scope": "state"
+  }
+ ]
+}

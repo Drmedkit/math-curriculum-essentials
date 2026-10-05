@@ -1,0 +1,873 @@
+{
+ "id": "v2.extension.antiderivatives-and-the-fundamental-theorem-of-calculus",
+ "title": "Antiderivatives and the Fundamental Theorem of Calculus",
+ "strand": "Functions & Trigonometry",
+ "grade": "HS",
+ "grade_note": "Grade 11-12: AP Calculus AB/BC, Florida B.E.S.T. Calculus (MA.912.C), or college Calculus I. Beyond CCSSM. Selected objectives from AP CED 6.4-6.5 (relocated here), 6.7-6.9, 7.7 (particular antiderivatives from initial conditions, without differential-equation solving) and the formula parts of 8.2-8.3; area between one graph and the x-axis only (two-curve area of AP 8.4 is a follow-on node). AP 8.1 (average value) is NOT covered.",
+ "scope": "extension",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Explain that an antiderivative F of f satisfies F' = f (checked by differentiating) and that the indefinite integral denotes the whole family F(x) + C. Classify an integral expression as a number (fixed bounds), one function, or a family. Interpret A(x) = integral of f(t) dt from a to x as a function of its upper bound, and state and explain both parts of the Fundamental Theorem of Calculus: A'(x) = f(x), and the integral of f from a to b equals F(b) - F(a) for continuous f."
+  },
+  {
+   "stage": 2,
+   "text": "Without a calculator, find antiderivatives of x^n (rational n not equal to -1, stating where each is defined), of sums and constant multiples, of 1/x (ln|x|), e^x, sin x and cos x (radians), and of composite integrands by u-substitution; find the particular antiderivative that meets given initial conditions, including a(t) -> v(t) -> s(t) motion problems. Evaluate definite integrals with the Fundamental Theorem after checking that the integrand is continuous on [a, b], and find the total area between a graph and the x-axis on [a, b] by splitting at zeros."
+  },
+  {
+   "stage": 3,
+   "text": "Justify why any antiderivative gives the same definite-integral value. Analyze g(x) = integral of f(t) dt from a to x completely from the graph of f: values from signed areas, increasing/decreasing and relative extrema from the sign of f, concavity and inflection points from where f increases or decreases. Set up and solve a complete accumulation model from a formula or table, choosing the signed, absolute-value or initial-value form the question asks for, with units."
+  }
+ ],
+ "standards": {
+  "ccss": [],
+  "teks": [],
+  "best": [
+   "MA.912.C.4.4",
+   "MA.912.C.4.5",
+   "MA.912.C.4.7",
+   "MA.912.C.5.1",
+   "MA.912.C.5.5",
+   "MA.912.C.4.3"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "v2.extension.integral-calculus",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "definite-vs-indefinite",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "v2.extension.integral-calculus",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "antiderivative-linearity",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "v2.extension.integral-calculus",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "total-area-split",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "v2.extension.integral-calculus",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "accumulation-model",
+   "kind": "required",
+   "role": "component",
+   "level": "understood"
+  },
+  {
+   "topic": "v2.extension.derivative-techniques",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "antiderivative-definition",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "sine-antiderivative",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "v2.extension.derivative-techniques",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "accumulation-graph-analysis",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "antiderivative-definition",
+   "stage": 1,
+   "order": 1,
+   "title": "Recognize an antiderivative by checking that its derivative is f",
+   "new_element": "The defining relationship F' = f",
+   "cases": "Constants, monomials of degree 0-3, short polynomials; check candidates by differentiating; reject reciprocals and inverses. No calculator.",
+   "prior": [
+    {
+     "skill": "differentiating polynomials: power rule with the sum and constant-multiple rules",
+     "topic": "v2.extension.derivative-techniques",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "derivative as a function and a rate",
+     "topic": "secondary-t8-16-introduction-to-derivatives-pre-calculus",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.antiderivative-as-function-inversion",
+    "mc.calculus.differentiates-instead-of-integrating"
+   ],
+   "standards": [
+    "MA.912.C.4.4",
+    "MA.912.C.5.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "antiderivative-family",
+   "stage": 1,
+   "order": 2,
+   "title": "Describe the family of antiderivatives F + C and indefinite-integral notation",
+   "new_element": "The indefinite integral as a family F(x) + C",
+   "cases": "Symbolic families; vertically shifted graphs of F; one connected interval",
+   "prior": [
+    {
+     "skill": "F' = f",
+     "topic": "subgoal:antiderivative-definition",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "derivative of a constant is 0",
+     "topic": "v2.extension.derivative-techniques",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.constant-of-integration-dropped",
+    "mc.calculus.additive-constant-retained-in-derivative"
+   ],
+   "standards": [
+    "MA.912.C.5.1",
+    "MA.912.C.4.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "definite-vs-indefinite",
+   "stage": 1,
+   "order": 3,
+   "title": "Distinguish a definite integral with fixed bounds (a number) from one antiderivative F and from the indefinite integral F + C (a family)",
+   "new_element": "Classifying an integral expression by what it denotes: a number (fixed bounds), one function (an antiderivative F), or a family (F + C)",
+   "cases": "Pairs of expressions with and without bounds; one antiderivative (x^2) vs the family (x^2 + C); renamed integration variables; whether a final answer keeps x or + C; preview: when a bound is a variable, the definite integral becomes a function of that bound",
+   "prior": [
+    {
+     "skill": "definite-integral notation (A: integral-notation)",
+     "topic": "v2.extension.integral-calculus",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "antiderivative family",
+     "topic": "subgoal:antiderivative-family",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.variable-bound-integral-treated-as-fixed-number",
+    "mc.calculus.definite-integral-number-vs-function",
+    "mc.calculus.constant-of-integration-dropped"
+   ],
+   "standards": [
+    "MA.912.C.4.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "accumulation-function",
+   "stage": 1,
+   "order": 4,
+   "title": "Interpret A(x) = integral of f(t) dt from a to x as a function (AP 6.5, relocated)",
+   "new_element": "An integral with a variable upper bound defines an accumulation function",
+   "cases": "f given as a graph of segments; A(a) = 0; values of A from signed areas; where A increases, decreases or has extrema; constant f",
+   "prior": [
+    {
+     "skill": "geometric signed area (A: geometric-signed-area)",
+     "topic": "v2.extension.integral-calculus",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "definite vs indefinite",
+     "topic": "subgoal:definite-vs-indefinite",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "function notation and evaluation",
+     "topic": "secondary-t7-21-function-notation-and-analysis-advanced",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.accumulation-read-from-wrong-feature-of-f"
+   ],
+   "standards": [
+    "MA.912.C.4.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "ftc-derivative",
+   "stage": 1,
+   "order": 5,
+   "title": "Connect the derivative of an accumulation function to the rate: A'(x) = f(x) (FTC part 1; AP 6.4, relocated)",
+   "new_element": "FTC part 1: A' = f",
+   "cases": "Upper bound exactly x; continuous f; no chain-rule extension",
+   "prior": [
+    {
+     "skill": "accumulation function",
+     "topic": "subgoal:accumulation-function",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "derivative as rate and sign of change",
+     "topic": "secondary-t8-16-introduction-to-derivatives-pre-calculus",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.signed-integral-as-total-area",
+    "mc.calculus.accumulation-read-from-wrong-feature-of-f"
+   ],
+   "standards": [
+    "MA.912.C.4.5",
+    "MA.912.C.4.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "ftc-evaluation-meaning",
+   "stage": 1,
+   "order": 6,
+   "title": "Explain why the definite integral of f from a to b equals F(b) - F(a) (FTC part 2)",
+   "new_element": "FTC part 2: the endpoint-difference relationship",
+   "cases": "f continuous on [a, b]; known F with F' = f on an interval containing [a, b]; ordered endpoints; notation F(x)|_a^b first, bracket notation second",
+   "prior": [
+    {
+     "skill": "F' = f",
+     "topic": "subgoal:antiderivative-definition",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "A' = f",
+     "topic": "subgoal:ftc-derivative",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.definite-integral-as-f-difference",
+    "mc.calculus.lower-limit-term-dropped"
+   ],
+   "standards": [
+    "MA.912.C.4.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "reverse-power-rule",
+   "stage": 2,
+   "order": 7,
+   "title": "Antidifferentiate single power terms with the reverse power rule (n not equal to -1)",
+   "new_element": "Reverse power rule: x^n -> x^(n+1)/(n+1) + C",
+   "cases": "Single terms only, in sequence: n = 0, 1, 2, 3; then negative integer exponents after rewriting 1/x^n; then fractional exponents after rewriting roots. State the real domain of each integrand and result (x^(-2): x != 0; x^(1/2): x >= 0). Before the negative and fractional cases, an entry probe on differentiating x^n for negative and fractional n (certified by the amended derivative-techniques stage 2, resolution 319-Q3) and on exponent rewriting, with targeted remediation if missed (P04). No calculator.",
+   "prior": [
+    {
+     "skill": "antiderivative family",
+     "topic": "subgoal:antiderivative-family",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "rewriting radicals and reciprocals as powers; rational-exponent arithmetic",
+     "topic": "secondary-t6-03-radicals-and-rational-exponents",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "negative integer exponents",
+     "topic": "secondary-t5-27-integer-exponents-and-scientific-notation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "power rule for derivatives with rational n, including negative and fractional exponents (for checking; entry probe before those cases)",
+     "topic": "v2.extension.derivative-techniques",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.reverse-power-rule-at-minus-one",
+    "mc.calculus.differentiates-instead-of-integrating",
+    "mc.calculus.reverse-power-rule-multiplies-by-exponent",
+    "mc.functions-concept.domain-ignores-excluded-inputs"
+   ],
+   "standards": [
+    "MA.912.C.4.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "antiderivative-linearity",
+   "stage": 2,
+   "order": 8,
+   "title": "Antidifferentiate sums and constant multiples term by term",
+   "new_element": "Linearity of antidifferentiation (sum and constant-multiple rules for antiderivatives)",
+   "cases": "Two to four terms, rational coefficients, degree <= 4; quotients split into power terms (e.g. (x^3 + 2)/x^2 = x + 2x^(-2)); contrast with products, which do not split; link to the definite-integral linearity of part A. No calculator.",
+   "prior": [
+    {
+     "skill": "reverse power rule",
+     "topic": "subgoal:reverse-power-rule",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "linearity of the definite integral (A: integral-linearity)",
+     "topic": "v2.extension.integral-calculus",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "polynomial structure, coefficient arithmetic, splitting a quotient by a monomial",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.integral-of-product-as-product"
+   ],
+   "standards": [
+    "MA.912.C.4.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "initial-condition-antiderivative",
+   "stage": 2,
+   "order": 9,
+   "title": "Find the particular antiderivative that meets an initial condition, including acceleration -> velocity -> position",
+   "new_element": "Using a condition F(x0) = y0 to select one member of the family F + C",
+   "cases": "F(x0) = y0 with polynomial and power integrands, x0 = 0 and x0 != 0; two-step problems a(t) -> v(t) -> s(t) with separate conditions v(t0) and s(t0) and a separate constant at each step; check both conditions by substituting and the derivative by differentiating; motion along a line: position at time t, when the particle is at rest (v(t) = 0), displacement s(t1) - s(t0) from the position function. e^x, 1/x and trig integrands return in mixed-rule-selection practice once their branches are done. No calculator.",
+   "prior": [
+    {
+     "skill": "antiderivatives of sums and constant multiples",
+     "topic": "subgoal:antiderivative-linearity",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "antiderivative family F + C",
+     "topic": "subgoal:antiderivative-family",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "solving a linear equation for the constant C",
+     "topic": "secondary-t5-19-two-step-equations-and-inequalities",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "zeros of a polynomial velocity function",
+     "topic": "secondary-t7-04-polynomial-functions-graphing-and-behavior",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "velocity as the derivative of position and acceleration as the derivative of velocity",
+     "topic": "secondary-t8-16-introduction-to-derivatives-pre-calculus",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.constant-of-integration-dropped",
+    "mc.linear-functions.output-value-as-change",
+    "mc.linear-functions.first-output-as-intercept",
+    "mc.calculus.one-constant-for-successive-antiderivatives"
+   ],
+   "standards": [
+    "MA.912.C.5.1"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "ftc-evaluate",
+   "stage": 2,
+   "order": 10,
+   "title": "Evaluate definite integrals of polynomial and power functions with F(b) - F(a)",
+   "new_element": "The FTC computation: check the interval, find F, then substitute both bounds and subtract the complete values",
+   "cases": "Polynomial and power integrands only; supplied antiderivatives first; positive bounds; negative lower bound; fractional values; results that are negative or zero. Check the interval first: the integrand must be continuous on [a, b], so reject x^(-2) on [-1, 1] and sqrt(x) on [-4, 0]. Improper integrals are out of scope. No calculator.",
+   "prior": [
+    {
+     "skill": "FTC endpoint relationship and its continuity condition",
+     "topic": "subgoal:ftc-evaluation-meaning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "polynomial and power antiderivatives",
+     "topic": "subgoal:antiderivative-linearity",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "substituting signed endpoints and subtracting with parentheses",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.ftc-across-discontinuity",
+    "mc.calculus.ftc-subtraction-reversed",
+    "mc.calculus.lower-limit-term-dropped",
+    "mc.calculus.definite-integral-number-vs-function",
+    "mc.integers.subtract-negative-as-positive"
+   ],
+   "standards": [
+    "MA.912.C.4.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "reciprocal-ln",
+   "stage": 2,
+   "order": 11,
+   "title": "Antidifferentiate 1/x as ln|x|",
+   "new_element": "The reciprocal antiderivative ln|x| + C",
+   "cases": "Starts with an entry probe on d/dx ln x and the chain rule for ln(-x), with remediation if missed (P04). 1/x and constant multiples; check d/dx ln|x| = 1/x on x > 0 and, through ln(-x) and the chain rule, on x < 0; definite integrals on intervals entirely positive or entirely negative; reject intervals containing 0. No calculator; exact answers in ln.",
+   "prior": [
+    {
+     "skill": "antiderivative linearity",
+     "topic": "subgoal:antiderivative-linearity",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "FTC evaluation with an interval check",
+     "topic": "subgoal:ftc-evaluate",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "logarithms and the domain of ln",
+     "topic": "secondary-t7-08-exponential-and-logarithmic-functions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "derivative of ln x and the chain rule for ln(-x) (certified by the amended derivative-techniques stage 2, resolution 319-Q3; entry probe)",
+     "topic": "v2.extension.derivative-techniques",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "absolute value",
+     "topic": "secondary-t5-07-negative-numbers-and-the-number-line",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.ftc-across-discontinuity",
+    "mc.calculus.reverse-power-rule-at-minus-one",
+    "mc.calculus.drops-absolute-value-in-ln"
+   ],
+   "standards": [
+    "MA.912.C.4.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "exp-antiderivative",
+   "stage": 2,
+   "order": 12,
+   "title": "Antidifferentiate e^x",
+   "new_element": "The integral of e^x dx is e^x + C",
+   "cases": "Starts with an entry probe on d/dx e^x (P04). e^x and constant multiples; mixed with power terms; definite integrals with exact answers in e; no inner function, no other base. No calculator.",
+   "prior": [
+    {
+     "skill": "antiderivative linearity",
+     "topic": "subgoal:antiderivative-linearity",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "FTC evaluation",
+     "topic": "subgoal:ftc-evaluate",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "derivative of e^x (certified by the amended derivative-techniques stage 2, resolution 319-Q3; entry probe)",
+     "topic": "v2.extension.derivative-techniques",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.power-rule-on-exponential"
+   ],
+   "standards": [
+    "MA.912.C.4.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "sine-antiderivative",
+   "stage": 2,
+   "order": 13,
+   "title": "Antidifferentiate sin x",
+   "new_element": "The integral of sin x dx is -cos x + C",
+   "cases": "Starts with an entry probe on d/dx cos x in radians (P04). sin x and constant multiples; radians; definite integrals at unit-circle bounds (0, pi/6, pi/2, pi); no composite argument. No calculator.",
+   "prior": [
+    {
+     "skill": "antiderivative linearity",
+     "topic": "subgoal:antiderivative-linearity",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "FTC evaluation",
+     "topic": "subgoal:ftc-evaluate",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "derivative of cos x in radians (certified by the amended derivative-techniques stage 2, resolution 319-Q3; entry probe)",
+     "topic": "v2.extension.derivative-techniques",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "radian measure and unit-circle values",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.trig-antiderivative-sign-error"
+   ],
+   "standards": [
+    "MA.912.C.4.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "cosine-antiderivative",
+   "stage": 2,
+   "order": 14,
+   "title": "Antidifferentiate cos x",
+   "new_element": "The integral of cos x dx is sin x + C",
+   "cases": "cos x and constant multiples; radians; mixed sine/cosine sets that contrast the signs; definite integrals at unit-circle bounds. No calculator.",
+   "prior": [
+    {
+     "skill": "sine antiderivative",
+     "topic": "subgoal:sine-antiderivative",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "derivative of sin x in radians (certified by the amended derivative-techniques stage 2, resolution 319-Q3; entry probe)",
+     "topic": "v2.extension.derivative-techniques",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.both-trig-antiderivatives-negative"
+   ],
+   "standards": [
+    "MA.912.C.4.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "mixed-rule-selection",
+   "stage": 2,
+   "order": 15,
+   "title": "Evaluate mixed definite integrals by choosing the rule for each term",
+   "new_element": "Selecting the matching antiderivative rule term by term in a mixed integrand",
+   "cases": "Integrands mixing powers, 1/x, e^x, sin x and cos x; interval checks for 1/x and for negative or fractional powers; trig bounds in radians; particular antiderivatives with these families; the final mixed assessment of the direct rules. No calculator.",
+   "prior": [
+    {
+     "skill": "FTC evaluation",
+     "topic": "subgoal:ftc-evaluate",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "reciprocal antiderivative",
+     "topic": "subgoal:reciprocal-ln",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "exponential antiderivative",
+     "topic": "subgoal:exp-antiderivative",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "sine and cosine antiderivatives",
+     "topic": "subgoal:cosine-antiderivative",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "particular antiderivative from an initial condition",
+     "topic": "subgoal:initial-condition-antiderivative",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.reverse-power-rule-at-minus-one",
+    "mc.calculus.power-rule-on-exponential",
+    "mc.integers.subtract-negative-as-positive"
+   ],
+   "standards": [
+    "MA.912.C.4.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "u-substitution",
+   "stage": 2,
+   "order": 16,
+   "title": "Evaluate indefinite and definite integrals by substitution",
+   "new_element": "u-substitution: recognize f(g(x))g'(x), set u = g(x), transform the whole integrand and the differential, integrate in u",
+   "cases": "Starts with an entry probe on the single chain rule (P04). Indefinite first, then definite. Polynomial inner functions (x(x^2 + 1)^3), roots (x sqrt(x^2 + 4)), exponential (x e^(x^2), e^(3x)), logarithmic (ln x / x, 1/(2x + 1) -> ln|2x + 1|/2), trig (sin x cos x, cos(3x), sin(x)/cos(x) on an interval where cos x != 0); constants adjusted when g'(x) is present only up to a constant factor; back-substitute and write + C; for definite integrals either change the bounds to u-values or return to x before evaluating (never mix); verify by differentiating; non-examples where g'(x) is missing (e.g. e^(x^2)) are recognized as not solvable by this method. No calculator.",
+   "prior": [
+    {
+     "skill": "direct antiderivative rules for all selected families",
+     "topic": "subgoal:mixed-rule-selection",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "chain rule for a single composition (318 chain-rule-single; entry probe)",
+     "topic": "v2.extension.derivative-techniques",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "antiderivative family and + C",
+     "topic": "subgoal:antiderivative-family",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "FTC evaluation with an interval check",
+     "topic": "subgoal:ftc-evaluate",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.u-sub-constant-factor-dropped",
+    "mc.quadratic-polynomial.temp-variable-not-replaced",
+    "mc.calculus.u-substitution-differential-left-unconverted",
+    "mc.calculus.bounds-in-wrong-variable"
+   ],
+   "standards": [
+    "MA.912.C.4.7"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "total-area-split",
+   "stage": 2,
+   "order": 17,
+   "title": "Find the total area between a curve and the x-axis by splitting at zeros",
+   "new_element": "Total area = sum of the absolute values of the FTC-computed signed pieces between zeros",
+   "cases": "No sign change; one sign change; two sign changes; polynomial examples (core path); sine and cosine examples on radian intervals as a separately gated case set that does not gate the polynomial cases; bounds given. No calculator.",
+   "prior": [
+    {
+     "skill": "FTC evaluation",
+     "topic": "subgoal:ftc-evaluate",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "interval additivity (A: interval-additivity)",
+     "topic": "v2.extension.integral-calculus",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "finding zeros and signs of polynomial functions on intervals",
+     "topic": "secondary-t7-04-polynomial-functions-graphing-and-behavior",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "absolute value",
+     "topic": "secondary-t5-07-negative-numbers-and-the-number-line",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "sine and cosine antiderivatives with definite bounds (sine/cosine cases only)",
+     "topic": "subgoal:cosine-antiderivative",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "zeros and signs of sin x and cos x on given radian intervals (sine/cosine cases only)",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.signed-integral-as-geometric-area"
+   ],
+   "standards": [
+    "MA.912.C.5.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "constant-cancels",
+   "stage": 3,
+   "order": 18,
+   "title": "Justify why any antiderivative gives the same definite-integral value",
+   "new_element": "The argument that C cancels in [F(b) + C] - [F(a) + C]",
+   "cases": "Compare F and F + C on one interval; continuous integrand; no formal real-analysis proof",
+   "prior": [
+    {
+     "skill": "antiderivative family",
+     "topic": "subgoal:antiderivative-family",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "FTC evaluation",
+     "topic": "subgoal:ftc-evaluate",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.definite-integral-number-vs-function"
+   ],
+   "standards": [
+    "MA.912.C.4.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "accumulation-graph-analysis",
+   "stage": 3,
+   "order": 19,
+   "title": "Analyze g(x) = integral of f(t) dt from a to x completely from the graph of f",
+   "new_element": "Concavity and inflection points of g read from where f = g' increases or decreases, combined with values, monotonicity and extrema into a full analysis of g",
+   "cases": "Starts with an entry probe on concavity and inflection from the sign of f'' (P04). f given as a graph of segments and semicircles; values of g from signed areas and additivity, including x < a (reversed bounds); increasing/decreasing and relative extrema of g from the sign of f; concave up/down of g where f increases/decreases; inflection points of g at relative extrema of f; absolute extrema of g on a closed interval by comparing candidates and endpoints; sketch g. No calculator.",
+   "prior": [
+    {
+     "skill": "A' = f (FTC part 1)",
+     "topic": "subgoal:ftc-derivative",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "accumulation function values and monotonicity",
+     "topic": "subgoal:accumulation-function",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "geometric signed area, interval additivity and bound orientation (A stages 1-2)",
+     "topic": "v2.extension.integral-calculus",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "concavity and inflection points from the sign of f'' (318 concavity-inflection; entry probe)",
+     "topic": "v2.extension.derivative-techniques",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.signed-integral-as-total-area",
+    "mc.calculus.integrand-zeros-as-accumulation-inflections",
+    "mc.calculus.accumulation-read-from-wrong-feature-of-f"
+   ],
+   "standards": [
+    "MA.912.C.4.5"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "accumulation-model",
+   "stage": 3,
+   "order": 20,
+   "title": "Set up and solve a complete accumulation model from a context",
+   "new_element": "Choosing the integral (signed, absolute, or plus an initial value) that matches the quantity asked for",
+   "cases": "Rate as a formula (exact, by the FTC) or a short table (approximate, by a named Riemann or trapezoidal sum, labeled as an estimate). The question asks for net change, final amount, or total distance. For total distance from a table, the sign on each subinterval is given or a model assumption is stated. Only already mastered integration methods. Items marked calculator or no calculator.",
+   "prior": [
+    {
+     "skill": "initial-value reconstruction, integral units, displacement vs distance (A stage 3)",
+     "topic": "v2.extension.integral-calculus",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Riemann and trapezoidal estimates from tables (A stage 1)",
+     "topic": "v2.extension.integral-calculus",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "FTC evaluation",
+     "topic": "subgoal:ftc-evaluate",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "total area by splitting at zeros",
+     "topic": "subgoal:total-area-split",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.model-without-target-quantity",
+    "mc.estimation.reports-estimate-as-exact-answer"
+   ],
+   "standards": [
+    "MA.912.C.4.3",
+    "MA.912.C.4.4"
+   ],
+   "scope": "state"
+  }
+ ]
+}

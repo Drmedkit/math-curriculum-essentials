@@ -1,0 +1,1004 @@
+{
+ "id": "us.functions.implicit-inverse-and-logarithmic-differentiation",
+ "title": "Implicit, inverse and logarithmic differentiation",
+ "strand": "Functions & Trigonometry",
+ "grade": "HS",
+ "grade_note": "AP Calculus AB/BC or college Calculus I (grades 11-12); Florida B.E.S.T. Calculus (MA.912.C.2.5, C.2.6, C.2.8). Beyond CCSSM; no TEKS calculus standards exist.",
+ "scope": "extension",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Explain why an equation in x and y can define y as a function of x near a point, why d/dx of an expression in y needs a factor dy/dx (chain rule with inner function y(x)), why the slope of f^-1 at b = f(a) is 1/f'(a) (reflection over y = x and f(f^-1(x)) = x), and why taking ln turns products, quotients and powers into sums, differences and multiples so that (ln|y|)' = y'/y."
+  },
+  {
+   "stage": 2,
+   "text": "Without a calculator, differentiate implicitly defined relations and solve for dy/dx; evaluate dy/dx at a verified point and locate horizontal and vertical tangents; compute (f^-1)'(b) from a formula, a table and a graph by first finding a = f^-1(b); derive and use the derivatives of arcsin x, arccos x and arctan x (also with the chain rule); and use logarithmic differentiation for x^x, u(x)^v(x), many-factor products and quotients, a^x and log_a x."
+  },
+  {
+   "stage": 3,
+   "text": "Verify that a point lies on the curve before using it, check an implicit derivative against the explicit derivative of one branch, state in writing where each formula fails (f'(a) = 0 giving a vertical tangent of the inverse, |x| = 1 for arcsin and arccos, zero or negative bases and zero factors in logarithmic differentiation, 0/0 in implicit slopes), choose among explicit, implicit, inverse-formula and logarithmic methods for an unlabeled derivative, and find and repair errors in a worked solution."
+  }
+ ],
+ "standards": {
+  "ccss": [],
+  "teks": [],
+  "best": [
+   "MA.912.C.2.5",
+   "MA.912.C.2.6",
+   "MA.912.C.2.8",
+   "MA.912.C.3.1"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "v2.extension.derivative-techniques",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "differentiate-y-terms",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "v2.extension.derivative-techniques",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "product-with-y",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "v2.extension.derivative-techniques",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "log-derivative-idea",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "v2.extension.derivative-techniques",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "tan-derivative-bridge",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t7-10-function-operations-and-composition",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "inverse-slope-reciprocal",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t7-10-function-operations-and-composition",
+   "from_stage": 3,
+   "to_stage": 1,
+   "to_subgoal": "inverse-slope-reciprocal",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t7-10-function-operations-and-composition",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "implicit-solve",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-03-inverse-trigonometric-functions",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "arcsin-derivative",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-03-inverse-trigonometric-functions",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "inverse-trig-chain",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-04-trigonometric-identities",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "arcsin-derivative",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-04-trigonometric-identities",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "tan-derivative-bridge",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t7-08-exponential-and-logarithmic-functions",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "log-diff-variable-power",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-12-exponential-and-logarithmic-equations-advanced",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "log-derivative-idea",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t8-12-exponential-and-logarithmic-equations-advanced",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "general-base-derivatives",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-16-introduction-to-derivatives-pre-calculus",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "tangent-direction",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t8-11-conic-sections",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "implicit-curve-meaning",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "implicit-curve-meaning",
+   "stage": 1,
+   "order": 1,
+   "title": "Read an equation in x and y as a curve that defines y as a function of x near a point (a local branch), and verify that a point lies on the curve",
+   "new_element": "Implicitly defined function: a branch y(x) of a relation F(x, y) = 0 near a point",
+   "cases": "Circle x^2 + y^2 = 25: upper branch y = sqrt(25 - x^2) through (3, 4), lower branch through (3, -4); (5, 0) where no single branch passes left and right; folium x^3 + y^3 = 6xy with (3, 3) checked by substitution (27 + 27 = 54 = 6·9); a point that is not on the curve, e.g. (1, 2) on x^2 + y^2 = 25",
+   "prior": [
+    {
+     "skill": "Graph of a two-variable equation as all and only its solution pairs, including non-functions",
+     "topic": "secondary-t8-11-conic-sections",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Function notation and domain of a rule; vertical-line idea of a function",
+     "topic": "secondary-t7-10-function-operations-and-composition",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.membership-by-eye",
+    "mc.functions-concept.requires-explicit-y-form",
+    "mc.calculus.solution-branch-chosen-without-conditions"
+   ],
+   "standards": [
+    "MA.912.C.2.5"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "differentiate-y-terms",
+   "stage": 1,
+   "order": 2,
+   "title": "Differentiate an expression in y with respect to x by the chain rule: d/dx[g(y)] = g'(y)·dy/dx",
+   "new_element": "y treated as an inner function y(x), so every y-term carries a factor dy/dx",
+   "cases": "d/dx(x^3) = 3x^2 vs d/dx(y^3) = 3y^2·dy/dx; d/dx(sin y) = cos y·dy/dx; d/dx(e^y) = e^y·dy/dx; d/dx(ln y) = (1/y)·dy/dx; d/dx(5) = 0; d/dx(y) = dy/dx; Leibniz and prime notation side by side",
+   "prior": [
+    {
+     "skill": "Chain rule for one composition, with the outer rate at the inner output",
+     "topic": "v2.extension.derivative-techniques",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Derivatives of power, sin, cos, e^x, ln x",
+     "topic": "v2.extension.derivative-techniques",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Implicit branch y(x)",
+     "topic": "subgoal:implicit-curve-meaning",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.dependent-variable-missing-chain-factor",
+    "mc.calculus.xy-term-without-product-rule"
+   ],
+   "standards": [
+    "MA.912.C.2.5"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "product-with-y",
+   "stage": 1,
+   "order": 3,
+   "title": "Differentiate mixed terms in x and y with the product and chain rules",
+   "new_element": "Product rule with a factor y(x): d/dx(xy) = y + x·dy/dx",
+   "cases": "xy; x^2y; xy^3 = y^3 + 3xy^2·dy/dx; sin(xy) = cos(xy)(y + x·dy/dx); e^(xy); y/x as a quotient or as y·x^-1",
+   "prior": [
+    {
+     "skill": "Product rule and quotient rule execution",
+     "topic": "v2.extension.derivative-techniques",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Differentiate y-terms with a dy/dx factor",
+     "topic": "subgoal:differentiate-y-terms",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.xy-product-derivative-single-term",
+    "mc.calculus.xy-term-without-product-rule"
+   ],
+   "standards": [
+    "MA.912.C.2.5"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "inverse-slope-reciprocal",
+   "stage": 1,
+   "order": 4,
+   "title": "Explain why the slope of f^-1 at b = f(a) is 1/f'(a): reflection swaps rise and run, and differentiating f(f^-1(x)) = x gives the same result",
+   "new_element": "Reciprocal-slope relation (f^-1)'(b) = 1/f'(a) with a = f^-1(b), at the reflected point",
+   "cases": "Linear f(x) = 3x - 2 and its inverse (slopes 3 and 1/3 everywhere); f(x) = x^3 + 2x + 1: tangent at (1, 4) with slope 5 reflects to a tangent at (4, 1) with slope 1/5; chain-rule derivation f'(f^-1(x))·(f^-1)'(x) = 1; the slope is taken at the reflected point (b, a), not at (a, b)",
+   "prior": [
+    {
+     "skill": "Inverse notation, reading inverse values, and graphing f^-1 as the reflection of f across y = x",
+     "topic": "secondary-t7-10-function-operations-and-composition",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Inverses undo each other: f(f^-1(x)) = x on the domain of f^-1",
+     "topic": "secondary-t7-10-function-operations-and-composition",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Chain rule as rates multiplying through an intermediate variable",
+     "topic": "v2.extension.derivative-techniques",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.inverse-derivative-at-wrong-point",
+    "mc.functions-concept.inverse-derivative-as-negation"
+   ],
+   "standards": [
+    "MA.912.C.2.6"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "log-derivative-idea",
+   "stage": 1,
+   "order": 5,
+   "title": "Explain logarithmic differentiation: ln turns products, quotients and powers into sums, differences and multiples, and d/dx[ln y] = y'/y",
+   "new_element": "The logarithmic derivative y'/y as the result of differentiating ln y implicitly",
+   "cases": "y = x^3(x+1)^2 for x > 0: ln y = 3 ln x + 2 ln(x+1), so y'/y = 3/x + 2/(x+1), then y' = y·(...), checked against the product rule; why the method needs y > 0 at this point (revisited with ln|y| in stage 2)",
+   "prior": [
+    {
+     "skill": "Log product, quotient and power rules with their positivity conditions",
+     "topic": "secondary-t8-12-exponential-and-logarithmic-equations-advanced",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "d/dx ln x = 1/x and the chain rule",
+     "topic": "v2.extension.derivative-techniques",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Differentiate y-terms with a dy/dx factor",
+     "topic": "subgoal:differentiate-y-terms",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.log-differentiation-y-not-multiplied",
+    "mc.exponential-log.sum-of-logs-as-product-of-logs"
+   ],
+   "standards": [
+    "MA.912.C.2.8"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "implicit-solve",
+   "stage": 2,
+   "order": 6,
+   "title": "Differentiate an implicit equation term by term and solve for dy/dx by collecting and factoring",
+   "new_element": "Solving the differentiated equation for dy/dx (collect dy/dx terms, factor out, divide, noting where the divisor is nonzero)",
+   "cases": "x^2 + y^2 = 25 gives -x/y; x^2 + xy + y^2 = 7 gives -(2x + y)/(x + 2y); x^3 + y^3 = 6xy gives (2y - x^2)/(y^2 - 2x); sin(xy) = x; e^y = x + y; answers may contain both x and y",
+   "prior": [
+    {
+     "skill": "Differentiate y-terms and mixed terms",
+     "topic": "subgoal:product-with-y",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Isolate an unknown that appears in two terms: collect, factor it out and divide, stating when the divisor is nonzero",
+     "topic": "secondary-t7-10-function-operations-and-composition",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.operates-on-one-side-only",
+    "mc.calculus.single-derivative-coefficient-used-to-isolate",
+    "mc.calculus.dydx-not-collected"
+   ],
+   "standards": [
+    "MA.912.C.2.5"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "implicit-slope-at-point",
+   "stage": 2,
+   "order": 7,
+   "title": "Evaluate dy/dx at a verified point of an implicit curve and write the tangent line",
+   "new_element": "Slope at a point needs both coordinates (x, y), after checking the point is on the curve",
+   "cases": "(3, 4) on the circle: -3/4; (1, 2) on x^2 + xy + y^2 = 7: -4/5; (3, 3) on the folium: -1; a given x-value with two y-values (two different slopes); tangent line in point-slope form; a given point not on the curve (reject)",
+   "prior": [
+    {
+     "skill": "dy/dx of an implicit relation",
+     "topic": "subgoal:implicit-solve",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Point-on-curve check by substitution",
+     "topic": "subgoal:implicit-curve-meaning",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Tangent line as the line through the point with slope f'(a)",
+     "topic": "secondary-t8-16-introduction-to-derivatives-pre-calculus",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.point-not-verified-on-curve",
+    "mc.calculus.implicit-slope-y-left-unresolved"
+   ],
+   "standards": [
+    "MA.912.C.2.5",
+    "MA.912.C.3.1"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "tangent-direction",
+   "stage": 2,
+   "order": 8,
+   "title": "Locate horizontal and vertical tangents of an implicit curve from the numerator and denominator of dy/dx together with the curve equation",
+   "new_element": "Horizontal tangent where the numerator is 0 and the denominator is not; vertical tangent where the denominator is 0 and the numerator is not; both solved simultaneously with the curve equation",
+   "cases": "Circle: horizontal at (0, ±5), vertical at (±5, 0); x^2 + xy + y^2 = 7: horizontal where y = -2x (x = ±sqrt(7/3)), vertical where x = -2y; a 0/0 point flagged as undetermined (needs a separate investigation, e.g. the folium at the origin)",
+   "prior": [
+    {
+     "skill": "dy/dx of an implicit relation as a quotient",
+     "topic": "subgoal:implicit-solve",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Vertical tangents and points where no finite rate exists",
+     "topic": "secondary-t8-16-introduction-to-derivatives-pre-calculus",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Solve a system by substitution (including a quadratic)",
+     "topic": "v2.extension.derivative-techniques",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.vertical-tangent-from-dydx-zero",
+    "mc.calculus.point-not-verified-on-curve",
+    "mc.calculus.zero-over-zero-slope-classified-horizontal"
+   ],
+   "standards": [
+    "MA.912.C.2.5",
+    "MA.912.C.3.1"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "inverse-derivative-formula",
+   "stage": 2,
+   "order": 9,
+   "title": "Compute (f^-1)'(b) = 1/f'(f^-1(b)) from a formula for f, finding a = f^-1(b) first",
+   "new_element": "Two-step procedure: solve f(a) = b (by inspection or a supplied value), then take 1/f'(a)",
+   "cases": "f(x) = x^3 + 2x + 1, b = 4: a = 1, f'(1) = 5, answer 1/5 (not 1/f'(4) = 1/50); f(x) = x + e^x, b = 1: a = 0, answer 1/2; f(x) = 2x + cos x, b = 1: a = 0, answer 1/2; f not invertible in closed form (formula still works)",
+   "prior": [
+    {
+     "skill": "Reciprocal-slope relation at the reflected point",
+     "topic": "subgoal:inverse-slope-reciprocal",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Solve f(x) = c for the input that gives a stated output",
+     "topic": "secondary-t7-10-function-operations-and-composition",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Derivatives of polynomial, exponential and trig functions",
+     "topic": "v2.extension.derivative-techniques",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.inverse-derivative-at-wrong-point",
+    "mc.calculus.explicit-inverse-sought",
+    "mc.calculus.inverse-derivative-not-reciprocated"
+   ],
+   "standards": [
+    "MA.912.C.2.6"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "inverse-derivative-table-graph",
+   "stage": 2,
+   "order": 10,
+   "title": "Compute (f^-1)'(b) from a table of f and f' values and from a graph of f",
+   "new_element": "Reading a = f^-1(b) from the f(x) column (or the graph) and f'(a) from the f'(x) column (or a tangent slope)",
+   "cases": "Table with x, f(x), f'(x) where b appears in the f(x) column, not the x column; distractor rows where b appears in the x column; graph of f with a marked tangent; composite with an inverse, g(x) = f^-1(x)·x, using the product rule",
+   "prior": [
+    {
+     "skill": "Formula procedure for (f^-1)'(b)",
+     "topic": "subgoal:inverse-derivative-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read inverse values from a table or graph",
+     "topic": "secondary-t7-10-function-operations-and-composition",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate derivatives of combinations from a table of f, g, f', g'",
+     "topic": "v2.extension.derivative-techniques",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.inverse-derivative-at-wrong-point"
+   ],
+   "standards": [
+    "MA.912.C.2.6"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "tan-derivative-bridge",
+   "stage": 2,
+   "order": 11,
+   "title": "Derive d/dx tan x = sec^2 x = 1 + tan^2 x with the quotient rule (needed for arctan)",
+   "new_element": "Derivative of tan x and its rewrite as 1 + tan^2 x",
+   "cases": "tan x = sin x / cos x with cos x ≠ 0; (cos^2 x + sin^2 x)/cos^2 x = 1/cos^2 x = sec^2 x = 1 + tan^2 x; value at x = π/4 is 2; d/dx tan(y) = sec^2(y)·dy/dx",
+   "prior": [
+    {
+     "skill": "Quotient rule execution",
+     "topic": "v2.extension.derivative-techniques",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Reciprocal functions and the derived identity 1 + tan^2 x = sec^2 x",
+     "topic": "secondary-t8-04-trigonometric-identities",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.tan-derivative-negative-sign",
+    "mc.calculus.tan-derivative-wrong",
+    "mc.functions-concept.domain-ignores-excluded-inputs"
+   ],
+   "standards": [
+    "MA.912.C.2.6"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "arcsin-derivative",
+   "stage": 2,
+   "order": 12,
+   "title": "Derive d/dx arcsin x = 1/sqrt(1 - x^2) for |x| < 1 from sin y = x and the branch range",
+   "new_element": "Use of the principal range [-π/2, π/2] to choose cos y = +sqrt(1 - x^2)",
+   "cases": "y = arcsin x, sin y = x, cos y·y' = 1, y' = 1/cos y; cos y ≥ 0 on the branch, so the positive root; same result from the inverse formula 1/f'(f^-1(x)); values at x = 0 (1) and x = 1/2 (2/sqrt 3); undefined at x = ±1",
+   "prior": [
+    {
+     "skill": "Arcsin branch: domain [-1, 1], range [-π/2, π/2], sin^-1 read as inverse, not reciprocal",
+     "topic": "secondary-t8-03-inverse-trigonometric-functions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Pythagorean forms: cos y = ±sqrt(1 - sin^2 y) with the sign fixed by the quadrant",
+     "topic": "secondary-t8-04-trigonometric-identities",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Implicit differentiation of sin y",
+     "topic": "subgoal:differentiate-y-terms",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Formula for the derivative of an inverse",
+     "topic": "subgoal:inverse-derivative-formula",
+     "level": "accurate",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.leaves-plus-minus-unresolved",
+    "mc.functions-concept.inverse-as-reciprocal"
+   ],
+   "standards": [
+    "MA.912.C.2.6"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "arccos-derivative",
+   "stage": 2,
+   "order": 13,
+   "title": "Derive d/dx arccos x = -1/sqrt(1 - x^2) for |x| < 1 and relate it to arcsin",
+   "new_element": "Negative sign from sin y ≥ 0 on the range [0, π]; arcsin x + arccos x = π/2 gives the same result",
+   "cases": "cos y = x, -sin y·y' = 1, sin y = +sqrt(1 - x^2) on [0, π]; check: derivative of π/2 - arcsin x; graph check (arccos is decreasing)",
+   "prior": [
+    {
+     "skill": "Arccos branch: domain [-1, 1], range [0, π]",
+     "topic": "secondary-t8-03-inverse-trigonometric-functions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Arcsin derivative and its sign argument",
+     "topic": "subgoal:arcsin-derivative",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.cofunction-derivative-sign-dropped"
+   ],
+   "standards": [
+    "MA.912.C.2.6"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "arctan-derivative",
+   "stage": 2,
+   "order": 14,
+   "title": "Derive d/dx arctan x = 1/(1 + x^2) for all real x",
+   "new_element": "Rewrite sec^2 y as 1 + tan^2 y = 1 + x^2 to express the result in x",
+   "cases": "tan y = x, sec^2 y·y' = 1, y' = 1/(1 + tan^2 y) = 1/(1 + x^2); defined for every real x; values at 0 (1) and 1 (1/2); horizontal asymptotes of arctan match y' → 0",
+   "prior": [
+    {
+     "skill": "Arctan branch: all real inputs, range (-π/2, π/2)",
+     "topic": "secondary-t8-03-inverse-trigonometric-functions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "d/dx tan x = 1 + tan^2 x",
+     "topic": "subgoal:tan-derivative-bridge",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.inverse-trig-derivative-left-unsimplified",
+    "mc.calculus.arctan-by-analogy-with-arcsin"
+   ],
+   "standards": [
+    "MA.912.C.2.6"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "inverse-trig-chain",
+   "stage": 2,
+   "order": 15,
+   "title": "Differentiate composites with arcsin, arccos and arctan and evaluate them at exact points",
+   "new_element": "Inverse-trig derivative as the outer rate in a chain, with the inner domain condition carried along",
+   "cases": "arctan(3x) = 3/(1 + 9x^2); arcsin(x^2) = 2x/sqrt(1 - x^4) for |x| < 1; arccos(e^x) for x < 0; x·arctan x (product); arctan(1/x) for x ≠ 0; evaluate arcsin(x/2) derivative at x = 1 and arctan(x) value plus slope at x = sqrt 3 using exact values",
+   "prior": [
+    {
+     "skill": "Derivatives of arcsin, arccos, arctan",
+     "topic": "subgoal:arctan-derivative",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Chain rule (nested) and rule selection",
+     "topic": "v2.extension.derivative-techniques",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Exact inverse trig values at special inputs",
+     "topic": "secondary-t8-03-inverse-trigonometric-functions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.chain-rule-inner-derivative-dropped",
+    "mc.calculus.inner-function-squared-wrongly"
+   ],
+   "standards": [
+    "MA.912.C.2.6"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "log-diff-variable-power",
+   "stage": 2,
+   "order": 16,
+   "title": "Differentiate x^x and u(x)^v(x) (u > 0) by logarithmic differentiation or by rewriting as e^(v ln u)",
+   "new_element": "Variable base with variable exponent: ln y = v·ln u, then the product rule on the right side",
+   "cases": "x^x: y' = x^x(ln x + 1), x > 0, value 1 at x = 1; x^(sin x) = x^(sin x)(cos x·ln x + sin x / x); (x^2 + 1)^x; contrast x^5 (power rule), 5^x (exponential rule) and x^x (neither applies); same result from e^(x ln x)",
+   "prior": [
+    {
+     "skill": "Logarithmic derivative y'/y",
+     "topic": "subgoal:log-derivative-idea",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Inverse identities e^(ln v) = v for v > 0 and ln(e^u) = u",
+     "topic": "secondary-t7-08-exponential-and-logarithmic-functions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Product rule execution",
+     "topic": "v2.extension.derivative-techniques",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.x-to-the-x-as-constant-base-exponential",
+    "mc.calculus.x-to-the-x-with-one-rule",
+    "mc.calculus.log-differentiation-y-not-multiplied"
+   ],
+   "standards": [
+    "MA.912.C.2.8"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "ln-abs-derivative",
+   "stage": 2,
+   "order": 17,
+   "title": "Use d/dx ln|u| = u'/u for u ≠ 0 so logarithmic differentiation works where the function is negative",
+   "new_element": "Absolute-value log: ln|y| is defined wherever y ≠ 0 and has the same derivative form",
+   "cases": "d/dx ln|x| = 1/x for x < 0 shown from ln(-x); ln|x - 2|; using ln|y| on a product with negative factors; zeros of factors excluded",
+   "prior": [
+    {
+     "skill": "d/dx ln x = 1/x and the chain rule",
+     "topic": "v2.extension.derivative-techniques",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "A real log needs a positive argument",
+     "topic": "secondary-t7-08-exponential-and-logarithmic-functions",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.ln-abs-derivative-wrong"
+   ],
+   "standards": [
+    "MA.912.C.2.8"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "log-diff-products",
+   "stage": 2,
+   "order": 18,
+   "title": "Differentiate many-factor products, quotients and roots by logarithmic differentiation",
+   "new_element": "Expand ln|y| into a sum of simple log terms, differentiate term by term, multiply back by y",
+   "cases": "y = x^2(x + 1)^3 / sqrt(x^2 + 4): y'/y = 2/x + 3/(x + 1) - x/(x^2 + 4); y = (x - 1)^4(x + 2)^5(x^2 + 1); y = cube root((x + 1)/(x - 1)); compare effort with the product and quotient rules; answer left as y times a sum (equivalent forms accepted)",
+   "prior": [
+    {
+     "skill": "Log product, quotient and power rules",
+     "topic": "secondary-t8-12-exponential-and-logarithmic-equations-advanced",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Derivative of ln|u|",
+     "topic": "subgoal:ln-abs-derivative",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Logarithmic derivative y'/y",
+     "topic": "subgoal:log-derivative-idea",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.chain-rule-inner-derivative-dropped",
+    "mc.functions-concept.function-distributes-over-sum"
+   ],
+   "standards": [
+    "MA.912.C.2.8"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "general-base-derivatives",
+   "stage": 2,
+   "order": 19,
+   "title": "Derive and use d/dx a^x = a^x ln a and d/dx log_a x = 1/(x ln a) (a > 0, a ≠ 1)",
+   "new_element": "Derivatives for bases other than e, from logarithmic differentiation (or a^x = e^(x ln a)) and change of base",
+   "cases": "2^x, 10^x, (1/2)^x (negative ln a), log_2 x, log x (base 10); chain with 3^(x^2); compare with x^2 and e^x",
+   "prior": [
+    {
+     "skill": "Variable-power logarithmic differentiation or the rewrite a^x = e^(x ln a)",
+     "topic": "subgoal:log-diff-variable-power",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Change-of-base formula log_a x = ln x / ln a",
+     "topic": "secondary-t8-12-exponential-and-logarithmic-equations-advanced",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.power-rule-on-exponential",
+    "mc.calculus.missing-ln-b-factor"
+   ],
+   "standards": [
+    "MA.912.C.2.8"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "implicit-explicit-check",
+   "stage": 3,
+   "order": 20,
+   "title": "Check an implicit derivative against the explicit derivative of one branch at a point",
+   "new_element": "Agreement check: both methods give the same slope on the branch through the point",
+   "cases": "Circle at (3, 4): -x/y = -3/4 and -x/sqrt(25 - x^2) = -3/4; at (3, -4) the lower branch y = -sqrt(25 - x^2); y^2 = x at (4, -2); a mismatch traced to a missing dy/dx factor; a graph or secant estimate as a reasonableness check",
+   "prior": [
+    {
+     "skill": "Slope at a verified point of an implicit curve",
+     "topic": "subgoal:implicit-slope-at-point",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Check a symbolic derivative against a numerical difference quotient",
+     "topic": "v2.extension.derivative-techniques",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.wrong-branch-sign"
+   ],
+   "standards": [
+    "MA.912.C.2.5"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "formula-failure-points",
+   "stage": 3,
+   "order": 21,
+   "title": "State and justify where the inverse-derivative and inverse-trig formulas fail",
+   "new_element": "Failure conditions: f'(a) = 0 gives a vertical tangent of f^-1 at (b, a); arcsin and arccos have no derivative at x = ±1; no inverse derivative where f is not one-to-one",
+   "cases": "f(x) = x^3 at a = 0: f^-1 = cube root, vertical tangent at 0; f(x) = x^3 - 3x near x = 1 (not one-to-one there); arcsin at x = 1 (vertical tangent of the graph); arctan never fails",
+   "prior": [
+    {
+     "skill": "Formula for (f^-1)'(b)",
+     "topic": "subgoal:inverse-derivative-formula",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Arcsin and arccos derivatives with domain |x| < 1",
+     "topic": "subgoal:arccos-derivative",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "One-to-one test and branch restriction",
+     "topic": "secondary-t7-10-function-operations-and-composition",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.zero-derivative-means-no-inverse",
+    "mc.calculus.undefined-slope-geometric-conclusion-omitted"
+   ],
+   "standards": [
+    "MA.912.C.2.6"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "log-domain-conditions",
+   "stage": 3,
+   "order": 22,
+   "title": "Justify the domain conditions of logarithmic differentiation and of implicit slopes",
+   "new_element": "Validity statement: the result holds where the original function is defined and every log argument is nonzero (positive for a variable base); 0/0 implicit slopes are undetermined",
+   "cases": "x^x only for x > 0; (x - 2)^x excluded where x - 2 ≤ 0; product with a zero factor at x = -1 (log step invalid there, derivative found by another method); folium at the origin (0/0); explain why ln|y| removes the sign restriction but not the zero restriction",
+   "prior": [
+    {
+     "skill": "ln|u| derivative and positivity of log arguments",
+     "topic": "subgoal:ln-abs-derivative",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Horizontal/vertical tangents and the 0/0 case",
+     "topic": "subgoal:tangent-direction",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Domain of a log with an affine argument; common domain of several logs",
+     "topic": "secondary-t8-12-exponential-and-logarithmic-equations-advanced",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.zero-over-zero-slope-classified-horizontal",
+    "mc.exponential-log.accepts-log-of-nonpositive"
+   ],
+   "standards": [
+    "MA.912.C.2.8",
+    "MA.912.C.2.5"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "method-choice",
+   "stage": 3,
+   "order": 23,
+   "title": "Choose among explicit rules, implicit differentiation, the inverse formula and logarithmic differentiation for an unlabeled derivative, and justify the choice",
+   "new_element": "Method selection by structure: variable in base and exponent, many factors, y not isolable, inverse values only",
+   "cases": "x^5, 5^x, x^x, e^(x^2); x^2 + xy^3 = 10; (f^-1)'(3) with f given only by a table; product of five factors; a quotient where logarithmic differentiation is slower than the quotient rule; arctan(2x)",
+   "prior": [
+    {
+     "skill": "Implicit differentiation",
+     "topic": "subgoal:implicit-solve",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Logarithmic differentiation of products and variable powers",
+     "topic": "subgoal:log-diff-products",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Inverse-derivative formula from tables",
+     "topic": "subgoal:inverse-derivative-table-graph",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Rule selection by outermost operation",
+     "topic": "v2.extension.derivative-techniques",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.x-to-the-x-with-one-rule",
+    "mc.calculus.heavy-rule-where-simpler-works"
+   ],
+   "standards": [
+    "MA.912.C.2.5",
+    "MA.912.C.2.6",
+    "MA.912.C.2.8"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "audit-solution",
+   "stage": 3,
+   "order": 24,
+   "title": "Find and repair the first error in a worked implicit, inverse or logarithmic differentiation",
+   "new_element": "Error audit across the three methods with a corrected solution",
+   "cases": "Missing dy/dx factor on a y-term; 1/f'(b) instead of 1/f'(a); sin^-1 read as 1/sin; x·x^(x-1) for x^x; forgetting to multiply by y; slope evaluated at a point not on the curve; correct solution with no error (confirm)",
+   "prior": [
+    {
+     "skill": "Method choice and execution",
+     "topic": "subgoal:method-choice",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Implicit-explicit agreement check",
+     "topic": "subgoal:implicit-explicit-check",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.rejects-valid-alternative"
+   ],
+   "standards": [
+    "MA.912.C.2.5",
+    "MA.912.C.2.6",
+    "MA.912.C.2.8"
+   ],
+   "scope": "extension"
+  }
+ ]
+}

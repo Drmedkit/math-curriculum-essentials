@@ -1,0 +1,953 @@
+{
+ "id": "secondary-t8-18-binomial-theorem-and-pascal-s-triangle",
+ "title": "Binomial theorem and Pascal's triangle",
+ "strand": "Algebra & Modeling",
+ "grade": "HS",
+ "grade_note": "HS Algebra 2 (+) (CCSSM Appendix A traditional pathway; integrated-pathway tag: Mathematics III (+)); TEKS Precalculus P.5F; Florida B.E.S.T. 9-12 benchmark MA.912.AR.1.11",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Interpret C(n,k) ('n choose k') as the number of unordered selections of k objects from n distinct objects. Generate Pascal's triangle through row 8 with rows and positions numbered from 0, and identify each entry as C(n,k). Expand (a+b)^2 and (a+b)^3 by hand and explain why the coefficient of a^(n-k) b^k in (a+b)^n equals the number of ways to choose which k of the n factors give b."
+  },
+  {
+   "stage": 2,
+   "text": "Expand (A+B)^n for a positive integer n using Pascal's triangle (generated or supplied), producing every term with the correct coefficient, powers and sign, in standard form (descending powers). Assessed range: unscaled bases up to n = 7; scaled, signed and power (x^2) bases up to n = 5; simple fractional coefficients up to n = 3."
+  },
+  {
+   "stage": 3,
+   "text": "Find a specified term or the coefficient of a given power without expanding fully (n <= 8), and justify the general term C(n,k) x^(n-k) y^k for any positive integer n and any x, y by the choice of k of the n factors, separating the binomial coefficient from the final numerical coefficient. Justify C(n,k) = C(n,n-k) by complement pairing and Pascal's rule for interior entries, explain why final coefficients of expansions such as (2x+1)^n are not symmetric, and apply the theorem to a counting problem or to evaluate a numeric power exactly (e.g. 11^4, 99^3)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSA-APR.C.5",
+   "HSA-SSE.A.2"
+  ],
+  "teks": [
+   "P.5F"
+  ],
+  "best": [
+   "MA.912.AR.1.11"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t7-02-polynomial-operations-and-identities",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "small-expansions-exponent-pattern",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t7-16-probability-counting-permutations-and-combinations",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "unordered-selections",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t5-27-integer-exponents-and-scientific-notation",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "general-term-template",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-27-integer-exponents-and-scientific-notation",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "scaled-substitution",
+   "kind": "recommended",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-27-integer-exponents-and-scientific-notation",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "reciprocal-term-extension",
+   "kind": "recommended",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t5-30-solving-linear-equations",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "reciprocal-term-extension",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t7-16-probability-counting-permutations-and-combinations",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "compute-choose",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "unordered-selections",
+   "stage": 1,
+   "order": 1,
+   "title": "Count unordered selections of k objects from n by systematic listing",
+   "new_element": "systematic listing of unordered k-selections without duplicates",
+   "cases": "n <= 5 distinct labeled objects; include k = 0 (one empty selection) and k = n; contrast AB vs BA. No calculator.",
+   "prior": [
+    {
+     "skill": "Distinguish ordered from unordered choices",
+     "topic": "secondary-t7-16-probability-counting-permutations-and-combinations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.empty-selection-counted-as-zero",
+    "mc.probability.counts-orders-as-different"
+   ],
+   "standards": [
+    "HSA-APR.C.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "choose-notation",
+   "stage": 1,
+   "order": 2,
+   "title": "Read C(n,k), nCk and the stacked (n over k) notation as 'n choose k', a count of selections",
+   "new_element": "binomial-coefficient notation and the reading 'n choose k'",
+   "cases": "0 <= k <= n <= 5; all three written forms side by side; read aloud as 'n choose k'. No calculator.",
+   "prior": [
+    {
+     "skill": "Count unordered selections",
+     "topic": "subgoal:unordered-selections",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.binomial-coefficient-read-as-fraction",
+    "mc.probability.binomial-coefficient-arguments-swapped"
+   ],
+   "standards": [
+    "HSA-APR.C.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "pascal-generate",
+   "stage": 1,
+   "order": 3,
+   "title": "Generate Pascal's triangle with boundary 1s and the adjacent-sum rule",
+   "new_element": "Pascal's adjacent-sum generation rule",
+   "cases": "Start from a single 1; rows 0-8; two-digit sums such as 21 + 35 = 56 and 35 + 35 = 70. No calculator.",
+   "prior": [
+    {
+     "skill": "Add whole numbers up to 3 digits mentally",
+     "topic": "primary.numbers.mental-addition-to-1000",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.pascal-adds-nonparent-entries",
+    "mc.probability.pascal-adds-same-row-neighbors",
+    "mc.probability.pascal-boundary-ones-omitted"
+   ],
+   "standards": [
+    "HSA-APR.C.5",
+    "MA.912.AR.1.11"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "pascal-indexing",
+   "stage": 1,
+   "order": 4,
+   "title": "Locate entries with zero-based row n and position k, and identify the entry as C(n,k)",
+   "new_element": "zero-based indexing of Pascal entries as C(n,k)",
+   "cases": "Top row is n = 0; positions k = 0..n; row n has n + 1 entries; labeled triangle through n = 8, generated by the student or supplied. No calculator.",
+   "prior": [
+    {
+     "skill": "Generate Pascal's triangle",
+     "topic": "subgoal:pascal-generate",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Binomial-coefficient notation",
+     "topic": "subgoal:choose-notation",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.pascal-zero-based-indexing"
+   ],
+   "standards": [
+    "HSA-APR.C.5",
+    "MA.912.AR.1.11",
+    "P.5F"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "pascal-as-selections",
+   "stage": 1,
+   "order": 5,
+   "title": "Explain why a Pascal entry counts selections (include-or-exclude one designated object)",
+   "new_element": "include-or-exclude decomposition of a selection count",
+   "cases": "2 <= n <= 6, interior k first, boundary entries after. No calculator.",
+   "prior": [
+    {
+     "skill": "Count unordered selections",
+     "topic": "subgoal:unordered-selections",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Locate C(n,k) in the triangle",
+     "topic": "subgoal:pascal-indexing",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.double-counts-overlap",
+    "mc.probability.pascal-entries-unrelated-to-selections"
+   ],
+   "standards": [
+    "HSA-APR.C.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "small-expansions-exponent-pattern",
+   "stage": 1,
+   "order": 6,
+   "title": "Expand (a+b)^2 and (a+b)^3 by distribution and see the exponent pattern",
+   "new_element": "exponent pattern of (a+b)^n: the a-exponent falls by 1 as the b-exponent rises, and the exponents sum to n",
+   "cases": "(a+b)^2 as the known identity, (a+b)^3 by distribution, letters only; descending powers of a; exponents in each term sum to n. Hand expansion by distribution is limited to n <= 3 (at most one term of n = 4 is read by choices, never by distribution); if a course expands (a+b)^4 fully by hand, the t7-02 entry level rises to fluent. No calculator.",
+   "prior": [
+    {
+     "skill": "Multiply polynomials and collect like terms; (a+b)^2 identity",
+     "topic": "secondary-t7-02-polynomial-operations-and-identities",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Product of like bases in monomials (a^2 b * a = a^3 b)",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.function-distributes-over-sum"
+   ],
+   "standards": [
+    "HSA-APR.C.5",
+    "HSA-SSE.A.2",
+    "MA.912.AR.1.11"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "coefficient-as-choice",
+   "stage": 1,
+   "order": 7,
+   "title": "Explain a coefficient as the number of ways to choose which k of the n factors give b",
+   "new_element": "expansion coefficient = number of ways to choose k of the n factor positions = C(n,k)",
+   "cases": "(a+b)^3 and (a+b)^4 by listing all letter strings (aab, aba, baa, ...), not by distribution; one term of (a+b)^5 by counting without listing. No calculator.",
+   "prior": [
+    {
+     "skill": "See (a+b)^n as n factors, each contributing one letter (A-SSE.A.2)",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Exponent pattern from small expansions",
+     "topic": "subgoal:small-expansions-exponent-pattern",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "C(n,k) as a selection count",
+     "topic": "subgoal:choose-notation",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Locate C(n,k) in the triangle",
+     "topic": "subgoal:pascal-indexing",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.binomial-coefficient-meaning",
+    "mc.quadratic-polynomial.binomial-coefficient-from-exponent-count"
+   ],
+   "standards": [
+    "HSA-APR.C.5",
+    "HSA-SSE.A.2",
+    "MA.912.AR.1.11"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "general-term-template",
+   "stage": 2,
+   "order": 8,
+   "title": "Write the monomial a^(n-k) b^k for given n and k, including the endpoint terms",
+   "new_element": "general exponent template a^(n-k) b^k indexed by k",
+   "cases": "Numeric n <= 8 before symbolic n; 0 <= k <= n; endpoints a^n b^0 = a^n and a^0 b^n = b^n, explained both by the zero-exponent convention and by the empty product (no factor contributes b). Entry probe on the zero-exponent convention (e.g. simplify a^5 b^0, 3^0 x^2, (2x)^0) before the sub-goal. No calculator.",
+   "prior": [
+    {
+     "skill": "Coefficient as choice of factors",
+     "topic": "subgoal:coefficient-as-choice",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Exponent pattern",
+     "topic": "subgoal:small-expansions-exponent-pattern",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Zero-exponent convention x^0 = 1 for nonzero x",
+     "topic": "secondary-t5-27-integer-exponents-and-scientific-notation",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.zero-power-as-zero-or-unchanged-base",
+    "mc.quadratic-polynomial.binomial-both-exponents-decrease",
+    "mc.quadratic-polynomial.binomial-term-omitted",
+    "mc.quadratic-polynomial.binomial-exponent-pattern"
+   ],
+   "standards": [
+    "HSA-APR.C.5",
+    "P.5F",
+    "MA.912.AR.1.11"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "unscaled-expansion",
+   "stage": 2,
+   "order": 9,
+   "title": "Expand (x+y)^n and (x+1)^n directly, without repeated multiplication",
+   "new_element": "assembling the full expansion from a Pascal row plus the exponent template",
+   "cases": "n = 4 to 7; letters only, unit coefficients; also (x+1)^n; Pascal row generated by the student or supplied; check that there are n + 1 terms. No calculator.",
+   "prior": [
+    {
+     "skill": "Generate Pascal's triangle (or read a supplied row)",
+     "topic": "subgoal:pascal-generate",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Zero-based indexing",
+     "topic": "subgoal:pascal-indexing",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Exponent template",
+     "topic": "subgoal:general-term-template",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.binomial-term-omitted",
+    "mc.quadratic-polynomial.coefficients-shifted"
+   ],
+   "standards": [
+    "HSA-APR.C.5",
+    "P.5F",
+    "MA.912.AR.1.11"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "compute-choose",
+   "stage": 2,
+   "order": 10,
+   "title": "(Optional extension) Compute C(n,k) for larger n with the calculator nCr key",
+   "new_element": "calculator nCr computation of C(n,k) with n and k interpreted and the output checked",
+   "cases": "Calculator items. n up to 12; enter n and k in the correct roles; check outputs against the triangle for n <= 8 and against edge values C(n,0) = C(n,n) = 1, C(n,1) = n and symmetry. The factorial formula n!/(k!(n-k)!) is a separate route, assessed only after t7-16 stage 2 (which owns it). Core work and assessments (n <= 8) use generated or supplied Pascal rows, never this sub-goal.",
+   "prior": [
+    {
+     "skill": "Locate C(n,k) in the triangle",
+     "topic": "subgoal:pascal-indexing",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "C(n,k) as a selection count; roles of n and k",
+     "topic": "subgoal:choose-notation",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.trusts-calculator-display",
+    "mc.probability.counts-orders-as-different",
+    "mc.probability.binomial-coefficient-arguments-swapped"
+   ],
+   "standards": [
+    "HSA-APR.C.5"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "scaled-substitution",
+   "stage": 2,
+   "order": 11,
+   "title": "Expand (ax+b)^n and (ax+by)^n with positive integer coefficients by raising the whole term to its power",
+   "new_element": "substituting a scaled monomial as one base (power of a coefficient-bearing term)",
+   "cases": "a, b in 2..3, n <= 5, e.g. (2x+3)^4, (x+2y)^5, (2x+y)^3; name the substituted bases before calculating. Entry probe on powers of products (e.g. 9 of 10 items such as (2x)^3, (-3y)^2, (2x^2)^3 simplified without writing repeated factors) before the sub-goal. No calculator.",
+   "prior": [
+    {
+     "skill": "Unscaled expansion",
+     "topic": "subgoal:unscaled-expansion",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Power of a product: (2x)^3 = 8x^3",
+     "topic": "secondary-t5-27-integer-exponents-and-scientific-notation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Treat 2x as one unit inside an expression",
+     "topic": "secondary-t6-04-algebraic-expressions-and-polynomials",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Single-digit multiplication facts",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Multi-digit products such as 6 * 4 * 9 = 216",
+     "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.powers-only-one-product-factor",
+    "mc.quadratic-polynomial.pascal-entries-ignore-term-coefficients"
+   ],
+   "standards": [
+    "HSA-APR.C.5",
+    "HSA-SSE.A.2",
+    "P.5F",
+    "MA.912.AR.1.11"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "signed-substitution",
+   "stage": 2,
+   "order": 12,
+   "title": "Expand differences by keeping the sign inside the base",
+   "new_element": "alternating signs coming from (-b)^k",
+   "cases": "(x-y)^n first, then (x-2)^5, (3-2x)^4, (ax-by)^n with n <= 5; even and odd powers of negatives. No calculator.",
+   "prior": [
+    {
+     "skill": "Scaled substitution",
+     "topic": "subgoal:scaled-substitution",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signed multiplication and powers of negatives ((-2)^4 = 16)",
+     "topic": "secondary-t5-17-operations-with-rational-numbers",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.integers.even-power-of-negative-negative",
+    "mc.integers.minus-sign-detached-from-term",
+    "mc.quadratic-polynomial.minus-sign-spreads"
+   ],
+   "standards": [
+    "HSA-APR.C.5",
+    "HSA-SSE.A.2",
+    "P.5F",
+    "MA.912.AR.1.11"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "power-base-substitution",
+   "stage": 2,
+   "order": 13,
+   "title": "Expand binomials whose terms are powers, such as (x^2+3)^4 or (x^3-1)^3",
+   "new_element": "power of a power inside a binomial term",
+   "cases": "One term a power of x; power of a power inside each term; with and without a negative; n <= 5. Entry probe on powers of powers (e.g. (x^2)^4, (2x^2)^3) before the sub-goal. No calculator.",
+   "prior": [
+    {
+     "skill": "Signed substitution",
+     "topic": "subgoal:signed-substitution",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Power of a power: (x^2)^4 = x^8",
+     "topic": "secondary-t5-27-integer-exponents-and-scientific-notation",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.power-of-power-adds-exponents"
+   ],
+   "standards": [
+    "HSA-APR.C.5",
+    "HSA-SSE.A.2",
+    "P.5F",
+    "MA.912.AR.1.11"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "rational-base-substitution",
+   "stage": 2,
+   "order": 14,
+   "title": "Expand binomials with fractional coefficients such as (x/2 + y)^3",
+   "new_element": "raising a fractional coefficient to a power (numerator and denominator both)",
+   "cases": "(x/2 + 1)^3, (x/2 - y)^3; n = 2 or 3; positive integer outer exponent only. Any equivalent coefficient form is accepted (e.g. (1/8)x^3 or x^3/8; an unsimplified 6/4 is marked correct, simplest form is not required). No calculator.",
+   "prior": [
+    {
+     "skill": "Signed substitution",
+     "topic": "subgoal:signed-substitution",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply fractions",
+     "topic": "primary.fractions.multiply-fraction-by-fraction",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.power-applied-to-one-factor-only"
+   ],
+   "standards": [
+    "HSA-APR.C.5",
+    "P.5F",
+    "MA.912.AR.1.11"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "term-by-position",
+   "stage": 3,
+   "order": 15,
+   "title": "Find the r-th term of an expansion without expanding fully",
+   "new_element": "converting ordinal term position r to the index k = r - 1",
+   "cases": "Descending powers of the first base stated explicitly; term r uses k = r - 1; 2 <= n <= 8; scaled and signed bases, e.g. the 4th term of (2x-1)^7; Pascal row generated or supplied. No calculator.",
+   "prior": [
+    {
+     "skill": "Zero-based indexing",
+     "topic": "subgoal:pascal-indexing",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Exponent template",
+     "topic": "subgoal:general-term-template",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signed substitution",
+     "topic": "subgoal:signed-substitution",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.term-position-vs-k"
+   ],
+   "standards": [
+    "HSA-APR.C.5",
+    "P.5F",
+    "MA.912.AR.1.11"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "coefficient-of-power",
+   "stage": 3,
+   "order": 16,
+   "title": "Find the coefficient of a given power of x by matching x^m to n - k = m",
+   "new_element": "choosing k from a requested power of x",
+   "cases": "(ax+b)^n with n <= 8 and small signed integers a, b; Pascal row generated or supplied; contrast coefficient, complete term and term position. Reciprocal-term cases such as (x^2 + 1/x)^9 belong only to the extension sub-goal reciprocal-term-extension. No calculator.",
+   "prior": [
+    {
+     "skill": "Exponent template",
+     "topic": "subgoal:general-term-template",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signed substitution",
+     "topic": "subgoal:signed-substitution",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Ordinal position vs index",
+     "topic": "subgoal:term-by-position",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.exponent-as-term-position",
+    "mc.quadratic-polynomial.coefficient-reported-as-whole-term",
+    "mc.quadratic-polynomial.exponent-as-k"
+   ],
+   "standards": [
+    "HSA-APR.C.5",
+    "P.5F",
+    "MA.912.AR.1.11"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "general-term-explanation",
+   "stage": 3,
+   "order": 17,
+   "title": "Justify the general term C(n,k) x^(n-k) y^k for any positive integer n by the factor-selection argument",
+   "new_element": "generalizing the factor-selection argument to arbitrary n and k (the theorem as A-APR.C.5 states it)",
+   "cases": "General positive integer n (not limited to n <= 8) and 0 <= k <= n, with x and y any numbers or expressions, including one boundary case; no induction or factorial formula required; the argument is taught in-topic. No calculator.",
+   "prior": [
+    {
+     "skill": "Coefficient as choice of factors",
+     "topic": "subgoal:coefficient-as-choice",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Exponent template",
+     "topic": "subgoal:general-term-template",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "A general argument vs checking examples (prove an identity, refute an error)",
+     "topic": "secondary-t7-02-polynomial-operations-and-identities",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.binomial-theorem-restricted-by-notation-or-size",
+    "mc.reasoning-language.memorized-rule-as-justification",
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "HSA-APR.C.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "symmetry-complement",
+   "stage": 3,
+   "order": 18,
+   "title": "Justify C(n,k) = C(n,n-k) by complement pairing, and reject symmetry of scaled final coefficients",
+   "new_element": "complement pairing (selected vs unselected) as a justification of symmetry",
+   "cases": "(x+y)^n, whose coefficients are symmetric, vs (2x+1)^n, where only the C(n,k) factors are symmetric; middle entry for even n; endpoints. No calculator.",
+   "prior": [
+    {
+     "skill": "Count unordered selections",
+     "topic": "subgoal:unordered-selections",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Zero-based indexing",
+     "topic": "subgoal:pascal-indexing",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Scaled substitution",
+     "topic": "subgoal:scaled-substitution",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Factor-selection argument",
+     "topic": "subgoal:general-term-explanation",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.scaled-coefficients-symmetric",
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "HSA-APR.C.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "additive-rule-justification",
+   "stage": 3,
+   "order": 19,
+   "title": "Justify Pascal's rule C(n,k) = C(n-1,k-1) + C(n-1,k) for n >= 2 and 1 <= k <= n-1",
+   "new_element": "general derivation of the adjacent-sum rule (interior entries) from the expansion",
+   "cases": "Interior entries only (n >= 2, 1 <= k <= n-1); boundary coefficients C(n,0) = C(n,n) = 1 handled separately, no out-of-range coefficients used; algebraic route via (a+b)^n = (a+b)^(n-1)(a+b); combinatorial route by whether the last factor gives a or b. No calculator.",
+   "prior": [
+    {
+     "skill": "Include-or-exclude decomposition",
+     "topic": "subgoal:pascal-as-selections",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Factor-selection argument",
+     "topic": "subgoal:general-term-explanation",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Multiply polynomials",
+     "topic": "secondary-t7-02-polynomial-operations-and-identities",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.pascal-edges-require-two-defined-parents",
+    "mc.probability.identity-seen-as-coincidence"
+   ],
+   "standards": [
+    "HSA-APR.C.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "counting-application",
+   "stage": 3,
+   "order": 20,
+   "title": "Use coefficient extraction to solve a counting problem",
+   "new_element": "coefficient of x^k in (1+x)^n as a count in context",
+   "cases": "Binary strings or coin flips of length n <= 8 with exactly k marked positions (heads), modeled by (1+x)^n; committee selections. No calculator.",
+   "prior": [
+    {
+     "skill": "Coefficient of a given power",
+     "topic": "subgoal:coefficient-of-power",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Factor-selection argument",
+     "topic": "subgoal:general-term-explanation",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.counts-all-outcomes-not-exactly-k"
+   ],
+   "standards": [
+    "HSA-APR.C.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "numeric-evaluation",
+   "stage": 3,
+   "order": 21,
+   "title": "Evaluate numeric powers exactly by writing the base as a binomial",
+   "new_element": "substituting numbers for both binomial terms and evaluating every term exactly",
+   "cases": "11^4 = (10+1)^4, 101^3 = (100+1)^3, 99^3 = (100-1)^3; every term written out and summed; compare with direct multiplication; no approximation. No calculator.",
+   "prior": [
+    {
+     "skill": "Unscaled expansion",
+     "topic": "subgoal:unscaled-expansion",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Signed substitution (for (100-1)^3)",
+     "topic": "subgoal:signed-substitution",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply by powers of ten",
+     "topic": "primary.numbers.mental-math-with-zeros",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add multi-digit numbers in columns",
+     "topic": "primary.numbers.column-addition",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.function-distributes-over-sum",
+    "mc.quadratic-polynomial.identities-only-for-letters"
+   ],
+   "standards": [
+    "HSA-APR.C.5",
+    "P.5F"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "place-value-carrying",
+   "stage": 3,
+   "order": 22,
+   "title": "(Optional investigation) Explain why 11^5 does not show row 5 of Pascal's triangle directly",
+   "new_element": "place-value regrouping when a binomial coefficient is 10 or more",
+   "cases": "11^0 to 11^4 read off rows 0-4; 11^5 = 161051 vs row 1 5 10 10 5 1; 101^5 = 10510100501 shows row 5 with spacing. No calculator.",
+   "prior": [
+    {
+     "skill": "Exact numeric evaluation",
+     "topic": "subgoal:numeric-evaluation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Regrouping in column addition",
+     "topic": "primary.numbers.column-addition",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Place value to 1,000,000",
+     "topic": "primary.numbers.number-sense-to-1000000",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.add-sub.rejects-pattern-when-carrying-needed"
+   ],
+   "standards": [
+    "HSA-APR.C.5"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "truncated-approximation",
+   "stage": 3,
+   "order": 23,
+   "title": "(Optional extension) Approximate (1+r)^n by its first terms and check the omitted terms",
+   "new_element": "truncating the expansion and bounding the omitted terms",
+   "cases": "1.02^5, 1.01^6; compound-growth expression supplied (e.g. $1,000 * 1.02^5), not modeled by the student; a stated decimal place requires a written check that the omitted terms cannot change it, otherwise ask only for a rough estimate. No calculator for the terms and the bound; a calculator may be used only afterward to compare.",
+   "prior": [
+    {
+     "skill": "Exact numeric evaluation",
+     "topic": "subgoal:numeric-evaluation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Decimal multiplication (powers of 0.02)",
+     "topic": "secondary-t5-05-multi-digit-decimal-operations-fluency",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Round decimals",
+     "topic": "primary.numbers.round-decimals",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.fixed-term-truncation-assumed-sufficient",
+    "mc.quadratic-polynomial.approximation-as-exact"
+   ],
+   "standards": [
+    "HSA-APR.C.5",
+    "P.5F"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "reciprocal-term-extension",
+   "stage": 3,
+   "order": 24,
+   "title": "(Optional extension) Find the constant term or a given power when both binomial terms contain x, e.g. (x^2 + 1/x)^9",
+   "new_element": "writing the general term's x-exponent as a linear expression in k and solving it for k (rejecting non-integer k)",
+   "cases": "(x^2 + 1/x)^n, (x - 2/x)^n, (2x^3 - 1/x^2)^n with n = 6 to 9; rewrite 1/x as x^(-1); include one case with no constant term (k not an integer). For n = 9 the coefficient comes from an extended Pascal row (generated or supplied) or from calculator nCr. Calculator allowed only for C(n,k).",
+   "prior": [
+    {
+     "skill": "Coefficient of a given power",
+     "topic": "subgoal:coefficient-of-power",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Power-base substitution",
+     "topic": "subgoal:power-base-substitution",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Solve a one-variable linear equation such as 18 - 3k = 0",
+     "topic": "secondary-t5-30-solving-linear-equations",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Negative exponents: 1/x = x^(-1), x^a * x^(-b) = x^(a-b)",
+     "topic": "secondary-t5-27-integer-exponents-and-scientific-notation",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Compute C(n,k) beyond row 8",
+     "topic": "subgoal:compute-choose",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.exponents-roots.power-of-reciprocal-treated-as-positive",
+    "mc.quadratic-polynomial.non-integer-k",
+    "mc.quadratic-polynomial.exponent-as-k"
+   ],
+   "standards": [
+    "HSA-APR.C.5",
+    "P.5F"
+   ],
+   "scope": "extension"
+  }
+ ]
+}

@@ -1,0 +1,1206 @@
+{
+ "id": "secondary-t8-07-polar-coordinates-and-complex-numbers-in-trig-form",
+ "title": "Polar coordinates and complex numbers in trigonometric form",
+ "strand": "Functions & Trigonometry",
+ "grade": "HS",
+ "grade_note": "Precalculus (grades 11-12); CCSSM (+) content (N-CN.B.4-6); AP Precalculus Topic 3.13; TEKS Precalculus P.3D-E; Florida B.E.S.T. MA.912.NSO.2 and MA.912.T.4.1; integrated pathway tag: fourth-year course after Mathematics III",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Plot a point or a complex number a + bi and describe its location by its modulus r = |z| >= 0 and an angle θ measured counterclockwise from the positive x-axis (real axis); plot a point given in polar coordinates (r, θ); read r(cos θ + i sin θ) as the unit-circle point at θ scaled by r; and show z + w, z - w, the conjugate and z*w as moves on the complex plane that match the algebraic results."
+  },
+  {
+   "stage": 2,
+   "text": "Convert points between rectangular (x, y) and polar (r, θ) coordinates, and complex numbers between rectangular form a + bi and trigonometric (polar) form r(cos θ + i sin θ) with r >= 0: exact values for special angles and calculator approximations otherwise, in degrees and radians, with θ in the correct quadrant, including axis points and zero; rewrite a polar point with negative r; multiply complex numbers in trigonometric form; find the distance and midpoint of two complex numbers; and graph basic polar equations from a table of values, checked with technology."
+  },
+  {
+   "stage": 3,
+   "text": "Explain why arctan(b/a) alone can give the wrong argument and how the signs of a and b fix it; justify that a + bi and r(cos θ + i sin θ) are the same number and derive the product rule from the angle-sum identities; explain why (r, θ), (r, θ + 360°k) and (-r, θ + 180°) name the same point, choose a principal argument in a stated range, and explain why 0 has no argument; solve location problems given by distance and a standard-position direction (and the reverse), and solve problems with complex numbers such as impedance, rotations and square vertices, and classifying figures by distance and midpoint. (Optional extension: azimuth bearings.)"
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSN-CN.B.4",
+   "HSN-CN.B.5",
+   "HSN-CN.B.6",
+   "HSF-TF.A.2",
+   "HSF-TF.A.3",
+   "HSF-TF.A.4",
+   "HSF-TF.B.6",
+   "HSF-TF.B.7"
+  ],
+  "teks": [
+   "P.3D",
+   "P.3E"
+  ],
+  "best": [
+   "MA.912.NSO.2.2",
+   "MA.912.NSO.2.3",
+   "MA.912.NSO.2.4",
+   "MA.912.NSO.2.5",
+   "MA.912.NSO.2.6",
+   "MA.912.T.4.1"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "plot-complex-point",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t7-01-complex-numbers",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "plot-complex-point",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t7-01-complex-numbers",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "complex-operations-geometric",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "standard-position-argument",
+   "kind": "required",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "polar-to-rect-exact",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t8-03-inverse-trigonometric-functions",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "rect-to-polar-q1",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "us.functions.sum-difference-double-angle-and-half-angle-identities",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "justify-product-rule",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-24-coordinate-geometry-distance-midpoint-and-slope-proofs",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "complex-distance-midpoint",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t6-28-equations-of-circles",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "graph-polar-equations",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "plot-complex-point",
+   "stage": 1,
+   "order": 1,
+   "title": "Plot a + bi as the point (a, b) on the complex plane",
+   "new_element": "Complex plane: a + bi corresponds to (a, b), with a horizontal real axis and a vertical imaginary axis",
+   "cases": "Both parts nonzero in all four quadrants; pure real (b = 0, including negatives); pure imaginary (a = 0); zero; integer parts from -10 to 10",
+   "prior": [
+    {
+     "skill": "Plot and read ordered pairs in all four quadrants and on the axes, with coordinate signs by quadrant",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Identify the real part a and imaginary part b of a + bi, including implicit and zero terms (N-CN.A.1)",
+     "topic": "secondary-t7-01-complex-numbers",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.complex-plotted-on-wrong-axis",
+    "mc.advanced-algebra.imaginary-axis-third-dimension"
+   ],
+   "standards": [
+    "HSN-CN.B.4",
+    "MA.912.NSO.2.5",
+    "MA.912.NSO.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "modulus-meaning",
+   "stage": 1,
+   "order": 2,
+   "title": "Interpret the modulus |z| (polar r) as the nonnegative distance from the origin",
+   "new_element": "Modulus |z| as distance from 0, always >= 0",
+   "cases": "Distances given on diagrams; negative real numbers, pure imaginary numbers, zero; contrast with the signed coordinate",
+   "prior": [
+    {
+     "skill": "subgoal plot-complex-point",
+     "topic": "subgoal:plot-complex-point",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Distance as a nonnegative length (Pythagorean setting)",
+     "topic": "secondary-t5-38-pythagorean-theorem",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.magnitude-can-be-negative"
+   ],
+   "standards": [
+    "HSN-CN.B.4",
+    "MA.912.NSO.2.5",
+    "MA.912.T.4.1",
+    "P.3D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "compute-modulus",
+   "stage": 1,
+   "order": 3,
+   "title": "Compute r = |a + bi| = sqrt(a^2 + b^2) from signed components",
+   "new_element": "Applying the Pythagorean distance to the components of a complex number (r = sqrt(a^2 + b^2))",
+   "cases": "Pythagorean-triple points (3, 4), (-5, 12); axis points; non-perfect squares as exact radicals (1 + i -> sqrt 2, 3 - 3i -> 3 sqrt 2; simplifying is taught, but any equivalent exact form such as sqrt 18 is accepted); later decimal approximations, marked 'calculator'",
+   "prior": [
+    {
+     "skill": "subgoal modulus-meaning",
+     "topic": "subgoal:modulus-meaning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Pythagorean theorem in the coordinate plane, distance from the origin with legs |x| and |y| (8.G.B.8)",
+     "topic": "secondary-t5-38-pythagorean-theorem",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Simplify square roots (sqrt 18 = 3 sqrt 2)",
+     "topic": "secondary-t6-03-radicals-and-rational-exponents",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.right-triangles-trig.adds-lengths-not-squares",
+    "mc.advanced-algebra.i-inside-modulus-square",
+    "mc.integers.even-power-of-negative-negative"
+   ],
+   "standards": [
+    "HSN-CN.B.4",
+    "MA.912.NSO.2.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "standard-position-argument",
+   "stage": 1,
+   "order": 4,
+   "title": "Describe direction by a standard-position angle θ (argument), not a reference angle or bearing",
+   "new_element": "θ (the argument) as the counterclockwise angle from the positive x-axis / real axis to the point's ray",
+   "cases": "Nonzero points on the axes (0°, 90°, 180°, 270°) and on 30°/45°/60° rays in all quadrants, read from a polar grid; degrees first, then radians; answers between 0° and 360° (360° itself excluded) as a first convention",
+   "prior": [
+    {
+     "skill": "Angles in standard position, counterclockwise positive, degrees and radians (F-TF.A.1, F-TF.A.2)",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal plot-complex-point",
+     "topic": "subgoal:plot-complex-point",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.reference-angle-reported-as-standard-angle",
+    "mc.trig-functions.bearing-as-standard-angle"
+   ],
+   "standards": [
+    "HSN-CN.B.4",
+    "HSF-TF.A.2",
+    "MA.912.NSO.2.5",
+    "MA.912.T.4.1",
+    "P.3D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "plot-polar-point",
+   "stage": 1,
+   "order": 5,
+   "title": "Plot a point given polar coordinates (r, θ) with r > 0",
+   "new_element": "Reading direction polar pair -> location (locating (r, θ) on a polar grid)",
+   "cases": "Special angles in degrees and radians in all quadrants; negative angles after positive ones; r from 1 to 5; polar grid and verbal description",
+   "prior": [
+    {
+     "skill": "subgoal standard-position-argument",
+     "topic": "subgoal:standard-position-argument",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Convert between degrees and radians",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.polar-read-as-rectangular",
+    "mc.trig-functions.rotation-direction-reversed"
+   ],
+   "standards": [
+    "P.3D",
+    "MA.912.T.4.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "trig-form-meaning",
+   "stage": 1,
+   "order": 6,
+   "title": "Read r(cos θ + i sin θ) as the unit-circle point at θ scaled by r",
+   "new_element": "Trigonometric (polar) form notation r(cos θ + i sin θ)",
+   "cases": "r > 0; unit-circle coordinates supplied first, then standard angles; shorthand r cis θ and r∠θ recognized as notation only",
+   "prior": [
+    {
+     "skill": "subgoal modulus-meaning",
+     "topic": "subgoal:modulus-meaning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal standard-position-argument",
+     "topic": "subgoal:standard-position-argument",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "The unit-circle point at angle θ is (cos θ, sin θ)",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.trig-form-assembled-wrong",
+    "mc.advanced-algebra.complex-trig-form-omits-i",
+    "mc.properties.partial-distribution"
+   ],
+   "standards": [
+    "HSN-CN.B.4",
+    "MA.912.NSO.2.5",
+    "MA.912.NSO.2.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "complex-operations-geometric",
+   "stage": 1,
+   "order": 7,
+   "title": "Show complex addition, subtraction, conjugation and multiplication as moves on the complex plane",
+   "new_element": "Geometric meaning of the four operations: z + w by the parallelogram (tip-to-tail) rule, z - w = z + (-w) as the arrow from w to z, the conjugate as the reflection across the real axis, and z*w as a dilation by |w| with a rotation by arg w",
+   "cases": "Grid-readable points and special angles only; parallelogram and tip-to-tail pictures for z + w; z - w drawn as z + (-w) and as the arrow from w to z; conjugate a - bi defined here as a reflection (no division needed); multiplication pattern |zw| = |z||w|, arg zw = arg z + arg w observed on examples and checked by the algebraic product; special cases multiply by i (90-degree rotation), by -1 (180 degrees), by a positive real (scaling only) and by 0 (collapse to the origin); each picture paired with the a + bi calculation. The general derivation of the multiplication rule comes in justify-product-rule (stage 3). Items 'no calculator'.",
+   "prior": [
+    {
+     "skill": "subgoal plot-complex-point",
+     "topic": "subgoal:plot-complex-point",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal modulus-meaning",
+     "topic": "subgoal:modulus-meaning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal standard-position-argument",
+     "topic": "subgoal:standard-position-argument",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal trig-form-meaning",
+     "topic": "subgoal:trig-form-meaning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Add, subtract and multiply complex numbers in a + bi form, replacing i^2 with -1 (N-CN.A.2)",
+     "topic": "secondary-t7-01-complex-numbers",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.adds-magnitudes-of-sum",
+    "mc.advanced-algebra.multiplying-by-i-adds-i",
+    "mc.advanced-algebra.difference-direction-reversed",
+    "mc.advanced-algebra.conjugate-negates-real-only"
+   ],
+   "standards": [
+    "HSN-CN.B.5",
+    "MA.912.NSO.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "polar-to-rect-exact",
+   "stage": 2,
+   "order": 8,
+   "title": "Convert polar / trigonometric form to rectangular exactly: x = r cos θ, y = r sin θ",
+   "new_element": "Conversion formulas x = r cos θ, y = r sin θ (distributing r over cos θ + i sin θ)",
+   "cases": "Quadrant I special angles; quadrants II-IV via reference angles and signs; axis angles; degrees and radians; points (x, y) and complex numbers a + bi; items 'no calculator'",
+   "prior": [
+    {
+     "skill": "Sine and cosine of any angle, exact special-angle values via reference angles, signs by quadrant",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal trig-form-meaning",
+     "topic": "subgoal:trig-form-meaning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal plot-polar-point",
+     "topic": "subgoal:plot-polar-point",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Distribute a real scalar over a sum",
+     "topic": "secondary-t5-18-expressions-expand-and-factor",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.properties.partial-distribution",
+    "mc.trig-functions.reference-values-without-quadrant-sign",
+    "mc.trig-functions.swaps-sine-cosine-coordinates"
+   ],
+   "standards": [
+    "HSN-CN.B.4",
+    "HSF-TF.A.3",
+    "P.3D",
+    "MA.912.T.4.1",
+    "MA.912.NSO.2.5",
+    "MA.912.NSO.2.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "rect-to-polar-q1",
+   "stage": 2,
+   "order": 9,
+   "title": "Recover θ in quadrant I with θ = arctan(y/x)",
+   "new_element": "Using the component ratio y/x and arctan to recover the direction angle",
+   "cases": "x > 0, y > 0 and the positive x-axis; special ratios first ((√3, 1), (1, 1), (1, √3)), then non-special ratios with a calculator; modulus supplied at first so angle recovery is isolated; the inverse-tangent entry level is fluent (resolution 301-Q2); if pilot data show it is too strict, lower it to accurate and open this sub-goal with a short internal arctan warm-up (evaluation, principal interval, mode)",
+   "prior": [
+    {
+     "skill": "Evaluate inverse tangent efficiently (special values and calculator), knowing its principal output lies in (-90°, 90°) / (-π/2, π/2), with degree/radian mode control; inverse sine and cosine not required",
+     "topic": "secondary-t8-03-inverse-trigonometric-functions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal compute-modulus",
+     "topic": "subgoal:compute-modulus",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal standard-position-argument",
+     "topic": "subgoal:standard-position-argument",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.inverse-as-reciprocal",
+    "mc.right-triangles-trig.inverse-trig-coordinate-ratios-interchangeable"
+   ],
+   "standards": [
+    "HSN-CN.B.4",
+    "P.3D",
+    "MA.912.T.4.1",
+    "MA.912.NSO.2.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "axis-arguments",
+   "stage": 2,
+   "order": 10,
+   "title": "Give the argument of nonzero axis points directly",
+   "new_element": "Direct handling of axis points in rectangular-to-polar conversion, without dividing by x",
+   "cases": "Positive and negative real numbers; positive and negative pure imaginary numbers; x = 0, where y/x is undefined",
+   "prior": [
+    {
+     "skill": "subgoal standard-position-argument",
+     "topic": "subgoal:standard-position-argument",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal compute-modulus",
+     "topic": "subgoal:compute-modulus",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Axis angles 0, π/2, π, 3π/2 on the unit circle",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.argument-of-axis-points",
+    "mc.advanced-algebra.all-real-arguments-zero"
+   ],
+   "standards": [
+    "HSN-CN.B.4",
+    "P.3D",
+    "MA.912.T.4.1",
+    "MA.912.NSO.2.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "quadrant-correction",
+   "stage": 2,
+   "order": 11,
+   "title": "Correct the arctan output for quadrants II, III and IV",
+   "new_element": "Quadrant correction of the arctan output, using the signs of both components",
+   "cases": "x < 0, y > 0; x < 0, y < 0; x > 0, y < 0; add 180° (π) when x < 0, add 360° (2π) in quadrant IV for the range 0° <= θ < 360°; any correct argument accepted unless a range is stated",
+   "prior": [
+    {
+     "skill": "subgoal rect-to-polar-q1",
+     "topic": "subgoal:rect-to-polar-q1",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Signs of sin, cos and tan by quadrant",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Coordinate signs and quadrants",
+     "topic": "secondary-t5-08-coordinate-plane-all-four-quadrants",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.arctan-without-quadrant-correction"
+   ],
+   "standards": [
+    "HSN-CN.B.4",
+    "HSF-TF.B.6",
+    "P.3D",
+    "MA.912.T.4.1",
+    "MA.912.NSO.2.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "zero-case",
+   "stage": 2,
+   "order": 12,
+   "title": "Treat z = 0 (the origin) as a special case: modulus 0, argument undefined",
+   "new_element": "Zero has modulus 0 but no argument; every (0, θ) is the origin",
+   "cases": "z = 0; polar pairs (0, θ) for any θ; separate a valid coordinate description from a defined argument",
+   "prior": [
+    {
+     "skill": "subgoal modulus-meaning",
+     "topic": "subgoal:modulus-meaning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal standard-position-argument",
+     "topic": "subgoal:standard-position-argument",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.zero-has-a-direction"
+   ],
+   "standards": [
+    "HSN-CN.B.4",
+    "P.3D",
+    "MA.912.T.4.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "rect-to-trig-form",
+   "stage": 2,
+   "order": 13,
+   "title": "Write a + bi in trigonometric form with r > 0 and convert back (full round trip)",
+   "new_element": "Assembling r and θ into r(cos θ + i sin θ) with r >= 0 (complete rectangular-to-trigonometric conversion)",
+   "cases": "Special angles in all quadrants; pure real and pure imaginary numbers (-2i, -5); degrees and radians; exact answers; items 'no calculator'",
+   "prior": [
+    {
+     "skill": "subgoal compute-modulus",
+     "topic": "subgoal:compute-modulus",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal quadrant-correction",
+     "topic": "subgoal:quadrant-correction",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal axis-arguments",
+     "topic": "subgoal:axis-arguments",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal polar-to-rect-exact",
+     "topic": "subgoal:polar-to-rect-exact",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal zero-case",
+     "topic": "subgoal:zero-case",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.magnitude-can-be-negative",
+    "mc.advanced-algebra.complex-trig-form-assembly-error"
+   ],
+   "standards": [
+    "HSN-CN.B.4",
+    "MA.912.NSO.2.5",
+    "MA.912.NSO.2.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "multiply-trig-form",
+   "stage": 2,
+   "order": 14,
+   "title": "Multiply complex numbers in trigonometric form: multiply the moduli, add the arguments",
+   "new_element": "The product rule r1(cos θ1 + i sin θ1) * r2(cos θ2 + i sin θ2) = r1r2(cos(θ1 + θ2) + i sin(θ1 + θ2)) as a procedure",
+   "cases": "Special angles in degrees and radians; argument sums past 360° (2π) reduced to the stated range (0° <= θ < 360° in this stage); products with i, -1 and positive reals as checks of the stage-1 pictures; repeated multiplication such as (-1 + √3 i)^3 = 8 from modulus 2 and argument 120° (the CCSSM N-CN.B.5 computation example; general De Moivre, division and roots stay in the follow-on extension); selected products checked in rectangular form; non-special angles marked 'calculator'. The derivation from the angle-sum identities is the stage-3 sub-goal justify-product-rule.",
+   "prior": [
+    {
+     "skill": "subgoal rect-to-trig-form",
+     "topic": "subgoal:rect-to-trig-form",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal polar-to-rect-exact",
+     "topic": "subgoal:polar-to-rect-exact",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal complex-operations-geometric",
+     "topic": "subgoal:complex-operations-geometric",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Find coterminal angles by adding or subtracting full turns",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.complex-product-modulus-angle-operations-confused",
+    "mc.advanced-algebra.complex-product-keeps-only-real-factor",
+    "mc.trig-functions.leaves-angle-outside-range"
+   ],
+   "standards": [
+    "HSN-CN.B.5",
+    "MA.912.NSO.2.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "calculator-conversions",
+   "stage": 2,
+   "order": 15,
+   "title": "Convert with non-special angles on a calculator, with mode control and sensible rounding",
+   "new_element": "Calculator approximation with degree/radian mode control and delayed rounding",
+   "cases": "3 - 5i, (7, 200°), (2.5, 4 rad); degree and radian mode; every item states the required precision (for example modulus to 3 significant figures, angle to 1 decimal place); rounding only at the end, never of b/a or of an intermediate angle; every item marked 'calculator', while exact-value items elsewhere in the topic are marked 'no calculator' (P20)",
+   "prior": [
+    {
+     "skill": "subgoal rect-to-trig-form",
+     "topic": "subgoal:rect-to-trig-form",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate inverse tangent with technology in the stated angle mode",
+     "topic": "secondary-t8-03-inverse-trigonometric-functions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Evaluate sine and cosine of any angle with technology in degree or radian mode",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.intermediate-precision-always-invalid",
+    "mc.trig-functions.wrong-calculator-angle-mode"
+   ],
+   "standards": [
+    "HSN-CN.B.4",
+    "P.3D",
+    "MA.912.T.4.1",
+    "MA.912.NSO.2.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "complex-distance-midpoint",
+   "stage": 2,
+   "order": 16,
+   "title": "Find the distance and midpoint of two complex numbers as |z1 - z2| and (z1 + z2)/2",
+   "new_element": "Distance and midpoint expressed with complex arithmetic: |z1 - z2| = sqrt((a1 - a2)^2 + (b1 - b2)^2) and (z1 + z2)/2 in a + bi form",
+   "cases": "All quadrants; axis points; coincident points (distance 0); negative and fractional parts; exact radical distances (any equivalent exact form accepted); each result justified by linking the complex difference to coordinate differences and the average to the midpoint of the segment; items 'no calculator' unless a decimal is requested",
+   "prior": [
+    {
+     "skill": "subgoal compute-modulus",
+     "topic": "subgoal:compute-modulus",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal complex-operations-geometric",
+     "topic": "subgoal:complex-operations-geometric",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Add and subtract complex numbers; divide a complex number by a nonzero real number",
+     "topic": "secondary-t7-01-complex-numbers",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Distance formula as the Pythagorean theorem; midpoint as the average of endpoint coordinates (not an ancestor: recommended review only, the complex version is taught here)",
+     "topic": "secondary-t6-24-coordinate-geometry-distance-midpoint-and-slope-proofs",
+     "level": "understood",
+     "role": "transfer"
+    },
+    {
+     "skill": "Simplify square roots",
+     "topic": "secondary-t6-03-radicals-and-rational-exponents",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.complex-distance-from-moduli",
+    "mc.advanced-algebra.i-inside-modulus-square",
+    "mc.coordinate-geometry.transforms-one-coordinate-only"
+   ],
+   "standards": [
+    "HSN-CN.B.6",
+    "MA.912.NSO.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "negative-r",
+   "stage": 2,
+   "order": 17,
+   "title": "Interpret a negative polar radius and convert it to a positive-radius description",
+   "new_element": "Signed radius: negative r means the opposite ray",
+   "cases": "Points only: (-r, θ) is the same point as (r, θ + 180°); familiar angles first; contrast with the complex modulus, which is always >= 0, so standard trig form uses r > 0",
+   "prior": [
+    {
+     "skill": "subgoal plot-polar-point",
+     "topic": "subgoal:plot-polar-point",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal modulus-meaning",
+     "topic": "subgoal:modulus-meaning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal polar-to-rect-exact",
+     "topic": "subgoal:polar-to-rect-exact",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Opposite directions differ by a half-turn (θ + 180°)",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.magnitude-can-be-negative",
+    "mc.advanced-algebra.negative-r-on-ray-theta"
+   ],
+   "standards": [
+    "P.3D",
+    "MA.912.T.4.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "graph-polar-equations",
+   "stage": 2,
+   "order": 18,
+   "title": "Graph basic polar equations from a table of θ values and check with technology",
+   "new_element": "A polar equation r = f(θ) traced point by point over a stated θ interval",
+   "cases": "r = a; θ = α; r = a cos θ and r = a sin θ; r = a + b cos θ (limaçon, cardioid); r = a cos(nθ) (rose); tables at steps of 15° or 30° (π/12, π/6) over a stated interval, including rows with negative r and r = 0 (pole crossings); confirm with technology in polar mode and explain how the θ interval and step change the trace (r = a cos θ retraces after π; a rose may need 2π); convert simple ones such as r = a cos θ to rectangular form (multiply by r: x^2 + y^2 = ax). Shape identification from the equation, symmetry tests, lemniscates and general equation conversion are owned by the polar-equations topic (new-28). Table values 'calculator' allowed; conversions 'no calculator'.",
+   "prior": [
+    {
+     "skill": "subgoal plot-polar-point",
+     "topic": "subgoal:plot-polar-point",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal negative-r",
+     "topic": "subgoal:negative-r",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal zero-case",
+     "topic": "subgoal:zero-case",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal calculator-conversions",
+     "topic": "subgoal:calculator-conversions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal polar-to-rect-exact",
+     "topic": "subgoal:polar-to-rect-exact",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal compute-modulus (r^2 = x^2 + y^2)",
+     "topic": "subgoal:compute-modulus",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Recognize x^2 + y^2 + Dx = 0 as a circle by completing the square (not an ancestor: recommended review)",
+     "topic": "secondary-t6-28-equations-of-circles",
+     "level": "accurate",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.negative-r-on-ray-theta",
+    "mc.advanced-algebra.polar-read-as-rectangular",
+    "mc.advanced-algebra.polar-tracing-interval-unchecked",
+    "mc.functions-concept.straight-segments-for-curve"
+   ],
+   "standards": [
+    "P.3E"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "justify-equivalence",
+   "stage": 3,
+   "order": 19,
+   "title": "Justify that a + bi and r(cos θ + i sin θ) are the same complex number",
+   "new_element": "General equivalence argument: a = r cos θ and b = r sin θ follow from the definition of sine and cosine",
+   "cases": "General argument from the definitions of cos and sin (scaled unit circle) with signed components; includes a point outside quadrant I; checked by converting back",
+   "prior": [
+    {
+     "skill": "subgoal rect-to-trig-form",
+     "topic": "subgoal:rect-to-trig-form",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Coordinate definition of sine and cosine for any angle",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.measurement-treated-as-exact",
+    "mc.trig-functions.reference-values-without-quadrant-sign"
+   ],
+   "standards": [
+    "HSN-CN.B.4",
+    "MA.912.NSO.2.5",
+    "MA.912.NSO.2.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "justify-product-rule",
+   "stage": 3,
+   "order": 20,
+   "title": "Derive the trigonometric-form product rule from the angle-sum identities",
+   "new_element": "Derivation: distribute the product, use i^2 = -1, and recognize cos(θ1 + θ2) and sin(θ1 + θ2) by the angle-sum identities",
+   "cases": "General symbolic derivation for unit-modulus factors, then with r1 and r2; explanation of why |zw| = |z||w| and arg zw = arg z + arg w (up to 360°k); contrast with a single numerical check, which does not prove the rule; connects back to the stage-1 rotation-dilation picture",
+   "prior": [
+    {
+     "skill": "subgoal multiply-trig-form",
+     "topic": "subgoal:multiply-trig-form",
+     "level": "fluent",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal justify-equivalence",
+     "topic": "subgoal:justify-equivalence",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Sum formulas cos(A + B) = cos A cos B - sin A sin B and sin(A + B) = sin A cos B + cos A sin B",
+     "topic": "us.functions.sum-difference-double-angle-and-half-angle-identities",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply complex numbers in a + bi form, replacing i^2 with -1",
+     "topic": "secondary-t7-01-complex-numbers",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.i-squared-as-plus-one",
+    "mc.functions-concept.function-distributes-over-sum",
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "HSN-CN.B.5",
+    "MA.912.NSO.2.6"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "arctan-ambiguity",
+   "stage": 3,
+   "order": 21,
+   "title": "Explain why arctan(b/a) alone cannot determine the argument",
+   "new_element": "Link between the restricted range of arctan (period of tan is 180°) and quadrant ambiguity",
+   "cases": "Opposite points (a, b) and (-a, -b) with the same ratio; a = 0 (division by zero); the origin; calculator output compared with a sketch",
+   "prior": [
+    {
+     "skill": "subgoal quadrant-correction",
+     "topic": "subgoal:quadrant-correction",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Why an inverse trig function needs a restricted domain; arctan range (-90°, 90°) (F-TF.B.6)",
+     "topic": "secondary-t8-03-inverse-trigonometric-functions",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.arctan-without-quadrant-correction"
+   ],
+   "standards": [
+    "HSN-CN.B.4",
+    "HSF-TF.B.6",
+    "P.3D",
+    "MA.912.T.4.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "argument-family",
+   "stage": 3,
+   "order": 22,
+   "title": "Explain why the angle is not unique: θ + 360°k (2πk) names the same point",
+   "new_element": "The argument as a whole family of coterminal angles θ + 360°k",
+   "cases": "Coterminal positive and negative angles; more than one turn; family θ + 2πk with k an integer (verbal first, then k ∈ ℤ notation); negative-r equivalence (-r, θ + 180° + 360°k) as a further case; θ + 180° alone is NOT the same point when r is unchanged; justifies the stage-2 negative-r rule as a case of the family (301-Q1)",
+   "prior": [
+    {
+     "skill": "subgoal standard-position-argument",
+     "topic": "subgoal:standard-position-argument",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal justify-equivalence",
+     "topic": "subgoal:justify-equivalence",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal negative-r",
+     "topic": "subgoal:negative-r",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Periodicity of sine and cosine (F-TF.A.4)",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.adds-180-for-same-point",
+    "mc.trig-functions.coterminal-names-different-points",
+    "mc.trig-functions.coterminal-angles-same-number"
+   ],
+   "standards": [
+    "HSN-CN.B.4",
+    "HSF-TF.A.4",
+    "P.3D",
+    "MA.912.T.4.1",
+    "MA.912.NSO.2.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "angle-range-endpoints",
+   "stage": 3,
+   "order": 23,
+   "title": "Read which endpoints a stated angle range includes",
+   "new_element": "Endpoint inclusion in a stated angle range (<= vs <, and its bracket shorthand)",
+   "cases": "Ranges written first as inequalities (0° <= θ < 360°, -180° < θ <= 180°), then in bracket shorthand ([0, 2π), (-π, π]); test values at, inside and outside each endpoint; brief bridge, no new trig content; interval (bracket) notation is owned by the function-notation topic (P14) and only reviewed and applied to angles here",
+   "prior": [
+    {
+     "skill": "Interpret inequality statements as relative positions on a number line (6.NS.C.7)",
+     "topic": "secondary-t5-07-negative-numbers-and-the-number-line",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal standard-position-argument",
+     "topic": "subgoal:standard-position-argument",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.strict-includes-boundary"
+   ],
+   "standards": [
+    "HSN-CN.B.4",
+    "MA.912.T.4.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "principal-argument",
+   "stage": 3,
+   "order": 24,
+   "title": "Select the principal argument under a stated range convention",
+   "new_element": "Principal argument as a convention that picks one representative from the family",
+   "cases": "0° <= θ < 360° / [0, 2π) versus -180° < θ <= 180° / (-π, π], stated as inequalities first; negative real axis and boundary angles; zero has no principal argument",
+   "prior": [
+    {
+     "skill": "subgoal argument-family",
+     "topic": "subgoal:argument-family",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "subgoal angle-range-endpoints",
+     "topic": "subgoal:angle-range-endpoints",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal zero-case",
+     "topic": "subgoal:zero-case",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-equations.strict-includes-boundary",
+    "mc.trig-functions.universal-principal-argument-range"
+   ],
+   "standards": [
+    "HSN-CN.B.4",
+    "MA.912.NSO.2.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "context-location",
+   "stage": 3,
+   "order": 25,
+   "title": "Solve a location problem given by distance and a standard-position direction, and the reverse",
+   "new_element": "Translating a context location into the established representations (both directions)",
+   "cases": "Sensor, robot arm or radar target relative to a stated origin; direction counterclockwise from the positive horizontal axis; distances in feet or miles (US units); standard and non-special angles; equivalent angle given; reverse task: from a rectangular position, find the distance and direction by solving tan θ = y/x with technology, choosing the quadrant and interpreting the angle in context",
+   "prior": [
+    {
+     "skill": "subgoal calculator-conversions",
+     "topic": "subgoal:calculator-conversions",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal argument-family",
+     "topic": "subgoal:argument-family",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.polar-report-missing-reference-or-units",
+    "mc.trig-functions.coterminal-names-different-points",
+    "mc.trig-functions.arctan-without-quadrant-correction"
+   ],
+   "standards": [
+    "HSF-TF.B.7",
+    "P.3D",
+    "MA.912.T.4.1",
+    "MA.912.NSO.2.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "complex-applications",
+   "stage": 3,
+   "order": 26,
+   "title": "Solve mathematical and real-world problems with complex numbers, algebraically and on the plane",
+   "new_element": "Modeling a situation with complex numbers (impedance, position, displacement, rotation) and interpreting the parts, modulus and argument in context",
+   "cases": "Algebraic: AC circuits with impedance Z = R + Xi in ohms (series sum; parallel Z1Z2/(Z1 + Z2) with simple values or marked 'calculator'; V = IZ), interpreting the real part as resistance and the imaginary part as reactance. On the plane: locations z = a + bi and displacements as complex increments for a robot, sensor or navigation context in feet or miles, with the modulus and argument interpreted with units; a rotated point or the missing vertex of a square by multiplying a side vector by i or by a unit complex number (rotation about a vertex = translate, rotate, translate back); classify a figure with complex distance and midpoint (parallelogram by a shared diagonal midpoint, rhombus or square by equal sides).",
+   "prior": [
+    {
+     "skill": "subgoal complex-operations-geometric",
+     "topic": "subgoal:complex-operations-geometric",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal complex-distance-midpoint",
+     "topic": "subgoal:complex-distance-midpoint",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal multiply-trig-form",
+     "topic": "subgoal:multiply-trig-form",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "subgoal context-location",
+     "topic": "subgoal:context-location",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Multiply and divide complex numbers (division by the conjugate) for the parallel-impedance case",
+     "topic": "secondary-t7-01-complex-numbers",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.parallel-impedances-added",
+    "mc.advanced-algebra.discards-imaginary-component-of-value",
+    "mc.measurement-units.polar-report-missing-reference-or-units",
+    "mc.transformations.axis-rule-for-other-lines-or-centers"
+   ],
+   "standards": [
+    "MA.912.NSO.2.4"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "bearing-to-standard",
+   "stage": 3,
+   "order": 27,
+   "title": "Optional extension: convert an azimuth bearing to a standard-position angle in context",
+   "new_element": "Azimuth bearing (clockwise from north) mapped to a standard-position angle (counterclockwise from east): θ ≡ 90° - β (mod 360°)",
+   "cases": "Optional, not required to complete the topic. Azimuth bearings only (β measured clockwise from north, 0° <= β < 360°); opens with an explicit compass-direction entry check (north up = 0°, east = 90°, south = 180°, west = 270°, clockwise); students who do not pass study primary.geometry.compass-directions-rose first; drone, ship and surveying contexts in feet or miles. Quadrant bearings (N 30° E) are excluded unless separately taught and converted to azimuth first.",
+   "prior": [
+    {
+     "skill": "subgoal context-location",
+     "topic": "subgoal:context-location",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Cardinal directions and the compass rose (entry check only, not a gate; 301-Q3)",
+     "topic": "primary.geometry.compass-directions-rose",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.trig-functions.leaves-angle-outside-range",
+    "mc.trig-functions.bearing-as-standard-angle"
+   ],
+   "standards": [],
+   "scope": "extension"
+  }
+ ]
+}

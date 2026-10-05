@@ -1,0 +1,271 @@
+{
+ "id": "v2.extension.judging-and-reporting-a-statistical-investigation",
+ "title": "Judging and reporting a statistical investigation",
+ "strand": "Statistics & Probability",
+ "grade": "HS",
+ "grade_note": "HS Algebra 2 / Integrated Math III (CCSSM S-IC.B.6)",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "For a mixed set of investigation questions and designs, choose estimation, testing or no inference (and the parameter, one group or two, experiment or two random samples), with a one-line justification, in at least 85% of items."
+  },
+  {
+   "stage": 2,
+   "text": "For a completed investigation, classify each threat as an invalid design-model assumption, low precision or power, or an unreliable simulated sampling distribution, and state its method-specific consequence; judge whether a result is practically important by comparing a supplied effect estimate and its interval with a stated benchmark in the same units."
+  },
+  {
+   "stage": 3,
+   "text": "Evaluate a published data-based report, or write an investigation conclusion, that states the answer, the evidence (estimate and interval or p-value), the scope of inference and the limitations, correcting any overclaim, scoring at least 3 of 4 on each rubric dimension."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSS-IC.B.5",
+   "HSS-IC.B.6"
+  ],
+  "teks": [],
+  "best": [
+   "MA.912.DP.1.3",
+   "MA.912.DP.5.6",
+   "MA.912.DP.5.8",
+   "MA.912.DP.5.10",
+   "MA.912.DP.5.11"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "v2.extension.statistical-investigation",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "s2-method-selection",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "v2.extension.statistical-investigation",
+   "from_stage": 3,
+   "to_stage": 1,
+   "to_subgoal": "s2-method-selection",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "v2.extension.statistical-investigation",
+   "from_stage": 3,
+   "to_stage": 2,
+   "to_subgoal": "s3-assumption-violations",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-16-linear-regression-and-correlation",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "s3-integrated-report",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "s2-method-selection",
+   "stage": 1,
+   "order": 1,
+   "title": "Choose estimation or testing (and which parameter, one group or two) to fit the investigation question, or decline inference when the design does not allow it",
+   "new_element": "Procedure-selection decision",
+   "cases": "Mixed investigation questions: 'how much/what fraction' vs. 'is there evidence that'; one proportion, one mean, two treatments in a randomized experiment, two populations from independent random samples; cases with no random selection or assignment",
+   "prior": [
+    {
+     "skill": "Interpret an interval (s2-interval-interpretation)",
+     "topic": "v2.extension.statistical-investigation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Design-model compatibility check (s2-design-check)",
+     "topic": "v2.extension.statistical-investigation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Scope of inference (s1-scope-of-inference)",
+     "topic": "v2.extension.statistical-investigation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Test conclusion (s2-test-conclusion)",
+     "topic": "v2.extension.statistical-investigation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Re-randomization test and two-sample comparison (s2-rerandomization, s2-two-sample-comparison)",
+     "topic": "v2.extension.statistical-investigation",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.method-selected-by-calculator-menu",
+    "mc.statistics.method-not-matched-to-question"
+   ],
+   "standards": [
+    "HSS-IC.B.6",
+    "MA.912.DP.5.6",
+    "MA.912.DP.5.8"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-assumption-violations",
+   "stage": 2,
+   "order": 2,
+   "title": "Classify a threat to an inference as an invalid design-model assumption, low precision or power, or an unreliable simulated sampling distribution, and state its method-specific consequence for the conclusion",
+   "new_element": "Threat classification with method-specific consequences (invalidity vs. low precision/power vs. unreliable approximation of the sampling distribution)",
+   "cases": "One threat at a time. Invalid assumption: volunteer sample, clustered or repeated observations simulated as independent, a shuffle that ignores the actual assignment (the conclusion is not supported). Low precision or power: small randomized groups (a re-randomization test whose shuffle matches the assignment stays valid, but a real effect may go undetected) and small random samples (wide intervals). Unreliable sampling distribution: a small or strongly skewed sample used as a resampling stand-in, a proportion near 0 or 1, or 2 x SD used on a skewed or boundary distribution (the interval may not reach its stated 95% coverage; report it as rough, prefer the simulation's middle-95% bounds to 2 x SD, or collect more data; no single remedy fixes every case)",
+   "prior": [
+    {
+     "skill": "Method selection",
+     "topic": "subgoal:s2-method-selection",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Design-model compatibility check (s2-design-check)",
+     "topic": "v2.extension.statistical-investigation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Sample size and precision (s3-sample-size-precision)",
+     "topic": "v2.extension.statistical-investigation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Normal-shape condition for the 2-SD shortcut (s2-two-sd-shortcut)",
+     "topic": "v2.extension.statistical-investigation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Limits of resampling as a stand-in population (s2-unknown-mean-model)",
+     "topic": "v2.extension.statistical-investigation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Sampling error vs. bias (s3-sampling-error-vs-bias)",
+     "topic": "v2.extension.statistical-investigation",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "Validity of a re-randomization test with small groups (s2-rerandomization)",
+     "topic": "v2.extension.statistical-investigation",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.small-sample-forbids-simulation-inference",
+    "mc.statistics.small-sample-only-widens-interval",
+    "mc.statistics.conditions-checked-as-ritual",
+    "mc.statistics.software-output-validates-model"
+   ],
+   "standards": [
+    "HSS-IC.B.6",
+    "MA.912.DP.5.11"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-practical-significance",
+   "stage": 2,
+   "order": 3,
+   "title": "Distinguish statistical significance from practical importance by judging a supplied effect estimate and its interval against a stated contextual benchmark",
+   "new_element": "Practical importance judged against a contextual benchmark",
+   "cases": "Effect intervals for a treatment difference are supplied for interpretation (building two-group intervals is not taught in this topic); effect, interval and benchmark always in the same units; very large n with a tiny significant effect; small n with a large non-significant effect; intervals that straddle the benchmark; points, dollars and percentage points",
+   "prior": [
+    {
+     "skill": "Test conclusion (s2-test-conclusion)",
+     "topic": "v2.extension.statistical-investigation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Interval interpretation (s2-interval-interpretation)",
+     "topic": "v2.extension.statistical-investigation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Interpret a mean or difference in its units in context",
+     "topic": "primary.data.interpret-mean",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.no-significance-means-no-effect",
+    "mc.statistics.significance-as-effect-size"
+   ],
+   "standards": [
+    "HSS-IC.B.5",
+    "HSS-IC.B.6",
+    "MA.912.DP.5.10"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "s3-integrated-report",
+   "stage": 3,
+   "order": 4,
+   "title": "Evaluate a data-based report, or write an investigation conclusion, that combines design, scope, uncertainty and significance (S-IC.B.6)",
+   "new_element": "Integrated critique / conclusion structure (answer, evidence, scope, limitations)",
+   "cases": "Poll report with margin of error, medical-trial press release, observational 'link' headline (correlation vs. causation), a report based on a quota or convenience sample; a report containing an overclaim to correct",
+   "prior": [
+    {
+     "skill": "Scope of inference (s1-scope-of-inference)",
+     "topic": "v2.extension.statistical-investigation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Sampling error vs. bias (s3-sampling-error-vs-bias)",
+     "topic": "v2.extension.statistical-investigation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Threat classification",
+     "topic": "subgoal:s3-assumption-violations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Practical significance",
+     "topic": "subgoal:s3-practical-significance",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.headline-verdict-without-evaluation",
+    "mc.statistics.p-value-alone-completes-investigation"
+   ],
+   "standards": [
+    "HSS-IC.B.6",
+    "MA.912.DP.5.11",
+    "MA.912.DP.1.3"
+   ],
+   "scope": "core"
+  }
+ ]
+}

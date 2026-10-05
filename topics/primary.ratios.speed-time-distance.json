@@ -1,0 +1,826 @@
+{
+ "id": "primary.ratios.speed-time-distance",
+ "title": "Calculate speed, time, and distance (d = rt)",
+ "strand": "Ratios & Percentages",
+ "grade": "6",
+ "grade_note": "6",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Explain a speed as the distance traveled in each one unit of elapsed time (45 mph means 45 miles in each hour), and label quantities as distance, time, speed or another kind of rate by their units. Represent a constant-speed trip in a table or on a double number line, and as distance = rate × time (d = r × t), saying what number and unit each letter stands for and substituting a value for a letter."
+  },
+  {
+   "stage": 2,
+   "text": "For a constant-speed trip, find the distance (d = r × t), the speed (r = d ÷ t) or the elapsed time (t = d ÷ r) when the other two are given, choosing the calculation from the situation. Use whole numbers and familiar non-whole times (0.25, 0.5, 0.75, 1.5 h; 15, 20, 30, 45 min). Convert minutes to hours first when the speed is per hour, and label every answer with its unit (equivalent forms such as 15 min, 1/4 h and 0.25 h all accepted)."
+  },
+  {
+   "stage": 3,
+   "text": "Check that the time unit matches the speed unit, and find and fix a time-unit error in a worked solution (including decimal hours to hours and minutes). Judge whether a speed is realistic by comparing it with a benchmark range supplied for the context, knowing that a realistic speed can still be wrong. Justify a corrected answer with a consistency check against d = r × t (rebuild a given quantity from the answer) and name the step that caused the error."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "6.RP.A.2",
+   "6.RP.A.3.b",
+   "6.RP.A.3.d",
+   "6.EE.C.9",
+   "6.EE.A.2.c",
+   "6.EE.B.5",
+   "5.MD.A.1"
+  ],
+  "teks": [
+   "6.4B",
+   "6.4D",
+   "6.4H",
+   "6.5A",
+   "6.6C",
+   "6A.10",
+   "7.4A"
+  ],
+  "best": [
+   "MA.6.AR.3.2",
+   "MA.6.AR.3.5",
+   "MA.6.AR.1.3",
+   "MA.6.AR.2.1",
+   "MA.5.M.1.1",
+   "MA.7.AR.4.4"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.ratios.understand-rates",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "speed-as-rate",
+   "kind": "required",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.ratios.fill-ratio-table",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "constant-speed-table",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.measurement.convert-duration-hours-minutes",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "normalize-time-unit",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.multiplication-facts-1-10",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "constant-speed-table",
+   "kind": "required",
+   "role": "component",
+   "level": "automatic"
+  },
+  {
+   "topic": "primary.numbers.division-facts",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "constant-speed-table",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.multiply-1-by-2-3-digits",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "find-distance",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.partial-quotients-division",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "find-speed",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.decimal-multiplication-simple",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "distance-nonwhole-time",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.fractions.fraction-decimal-simple",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "distance-nonwhole-time",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.fractions.fractions-as-division",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "time-not-whole-hours",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.measurement.length-units-mi-mm-km",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "speed-as-rate",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "speed-as-rate",
+   "stage": 1,
+   "order": 1,
+   "title": "Interpret a speed as distance traveled in each one unit of elapsed time",
+   "new_element": "Speed as a composed quantity: distance per one unit of time",
+   "cases": "Whole-number speeds 3-75 mph (walking, biking, car, school bus), read on a supplied double number line or picture. Then feet per second for running, and km/h second. Include a trip shorter than 1 hour, shown on the supplied representation, and one longer than 1 hour, so that '60 mph' is not read as 'the trip lasts an hour'. No computation beyond reading the representation. No calculator.",
+   "prior": [
+    {
+     "skill": "Interpret the unit of a rate (miles per hour) as an amount per one unit",
+     "topic": "primary.ratios.understand-rates",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "Know miles and kilometers as length units and their rough size",
+     "topic": "primary.measurement.length-units-mi-mm-km",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Know 1 hour = 60 minutes; time as a duration, not a clock reading",
+     "topic": "primary.measurement.convert-duration-hours-minutes",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.linear-functions.rate-without-per-unit"
+   ],
+   "standards": [
+    "6.RP.A.2",
+    "6.RP.A.3.b",
+    "6.4D",
+    "MA.6.AR.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "sort-quantities-by-unit",
+   "stage": 1,
+   "order": 2,
+   "title": "Classify quantities as distance, time, speed or another kind of rate by their unit",
+   "new_element": "Distinguishing 'per' (rate) units from single-quantity units, and speed from other rates by the denominator quantity",
+   "cases": "Mixed lists: miles, feet, km; hours, minutes, seconds; mph, ft/s, km/h written in words and as abbreviations. Distractors that are other rates, such as 'miles per gallon' and '$ per pound'. For each 'per' unit the student names the quantity after 'per' (the denominator quantity) and accepts it as a speed only when that quantity is time. No calculator.",
+   "prior": [
+    {
+     "skill": "Speed as distance per one unit of time",
+     "topic": "subgoal:speed-as-rate",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Length and time units",
+     "topic": "primary.measurement.length-units-mi-mm-km",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.every-per-unit-is-speed",
+    "mc.linear-functions.rate-without-per-unit"
+   ],
+   "standards": [
+    "6.RP.A.2",
+    "6.4D",
+    "MA.6.AR.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "constant-speed-table",
+   "stage": 1,
+   "order": 3,
+   "title": "Model a constant-speed trip in a table or on a double number line and extend it by multiplying",
+   "new_element": "Constant speed as proportional covariation of distance and elapsed time",
+   "cases": "Start from a 1-hour row with speeds within the facts (4 mph walking, 8 mph jogging, 10 mph biking) and extend to 2-10 h, so every product stays within 10 × 10. Then start from a non-unit pair whose arithmetic stays within the facts (10 mi in 2 h -> 1 h -> 3 h; 8 mi in 2 h -> 4 h). Include 0 h -> 0 mi. Representation route by choice: a ratio table (for students who have done fill-ratio-table), a double number line, or plain unit-rate multiplication. Car speeds (30-75 mph) wait for find-distance, where multi-digit multiplication is secured. No calculator.",
+   "prior": [
+    {
+     "skill": "Speed as distance per one unit of time",
+     "topic": "subgoal:speed-as-rate",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Multiplication facts within 10 × 10",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Division facts within 100 (10 ÷ 2 to get the 1-hour row)",
+     "topic": "primary.numbers.division-facts",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.additive-keep-difference",
+    "mc.ratio-rate.quantities-stay-same-when-constant"
+   ],
+   "standards": [
+    "6.RP.A.3.b",
+    "6.5A",
+    "6A.10",
+    "7.4A",
+    "MA.6.AR.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "letters-as-quantities",
+   "stage": 1,
+   "order": 4,
+   "title": "Read a letter in a word formula as the number of a measured quantity",
+   "new_element": "A letter stands for the number of a quantity, so a number can be substituted for it",
+   "cases": "Start from a word formula for a completed table (distance in miles = 4 × time in hours). Replace the words by letters and state what number each letter stands for and in which unit (d = the number of miles, t = the number of hours, or equivalently the elapsed time in hours). Substitute a value (t = 3 gives d = 4 × 3 = 12) with an explicit × sign. Contrast with letters read as abbreviations that cannot take a value ('4t means 4 tens'). No manipulation of expressions. No calculator. Scoring: 'time' alone is incomplete (prompt for the unit), not by itself evidence of a misconception.",
+   "prior": [
+    {
+     "skill": "Constant-speed table / double number line",
+     "topic": "subgoal:constant-speed-table",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Multiplication facts",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.expressions.letter-as-object-label"
+   ],
+   "standards": [
+    "6.EE.C.9",
+    "6.EE.A.2.c",
+    "MA.6.AR.1.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "formula-d-equals-rt",
+   "stage": 1,
+   "order": 5,
+   "title": "Write the constant-speed relationship as distance = rate × time (d = r × t)",
+   "new_element": "Symbolic formula d = r × t for the established relationship",
+   "cases": "Translate a completed table or a sentence into an equation (d = 40 × t). Write the word formula first, then the letters with an explicit ×, and only then the shortened form rt. Define r as constant speed and t as elapsed time, each with its unit. The formula is built from the meaning of speed, not given on a reference sheet. No calculator.",
+   "prior": [
+    {
+     "skill": "Constant-speed table / double number line",
+     "topic": "subgoal:constant-speed-table",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "A letter stands for the number of a quantity",
+     "topic": "subgoal:letters-as-quantities",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.expressions.juxtaposed-letters-as-addition-or-concatenation",
+    "mc.ratio-rate.multiplies-by-rate-when-dividing-needed"
+   ],
+   "standards": [
+    "6.EE.C.9",
+    "6.6C",
+    "6A.10",
+    "7.4A",
+    "MA.7.AR.4.4"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "find-distance",
+   "stage": 2,
+   "order": 6,
+   "title": "Find distance from speed and time (d = r × t), whole numbers, with the unit",
+   "new_element": "Distance-unknown calculation",
+   "cases": "Whole-number speeds 3-75 mph and whole-number times 1-9 h (one-digit multipliers), products up to about 675 miles. Decimal speeds and non-whole times come later, in distance-nonwhole-time. No calculator.",
+   "prior": [
+    {
+     "skill": "Formula d = r × t",
+     "topic": "subgoal:formula-d-equals-rt",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Basic multiplication facts",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a 2-digit number by a 1-digit number",
+     "topic": "primary.numbers.multiply-1-by-2-3-digits",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.mislabels-computed-quantity",
+    "mc.ratio-rate.wrong-form-proportional-equation"
+   ],
+   "standards": [
+    "6.RP.A.3.b",
+    "6.4B",
+    "6A.10",
+    "7.4A",
+    "MA.6.AR.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "find-speed",
+   "stage": 2,
+   "order": 7,
+   "title": "Find speed by dividing distance by time (r = d ÷ t), whole numbers",
+   "new_element": "Speed-unknown calculation: distance ÷ time gives the amount per one hour (partitive division)",
+   "cases": "Exact whole-number quotients with whole-hour times (180 mi in 3 h, 150 mi in 3 h, 240 mi in 4 h). Vary the order in which the problem text gives the quantities, including time first. No calculator.",
+   "prior": [
+    {
+     "skill": "Distance-unknown calculation",
+     "topic": "subgoal:find-distance",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Basic division facts",
+     "topic": "primary.numbers.division-facts",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Whole-number division beyond the facts (150 ÷ 3, 240 ÷ 4)",
+     "topic": "primary.numbers.partial-quotients-division",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.unit-rate-division-reversed"
+   ],
+   "standards": [
+    "6.RP.A.2",
+    "6.RP.A.3.b",
+    "6.4B",
+    "MA.6.AR.3.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "find-time",
+   "stage": 2,
+   "order": 8,
+   "title": "Find time by dividing distance by speed (t = d ÷ r), whole-hour answers",
+   "new_element": "Time-unknown calculation: how many r-mile hours fit in d miles (quotative division)",
+   "cases": "Whole-hour answers (240 mi at 60 mph, 90 mi at 45 mph). Distances up to 3 digits, speeds 2 digits. No calculator.",
+   "prior": [
+    {
+     "skill": "Speed-unknown calculation",
+     "topic": "subgoal:find-speed",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Whole-number division beyond the facts",
+     "topic": "primary.numbers.partial-quotients-division",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.mislabels-computed-quantity",
+    "mc.ratio-rate.time-as-speed-divided-by-distance"
+   ],
+   "standards": [
+    "6.RP.A.3.b",
+    "6.4B",
+    "MA.6.AR.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "distance-nonwhole-time",
+   "stage": 2,
+   "order": 9,
+   "title": "Find distance when the given time is a non-whole number of hours (then decimal speeds)",
+   "new_element": "Multiplying by a non-whole time factor: the distance is a part, or a non-whole multiple, of the 1-hour distance",
+   "cases": "Given times 0.25, 0.5, 0.75, 1.5 and 2.5 hours, also said as a quarter, a half and three quarters of an hour (60 mph for 0.5 h; 40 mph for 0.25 h; 50 mph for 1.5 h). Then decimal speeds with whole-number hours (62.5 mph for 3 h). Times are always given in hours; minutes come in normalize-time-unit. No calculator.",
+   "prior": [
+    {
+     "skill": "Distance-unknown calculation with whole numbers",
+     "topic": "subgoal:find-distance",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a decimal by a whole number (60 × 0.25, 62.5 × 3)",
+     "topic": "primary.numbers.decimal-multiplication-simple",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Benchmark fraction-decimal equivalents (1/4 = 0.25, 1/2 = 0.5, 3/4 = 0.75)",
+     "topic": "primary.fractions.fraction-decimal-simple",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.decimals.switches-operation-below-one"
+   ],
+   "standards": [
+    "6.RP.A.3.b",
+    "6.NS.B.3",
+    "MA.6.AR.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "speed-nonwhole-time",
+   "stage": 2,
+   "order": 10,
+   "title": "Find speed when the given time is a non-whole number of hours by scaling the pair to one hour",
+   "new_element": "Finding the unit rate from a pair whose time is not a whole number of hours by scaling both quantities to a 1-hour row (equivalent-ratio route)",
+   "cases": "One-step scaling: 30 mi in 0.5 h (×2), 20 mi in 0.25 h (×4). Two-step scaling through a quarter-hour or half-hour row: 45 mi in 0.75 h (÷3 to 15 mi in 0.25 h, then ×4), 90 mi in 1.5 h (÷3 to 30 mi in 0.5 h, then ×2). All divisions and multiplications stay within facts or secured partial quotients. No division by a decimal divisor. No calculator.",
+   "prior": [
+    {
+     "skill": "Speed-unknown calculation with whole numbers",
+     "topic": "subgoal:find-speed",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Scaling both quantities of a constant-speed pair by the same factor",
+     "topic": "subgoal:constant-speed-table",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Benchmark fraction-decimal equivalents (0.5 h = half an hour, 0.75 h = 3 quarter hours)",
+     "topic": "primary.fractions.fraction-decimal-simple",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Division facts and whole-number division beyond the facts (45 ÷ 3, 90 ÷ 3)",
+     "topic": "primary.numbers.partial-quotients-division",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.multiplication-bigger-and-division-smaller",
+    "mc.ratio-rate.confuses-rate-with-total"
+   ],
+   "standards": [
+    "6.RP.A.3.b",
+    "6.5A",
+    "MA.6.AR.3.2",
+    "MA.6.AR.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "normalize-time-unit",
+   "stage": 2,
+   "order": 11,
+   "title": "Convert minutes or hours-and-minutes to hours before calculating with an mph speed",
+   "new_element": "Choosing a time unit that matches the speed unit (base-60 minutes to decimal or fractional hours)",
+   "cases": "A small taught set of minute benchmarks, each checked by multiplication: 15 min = 1/4 h = 0.25 h (4 × 15 = 60), 30 min = 1/2 h, 45 min = 3/4 h = 0.75 h, 20 min = 1/3 h (3 × 20 = 60), 40 min = 2/3 h, 6 min = 1/10 h = 0.1 h. Mixed durations (1 h 30 min = 1.5 h, not 1.30 h; 2 h 15 min = 2.25 h; 90 min = 1.5 h). For 20- and 40-minute times the exact route is to divide the 1-hour distance into three equal parts (45 mph for 20 min: 45 ÷ 3 = 15 miles), not a rounded decimal. Speed-unknown items with minutes use the scaling route (3 mi in 30 min -> 6 mi in 60 min). Keep the given speed unchanged. For a feet-per-second speed, convert a duration given in minutes to seconds (2 min = 120 s) instead, introduced last. Only the time unit is normalized; distance units are never converted in this topic. No calculator.",
+   "prior": [
+    {
+     "skill": "Convert between hours and minutes in both directions",
+     "topic": "primary.measurement.convert-duration-hours-minutes",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Benchmark fraction-decimal equivalents (1/4 = 0.25, 3/4 = 0.75, 1/2 = 0.5, 1/10 = 0.1)",
+     "topic": "primary.fractions.fraction-decimal-simple",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Read 1/3 of an hour as one of three equal parts of an hour",
+     "topic": "primary.fractions.fraction-as-part-of-whole",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Distance with non-whole times given in hours",
+     "topic": "subgoal:distance-nonwhole-time",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Speed with non-whole times given in hours (scaling route)",
+     "topic": "subgoal:speed-nonwhole-time",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.combine-mismatched-units",
+    "mc.measurement-units.decimal-part-as-smaller-unit"
+   ],
+   "standards": [
+    "6.RP.A.3.d",
+    "5.MD.A.1",
+    "6.4H",
+    "MA.6.AR.3.5",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "time-not-whole-hours",
+   "stage": 2,
+   "order": 12,
+   "title": "Find an elapsed time that is not a whole number of hours (the distance is not a whole multiple of the distance covered in one hour)",
+   "new_element": "A time quotient that is not a whole number of hours (smaller ÷ larger, or a non-whole multiple), found by scaling the 1-hour row",
+   "cases": "Answers under 1 hour (15 mi at 60 mph; 20 mi at 40 mph; 10 mi at 30 mph) and mixed answers (90 mi at 60 mph = 1.5 h). Route: scale the 1-hour row (60 mi in 60 min -> 15 mi in 15 min; 40 mi in 60 min -> 20 mi in 30 min), give the answer in minutes, then as a fraction or decimal of an hour using the minute benchmarks from normalize-time-unit. Only distances that are 1/4, 1/3, 1/2, 2/3, 3/4 or 1 1/2 times the 1-hour distance. Any equivalent answer form is accepted (15 min, 1/4 h, 0.25 h, 15/60 h); simplest form is not required. No calculator.",
+   "prior": [
+    {
+     "skill": "Time-unknown calculation with whole-hour answers",
+     "topic": "subgoal:find-time",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Minute benchmarks as fractions and decimals of an hour",
+     "topic": "subgoal:normalize-time-unit",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Scaling both quantities of a constant-speed pair by the same factor",
+     "topic": "subgoal:constant-speed-table",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "A smaller number divided by a larger one is a fraction less than 1 (15 ÷ 60 = 15/60)",
+     "topic": "primary.fractions.fractions-as-division",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.rate-larger-over-smaller"
+   ],
+   "standards": [
+    "6.RP.A.3.b",
+    "6.RP.A.3.d",
+    "MA.6.AR.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "choose-operation-mixed",
+   "stage": 2,
+   "order": 13,
+   "title": "Choose the calculation in a mixed set of distance, speed and time problems from the situation",
+   "new_element": "Selecting among the three established calculation types",
+   "cases": "Randomized set that varies the unknown and the order of the information, with whole numbers, the taught non-whole hour values and minute benchmarks, and at most one minutes/hours mismatch per item. No d-r-t triangle and no keyword cues. No calculator.",
+   "prior": [
+    {
+     "skill": "Distance with non-whole times",
+     "topic": "subgoal:distance-nonwhole-time",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Speed with non-whole times",
+     "topic": "subgoal:speed-nonwhole-time",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Time-unit normalization",
+     "topic": "subgoal:normalize-time-unit",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Times that are not whole hours",
+     "topic": "subgoal:time-not-whole-hours",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.multiplication-bigger-and-division-smaller",
+    "mc.reasoning-language.keyword-operation-choice"
+   ],
+   "standards": [
+    "6.RP.A.3.b",
+    "6.4B",
+    "6A.10",
+    "7.4A",
+    "MA.6.AR.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "decimal-hours-to-h-min",
+   "stage": 3,
+   "order": 14,
+   "title": "Convert a decimal-hour answer back to hours and minutes",
+   "new_element": "Decimal part of an hour × 60 = minutes (decimal hours to base-60 time)",
+   "cases": "Decimal hours shown as a calculator or app display (the display is context; the conversion itself is no-calculator): tenths of an hour (0.1 h = 6 min, 2.4 h = 2 h 24 min), quarters (1.75 h = 1 h 45 min), and decimal answers from earlier time-unknown problems (1.5 h).",
+   "prior": [
+    {
+     "skill": "Time-unit normalization (minutes to hours)",
+     "topic": "subgoal:normalize-time-unit",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiply a decimal by a whole number (0.4 × 60)",
+     "topic": "primary.numbers.decimal-multiplication-simple",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.measurement-units.minutes-to-hours-by-dividing-by-100"
+   ],
+   "standards": [
+    "6.RP.A.3.d",
+    "5.MD.A.1",
+    "6.4H",
+    "MA.5.M.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "diagnose-time-unit-error",
+   "stage": 3,
+   "order": 15,
+   "title": "Find, fix and explain a time-unit error in a worked solution",
+   "new_element": "Explaining the source of a unit error in someone else's solution",
+   "cases": "Worked solutions with minutes used as hours, 1.30 h for 1 h 30 min, 2.4 h read as 2 h 40 min, and a correct quotient labeled with the wrong time unit. All corrections use the taught minute benchmarks and the scaling route. Each item asks for the first wrong step, a correction and an explanation that uses units. Time units only; no distance-unit errors. No calculator.",
+   "prior": [
+    {
+     "skill": "Time-unit normalization",
+     "topic": "subgoal:normalize-time-unit",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Decimal hours to hours and minutes",
+     "topic": "subgoal:decimal-hours-to-h-min",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Choosing the calculation",
+     "topic": "subgoal:choose-operation-mixed",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.ratio-rate.mislabels-computed-quantity"
+   ],
+   "standards": [
+    "6.RP.A.3.d",
+    "MA.6.AR.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "benchmark-speed-plausibility",
+   "stage": 3,
+   "order": 16,
+   "title": "Judge whether a speed is realistic for a given mover by comparing it with a benchmark range supplied for the context",
+   "new_element": "Plausibility judgment against a supplied benchmark speed range, and its limits",
+   "cases": "Every item supplies the benchmark range as a stated assumption for that context, either in the item text ('assume a typical bike commute is 8-15 mph') or in a reference table of typical US speeds shown with the item (walking about 3 mph, casual biking about 10-15 mph, car on an interstate about 55-75 mph, airliner cruising about 500 mph). Students are not required to recall these values; lessons may discuss them as everyday context. Posted limits (school zone 20-25 mph, residential 25-30 mph) appear as legal limits, not physical bounds: a car can go faster, and many vehicles go slower. Include answers far too large, far too small (off by a factor of about 10 or more) and plausible-but-wrong answers, for which the benchmark check passes and the student must say that it does not show the answer is correct. No calculator.",
+   "prior": [
+    {
+     "skill": "Speed as distance per one unit of time",
+     "topic": "subgoal:speed-as-rate",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.compares-unlike-units-or-things",
+    "mc.estimation.estimate-agreement-proves-exact",
+    "mc.estimation.ignores-context-benchmark"
+   ],
+   "standards": [
+    "6.RP.A.3.b",
+    "6.4B",
+    "MA.6.AR.3.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "verify-by-substitution",
+   "stage": 3,
+   "order": 17,
+   "title": "Check an answer for consistency with d = r × t by rebuilding a given quantity, and state the constant-speed assumption",
+   "new_element": "Consistency check against the original relationship by a route different from the original calculation",
+   "cases": "Speed-unknown and time-unknown solutions: substitute the answer and rebuild the given distance (90 mi at 60 mph = 1.5 h; check 60 × 1.5 = 90). Distance-unknown solutions: since r × t would repeat the calculation, check the inverse instead by dividing back to a given quantity with secured arithmetic (220 miles in 4 h; check 220 ÷ 4 = 55 mph, the given speed), or read it off a table or double number line. Checks are described as consistency checks, not guarantees of correctness. Contrast a constant trip speed with a single speedometer reading. Use only arithmetic already mastered. No calculator.",
+   "prior": [
+    {
+     "skill": "Formula d = r × t",
+     "topic": "subgoal:formula-d-equals-rt",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Choosing the calculation",
+     "topic": "subgoal:choose-operation-mixed",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.check-by-repeating-same-steps",
+    "mc.statistics.mean-check-by-bounds-only",
+    "mc.ratio-rate.one-speed-for-whole-trip"
+   ],
+   "standards": [
+    "6.RP.A.3.b",
+    "6.EE.B.5",
+    "MA.6.AR.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "trace-unrealistic-result",
+   "stage": 3,
+   "order": 18,
+   "title": "Trace an unrealistic result to its cause (unit, order or operation error), fix it and justify the fix",
+   "new_element": "Linking an implausible result to the specific faulty step",
+   "cases": "Worked examples with one planted error each: minutes used as hours, a reversed quotient, the wrong operation with a time under 1 hour. Durations stay within the taught benchmarks (15, 20, 30, 45 minutes; 0.25, 0.5, 0.75, 1.5 hours). Each item supplies the benchmark range for the context. The student flags the speed, locates the step, corrects it and confirms with a consistency check. No calculator.",
+   "prior": [
+    {
+     "skill": "Diagnose a time-unit error",
+     "topic": "subgoal:diagnose-time-unit-error",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Benchmark plausibility",
+     "topic": "subgoal:benchmark-speed-plausibility",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Consistency check against d = r × t",
+     "topic": "subgoal:verify-by-substitution",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.changes-answer-without-locating-error"
+   ],
+   "standards": [
+    "6.RP.A.3.b",
+    "6.RP.A.3.d",
+    "MA.6.AR.3.5"
+   ],
+   "scope": "core"
+  }
+ ]
+}

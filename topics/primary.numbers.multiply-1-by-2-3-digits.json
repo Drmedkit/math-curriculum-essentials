@@ -1,0 +1,902 @@
+{
+ "id": "primary.numbers.multiply-1-by-2-3-digits",
+ "title": "Multiply up to a four-digit number by a one-digit number (partial products and standard algorithm)",
+ "strand": "Numbers & Operations",
+ "grade": "4",
+ "grade_note": "4",
+ "scope": "core",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Multiply a two- or three-digit whole number by a one-digit number by splitting it into place-value parts (4 × 236 = 4 × 200 + 4 × 30 + 4 × 6), showing the partial products with an area model, an equation with parentheses and a place-aligned vertical record, and adding them correctly on at least 4 of 5 items, including one with a zero digit."
+  },
+  {
+   "stage": 2,
+   "text": "Fluently multiply a two- or three-digit whole number by a one-digit number with the standard algorithm, including regrouping in one or more places, zero digits in the factor and products with an extra leading digit (7 × 386, 6 × 405), and accurately multiply a four-digit whole number by a one-digit number (7 × 3,148 = 22,036) with the standard algorithm or partial products, writing five-digit products with commas."
+  },
+  {
+   "stage": 3,
+   "text": "Explain what each regrouped digit and each answer digit is worth by tracing the standard algorithm column by column against partial products; find and fix a planted regrouping or zero error; use an estimate (rounding or benchmark bounds) to reject unreasonable products; and solve one-step equal-groups word problems with up to four-digit factors, giving a labeled answer."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "4.NBT.B.5",
+   "5.NBT.B.5",
+   "3.NBT.A.3",
+   "4.NBT.A.1",
+   "4.NBT.A.2",
+   "4.OA.A.3",
+   "3.OA.B.5"
+  ],
+  "teks": [
+   "3.4G",
+   "4.4D",
+   "4.4G",
+   "4.4H"
+  ],
+  "best": [
+   "MA.3.AR.1.1",
+   "MA.3.NSO.2.3",
+   "MA.4.NSO.2.2",
+   "MA.4.NSO.2.5",
+   "MA.5.NSO.2.1",
+   "MA.4.AR.1.1"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.numbers.multiplication-facts-1-10",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "distribute-small-fact",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.column-addition",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "partial-products-2digit",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.mental-math-with-zeros",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "scaled-products-units",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.multiplication-facts-1-10",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "alg-no-regroup",
+   "kind": "required",
+   "role": "component",
+   "level": "automatic"
+  },
+  {
+   "topic": "primary.numbers.addition-to-100",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "alg-one-regroup",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.round-to-tens-hundreds",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "estimate-check",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "primary.numbers.number-sense-to-100000",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "alg-4digit",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "distribute-small-fact",
+   "stage": 1,
+   "order": 1,
+   "title": "Entry review: split a basic fact by splitting one factor (8 × 7 = 8 × 5 + 8 × 2), shown with a split array",
+   "new_element": "Reactivating the distributive split (taught and assessed in Multiplication facts 1-10) as the model for splitting a larger factor",
+   "cases": "Short entry review, 3 items: single-digit facts only, second factor split into friendly parts (5 + 2, 5 + 3), an array or rectangle cut into two regions, each with its own equation. Students who miss items get targeted review from the facts topic's derived-facts lesson, not a full re-teach. The distributive property (3.OA.B.5) is owned by Multiplication facts 1-10.",
+   "prior": [
+    {
+     "skill": "Derived facts by splitting a factor (x6 = x5 + one group); distributive property, 3.OA.B.5 owner",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Find one-digit products efficiently (product half of the facts only)",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Multiplication as equal groups / arrays",
+     "topic": "primary.numbers.multiplication-facts-2-5-10-introduction",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.properties.partial-distribution",
+    "mc.properties.rewriting-changes-value"
+   ],
+   "standards": [
+    "3.OA.B.5",
+    "MA.3.AR.1.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "scaled-products-units",
+   "stage": 1,
+   "order": 2,
+   "title": "Name one-digit × multiples of 10, 100 and 1,000 in unit language (6 × 4 tens = 24 tens = 240; 4 × 3 hundreds = 12 hundreds = 1,200; 7 × 1 thousand = 7,000)",
+   "new_element": "Reading a scaled product as a count of tens, hundreds or thousands (24 tens = 240)",
+   "cases": "Tens and hundreds first: products with no extra zero (3 × 200), then extra-zero facts (5 × 40 = 200, 4 × 500 = 2,000, 8 × 50 = 400). Then one-digit × 1,000 and small multiples of 1,000 with products up to 9,000 (7 × 1,000 = 7 thousands = 7,000; 3 × 2,000 = 6,000), needed for estimates such as 7 × 986 ≈ 7 × 1,000. Products above 9,999 (7 × 3,000 = 21,000) wait for alg-4digit.",
+   "prior": [
+    {
+     "skill": "One-digit × multiples of 10 and 100 (computation)",
+     "topic": "primary.numbers.mental-math-with-zeros",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Find one-digit products efficiently",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "10 tens = 1 hundred, 10 hundreds = 1 thousand; read and write numbers to 9,999",
+     "topic": "primary.numbers.number-sense-to-10000",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.drops-one-zero-from-computed-result"
+   ],
+   "standards": [
+    "3.NBT.A.3",
+    "4.NBT.B.5",
+    "MA.3.NSO.2.3"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "partial-products-2digit",
+   "stage": 1,
+   "order": 3,
+   "title": "Split a two-digit factor into tens and ones and record the partial products with an area model and an equation (3 × 47 = 3 × 40 + 3 × 7 = 120 + 21)",
+   "new_element": "Distributing the one-digit factor over the place-value parts of a two-digit number",
+   "cases": "Factors 10-99 times 2-9, with sums up to 891. First the sum needs no regrouping (3 × 23 = 60 + 9, 3 × 47 = 120 + 21), then it does (4 × 27 = 80 + 28 = 108).",
+   "prior": [
+    {
+     "skill": "Distributive split",
+     "topic": "subgoal:distribute-small-fact",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Scaled products in units",
+     "topic": "subgoal:scaled-products-units",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Expanded form of two-digit numbers",
+     "topic": "primary.numbers.number-sense-to-100",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Add the partial products: a multiple of ten up to 810 plus a number up to 81, with or without regrouping (120 + 21, 80 + 28, 810 + 81), in columns or mentally (mental addition within 1,000 is an acceptable strategy)",
+     "topic": "primary.numbers.column-addition",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.properties.partial-distribution",
+    "mc.place-value.digit-face-value"
+   ],
+   "standards": [
+    "4.NBT.B.5",
+    "3.4G",
+    "4.4D",
+    "MA.3.AR.1.1",
+    "MA.4.NSO.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "name-properties-parentheses",
+   "stage": 1,
+   "order": 4,
+   "title": "Apply and name the commutative, associative and distributive properties of multiplication, writing each step with parentheses ((2 × 7) × 5 = 2 × (7 × 5); 4 × 72 = (4 × 70) + (4 × 2))",
+   "new_element": "Property names and parentheses as recorded grouping",
+   "cases": "Factors within 10 for the core items (factors 11 and 12 optional, per the fact range). Associative: (2 × 7) × 5 = 2 × (7 × 5) = 2 × 35 = 70, or 7 × (2 × 5) = 7 × 10 = 70 (after commuting). Commutative: 6 × 4 = 4 × 6. Distributive: 4 × 72 = 4 × (70 + 2) = (4 × 70) + (4 × 2) = 280 + 8 = 288. Students write the parenthesized step and name the property used. Built now for Florida (MA.3.AR.1.1); in CCSS and TEKS items the properties are applied without requiring their names.",
+   "prior": [
+    {
+     "skill": "Two-digit partial products recorded as an equation",
+     "topic": "subgoal:partial-products-2digit",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Distributive split of a fact",
+     "topic": "subgoal:distribute-small-fact",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Find one-digit products efficiently",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "One-digit × a multiple of 10 (7 × 10, 2 × 35 style steps)",
+     "topic": "subgoal:scaled-products-units",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.properties.associative-commutative-confused",
+    "mc.properties.partial-distribution",
+    "mc.properties.order-or-grouping-changes-product"
+   ],
+   "standards": [
+    "MA.3.AR.1.1",
+    "3.4G"
+   ],
+   "scope": "state"
+  },
+  {
+   "id": "partial-products-3digit",
+   "stage": 1,
+   "order": 5,
+   "title": "Extend the split to a three-digit factor (4 × 236 = 800 + 120 + 24 = 944), including a zero tens digit (4 × 207)",
+   "new_element": "A third (hundreds) partial product",
+   "cases": "Starts with a short untimed entry check on expanded form with internal zeros (207 = 200 + 7, 405 = 400 + 5); students who miss it get targeted place-value review first. Then factors 100-999 times 2-9, with recombined sums up to 8,991: nonzero digits first, then a zero digit so that one region disappears.",
+   "prior": [
+    {
+     "skill": "Two-digit partial products",
+     "topic": "subgoal:partial-products-2digit",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Scaled products with hundreds",
+     "topic": "subgoal:scaled-products-units",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Expanded form of three-digit numbers including internal zeros (entry probe: 207, 405)",
+     "topic": "primary.numbers.number-sense-to-1000",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Add three partial products with regrouping, totals up to 8,991 (800 + 120 + 24; 6,300 + 630 + 63 style sums)",
+     "topic": "primary.numbers.column-addition",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.properties.partial-distribution",
+    "mc.place-value.digit-face-value"
+   ],
+   "standards": [
+    "4.NBT.B.5",
+    "4.NBT.A.1",
+    "4.4D",
+    "MA.4.NSO.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "partial-products-vertical",
+   "stage": 1,
+   "order": 6,
+   "title": "Record partial products vertically, aligned by place, and add them with column addition (7 × 386: 42 + 560 + 2,100 = 2,702)",
+   "new_element": "Vertical place-aligned recording of partial products",
+   "cases": "Two- and three-digit factors. Partial products written ones-first (US convention), with hundreds-first also accepted. Sums up to 8,991.",
+   "prior": [
+    {
+     "skill": "Three-digit partial products",
+     "topic": "subgoal:partial-products-3digit",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Column addition with regrouping, 3-4 digit addends",
+     "topic": "primary.numbers.column-addition",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.leaves-out-one-nonzero-partial-product",
+    "mc.mul-div.partial-product-wrong-place-value"
+   ],
+   "standards": [
+    "4.NBT.B.5",
+    "4.4D",
+    "MA.4.NSO.2.2"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "regroup-meaning",
+   "stage": 1,
+   "order": 7,
+   "title": "Explain combining partial products as exchanging units (3 × 26 = 6 tens + 18 ones = 7 tens + 8 ones)",
+   "new_element": "Regrouping inside a product as exchanging 10 of one unit for 1 of the next",
+   "cases": "One exchange (ones to tens) first, then exchanges into hundreds. Use base-ten blocks or labeled unit equations.",
+   "prior": [
+    {
+     "skill": "Vertical partial products",
+     "topic": "subgoal:partial-products-vertical",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "10 ones = 1 ten, 10 tens = 1 hundred",
+     "topic": "primary.numbers.number-sense-to-1000",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.regrouping-explanation-omits-value-equivalence"
+   ],
+   "standards": [
+    "4.NBT.A.1",
+    "4.NBT.B.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "alg-no-regroup",
+   "stage": 2,
+   "order": 8,
+   "title": "Standard algorithm without regrouping, two-digit factors only (2 × 34 = 68, 3 × 32 = 96)",
+   "new_element": "Compressed right-to-left digit-by-digit recording",
+   "cases": "Two-digit factors where every digit product is at most 9. Follow quickly with regrouping items. Three-digit factors wait for alg-3digit.",
+   "prior": [
+    {
+     "skill": "Vertical partial products",
+     "topic": "subgoal:partial-products-vertical",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Recall one-digit products, including × 0 and × 1",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.column-positions-without-unit-meaning",
+    "mc.mul-div.left-to-right-multiplication-observation"
+   ],
+   "standards": [
+    "4.NBT.B.5",
+    "5.NBT.B.5",
+    "3.4G",
+    "4.4D",
+    "MA.4.NSO.2.2",
+    "MA.5.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "alg-one-regroup",
+   "stage": 2,
+   "order": 9,
+   "title": "One regrouping from ones into tens, two-digit factor, product below 100 (3 × 26 = 78, 4 × 23 = 92, 5 × 19 = 95)",
+   "new_element": "The multiply-then-add-the-regrouped-amount column routine",
+   "cases": "Ones product at least 10, final answer below 100, so the regrouped amounts are 1-4 (the largest possible is 4, as in 5 × 19).",
+   "prior": [
+    {
+     "skill": "Compressed recording",
+     "topic": "subgoal:alg-no-regroup",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Regrouping as exchange",
+     "topic": "subgoal:regroup-meaning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Regrouping notation (small digit above the next column)",
+     "topic": "primary.numbers.column-addition",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Add a one-digit amount to a digit product mentally (6 + 1, 18 + 2, 56 + 6)",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.carry-before-multiplying",
+    "mc.mul-div.drops-the-carry"
+   ],
+   "standards": [
+    "4.NBT.B.5",
+    "5.NBT.B.5",
+    "3.4G",
+    "4.4D",
+    "MA.4.NSO.2.2",
+    "MA.5.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "alg-new-leading-place",
+   "stage": 2,
+   "order": 10,
+   "title": "Last column total creates a new leading place (3 × 42 = 126, 7 × 36 = 252, 6 × 47 = 282)",
+   "new_element": "Writing the last column total in full into a new place",
+   "cases": "Two-digit factors with three-digit products. First without an incoming amount (3 × 42), then with one that does not change the tens digit of the column total (7 × 36: 21 + 4 = 25; 6 × 47: 24 + 4 = 28).",
+   "prior": [
+    {
+     "skill": "One-regrouping routine",
+     "topic": "subgoal:alg-one-regroup",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.add-sub.drops-final-carry",
+    "mc.mul-div.product-limited-to-factor-digit-count"
+   ],
+   "standards": [
+    "4.NBT.B.5",
+    "5.NBT.B.5",
+    "3.4G",
+    "4.4D",
+    "MA.4.NSO.2.2",
+    "MA.5.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "alg-3digit",
+   "stage": 2,
+   "order": 11,
+   "title": "Extend the routine to a three-digit factor with at most one regrouping (3 × 123 = 369, 3 × 126 = 378, 3 × 142 = 426)",
+   "new_element": "Keeping the routine going across a third column",
+   "cases": "Three-digit factors. First no regrouping, then one regrouping in a single column (ones to tens, or tens to hundreds), with no incoming amount that crosses a ten.",
+   "prior": [
+    {
+     "skill": "Three-digit partial products",
+     "topic": "subgoal:partial-products-3digit",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "New leading place",
+     "topic": "subgoal:alg-new-leading-place",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.loses-current-factor-digit",
+    "mc.mul-div.omits-a-partial-product"
+   ],
+   "standards": [
+    "4.NBT.B.5",
+    "5.NBT.B.5",
+    "4.4D",
+    "MA.4.NSO.2.2",
+    "MA.5.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "alg-chained-regroup",
+   "stage": 2,
+   "order": 12,
+   "title": "Regroupings in consecutive columns where the incoming amount does not change the outgoing regrouping (3 × 176 = 528, 4 × 368 = 1,472)",
+   "new_element": "Replacing the regrouped amount column by column",
+   "cases": "Regroupings into tens and hundreds. The outgoing amount always equals the tens digit of the digit product: 3 × 176 (18; 21 + 1 = 22), 4 × 368 (32; 24 + 3 = 27; 12 + 2 = 14), 6 × 157 (42; 30 + 4 = 34). Three- and four-digit products. Totals that cross a ten after adding come in alg-regroup-after-add.",
+   "prior": [
+    {
+     "skill": "Three-digit routine",
+     "topic": "subgoal:alg-3digit",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Recall one-digit products",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.carry-in-wrong-column",
+    "mc.mul-div.regrouped-digit-in-wrong-column"
+   ],
+   "standards": [
+    "4.NBT.B.5",
+    "5.NBT.B.5",
+    "4.4D",
+    "MA.4.NSO.2.2",
+    "MA.5.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "alg-regroup-after-add",
+   "stage": 2,
+   "order": 13,
+   "title": "Decide the regrouping from the full column total when product + incoming amount crosses a ten (3 × 167: tens 18 + 2 = 20)",
+   "new_element": "Deciding the outgoing regrouping only after adding the incoming amount",
+   "cases": "Three-digit factors whose middle column crosses a ten only after the incoming amount is added: 3 × 167 (18 + 2 = 20), 4 × 178 (28 + 3 = 31), 7 × 386 (56 + 4 = 60). Include totals that are exact multiples of ten, which give a zero answer digit.",
+   "prior": [
+    {
+     "skill": "Chained regrouping",
+     "topic": "subgoal:alg-chained-regroup",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Add a one-digit amount crossing a ten (18 + 2, 56 + 4)",
+     "topic": "primary.numbers.addition-to-100",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.regroups-before-adding-incoming-carry"
+   ],
+   "standards": [
+    "4.NBT.B.5",
+    "5.NBT.B.5",
+    "4.4D",
+    "MA.4.NSO.2.2",
+    "MA.5.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "alg-zero-no-incoming",
+   "stage": 2,
+   "order": 14,
+   "title": "Zero digit in the factor with no incoming amount (3 × 203 = 609, 3 × 230 = 690)",
+   "new_element": "Keeping the place for a zero digit product",
+   "cases": "Internal and trailing zeros, with no other regrouping.",
+   "prior": [
+    {
+     "skill": "Three-digit routine",
+     "topic": "subgoal:alg-3digit",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "n × 0 = 0 recalled",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.skips-internal-zero-in-factor",
+    "mc.mul-div.times-zero-unchanged"
+   ],
+   "standards": [
+    "4.NBT.B.5",
+    "5.NBT.B.5",
+    "4.4D",
+    "MA.4.NSO.2.2",
+    "MA.5.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "alg-zero-with-incoming",
+   "stage": 2,
+   "order": 15,
+   "title": "Zero digit receiving an incoming amount (4 × 208 = 832, 6 × 405 = 2,430)",
+   "new_element": "Zero digit product plus a nonzero incoming amount",
+   "cases": "First an internal zero in the tens with a regrouped amount from the ones, then a zero in a product digit.",
+   "prior": [
+    {
+     "skill": "Zero with no incoming amount",
+     "topic": "subgoal:alg-zero-no-incoming",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Chained regrouping",
+     "topic": "subgoal:alg-chained-regroup",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.drops-the-carry"
+   ],
+   "standards": [
+    "4.NBT.B.5",
+    "5.NBT.B.5",
+    "4.4D",
+    "MA.4.NSO.2.2",
+    "MA.5.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "alg-mixed-fluency",
+   "stage": 2,
+   "order": 16,
+   "title": "Run the algorithm reliably on an unlabeled mixed set of all taught two- and three-digit cases",
+   "new_element": "Handling each case correctly without a case label (interleaved practice)",
+   "cases": "Factors 10-999, multipliers 0-9, products up to 8,991. Include 4 × 250, 4 × 678, 9 × 999, 1 × 307 and 0 × 307.",
+   "prior": [
+    {
+     "skill": "Regrouping cases",
+     "topic": "subgoal:alg-regroup-after-add",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Zero cases",
+     "topic": "subgoal:alg-zero-with-incoming",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Recall one-digit products including × 0 and × 1",
+     "topic": "primary.numbers.multiplication-facts-1-10",
+     "level": "automatic",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.needs-case-cue",
+    "mc.mul-div.times-zero-unchanged"
+   ],
+   "standards": [
+    "4.NBT.B.5",
+    "5.NBT.B.5",
+    "4.4D",
+    "MA.4.NSO.2.2",
+    "MA.5.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "alg-4digit",
+   "stage": 2,
+   "order": 17,
+   "title": "Multiply a four-digit number by a one-digit number with the standard algorithm and with partial products, writing four- and five-digit products with commas (7 × 3,148 = 22,036)",
+   "new_element": "A fourth (thousands) column and a five-digit product",
+   "cases": "Preceded by an untimed entry check on five-digit place value: read, write and expand numbers such as 36,000 and 22,036 with commas; students who miss it get targeted review from Number sense to 100,000 first. Then four-digit factors 1,000-9,999 times 2-9: partial products including a thousands partial product (7 × 3,148 = 21,000 + 700 + 280 + 56, using 7 × 3 thousands = 21 thousands), then the standard algorithm with mixed regroupings and zeros (6 × 4,025 = 24,150; 9 × 9,999 = 89,991), products from four to five digits written with commas. Part of topic mastery for the grade-4 range (4.NBT.B.5, TEKS 4.4D).",
+   "prior": [
+    {
+     "skill": "Mixed-case algorithm",
+     "topic": "subgoal:alg-mixed-fluency",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Vertical partial products",
+     "topic": "subgoal:partial-products-vertical",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Read, write and expand five-digit numbers with commas (entry probe)",
+     "topic": "primary.numbers.number-sense-to-100000",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.add-sub.omits-a-column-in-long-subtraction",
+    "mc.mul-div.miscounts-zeros-in-product",
+    "mc.place-value.comma-leaves-four-digit-final-group"
+   ],
+   "standards": [
+    "4.NBT.B.5",
+    "4.NBT.A.2",
+    "5.NBT.B.5",
+    "4.4D",
+    "MA.5.NSO.2.1"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "justify-map-algorithm",
+   "stage": 3,
+   "order": 18,
+   "title": "Explain each regrouped digit and each answer digit by tracing the algorithm column by column against partial products or an area model (cumulative justification)",
+   "new_element": "A complete column-by-column match between the compact algorithm and expanded partial products",
+   "cases": "Side by side: 3 × 26, 4 × 278 = 1,112 (800 + 280 + 32) and 6 × 405. Questions on a regrouped digit, a middle answer digit that comes from an exchange, and a 0. A correct worked calculation may be supplied, so the explanation does not depend on the student's own execution. Shorter mapping prompts have already appeared in each stage-2 regrouping sub-goal, so this is a cumulative assessment, not the first explanation.",
+   "prior": [
+    {
+     "skill": "Vertical partial products",
+     "topic": "subgoal:partial-products-vertical",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Regrouping as exchange",
+     "topic": "subgoal:regroup-meaning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Execute the regrouping cases (or read a supplied correct calculation)",
+     "topic": "subgoal:alg-regroup-after-add",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Execute the zero-with-incoming case (or read a supplied correct calculation)",
+     "topic": "subgoal:alg-zero-with-incoming",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.answer-digits-must-be-isolated-products",
+    "mc.place-value.digit-rules-without-place-meaning"
+   ],
+   "standards": [
+    "4.NBT.B.5",
+    "5.NBT.B.5",
+    "4.4D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "diagnose-error",
+   "stage": 3,
+   "order": 19,
+   "title": "Find, explain and fix a planted regrouping or zero error with place-value reasoning",
+   "new_element": "Using the place-value explanation to audit someone else's calculation",
+   "cases": "One error at a time: incoming amount added before multiplying (3 × 26 = 98), amount forgotten, zero column skipped (3 × 203 = 69), leading digit dropped, misplaced comma in a five-digit product (2,2036).",
+   "prior": [
+    {
+     "skill": "Algorithm-to-partial-products match",
+     "topic": "subgoal:justify-map-algorithm",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.answer-swap-as-error-explanation"
+   ],
+   "standards": [
+    "4.NBT.B.5",
+    "4.4D"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "estimate-check",
+   "stage": 3,
+   "order": 20,
+   "title": "Check a product's reasonableness with an estimate: round the factor to its leading place or bound it between benchmarks (7 × 386 ≈ 7 × 400 = 2,800; 7 × 3,148 is between 21,000 and 28,000)",
+   "new_element": "Estimation as a reasonableness check that rejects large discrepancies on an algorithm result",
+   "cases": "Two- and three-digit factors rounded to tens or hundreds, including the boundary case where rounding gives 1,000 (7 × 986 ≈ 7 × 1,000 = 7,000). Four-digit factors estimated by benchmark bounds or compatible numbers (3,148 is between 3,000 and 4,000, so 7 × 3,148 is between 21,000 and 28,000); rounding to the nearest 1,000 is accepted but not required. The estimate rejects answers far from it, such as answers off by a power of ten (272, 27,020 for 7 × 386). It cannot certify correctness: include a plausible wrong answer near the estimate (2,662 for 7 × 386, the incoming 4 forgotten in the tens) that needs exact recomputation or a check of the column work.",
+   "prior": [
+    {
+     "skill": "Round to the leading place (tens, hundreds)",
+     "topic": "primary.numbers.round-to-tens-hundreds",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Scaled products, including × 1,000",
+     "topic": "subgoal:scaled-products-units",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Mixed-case algorithm",
+     "topic": "subgoal:alg-mixed-fluency",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Four-digit × one-digit products and thousands partial products",
+     "topic": "subgoal:alg-4digit",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.estimation.accepts-result-without-size-check",
+    "mc.estimation.estimate-agreement-proves-exact"
+   ],
+   "standards": [
+    "4.OA.A.3",
+    "4.4G",
+    "MA.4.NSO.2.5"
+   ],
+   "scope": "core"
+  },
+  {
+   "id": "apply-equal-groups",
+   "stage": 3,
+   "order": 21,
+   "title": "Solve one-step equal-groups word problems that need up to four-digit × one-digit multiplication, with a labeled answer",
+   "new_element": "Choosing multiplication with a multi-digit factor from an equal-groups context",
+   "cases": "Only one-step equal-groups problems with an unknown total (6 boxes of 248 pencils, 4 rolls of 125 feet of tape, 3 tickets at $148, 5 trucks carrying 1,250 pounds each), with whole numbers and whole-dollar amounts and US customary units. No area, multiplicative comparison, two-step problems, decimals or unit conversions: those belong to their owner topics (Area of a rectangle; the Grade 4 multiplicative comparison topic; the Grade 3 two-step stage).",
+   "prior": [
+    {
+     "skill": "Multiplication as equal groups",
+     "topic": "primary.numbers.multiplication-facts-2-5-10-introduction",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "Mixed-case algorithm",
+     "topic": "subgoal:alg-mixed-fluency",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "Four-digit × one-digit",
+     "topic": "subgoal:alg-4digit",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Estimate check",
+     "topic": "subgoal:estimate-check",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.mul-div.adds-groups-and-group-size",
+    "mc.reasoning-language.bare-number-without-meaning"
+   ],
+   "standards": [
+    "4.OA.A.3",
+    "4.NBT.B.5",
+    "4.4H",
+    "MA.4.AR.1.1"
+   ],
+   "scope": "core"
+  }
+ ]
+}
