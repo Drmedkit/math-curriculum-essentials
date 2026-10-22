@@ -1,0 +1,539 @@
+{
+ "id": "us.numbers.number-bases-euclidean-algorithm-and-modular-arithmetic",
+ "title": "Number theory: number bases, the Euclidean algorithm and modular arithmetic",
+ "strand": "Numbers & Operations",
+ "grade": "HS",
+ "grade_note": "HS: Discrete Mathematics or honors enrichment (grades 9-12). Extension beyond CCSSM; never required by core content.",
+ "scope": "extension",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Understand: explain the division algorithm a = bq + r with 0 ≤ r < b as the idea behind number bases, the Euclidean algorithm and modular arithmetic; read base-b numerals by place values b^k; read a ≡ b (mod n) as \"n divides a − b\"; explain why gcd(a, b) = gcd(b, r)."
+  },
+  {
+   "stage": 2,
+   "text": "Perform: convert between base ten and bases 2 to 16 (repeated division, bit grouping for hexadecimal and octal), find gcds with the Euclidean algorithm, reduce integers to least residues, and add, multiply and raise to powers mod n."
+  },
+  {
+   "stage": 3,
+   "text": "Justify and apply: solve calendar and clock problems, validate check digits and explain which errors they catch, justify divisibility tests with congruences, and prove that congruences can be added and multiplied."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "6.NS.B.4"
+  ],
+  "teks": [],
+  "best": [
+   "MA.912.LT.1.1",
+   "MA.912.LT.4.6",
+   "MA.912.LT.5.3"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "primary.numbers.long-division",
+   "from_stage": 3,
+   "to_stage": 1,
+   "to_subgoal": "division-algorithm",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary.multiply-and-divide-rational-numbers",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "division-algorithm",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "primary.numbers.number-sense-to-1000000",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "base-b-place-value",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "primary.numbers.squares-powers",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "base-b-place-value",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "v2.extension.factors-primes",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "congruence-meaning",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "us.algebra.sets-operations-venn-diagrams-relations-and-set-proofs",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "congruence-meaning",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t5-06-greatest-common-factor-and-least-common-multiple",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "gcd-remainder-invariance",
+   "kind": "required",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "v2.extension.counterexample-inference-and-proof",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "gcd-remainder-invariance",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "v2.extension.counterexample-inference-and-proof",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "congruence-arithmetic-proof",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "division-algorithm",
+   "stage": 1,
+   "order": 1,
+   "title": "State and use the division algorithm a = bq + r with 0 ≤ r < b",
+   "new_element": "For integers a and b > 0 there is exactly one pair q, r with a = bq + r and 0 ≤ r < b; the remainder is never negative and always less than the divisor",
+   "cases": "47 = 5·9 + 2; rejecting 47 = 5·8 + 7 (r ≥ b) and 47 = 5·10 − 3 (r < 0); negative a: −17 = 5·(−4) + 3; a < b (3 = 5·0 + 3); dividends up to 4 digits by hand, larger with a calculator (integer part of a/b, then r = a − bq).",
+   "prior": [
+    {
+     "skill": "long division with a remainder smaller than the divisor, and the check q·b + r = a",
+     "topic": "primary.numbers.long-division",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "products of signed integers (a − bq with negative q)",
+     "topic": "secondary.multiply-and-divide-rational-numbers",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.integers.negative-dividend-negative-remainder"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "base-b-place-value",
+   "stage": 1,
+   "order": 2,
+   "title": "Read positional notation in base b: digits 0 to b − 1 and place values 1, b, b^2, b^3, ...",
+   "new_element": "Base-b numerals: each place is worth b times the place to its right, so the digits are 0 to b − 1 (A to F for 10 to 15 in base 16)",
+   "cases": "Bases 2, 5, 8 and 16 with subscripts (1011_2, 4302_5, 2F_16); invalid numerals such as 152_5; bundling b ones into one b as in base ten; the value of a single digit in a numeral. No calculator.",
+   "prior": [
+    {
+     "skill": "base-ten place value as powers of ten (multiplicative expanded notation)",
+     "topic": "primary.numbers.number-sense-to-1000000",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "powers b^2, b^3, b^4",
+     "topic": "primary.numbers.squares-powers",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.base-b-digit-equal-to-base-allowed"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "base-b-to-decimal",
+   "stage": 1,
+   "order": 3,
+   "title": "Convert a base-b numeral to base ten by expanded form with powers of b",
+   "new_element": "Value of a base-b numeral = Σ digit × b^(position), positions counted from 0 on the right",
+   "cases": "1011_2 = 11, 1101_2 = 13, 243_5 = 73, 777_8 = 511, 2F_16 = 47; up to 4 digits by hand; a context such as a 6-bit binary code. No calculator.",
+   "prior": [
+    {
+     "skill": "base-b place values",
+     "topic": "subgoal:base-b-place-value",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "powers and their products",
+     "topic": "primary.numbers.squares-powers",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.base-b-places-multiplied-not-powers"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "congruence-meaning",
+   "stage": 1,
+   "order": 4,
+   "title": "Read a ≡ b (mod n) as \"n divides a − b\", equivalently \"a and b leave the same remainder on division by n\"",
+   "new_element": "Congruence modulo n as a relation between two integers, not an equation about one remainder; its classes are the n remainder classes",
+   "cases": "38 ≡ 14 (mod 12) on a clock; 17 ≡ −3 (mod 10); 25 ≡ 4 (mod 6) false; the three classes mod 3 listed as sets; both definitions checked on the same pair. No calculator.",
+   "prior": [
+    {
+     "skill": "division algorithm and nonnegative remainders",
+     "topic": "subgoal:division-algorithm",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "factor and multiple relation: d divides m when m = d·k for a whole number k",
+     "topic": "v2.extension.factors-primes",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "equivalence classes of an equivalence relation",
+     "topic": "us.algebra.sets-operations-venn-diagrams-relations-and-set-proofs",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.factors.congruence-read-as-remainder-equation"
+   ],
+   "standards": [
+    "MA.912.LT.5.3"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "gcd-remainder-invariance",
+   "stage": 1,
+   "order": 5,
+   "title": "Explain why gcd(a, b) = gcd(b, r) when a = bq + r",
+   "new_element": "The pairs (a, b) and (b, r) have exactly the same common divisors (seen by listing them), because r = a − bq is built from a and b, and a = bq + r is built from b and r",
+   "cases": "a = 84, b = 36, r = 12: common divisors of both pairs listed and compared; a pair where the quotient is large (100 = 7·14 + 2); informal numeric reasoning only (formal proof belongs to stage 3). No calculator.",
+   "prior": [
+    {
+     "skill": "division algorithm",
+     "topic": "subgoal:division-algorithm",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "common factors and the greatest common factor",
+     "topic": "secondary-t5-06-greatest-common-factor-and-least-common-multiple",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.factors.gcd-step-keeps-quotient"
+   ],
+   "standards": [
+    "6.NS.B.4"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "decimal-to-base-b",
+   "stage": 2,
+   "order": 6,
+   "title": "Convert a base-ten number to base b by repeated division, reading the remainders from last to first",
+   "new_element": "Repeated division by b: the remainders are the base-b digits from the ones place up, so they are written in reverse order of computation (or use the largest place value first)",
+   "cases": "22 → 10110_2, 45 → 101101_2, 100 → 400_5, 200 → 310_8, 255 → FF_16; checked by converting back; numbers up to 1,000 by hand. No calculator.",
+   "prior": [
+    {
+     "skill": "division algorithm, many times in a row",
+     "topic": "subgoal:division-algorithm",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "base b to base ten (check)",
+     "topic": "subgoal:base-b-to-decimal",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.base-conversion-remainders-read-in-order"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "binary-hex-grouping",
+   "stage": 2,
+   "order": 7,
+   "title": "Convert between binary and hexadecimal (or octal) by grouping bits in fours (threes) from the right",
+   "new_element": "Because 16 = 2^4 and 8 = 2^3, each hex digit is exactly one group of 4 bits and each octal digit one group of 3 bits, grouped from the ones end",
+   "cases": "11010110_2 = D6_16, 1011011_2 = 5B_16 (pad to 0101 1011), 3F_16 = 111111_2, 101101_2 = 55_8; reason checked by converting both to base ten once. No calculator.",
+   "prior": [
+    {
+     "skill": "base b to base ten (check)",
+     "topic": "subgoal:base-b-to-decimal",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "base-b place values",
+     "topic": "subgoal:base-b-place-value",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.place-value.bit-groups-taken-from-left"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "euclidean-algorithm",
+   "stage": 2,
+   "order": 8,
+   "title": "Find gcd(a, b) with the Euclidean algorithm",
+   "new_element": "Repeat a = bq + r with (a, b) replaced by (b, r) until the remainder is 0; the last nonzero remainder is the gcd",
+   "cases": "gcd(252, 198) = 18, gcd(1071, 462) = 21, gcd(89, 55) = 1 (many steps), 4-digit pairs with a calculator for each division; simplifying 198/252 = 11/14 with the result. No calculator except for 4-digit pairs.",
+   "prior": [
+    {
+     "skill": "gcd invariance under the remainder step",
+     "topic": "subgoal:gcd-remainder-invariance",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "division algorithm, many times in a row",
+     "topic": "subgoal:division-algorithm",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.factors.euclid-reports-last-quotient-or-zero"
+   ],
+   "standards": [
+    "6.NS.B.4",
+    "MA.912.LT.1.1"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "least-residue",
+   "stage": 2,
+   "order": 9,
+   "title": "Reduce any integer, including a negative one, to its least nonnegative residue mod n",
+   "new_element": "a mod n = the remainder r in a = nq + r with 0 ≤ r < n, which names a's congruence class",
+   "cases": "100 mod 7 = 2, −23 mod 5 = 2, −30 mod 6 = 0, 123,456 mod 9 = 3 with a calculator; each answer checked with \"n divides a − r\". No calculator except 6-digit inputs.",
+   "prior": [
+    {
+     "skill": "division algorithm with negative dividends",
+     "topic": "subgoal:division-algorithm",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "congruence meaning",
+     "topic": "subgoal:congruence-meaning",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.integers.negative-dividend-negative-remainder"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "modular-add-multiply",
+   "stage": 2,
+   "order": 10,
+   "title": "Add, subtract and multiply mod n by reducing first",
+   "new_element": "(a + b) mod n and ab mod n depend only on a mod n and b mod n, so reduce, operate, and reduce again; division (cancelling a factor) is not allowed in general",
+   "cases": "(47 + 86) mod 12 = 1, 47·86 mod 9 = 1 (4,042 checked), subtraction with a negative intermediate; addition and multiplication tables mod 5 and mod 6; 2·3 ≡ 0 (mod 6) and 2·5 ≡ 2·2 (mod 6) without 5 ≡ 2. No calculator.",
+   "prior": [
+    {
+     "skill": "least nonnegative residues",
+     "topic": "subgoal:least-residue",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.factors.cancels-common-factor-in-congruence"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "modular-powers",
+   "stage": 2,
+   "order": 11,
+   "title": "Compute a^k mod n from the cycle of powers or by repeated squaring",
+   "new_element": "Powers mod n repeat in a cycle, so a^k mod n is found from the cycle length (or from squares a^2, a^4, a^8, ... combined by the binary digits of k)",
+   "cases": "Last digit of 7^100 (cycle 7, 9, 3, 1 → 1); 2^50 mod 7 = 4 (2^3 ≡ 1); 3^20 mod 11 = 1; 5^13 mod 7 = 5 by repeated squaring; exponents up to 1,000. No calculator.",
+   "prior": [
+    {
+     "skill": "modular multiplication by reducing first",
+     "topic": "subgoal:modular-add-multiply",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "writing the exponent in base 2 for repeated squaring",
+     "topic": "subgoal:decimal-to-base-b",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "powers as repeated multiplication",
+     "topic": "primary.numbers.squares-powers",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.factors.exponent-reduced-mod-n"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "calendar-clock",
+   "stage": 3,
+   "order": 12,
+   "title": "Model calendar and clock questions with arithmetic mod 7, 12 or 24",
+   "new_element": "Days of the week and clock times as residues: moving t days or hours forward or back adds or subtracts t mod 7 (12, 24)",
+   "cases": "100 days after a Tuesday (Thursday), 100 days before it (Sunday), 50 hours after 9:00 (11:00), the weekday of a date next year (365 ≡ 1 mod 7, leap years ≡ 2). No calculator.",
+   "prior": [
+    {
+     "skill": "least nonnegative residues of negative numbers",
+     "topic": "subgoal:least-residue",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "modular addition",
+     "topic": "subgoal:modular-add-multiply",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.count.counts-points-not-intervals"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "check-digits",
+   "stage": 3,
+   "order": 13,
+   "title": "Use a weighted check-digit rule to validate a code and explain which errors it always detects",
+   "new_element": "A check digit makes a weighted digit sum ≡ 0 (mod 10 for UPC, mod 11 for ISBN-10); changing one digit changes the sum by a nonzero amount mod the modulus, so single-digit errors are always caught",
+   "cases": "UPC-A 036000291452 (3 × odd positions + even positions = 60 ≡ 0 mod 10); finding a missing check digit; ISBN-10 0-306-40615-2 (Σ i·d_i ≡ 0 mod 11, X for 10); adjacent swaps: UPC misses a swap of digits that differ by 5, ISBN-10 catches every swap. Calculator allowed for the sums.",
+   "prior": [
+    {
+     "skill": "modular arithmetic by reducing first",
+     "topic": "subgoal:modular-add-multiply",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.factors.check-digit-catches-every-error"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "divisibility-rules-justified",
+   "stage": 3,
+   "order": 14,
+   "title": "Justify the divisibility tests for 9 and 3 from 10 ≡ 1 (mod 9), and the test for 11 from 10 ≡ −1 (mod 11)",
+   "new_element": "A number is congruent to its digit sum mod 9 (and mod 3) because every power of 10 is ≡ 1; it is congruent to its alternating digit sum mod 11 because 10^k ≡ (−1)^k",
+   "cases": "4,725 and its digit sum 18 both ≡ 0 (mod 9); 918,082 has alternating sum −22, so 11 divides it; the digit-sum test fails for 7 (16 has digit sum 7); remainders, not only yes/no, predicted. No calculator.",
+   "prior": [
+    {
+     "skill": "modular powers (10^k mod 9 and mod 11)",
+     "topic": "subgoal:modular-powers",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "base-ten numerals as sums of digit × 10^k",
+     "topic": "primary.numbers.number-sense-to-1000000",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.factors.digit-sum-rule-overextended"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "congruence-arithmetic-proof",
+   "stage": 3,
+   "order": 15,
+   "title": "Prove that congruences can be added and multiplied: if a ≡ b and c ≡ d (mod n), then a + c ≡ b + d and ac ≡ bd (mod n)",
+   "new_element": "A direct proof with integer witnesses: a = b + nk and c = d + nm give ac − bd = n(bm + dk + nkm)",
+   "cases": "Sum and product cases; why the proof justifies \"reduce first\"; contrast with cancellation, which fails (from modular-add-multiply); checking examples is not a proof. Proof items.",
+   "prior": [
+    {
+     "skill": "direct proof with general representations",
+     "topic": "v2.extension.counterexample-inference-and-proof",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "congruence as divisibility of the difference",
+     "topic": "subgoal:congruence-meaning",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "reducing first in sums and products",
+     "topic": "subgoal:modular-add-multiply",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.examples-as-proof",
+    "mc.factors.divisibility-without-integer-witness"
+   ],
+   "standards": [
+    "MA.912.LT.4.6"
+   ],
+   "scope": "extension"
+  }
+ ]
+}

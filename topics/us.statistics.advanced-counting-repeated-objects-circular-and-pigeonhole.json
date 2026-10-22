@@ -1,0 +1,516 @@
+{
+ "id": "us.statistics.advanced-counting-repeated-objects-circular-and-pigeonhole",
+ "title": "Advanced counting: repeated objects, circular arrangements and the pigeonhole principle",
+ "strand": "Statistics & Probability",
+ "grade": "HS",
+ "grade_note": "HS: CCSSM (+) counting (HSS-CP.B.9) beyond the core counting topic, or Discrete Mathematics (grades 11-12). Extension; never required by core content.",
+ "scope": "extension",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Understand: explain why n! overcounts arrangements with identical items and why rotations of a circular seating are the same arrangement, so each overcount is removed by division; state the pigeonhole principle as a guarantee that some box holds two objects without naming the box."
+  },
+  {
+   "stage": 2,
+   "text": "Perform: count multiset arrangements with n!/(n1!···nk!) and by choosing positions, count grid paths, use the block method for \"together\" and complement for \"apart\", count circular arrangements and bracelets, and apply the generalized pigeonhole bound and worst-case draws."
+  },
+  {
+   "stage": 3,
+   "text": "Justify and apply: choose the counting model from the structure of a task, compute probabilities with one consistent outcome model, write pigeonhole existence proofs, and test counting formulas on small cases, knowing a mismatch refutes and a match does not prove."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSS-CP.B.9"
+  ],
+  "teks": [
+   "G.13A"
+  ],
+  "best": [
+   "MA.912.DP.4.9",
+   "MA.912.DP.4.10",
+   "MA.912.LT.4.6",
+   "MA.912.LT.4.8"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t7-16-probability-counting-permutations-and-combinations",
+   "from_stage": 3,
+   "to_stage": 1,
+   "to_subgoal": "identical-items-overcount",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "v2.extension.logical-reasoning",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "pigeonhole-statement",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "v2.extension.counterexample-inference-and-proof",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "pigeonhole-proofs",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "us.algebra.propositional-logic-truth-tables-equivalence-and-indirect-pr",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "pigeonhole-proofs",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "identical-items-overcount",
+   "stage": 1,
+   "order": 1,
+   "title": "Explain why n! overcounts arrangements that contain identical items",
+   "new_element": "With identical items, every distinct arrangement is produced once for each way of permuting the identical items among themselves, so n! counts each one the same number of times",
+   "cases": "DAD (3 arrangements: DAD, DDA, ADD) and AAB listed; the same letters made distinct (A1, A2, B) give 6 = 3 × 2! lists paired up; BOOK (4!/2! = 12) predicted and partly listed. No calculator.",
+   "prior": [
+    {
+     "skill": "factorials, P(n, r) and the division by r! for unordered selections",
+     "topic": "secondary-t7-16-probability-counting-permutations-and-combinations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "uniform overcount: dividing works only when every outcome is counted equally often",
+     "topic": "secondary-t7-16-probability-counting-permutations-and-combinations",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.identical-items-treated-as-distinct"
+   ],
+   "standards": [
+    "HSS-CP.B.9",
+    "MA.912.DP.4.10"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "rotation-equivalence",
+   "stage": 1,
+   "order": 2,
+   "title": "Explain why seatings at a round table that differ only by a rotation are the same, so n people give (n − 1)! circular arrangements",
+   "new_element": "Circular arrangement: rotations of one seating are the same arrangement, each circular arrangement corresponds to exactly n linear orders, so there are n!/n = (n − 1)!",
+   "cases": "3 people (6 linear orders, 2 circular, listed), 4 people (24/4 = 6); the equivalent method \"seat one person, arrange the rest\"; numbered chairs (then rotations differ and n! applies). No calculator.",
+   "prior": [
+    {
+     "skill": "dividing by a uniform overcount",
+     "topic": "subgoal:identical-items-overcount",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "arrangements of n distinct objects, n!",
+     "topic": "secondary-t7-16-probability-counting-permutations-and-combinations",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.rotations-counted-as-different"
+   ],
+   "standards": [
+    "HSS-CP.B.9",
+    "G.13A"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "pigeonhole-statement",
+   "stage": 1,
+   "order": 3,
+   "title": "State the pigeonhole principle: more than n objects in n boxes force some box to hold at least 2",
+   "new_element": "Pigeonhole principle as an existence guarantee: it proves that some box has at least two objects but says nothing about which box, or that exactly two are there",
+   "cases": "13 people and 12 birth months; 367 people and birthdays; 10 socks in 9 drawers; n objects in n boxes (no guarantee); \"at least two\" versus \"exactly two\" versus \"a named box\". No calculator.",
+   "prior": [
+    {
+     "skill": "existence statements (\"there is\") and their witnesses",
+     "topic": "v2.extension.logical-reasoning",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.pigeonhole-names-the-box"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "multiset-formula",
+   "stage": 2,
+   "order": 4,
+   "title": "Count arrangements of a multiset with n!/(n1! n2! ··· nk!)",
+   "new_element": "Multiset permutation formula: divide n! by the factorial of the count of EACH repeated item",
+   "cases": "MISSISSIPPI = 11!/(1! 4! 4! 2!) = 34,650; BANANA = 60; LEVEL = 30; flags with 3 red, 2 white, 1 blue = 60; digit strings with repeats; factorials cancelled before multiplying, large values with a calculator.",
+   "prior": [
+    {
+     "skill": "why n! overcounts identical items",
+     "topic": "subgoal:identical-items-overcount",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "cancel factorials in a quotient",
+     "topic": "secondary-t7-16-probability-counting-permutations-and-combinations",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.multiset-divides-by-one-repeat-only"
+   ],
+   "standards": [
+    "HSS-CP.B.9",
+    "MA.912.DP.4.10",
+    "G.13A"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "multiset-as-positions",
+   "stage": 2,
+   "order": 5,
+   "title": "Count the same arrangements by choosing positions, C(n, n1)·C(n − n1, n2)···, and show it equals n!/(n1!···nk!)",
+   "new_element": "Choosing positions for each kind in turn from the positions still empty gives the multiset count as a product of combinations",
+   "cases": "BANANA: C(6, 3)·C(3, 2)·C(1, 1) = 20·3·1 = 60; binary strings with three 1s and five 0s: C(8, 3) = 56; algebraic cancellation showing both forms are equal for a three-kind case. No calculator.",
+   "prior": [
+    {
+     "skill": "multiset formula",
+     "topic": "subgoal:multiset-formula",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "combinations C(n, r)",
+     "topic": "secondary-t7-16-probability-counting-permutations-and-combinations",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.positions-chosen-from-full-set-each-time"
+   ],
+   "standards": [
+    "HSS-CP.B.9",
+    "MA.912.DP.4.10"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "lattice-paths",
+   "stage": 2,
+   "order": 6,
+   "title": "Count shortest grid paths of right and up steps as arrangements of R's and U's, C(m + n, m)",
+   "new_element": "A shortest path with m right steps and n up steps is a word with m R's and n U's, so there are C(m + n, m) paths",
+   "cases": "(0, 0) to (4, 3): C(7, 3) = 35; through a required point: (0, 0) to (3, 2) to (4, 3) gives C(5, 2)·C(2, 1) = 20; avoiding a blocked corner by complement; city-block contexts. No calculator.",
+   "prior": [
+    {
+     "skill": "counting by positions",
+     "topic": "subgoal:multiset-as-positions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "multi-stage products and complement counting",
+     "topic": "secondary-t7-16-probability-counting-permutations-and-combinations",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.grid-paths-ignore-step-counts"
+   ],
+   "standards": [
+    "HSS-CP.B.9",
+    "MA.912.DP.4.9"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "block-method",
+   "stage": 2,
+   "order": 7,
+   "title": "Count arrangements with items that must be together by gluing them into a block, and \"not together\" by complement",
+   "new_element": "Block (gluing) method: treat the items that must be adjacent as one unit, arrange the units, then multiply by the arrangements inside the block",
+   "cases": "Five books with two math books together: 4!·2! = 48, apart: 120 − 48 = 72; three named people together among six: 4!·3! = 144; a block containing identical letters (only one internal order). No calculator.",
+   "prior": [
+    {
+     "skill": "arrangements of distinct objects and complement counting",
+     "topic": "secondary-t7-16-probability-counting-permutations-and-combinations",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.block-internal-order-omitted"
+   ],
+   "standards": [
+    "HSS-CP.B.9",
+    "MA.912.DP.4.9"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "circular-count",
+   "stage": 2,
+   "order": 8,
+   "title": "Count circular arrangements with (n − 1)!, including restrictions handled by blocks or by seating one person first",
+   "new_element": "Circular counting with restrictions: glue or fix positions first, then count the remaining units around the circle with (units − 1)!",
+   "cases": "Six people at a round table: 120; Ana and Ben together: (5 − 1)!·2 = 48; apart: 72; a host fixed at the head of the table (then the rest arrange linearly); numbered seats. No calculator.",
+   "prior": [
+    {
+     "skill": "rotation equivalence and (n − 1)!",
+     "topic": "subgoal:rotation-equivalence",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "block method",
+     "topic": "subgoal:block-method",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.rotations-counted-as-different"
+   ],
+   "standards": [
+    "HSS-CP.B.9",
+    "G.13A"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "bracelets",
+   "stage": 2,
+   "order": 9,
+   "title": "Count arrangements of n distinct beads on a bracelet that can be flipped: (n − 1)!/2 for n ≥ 3",
+   "new_element": "When reflections are also the same arrangement (a bracelet or key ring can be turned over), each circular arrangement is paired with its mirror image, giving (n − 1)!/2",
+   "cases": "5 distinct beads: 4!/2 = 12; 3 beads: 1; 4 beads: 3 (listed); a round table where chairs face inward (no flip, (n − 1)!) contrasted with a bracelet. No calculator.",
+   "prior": [
+    {
+     "skill": "circular arrangements",
+     "topic": "subgoal:circular-count",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.reflection-equivalence-misapplied"
+   ],
+   "standards": [
+    "G.13A"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "generalized-pigeonhole",
+   "stage": 2,
+   "order": 10,
+   "title": "Use the generalized pigeonhole principle: N objects in k boxes force some box to hold at least ⌈N/k⌉",
+   "new_element": "Generalized pigeonhole bound ⌈N/k⌉ (rounded up), and its reverse: k(r − 1) + 1 objects force r in some box",
+   "cases": "100 people and 12 months: at least 9 share a month; 50 students and 5 grades: at least 10; how many people force 4 to share a month (37); ceiling versus ordinary rounding. No calculator.",
+   "prior": [
+    {
+     "skill": "pigeonhole principle",
+     "topic": "subgoal:pigeonhole-statement",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.pigeonhole-bound-rounded-down"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "pigeons-and-holes-setup",
+   "stage": 2,
+   "order": 11,
+   "title": "Identify the objects and the boxes in a problem and find the worst-case number of draws that guarantees a result",
+   "new_element": "Worst-case reasoning: the guaranteed minimum is one more than the largest number of draws that can still avoid the result",
+   "cases": "Drawer with 10 black and 8 white socks: a matching pair (3), two black socks (10), one of each color (11); numbers from 1 to 10, guarantee two that sum to 11 (6, boxes = the 5 pairs); cards from a deck by suit. No calculator.",
+   "prior": [
+    {
+     "skill": "generalized pigeonhole principle",
+     "topic": "subgoal:generalized-pigeonhole",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.minimum-draws-from-lucky-case"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "choose-counting-model",
+   "stage": 3,
+   "order": 12,
+   "title": "Choose among plain permutation, combination, multiset arrangement, circular arrangement and pigeonhole from the structure of a task",
+   "new_element": "Model choice by structural questions: are items identical? do rotations (or flips) count as the same? does order matter? is a count or an existence guarantee asked?",
+   "cases": "Interleaved sets: letters of LEVEL (30), 5 people at a round table (24), choosing 2 of 5 letters (10), a guarantee question; each choice justified by the structural questions, not by key words. No calculator.",
+   "prior": [
+    {
+     "skill": "choose the counting method from the structure of a task",
+     "topic": "secondary-t7-16-probability-counting-permutations-and-combinations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "multiset formula",
+     "topic": "subgoal:multiset-formula",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "circular arrangements",
+     "topic": "subgoal:circular-count",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "worst-case pigeonhole setup",
+     "topic": "subgoal:pigeons-and-holes-setup",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.chooses-method-by-key-words"
+   ],
+   "standards": [
+    "HSS-CP.B.9",
+    "MA.912.DP.4.9",
+    "MA.912.DP.4.10"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "probability-with-multisets",
+   "stage": 3,
+   "order": 13,
+   "title": "Compute probabilities whose outcomes are arrangements with repeats or circular seatings, using one outcome model throughout",
+   "new_element": "Equally likely outcomes must be counted with the same model (multiset or circular) in the numerator and the denominator",
+   "cases": "A random arrangement of BANANA starts with A: 30/60 = 1/2; six people seated at random around a round table, Ana next to Ben: 48/120 = 2/5; a random shortest grid path through a given point: 20/35. Fractions in any equivalent form. No calculator.",
+   "prior": [
+    {
+     "skill": "probability from counts with matching outcome models",
+     "topic": "secondary-t7-16-probability-counting-permutations-and-combinations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "multiset formula",
+     "topic": "subgoal:multiset-formula",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "lattice-path counts",
+     "topic": "subgoal:lattice-paths",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "circular arrangements",
+     "topic": "subgoal:circular-count",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.inconsistent-arrangement-model-in-probability"
+   ],
+   "standards": [
+    "HSS-CP.B.9",
+    "MA.912.DP.4.9"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "pigeonhole-proofs",
+   "stage": 3,
+   "order": 14,
+   "title": "Write existence proofs with the pigeonhole principle, naming the pigeons, the holes and the contradiction",
+   "new_element": "A pigeonhole proof: define the boxes so that two objects in one box give the required conclusion, count objects and boxes, and conclude by the principle (or by contradiction)",
+   "cases": "Among any 6 integers two have a difference divisible by 5 (boxes = remainders mod 5); in any group of n ≥ 2 people two have the same number of acquaintances (values 0 and n − 1 cannot both occur); 5 points in a unit square have two within √2/2 (four half-size squares). Proof items.",
+   "prior": [
+    {
+     "skill": "worst-case pigeonhole setup",
+     "topic": "subgoal:pigeons-and-holes-setup",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "direct proof",
+     "topic": "v2.extension.counterexample-inference-and-proof",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "proof by contradiction",
+     "topic": "us.algebra.propositional-logic-truth-tables-equivalence-and-indirect-pr",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "MA.912.LT.4.6",
+    "MA.912.LT.4.8"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "test-formula-small-case",
+   "stage": 3,
+   "order": 15,
+   "title": "Test a counting formula on a small case by complete listing, and use a mismatch to reject a wrong model",
+   "new_element": "A small-case listing can refute a formula (a mismatch) but a match is only evidence, not proof (as in verify-count of secondary-t7-16)",
+   "cases": "Bracelets with 4 beads (claim (n − 1)! = 6, listing gives 3); seatings of 3 at a round table (2); arrangements of AAB (3); deciding what a match does and does not show. No calculator.",
+   "prior": [
+    {
+     "skill": "bracelet and circular counts",
+     "topic": "subgoal:bracelets",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "organized lists and audits of counts",
+     "topic": "secondary-t7-16-probability-counting-permutations-and-combinations",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.examples-as-proof",
+    "mc.probability.incomplete-sample-space"
+   ],
+   "standards": [],
+   "scope": "extension"
+  }
+ ]
+}

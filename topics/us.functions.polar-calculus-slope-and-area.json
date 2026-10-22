@@ -1,0 +1,564 @@
+{
+ "id": "us.functions.polar-calculus-slope-and-area",
+ "title": "Calculus in polar coordinates: slope and area",
+ "strand": "Functions & Trigonometry",
+ "grade": "HS",
+ "grade_note": "HS: AP Calculus BC (grades 11-12; AP CED Unit 9, topics 9.7-9.9) or college Calculus II. Beyond CCSSM, so not on-grade content.",
+ "scope": "extension",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Understand: write a polar curve as the parametric curve x = f(theta) cos theta, y = f(theta) sin theta, interpret dr/dtheta as the rate r changes with theta (the distance-from-pole rate when r > 0), not the slope, and build polar area as the limit of sums of thin sectors (1/2) r^2 delta-theta."
+  },
+  {
+   "stage": 2,
+   "text": "Perform: compute polar slopes and locate horizontal, vertical and pole tangents; find areas enclosed by one curve over a tracing interval and between two curves, with bounds from zeros of r and from intersections (pole included), exactly with the power-reducing identities or with technology, and handle limacon loops without double counting."
+  },
+  {
+   "stage": 3,
+   "text": "Justify and apply: justify that the bounds trace the region exactly once and repair faulty set-ups, and interpret dr/dtheta and dr/dt in context, with units."
+  }
+ ],
+ "standards": {
+  "ccss": [],
+  "teks": [],
+  "best": [
+   "MA.912.C.3.1",
+   "MA.912.T.4.2",
+   "MA.912.T.4.4"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t8-07-polar-coordinates-and-complex-numbers-in-trig-form",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "polar-as-parametric",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "us.functions.polar-equations-and-their-graphs",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "polar-as-parametric",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "us.functions.parametric-and-vector-valued-calculus-and-arc-length",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "polar-as-parametric",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "us.functions.polar-equations-and-their-graphs",
+   "from_stage": 3,
+   "to_stage": 1,
+   "to_subgoal": "dr-dtheta-meaning",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "v2.extension.derivative-techniques",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "dr-dtheta-meaning",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-27-arc-length-and-sector-area",
+   "from_stage": 3,
+   "to_stage": 1,
+   "to_subgoal": "sector-area-integral",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "v2.extension.integral-calculus",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "sector-area-integral",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "us.functions.parametric-and-vector-valued-calculus-and-arc-length",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "polar-slope-compute",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "us.functions.polar-equations-and-their-graphs",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "single-curve-area",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "v2.extension.integral-calculus",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "single-curve-area",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-05-solving-trigonometric-equations",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "bounds-from-zeros",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "us.functions.sum-difference-double-angle-and-half-angle-identities",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "power-reducing-exact",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "v2.extension.antiderivatives-and-the-fundamental-theorem-of-calculus",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "power-reducing-exact",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "us.functions.applications-of-integration-area-between-curves-average-valu",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "area-between-polar",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  },
+  {
+   "topic": "us.functions.polar-equations-and-their-graphs",
+   "from_stage": 3,
+   "to_stage": 2,
+   "to_subgoal": "inner-loop-overlap",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "polar-as-parametric",
+   "stage": 1,
+   "order": 1,
+   "title": "Write a polar curve r = f(theta) as the parametric curve x = f(theta) cos theta, y = f(theta) sin theta with parameter theta",
+   "new_element": "theta as the parameter of a polar curve, with r = f(theta) inside both coordinates",
+   "cases": "r = 1 + cos theta at theta = pi/3 gives (3/4, 3sqrt(3)/4); r = 2 cos theta (a circle); r = theta (spiral); r = sin 2theta at theta = 3pi/4 gives r = -1 and the point (sqrt(2)/2, -sqrt(2)/2). Exact values, no calculator.",
+   "prior": [
+    {
+     "skill": "polar to rectangular conversion x = r cos theta, y = r sin theta, including negative r (polar-to-rect-exact, negative-r)",
+     "topic": "secondary-t8-07-polar-coordinates-and-complex-numbers-in-trig-form",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "a polar equation as the set of points with a representation satisfying it (polar-equation-meaning)",
+     "topic": "us.functions.polar-equations-and-their-graphs",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "a parametric curve: one parameter value gives one point (stage 1)",
+     "topic": "us.functions.parametric-and-vector-valued-calculus-and-arc-length",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.polar-curve-read-as-cartesian-graph"
+   ],
+   "standards": [
+    "MA.912.T.4.2"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "dr-dtheta-meaning",
+   "stage": 1,
+   "order": 2,
+   "title": "Interpret dr/dtheta as the rate at which r changes with theta (for r > 0: positive means moving away from the pole, negative toward it; reversed when r < 0), not as the slope of the curve",
+   "new_element": "dr/dtheta as the rate of change of r (the distance-from-pole rate when r > 0), distinct from dy/dx",
+   "cases": "r = 2 + sin theta at theta = pi (dr/dtheta = -1, moving toward the pole; the slope -2 is supplied, not computed); r = theta for theta >= 0 (always moving away); r = 3 cos theta on (0, pi/2) (moving toward the pole); r = 3 cos theta on (pi/2, pi), where r < 0 and decreasing r means moving away. No calculator.",
+   "prior": [
+    {
+     "skill": "polar curve as a parametric curve",
+     "topic": "subgoal:polar-as-parametric",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "how r changes with theta and its average rate of change (polar-rate-of-change)",
+     "topic": "us.functions.polar-equations-and-their-graphs",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "derivatives of sin and cos (trig-derivatives)",
+     "topic": "v2.extension.derivative-techniques",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.dr-dtheta-read-as-slope",
+    "mc.advanced-algebra.decreasing-r-means-closer"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "sector-area-integral",
+   "stage": 1,
+   "order": 3,
+   "title": "Build the area swept by a polar curve as the limit of sums of thin sectors (1/2) r^2 delta-theta, giving (1/2) times the integral of r^2 dtheta",
+   "new_element": "Polar area from sector slices: (1/2) r^2 dtheta, not r dtheta or a Cartesian slice",
+   "cases": "r = 3 on [0, 2pi] (9pi, checked against pi r^2); r = 3 on [0, pi/2] (a quarter disk); r = theta on [0, pi] with 4 sectors as an estimate, then the integral; radians only. Calculator for the estimate.",
+   "prior": [
+    {
+     "skill": "sector area A = (1/2) r^2 theta in radians (radian-sector-area)",
+     "topic": "secondary-t6-27-arc-length-and-sector-area",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "definite integral as the limit of Riemann sums (integral-as-limit)",
+     "topic": "v2.extension.integral-calculus",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.polar-area-half-factor-dropped",
+    "mc.circles.radius-not-squared-in-area"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "polar-slope-compute",
+   "stage": 2,
+   "order": 4,
+   "title": "Compute dy/dx of a polar curve as (dy/dtheta)/(dx/dtheta) = (f' sin theta + f cos theta)/(f' cos theta - f sin theta) and evaluate it at a theta-value",
+   "new_element": "The polar slope formula from the parametric slope and the product rule",
+   "cases": "r = 1 + cos theta at theta = pi/2 (slope 1); r = 2 + sin theta at theta = pi (slope -2); r = 2 cos theta (check against the circle's tangent); r = theta at theta = pi/2. No calculator.",
+   "prior": [
+    {
+     "skill": "parametric slope dy/dx = (dy/dt)/(dx/dt) (stage 2)",
+     "topic": "us.functions.parametric-and-vector-valued-calculus-and-arc-length",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "product rule execution (product-rule-execution)",
+     "topic": "v2.extension.derivative-techniques",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "polar curve as a parametric curve",
+     "topic": "subgoal:polar-as-parametric",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.product-rule-as-product-of-derivatives"
+   ],
+   "standards": [
+    "MA.912.C.3.1"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "polar-tangent-directions",
+   "stage": 2,
+   "order": 5,
+   "title": "Locate horizontal tangents (dy/dtheta = 0, dx/dtheta != 0), vertical tangents (dx/dtheta = 0, dy/dtheta != 0) and the tangent lines at the pole (r = 0, dr/dtheta != 0: the line theta = theta0) of a polar curve",
+   "new_element": "Tangent directions of a polar curve from dx/dtheta and dy/dtheta, and the special tangent at the pole",
+   "cases": "r = 1 + cos theta (vertical tangent at (2, 0) where dr/dtheta = 0); r = 2 sin theta (horizontal tangents at the pole and at (0, 2)); r = sin 2theta (tangents at the pole along theta = 0 and theta = pi/2); tangent line at a theta in rectangular form. No calculator.",
+   "prior": [
+    {
+     "skill": "polar slope",
+     "topic": "subgoal:polar-slope-compute",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.polar-horizontal-tangent-from-dr-zero",
+    "mc.calculus.vertical-tangent-from-dydx-zero"
+   ],
+   "standards": [
+    "MA.912.C.3.1"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "single-curve-area",
+   "stage": 2,
+   "order": 6,
+   "title": "Find the area enclosed by one polar curve over an interval that traces the region exactly once (a cardioid, one petal of a rose), with technology or exactly",
+   "new_element": "Choosing a tracing interval for the polar area integral",
+   "cases": "Cardioid r = 1 + cos theta on [0, 2pi] (3pi/2); one petal of r = 2 sin 3theta on [0, pi/3] (pi/3); r = 4 sin theta on [0, pi] (4pi); symmetry used to halve an interval; calculator evaluation allowed in this sub-goal.",
+   "prior": [
+    {
+     "skill": "polar area integral",
+     "topic": "subgoal:sector-area-integral",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "a theta-interval that traces the whole curve exactly once, and symmetry (tracing-interval, symmetry-tests)",
+     "topic": "us.functions.polar-equations-and-their-graphs",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "numerical integration with technology (numerical-integration-technology)",
+     "topic": "v2.extension.integral-calculus",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.polar-tracing-interval-unchecked"
+   ],
+   "standards": [
+    "MA.912.T.4.4"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "bounds-from-zeros",
+   "stage": 2,
+   "order": 7,
+   "title": "Find the theta-bounds of a petal or loop from consecutive zeros of r = f(theta)",
+   "new_element": "Integration bounds in theta come from where r = 0 (the curve passes through the pole), not from x- or y-coordinates",
+   "cases": "r = 3 cos 2theta, petal on the positive x-axis: [-pi/4, pi/4]; r = sin 3theta, first petal [0, pi/3]; inner loop of r = 1 + 2 cos theta: [2pi/3, 4pi/3]; exact zeros from unit-circle values. No calculator.",
+   "prior": [
+    {
+     "skill": "tracing interval",
+     "topic": "subgoal:single-curve-area",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "solve simple trigonometric equations on an interval (unit-circle values)",
+     "topic": "secondary-t8-05-solving-trigonometric-equations",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.polar-bounds-from-rectangular-coordinates"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "power-reducing-exact",
+   "stage": 2,
+   "order": 8,
+   "title": "Evaluate polar area integrals exactly by rewriting sin^2 and cos^2 with the power-reducing identities",
+   "new_element": "Antidifferentiating sin^2(k theta) and cos^2(k theta) through (1 - cos 2u)/2 and (1 + cos 2u)/2",
+   "cases": "r = 2 cos theta (area pi); petal of r = 3 cos 2theta (9pi/8); cardioid 3pi/2; one petal of r = 2 sin 3theta (pi/3). No calculator.",
+   "prior": [
+    {
+     "skill": "power-reducing formulas (power-reducing)",
+     "topic": "us.functions.sum-difference-double-angle-and-half-angle-identities",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "substitution for cos(2 theta) and F(b) - F(a) (u-substitution, ftc-evaluate)",
+     "topic": "v2.extension.antiderivatives-and-the-fundamental-theorem-of-calculus",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "theta-bounds",
+     "topic": "subgoal:bounds-from-zeros",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.trig-square-antiderivative-by-power-rule"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "polar-intersections",
+   "stage": 2,
+   "order": 9,
+   "title": "Find all intersection points of two polar curves: solve f(theta) = g(theta) and check the pole and other representations separately",
+   "new_element": "Intersections from equal r-values are incomplete; the pole is checked separately because the curves may reach it at different theta",
+   "cases": "r = sin theta and r = cos theta (theta = pi/4 and the pole); r = 1 - cos theta and r = 1 + cos theta (theta = pi/2, 3pi/2 and the pole); r = 3 sin theta and r = 1 + sin theta (theta = pi/6, 5pi/6, and the pole, reached at theta = 0 and theta = 3pi/2). No calculator.",
+   "prior": [
+    {
+     "skill": "check whether conversions add or lose points, especially the pole (point-set-check)",
+     "topic": "us.functions.polar-equations-and-their-graphs",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "polar as parametric points",
+     "topic": "subgoal:polar-as-parametric",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.polar-intersections-by-equal-r-only"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "area-between-polar",
+   "stage": 2,
+   "order": 10,
+   "title": "Find the area of the region inside one polar curve and outside another as (1/2) times the integral of (R^2 - r^2) dtheta between consecutive intersections",
+   "new_element": "Area between polar curves subtracts squared radii: outer squared minus inner squared",
+   "cases": "Inside r = 3 sin theta and outside r = 1 + sin theta, theta from pi/6 to 5pi/6 (area pi); inside r = 2 and outside r = 2 - 2 cos theta; shared region of two circles split at the intersection. Calculator or exact.",
+   "prior": [
+    {
+     "skill": "intersection points",
+     "topic": "subgoal:polar-intersections",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "exact polar integrals",
+     "topic": "subgoal:power-reducing-exact",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "area between curves as outer minus inner slices (area-between-one-order)",
+     "topic": "us.functions.applications-of-integration-area-between-curves-average-valu",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.polar-area-between-uses-squared-difference"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "inner-loop-overlap",
+   "stage": 2,
+   "order": 11,
+   "title": "Find areas of a limacon's inner loop and of the region between its loops without double counting",
+   "new_element": "An interval that traces an inner loop as well counts that loop twice; split the interval at the zeros of r",
+   "cases": "r = 1 + 2 cos theta: (1/2) integral over [0, 2pi] = 3pi; inner loop on [2pi/3, 4pi/3] = pi - 3sqrt(3)/2 (about 0.544); inside the outer loop = 2pi + 3sqrt(3)/2 (about 8.881); region between the loops = pi + 3sqrt(3) (about 8.338). Calculator allowed.",
+   "prior": [
+    {
+     "skill": "theta-bounds from zeros of r",
+     "topic": "subgoal:bounds-from-zeros",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "limacons and cardioids r = a +/- b cos theta (limacon-family)",
+     "topic": "us.functions.polar-equations-and-their-graphs",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.polar-full-interval-double-counts-loop"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "justify-polar-setup",
+   "stage": 3,
+   "order": 12,
+   "title": "Justify that the theta-bounds trace the region exactly once and repair faulty polar area and slope set-ups",
+   "new_element": "A written check of the region, the tracing interval and the integrand before evaluating",
+   "cases": "Worked solutions with one error each: missing 1/2, r instead of r^2, (R - r)^2, bounds that trace twice, slope formula with dr/dtheta; reasonableness check against a bounding circle or sector. Calculator where marked.",
+   "prior": [
+    {
+     "skill": "single-curve and between-curve areas",
+     "topic": "subgoal:area-between-polar",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "loops and overlap",
+     "topic": "subgoal:inner-loop-overlap",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.polar-tracing-interval-unchecked",
+    "mc.calculus.polar-area-half-factor-dropped"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "polar-rates-in-context",
+   "stage": 3,
+   "order": 13,
+   "title": "Interpret dr/dtheta and dr/dt = (dr/dtheta)(dtheta/dt) in context: whether a point on a polar path moves toward or away from the origin, with units",
+   "new_element": "Radial rate with respect to time through the chain rule, interpreted in context",
+   "cases": "A particle on r = 4 - 2 sin theta (ft) with dtheta/dt = 0.5 radian per second at theta = pi/6: dr/dt = -sqrt(3)/2 ft/s, moving toward the origin; a radar or sprinkler boundary r = f(theta) with units feet per radian; AP free-response style. Calculator where needed.",
+   "prior": [
+    {
+     "skill": "meaning of dr/dtheta",
+     "topic": "subgoal:dr-dtheta-meaning",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "chain rule with time as the outer variable (chain-rule-single)",
+     "topic": "v2.extension.derivative-techniques",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.dependent-variable-missing-chain-factor",
+    "mc.calculus.dr-dtheta-read-as-slope"
+   ],
+   "standards": [],
+   "scope": "extension"
+  }
+ ]
+}

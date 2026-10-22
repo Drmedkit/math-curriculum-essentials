@@ -1,0 +1,650 @@
+{
+ "id": "us.functions.integration-by-parts-and-partial-fractions",
+ "title": "Integration by parts and partial fractions",
+ "strand": "Functions & Trigonometry",
+ "grade": "HS",
+ "grade_note": "HS: AP Calculus BC (grades 11-12; AP CED Unit 6, topics 6.10-6.12 and 6.14) or college Calculus II. Beyond CCSSM, so not on-grade content.",
+ "scope": "extension",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Understand: explain integration by parts as the product rule read backwards, and why the choice of u and dv should make the new integral simpler. Explain partial fraction decomposition as the reverse of adding fractions over a common denominator, and why an improper rational function must be divided first."
+  },
+  {
+   "stage": 2,
+   "text": "Perform: integrate products of a polynomial with an exponential, sine or cosine by parts (once, repeatedly, and cyclically), integrate ln x and arctan x with dv = dx, and evaluate definite integrals by parts. Decompose proper rational functions with distinct linear factors (and, optionally, a repeated factor), divide improper ones first, and integrate the result into logarithms. Each item is marked calculator or no calculator."
+  },
+  {
+   "stage": 3,
+   "text": "Justify and apply: choose among substitution, parts, long division and partial fractions from the structure of an integrand, check every antiderivative by differentiating, repair faulty worked solutions, and use these techniques in accumulation, area and average-value problems in context with units."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSA-APR.D.7",
+   "HSA-APR.D.6"
+  ],
+  "teks": [],
+  "best": [
+   "MA.912.C.4.4",
+   "MA.912.C.4.7",
+   "MA.912.C.4.3"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "v2.extension.antiderivatives-and-the-fundamental-theorem-of-calculus",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "parts-formula-from-product-rule",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "v2.extension.derivative-techniques",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "parts-formula-from-product-rule",
+   "kind": "required",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "v2.extension.derivative-techniques",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "choose-u-and-dv",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "v2.extension.antiderivatives-and-the-fundamental-theorem-of-calculus",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "choose-u-and-dv",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t7-06-rational-expressions-and-equations",
+   "from_stage": 3,
+   "to_stage": 1,
+   "to_subgoal": "decomposition-reverses-addition",
+   "kind": "required",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-05-factoring-polynomials",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "decomposition-reverses-addition",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t7-05-polynomial-division-long-and-synthetic",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "proper-vs-improper-rational",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t7-05-polynomial-division-long-and-synthetic",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "divide-before-decomposing",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-07-solving-linear-equations-and-inequalities-algebra-i",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "parts-cyclic",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-08-solving-systems-of-equations-algebra-i",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "decompose-distinct-linear",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "us.functions.implicit-inverse-and-logarithmic-differentiation",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "parts-with-dv-dx",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "v2.extension.integral-calculus",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "application-in-context",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "us.functions.applications-of-integration-area-between-curves-average-valu",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "application-in-context",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "parts-formula-from-product-rule",
+   "stage": 1,
+   "order": 1,
+   "title": "Derive the integration by parts formula from the product rule",
+   "new_element": "Integration by parts as the product rule read backwards: the integral of u dv equals uv minus the integral of v du",
+   "cases": "Integrate both sides of (uv)' = u'v + uv' and rearrange; write the result in u dv notation and in f g' dx notation; follow one worked case (the integral of x cos x dx with u = x) and check it by differentiating. A product of two functions cannot be integrated factor by factor. No calculator.",
+   "prior": [
+    {
+     "skill": "product rule (uv)' = u'v + uv', its meaning and execution",
+     "topic": "v2.extension.derivative-techniques",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "an antiderivative is checked by differentiating; the family F + C",
+     "topic": "v2.extension.antiderivatives-and-the-fundamental-theorem-of-calculus",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.integral-of-product-as-product"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "choose-u-and-dv",
+   "stage": 1,
+   "order": 2,
+   "title": "Choose u and dv so that the new integral is simpler than the original",
+   "new_element": "The choice rule for parts: u should get simpler when differentiated and dv must have a findable antiderivative, so that the integral of v du is easier than the original",
+   "cases": "Compare both possible choices for x e^(2x), x ln x, x sin x and x^2 e^x: write the new integral each choice produces and judge which is simpler. LIATE (logarithmic, inverse trig, algebraic, trig, exponential) is offered as a first guess, not as a rule. Only set-up is asked (no evaluation). No calculator.",
+   "prior": [
+    {
+     "skill": "integration by parts formula",
+     "topic": "subgoal:parts-formula-from-product-rule",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "derivatives of x^n, ln x, e^(kx), sin x, cos x",
+     "topic": "v2.extension.derivative-techniques",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "antiderivatives of x^n, e^(kx), sin(kx), cos(kx)",
+     "topic": "v2.extension.antiderivatives-and-the-fundamental-theorem-of-calculus",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.parts-u-chosen-by-position"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "decomposition-reverses-addition",
+   "stage": 1,
+   "order": 3,
+   "title": "Explain partial fraction decomposition as reversing the addition of fractions",
+   "new_element": "Partial fraction decomposition: a proper rational function whose denominator is a product of distinct linear factors equals a sum A/(x - a) + B/(x - b) + ..., the reverse of adding over a common denominator",
+   "cases": "First add 2/(x - 1) + 3/(x + 2) to get (5x + 1)/((x - 1)(x + 2)), then run the process backwards; two and three distinct linear factors, factored or factorable denominators; check a proposed decomposition by recombining or by testing one x-value. Constants are found later (decompose-distinct-linear). No calculator.",
+   "prior": [
+    {
+     "skill": "add rational expressions with unlike denominators over the polynomial LCD",
+     "topic": "secondary-t7-06-rational-expressions-and-equations",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "factor quadratic denominators completely",
+     "topic": "secondary-t6-05-factoring-polynomials",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.partial-fraction-split-by-numerator-terms"
+   ],
+   "standards": [
+    "HSA-APR.D.7"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "proper-vs-improper-rational",
+   "stage": 1,
+   "order": 4,
+   "title": "Decide whether a rational integrand is proper or must be divided first",
+   "new_element": "A rational function is proper when the degree of the numerator is less than the degree of the denominator; an improper one is first rewritten as polynomial + proper fraction",
+   "cases": "Classify (x^2 + 1)/(x - 1), x^3/(x^2 - 1), x/(x + 3), (2x + 3)/(x^2 - 1) and x^2/((x - 1)(x + 1)); explain with end behavior why A/(x - a) + B/(x - b) cannot equal an improper fraction (the sum tends to 0 as x grows). No calculator.",
+   "prior": [
+    {
+     "skill": "P/D = Q + R/D with deg R < deg D",
+     "topic": "secondary-t7-05-polynomial-division-long-and-synthetic",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "partial fraction form",
+     "topic": "subgoal:decomposition-reverses-addition",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.decomposes-improper-rational-without-dividing"
+   ],
+   "standards": [
+    "HSA-APR.D.6"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "parts-single-step",
+   "stage": 2,
+   "order": 5,
+   "title": "Integrate a linear factor times an exponential, sine or cosine with one application of parts",
+   "new_element": "One complete application of integration by parts to (linear polynomial) x (e^(kx), sin(kx) or cos(kx)), including the minus sign on the whole new integral and + C",
+   "cases": "The integrals of x e^x, x cos x, x sin x, (2x + 1) e^(3x) and x cos(2x) dx, indefinite; v found with a linear substitution where k is not 1. Answers checked by differentiating. No calculator.",
+   "prior": [
+    {
+     "skill": "choosing u and dv",
+     "topic": "subgoal:choose-u-and-dv",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "antiderivatives of e^(kx), sin(kx), cos(kx) with a linear inner function",
+     "topic": "v2.extension.antiderivatives-and-the-fundamental-theorem-of-calculus",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.parts-minus-sign-not-distributed",
+    "mc.calculus.trig-antiderivative-sign-error"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "parts-with-dv-dx",
+   "stage": 2,
+   "order": 6,
+   "title": "Integrate ln x and arctan x by parts with dv = dx",
+   "new_element": "Parts with dv = dx: a single function whose derivative is simpler (ln x, arctan x) is integrated by taking u = the function and v = x",
+   "cases": "The integrals of ln x, x ln x, x^2 ln x, ln(2x) and arctan x dx; for arctan x the new integral, x/(1 + x^2), needs a substitution. Domains noted (x > 0 for ln x). No calculator.",
+   "prior": [
+    {
+     "skill": "one application of parts",
+     "topic": "subgoal:parts-single-step",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "d/dx ln x = 1/x",
+     "topic": "v2.extension.derivative-techniques",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "d/dx arctan x = 1/(1 + x^2)",
+     "topic": "us.functions.implicit-inverse-and-logarithmic-differentiation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "u-substitution",
+     "topic": "v2.extension.antiderivatives-and-the-fundamental-theorem-of-calculus",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.differentiates-instead-of-integrating"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "parts-definite",
+   "stage": 2,
+   "order": 7,
+   "title": "Evaluate a definite integral by parts, evaluating uv at both bounds",
+   "new_element": "Definite parts: the integral from a to b of u dv = [uv] from a to b minus the integral from a to b of v du, with the boundary term evaluated as a number",
+   "cases": "The integrals from 0 to 1 of x e^x dx (= 1), from 1 to 2 of x e^x dx (= e^2; uv is not 0 at the lower bound, and using the upper bound only gives e^2 + e), from 1 to e of ln x dx (= 1) and from 0 to pi of x sin x dx (= pi); exact answers. No calculator; a calculator check of the decimal value is allowed afterwards.",
+   "prior": [
+    {
+     "skill": "one application of parts",
+     "topic": "subgoal:parts-single-step",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "evaluate F(b) - F(a)",
+     "topic": "v2.extension.antiderivatives-and-the-fundamental-theorem-of-calculus",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.parts-boundary-term-not-evaluated",
+    "mc.calculus.lower-limit-term-dropped"
+   ],
+   "standards": [
+    "MA.912.C.4.4"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "parts-repeated",
+   "stage": 2,
+   "order": 8,
+   "title": "Apply integration by parts twice when the first new integral still holds a polynomial factor",
+   "new_element": "Repeated parts: apply parts again to the new integral with the same kind of choice (u = the polynomial) until the polynomial is gone; the tabular method is an optional bookkeeping layout",
+   "cases": "The integrals of x^2 e^x (= e^x(x^2 - 2x + 2) + C), x^2 cos x, x^2 sin x and x^3 e^x dx; polynomial degree 2-3; tabular layout with alternating signs optional. No calculator.",
+   "prior": [
+    {
+     "skill": "one application of parts",
+     "topic": "subgoal:parts-single-step",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.parts-roles-swapped-on-second-pass"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "parts-cyclic",
+   "stage": 2,
+   "order": 9,
+   "title": "Solve for an integral that returns after two applications of parts",
+   "new_element": "Cyclic parts: when the original integral I reappears, treat I as an unknown and solve the equation I = (expression) - I for I",
+   "cases": "The integrals of e^x sin x, e^x cos x and e^(2x) sin x dx; keep the same type of choice for u in both applications; add + C at the end. No calculator.",
+   "prior": [
+    {
+     "skill": "repeated parts",
+     "topic": "subgoal:parts-repeated",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "solve a linear equation 2I = E for the unknown I",
+     "topic": "secondary-t6-07-solving-linear-equations-and-inequalities-algebra-i",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.returning-integral-means-parts-failed"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "decompose-distinct-linear",
+   "stage": 2,
+   "order": 10,
+   "title": "Find the constants of a partial fraction decomposition with distinct linear factors",
+   "new_element": "Finding A, B (and C) for distinct linear factors by substituting each zero of the denominator (cover-up) or by equating coefficients",
+   "cases": "Two or three distinct linear factors, monic or with a factor such as 2x + 1; denominators supplied factored or factorable (x^2 - x - 6); integer or simple fractional constants; both methods, with recombination as the check. No calculator.",
+   "prior": [
+    {
+     "skill": "partial fraction form",
+     "topic": "subgoal:decomposition-reverses-addition",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "proper rational function",
+     "topic": "subgoal:proper-vs-improper-rational",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "solve a 2 x 2 linear system (equating coefficients)",
+     "topic": "secondary-t6-08-solving-systems-of-equations-algebra-i",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.cover-up-uses-wrong-sign-zero"
+   ],
+   "standards": [
+    "HSA-APR.D.7"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "divide-before-decomposing",
+   "stage": 2,
+   "order": 11,
+   "title": "Divide an improper rational integrand before decomposing or integrating",
+   "new_element": "Long division of an improper rational integrand into polynomial + proper fraction as the first step of integration (AP 6.10)",
+   "cases": "(x^2 + 1)/(x - 1) = x + 1 + 2/(x - 1); (2x + 5)/(x + 1) = 2 + 3/(x + 1); (x^3 + x)/(x^2 - 1) = x + 2x/(x^2 - 1), then decomposed; divisors linear or quadratic. Check by multiplying back. No calculator.",
+   "prior": [
+    {
+     "skill": "polynomial long division",
+     "topic": "secondary-t7-05-polynomial-division-long-and-synthetic",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "proper vs improper",
+     "topic": "subgoal:proper-vs-improper-rational",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "decomposition constants",
+     "topic": "subgoal:decompose-distinct-linear",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.decomposes-improper-rational-without-dividing",
+    "mc.quadratic-polynomial.division-stops-after-first-cancellation"
+   ],
+   "standards": [
+    "HSA-APR.D.6"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "integrate-partial-fractions",
+   "stage": 2,
+   "order": 12,
+   "title": "Integrate the terms of a decomposition and combine the logarithms",
+   "new_element": "Integrating decomposed terms: the integral of A/(kx + b) dx = (A/k) ln|kx + b| + C, then combining logarithms for definite integrals",
+   "cases": "Indefinite: (x + 7)/((x - 1)(x + 3)) gives 2 ln|x - 1| - ln|x + 3| + C; 1/(x^2 - 1) gives (1/2) ln|(x - 1)/(x + 1)| + C. Definite: the integral from 2 to 3 of 1/(x(x - 1)) dx = ln(4/3); the integral from 0 to 1 of 3/((2x + 1)(x + 2)) dx = ln 2. Exact answers in any equivalent log form. No calculator.",
+   "prior": [
+    {
+     "skill": "decomposition constants",
+     "topic": "subgoal:decompose-distinct-linear",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "division first",
+     "topic": "subgoal:divide-before-decomposing",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "the integral of 1/x is ln|x|, with a linear substitution",
+     "topic": "v2.extension.antiderivatives-and-the-fundamental-theorem-of-calculus",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.u-sub-constant-factor-dropped",
+    "mc.calculus.drops-absolute-value-in-ln"
+   ],
+   "standards": [
+    "MA.912.C.4.4"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "repeated-linear-factor",
+   "stage": 2,
+   "order": 13,
+   "title": "Decompose and integrate with a repeated linear factor (optional, beyond the AP CED)",
+   "new_element": "A repeated linear factor (x - a)^2 needs two terms, A/(x - a) + B/(x - a)^2, and the integral of B/(x - a)^2 dx = -B/(x - a) + C",
+   "cases": "Optional: AP Calculus BC tests only distinct linear factors. Cases: (x + 1)/(x - 1)^2 = 1/(x - 1) + 2/(x - 1)^2; 1/(x^2(x + 1)) = -1/x + 1/x^2 + 1/(x + 1). Constants by one substitution plus equating coefficients. No calculator.",
+   "prior": [
+    {
+     "skill": "decomposition constants",
+     "topic": "subgoal:decompose-distinct-linear",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "integrating decomposed terms",
+     "topic": "subgoal:integrate-partial-fractions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.repeated-factor-gets-one-term"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "technique-selection",
+   "stage": 3,
+   "order": 14,
+   "title": "Choose the integration technique from the structure of the integrand",
+   "new_element": "Technique selection before computing (AP 6.14): basic rule, substitution (an inner derivative is present), parts (a product of unrelated function types), long division (improper rational), partial fractions (proper rational with linear factors)",
+   "cases": "Interleaved sets: x e^(x^2) (substitution, not parts), x e^x (parts), 2x/(x^2 + 1) (substitution; x^2 + 1 does not factor over the reals), 5/(x^2 + x - 6) (partial fractions), x^2/(x + 1) (division), sin x cos x (substitution). The choice is justified in one sentence before any work. No calculator.",
+   "prior": [
+    {
+     "skill": "u-substitution",
+     "topic": "v2.extension.antiderivatives-and-the-fundamental-theorem-of-calculus",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "parts",
+     "topic": "subgoal:parts-repeated",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "partial fractions",
+     "topic": "subgoal:integrate-partial-fractions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.technique-chosen-by-surface-form"
+   ],
+   "standards": [
+    "MA.912.C.4.7"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "verify-and-repair",
+   "stage": 3,
+   "order": 15,
+   "title": "Check an antiderivative by differentiating and repair the first wrong step of a worked solution",
+   "new_element": "Auditing a worked parts or partial-fraction solution: differentiate the result, compare with the integrand, and locate and fix the first wrong step",
+   "cases": "Planted errors: missing 1/k when finding v, sign of the minus integral, boundary term not evaluated, wrong decomposition constant, improper fraction not divided. The error is named and the solution repaired. No calculator.",
+   "prior": [
+    {
+     "skill": "derivatives by the product and chain rules",
+     "topic": "v2.extension.derivative-techniques",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "technique choice",
+     "topic": "subgoal:technique-selection",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.u-sub-constant-factor-dropped",
+    "mc.calculus.parts-minus-sign-not-distributed"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "application-in-context",
+   "stage": 3,
+   "order": 16,
+   "title": "Use parts or partial fractions in an accumulation or area problem in context",
+   "new_element": "Setting up and evaluating a contextual accumulation, area or average-value integral whose antiderivative needs parts or partial fractions, and reporting it with units",
+   "cases": "A drug enters the blood at r(t) = 20t e^(-0.5t) mg per hour: amount in the first 4 hours = 80 - 240e^(-2), about 47.520 mg; area under y = ln x from x = 1 to x = e; average value of 1/(x(x + 1)) on [1, 3], with the formula (1/(b - a)) times the integral from a to b supplied in the item (= (1/2) ln(3/2), about 0.203). Exact value first, then a 3-decimal approximation; a calculator numerical integral is used only as a check.",
+   "prior": [
+    {
+     "skill": "net change as the integral of a rate, with units",
+     "topic": "v2.extension.integral-calculus",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "parts and partial fractions",
+     "topic": "subgoal:technique-selection",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "area and average value set-ups",
+     "topic": "us.functions.applications-of-integration-area-between-curves-average-valu",
+     "level": "accurate",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.integral-keeps-integrand-units"
+   ],
+   "standards": [
+    "MA.912.C.4.3"
+   ],
+   "scope": "extension"
+  }
+ ]
+}

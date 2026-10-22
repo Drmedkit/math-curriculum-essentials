@@ -1,0 +1,603 @@
+{
+ "id": "us.functions.parametric-and-vector-valued-calculus-and-arc-length",
+ "title": "Calculus of parametric and vector-valued functions, and arc length",
+ "strand": "Functions & Trigonometry",
+ "grade": "HS",
+ "grade_note": "HS: AP Calculus BC (grades 11-12; AP CED Unit 9, topics 9.1-9.6, and topic 8.13) or college Calculus II. Beyond CCSSM, so not on-grade content.",
+ "scope": "extension",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Understand: explain dy/dx = (dy/dt)/(dx/dt) from the chain rule, read r(t) as a position vector and r'(t) as a velocity vector tangent to the path, and build arc length as the limit of sums of segment lengths sqrt((delta x)^2 + (delta y)^2)."
+  },
+  {
+   "stage": 2,
+   "text": "Perform: find slopes, tangent lines, horizontal and vertical tangents and d^2y/dx^2 of parametric curves; find velocity, acceleration and speed of planar motion; find positions from a velocity and an initial position; compute distance traveled along a parametric path and the arc length of y = f(x), with technology where the integral has no simple antiderivative."
+  },
+  {
+   "stage": 3,
+   "text": "Justify and apply: analyze planar motion in context (at rest, direction, speeding up or slowing down) with units, distinguish distance traveled, path length and displacement when a path is retraced, and audit and repair parametric and vector set-ups."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSN-VM.A.3"
+  ],
+  "teks": [
+   "P.3C"
+  ],
+  "best": [
+   "MA.912.C.3.1",
+   "MA.912.C.3.2",
+   "MA.912.C.3.5",
+   "MA.912.C.5.1",
+   "MA.912.T.4.7"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t8-17-parametric-equations",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "parametric-slope-chain-rule",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "v2.extension.derivative-techniques",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "parametric-slope-chain-rule",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-08-vectors-2d",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "vector-valued-velocity",
+   "kind": "required",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "us.functions.applications-of-derivatives-motion-related-rates-linearizati",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "vector-valued-velocity",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t6-24-coordinate-geometry-distance-midpoint-and-slope-proofs",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "arc-length-from-segments",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "v2.extension.integral-calculus",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "arc-length-from-segments",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t8-17-parametric-equations",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "parametric-tangent-line",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-15-limits-intuitive-and-algebraic",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "horizontal-vertical-tangents",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "v2.extension.derivative-tests-curve-sketching-and-optimization",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "parametric-concavity",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "v2.extension.antiderivatives-and-the-fundamental-theorem-of-calculus",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "position-from-velocity",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "v2.extension.integral-calculus",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "position-from-velocity",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "us.functions.applications-of-derivatives-motion-related-rates-linearizati",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "planar-motion-analysis",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-17-parametric-equations",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "distance-vs-path-length",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "parametric-slope-chain-rule",
+   "stage": 1,
+   "order": 1,
+   "title": "Explain dy/dx = (dy/dt)/(dx/dt) for a parametric curve, valid where dx/dt != 0, from the chain rule dy/dt = (dy/dx)(dx/dt)",
+   "new_element": "The slope of a parametric curve as the ratio of the two rates with respect to the parameter",
+   "cases": "Line x = 2t + 1, y = 4t - 3 (slope 2, checked against the eliminated equation); x = t^2, y = t^3 (3t/2 for t != 0); circle x = cos t, y = sin t (-cot t, compared with implicit -x/y); a table of x'(t) and y'(t). No calculator.",
+   "prior": [
+    {
+     "skill": "a parameter value gives one point (x(t), y(t)) (shared-input-point)",
+     "topic": "secondary-t8-17-parametric-equations",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "chain rule as rates multiplying through an intermediate variable (chain-rule-meaning)",
+     "topic": "v2.extension.derivative-techniques",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.parametric-slope-quotient-inverted",
+    "mc.calculus.parametric-slope-taken-as-dy-dt"
+   ],
+   "standards": [
+    "MA.912.C.3.1"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "vector-valued-velocity",
+   "stage": 1,
+   "order": 2,
+   "title": "Read r(t) = <x(t), y(t)> as a position vector and r'(t) = <x'(t), y'(t)> as the velocity vector, tangent to the path and pointing in the direction of motion",
+   "new_element": "Velocity of planar motion as a vector derivative taken component by component",
+   "cases": "r(t) = <t^2, 4t - t^2>: position r(1) = <1, 3>, velocity r'(1) = <2, 2> drawn from the point; circular motion <3 cos t, 3 sin t>; component signs read as moving right/left and up/down. No calculator.",
+   "prior": [
+    {
+     "skill": "components as signed displacements and component form (components-as-displacements, component-form-from-points)",
+     "topic": "secondary-t8-08-vectors-2d",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "velocity as the derivative of position in straight-line motion (motion-successive-derivatives)",
+     "topic": "us.functions.applications-of-derivatives-motion-related-rates-linearizati",
+     "level": "understood",
+     "role": "transfer"
+    },
+    {
+     "skill": "derivatives of power, trig and exponential functions",
+     "topic": "v2.extension.derivative-techniques",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.velocity-vector-read-as-position"
+   ],
+   "standards": [
+    "HSN-VM.A.3"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "arc-length-from-segments",
+   "stage": 1,
+   "order": 3,
+   "title": "Build the length of a parametric path as the limit of sums of segment lengths sqrt((delta x)^2 + (delta y)^2), giving the integral of sqrt((dx/dt)^2 + (dy/dt)^2) dt",
+   "new_element": "Arc length as a limit of polygonal lengths, with the Pythagorean segment length per small step",
+   "cases": "Segment x = 3t, y = 4t on [0, 2] (length 10 both ways); a quarter circle approximated by 2 and 4 chords compared with pi/2; table of points on a path with chord sums. Calculator for chord sums.",
+   "prior": [
+    {
+     "skill": "distance formula as the Pythagorean theorem (distance-as-pythagoras)",
+     "topic": "secondary-t6-24-coordinate-geometry-distance-midpoint-and-slope-proofs",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "definite integral as the limit of Riemann sums (integral-as-limit)",
+     "topic": "v2.extension.integral-calculus",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "parametric derivatives dx/dt, dy/dt",
+     "topic": "subgoal:parametric-slope-chain-rule",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.arc-length-components-added"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "parametric-tangent-line",
+   "stage": 2,
+   "order": 4,
+   "title": "Find the slope and the tangent line of a parametric curve at a parameter value or at a point, finding every t that gives the point",
+   "new_element": "Tangent line from (x(t0), y(t0)) and dy/dx at t0, with the parameter value first found from a given point",
+   "cases": "x = t^2 - 1, y = t^3 - t at t = 2: point (3, 6), slope 11/4; at the point (0, 0), reached at t = 1 and t = -1, two tangent lines with slopes 1 and -1; trig parametrizations at pi/4. No calculator.",
+   "prior": [
+    {
+     "skill": "parametric slope",
+     "topic": "subgoal:parametric-slope-chain-rule",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "solve a coordinate equation for the parameter (isolate-parameter)",
+     "topic": "secondary-t8-17-parametric-equations",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.parameter-value-used-as-coordinate"
+   ],
+   "standards": [
+    "MA.912.C.3.1",
+    "MA.912.C.3.2"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "horizontal-vertical-tangents",
+   "stage": 2,
+   "order": 5,
+   "title": "Locate horizontal tangents (dy/dt = 0, dx/dt != 0) and vertical tangents (dx/dt = 0, dy/dt != 0) of a parametric curve, and investigate t-values where both rates are 0",
+   "new_element": "Tangent direction from the two parameter rates, with the 0/0 case examined by a limit instead of classified",
+   "cases": "x = t^2 - 2t, y = t^3 - 3t (horizontal at t = -1; both rates 0 at t = 1, where the limit of dy/dx is 3); x = t^3, y = t^2 (cusp at t = 0); circle and ellipse parametrizations. No calculator.",
+   "prior": [
+    {
+     "skill": "parametric slope",
+     "topic": "subgoal:parametric-tangent-line",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "limits of 0/0 quotients by factoring (factor-cancel)",
+     "topic": "secondary-t8-15-limits-intuitive-and-algebraic",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.vertical-tangent-from-dydx-zero",
+    "mc.calculus.zero-over-zero-slope-classified-horizontal"
+   ],
+   "standards": [
+    "MA.912.C.3.1"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "parametric-second-derivative",
+   "stage": 2,
+   "order": 6,
+   "title": "Compute d^2y/dx^2 of a parametric curve as (d/dt of dy/dx) divided by dx/dt",
+   "new_element": "The second derivative with respect to x needs one more division by dx/dt",
+   "cases": "x = t^2, y = t^3 (t > 0): 3/(4t); x = e^t, y = t^2: 2e^(-2t)(1 - t); x = cos t, y = sin t: -1/sin^3 t; evaluation at a given t. No calculator.",
+   "prior": [
+    {
+     "skill": "parametric slope as a function of t",
+     "topic": "subgoal:parametric-slope-chain-rule",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "quotient and product rules (quotient-rule-execution, product-rule-execution)",
+     "topic": "v2.extension.derivative-techniques",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.parametric-second-derivative-ratio-of-second-derivatives"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "parametric-concavity",
+   "stage": 2,
+   "order": 7,
+   "title": "Decide where a parametric curve is concave up or down from the sign of d^2y/dx^2 on t-intervals",
+   "new_element": "Concavity of a parametric curve read from the sign of d^2y/dx^2 as a function of t",
+   "cases": "x = e^t, y = t^2 (concave up for t < 1, down for t > 1); x = t^2, y = t^3 (sign depends on the sign of t); a sign chart in t. No calculator.",
+   "prior": [
+    {
+     "skill": "parametric second derivative",
+     "topic": "subgoal:parametric-second-derivative",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "concavity from the sign of the second derivative (concavity-inflection)",
+     "topic": "v2.extension.derivative-tests-curve-sketching-and-optimization",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.second-derivative-sign-read-as-direction"
+   ],
+   "standards": [
+    "MA.912.C.3.5"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "velocity-acceleration-vectors",
+   "stage": 2,
+   "order": 8,
+   "title": "Find the velocity vector v(t) = r'(t) and the acceleration vector a(t) = v'(t) of planar motion, and evaluate them at a time",
+   "new_element": "Acceleration as the componentwise derivative of the velocity vector",
+   "cases": "r(t) = <t^2, e^t>; r(t) = <3 cos t, 3 sin t> (acceleration pointing to the center though the speed is constant); r(t) = <t^3 - 3t, t^2>; component values from a table. No calculator.",
+   "prior": [
+    {
+     "skill": "velocity vector",
+     "topic": "subgoal:vector-valued-velocity",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "second derivatives (higher-order-derivatives)",
+     "topic": "v2.extension.derivative-techniques",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.acceleration-zero-when-speed-constant"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "speed-from-velocity",
+   "stage": 2,
+   "order": 9,
+   "title": "Compute the speed |v(t)| = sqrt(x'(t)^2 + y'(t)^2) and tell speed (a scalar) from velocity (a vector)",
+   "new_element": "Speed in the plane as the magnitude of the velocity vector",
+   "cases": "v(2) = <-6, 8> (speed 10, moving left and up); v(t) = <2t, t^2 - 1>; maximum speed on an interval by calculator; units such as ft/s. No calculator unless stated.",
+   "prior": [
+    {
+     "skill": "velocity vector",
+     "topic": "subgoal:velocity-acceleration-vectors",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "magnitude of a vector (magnitude-compute)",
+     "topic": "secondary-t8-08-vectors-2d",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.vector-same-as-magnitude"
+   ],
+   "standards": [
+    "HSN-VM.A.3"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "position-from-velocity",
+   "stage": 2,
+   "order": 10,
+   "title": "Find a position from a velocity vector and an initial position: r(b) = r(a) + the integral of v(t) dt from a to b, component by component",
+   "new_element": "Integrating each velocity component and adding the known initial position",
+   "cases": "v(t) = <2t, 3t^2> with r(1) = <4, -1> gives r(3) = <12, 25>; v(t) = <2t, cos t> with r(0) = <1, 3> gives r(t) = <t^2 + 1, sin t + 3>; v(t) = <e^(-t^2), t> (calculator integral). Calculator where marked.",
+   "prior": [
+    {
+     "skill": "velocity vector",
+     "topic": "subgoal:vector-valued-velocity",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "particular antiderivatives and F(b) - F(a) (initial-condition-antiderivative, ftc-evaluate)",
+     "topic": "v2.extension.antiderivatives-and-the-fundamental-theorem-of-calculus",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "numerical integration with technology (numerical-integration-technology)",
+     "topic": "v2.extension.integral-calculus",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.vector-integral-initial-position-omitted"
+   ],
+   "standards": [
+    "MA.912.C.5.1"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "distance-traveled-parametric",
+   "stage": 2,
+   "order": 11,
+   "title": "Find the distance traveled along a parametric path on [a, b] as the integral of the speed, sqrt(x'(t)^2 + y'(t)^2), and compare it with the displacement",
+   "new_element": "Distance traveled in the plane = integral of speed, distinct from the magnitude of the displacement",
+   "cases": "x = 2 cos t, y = 2 sin t on [0, 2pi] (distance 4pi, displacement 0); x = t^2, y = t^3 on [0, 2] (about 9.073); table- or formula-given velocities with a calculator integral. Calculator unless the integrand simplifies.",
+   "prior": [
+    {
+     "skill": "speed",
+     "topic": "subgoal:speed-from-velocity",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "arc-length integral",
+     "topic": "subgoal:arc-length-from-segments",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "numerical integration with technology (numerical-integration-technology)",
+     "topic": "v2.extension.integral-calculus",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.net-change-as-total-area"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "arc-length-of-graph",
+   "stage": 2,
+   "order": 12,
+   "title": "Find the arc length of y = f(x) on [a, b] as the integral of sqrt(1 + (f'(x))^2) dx, the parametric formula with x = t",
+   "new_element": "Arc length of a function graph from the parametrization x = t, y = f(t)",
+   "cases": "y = (2/3)x^(3/2) on [0, 3] (exactly 14/3); y = x^2 on [0, 1] (about 1.479, calculator); set-up only (calculator value) for y = sin x on [0, pi]. Calculator unless exact.",
+   "prior": [
+    {
+     "skill": "parametric arc length",
+     "topic": "subgoal:distance-traveled-parametric",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.arc-length-integrand-built-from-f"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "planar-motion-analysis",
+   "stage": 3,
+   "order": 13,
+   "title": "Analyze planar motion in context: when the particle is at rest, moving left or right and up or down, and speeding up or slowing down (from the derivative of the speed), with units",
+   "new_element": "Speeding up in the plane decided by whether the speed increases, not by the signs of the acceleration components",
+   "cases": "v(t) = <t - 2, 1> at t = 1 (slowing down although both acceleration components are >= 0); at rest only when both components are 0; direction from component signs; d/dt of speed by calculator; AP free-response style with units.",
+   "prior": [
+    {
+     "skill": "velocity, acceleration and speed",
+     "topic": "subgoal:speed-from-velocity",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "speeding up or slowing down on a line from the signs of v and a (speeding-up-sign-rule)",
+     "topic": "us.functions.applications-of-derivatives-motion-related-rates-linearizati",
+     "level": "accurate",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.speeding-up-from-acceleration-sign"
+   ],
+   "standards": [
+    "MA.912.T.4.7",
+    "P.3C",
+    "HSN-VM.A.3"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "distance-vs-path-length",
+   "stage": 3,
+   "order": 14,
+   "title": "Distinguish distance traveled, the length of the traced path and the displacement when a path is traced more than once or backtracked",
+   "new_element": "Distance traveled counts retraced parts again; path length counts the set of points once",
+   "cases": "x = cos t, y = sin t on [0, 3pi] (distance 3pi, path length 2pi, displacement magnitude 2); x = sin t, y = 0 on [0, 2pi] (distance 4, path length 2, displacement 0); choosing a t-interval that traces a curve once. Calculator where needed.",
+   "prior": [
+    {
+     "skill": "distance traveled",
+     "topic": "subgoal:distance-traveled-parametric",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "identify repeated traversal of a path portion (retracing)",
+     "topic": "secondary-t8-17-parametric-equations",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.distance-traveled-equals-path-length"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "justify-repair-setups",
+   "stage": 3,
+   "order": 15,
+   "title": "Audit a complete parametric or vector solution and repair set-up errors: a missing division by dx/dt, a wrong second derivative, a missing initial position, a wrong arc-length integrand or missing units",
+   "new_element": "Checking each set-up against its definition before evaluating",
+   "cases": "AP-style worked solutions with exactly one error each; slope checked against an eliminated equation; arc length checked against a straight-line lower bound; units of speed, distance and acceleration. Calculator where marked.",
+   "prior": [
+    {
+     "skill": "parametric derivatives",
+     "topic": "subgoal:parametric-second-derivative",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "position, speed and distance",
+     "topic": "subgoal:distance-vs-path-length",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.parametric-second-derivative-ratio-of-second-derivatives",
+    "mc.calculus.arc-length-components-added"
+   ],
+   "standards": [],
+   "scope": "extension"
+  }
+ ]
+}

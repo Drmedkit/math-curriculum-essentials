@@ -1,0 +1,495 @@
+{
+ "id": "us.functions.improper-integrals",
+ "title": "Improper integrals",
+ "strand": "Functions & Trigonometry",
+ "grade": "HS",
+ "grade_note": "HS: AP Calculus BC (grades 11-12; AP CED Unit 6, topic 6.13) or college Calculus II. Beyond CCSSM, so not on-grade content.",
+ "scope": "extension",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Understand: explain an improper integral as the limit of ordinary definite integrals, over an infinite interval or up to a vertical asymptote at an endpoint, and why an unbounded region can still have finite area. Recognize hidden interior asymptotes where the Fundamental Theorem of Calculus cannot be applied directly."
+  },
+  {
+   "stage": 2,
+   "text": "Perform: evaluate improper integrals over infinite intervals and with endpoint asymptotes, state convergence with a value or divergence (to infinity or by oscillation), decide p-integrals on both kinds of interval, split integrals at interior asymptotes and over the whole real line, and finish limits that need L'Hopital's rule. Each item is marked calculator or no calculator."
+  },
+  {
+   "stage": 3,
+   "text": "Justify and apply: interpret convergent improper integrals as finite totals over unbounded time and as total probability 1, audit worked evaluations that ignore an asymptote with a sign or size argument, and (optionally) contrast finite volume with infinite area."
+  }
+ ],
+ "standards": {
+  "ccss": [],
+  "teks": [],
+  "best": [
+   "MA.912.C.1.5",
+   "MA.912.C.1.6",
+   "MA.912.C.4.4",
+   "MA.912.C.1.8",
+   "MA.912.C.4.3",
+   "MA.912.C.5.7"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t8-15-limits-intuitive-and-algebraic",
+   "from_stage": 3,
+   "to_stage": 1,
+   "to_subgoal": "infinite-interval-as-limit",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "v2.extension.antiderivatives-and-the-fundamental-theorem-of-calculus",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "infinite-interval-as-limit",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t7-08-exponential-and-logarithmic-functions",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "evaluate-endpoint-asymptote",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "us.functions.applications-of-derivatives-motion-related-rates-linearizati",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "limits-needing-lhopital",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "us.functions.integration-by-parts-and-partial-fractions",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "limits-needing-lhopital",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "us.functions.implicit-inverse-and-logarithmic-differentiation",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "doubly-infinite",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t7-18-statistical-inference-normal-distribution",
+   "from_stage": 1,
+   "to_stage": 3,
+   "to_subgoal": "improper-in-context",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  },
+  {
+   "topic": "us.functions.applications-of-integration-area-between-curves-average-valu",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "finite-volume-infinite-region",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "infinite-interval-as-limit",
+   "stage": 1,
+   "order": 1,
+   "title": "Define an integral over an infinite interval as a limit of ordinary definite integrals",
+   "new_element": "The integral from a to infinity of f(x) dx is defined as the limit, as b goes to infinity, of the integral from a to b; it converges when that limit is a finite number, so an unbounded region can have finite area",
+   "cases": "Tables of the integral from 1 to b of 1/x^2 dx = 1 - 1/b for b = 10, 100, 1000 (approaching 1) against the integral from 1 to b of 1/x dx = ln b (growing without bound); shaded unbounded regions; limit notation written out. Calculator allowed for the table only.",
+   "prior": [
+    {
+     "skill": "limits at infinity of rational, exponential and log expressions",
+     "topic": "secondary-t8-15-limits-intuitive-and-algebraic",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "evaluate F(b) - F(a) with basic antiderivatives",
+     "topic": "v2.extension.antiderivatives-and-the-fundamental-theorem-of-calculus",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.unbounded-region-infinite-area"
+   ],
+   "standards": [
+    "MA.912.C.1.5"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "unbounded-integrand-as-limit",
+   "stage": 1,
+   "order": 2,
+   "title": "Recognize an integrand that is unbounded at an endpoint and define the integral with a one-sided limit",
+   "new_element": "If f has a vertical asymptote at the endpoint x = a, the integral from a to b of f is the limit as t goes to a from the right of the integral from t to b (and similarly at b from the left)",
+   "cases": "Classify integrals with finite bounds by looking for vertical asymptotes in the formula or the graph: 1/sqrt(x) on [0, 1], 1/(x - 2)^2 on [0, 2], 1/sqrt(x) on [1, 4] (proper), ln x on (0, 1]. Write the one-sided limit with the correct side. No calculator.",
+   "prior": [
+    {
+     "skill": "infinite one-sided limits at a finite point",
+     "topic": "secondary-t8-15-limits-intuitive-and-algebraic",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "limit definition for infinite intervals",
+     "topic": "subgoal:infinite-interval-as-limit",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.finite-bounds-assumed-proper"
+   ],
+   "standards": [
+    "MA.912.C.1.6"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "interior-discontinuity",
+   "stage": 1,
+   "order": 3,
+   "title": "Locate an infinite discontinuity inside the interval and split the integral there",
+   "new_element": "A vertical asymptote strictly inside [a, b] makes the integral improper: the FTC needs f continuous on [a, b], so the integral is split at each such point into integrals with the problem at an endpoint",
+   "cases": "Find the zeros of a denominator inside the interval (1/(x^2 - 4x + 3) on [0, 4] has problems at x = 1 and x = 3); rewrite as a sum of integrals, each with one problem endpoint; no evaluation yet. No calculator.",
+   "prior": [
+    {
+     "skill": "the FTC requires a continuous integrand on the closed interval",
+     "topic": "v2.extension.antiderivatives-and-the-fundamental-theorem-of-calculus",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "endpoint improper integrals",
+     "topic": "subgoal:unbounded-integrand-as-limit",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.ftc-across-discontinuity"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "evaluate-infinite-interval",
+   "stage": 2,
+   "order": 4,
+   "title": "Evaluate integrals over an infinite interval and state convergence or divergence",
+   "new_element": "Computing the defining limit for power and exponential integrands and stating the result as \"converges to L\" or \"diverges\"",
+   "cases": "Integrals from 1 to infinity of 1/x^3 (= 1/2), from 0 to infinity of e^(-2x) (= 1/2), from 0 to infinity of 1/(x + 1)^2 (= 1), from 1 to infinity of 1/sqrt(x) (diverges), from 0 to infinity of e^(x/2) (diverges); limit notation required on every line. No calculator.",
+   "prior": [
+    {
+     "skill": "limit definition",
+     "topic": "subgoal:infinite-interval-as-limit",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "antiderivatives of powers and e^(kx)",
+     "topic": "v2.extension.antiderivatives-and-the-fundamental-theorem-of-calculus",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "limits at infinity of b^(-k) and e^(-kb)",
+     "topic": "secondary-t8-15-limits-intuitive-and-algebraic",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.infinity-as-a-number"
+   ],
+   "standards": [
+    "MA.912.C.1.5",
+    "MA.912.C.4.4"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "divergence-by-oscillation",
+   "stage": 2,
+   "order": 5,
+   "title": "Recognize divergence when the defining limit oscillates instead of growing",
+   "new_element": "An improper integral also diverges when the limit does not exist without being infinite, as for the integral from 0 to infinity of cos x dx, where sin b keeps oscillating",
+   "cases": "The integrals from 0 to infinity of cos x dx and of sin x dx (diverge by oscillation) contrasted with e^(-x) cos x, whose value is given (1/2) as a calculator check; graphs of the accumulation function from 0 to b. No calculator except the check.",
+   "prior": [
+    {
+     "skill": "evaluating the defining limit",
+     "topic": "subgoal:evaluate-infinite-interval",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.sine-converges-at-infinity"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "evaluate-endpoint-asymptote",
+   "stage": 2,
+   "order": 6,
+   "title": "Evaluate integrals whose integrand is unbounded at an endpoint",
+   "new_element": "Computing the one-sided limit for an endpoint asymptote and stating convergence or divergence",
+   "cases": "Integrals from 0 to 1 of x^(-1/2) (= 2), from 0 to 1 of 1/x (diverges), from 2 to 3 of 1/sqrt(x - 2) (= 2), from 0 to 2 of 1/(x - 2)^2 (diverges). No calculator.",
+   "prior": [
+    {
+     "skill": "one-sided limit definition",
+     "topic": "subgoal:unbounded-integrand-as-limit",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "antiderivatives of powers and 1/x",
+     "topic": "v2.extension.antiderivatives-and-the-fundamental-theorem-of-calculus",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "ln t -> -infinity as t -> 0+ (graph and end behavior of ln)",
+     "topic": "secondary-t7-08-exponential-and-logarithmic-functions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.ln-zero-treated-as-zero"
+   ],
+   "standards": [
+    "MA.912.C.1.6",
+    "MA.912.C.4.4"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "p-integrals",
+   "stage": 2,
+   "order": 7,
+   "title": "Decide convergence of p-integrals on [1, infinity) and on (0, 1]",
+   "new_element": "The p-integral facts: the integral from 1 to infinity of x^(-p) converges exactly when p > 1 (to 1/(p - 1)); the integral from 0 to 1 of x^(-p) converges exactly when p < 1 (to 1/(1 - p))",
+   "cases": "Derive both with general p, treating p = 1 separately with ln; apply to p = 1/2, 1, 3/2, 2, 0.99, 1.01 and to radical forms such as 1/(x sqrt(x)) and 1/cube-root(x). No calculator.",
+   "prior": [
+    {
+     "skill": "infinite-interval evaluation",
+     "topic": "subgoal:evaluate-infinite-interval",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "endpoint-asymptote evaluation",
+     "topic": "subgoal:evaluate-endpoint-asymptote",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.p-integral-conditions-same-on-both-ends"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "split-at-interior",
+   "stage": 2,
+   "order": 8,
+   "title": "Evaluate an integral with an interior asymptote by splitting it and requiring every piece to converge",
+   "new_element": "The split integral converges only if every piece converges, and then its value is the sum of the pieces; one divergent piece makes the whole integral diverge",
+   "cases": "Integral from -1 to 8 of x^(-1/3) dx (= -3/2 + 6 = 9/2); integral from 0 to 3 of (x - 1)^(-2/3) dx (= 3 + 3 cube-root(2), about 6.780); integrals from -1 to 1 of 1/x^2 and of 1/x^3 (diverge). No calculator except the final decimal.",
+   "prior": [
+    {
+     "skill": "splitting at interior asymptotes",
+     "topic": "subgoal:interior-discontinuity",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "endpoint-asymptote evaluation",
+     "topic": "subgoal:evaluate-endpoint-asymptote",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.opposite-divergent-pieces-cancel"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "doubly-infinite",
+   "stage": 2,
+   "order": 9,
+   "title": "Evaluate an integral over the whole real line by splitting it at a point",
+   "new_element": "The integral from -infinity to infinity is the integral from -infinity to c plus the integral from c to infinity, and both must converge separately; the symmetric limit of the integral from -b to b is not the definition",
+   "cases": "Integral of x e^(-x^2) over the real line (= -1/2 + 1/2 = 0); integral of 1/(1 + x^2) (= pi, uses arctan); integral of x dx (diverges although the integral from -b to b is 0 for every b). No calculator.",
+   "prior": [
+    {
+     "skill": "infinite-interval evaluation",
+     "topic": "subgoal:evaluate-infinite-interval",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "divergent pieces do not cancel",
+     "topic": "subgoal:split-at-interior",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "antiderivative of 1/(1 + x^2) is arctan x",
+     "topic": "us.functions.implicit-inverse-and-logarithmic-differentiation",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.opposite-divergent-pieces-cancel"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "limits-needing-lhopital",
+   "stage": 2,
+   "order": 10,
+   "title": "Finish improper integrals whose defining limit is an indeterminate form",
+   "new_element": "Evaluating the defining limit when it is an indeterminate form, such as b e^(-b) or (ln b)/b, with L'Hopital's rule (or with arctan b -> pi/2)",
+   "cases": "Integral from 0 to infinity of x e^(-x) dx (= 1, antiderivative by parts); integral from 1 to infinity of (ln x)/x^2 dx (= 1); integral from 0 to infinity of 1/(1 + x^2) dx (= pi/2); integral from 0 to 1 of ln x dx (= -1: endpoint asymptote, antiderivative x ln x - x by parts, and t ln t -> 0 found by rewriting it as (ln t)/(1/t)). Antiderivatives by parts are supplied or done with us.functions.integration-by-parts-and-partial-fractions. No calculator.",
+   "prior": [
+    {
+     "skill": "infinite-interval evaluation",
+     "topic": "subgoal:evaluate-infinite-interval",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "endpoint-asymptote evaluation",
+     "topic": "subgoal:evaluate-endpoint-asymptote",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "L'Hopital's rule for infinity/infinity forms",
+     "topic": "us.functions.applications-of-derivatives-motion-related-rates-linearizati",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "integration by parts",
+     "topic": "us.functions.integration-by-parts-and-partial-fractions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.indeterminate-form-given-a-value"
+   ],
+   "standards": [
+    "MA.912.C.1.8"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "improper-in-context",
+   "stage": 3,
+   "order": 11,
+   "title": "Interpret a convergent improper integral as a finite total in context",
+   "new_element": "A convergent improper integral of a rate is a finite total accumulated over unbounded time, and a probability density has total area 1 over its whole domain",
+   "cases": "Water released at 50e^(-0.1t) gallons per hour forever (total 500 gallons); radioactive emission; find k so that k e^(-3x) on [0, infinity) is a density (k = 3); fraction of the total released after time T. Units on every answer. No calculator, or calculator for decimals.",
+   "prior": [
+    {
+     "skill": "evaluating improper integrals",
+     "topic": "subgoal:evaluate-infinite-interval",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "a density curve has total area 1",
+     "topic": "secondary-t7-18-statistical-inference-normal-distribution",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.unbounded-region-infinite-area"
+   ],
+   "standards": [
+    "MA.912.C.4.3"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "audit-ftc-misuse",
+   "stage": 3,
+   "order": 12,
+   "title": "Audit a worked improper-integral evaluation and check it for reasonableness",
+   "new_element": "Auditing a worked evaluation for an unchecked asymptote or an invalid limit step, backed by a sign or size argument (a positive integrand cannot give a negative value)",
+   "cases": "The integral from -1 to 1 of 1/x^2 dx \"= -2\"; the integral from 0 to pi of sec^2 x dx \"= tan pi - tan 0 = 0\" (asymptote at pi/2); the integral from 0 to 2 of 1/(x - 1) dx \"= 0\". The error is named and the correct conclusion (diverges) given. No calculator.",
+   "prior": [
+    {
+     "skill": "interior asymptotes",
+     "topic": "subgoal:split-at-interior",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.ftc-across-discontinuity"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "finite-volume-infinite-region",
+   "stage": 3,
+   "order": 13,
+   "title": "Compute the finite volume of a solid made from an unbounded region (optional transfer)",
+   "new_element": "An unbounded region can generate a solid of revolution with finite volume even when the region's own area is infinite (Gabriel's horn)",
+   "cases": "Optional transfer item: rotate the region under y = 1/x, x >= 1, about the x-axis: volume = pi times the integral from 1 to infinity of 1/x^2 dx = pi, while the area (the integral from 1 to infinity of 1/x dx) diverges; also y = e^(-x), x >= 0 (volume pi/2). No calculator.",
+   "prior": [
+    {
+     "skill": "disc method",
+     "topic": "us.functions.applications-of-integration-area-between-curves-average-valu",
+     "level": "accurate",
+     "role": "transfer"
+    },
+    {
+     "skill": "p-integrals",
+     "topic": "subgoal:p-integrals",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.unbounded-region-infinite-area"
+   ],
+   "standards": [
+    "MA.912.C.5.7"
+   ],
+   "scope": "extension"
+  }
+ ]
+}

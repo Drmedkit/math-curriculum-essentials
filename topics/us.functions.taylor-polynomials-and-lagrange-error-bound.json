@@ -1,0 +1,440 @@
+{
+ "id": "us.functions.taylor-polynomials-and-lagrange-error-bound",
+ "title": "Taylor polynomials and the Lagrange error bound",
+ "strand": "Functions & Trigonometry",
+ "grade": "HS",
+ "grade_note": "HS: AP Calculus BC (grades 11-12; AP CED Unit 10, topics 10.11-10.12, with the alternating-series bound of 10.10) or college Calculus II. Beyond CCSSM, so not on-grade content.",
+ "scope": "extension",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Understand: explain the tangent line as the degree-1 Taylor polynomial, explain why matching f and its first n derivatives at a forces the coefficients f^(k)(a)/k!, and explain from graphs and tables that a Taylor polynomial is usually most accurate near its center and that a higher degree does not help at every x."
+  },
+  {
+   "stage": 2,
+   "text": "Perform: without a calculator, write Maclaurin polynomials of e^x, sin x, cos x, 1/(1 - x) and ln(1 + x) and Taylor polynomials about a != 0; build P_n from a table of derivatives and read derivative values back from coefficients; approximate f(x0); state the Lagrange bound, choose a valid M on the whole interval, compute the bound and find the degree needed for a tolerance."
+  },
+  {
+   "stage": 3,
+   "text": "Justify and apply: choose between the alternating-series bound and the Lagrange bound, decide whether an estimate is an over- or underestimate, and write a complete error argument in context that reports an estimate with a guaranteed interval rather than an exact value."
+  }
+ ],
+ "standards": {
+  "ccss": [],
+  "teks": [],
+  "best": [
+   "MA.912.C.2.7",
+   "MA.912.C.3.2"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "us.functions.applications-of-derivatives-motion-related-rates-linearizati",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "degree-one-taylor",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "v2.extension.derivative-techniques",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "match-derivatives-coefficients",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t7-16-probability-counting-permutations-and-combinations",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "match-derivatives-coefficients",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "us.functions.alternating-series-ratio-test-and-absolute-convergence",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "alternating-vs-lagrange",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "v2.extension.derivative-tests-curve-sketching-and-optimization",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "choose-m-compute-bound",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "us.functions.applications-of-derivatives-motion-related-rates-linearizati",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "over-under-estimate",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "degree-one-taylor",
+   "stage": 1,
+   "order": 1,
+   "title": "Read the tangent-line approximation L(x) = f(a) + f'(a)(x - a) as the degree-1 Taylor polynomial P1, which matches the value and the slope of f at x = a",
+   "new_element": "P1 as the polynomial of degree at most 1 that matches f(a) and f'(a) at the center a",
+   "cases": "e^x about 0 (1 + x); sin x about 0 (x); sqrt(x) about 4 (2 + (x - 4)/4); ln x about 1 (x - 1); check P1(a) = f(a) and P1'(a) = f'(a) by substitution and differentiation. No calculator.",
+   "prior": [
+    {
+     "skill": "tangent-line equation and approximation at x = a (tangent-line-approximation)",
+     "topic": "us.functions.applications-of-derivatives-motion-related-rates-linearizati",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "local linearity: the tangent line stays close to the curve near a (local-linearity-meaning)",
+     "topic": "us.functions.applications-of-derivatives-motion-related-rates-linearizati",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.linearization-uses-x-not-base-point"
+   ],
+   "standards": [
+    "MA.912.C.3.2"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "match-derivatives-coefficients",
+   "stage": 1,
+   "order": 2,
+   "title": "Explain why the degree-n Taylor polynomial about a has coefficient f^(k)(a)/k! on (x - a)^k: P_n matches f and its first n derivatives at a",
+   "new_element": "Matching the k-th derivative at a forces c_k = f^(k)(a)/k!, because the k-th derivative of c_k (x - a)^k at a is k! c_k",
+   "cases": "Differentiate c3 x^3 three times to get 6 c3 = 3! c3; build P2 for cos x about 0 (1 - x^2/2) and P3 for e^x about 0 by matching; include k = 0 (0! = 1) and k = 1 (1! = 1). Derivative values supplied or easy (powers, e^x, sin, cos). No calculator.",
+   "prior": [
+    {
+     "skill": "degree-1 case: matching value and slope",
+     "topic": "subgoal:degree-one-taylor",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "second, third and nth derivatives by repeated differentiation (higher-order-derivatives)",
+     "topic": "v2.extension.derivative-techniques",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "factorial notation, including 0! = 1 (factorial-notation)",
+     "topic": "secondary-t7-16-probability-counting-permutations-and-combinations",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.taylor-coefficient-missing-factorial"
+   ],
+   "standards": [
+    "MA.912.C.2.7"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "accuracy-near-center",
+   "stage": 1,
+   "order": 3,
+   "title": "Explain from graphs and tables that a Taylor polynomial is usually most accurate near its center, and that a higher degree helps near the center but not at every x",
+   "new_element": "Taylor-polynomial error depends on the distance from the center as well as on the degree",
+   "cases": "Graphs of cos x with P2, P4 and P6 about 0 on [-2pi, 2pi]; tables of |e^x - P_n(x)| at x = 0.1, 1 and 3 for n = 1, 2, 3; cos x at x = 6, where P4 (37) is farther from cos 6 (about 0.960) than P2 (-17); ln(1 + x) about 0 at x = 1.5, where the errors of P2, P4, P6 grow. All polynomials are supplied; students compare errors only. Calculator or graphing technology for the tables.",
+   "prior": [
+    {
+     "skill": "the degree-n Taylor polynomial",
+     "topic": "subgoal:match-derivatives-coefficients",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "a tangent-line estimate gets worse away from the base point",
+     "topic": "us.functions.applications-of-derivatives-motion-related-rates-linearizati",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.higher-degree-taylor-always-more-accurate",
+    "mc.calculus.tangent-estimate-good-at-any-distance"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "maclaurin-standard-polynomials",
+   "stage": 2,
+   "order": 4,
+   "title": "Write Maclaurin polynomials of e^x, sin x, cos x, 1/(1 - x) and ln(1 + x) of a stated degree from their derivative patterns",
+   "new_element": "Generating P_n at a = 0 from the repeating derivative patterns of the five standard functions (only odd powers for sin x, only even powers for cos x)",
+   "cases": "Degrees 1 to 6; \"degree n\" means terms up to x^n, so the degree-4 polynomial of sin x is x - x^3/6; the coefficient of x^k in each pattern (1/k!, alternating signs, 1, (-1)^(k+1)/k); no calculator.",
+   "prior": [
+    {
+     "skill": "coefficient f^(k)(0)/k!",
+     "topic": "subgoal:match-derivatives-coefficients",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "derivatives of e^x, sin x, cos x, ln x and powers (exp-log-derivatives, trig-derivatives)",
+     "topic": "v2.extension.derivative-techniques",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.taylor-degree-confused-with-term-count"
+   ],
+   "standards": [
+    "MA.912.C.2.7"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "taylor-about-a",
+   "stage": 2,
+   "order": 5,
+   "title": "Write a Taylor polynomial about a center a != 0 in powers of (x - a)",
+   "new_element": "Evaluating the derivatives at x = a and keeping the powers as (x - a)^k",
+   "cases": "ln x about 1: (x - 1) - (x - 1)^2/2 + (x - 1)^3/3; e^x about 2; sqrt(x) about 4 to degree 2: 2 + (x - 4)/4 - (x - 4)^2/64; cos x about pi/3. Leave (x - a)^k unexpanded. No calculator.",
+   "prior": [
+    {
+     "skill": "Maclaurin polynomials from derivative patterns",
+     "topic": "subgoal:maclaurin-standard-polynomials",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.taylor-center-offset-ignored"
+   ],
+   "standards": [
+    "MA.912.C.2.7"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "coefficients-from-table",
+   "stage": 2,
+   "order": 6,
+   "title": "Build P_n from a table of derivative values at a, and read a derivative value back from a coefficient: f^(k)(a) = k! c_k",
+   "new_element": "The reverse direction: a coefficient of (x - a)^k gives f^(k)(a) = k! times that coefficient",
+   "cases": "Tables f(1) = 3, f'(1) = -2, f''(1) = 5, f'''(1) = -12 give 3 - 2(x - 1) + (5/2)(x - 1)^2 - 2(x - 1)^3; from a given P_n read f''(a) and f'''(a), and the concavity of f at a from the sign of c2; AP-style function known only by a table. No calculator.",
+   "prior": [
+    {
+     "skill": "Taylor polynomial about a",
+     "topic": "subgoal:taylor-about-a",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.taylor-coefficient-read-as-derivative"
+   ],
+   "standards": [
+    "MA.912.C.2.7"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "approximate-with-taylor",
+   "stage": 2,
+   "order": 7,
+   "title": "Approximate f(x0) with P_n(x0), choosing the polynomial about a center near x0, and compare with a calculator value",
+   "new_element": "P_n(x0) as an estimate of f(x0), with x0 - a substituted for (x - a)",
+   "cases": "e^0.2 with P3 about 0 (1.221333 vs 1.221403); ln 1.2 with P3 about 0; sqrt(4.1) with P2 about 4; f(1.1) from a table-built P3 about 1; decimals to 3 or more places; calculator only for the comparison value.",
+   "prior": [
+    {
+     "skill": "Taylor polynomials about 0 and about a",
+     "topic": "subgoal:taylor-about-a",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "polynomial from a table",
+     "topic": "subgoal:coefficients-from-table",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.taylor-center-offset-ignored",
+    "mc.quadratic-polynomial.approximation-as-exact"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "lagrange-bound-statement",
+   "stage": 2,
+   "order": 8,
+   "title": "State the Lagrange error bound |f(x) - P_n(x)| <= M |x - a|^(n+1)/(n+1)! and identify its parts for a given estimate",
+   "new_element": "The Lagrange bound: the (n+1)-th derivative, bounded by M on the interval between a and x, the power n + 1 and the factorial (n + 1)!; the bound comes from f(x) - P_n(x) = f^(n+1)(z)/(n+1)! (x - a)^(n+1) for some z between a and x",
+   "cases": "For P2 about 0 at x = 0.3: bound f''' on [0, 0.3], power 3, 3!; for P3 about 1 at x = 1.5: bound f^(4) on [1, 1.5]; M supplied in this sub-goal (\"|f^(4)(x)| <= 12 on [1, 1.5]\"); no calculator beyond arithmetic.",
+   "prior": [
+    {
+     "skill": "degree of a Taylor polynomial and its coefficients",
+     "topic": "subgoal:coefficients-from-table",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "an estimate P_n(x0)",
+     "topic": "subgoal:approximate-with-taylor",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.lagrange-wrong-derivative-order"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "choose-m-compute-bound",
+   "stage": 2,
+   "order": 9,
+   "title": "Choose a valid M for the Lagrange bound by bounding |f^(n+1)| on the whole interval between a and x, and compute the bound",
+   "new_element": "M must bound the (n+1)-th derivative on the entire interval between the center and x, not only at the center",
+   "cases": "|sin^(k)| and |cos^(k)| <= 1 everywhere; e^x on [0, 0.5] with M = e^0.5 < 1.65 (or 2); |f^(4)| = 6/(1 + x)^4 <= 6 on [0, 0.2] for ln(1 + x); M given in a table problem. Bound to 3 significant digits with a calculator.",
+   "prior": [
+    {
+     "skill": "the Lagrange bound and its parts",
+     "topic": "subgoal:lagrange-bound-statement",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "maximum of |g| on a closed interval from monotonicity (increasing-decreasing analysis)",
+     "topic": "v2.extension.derivative-tests-curve-sketching-and-optimization",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.lagrange-bound-at-center-only"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "degree-for-tolerance",
+   "stage": 2,
+   "order": 10,
+   "title": "Find the least degree n for which the Lagrange bound guarantees a stated tolerance",
+   "new_element": "Solving the bound inequality M |x - a|^(n+1)/(n+1)! < tolerance for n by testing successive n",
+   "cases": "e within 0.001 using M = 3 on [0, 1] (n = 6); sin(0.5) within 0.0001 (n = 5); ln(1.2) within 0.001; tables of n, the bound, and whether it meets the tolerance. Calculator.",
+   "prior": [
+    {
+     "skill": "computing a Lagrange bound with a valid M",
+     "topic": "subgoal:choose-m-compute-bound",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.lagrange-wrong-derivative-order"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "alternating-vs-lagrange",
+   "stage": 3,
+   "order": 11,
+   "title": "Choose between the alternating series error bound and the Lagrange bound for a Taylor estimate, and justify the choice",
+   "new_element": "The choice rule: the next-term bound applies only when P_n(x0) is a partial sum of an alternating series whose terms decrease in absolute value to 0; otherwise use Lagrange",
+   "cases": "sin(0.2) and cos(0.4) (both bounds available); e^(-0.5) (alternating); e^0.5 and e^0.3 (terms all positive: Lagrange only); a function known only by derivative bounds (Lagrange only). Calculator for values.",
+   "prior": [
+    {
+     "skill": "Lagrange bound with a valid M",
+     "topic": "subgoal:choose-m-compute-bound",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "alternating series error bound |S - S_n| <= b_(n+1) and its conditions (stage 2)",
+     "topic": "us.functions.alternating-series-ratio-test-and-absolute-convergence",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.next-term-bound-without-alternation"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "over-under-estimate",
+   "stage": 3,
+   "order": 12,
+   "title": "Decide whether a Taylor estimate is an overestimate or an underestimate, from the sign of the first omitted term of an alternating series or the sign of the remainder f^(n+1)(z)(x - a)^(n+1)/(n+1)!",
+   "new_element": "The sign of the remainder f^(n+1)(z)(x - a)^(n+1)/(n+1)! (the sign of f^(n+1) when x > a) decides over- or underestimate",
+   "cases": "sin(0.5) with P3 (underestimate: first omitted term +x^5/120 > 0); cos(0.4) with P2; e^x with any P_n at x > 0 (always an underestimate since f^(n+1) > 0 and x - a > 0); e^x with P2 at x = -0.5 (P2 = 0.625 > e^(-0.5), about 0.607: an overestimate, because (x - a)^3 < 0); P1 cases reviewed through concavity. No calculator for the decision; calculator to confirm.",
+   "prior": [
+    {
+     "skill": "choice of error-bound method",
+     "topic": "subgoal:alternating-vs-lagrange",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "over- or underestimate of a tangent-line approximation from the sign of f'' (over-under-from-concavity)",
+     "topic": "us.functions.applications-of-derivatives-motion-related-rates-linearizati",
+     "level": "accurate",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.tangent-error-from-slope-not-concavity"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "justify-approximation-claim",
+   "stage": 3,
+   "order": 13,
+   "title": "Write a complete justification of an approximation claim in context: the estimate, the bound with its conditions, and what the bound does and does not tell about the true value",
+   "new_element": "Reporting an estimate with a guaranteed interval (estimate ± bound) instead of an exact value or an exact error",
+   "cases": "AP-style table function (temperature of a drink, f(1.2) from P2 about 1 with |f'''| <= 6 on [1, 1.2]); a claim \"P3 approximates ln 1.2 to within 0.001\": confirm or refute; units in the conclusion. Calculator for arithmetic.",
+   "prior": [
+    {
+     "skill": "over- or underestimate",
+     "topic": "subgoal:over-under-estimate",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Lagrange or alternating bound",
+     "topic": "subgoal:alternating-vs-lagrange",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.error-bound-treated-as-actual-error",
+    "mc.quadratic-polynomial.approximation-as-exact"
+   ],
+   "standards": [],
+   "scope": "extension"
+  }
+ ]
+}

@@ -1,0 +1,427 @@
+{
+ "id": "us.functions.alternating-series-ratio-test-and-absolute-convergence",
+ "title": "Infinite series II: alternating series, ratio test, absolute and conditional convergence",
+ "strand": "Functions & Trigonometry",
+ "grade": "HS",
+ "grade_note": "HS: AP Calculus BC (grades 11-12; AP CED Unit 10, topics 10.7-10.10) or college Calculus II. Beyond CCSSM, so not on-grade content.",
+ "scope": "extension",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Understand: recognize alternating series and explain the alternating series test with the bracketing picture of partial sums; distinguish absolute from conditional convergence and explain why absolute convergence implies convergence; explain the ratio test as a comparison with a geometric series and why L = 1 gives no conclusion."
+  },
+  {
+   "stage": 2,
+   "text": "Perform: apply the alternating series test with both conditions verified, bound the error of an alternating partial sum and decide whether it over- or underestimates, find the number of terms needed for an accuracy, apply the ratio test to terms with factorials and powers, switch tests when L = 1, and classify series as absolutely convergent, conditionally convergent or divergent. Each item is marked calculator or no calculator."
+  },
+  {
+   "stage": 3,
+   "text": "Justify and apply: choose a test from the structure of the terms across all series tests, write complete AP-style justifications, and (optionally) explain why reordering a conditionally convergent series can change its sum."
+  }
+ ],
+ "standards": {
+  "ccss": [],
+  "teks": [],
+  "best": []
+ },
+ "requires": [
+  {
+   "topic": "us.functions.series-convergence-nth-term-integral-p-series-and-comparison",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "alternating-form",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t8-15-limits-intuitive-and-algebraic",
+   "from_stage": 3,
+   "to_stage": 1,
+   "to_subgoal": "ast-conditions",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "us.functions.series-convergence-nth-term-integral-p-series-and-comparison",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "absolute-conditional-meaning",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary.infinite-geometric-series-and-convergence",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "ratio-test-idea",
+   "kind": "required",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "v2.extension.derivative-tests-curve-sketching-and-optimization",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "apply-ast",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t7-16-probability-counting-permutations-and-combinations",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "ratio-test-compute",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "us.functions.series-convergence-nth-term-integral-p-series-and-comparison",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "test-strategy",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "alternating-form",
+   "stage": 1,
+   "order": 1,
+   "title": "Recognize an alternating series and identify b_n",
+   "new_element": "An alternating series has the form of the sum of (-1)^n b_n (or (-1)^(n+1) b_n) with b_n > 0, so consecutive terms have opposite signs; b_n is the size of the terms",
+   "cases": "Series of (-1)^(n+1)/n, (-1)^n n/(n^2 + 1), cos(n pi)/sqrt(n) (cos(n pi) = (-1)^n), (-1)^n/2^n (also geometric); non-examples sin(n)/n (signs +, +, +, -, -, ...) and (-1)^(2n)/n (all positive). No calculator except evaluating sin n.",
+   "prior": [
+    {
+     "skill": "series and partial sums",
+     "topic": "us.functions.series-convergence-nth-term-integral-p-series-and-comparison",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.any-sign-change-called-alternating"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "ast-conditions",
+   "stage": 1,
+   "order": 2,
+   "title": "State the alternating series test and explain it with the bracketing picture of partial sums",
+   "new_element": "Alternating series test: if b_n is (eventually) decreasing and lim b_n = 0, the alternating series converges; its partial sums step back and forth and bracket the sum",
+   "cases": "Number-line plot of S_1 to S_6 of the series of (-1)^(n+1)/n (1, 0.5, 0.833, 0.583, 0.783, 0.617) closing in on ln 2 (about 0.693); why both conditions are needed (b_n = 1 + 1/n decreases but does not approach 0). The AST proves convergence only; failing it does not prove divergence. No calculator except the plot values.",
+   "prior": [
+    {
+     "skill": "alternating form",
+     "topic": "subgoal:alternating-form",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "limits as n -> infinity",
+     "topic": "secondary-t8-15-limits-intuitive-and-algebraic",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.ast-one-condition-only"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "absolute-conditional-meaning",
+   "stage": 1,
+   "order": 3,
+   "title": "Define absolute and conditional convergence and explain why absolute convergence implies convergence",
+   "new_element": "Absolute convergence (the series of |a_n| converges) implies convergence; conditional convergence means the series converges but the series of |a_n| diverges",
+   "cases": "Series of (-1)^(n+1)/n^2 (absolutely convergent), (-1)^(n+1)/n (conditionally convergent), sin(n)/n^2 (absolutely convergent by comparing |a_n| <= 1/n^2, although its signs are not alternating); why the converse fails. No calculator.",
+   "prior": [
+    {
+     "skill": "p-series and comparison tests for positive series",
+     "topic": "us.functions.series-convergence-nth-term-integral-p-series-and-comparison",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "alternating series test",
+     "topic": "subgoal:ast-conditions",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.absolute-divergence-implies-divergence"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "ratio-test-idea",
+   "stage": 1,
+   "order": 4,
+   "title": "Explain the ratio test as a comparison with a geometric series",
+   "new_element": "Ratio test: with L = lim |a_(n+1)/a_n|, L < 1 gives absolute convergence, L > 1 (or infinity) gives divergence and L = 1 gives no conclusion, because the terms eventually behave like a geometric series with ratio about L",
+   "cases": "Check on geometric series (L = |r|); compute L for the series of 1/n and of 1/n^2 (both L = 1, one diverges and one converges). No calculator.",
+   "prior": [
+    {
+     "skill": "geometric series converge exactly when |r| < 1",
+     "topic": "secondary.infinite-geometric-series-and-convergence",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "absolute convergence",
+     "topic": "subgoal:absolute-conditional-meaning",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.ratio-test-one-treated-as-decisive"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "apply-ast",
+   "stage": 2,
+   "order": 5,
+   "title": "Apply the alternating series test, verifying both conditions",
+   "new_element": "Verifying the two AST conditions algebraically: decreasing from b_(n+1) <= b_n or from the derivative of b(x), from which n on, and lim b_n = 0",
+   "cases": "Series of (-1)^n/sqrt(n); (-1)^n n/(n^2 + 1) (b(x) = x/(x^2 + 1) decreasing for x >= 1); (-1)^n ln(n)/n from n = 2 (decreasing for n >= 3; lim ln(n)/n = 0 supplied); failing case (-1)^n n/(n + 1) (diverges by the nth-term test). No calculator.",
+   "prior": [
+    {
+     "skill": "AST conditions",
+     "topic": "subgoal:ast-conditions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "decreasing from the sign of the derivative",
+     "topic": "v2.extension.derivative-tests-curve-sketching-and-optimization",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.ast-one-condition-only"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "ast-error-bound",
+   "stage": 2,
+   "order": 6,
+   "title": "Bound the error of an alternating partial sum and tell whether it is too large or too small",
+   "new_element": "Alternating series error bound: |S - S_n| <= b_(n+1), the first omitted term, and S - S_n has the sign of that first omitted term",
+   "cases": "S_4 of the series of (-1)^(n+1)/n^2 (0.7986) for the sum pi^2/12 (about 0.8225): bound 1/25 = 0.04, actual error about 0.024, S_4 too small because the next term is positive; S_5 of the series of (-1)^(n+1)/n. Calculator for decimals.",
+   "prior": [
+    {
+     "skill": "AST conditions hold",
+     "topic": "subgoal:apply-ast",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.alternating-bound-uses-last-included-term"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "terms-needed",
+   "stage": 2,
+   "order": 7,
+   "title": "Find how many terms guarantee a given accuracy for an alternating series",
+   "new_element": "Solving b_(n+1) < tolerance for the least n so that S_n is within the tolerance of the sum",
+   "cases": "Series of (-1)^(n+1)/n^2 with error < 0.01 (n = 10 terms); (-1)^(n+1)/n^3 with error < 0.001 (n = 10); (-1)^(n+1)/sqrt(n) with error < 0.1 (n = 100 terms). Indexing stated in each item. Calculator allowed.",
+   "prior": [
+    {
+     "skill": "alternating error bound",
+     "topic": "subgoal:ast-error-bound",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.alternating-bound-uses-last-included-term"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "ratio-test-compute",
+   "stage": 2,
+   "order": 8,
+   "title": "Apply the ratio test with factorials and powers",
+   "new_element": "Simplifying |a_(n+1)/a_n| with factorials and exponentials ((n + 1)!/n! = n + 1, (2n + 2)!/(2n)! = (2n + 2)(2n + 1), 3^(n+1)/3^n = 3) and finding the limit L",
+   "cases": "Series of n/3^n (L = 1/3), 2^n/n! (L = 0), n!/10^n (L = infinity, diverges), (2n)!/(n!)^2 (L = 4, diverges), n!/n^n (L = 1/e, with (1 + 1/n)^n -> e supplied). No calculator.",
+   "prior": [
+    {
+     "skill": "ratio test meaning",
+     "topic": "subgoal:ratio-test-idea",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "factorial notation and cancelling common factorial tails",
+     "topic": "secondary-t7-16-probability-counting-permutations-and-combinations",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "limits at infinity",
+     "topic": "secondary-t8-15-limits-intuitive-and-algebraic",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.factorial-ratio-misreduced"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "ratio-inconclusive-switch",
+   "stage": 2,
+   "order": 9,
+   "title": "Switch tests when the ratio test gives L = 1",
+   "new_element": "Recognizing L = 1 (typical for rational and algebraic terms) as no conclusion and switching to p-series, comparison or the AST",
+   "cases": "Series of (n + 1)/(n^3 + 2) (L = 1; limit comparison with 1/n^2, converges); (-1)^n/sqrt(n) (L = 1; AST, converges); n/(n^2 + 1) (L = 1; limit comparison with 1/n, diverges). No calculator.",
+   "prior": [
+    {
+     "skill": "ratio test",
+     "topic": "subgoal:ratio-test-compute",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "comparison tests and p-series",
+     "topic": "us.functions.series-convergence-nth-term-integral-p-series-and-comparison",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.ratio-test-one-treated-as-decisive"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "classify-convergence-type",
+   "stage": 2,
+   "order": 10,
+   "title": "Classify a series as absolutely convergent, conditionally convergent or divergent",
+   "new_element": "The classification procedure: test the series of |a_n| first; if it diverges, test the series of a_n itself (usually with the AST)",
+   "cases": "Series of (-1)^n/n^(3/2) (absolute), (-1)^n/sqrt(n) (conditional), (-1)^n n/(n + 1) (divergent), (-1)^n n/(n^2 + 1) (conditional), (-1)^n n^2/2^n (absolute, ratio test). No calculator.",
+   "prior": [
+    {
+     "skill": "absolute vs conditional",
+     "topic": "subgoal:absolute-conditional-meaning",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "AST",
+     "topic": "subgoal:apply-ast",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "ratio test",
+     "topic": "subgoal:ratio-inconclusive-switch",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.absolute-divergence-implies-divergence"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "test-strategy",
+   "stage": 3,
+   "order": 11,
+   "title": "Choose a convergence test from the structure of the terms",
+   "new_element": "Choosing among all series tests (geometric, nth-term, p-series, direct and limit comparison, integral, AST, ratio) from the structure of the terms before computing",
+   "cases": "Interleaved sets of 10: factorials or exponentials (ratio), rational or algebraic terms (p-series or comparison), alternating signs (absolute value first, then AST), terms with an easy antiderivative such as 1/(n ln n) (integral), terms not tending to 0 (nth-term first). No calculator.",
+   "prior": [
+    {
+     "skill": "tests of the first series topic",
+     "topic": "us.functions.series-convergence-nth-term-integral-p-series-and-comparison",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "classification",
+     "topic": "subgoal:classify-convergence-type",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.one-test-for-every-series"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "full-justification",
+   "stage": 3,
+   "order": 12,
+   "title": "Write a complete justification for an alternating, ratio or classification conclusion",
+   "new_element": "An AP-style justification for these tests: the AST with b_n > 0, decreasing and limit 0 all shown; the ratio test with L computed; the classification with both the absolute-value series and the series itself addressed",
+   "cases": "Score and repair sample justifications: \"converges by AST because the terms go to 0\", \"L < 1\" without computing L, \"conditionally convergent\" without showing the absolute-value series diverges. No calculator.",
+   "prior": [
+    {
+     "skill": "test strategy",
+     "topic": "subgoal:test-strategy",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.ast-one-condition-only"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "rearrangement-order-matters",
+   "stage": 3,
+   "order": 13,
+   "title": "Explain why reordering a conditionally convergent series can change its sum (understanding only)",
+   "new_element": "For a conditionally convergent series the sum depends on the order of the terms (a rearrangement can have a different sum); for an absolutely convergent series every rearrangement has the same sum",
+   "cases": "Optional, understanding only: 1 - 1/2 + 1/3 - 1/4 + ... = ln 2, while the rearrangement 1 - 1/2 - 1/4 + 1/3 - 1/6 - 1/8 + 1/5 - ... grouped in threes equals half of the original series, ln 2 / 2. Not scored as computation. No calculator.",
+   "prior": [
+    {
+     "skill": "absolute vs conditional",
+     "topic": "subgoal:classify-convergence-type",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.infinite-sum-order-irrelevant"
+   ],
+   "standards": [],
+   "scope": "extension"
+  }
+ ]
+}

@@ -4,10 +4,10 @@ A machine-readable map of school mathematics from Kindergarten to high school:
 
 | | Count |
 |---|---|
-| Topics | 406 |
-| Sub-goals (ordered steps inside a topic) | 7,843 |
-| Dependency links between topics | 3,042 |
-| Misconceptions (catalog of known wrong ideas) | 6,168 |
+| Topics | 422 |
+| Sub-goals (ordered steps inside a topic) | 8,078 |
+| Dependency links between topics | 3,198 |
+| Misconceptions (catalog of known wrong ideas) | 6,327 |
 
 Every topic is aligned to US standards: Common Core (CCSSM), Texas (TEKS) and Florida (B.E.S.T.).
 Grades run from K to 8 plus high school (`HS`, including Precalculus, Calculus/AP and Personal Financial Literacy).
@@ -54,7 +54,7 @@ level, before a stage or sub-goal of this topic:
 
 | Field | Values |
 |---|---|
-| `kind` | `required` (2,466) or `recommended` (576) |
+| `kind` | `required` (2,583) or `recommended` (615) |
 | `level` | `understood` < `accurate` < `fluent` < `automatic`: how far the earlier topic must be mastered |
 | `role` | `component` (used directly inside the new skill), `foundation` (the idea it builds on), `transfer` (applied in a new context) |
 | `from_stage` / `to_stage` / `to_subgoal` | which stage of the earlier topic, and which stage or sub-goal of this topic needs it |

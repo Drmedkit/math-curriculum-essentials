@@ -132,6 +132,15 @@
    "kind": "required",
    "role": "component",
    "level": "accurate"
+  },
+  {
+   "topic": "us.statistics.two-way-tables-relative-frequencies-and-segmented-bar-graphs",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "bayes-theorem",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
   }
  ],
  "subgoals": [
@@ -1202,6 +1211,122 @@
     "G.13E"
    ],
    "scope": "core"
+  },
+  {
+   "id": "total-probability",
+   "stage": 3,
+   "order": 29,
+   "title": "Find P(B) by adding the probabilities of every tree path that ends in B (law of total probability)",
+   "new_element": "P(B) = P(A)P(B|A) + P(not A)P(B|not A), and more generally the sum over a partition of the first stage",
+   "cases": "Optional (+)/AP extension, never required by core content. Cases: (a) two-branch first stage (has the condition / does not); (b) a three-way partition (three machines make 50%, 30% and 20% of the bolts with defect rates 1%, 2% and 3%); (c) data as percents, decimals or a tree; (d) an expected-count check out of 1,000 or 10,000. Calculator allowed.",
+   "prior": [
+    {
+     "skill": "multiplication rule with conditional branch probabilities",
+     "topic": "subgoal:multiplication-rule-given-probabilities",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "addition rule for disjoint events",
+     "topic": "subgoal:addition-rule",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "mutually exclusive events",
+     "topic": "subgoal:mutually-exclusive-definition",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.total-probability-unweighted-rates"
+   ],
+   "standards": [
+    "HSS-CP.B.8",
+    "MA.912.DP.4.8"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "bayes-theorem",
+   "stage": 3,
+   "order": 30,
+   "title": "Reverse a two-stage tree with Bayes' theorem: P(A|B) = P(A)P(B|A) / P(B)",
+   "new_element": "Bayes' theorem as the share of the B-paths that pass through A: one path probability divided by the total probability of B",
+   "cases": "Optional (+)/AP extension. Cases: (a) medical screening (prevalence, sensitivity P(positive | condition), false-positive rate P(positive | no condition)); (b) which machine made a defective bolt (three branches); (c) a spam filter; (d) the same problem as an expected-count table out of 10,000 (natural frequencies) as a check. At most three first-stage branches. Calculator allowed; answers to three decimal places or as fractions.",
+   "prior": [
+    {
+     "skill": "total probability of B",
+     "topic": "subgoal:total-probability",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "P(A|B) = P(A and B)/P(B) from given probabilities",
+     "topic": "subgoal:formula-conditional",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "P(A|B) differs from P(B|A)",
+     "topic": "subgoal:reverse-conditional",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "screening-test frequency tables (true and false positives)",
+     "topic": "us.statistics.two-way-tables-relative-frequencies-and-segmented-bar-graphs",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.confusion-of-the-inverse",
+    "mc.probability.bayes-divides-by-prior-or-one-path"
+   ],
+   "standards": [
+    "HSS-CP.B.8",
+    "MA.912.DP.4.8",
+    "MA.912.DP.4.3"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "base-rate-effect",
+   "stage": 3,
+   "order": 31,
+   "title": "Update a probability with a second test result, and explain the role of the base rate",
+   "new_element": "Sequential updating: a later result is processed with the earlier posterior as the new prior, assuming the results are independent given the true status",
+   "cases": "Optional (+)/AP extension. Cases: (a) review: the same test (sensitivity 90%, false-positive rate 9%) at prevalence 1%, 10% and 50% shows that the posterior depends on the prior (first met with expected-count tables in us.statistics.two-way-tables-relative-frequencies-and-segmented-bar-graphs); (b) a second positive test whose result is independent of the first given the true status, using 0.092 as the new prior; (c) a positive then a negative result; (d) claims in ads or news ('the test is 90% accurate, so a positive means 90% sure'). Decision analysis with these posteriors (HSS-MD.B.7) stays with secondary-t8-20-using-probability-for-decisions. Calculator allowed.",
+   "prior": [
+    {
+     "skill": "Bayes' theorem on a two-stage tree",
+     "topic": "subgoal:bayes-theorem",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "choose the conditional comparison that answers a contextual question",
+     "topic": "subgoal:conditional-in-context",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "screening-test expected-count tables (base-rate effect)",
+     "topic": "us.statistics.two-way-tables-relative-frequencies-and-segmented-bar-graphs",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.posterior-ignores-base-rate"
+   ],
+   "standards": [
+    "MA.912.DP.4.6",
+    "HSS-CP.B.8"
+   ],
+   "scope": "extension"
   }
  ]
 }

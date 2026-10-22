@@ -12,7 +12,7 @@
   },
   {
    "stage": 2,
-   "text": "Core: for real-coefficient cubics where a first linear factor is supplied, or suggested by a graph and then verified exactly, and for quartics where every candidate needed to reach a quadratic is supplied or made accessible (including the second candidate after the first deflation, or a supplied quadratic factorization): use the Remainder and Factor Theorems to test candidates, divide out each verified factor, retest for multiplicity, and solve the remaining quadratic, including non-real solutions (N-CN.C.7). List all zeros exactly, with multiplicities, at 80-90% accuracy (provisional). State option: generate rational candidates with the Rational Root Theorem for integer-coefficient polynomials. (+) Extension: test non-real candidates and write the complete linear factorization over the complex numbers."
+   "text": "Core: for real-coefficient cubics where a first linear factor is supplied, or suggested by a graph and then verified exactly, and for quartics where every candidate needed to reach a quadratic is supplied or made accessible (including the second candidate after the first deflation, or a supplied quadratic factorization): use the Remainder and Factor Theorems to test candidates, divide out each verified factor, retest for multiplicity, and solve the remaining quadratic, including non-real solutions (N-CN.C.7). List all zeros exactly, with multiplicities, at 80-90% accuracy (provisional). State option: generate rational candidates with the Rational Root Theorem for integer-coefficient polynomials. (+) Extension: test non-real candidates and write the complete linear factorization over the complex numbers. (+) Bound the numbers of positive and negative real zeros with Descartes' rule of signs, and relate coefficients to the sum and product of zeros (Vieta) for quadratics and cubics."
   },
   {
    "stage": 3,
@@ -112,6 +112,15 @@
    "kind": "recommended",
    "role": "component",
    "level": "understood"
+  },
+  {
+   "topic": "secondary-t7-04-polynomial-functions-graphing-and-behavior",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "descartes-rule-of-signs",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
   }
  ],
  "subgoals": [
@@ -420,9 +429,52 @@
    "scope": "state"
   },
   {
-   "id": "finish-with-quadratic",
+   "id": "descartes-rule-of-signs",
    "stage": 2,
    "order": 10,
+   "title": "(+) Bound the numbers of positive and negative real zeros with Descartes' rule of signs",
+   "new_element": "Descartes' rule of signs: the number of positive real zeros (with multiplicity) equals the number of sign changes in the coefficients of p(x) or is less than it by an even number; sign changes of p(−x) do the same for negative zeros",
+   "cases": "Optional (+) extension, never required by core content. Cases: polynomials of degree 3-5 with integer coefficients written in descending order; skipped (zero) coefficients ignored when counting; p(−x) formed by changing the signs of the odd-degree terms only; a constant term of 0 (factor out x first: zero is neither positive nor negative); list the possible (positive, negative, non-real) combinations that add to the degree; use the bound to stop a candidate search. No calculator.",
+   "prior": [
+    {
+     "skill": "real-zero bound for degree n",
+     "topic": "subgoal:real-zero-bound",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "multiplicity from factored form",
+     "topic": "subgoal:multiplicity",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "rational candidate zeros",
+     "topic": "subgoal:candidate-generation",
+     "level": "accurate",
+     "role": "transfer"
+    },
+    {
+     "skill": "evaluate a polynomial at −x (odd powers change sign)",
+     "topic": "secondary-t7-04-polynomial-functions-graphing-and-behavior",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.descartes-count-read-as-exact",
+    "mc.quadratic-polynomial.descartes-negative-zeros-misformed"
+   ],
+   "standards": [
+    "MA.912.AR.6.3",
+    "P.5J"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "finish-with-quadratic",
+   "stage": 2,
+   "order": 11,
    "title": "After one deflation of a cubic, solve the quadratic quotient, writing non-real zeros as a +/- bi",
    "new_element": "Chaining deflation with quadratic solving to finish a cubic",
    "cases": "Real-coefficient cubics with an accessible first linear factor (supplied, graph-suggested and verified, or found with the Rational Root Theorem option); quotients with two rational zeros, irrational zeros (exact radical form), a double zero, or non-real zeros (core content under N-CN.C.7, not (+)). No calculator.",
@@ -454,7 +506,7 @@
   {
    "id": "repeated-deflation",
    "stage": 2,
-   "order": 11,
+   "order": 12,
    "title": "Quartics: repeat deflation and retest a found zero to establish its multiplicity",
    "new_element": "Iterated deflation with retesting to find exact multiplicity",
    "cases": "Only quartics that reduce to a quadratic, and in core items every candidate needed to reach the quadratic is supplied or accessible, including the second candidate after the first deflation (or a supplied quadratic factorization). Two rational zeros plus a quadratic; a double rational zero found by retesting the same candidate; zero as a root; quadratic-in-form shortcut (x^4 - 5x^2 + 4); stop when the quotient no longer vanishes at a; contrast items: (x - 1)(x^3 - x - 1), where one rational zero leaves a cubic the taught methods cannot finish exactly, and 7x^4 - 3x^3 - 7x + 3, where supplying only the zero 1 leaves 7x^3 + 4x^2 + 4x - 3, whose zero 3/7 must also be supplied (or reached by grouping as (x^3 - 1)(7x - 3), or by the Rational Root Theorem option). No calculator.",
@@ -493,7 +545,7 @@
   {
    "id": "test-complex-candidate",
    "stage": 2,
-   "order": 12,
+   "order": 13,
    "title": "(+) Apply the remainder/factor test to a non-real candidate",
    "new_element": "The Remainder and Factor Theorems hold for non-real inputs a",
    "cases": "Candidates +/- i and a +/- bi with small integer parts; degrees 2-3; real coefficients plus one complex-coefficient contrast",
@@ -524,7 +576,7 @@
   {
    "id": "complex-linear-factorization",
    "stage": 2,
-   "order": 13,
+   "order": 14,
    "title": "(+) Write the complete linear factorization over the complex numbers",
    "new_element": "Complex linear factors (x - (a + bi))(x - (a - bi)) (N-CN.C.8, (+))",
    "cases": "x^2 + 4; 2x^2 + 8 (keep the leading coefficient); x^4 - 16; a cubic with a conjugate pair; a repeated-root case; reading the zero 1 + 2i from the factor (x - (1 + 2i)) and writing a complex factor for a given non-real zero",
@@ -560,9 +612,74 @@
    "scope": "extension"
   },
   {
+   "id": "vieta-quadratic",
+   "stage": 2,
+   "order": 15,
+   "title": "(+) Use the sum and product of the zeros of a quadratic (Vieta's formulas)",
+   "new_element": "For ax^2 + bx + c with zeros r1 and r2: r1 + r2 = −b/a and r1·r2 = c/a, from expanding a(x − r1)(x − r2)",
+   "cases": "Optional (+) extension. Cases: derive the relations by expanding a(x − r1)(x − r2) and matching coefficients; check found zeros against −b/a and c/a; find a second zero from one known zero; write a quadratic from a given sum and product (x^2 − (sum)x + product); a non-monic quadratic (keep a); conjugate complex zeros 2 ± i (sum 4, product 5). No calculator.",
+   "prior": [
+    {
+     "skill": "complete linear factorization over C",
+     "topic": "subgoal:complex-linear-factorization",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "polynomial of least degree from zeros",
+     "topic": "subgoal:build-from-zeros",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "complex multiplication with i^2 = −1",
+     "topic": "secondary-t7-01-complex-numbers",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.vieta-sum-sign-dropped",
+    "mc.quadratic-polynomial.vieta-leading-coefficient-ignored"
+   ],
+   "standards": [
+    "MA.912.AR.6.3"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "vieta-higher-degree",
+   "stage": 2,
+   "order": 16,
+   "title": "(+) Relate the coefficients of a cubic to the sum, pairwise products and product of its zeros",
+   "new_element": "For ax^3 + bx^2 + cx + d with zeros r1, r2, r3: r1 + r2 + r3 = −b/a, r1r2 + r1r3 + r2r3 = c/a, r1r2r3 = −d/a (the signs alternate)",
+   "cases": "Optional (+) extension. Cases: derive the cubic relations by expanding a(x − r1)(x − r2)(x − r3); find the third zero from two known zeros; check a proposed zero list; a cubic with a conjugate pair; the quartic pattern stated (sum −b/a, product e/a) without drill. No calculator.",
+   "prior": [
+    {
+     "skill": "Vieta's formulas for quadratics",
+     "topic": "subgoal:vieta-quadratic",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "repeated deflation and zero lists for cubics and quartics",
+     "topic": "subgoal:repeated-deflation",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.vieta-signs-not-alternated"
+   ],
+   "standards": [
+    "MA.912.AR.6.3"
+   ],
+   "scope": "extension"
+  },
+  {
    "id": "solve-in-context",
    "stage": 3,
-   "order": 14,
+   "order": 17,
    "title": "Write and solve a polynomial equation from a context and keep only the solutions that fit",
    "new_element": "Modeling cycle for polynomial equations: build the equation from the context, choose a solving technique, verify the roots, and filter them by the context's domain, with units and suitable precision",
    "cases": "Box volume = target (x(L - 2x)(W - 2x) = V); revenue or cost = target; technique choice: factoring or grouping, substitution (quadratic in form), Factor Theorem with synthetic division on a supplied or Rational-Root candidate, graphing technology for irrational roots (rounded to a stated precision); exact verification of rational roots by substitution; rejecting negative, out-of-domain and non-real roots with a stated reason; unit checks taught in-topic (in, in^3, dollars). Each item is marked 'calculator' or 'no calculator'. Real coefficients only.",
@@ -615,7 +732,7 @@
   {
    "id": "fta-quadratic-justification",
    "stage": 3,
-   "order": 15,
+   "order": 18,
    "title": "(+) Show the FTA count for real quadratics using the three discriminant cases",
    "new_element": "Exhaustive discriminant-case argument that every real quadratic has two complex zeros counted with multiplicity",
    "cases": "ax^2 + bx + c with real coefficients, a != 0; positive, zero and negative discriminant; this is the quadratic demonstration CCSSM asks for, not a general proof",
@@ -651,7 +768,7 @@
   {
    "id": "conjugate-pair-rule",
    "stage": 3,
-   "order": 16,
+   "order": 19,
    "title": "(+) Conjugate pair rule and its real-coefficient condition",
    "new_element": "For real coefficients, non-real zeros come in conjugate pairs because p(conj z) = conj p(z)",
    "cases": "Real coefficients (rule applies); non-real coefficients such as x - i (rule fails); real zeros are their own conjugates; irrational pairs a +/- sqrt(b) need rational coefficients and are a different rule",
@@ -683,7 +800,7 @@
   {
    "id": "conjugate-multiplicity",
    "stage": 3,
-   "order": 17,
+   "order": 20,
    "title": "(+) Conjugate zeros have equal multiplicities",
    "new_element": "For real coefficients, a + bi and a - bi have the same multiplicity",
    "cases": "Real polynomials of degree 4-6 with a repeated non-real zero; factor information supplied so no extra root-finding is needed",
@@ -712,7 +829,7 @@
   {
    "id": "odd-degree-real-zero",
    "stage": 3,
-   "order": 18,
+   "order": 21,
    "title": "(+) An odd-degree real polynomial has at least one real zero",
    "new_element": "Parity argument: non-real zeros come in conjugate pairs of equal multiplicity, so together they account for an even total, and an odd degree leaves at least one real zero",
    "cases": "Real cubics and quintics, with zeros counted with multiplicity; claimed lists such as i, -i, 2i for a real cubic; a claimed list with a repeated non-real zero whose conjugate appears only once",
@@ -747,7 +864,7 @@
   {
    "id": "use-given-complex-zero",
    "stage": 3,
-   "order": 19,
+   "order": 22,
    "title": "(+) Use a given non-real zero: build the real quadratic factor from the conjugate pair, divide, and find the remaining zeros",
    "new_element": "Real quadratic factor x^2 - 2ax + (a^2 + b^2) from the pair a +/- bi",
    "cases": "Cubic with one given non-real zero; quartic with one given non-real zero; build a real polynomial from zeros 2 and 1 + 2i; real quadratic deflation is taught as the efficient strategy, and correct complex synthetic division by (x - (a + bi)) is also accepted",
@@ -786,7 +903,7 @@
   {
    "id": "completeness-certificate",
    "stage": 3,
-   "order": 20,
+   "order": 23,
    "title": "(+) Certify that a zero list is complete: verified zeros whose multiplicities sum to the degree",
    "new_element": "A completeness proof = every listed zero verified (by factorization or division) + multiplicity total equal to the degree; count and pairing alone are necessary, not sufficient",
    "cases": "Real polynomials of degree 2-6; a correct complete list; a list missing a repeated zero; a list with a wrong extra zero; a count-only claim with the right length and conjugate pairing but unverified entries; graph crossing/touching used only as a parity consistency check",

@@ -1,0 +1,517 @@
+{
+ "id": "us.statistics.chi-square-tests-goodness-of-fit-independence-homogeneity",
+ "title": "Chi-square tests: goodness of fit, independence and homogeneity",
+ "strand": "Statistics & Probability",
+ "grade": "HS",
+ "grade_note": "HS: AP Statistics (grades 10-12; AP Statistics Unit 8, Inference for Categorical Data: Chi-Square) or a college introductory statistics course. Beyond CCSSM formula-based inference, so not on-grade content.",
+ "scope": "extension",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Understand: compute expected counts from a hypothesized distribution, explain the chi-square statistic as a sum of (O - E)^2/E (why squared, why divided by E), and describe chi-square distributions and why only the right tail is evidence."
+  },
+  {
+   "stage": 2,
+   "text": "Perform: carry out goodness-of-fit tests (hypotheses, conditions on expected counts, df = k - 1, p-value, conclusion) and tests for independence and homogeneity (expected counts from margins, choice of test from the design, df = (r - 1)(c - 1), p-value, conclusion in context). Every item is marked calculator or no calculator."
+  },
+  {
+   "stage": 3,
+   "text": "Justify and apply: follow up a significant result with the components, explain why the test uses counts and how n changes the evidence, and explain what a chi-square result cannot show (proof of fit or independence, causation, strength)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSS-IC.A.2",
+   "HSS-CP.A.4",
+   "HSS-ID.B.5"
+  ],
+  "teks": [],
+  "best": [
+   "MA.912.DP.5.5",
+   "MA.912.DP.1.3",
+   "MA.912.DP.3.1"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "v2.extension.testing-a-claim-and-comparing-treatments-by-simulation",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "gof-expected-counts",
+   "kind": "required",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-19-expected-value-and-probability-distributions",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "gof-expected-counts",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t7-17-probability-conditional-and-independent-events",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "two-way-expected",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary.study-design-surveys-observational-studies-and-experiments",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "independence-vs-homogeneity",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "us.statistics.sampling-distributions-and-the-central-limit-theorem",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "chi-square-conditions",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "accurate"
+  },
+  {
+   "topic": "us.statistics.two-way-tables-relative-frequencies-and-segmented-bar-graphs",
+   "from_stage": 3,
+   "to_stage": 2,
+   "to_subgoal": "two-way-conclusion",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "gof-expected-counts",
+   "stage": 1,
+   "order": 1,
+   "title": "Compute expected counts from a hypothesized distribution",
+   "new_element": "Expected count for a category = n x (hypothesized proportion)",
+   "cases": "Equal and unequal hypothesized proportions; n chosen so some expected counts are not whole numbers (n = 125 with 0.5, 0.3, 0.2 gives 62.5, 37.5, 25); totals checked against n. Calculator for products.",
+   "prior": [
+    {
+     "skill": "expected value as a long-run mean",
+     "topic": "secondary-t8-19-expected-value-and-probability-distributions",
+     "level": "understood",
+     "role": "transfer"
+    },
+    {
+     "skill": "null model as a stated population claim",
+     "topic": "v2.extension.testing-a-claim-and-comparing-treatments-by-simulation",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.rounds-expectation-to-possible-count"
+   ],
+   "standards": [
+    "HSS-IC.A.2"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "chi-square-statistic",
+   "stage": 1,
+   "order": 2,
+   "title": "Explain and compute the chi-square statistic as a distance between observed and expected counts",
+   "new_element": "chi-square = sum of (O - E)^2/E over all categories",
+   "cases": "Three to six categories; whole-number E for no-calculator items; why the O - E values sum to 0; why squaring; why dividing by E (a gap of 10 when E = 20 vs E = 1,000). No calculator for small tables.",
+   "prior": [
+    {
+     "skill": "expected counts",
+     "topic": "subgoal:gof-expected-counts",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.chi-square-sums-raw-differences"
+   ],
+   "standards": [
+    "HSS-IC.A.2"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "chi-square-distribution",
+   "stage": 1,
+   "order": 3,
+   "title": "Describe chi-square distributions and why only the right tail is evidence",
+   "new_element": "Chi-square distributions are right-skewed, take nonnegative values, are indexed by df, and the p-value is always the right-tail area",
+   "cases": "Curves for df = 2, 5, 10; mean equals df; small vs large statistics on the same curve; simulated statistics under H0 overlaid. No calculator.",
+   "prior": [
+    {
+     "skill": "chi-square statistic",
+     "topic": "subgoal:chi-square-statistic",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "p-value as a tail proportion under the null model",
+     "topic": "v2.extension.testing-a-claim-and-comparing-treatments-by-simulation",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.chi-square-left-tail-evidence"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "gof-hypotheses",
+   "stage": 2,
+   "order": 4,
+   "title": "State hypotheses for a chi-square goodness-of-fit test",
+   "new_element": "H0 states the whole population distribution (every category proportion); Ha: at least one proportion differs",
+   "cases": "Equal-proportion claims (fair die), stated distributions (company color mix, census shares); hypotheses written in words and with p1, ..., pk. No calculator.",
+   "prior": [
+    {
+     "skill": "expected counts under the hypothesized distribution",
+     "topic": "subgoal:gof-expected-counts",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "hypotheses about parameters",
+     "topic": "v2.extension.testing-a-claim-and-comparing-treatments-by-simulation",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.hypotheses-about-statistic"
+   ],
+   "standards": [
+    "HSS-IC.A.2"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "chi-square-conditions",
+   "stage": 2,
+   "order": 5,
+   "title": "Check the conditions for chi-square tests",
+   "new_element": "Conditions: random sample(s) or random assignment, 10% condition, and every expected count at least 5",
+   "cases": "Tables where an observed count is below 5 but every expected count is at least 5, and the reverse; combining categories mentioned only as an option when a condition fails. Calculator for expected counts.",
+   "prior": [
+    {
+     "skill": "expected counts",
+     "topic": "subgoal:gof-expected-counts",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "10% condition",
+     "topic": "us.statistics.sampling-distributions-and-the-central-limit-theorem",
+     "level": "accurate",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.checks-observed-not-expected-counts"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "gof-test",
+   "stage": 2,
+   "order": 6,
+   "title": "Find df and the p-value of a goodness-of-fit test",
+   "new_element": "Goodness of fit: df = k - 1 (categories minus one), p-value = P(chi-square_df >= observed statistic)",
+   "cases": "k = 3 to 8; technology chi-square GOF and chi-square cdf; table bounds; n much larger than k so df errors show. Calculator or table.",
+   "prior": [
+    {
+     "skill": "chi-square statistic",
+     "topic": "subgoal:chi-square-statistic",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "conditions",
+     "topic": "subgoal:chi-square-conditions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "right-tail p-value",
+     "topic": "subgoal:chi-square-distribution",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.chi-square-df-from-sample-size"
+   ],
+   "standards": [
+    "HSS-IC.A.2",
+    "MA.912.DP.5.5"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "gof-conclusion",
+   "stage": 2,
+   "order": 7,
+   "title": "State the conclusion of a goodness-of-fit test in context",
+   "new_element": "Decision from p-value vs alpha, stated as evidence (or lack of it) that the population distribution differs from the claimed one",
+   "cases": "p-values below and above alpha; conclusions about the population distribution, not about each category; evidential wording. No calculator.",
+   "prior": [
+    {
+     "skill": "goodness-of-fit test",
+     "topic": "subgoal:gof-test",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "alpha decision and conclusion in context",
+     "topic": "v2.extension.testing-a-claim-and-comparing-treatments-by-simulation",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.rejection-proves-alternative",
+    "mc.statistics.no-significance-means-no-effect"
+   ],
+   "standards": [
+    "HSS-IC.A.2"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "two-way-expected",
+   "stage": 2,
+   "order": 8,
+   "title": "Compute expected counts in a two-way table",
+   "new_element": "Expected count = (row total)(column total)/(grand total)",
+   "cases": "2 x 2 to 3 x 4 tables with unequal margins; expected counts to 2 decimals; check that expected counts reproduce the margins. Calculator.",
+   "prior": [
+    {
+     "skill": "two-way table structure and margins",
+     "topic": "secondary-t7-17-probability-conditional-and-independent-events",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "independence: P(A and B) = P(A)P(B)",
+     "topic": "secondary-t7-17-probability-conditional-and-independent-events",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "expected counts",
+     "topic": "subgoal:gof-expected-counts",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.two-way-expected-equal-split"
+   ],
+   "standards": [
+    "HSS-CP.A.4",
+    "HSS-ID.B.5"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "independence-vs-homogeneity",
+   "stage": 2,
+   "order": 9,
+   "title": "Choose between the chi-square tests for independence and homogeneity and write the hypotheses",
+   "new_element": "Homogeneity: separate samples or groups compared on one categorical variable; independence: one sample classified on two variables",
+   "cases": "Paired study descriptions with the same table shape; hypotheses in words; randomized experiments with a categorical response treated as homogeneity. No calculator.",
+   "prior": [
+    {
+     "skill": "two-way expected counts",
+     "topic": "subgoal:two-way-expected",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "independence of categorical variables in two-way tables",
+     "topic": "secondary-t7-17-probability-conditional-and-independent-events",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "study design types",
+     "topic": "secondary.study-design-surveys-observational-studies-and-experiments",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.homogeneity-independence-confused"
+   ],
+   "standards": [
+    "HSS-CP.A.4"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "two-way-test",
+   "stage": 2,
+   "order": 10,
+   "title": "Find df and the p-value of a two-way chi-square test",
+   "new_element": "Two-way tables: df = (r - 1)(c - 1), p-value = right-tail area",
+   "cases": "2 x 2 to 3 x 4 tables; technology chi-square test with the expected matrix checked; table bounds. Calculator.",
+   "prior": [
+    {
+     "skill": "two-way expected counts",
+     "topic": "subgoal:two-way-expected",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "chi-square statistic",
+     "topic": "subgoal:chi-square-statistic",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "conditions",
+     "topic": "subgoal:chi-square-conditions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.two-way-df-from-cell-count"
+   ],
+   "standards": [
+    "HSS-CP.A.4"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "two-way-conclusion",
+   "stage": 2,
+   "order": 11,
+   "title": "State the conclusion of a test for independence or homogeneity in context",
+   "new_element": "Conclusion about association (independence) or about equal distributions (homogeneity) in the population(s), without causal or strength claims",
+   "cases": "Observational samples and randomized experiments; significant and non-significant results; very large samples with a significant but small difference in conditional percentages. No calculator.",
+   "prior": [
+    {
+     "skill": "two-way test",
+     "topic": "subgoal:two-way-test",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "choice of test and hypotheses",
+     "topic": "subgoal:independence-vs-homogeneity",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "association is not causation in categorical data",
+     "topic": "us.statistics.two-way-tables-relative-frequencies-and-segmented-bar-graphs",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.significance-as-effect-size",
+    "mc.statistics.correlation-implies-causation"
+   ],
+   "standards": [
+    "HSS-ID.B.5",
+    "MA.912.DP.1.3"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "component-follow-up",
+   "stage": 3,
+   "order": 12,
+   "title": "Identify which cells contribute most to a significant chi-square and describe the departure",
+   "new_element": "Follow-up: compare the components (O - E)^2/E and the signs of O - E to say where and how the data depart from H0",
+   "cases": "Technology component lists; a table where the largest count has a small component; describing the direction with the sign of O - E. Calculator.",
+   "prior": [
+    {
+     "skill": "two-way test",
+     "topic": "subgoal:two-way-test",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.largest-count-as-largest-contribution"
+   ],
+   "standards": [
+    "MA.912.DP.3.1"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "counts-not-percents",
+   "stage": 3,
+   "order": 13,
+   "title": "Explain why chi-square tests use counts and how the same percentages give different evidence for different n",
+   "new_element": "The chi-square statistic scales with n: the same percentages with ten times the sample give ten times the statistic",
+   "cases": "Identical percentages with n = 60 and n = 600; an item that enters percentages into technology; consequences for comparing studies. Calculator.",
+   "prior": [
+    {
+     "skill": "chi-square statistic",
+     "topic": "subgoal:chi-square-statistic",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "goodness-of-fit test",
+     "topic": "subgoal:gof-test",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.chi-square-on-percentages"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "limits-of-chi-square-conclusions",
+   "stage": 3,
+   "order": 14,
+   "title": "Explain what a chi-square result cannot show",
+   "new_element": "Failing to reject does not establish the hypothesized model or independence; a significant result does not say which cause is at work",
+   "cases": "Small samples with a large p-value; observational two-way data with a lurking variable; randomized experiment as the contrast where a causal conclusion is allowed. No calculator.",
+   "prior": [
+    {
+     "skill": "two-way conclusion",
+     "topic": "subgoal:two-way-conclusion",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "goodness-of-fit conclusion",
+     "topic": "subgoal:gof-conclusion",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.no-significance-means-no-effect",
+    "mc.statistics.correlation-implies-causation"
+   ],
+   "standards": [
+    "MA.912.DP.1.3"
+   ],
+   "scope": "extension"
+  }
+ ]
+}

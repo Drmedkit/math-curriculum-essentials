@@ -1,0 +1,524 @@
+{
+ "id": "us.functions.power-series-radius-interval-and-taylor-series",
+ "title": "Power series: radius and interval of convergence, Taylor and Maclaurin series",
+ "strand": "Functions & Trigonometry",
+ "grade": "HS",
+ "grade_note": "HS: AP Calculus BC (grades 11-12; AP CED Unit 10, topics 10.13-10.15) or college Calculus II. Beyond CCSSM, so not on-grade content.",
+ "scope": "extension",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Understand: read a power series as a function of x that gives a numeric series at each x, explain that it converges on an interval centered at a with radius R (0, positive or infinite) with undecided endpoints, and explain the Taylor series as the limit of the Taylor polynomials that equals f only where it converges to f."
+  },
+  {
+   "stage": 2,
+   "text": "Perform: find the radius with the ratio test, test each endpoint and report the interval of convergence; write general terms; state the series of e^x, sin x, cos x and 1/(1 - x); build new series by substitution, multiplication by x^k, geometric rewriting of rational functions and term-by-term differentiation and integration, with the interval of each."
+  },
+  {
+   "stage": 3,
+   "text": "Justify and apply: identify numeric sums and limits as known series at a specific input, explain why endpoints can change under term-by-term calculus, and approximate a nonelementary integral with an integrated series and a guaranteed alternating-series error bound."
+  }
+ ],
+ "standards": {
+  "ccss": [],
+  "teks": [
+   "P.5E"
+  ],
+  "best": [
+   "MA.912.AR.10.4"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary.infinite-geometric-series-and-convergence",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "power-series-as-function",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t7-15-sequences-and-series",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "power-series-as-function",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "us.functions.taylor-polynomials-and-lagrange-error-bound",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "taylor-series-definition",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "us.functions.alternating-series-ratio-test-and-absolute-convergence",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "radius-by-ratio-test",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-15-limits-intuitive-and-algebraic",
+   "from_stage": 3,
+   "to_stage": 2,
+   "to_subgoal": "radius-by-ratio-test",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "us.functions.series-convergence-nth-term-integral-p-series-and-comparison",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "endpoint-checks",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t7-21-function-notation-and-analysis-advanced",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "interval-of-convergence",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "v2.extension.derivative-techniques",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "termwise-differentiate-integrate",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "us.functions.implicit-inverse-and-logarithmic-differentiation",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "termwise-differentiate-integrate",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "v2.extension.antiderivatives-and-the-fundamental-theorem-of-calculus",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "termwise-differentiate-integrate",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "power-series-as-function",
+   "stage": 1,
+   "order": 1,
+   "title": "Read a power series sum of c_n (x - a)^n as a function of x whose value at each x is a numeric series that may converge or diverge",
+   "new_element": "A power series as a function: center a, coefficients c_n, and a numeric series for each fixed x",
+   "cases": "Sum of (x/2)^n at x = 1 (sum 2), x = -1 (sum 2/3) and x = 3 (diverges, geometric with r = 3/2); sum of (x - 3)^n/n with center 3 and c_n = 1/n; identify center and coefficients when the series is written with (x + 2)^n. No calculator.",
+   "prior": [
+    {
+     "skill": "sum of an infinite geometric series a/(1 - r) when |r| < 1 (infinite-geometric-sum)",
+     "topic": "secondary.infinite-geometric-series-and-convergence",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "read and write sigma notation (sigma-notation)",
+     "topic": "secondary-t7-15-sequences-and-series",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.power-series-converges-for-every-x",
+    "mc.sequences-series.divergent-series-given-sum"
+   ],
+   "standards": [
+    "MA.912.AR.10.4",
+    "P.5E"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "convergence-interval-shape",
+   "stage": 1,
+   "order": 2,
+   "title": "Explain that a power series converges on an interval centered at a with a radius of convergence R (R = 0, a positive number, or infinite), possibly including endpoints",
+   "new_element": "Radius of convergence: convergence for |x - a| < R and divergence for |x - a| > R, with the endpoints undecided",
+   "cases": "Sum of n! x^n (R = 0), sum of x^n/n! (R infinite), sum of x^n (R = 1); a series about a = 2 known to converge at x = 5 and diverge at x = -3: which x are decided; sketch the interval on a number line centered at a. No calculator.",
+   "prior": [
+    {
+     "skill": "power series as a function of x",
+     "topic": "subgoal:power-series-as-function",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.convergence-interval-centered-at-zero"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "taylor-series-definition",
+   "stage": 1,
+   "order": 3,
+   "title": "Define the Taylor series of f about a as the limit of its Taylor polynomials, sum of f^(n)(a)/n! (x - a)^n, and explain that it equals f only where it converges to f",
+   "new_element": "The Taylor (Maclaurin when a = 0) series as the infinite extension of P_n",
+   "cases": "Series of e^x, 1/(1 - x) about 0 from the P_n patterns; 1/(1 - x) at x = 0.5 (series gives 2 = f(0.5)) and at x = 2 (f(2) = -1 but the series diverges); partial sums graphed with f. For the AP functions the series equals f on its interval of convergence (stated, not proved).",
+   "prior": [
+    {
+     "skill": "Taylor polynomials about 0 and about a (stage 2)",
+     "topic": "us.functions.taylor-polynomials-and-lagrange-error-bound",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "radius of convergence",
+     "topic": "subgoal:convergence-interval-shape",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.taylor-series-equals-f-wherever-defined"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "radius-by-ratio-test",
+   "stage": 2,
+   "order": 4,
+   "title": "Find the radius of convergence with the ratio test, keeping x inside the limit and solving L(x) < 1 for |x - a|",
+   "new_element": "Ratio test with a variable: L = |x - a| times lim |c_(n+1)/c_n| < 1 gives |x - a| < R",
+   "cases": "Sum of x^n/(n 3^n) (R = 3); sum of (x + 2)^n/(n 5^n) (center -2, R = 5); sum of n!(x - 1)^n (R = 0); sum of x^n/n! (R infinite); sum of x^(2n)/4^n (only even powers: x^2/4 < 1, R = 2). No calculator.",
+   "prior": [
+    {
+     "skill": "ratio test on a numeric series (stage 2)",
+     "topic": "us.functions.alternating-series-ratio-test-and-absolute-convergence",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "limits at infinity of rational and factorial expressions",
+     "topic": "secondary-t8-15-limits-intuitive-and-algebraic",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.radius-from-one-sided-inequality"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "endpoint-checks",
+   "stage": 2,
+   "order": 5,
+   "title": "Test each endpoint of the interval separately by substituting it and applying a series test to the resulting numeric series",
+   "new_element": "Endpoints give numeric series on which the ratio test is inconclusive (L = 1); each needs its own test",
+   "cases": "Sum of x^n/n: x = 1 harmonic (diverges), x = -1 alternating harmonic (converges); sum of x^n/n^2 (both converge, p-series and absolute convergence); sum of x^n (both diverge, nth-term test); sum of (x - 3)^n/n at x = 2 and x = 4. No calculator.",
+   "prior": [
+    {
+     "skill": "radius and center from the ratio test",
+     "topic": "subgoal:radius-by-ratio-test",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "nth-term test, p-series and comparison tests (stage 2)",
+     "topic": "us.functions.series-convergence-nth-term-integral-p-series-and-comparison",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "alternating series test (stage 2)",
+     "topic": "us.functions.alternating-series-ratio-test-and-absolute-convergence",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.endpoints-assumed-same-behavior",
+    "mc.sequences-series.terms-to-zero-imply-convergence"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "interval-of-convergence",
+   "stage": 2,
+   "order": 6,
+   "title": "Report the interval of convergence in interval notation from the center, the radius and the endpoint results, and read the center and radius back from an interval",
+   "new_element": "Assembling radius and endpoint results into one interval with the right bracket at each end",
+   "cases": "Results such as (-1, 1], [2, 4), [-3, 3], (-infinity, infinity) and the single point {a}; reverse: from [-7, 1) find center -3 and radius 4. No calculator.",
+   "prior": [
+    {
+     "skill": "endpoint tests",
+     "topic": "subgoal:endpoint-checks",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "interval notation for sets of real numbers (interval-notation)",
+     "topic": "secondary-t7-21-function-notation-and-analysis-advanced",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.functions-concept.endpoint-brackets-interchangeable",
+    "mc.functions-concept.bracket-at-infinity"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "general-term-from-terms",
+   "stage": 2,
+   "order": 7,
+   "title": "Write the general term of a series, with its starting index, from its first few terms, and check it against those terms",
+   "new_element": "A sigma general term that reproduces the listed terms, including the sign (-1)^n and odd or even powers and factorials",
+   "cases": "x - x^3/3 + x^5/5 - ...; 1 - x^2/2! + x^4/4! - ...; 1 + 2x + 3x^2 + 4x^3 + ...; x/2 + x^2/4 + x^3/8 + ...; starting index 0 or 1 chosen and checked by substituting the first two indices. No calculator.",
+   "prior": [
+    {
+     "skill": "sigma notation (sigma-notation)",
+     "topic": "secondary-t7-15-sequences-and-series",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Taylor series as an infinite sum",
+     "topic": "subgoal:taylor-series-definition",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.general-term-fails-listed-terms"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "known-maclaurin-series",
+   "stage": 2,
+   "order": 8,
+   "title": "State the Maclaurin series of e^x, sin x, cos x and 1/(1 - x) with general terms and intervals of convergence",
+   "new_element": "The four standard series in sigma form, each with its interval (all reals for e^x, sin x, cos x; (-1, 1) for 1/(1 - x))",
+   "cases": "General terms x^n/n!, (-1)^n x^(2n+1)/(2n+1)!, (-1)^n x^(2n)/(2n)!, x^n; coefficients of a named power (the x^8 coefficient of cos x is 1/8!); intervals confirmed with the ratio test. No calculator.",
+   "prior": [
+    {
+     "skill": "Maclaurin polynomials of the standard functions (stage 2)",
+     "topic": "us.functions.taylor-polynomials-and-lagrange-error-bound",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "general term from first terms",
+     "topic": "subgoal:general-term-from-terms",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "radius by the ratio test",
+     "topic": "subgoal:radius-by-ratio-test",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.maclaurin-general-term-index-mismatch"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "substitute-and-multiply",
+   "stage": 2,
+   "order": 9,
+   "title": "Build new series by substituting an expression for x in a known series and by multiplying a series by x^k, and transform the interval of convergence",
+   "new_element": "A known series as a template: replacing x by an expression (or multiplying by x^k) transforms every term and the interval accordingly, with the whole substituted input raised to each power",
+   "cases": "e^(-x^2) = sum (-1)^n x^(2n)/n! (all reals); 1/(1 + x^2) = sum (-1)^n x^(2n) for |x| < 1; e^(-2x); sin(2x); 1/(1 - 3x) for |x| < 1/3; x cos x; x^2 e^x. No calculator.",
+   "prior": [
+    {
+     "skill": "the four standard series",
+     "topic": "subgoal:known-maclaurin-series",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.substitution-power-not-applied-to-whole-input"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "rational-as-geometric-series",
+   "stage": 2,
+   "order": 10,
+   "title": "Write a rational function as a geometric power series by rewriting it as a/(1 - r(x)), and find the interval from |r(x)| < 1",
+   "new_element": "Rewriting so the constant term of the denominator is 1 before using a/(1 - r)",
+   "cases": "5/(4 - x) = (5/4) sum (x/4)^n on (-4, 4); 3/(2 + x); x^2/(1 + x); 1/(4 + x^2); 1/x about 1 as 1/(1 - (1 - x)) = sum (1 - x)^n on (0, 2). No calculator.",
+   "prior": [
+    {
+     "skill": "sum of an infinite geometric series and its condition |r| < 1 (infinite-geometric-sum)",
+     "topic": "secondary.infinite-geometric-series-and-convergence",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "substitution into the series of 1/(1 - x)",
+     "topic": "subgoal:substitute-and-multiply",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.geometric-form-without-leading-one"
+   ],
+   "standards": [
+    "MA.912.AR.10.4",
+    "P.5E"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "termwise-differentiate-integrate",
+   "stage": 2,
+   "order": 11,
+   "title": "Differentiate or integrate a power series term by term, keep the radius, and fix the constant of integration from a value at the center",
+   "new_element": "Term-by-term differentiation and integration with the same radius; the constant comes from f(a)",
+   "cases": "ln(1 + x) = integral of 1/(1 + t) from 0 to x = sum (-1)^n x^(n+1)/(n+1); arctan x from 1/(1 + x^2); 1/(1 - x)^2 by differentiating 1/(1 - x); d/dx of the e^x series; f with f(0) = 3 and a given series for f'. No calculator.",
+   "prior": [
+    {
+     "skill": "power rule for derivatives",
+     "topic": "v2.extension.derivative-techniques",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "reverse power rule and particular antiderivative from an initial condition (reverse-power-rule, initial-condition-antiderivative)",
+     "topic": "v2.extension.antiderivatives-and-the-fundamental-theorem-of-calculus",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "series of rational functions",
+     "topic": "subgoal:rational-as-geometric-series",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.series-integration-constant-dropped"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "series-to-sum-or-limit",
+   "stage": 3,
+   "order": 12,
+   "title": "Recognize a numeric series or a limit as a known power series evaluated at a specific x, and use it to find the sum or the limit",
+   "new_element": "Matching a numeric series to f(x0) by identifying both the function and the input x0",
+   "cases": "Sum of 3^n/n! = e^3; sum of (-1)^n/(2^(2n)(2n)!) = cos(1/2); sum of (-1)^(n+1)/(n 2^n) = ln(1.5); optional extension case: lim (sin x - x)/x^3 = -1/6 from the series; inputs inside the open interval only. No calculator.",
+   "prior": [
+    {
+     "skill": "known and derived series",
+     "topic": "subgoal:termwise-differentiate-integrate",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.series-sum-input-misidentified"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "endpoint-change-explanation",
+   "stage": 3,
+   "order": 13,
+   "title": "Explain why the radius stays the same after term-by-term differentiation or integration but the endpoints can change, and find the new interval",
+   "new_element": "Endpoint behavior is not preserved by term-by-term calculus, because the numeric series at an endpoint changes",
+   "cases": "Sum of x^n/n^2 on [-1, 1] and its derivative series sum of x^(n-1)/n on [-1, 1); 1/(1 + x) on (-1, 1) and ln(1 + x) on (-1, 1]; written justification naming each endpoint test. No calculator.",
+   "prior": [
+    {
+     "skill": "term-by-term differentiation and integration",
+     "topic": "subgoal:termwise-differentiate-integrate",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "endpoint tests",
+     "topic": "subgoal:endpoint-checks",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.termwise-calculus-preserves-endpoints"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "series-approximate-integral",
+   "stage": 3,
+   "order": 14,
+   "title": "Approximate a definite integral with no elementary antiderivative by integrating a series term by term, and bound the error with the alternating series bound",
+   "new_element": "Series integration as a numerical method with a guaranteed error bound taken from the integrated series",
+   "cases": "Integral of e^(-x^2) from 0 to 1 = 1 - 1/3 + 1/10 - 1/42 + 1/216 - ... (first three terms 0.767, bound 1/42); integral of sin(x^2) from 0 to 1; integral of sin(x)/x from 0 to 1; calculator only for the check value.",
+   "prior": [
+    {
+     "skill": "substitution into known series",
+     "topic": "subgoal:substitute-and-multiply",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "term-by-term integration",
+     "topic": "subgoal:termwise-differentiate-integrate",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "alternating series error bound (stage 2)",
+     "topic": "us.functions.alternating-series-ratio-test-and-absolute-convergence",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "evaluating definite integrals with F(b) - F(a) (ftc-evaluate)",
+     "topic": "v2.extension.antiderivatives-and-the-fundamental-theorem-of-calculus",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.error-bound-from-unintegrated-term"
+   ],
+   "standards": [],
+   "scope": "extension"
+  }
+ ]
+}

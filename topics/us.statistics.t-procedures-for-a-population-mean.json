@@ -1,0 +1,598 @@
+{
+ "id": "us.statistics.t-procedures-for-a-population-mean",
+ "title": "t procedures for a population mean: one-sample and paired t intervals and tests",
+ "strand": "Statistics & Probability",
+ "grade": "HS",
+ "grade_note": "HS: AP Statistics (grades 10-12; AP Statistics Unit 7, Inference for Quantitative Data: Means) or a college introductory statistics course. Beyond CCSSM formula-based inference, so not on-grade content.",
+ "scope": "extension",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Understand: explain the standard error s/sqrt(n) as an estimate of sigma/sqrt(n), why estimating sigma leads to a t distribution with n - 1 degrees of freedom and heavier tails than z, and the structure estimate plus or minus critical value times standard error."
+  },
+  {
+   "stage": 2,
+   "text": "Perform: find t* from a table or technology, check the conditions (random, 10%, normal/large sample with a graph), construct and interpret one-sample t intervals, carry out one-sample t tests (statistic, p-value, decision and contextual conclusion), and analyze paired data as one sample of differences. Every item is marked calculator or no calculator."
+  },
+  {
+   "stage": 3,
+   "text": "Justify and apply: use the link between a two-sided test and a confidence interval, explain how n, confidence level and s change the margin of error, plan a sample size for a target margin, and judge and report whether t procedures are trustworthy for a data set."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSS-IC.A.1",
+   "HSS-IC.B.4",
+   "HSS-IC.B.6",
+   "HSS-IC.A.2"
+  ],
+  "teks": [],
+  "best": [
+   "MA.912.DP.1.5",
+   "MA.912.DP.5.5",
+   "MA.912.DP.5.11"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "us.statistics.sampling-distributions-and-the-central-limit-theorem",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "standard-error",
+   "kind": "required",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-15-statistics-summarizing-and-interpreting-data-algebra-i",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "standard-error",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t7-18-statistical-inference-normal-distribution",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "t-distribution-why",
+   "kind": "required",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "v2.extension.statistical-investigation",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "interval-structure",
+   "kind": "required",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "v2.extension.statistical-investigation",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "margin-factors",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "v2.extension.testing-a-claim-and-comparing-treatments-by-simulation",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "t-statistic",
+   "kind": "required",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary.study-design-surveys-observational-studies-and-experiments",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "paired-t",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "us.statistics.sampling-distributions-and-the-central-limit-theorem",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "plan-sample-size",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-15-statistics-summarizing-and-interpreting-data-algebra-i",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "robustness-judgment",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  },
+  {
+   "topic": "v2.extension.judging-and-reporting-a-statistical-investigation",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "robustness-judgment",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "standard-error",
+   "stage": 1,
+   "order": 1,
+   "title": "Explain the standard error s/sqrt(n) as the estimate of sigma/sqrt(n)",
+   "new_element": "Standard error of the mean: SE = s/sqrt(n), the SD of x-bar estimated from the sample",
+   "cases": "Contexts where sigma is unknown (the usual case); s given or from technology; perfect-square n for no-calculator items; contrast with the SD of the data. No calculator for perfect squares, otherwise calculator.",
+   "prior": [
+    {
+     "skill": "SD of x-bar = sigma/sqrt(n)",
+     "topic": "us.statistics.sampling-distributions-and-the-central-limit-theorem",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "sample SD with technology",
+     "topic": "secondary-t6-15-statistics-summarizing-and-interpreting-data-algebra-i",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.individual-vs-statistic-spread",
+    "mc.statistics.sd-of-mean-divided-by-n"
+   ],
+   "standards": [
+    "HSS-IC.A.1"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "t-distribution-why",
+   "stage": 1,
+   "order": 2,
+   "title": "Explain why using s leads to a t distribution with n - 1 degrees of freedom",
+   "new_element": "t = (x-bar - mu)/(s/sqrt(n)) follows a t distribution with df = n - 1: heavier tails than z, approaching z as df grows",
+   "cases": "Simulated standardized values with sigma vs with s for n = 5; t curves for df = 2, 9, 29 against z; table rows compared with z* = 1.960. No calculator.",
+   "prior": [
+    {
+     "skill": "standard error",
+     "topic": "subgoal:standard-error",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "normal model and z-scores",
+     "topic": "secondary-t7-18-statistical-inference-normal-distribution",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.z-critical-with-estimated-sd"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "interval-structure",
+   "stage": 1,
+   "order": 3,
+   "title": "Read a confidence interval as estimate plus or minus critical value times standard error",
+   "new_element": "Confidence interval = point estimate +/- (critical value)(standard error); margin of error = critical value x SE",
+   "cases": "Given x-bar, t* and SE, build the interval; identify each part in a reported interval; margin of error vs full width. Calculator for products.",
+   "prior": [
+    {
+     "skill": "interval estimate as estimate +/- margin of error",
+     "topic": "v2.extension.statistical-investigation",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "standard error",
+     "topic": "subgoal:standard-error",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.margin-interval-construction",
+    "mc.statistics.margin-as-whole-interval-width"
+   ],
+   "standards": [
+    "HSS-IC.B.4",
+    "MA.912.DP.1.5"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "critical-t",
+   "stage": 2,
+   "order": 4,
+   "title": "Find t* for a confidence level and df from a table or technology",
+   "new_element": "Critical value t* leaves (1 - C)/2 in each tail of the t distribution with df = n - 1",
+   "cases": "C = 90%, 95%, 99%; df from 4 to 60; table rows that skip df (use the next lower df); technology invT with area 1 - (1 - C)/2. Calculator or table.",
+   "prior": [
+    {
+     "skill": "why t with df = n - 1",
+     "topic": "subgoal:t-distribution-why",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "inverse normal: from a tail area to a value",
+     "topic": "secondary-t7-18-statistical-inference-normal-distribution",
+     "level": "accurate",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.critical-value-uses-whole-tail-area"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "conditions-for-t",
+   "stage": 2,
+   "order": 5,
+   "title": "Check the conditions for t procedures for a mean",
+   "new_element": "Conditions: random sample or random assignment, 10% condition, and normal/large sample checked with a graph when n < 30",
+   "cases": "Dot plots or box plots of small samples: roughly symmetric, mildly skewed, strongly skewed, one extreme outlier; n = 8 to 60; contexts where the random condition fails. No calculator.",
+   "prior": [
+    {
+     "skill": "interval structure",
+     "topic": "subgoal:interval-structure",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "central limit theorem and the 10% condition",
+     "topic": "us.statistics.sampling-distributions-and-the-central-limit-theorem",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "shape and outliers from displays",
+     "topic": "secondary-t6-15-statistics-summarizing-and-interpreting-data-algebra-i",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.normal-condition-checked-by-n-only"
+   ],
+   "standards": [
+    "HSS-IC.B.6"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "t-interval",
+   "stage": 2,
+   "order": 6,
+   "title": "Construct a one-sample t interval for a population mean",
+   "new_element": "One-sample t interval: x-bar +/- t* s/sqrt(n)",
+   "cases": "Data lists (n = 8 to 40) and summary statistics; 90%, 95%, 99%; technology TInterval checked against the formula; answers to 2-3 decimals. Calculator.",
+   "prior": [
+    {
+     "skill": "interval structure",
+     "topic": "subgoal:interval-structure",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "critical t",
+     "topic": "subgoal:critical-t",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "conditions for t",
+     "topic": "subgoal:conditions-for-t",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.individual-vs-statistic-spread"
+   ],
+   "standards": [
+    "HSS-IC.B.4"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "interpret-interval",
+   "stage": 2,
+   "order": 7,
+   "title": "Interpret a t interval and its confidence level in context",
+   "new_element": "The interval gives plausible values of mu; the confidence level is the long-run capture rate of the method",
+   "cases": "Interval, then confidence level; contrast statements about mu, about individuals and about this one interval; units and population named. No calculator.",
+   "prior": [
+    {
+     "skill": "t interval",
+     "topic": "subgoal:t-interval",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "interval and confidence-level interpretation",
+     "topic": "v2.extension.statistical-investigation",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.ci-contains-individuals",
+    "mc.statistics.ci-probability-this-interval"
+   ],
+   "standards": [
+    "MA.912.DP.1.5"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "t-statistic",
+   "stage": 2,
+   "order": 8,
+   "title": "Compute the one-sample t test statistic",
+   "new_element": "t = (x-bar - mu0)/(s/sqrt(n)) with df = n - 1",
+   "cases": "H0: mu = mu0 from context; x-bar above and below mu0; perfect-square n for no-calculator items; t to 2 decimals. Calculator otherwise.",
+   "prior": [
+    {
+     "skill": "hypotheses about a parameter",
+     "topic": "v2.extension.testing-a-claim-and-comparing-treatments-by-simulation",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "standard error",
+     "topic": "subgoal:standard-error",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.individual-vs-statistic-spread",
+    "mc.statistics.hypotheses-about-statistic"
+   ],
+   "standards": [
+    "HSS-IC.A.2"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "t-p-value",
+   "stage": 2,
+   "order": 9,
+   "title": "Find the p-value of a one-sample t test",
+   "new_element": "p-value = tail area of the t distribution with df = n - 1 beyond the observed t (one tail for > or <, both tails for not equal)",
+   "cases": "One- and two-sided alternatives; technology tcdf and table bounds (0.025 < p-value < 0.05); contrast with the normal tail. Calculator or table.",
+   "prior": [
+    {
+     "skill": "t statistic",
+     "topic": "subgoal:t-statistic",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "one- and two-sided p-values",
+     "topic": "v2.extension.testing-a-claim-and-comparing-treatments-by-simulation",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.two-sided-p-value-errors",
+    "mc.statistics.z-critical-with-estimated-sd"
+   ],
+   "standards": [
+    "HSS-IC.A.2"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "t-test-conclusion",
+   "stage": 2,
+   "order": 10,
+   "title": "Make the decision and state the conclusion of a t test in context",
+   "new_element": "Compare the p-value with alpha set in advance and conclude about mu in context, with evidential wording",
+   "cases": "p-values just above and below alpha; alpha = 0.01, 0.05, 0.10; conclusions that name the parameter, the population and the alternative. No calculator.",
+   "prior": [
+    {
+     "skill": "t p-value",
+     "topic": "subgoal:t-p-value",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "alpha decision and conclusion in context",
+     "topic": "v2.extension.testing-a-claim-and-comparing-treatments-by-simulation",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.no-significance-means-no-effect",
+    "mc.statistics.rejection-proves-alternative"
+   ],
+   "standards": [
+    "HSS-IC.A.2",
+    "MA.912.DP.5.5"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "paired-t",
+   "stage": 2,
+   "order": 11,
+   "title": "Analyze paired data with one-sample t procedures on the differences",
+   "new_element": "Paired design: compute within-pair differences and apply one-sample t procedures to them",
+   "cases": "Before/after, twin, left/right and matched-pair designs; contrast with two independent groups; n = 6 to 30 differences; direction of subtraction stated. Calculator.",
+   "prior": [
+    {
+     "skill": "t statistic and p-value",
+     "topic": "subgoal:t-p-value",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "t interval",
+     "topic": "subgoal:t-interval",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "random assignment and study design",
+     "topic": "secondary.study-design-surveys-observational-studies-and-experiments",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.paired-data-treated-as-independent"
+   ],
+   "standards": [
+    "HSS-IC.A.2"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "interval-test-duality",
+   "stage": 3,
+   "order": 12,
+   "title": "Use the link between a two-sided test at alpha and a (1 - alpha) confidence interval",
+   "new_element": "A two-sided level-alpha test rejects H0: mu = mu0 exactly when mu0 lies outside the (1 - alpha) interval",
+   "cases": "Null values inside, near the edge and outside a given interval; mismatched cases (one-sided test with a two-sided interval) identified. No calculator.",
+   "prior": [
+    {
+     "skill": "t interval",
+     "topic": "subgoal:t-interval",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "t test decision",
+     "topic": "subgoal:t-test-conclusion",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.interval-test-duality-ignored",
+    "mc.statistics.no-significance-means-no-effect"
+   ],
+   "standards": [
+    "HSS-IC.B.6"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "margin-factors",
+   "stage": 3,
+   "order": 13,
+   "title": "Explain how n, confidence level and s change the margin of error of a t interval",
+   "new_element": "Margin of error t* s/sqrt(n): larger C widens it, larger s widens it, larger n narrows it by sqrt(n)",
+   "cases": "Change one factor at a time with the same data or design; four times the sample halves the margin; intervals compared side by side. Calculator for checks.",
+   "prior": [
+    {
+     "skill": "t interval",
+     "topic": "subgoal:t-interval",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "confidence level vs width trade-off",
+     "topic": "v2.extension.statistical-investigation",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.higher-confidence-narrower",
+    "mc.statistics.doubling-n-halves-margin"
+   ],
+   "standards": [
+    "HSS-IC.B.4",
+    "MA.912.DP.1.5"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "plan-sample-size",
+   "stage": 3,
+   "order": 14,
+   "title": "Plan the sample size for a target margin of error for a mean",
+   "new_element": "n >= (z* sigma-estimate/ME)^2 from a prior estimate of sigma, always rounded up",
+   "cases": "Planning with a pilot or published estimate of sigma and z* (large n, so t* is close to z*); targets that give results with small decimal parts; check by substituting n back. Calculator.",
+   "prior": [
+    {
+     "skill": "margin factors",
+     "topic": "subgoal:margin-factors",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "sample size for a target SD",
+     "topic": "us.statistics.sampling-distributions-and-the-central-limit-theorem",
+     "level": "accurate",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.sample-size-rounded-down"
+   ],
+   "standards": [
+    "HSS-IC.B.4"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "robustness-judgment",
+   "stage": 3,
+   "order": 15,
+   "title": "Judge whether t procedures are trustworthy for a data set and report the limits",
+   "new_element": "t procedures are robust to mild skewness for moderate n but not to outliers or strong skewness in small samples",
+   "cases": "Data sets with an outlier (analysis with and without it, outlier verified as real), strong skew with n = 10, mild skew with n = 40; report wording that states the limitation; outliers are never deleted without a reason. No calculator for the judgment.",
+   "prior": [
+    {
+     "skill": "conditions for t",
+     "topic": "subgoal:conditions-for-t",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "outlier handling: investigate, report with and without",
+     "topic": "secondary-t6-15-statistics-summarizing-and-interpreting-data-algebra-i",
+     "level": "accurate",
+     "role": "transfer"
+    },
+    {
+     "skill": "threats to an inference",
+     "topic": "v2.extension.judging-and-reporting-a-statistical-investigation",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.always-delete-outliers",
+    "mc.statistics.normal-condition-checked-by-n-only"
+   ],
+   "standards": [
+    "HSS-IC.B.6",
+    "MA.912.DP.5.11"
+   ],
+   "scope": "extension"
+  }
+ ]
+}

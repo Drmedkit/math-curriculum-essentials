@@ -1,0 +1,513 @@
+{
+ "id": "us.functions.series-convergence-nth-term-integral-p-series-and-comparison",
+ "title": "Infinite series I: nth-term test, integral test, p-series and comparison tests",
+ "strand": "Functions & Trigonometry",
+ "grade": "HS",
+ "grade_note": "HS: AP Calculus BC (grades 11-12; AP CED Unit 10, topics 10.1-10.6) or college Calculus II. Beyond CCSSM, so not on-grade content.",
+ "scope": "extension",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Understand: distinguish the terms, the series and its partial sums, and explain a series' sum as the limit of its partial sums. Explain why the nth-term test can only prove divergence and why the harmonic series diverges although its terms approach 0."
+  },
+  {
+   "stage": 2,
+   "text": "Perform: sum telescoping and geometric series, apply the nth-term test, check the hypotheses of the integral test and apply it, decide p-series, and use direct and limit comparison with a well-chosen comparison series. Each item is marked calculator or no calculator."
+  },
+  {
+   "stage": 3,
+   "text": "Justify and apply: recognize when a test gives no conclusion and switch to one that decides, and write complete justifications that name the test, check its conditions with the actual terms and state the conclusion about the series."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSA-SSE.B.4"
+  ],
+  "teks": [
+   "P.5E"
+  ],
+  "best": [
+   "MA.912.AR.10.4",
+   "MA.912.C.1.5"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary.infinite-geometric-series-and-convergence",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "series-sequence-partial-sums",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary.infinite-geometric-series-and-convergence",
+   "from_stage": 3,
+   "to_stage": 1,
+   "to_subgoal": "nth-term-test-logic",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t7-15-sequences-and-series",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "series-sequence-partial-sums",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-15-limits-intuitive-and-algebraic",
+   "from_stage": 3,
+   "to_stage": 2,
+   "to_subgoal": "apply-nth-term",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary.infinite-geometric-series-and-convergence",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "geometric-review",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "v2.extension.derivative-tests-curve-sketching-and-optimization",
+   "from_stage": 1,
+   "to_stage": 2,
+   "to_subgoal": "integral-test-conditions",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "us.functions.improper-integrals",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "apply-integral-test",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "us.functions.applications-of-derivatives-motion-related-rates-linearizati",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "apply-nth-term",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "us.functions.integration-by-parts-and-partial-fractions",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "telescoping-sums",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "series-sequence-partial-sums",
+   "stage": 1,
+   "order": 1,
+   "title": "Distinguish the terms, the series and the sequence of partial sums",
+   "new_element": "Three objects: the term sequence a_n, the series (the sum of all a_n) and the partial-sum sequence S_n = a_1 + ... + a_n; the value of the series, if any, is the limit of S_n, not of a_n",
+   "cases": "Tables of a_n and S_n for a_n = 1/2^n, a_n = 1/n and a_n = (-1)^n; sigma notation with starting index 0 or 1; recovering a_n = S_n - S_(n-1) from a partial-sum formula. Calculator allowed for tables.",
+   "prior": [
+    {
+     "skill": "infinite series as the limit of partial sums",
+     "topic": "secondary.infinite-geometric-series-and-convergence",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "term vs partial sum; sigma notation",
+     "topic": "secondary-t7-15-sequences-and-series",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.term-sequence-equals-partial-sum-sequence"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "convergence-definition",
+   "stage": 1,
+   "order": 2,
+   "title": "State when a series converges and recognize divergence by growth or oscillation",
+   "new_element": "A series converges to S when its partial sums S_n approach the finite number S; otherwise it diverges, either without bound or by oscillation",
+   "cases": "Partial-sum formulas S_n = 3 - 3/n (converges to 3), S_n = n^2 (diverges), sum of (-1)^n from n = 0 (S_n alternates 1, 0, 1, 0: diverges by oscillation); a divergent series gets no sum. No calculator.",
+   "prior": [
+    {
+     "skill": "three objects",
+     "topic": "subgoal:series-sequence-partial-sums",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "informal limit of a sequence as eventual closeness",
+     "topic": "secondary.infinite-geometric-series-and-convergence",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.divergent-series-given-sum"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "nth-term-test-logic",
+   "stage": 1,
+   "order": 3,
+   "title": "Explain why the nth-term test can prove divergence but never convergence",
+   "new_element": "Review and extension of terms-to-zero-not-sufficient (secondary.infinite-geometric-series-and-convergence): the nth-term test is one-directional: if a_n does not approach 0 the series diverges; if a_n approaches 0 the test gives no conclusion",
+   "cases": "Why convergence forces a_n = S_n - S_(n-1) -> S - S = 0; examples with lim a_n = 0 that converge (1/2^n) and diverge (1/n, 1/sqrt(n)); validity judgments of stated conclusions. No calculator.",
+   "prior": [
+    {
+     "skill": "convergence of S_n",
+     "topic": "subgoal:convergence-definition",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.terms-to-zero-imply-convergence"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "harmonic-divergence",
+   "stage": 1,
+   "order": 4,
+   "title": "Show that the harmonic series diverges although its terms approach 0",
+   "new_element": "Review and extension of terms-to-zero-not-sufficient (secondary.infinite-geometric-series-and-convergence): the harmonic series 1 + 1/2 + 1/3 + ... diverges: grouping gives S_(2^k) >= 1 + k/2, so the partial sums grow without bound, only very slowly",
+   "cases": "Calculator table S_10 (about 2.929), S_100 (about 5.187), S_1000 (about 7.485) contrasted with the grouping argument; rectangles above y = 1/x as a picture (formal integral test comes later). Calculator for the table only.",
+   "prior": [
+    {
+     "skill": "nth-term test logic",
+     "topic": "subgoal:nth-term-test-logic",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.slow-growth-read-as-convergence"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "telescoping-sums",
+   "stage": 2,
+   "order": 5,
+   "title": "Find the sum of a telescoping series from a closed form of S_n",
+   "new_element": "Telescoping: writing out S_n, cancelling interior terms to a closed form, and taking its limit (leftover first and last terms both matter)",
+   "cases": "Sum of 1/(n(n + 1)) = 1 (decomposition 1/n - 1/(n + 1) supplied or found by partial fractions), sum of (1/n - 1/(n + 2)) = 3/2, sum of ln((n + 1)/n) (S_n = ln(n + 1), diverges). S_4 written out in full before generalizing. No calculator.",
+   "prior": [
+    {
+     "skill": "convergence of S_n",
+     "topic": "subgoal:convergence-definition",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "partial fraction decomposition",
+     "topic": "us.functions.integration-by-parts-and-partial-fractions",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.telescoping-leftover-terms-dropped"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "geometric-review",
+   "stage": 2,
+   "order": 6,
+   "title": "Sum a geometric series in sigma form with a shifted starting index",
+   "new_element": "Reading the first term and ratio of a geometric series from sigma notation when the index does not start at the exponent 0, then applying the |r| < 1 test and a/(1 - r)",
+   "cases": "Sum from n = 2 of 3(2/5)^n (first term 12/25, sum 4/5); sum from n = 0 of (-1)^n 2^n/3^(n + 1) (first term 1/3, r = -2/3, sum 1/5); sum of 5^n/4^n (diverges). Review of the owned skill of secondary.infinite-geometric-series-and-convergence. No calculator.",
+   "prior": [
+    {
+     "skill": "sum of an infinite geometric series and its condition |r| < 1",
+     "topic": "secondary.infinite-geometric-series-and-convergence",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "sigma notation with shifted lower bound",
+     "topic": "secondary-t7-15-sequences-and-series",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.first-term-read-from-coefficient"
+   ],
+   "standards": [
+    "HSA-SSE.B.4",
+    "P.5E",
+    "MA.912.AR.10.4"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "apply-nth-term",
+   "stage": 2,
+   "order": 7,
+   "title": "Apply the nth-term test using limits of the terms",
+   "new_element": "Computing lim a_n (rational and exponential growth, sin(1/n)/(1/n), (1 + 1/n)^n) to apply the nth-term test",
+   "cases": "Series of n^2/(3n^2 + 1) (limit 1/3, diverges), (1 + 1/n)^n (limit e, diverges), n sin(1/n) (limit 1, diverges), cos(1/n) (limit 1, diverges), n/2^n (limit 0, test gives no conclusion). No calculator.",
+   "prior": [
+    {
+     "skill": "nth-term test logic",
+     "topic": "subgoal:nth-term-test-logic",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "limits at infinity; sin x / x -> 1",
+     "topic": "secondary-t8-15-limits-intuitive-and-algebraic",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "L'Hopital's rule",
+     "topic": "us.functions.applications-of-derivatives-motion-related-rates-linearizati",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.zero-times-infinity-form-equals-zero"
+   ],
+   "standards": [
+    "MA.912.C.1.5"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "integral-test-conditions",
+   "stage": 2,
+   "order": 8,
+   "title": "Check the hypotheses of the integral test",
+   "new_element": "Integral test hypotheses: a_n = f(n) where f is positive, continuous and decreasing on [N, infinity) for some N (eventually is enough); decreasing is checked with f'",
+   "cases": "f(x) = 1/(x^2 + 1) (all hold); f(x) = x e^(-x) (decreasing for x >= 1); f(x) = (ln x)/x (decreasing for x >= 3 among integers); f(x) = (2 + sin x)/x^2 (not eventually decreasing, so the test does not apply). No calculator.",
+   "prior": [
+    {
+     "skill": "sign of f' decides increasing/decreasing",
+     "topic": "v2.extension.derivative-tests-curve-sketching-and-optimization",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "series terms as values of a function",
+     "topic": "subgoal:series-sequence-partial-sums",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.integral-test-hypotheses-unchecked"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "apply-integral-test",
+   "stage": 2,
+   "order": 9,
+   "title": "Use the integral test to decide convergence",
+   "new_element": "Integral test conclusion: the series and the improper integral of f from N to infinity converge or diverge together, but the sum of the series is not the value of the integral",
+   "cases": "Series of 1/(n^2 + 1) (integral pi/4, converges), 1/(n ln n) from n = 2 (integral ln(ln x) -> infinity, diverges), n e^(-n^2) (integral 1/(2e), converges). No calculator.",
+   "prior": [
+    {
+     "skill": "integral test conditions",
+     "topic": "subgoal:integral-test-conditions",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "evaluating improper integrals",
+     "topic": "us.functions.improper-integrals",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.series-sum-equals-integral-value"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "p-series",
+   "stage": 2,
+   "order": 10,
+   "title": "Decide convergence of p-series",
+   "new_element": "The p-series test: the series of 1/n^p converges exactly when p > 1 (from the p-integral)",
+   "cases": "p = 2, 1, 1/2, 1.01, 3/2, pi; radical forms 1/(n sqrt(n)) (p = 3/2), 1/cube-root(n^2) (p = 2/3); constant multiples. No calculator.",
+   "prior": [
+    {
+     "skill": "integral test",
+     "topic": "subgoal:apply-integral-test",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "p-integral facts on [1, infinity)",
+     "topic": "us.functions.improper-integrals",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.p-series-threshold-misplaced"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "direct-comparison",
+   "stage": 2,
+   "order": 11,
+   "title": "Use the direct comparison test with the inequality in the useful direction",
+   "new_element": "Direct comparison: for 0 <= a_n <= b_n, a convergent larger series forces convergence and a divergent smaller series forces divergence; smaller-than-divergent and larger-than-convergent give no conclusion",
+   "cases": "Series of 1/(n^2 + 3) <= 1/n^2; 1/(3^n + n) <= (1/3)^n; (ln n)/n >= 1/n for n >= 3; 1/(n + 5) < 1/n (no conclusion; decided by reindexing as a harmonic tail). Inequalities justified for all n from a stated N. No calculator.",
+   "prior": [
+    {
+     "skill": "p-series",
+     "topic": "subgoal:p-series",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "geometric series",
+     "topic": "subgoal:geometric-review",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.comparison-direction-reversed"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "limit-comparison",
+   "stage": 2,
+   "order": 12,
+   "title": "Use the limit comparison test",
+   "new_element": "Limit comparison: for positive a_n and b_n, if lim a_n/b_n = c with 0 < c < infinity, both series converge or both diverge",
+   "cases": "Series of 1/(n^2 - 2) from n = 2 against 1/n^2 (c = 1); (2n + 1)/(n^3 - n + 4) against 1/n^2 (c = 2); 1/sqrt(n^2 + 1) against 1/n (diverges); cases with c = 0 or c = infinity where this test gives no conclusion. No calculator.",
+   "prior": [
+    {
+     "skill": "direct comparison",
+     "topic": "subgoal:direct-comparison",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "limits at infinity of rational and radical expressions",
+     "topic": "secondary-t8-15-limits-intuitive-and-algebraic",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.limit-comparison-zero-or-infinite-ratio"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "choose-comparison-series",
+   "stage": 2,
+   "order": 13,
+   "title": "Choose a comparison series from the dominant terms",
+   "new_element": "Building b_n from the dominant terms of numerator and denominator (highest powers, fastest-growing exponential) to choose the comparison series",
+   "cases": "Series of (3n^2 + 5)/(n^4 - n + 1) (3/n^2, converges), sqrt(n + 1)/(n^2 + 2) (1/n^(3/2), converges), (2^n + n)/(3^n - 1) ((2/3)^n, converges), n/(n^2 + ln n) (1/n, diverges), (n + 4)/(n^3 + 2n) (1/n^2). No calculator.",
+   "prior": [
+    {
+     "skill": "limit comparison",
+     "topic": "subgoal:limit-comparison",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "end behavior from leading terms",
+     "topic": "secondary-t8-15-limits-intuitive-and-algebraic",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.dominant-term-chosen-wrongly"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "inconclusive-switch",
+   "stage": 3,
+   "order": 14,
+   "title": "Recognize an inconclusive test and switch to one that decides",
+   "new_element": "An inconclusive test result (nth-term limit 0, comparison in the useless direction, integral-test hypotheses failing) says nothing about the series; another test must decide",
+   "cases": "Mixed items where the first attempted test is inconclusive: series of 1/(n^2 + n) (nth-term limit 0, then comparison or telescoping), 1/(n + 5) (useless direct comparison), (2 + sin n)/n^2 (integral test not applicable, comparison with 3/n^2). No calculator.",
+   "prior": [
+    {
+     "skill": "all tests of this topic",
+     "topic": "subgoal:choose-comparison-series",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.calculus.failed-hypothesis-means-no-conclusion"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "justify-conclusion",
+   "stage": 3,
+   "order": 15,
+   "title": "Write a complete justification for a series conclusion",
+   "new_element": "An AP-style justification: name the test, verify each condition with the actual terms (positivity, inequality or computed limit, p-value), and state the conclusion about the series",
+   "cases": "Score and repair sample justifications with common gaps: no test named, positivity missing, \"is like 3/n^2\" without a computed limit or inequality, a conclusion about a_n instead of the series, the integral value given as the sum. No calculator.",
+   "prior": [
+    {
+     "skill": "inconclusive vs conclusive tests",
+     "topic": "subgoal:inconclusive-switch",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.sequences-series.term-sequence-equals-partial-sum-sequence",
+    "mc.sequences-series.terms-to-zero-imply-convergence"
+   ],
+   "standards": [],
+   "scope": "extension"
+  }
+ ]
+}

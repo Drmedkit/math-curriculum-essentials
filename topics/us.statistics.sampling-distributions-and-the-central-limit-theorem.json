@@ -1,0 +1,505 @@
+{
+ "id": "us.statistics.sampling-distributions-and-the-central-limit-theorem",
+ "title": "Sampling distributions and the central limit theorem",
+ "strand": "Statistics & Probability",
+ "grade": "HS",
+ "grade_note": "HS: AP Statistics (grades 10-12; AP Statistics Unit 5, Sampling Distributions) or a college introductory statistics course. Beyond CCSSM formula-based inference, so not on-grade content.",
+ "scope": "extension",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Understand: explain that a statistic has a sampling distribution over all random samples of the same size, distinct from the population and from one sample; judge bias by its center and precision by its spread; and explain why the spread shrinks with the square root of n."
+  },
+  {
+   "stage": 2,
+   "text": "Perform: find the mean and standard deviation of the sampling distributions of p-hat, x-bar and differences of independent statistics, checking the 10% and large-counts conditions; use the central limit theorem to decide when x-bar is approximately normal; and find normal probabilities for p-hat and x-bar. Every item is marked calculator or no calculator."
+  },
+  {
+   "stage": 3,
+   "text": "Justify and apply: decide whether a question is about an individual or a statistic and choose the matching model; find the sample size that reaches a target standard deviation; and explain what the central limit theorem does not do (it does not normalize data, remove bias, or rescue small samples from skewed populations)."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSS-IC.A.1",
+   "HSS-IC.B.4"
+  ],
+  "teks": [],
+  "best": [
+   "MA.912.DP.5.1",
+   "MA.912.DP.5.4"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "v2.extension.statistical-investigation",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "three-distributions",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "v2.extension.statistical-investigation",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "sample-size-for-precision",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t6-15-statistics-summarizing-and-interpreting-data-algebra-i",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "unbiased-vs-variability",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-28-square-roots-and-cube-roots",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "sqrt-n-law",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-19-expected-value-and-probability-distributions",
+   "from_stage": 3,
+   "to_stage": 2,
+   "to_subgoal": "phat-mean-sd",
+   "kind": "required",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t7-18-statistical-inference-normal-distribution",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "phat-probability",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t7-17-probability-conditional-and-independent-events",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "difference-sampling-distribution",
+   "kind": "recommended",
+   "role": "foundation",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "three-distributions",
+   "stage": 1,
+   "order": 1,
+   "title": "Tell the population distribution, the distribution of one sample, and the sampling distribution of a statistic apart",
+   "new_element": "Sampling distribution: the distribution of a statistic over all possible random samples of the same size",
+   "cases": "Three matching displays for one context (right-skewed household sizes, a symmetric test-score population, a 0/1 categorical variable): the population, one sample of n = 50, and a dot plot of many sample means or proportions; each dot of the third display is one whole sample. No calculator.",
+   "prior": [
+    {
+     "skill": "statistic vs parameter; a statistic varies from sample to sample",
+     "topic": "v2.extension.statistical-investigation",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "read a simulated sampling distribution (each dot = one sample)",
+     "topic": "v2.extension.statistical-investigation",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.sampling-dot-as-individual"
+   ],
+   "standards": [
+    "HSS-IC.A.1",
+    "MA.912.DP.5.1"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "unbiased-vs-variability",
+   "stage": 1,
+   "order": 2,
+   "title": "Judge bias by the center of a sampling distribution and precision by its spread",
+   "new_element": "An estimator is unbiased when the mean of its sampling distribution equals the parameter; variability is the spread of that distribution",
+   "cases": "Pairs of simulated sampling distributions with the parameter marked: unbiased-wide vs biased-narrow, both unbiased with different spreads; dartboard picture. Proportions and means. No calculator.",
+   "prior": [
+    {
+     "skill": "three distributions",
+     "topic": "subgoal:three-distributions",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "center and spread of a distribution",
+     "topic": "secondary-t6-15-statistics-summarizing-and-interpreting-data-algebra-i",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.unbiased-confused-with-precise"
+   ],
+   "standards": [
+    "HSS-IC.A.1",
+    "MA.912.DP.5.4"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "sqrt-n-law",
+   "stage": 1,
+   "order": 3,
+   "title": "Explain that the spread of x-bar and p-hat shrinks by the square root of n",
+   "new_element": "Spread of a sample mean or proportion is proportional to 1/sqrt(n): four times the sample size halves the spread",
+   "cases": "Simulated dot plots for n = 25, 100, 400; perfect-square n so square roots are exact; compare with the false rule 1/n. No calculator.",
+   "prior": [
+    {
+     "skill": "unbiased vs variability",
+     "topic": "subgoal:unbiased-vs-variability",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "square roots of perfect squares",
+     "topic": "secondary-t5-28-square-roots-and-cube-roots",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.sd-of-mean-divided-by-n",
+    "mc.statistics.doubling-n-halves-margin"
+   ],
+   "standards": [
+    "MA.912.DP.5.4"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "phat-mean-sd",
+   "stage": 2,
+   "order": 4,
+   "title": "Find the mean and standard deviation of the sampling distribution of p-hat, checking the 10% condition",
+   "new_element": "mean of p-hat = p and SD of p-hat = sqrt(p(1 - p)/n), valid when n is at most 10% of the population",
+   "cases": "p from 0.05 to 0.95, n from 50 to 2,000; populations given so that the 10% condition holds and, in some items, fails; answers to 4 decimals. Calculator.",
+   "prior": [
+    {
+     "skill": "square-root law",
+     "topic": "subgoal:sqrt-n-law",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "binomial setting and mean np",
+     "topic": "secondary-t8-19-expected-value-and-probability-distributions",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.ten-percent-condition-ignored",
+    "mc.statistics.variance-for-sd"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "large-counts",
+   "stage": 2,
+   "order": 5,
+   "title": "Check the large-counts condition before using a normal model for p-hat",
+   "new_element": "Normal approximation for p-hat needs np >= 10 and n(1 - p) >= 10",
+   "cases": "p near 0 or 1 with moderate n (p = 0.04, n = 150 gives np = 6), and cases that pass; use p from H0 or the stated population value. Calculator for products.",
+   "prior": [
+    {
+     "skill": "mean and SD of p-hat",
+     "topic": "subgoal:phat-mean-sd",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "binomial distribution and its normal approximation",
+     "topic": "secondary-t8-19-expected-value-and-probability-distributions",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.binomial-always-normal"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "phat-probability",
+   "stage": 2,
+   "order": 6,
+   "title": "Find probabilities about p-hat with a normal model",
+   "new_element": "Standardize p-hat with its own SD: z = (p-hat - p)/sqrt(p(1 - p)/n)",
+   "cases": "Upper-tail, lower-tail and between probabilities; conditions stated or checked first; tool output left-cumulative; answers to 4 decimals. Calculator.",
+   "prior": [
+    {
+     "skill": "mean and SD of p-hat",
+     "topic": "subgoal:phat-mean-sd",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "large-counts condition",
+     "topic": "subgoal:large-counts",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "normal areas: left tail, right tail by complement, between",
+     "topic": "secondary-t7-18-statistical-inference-normal-distribution",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.probability.left-tail-default",
+    "mc.statistics.individual-vs-statistic-spread"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "xbar-mean-sd",
+   "stage": 2,
+   "order": 7,
+   "title": "Find the mean and standard deviation of the sampling distribution of x-bar",
+   "new_element": "mean of x-bar = mu and SD of x-bar = sigma/sqrt(n) (10% condition when sampling without replacement)",
+   "cases": "mu and sigma given; n from 4 to 400; items that give s from one sample are excluded here (t procedures topic); answers to 3 decimals. Calculator.",
+   "prior": [
+    {
+     "skill": "square-root law",
+     "topic": "subgoal:sqrt-n-law",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "standard deviation meaning",
+     "topic": "secondary-t6-15-statistics-summarizing-and-interpreting-data-algebra-i",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "10% condition",
+     "topic": "subgoal:phat-mean-sd",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.individual-vs-statistic-spread",
+    "mc.statistics.sd-of-mean-divided-by-n"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "central-limit-theorem",
+   "stage": 2,
+   "order": 8,
+   "title": "Use the central limit theorem to decide when x-bar is approximately normal",
+   "new_element": "Central limit theorem: for large n, x-bar is approximately normal whatever the population shape; if the population is normal, x-bar is normal for every n",
+   "cases": "Populations: normal, mildly skewed, right-skewed, strongly right-skewed (contrast, n = 15), bimodal; n = 5, 15, 40, 100; rule of thumb n >= 30, stricter for strong skew; simulation displays first. No calculator.",
+   "prior": [
+    {
+     "skill": "mean and SD of x-bar",
+     "topic": "subgoal:xbar-mean-sd",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "normal curve shape (normal-shape)",
+     "topic": "secondary-t7-18-statistical-inference-normal-distribution",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.clt-makes-data-normal",
+    "mc.statistics.clt-required-for-normal-population"
+   ],
+   "standards": [
+    "HSS-IC.A.1"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "xbar-probability",
+   "stage": 2,
+   "order": 9,
+   "title": "Find probabilities about x-bar with a normal model",
+   "new_element": "Standardize x-bar with sigma/sqrt(n): z = (x-bar - mu)/(sigma/sqrt(n))",
+   "cases": "Normal populations (any n) and CLT cases (n >= 30); upper, lower and between areas; answers to 4 decimals. Calculator.",
+   "prior": [
+    {
+     "skill": "mean and SD of x-bar",
+     "topic": "subgoal:xbar-mean-sd",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "central limit theorem",
+     "topic": "subgoal:central-limit-theorem",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "normal areas",
+     "topic": "secondary-t7-18-statistical-inference-normal-distribution",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.individual-vs-statistic-spread"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "difference-sampling-distribution",
+   "stage": 2,
+   "order": 10,
+   "title": "Describe the sampling distribution of a difference of two independent statistics",
+   "new_element": "For independent samples the mean of a difference is the difference of means and the variance is the sum of variances",
+   "cases": "p-hat1 - p-hat2 and x-bar1 - x-bar2 from two independent random samples or randomized groups; SDs forming 3-4-5 patterns for no-calculator items; normal model when each part is approximately normal. Calculator for the rest.",
+   "prior": [
+    {
+     "skill": "mean and SD of p-hat",
+     "topic": "subgoal:phat-mean-sd",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "mean and SD of x-bar",
+     "topic": "subgoal:xbar-mean-sd",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "independence of events",
+     "topic": "secondary-t7-17-probability-conditional-and-independent-events",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.variances-subtract-for-difference"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "individual-vs-mean",
+   "stage": 3,
+   "order": 11,
+   "title": "Decide whether a question is about one individual or about a sample mean, and choose the matching model",
+   "new_element": "The random quantity (X or x-bar) decides which SD and which shape to use",
+   "cases": "Paired questions with the same cutoff: one individual vs mean of n; normal and skewed populations; for a skewed population the individual probability cannot be found from a normal model. Calculator.",
+   "prior": [
+    {
+     "skill": "normal probabilities for x-bar",
+     "topic": "subgoal:xbar-probability",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "z-scores for individual values",
+     "topic": "secondary-t7-18-statistical-inference-normal-distribution",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.mean-sd-used-for-individual"
+   ],
+   "standards": [
+    "HSS-IC.A.1"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "sample-size-for-precision",
+   "stage": 3,
+   "order": 12,
+   "title": "Find the sample size that makes the SD of a statistic reach a target",
+   "new_element": "Solve sigma/sqrt(n) <= target (or sqrt(p(1 - p)/n) <= target) for n and round up",
+   "cases": "Targets that give non-whole n; p = 0.5 as the conservative choice when p is unknown; explain why halving the SD needs four times the sample. Calculator.",
+   "prior": [
+    {
+     "skill": "mean and SD of x-bar",
+     "topic": "subgoal:xbar-mean-sd",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "sample size and precision under a fixed design",
+     "topic": "v2.extension.statistical-investigation",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "squaring and square roots",
+     "topic": "secondary-t5-28-square-roots-and-cube-roots",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.doubling-n-halves-margin",
+    "mc.statistics.sample-size-rounded-down"
+   ],
+   "standards": [
+    "HSS-IC.B.4"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "clt-limits",
+   "stage": 3,
+   "order": 13,
+   "title": "Explain what the central limit theorem does not do",
+   "new_element": "The CLT concerns only the shape of the sampling distribution: it does not normalize data, does not remove bias, and does not apply to small samples from strongly skewed populations",
+   "cases": "Online opt-in poll of 5,000; sample of 8 incomes; a claim that z-scores of a large data set are normal; one item where the CLT is used correctly as a contrast. No calculator.",
+   "prior": [
+    {
+     "skill": "central limit theorem",
+     "topic": "subgoal:central-limit-theorem",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "sampling error vs bias",
+     "topic": "v2.extension.statistical-investigation",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.large-sample-cures-bias",
+    "mc.statistics.clt-makes-data-normal"
+   ],
+   "standards": [
+    "HSS-IC.A.1",
+    "MA.912.DP.5.4"
+   ],
+   "scope": "extension"
+  }
+ ]
+}

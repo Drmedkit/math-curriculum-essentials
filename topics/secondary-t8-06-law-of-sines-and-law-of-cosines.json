@@ -117,6 +117,15 @@
    "kind": "recommended",
    "role": "foundation",
    "level": "accurate"
+  },
+  {
+   "topic": "secondary-t6-05-factoring-polynomials",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "heron-derivation",
+   "kind": "recommended",
+   "role": "component",
+   "level": "accurate"
   }
  ],
  "subgoals": [
@@ -548,9 +557,43 @@
    "scope": "core"
   },
   {
-   "id": "choose-method",
+   "id": "heron-formula",
    "stage": 2,
    "order": 12,
+   "title": "Find the area of a triangle from its three sides with Heron's formula",
+   "new_element": "Heron's formula K = sqrt(s(s − a)(s − b)(s − c)) with the semiperimeter s = (a + b + c)/2",
+   "cases": "Optional extension (no CCSSM, TEKS or B.E.S.T. standard requires it), never required by core content. Cases: SSS data only; integer triangles 3-4-5 (K = 6) and 13-14-15 (K = 84); a decimal-side field or lot with a calculator; a check against K = ½ab sin C after finding an angle with the Law of Cosines; data that form no triangle (a factor s − c ≤ 0). Calculator allowed for non-perfect-square products; a reference sheet with the formula is allowed in application items (P19).",
+   "prior": [
+    {
+     "skill": "area with K = ½ab sin C",
+     "topic": "subgoal:area-sine-formula",
+     "level": "accurate",
+     "role": "transfer"
+    },
+    {
+     "skill": "square roots of whole numbers and decimals",
+     "topic": "secondary-t5-28-square-roots-and-cube-roots",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "find an angle from SSS data",
+     "topic": "subgoal:cosines-find-angle",
+     "level": "accurate",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.right-triangles-trig.heron-uses-perimeter",
+    "mc.right-triangles-trig.heron-area-for-impossible-sides"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "choose-method",
+   "stage": 2,
+   "order": 13,
    "title": "Choose the first method from the given data: SSS or SAS means Law of Cosines, ASA or AAS means Law of Sines",
    "new_element": "Selection rule from data pattern to law",
    "cases": "SSS, SAS, ASA, AAS; SSA flagged for stage-3 analysis; AAA is not enough for side lengths; right triangles (either law or right-triangle ratios); 'two sides and an angle' that is SAS vs SSA. Items: no calculator (choice and reason only).",
@@ -595,7 +638,7 @@
   {
    "id": "plan-multistep-solve",
    "stage": 2,
-   "order": 13,
+   "order": 14,
    "title": "Solve a triangle from valid SSS, SAS, ASA or AAS data in several steps, in an order that avoids a hidden obtuse angle, carrying unrounded values",
    "new_element": "Strategic step order in a multi-step triangle solve, with unrounded intermediates and rounding only at the end",
    "cases": "SAS with an obtuse unknown angle; SSS; ASA/AAS; use the Law of Cosines for the largest angle, or the Law of Sines only for the smaller angles; carry unrounded values (calculator memory) and round only the reported answers (nearest tenth unless stated); assessed contrast item showing how early rounding shifts the result; units kept consistent and checked; finish with the area; check that the angles sum to 180°. Items: calculator (degree mode), formula reference allowed.",
@@ -641,7 +684,7 @@
   {
    "id": "no-triangle-data",
    "stage": 3,
-   "order": 14,
+   "order": 15,
    "title": "Recognize data that form no triangle",
    "new_element": "A sine or cosine value outside [−1, 1] means no triangle exists",
    "cases": "SSS that violates the strict triangle inequality (the Law of Cosines then gives |cos C| > 1); degenerate SSS (a + b = c) counts as no triangle; two given angles whose sum is 180° or more; SSA with sin B > 1; calculator domain error checked against unrounded inputs. Any angle a computation produces must still pass the angle-sum check, which is applied to SSA candidates in ssa-validate-solve. Items: calculator.",
@@ -679,7 +722,7 @@
   {
    "id": "ssa-candidates",
    "stage": 3,
-   "order": 15,
+   "order": 16,
    "title": "For SSA data, list the angle candidates from r = b sin A / a: two when r < 1, one (90°) when r = 1, none when r > 1",
    "new_element": "The SSA candidate set for the unknown angle, determined by the value of r",
    "cases": "0 < r < 1: B₁ = sin⁻¹ r and B₂ = 180° − B₁; r = 1: the single candidate B = 90°, which is not yet a triangle (it forms one only when A < 90°, tested in the next sub-goal); r > 1: no candidate; every candidate is listed before any is accepted. Items: calculator (degree mode).",
@@ -717,7 +760,7 @@
   {
    "id": "ssa-validate-solve",
    "stage": 3,
-   "order": 16,
+   "order": 17,
    "title": "Test each SSA candidate against the angle sum and solve every valid triangle",
    "new_element": "Branch validation: keep a candidate only when A + B < 180°",
    "cases": "Both candidates valid (two triangles); obtuse candidate invalid (one triangle); given angle obtuse; r = 1 candidate B = 90° kept only when A < 90° (e.g. A = 120°, a = √3, b = 2 gives no triangle); reject duplicate right-angle candidates and zero angles. Items: calculator (degree mode), formula reference allowed.",
@@ -755,7 +798,7 @@
   {
    "id": "ssa-count-acute",
    "stage": 3,
-   "order": 17,
+   "order": 18,
    "title": "Predict and explain the number of SSA triangles for an acute given angle by comparing a with h = b sin A and with b",
    "new_element": "Height-threshold criterion for the SSA solution count",
    "cases": "Acute A: a < h none, a = h one (right), h < a < b two, a ≥ b one; ray-and-circle ('swinging side') sketch; exact comparison before rounding. Items: no calculator where h is exact (e.g. A = 30°), otherwise calculator.",
@@ -788,7 +831,7 @@
   {
    "id": "ssa-count-nonacute",
    "stage": 3,
-   "order": 18,
+   "order": 19,
    "title": "Explain why SSA with a right or obtuse given angle gives at most one triangle",
    "new_element": "SSA solution-count rule for a non-acute given angle",
    "cases": "90° ≤ A < 180°: a > b gives one triangle, a ≤ b gives none (a = b is not a valid triangle). Items: no calculator.",
@@ -820,7 +863,7 @@
   {
    "id": "classify-justify-data",
    "stage": 3,
-   "order": 19,
+   "order": 20,
    "title": "Classify triangle data and justify the count: admissible SSS, SAS, ASA and AAS data determine exactly one triangle up to congruence, inadmissible data none, and SSA data 0, 1 or 2",
    "new_element": "Argument linking the solution count to the congruence criteria",
    "cases": "Data that form no triangle (SSS violating the triangle inequality, ASA/AAS angles summing to 180° or more), degenerate, uniquely determined, ambiguous and insufficient (AAA) data; critiquing a worked solution; counterexample to an overgeneralized claim (counterexample logic taught inline). Items: no calculator.",
@@ -866,7 +909,7 @@
   {
    "id": "apply-context",
    "stage": 3,
-   "order": 20,
+   "order": 21,
    "title": "Model a measurement context as a labeled triangle, solve it, and choose the solution that fits the context",
    "new_element": "Translating a context into a labeled triangle and interpreting the solution set",
    "cases": "Surveying across a river (ASA); land area (SAS); distance across an obstacle (SAS); a context with two geometric solutions where extra information picks one; varied, context-appropriate units (customary and metric), consistent within each problem, no mixed-unit conversion. Items: calculator (degree mode), formula reference allowed.",
@@ -906,7 +949,7 @@
   {
    "id": "force-resultants",
    "stage": 3,
-   "order": 21,
+   "order": 22,
    "title": "Find the resultant of two forces with a head-to-tail triangle whose interior angle is the supplement of the angle between the forces",
    "new_element": "Head-to-tail force triangle with interior angle 180° − θ",
    "cases": "Two forces drawn from a common point at angle θ; head-to-tail (and parallelogram) diagram taught explicitly in class, no vector prerequisite assumed; interior angle 180° − θ; magnitude by the Law of Cosines, direction by the Law of Sines; θ = 90° checked with the Pythagorean theorem; pounds or newtons. If vectors (secondary-t8-08-vectors-2d) came first, this is a short application of known vector addition. Items: calculator (degree mode), formula reference allowed.",
@@ -957,7 +1000,7 @@
   {
    "id": "bearings-quadrant",
    "stage": 3,
-   "order": 22,
+   "order": 23,
    "title": "Read quadrant bearings (N 50° E) and find the angle between two paths from a common point",
    "new_element": "Quadrant bearing notation, measured from north or south toward east or west",
    "cases": "Both paths on the same side of the north line (difference of angles); on opposite sides (sum); one path due north, south, east or west; bearings measured from south (S 40° E). Items: calculator (degree mode), formula reference allowed.",
@@ -995,7 +1038,7 @@
   {
    "id": "bearings-three-digit",
    "stage": 3,
-   "order": 23,
+   "order": 24,
    "title": "Convert three-digit true bearings (050°) to and from quadrant bearings and find the angle between two paths",
    "new_element": "Three-digit bearings measured clockwise from north",
    "cases": "Bearings in each quadrant (e.g. 040° = N 40° E, 155° = S 25° E, 290° = N 70° W); angle between two three-digit bearings from one point, including pairs that straddle north (e.g. 340° and 030°). Items: conversions no calculator; distances calculator (degree mode).",
@@ -1027,7 +1070,7 @@
   {
    "id": "back-bearings",
    "stage": 3,
-   "order": 24,
+   "order": 25,
    "title": "Use back-bearings and parallel north lines to find the interior angle at a turning point of a multi-leg route",
    "new_element": "Back-bearing (bearing ± 180°) and the interior angle at a turning point",
    "cases": "Back-bearing = bearing ± 180°; interior angle at the second location from the back-bearing and the new bearing; north lines at two locations are parallel (alternate and co-interior angles); two-leg routes, then three locations. Items: calculator (degree mode), formula reference allowed.",
@@ -1065,7 +1108,7 @@
   {
    "id": "area-proof-law-of-sines",
    "stage": 3,
-   "order": 25,
+   "order": 26,
    "title": "Optional: prove the Law of Sines from the three area expressions ½bc sin A = ½ac sin B = ½ab sin C",
    "new_element": "Area-based proof of the Law of Sines (divide the equal area expressions by ½abc)",
    "cases": "Acute and obtuse triangles; comparison with the altitude proof from stage 1; why each expression uses an included angle. Items: no calculator. Optional enrichment, never required by core content.",
@@ -1089,6 +1132,51 @@
    "standards": [
     "HSG-SRT.D.10"
    ],
+   "scope": "extension"
+  },
+  {
+   "id": "heron-derivation",
+   "stage": 3,
+   "order": 27,
+   "title": "Optional: derive Heron's formula from K = ½ab sin C and the Law of Cosines",
+   "new_element": "Derivation: square the area formula, replace sin^2 C by 1 − cos^2 C with cos C = (a^2 + b^2 − c^2)/(2ab), and factor twice as a difference of squares to reach s(s − a)(s − b)(s − c)",
+   "cases": "Optional enrichment, never required by core content. Guided derivation with the algebra steps scaffolded (difference of squares twice); checks on the 3-4-5 right triangle (K = 6) and an equilateral triangle with side 2 (K = sqrt 3). No calculator.",
+   "prior": [
+    {
+     "skill": "Heron's formula",
+     "topic": "subgoal:heron-formula",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "area with K = ½ab sin C",
+     "topic": "subgoal:area-sine-formula",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "Law of Cosines rearranged for cos C",
+     "topic": "subgoal:cosines-find-angle",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "factor a difference of squares",
+     "topic": "secondary-t6-05-factoring-polynomials",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "recognize a perfect-square trinomial (a ± b)^2",
+     "topic": "secondary-t6-05-factoring-polynomials",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.quadratic-polynomial.dos-as-squared-binomial"
+   ],
+   "standards": [],
    "scope": "extension"
   }
  ]

@@ -1,0 +1,446 @@
+{
+ "id": "us.statistics.type-i-and-type-ii-errors-and-power",
+ "title": "Type I and Type II errors and the power of a test",
+ "strand": "Statistics & Probability",
+ "grade": "HS",
+ "grade_note": "HS: AP Statistics (grades 10-12; AP Statistics Unit 6, Inference for Categorical Data: Proportions, potential errors in tests, and Unit 7) or a college introductory statistics course. Beyond CCSSM, so not on-grade content.",
+ "scope": "extension",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Understand: lay out the four outcomes of a significance test, define Type I errors (probability alpha when H0 is true) and Type II errors (probability beta under a specific alternative), and explain power as the probability of rejecting H0 when a specific alternative is true."
+  },
+  {
+   "stage": 2,
+   "text": "Perform: describe both errors and their consequences in context, choose alpha in advance from those consequences, predict how n, alpha, effect size and variability change power, compute the power of a one-sided z test at a stated alternative, and quantify the alpha-beta trade-off at a fixed n. Every item is marked calculator or no calculator."
+  },
+  {
+   "stage": 3,
+   "text": "Justify and apply: find or argue for the sample size that reaches a target power, distinguish the p-value, alpha and the probability that H0 is true, explain the false rejections expected among many tests, and critique test reports for error, power and interpretation claims."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSS-MD.B.7",
+   "HSS-IC.B.6"
+  ],
+  "teks": [],
+  "best": [
+   "MA.912.DP.5.11"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "v2.extension.testing-a-claim-and-comparing-treatments-by-simulation",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "decision-table",
+   "kind": "required",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t7-17-probability-conditional-and-independent-events",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "power-meaning",
+   "kind": "required",
+   "role": "foundation",
+   "level": "accurate"
+  },
+  {
+   "topic": "us.statistics.sampling-distributions-and-the-central-limit-theorem",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "power-factors",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t7-18-statistical-inference-normal-distribution",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "power-calculation",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "us.statistics.sampling-distributions-and-the-central-limit-theorem",
+   "from_stage": 3,
+   "to_stage": 3,
+   "to_subgoal": "sample-size-for-power",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "accurate"
+  },
+  {
+   "topic": "us.statistics.t-procedures-for-a-population-mean",
+   "from_stage": 2,
+   "to_stage": 2,
+   "to_subgoal": "power-factors",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  },
+  {
+   "topic": "v2.extension.judging-and-reporting-a-statistical-investigation",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "critique-test-report",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "decision-table",
+   "stage": 1,
+   "order": 1,
+   "title": "Lay out the four possible outcomes of a significance test",
+   "new_element": "The truth-by-decision table: two correct decisions and two kinds of error",
+   "cases": "Contexts in medicine, manufacturing, courts and sports; the truth is unknown in practice but fixed in each scenario; simulation of 100 tests when H0 is true. No calculator.",
+   "prior": [
+    {
+     "skill": "reject / fail to reject decision with alpha",
+     "topic": "v2.extension.testing-a-claim-and-comparing-treatments-by-simulation",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.test-decision-cannot-be-wrong"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "type-i-error",
+   "stage": 1,
+   "order": 2,
+   "title": "Define a Type I error and its probability alpha",
+   "new_element": "Type I error = rejecting H0 when H0 is true; P(Type I error | H0 true) = alpha",
+   "cases": "Hypotheses given in context; error described in words of the context; alpha as a planned long-run rate. No calculator.",
+   "prior": [
+    {
+     "skill": "decision table",
+     "topic": "subgoal:decision-table",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.type-i-ii-swapped",
+    "mc.statistics.p-value-confused-with-alpha"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "type-ii-error",
+   "stage": 1,
+   "order": 3,
+   "title": "Define a Type II error and its probability beta",
+   "new_element": "Type II error = failing to reject H0 when a specific alternative is true; its probability is beta",
+   "cases": "Same contexts as the Type I items; beta depends on the true alternative value; no beta computation yet. No calculator.",
+   "prior": [
+    {
+     "skill": "Type I error",
+     "topic": "subgoal:type-i-error",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.beta-equals-one-minus-alpha"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "power-meaning",
+   "stage": 1,
+   "order": 4,
+   "title": "Explain power as the probability of rejecting H0 when a specific alternative is true",
+   "new_element": "Power = 1 - beta = P(reject H0 | a specific alternative is true)",
+   "cases": "Power against two or three alternative values for the same test; power as a curve, not one number; contrast with P(Ha true). No calculator.",
+   "prior": [
+    {
+     "skill": "Type II error",
+     "topic": "subgoal:type-ii-error",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "conditional probability P(A | B)",
+     "topic": "secondary-t7-17-probability-conditional-and-independent-events",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.power-as-single-number"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "errors-in-context",
+   "stage": 2,
+   "order": 5,
+   "title": "Describe Type I and Type II errors and their consequences in context",
+   "new_element": "Each error type has a contextual description and a consequence; which one is worse depends on the context",
+   "cases": "Medical screening, product quality, legal trial (H0: innocent), environmental safety; both errors described with their consequences; hypotheses sometimes with H0 the unsafe state. No calculator.",
+   "prior": [
+    {
+     "skill": "Type I and Type II errors",
+     "topic": "subgoal:type-ii-error",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.type-i-ii-swapped"
+   ],
+   "standards": [
+    "HSS-MD.B.7"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "choose-alpha",
+   "stage": 2,
+   "order": 6,
+   "title": "Choose a significance level from the consequences of the errors, before seeing data",
+   "new_element": "alpha is chosen in advance: smaller when a Type I error is more costly, larger when a Type II error is more costly",
+   "cases": "Contexts with opposite error costs; alpha among 0.01, 0.05, 0.10; plans written before data; a case where alpha is changed after the p-value is seen. No calculator.",
+   "prior": [
+    {
+     "skill": "errors in context",
+     "topic": "subgoal:errors-in-context",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "alpha fixed before the data",
+     "topic": "v2.extension.testing-a-claim-and-comparing-treatments-by-simulation",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.alpha-fixed-regardless-of-consequences",
+    "mc.statistics.post-p-value-alpha-treated-as-valid"
+   ],
+   "standards": [
+    "HSS-MD.B.7"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "power-factors",
+   "stage": 2,
+   "order": 7,
+   "title": "Predict how sample size, alpha, effect size and variability change power",
+   "new_element": "Power increases with larger n, larger alpha, a true value farther from H0, and smaller sigma",
+   "cases": "One factor changed at a time; sketches of null and alternative curves with the cutoff; simulation applets. No calculator.",
+   "prior": [
+    {
+     "skill": "power meaning",
+     "topic": "subgoal:power-meaning",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "square-root law for the SD of x-bar",
+     "topic": "us.statistics.sampling-distributions-and-the-central-limit-theorem",
+     "level": "understood",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.smaller-alpha-more-power"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "power-calculation",
+   "stage": 2,
+   "order": 8,
+   "title": "Compute the power of a one-sided z test at a stated alternative",
+   "new_element": "Power in two steps: cutoff from H0 and alpha, then the area beyond the cutoff under the alternative",
+   "cases": "One-mean z tests with sigma known and one-proportion z tests (using the SD at each p); one-sided alternatives; answers to 3 decimals; technology normalcdf. Calculator.",
+   "prior": [
+    {
+     "skill": "power factors",
+     "topic": "subgoal:power-factors",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "normal probabilities for x-bar and p-hat",
+     "topic": "us.statistics.sampling-distributions-and-the-central-limit-theorem",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "inverse normal: from a tail area to a value",
+     "topic": "secondary-t7-18-statistical-inference-normal-distribution",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.power-computed-under-null"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "alpha-beta-tradeoff",
+   "stage": 2,
+   "order": 9,
+   "title": "Quantify the trade-off between alpha and beta at a fixed sample size",
+   "new_element": "At fixed n, lowering alpha raises beta; only more information (larger n, smaller sigma) lowers both",
+   "cases": "Recompute power for alpha = 0.05 and 0.01 at the same n; then increase n; table of alpha, beta, power. Calculator.",
+   "prior": [
+    {
+     "skill": "power calculation",
+     "topic": "subgoal:power-calculation",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.both-errors-reducible-without-cost"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "sample-size-for-power",
+   "stage": 3,
+   "order": 10,
+   "title": "Find or argue for the sample size that reaches a target power",
+   "new_element": "Choose n so that the alternative lies far enough beyond the cutoff: (mu1 - mu0)/(sigma/sqrt(n)) >= z_alpha + z_beta, rounded up",
+   "cases": "One-mean z setting; 80% and 90% power targets; technology search over n as an alternative; non-whole results. Calculator.",
+   "prior": [
+    {
+     "skill": "power calculation",
+     "topic": "subgoal:power-calculation",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "sample size for a target SD",
+     "topic": "us.statistics.sampling-distributions-and-the-central-limit-theorem",
+     "level": "accurate",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.sample-size-rounded-down"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "p-value-vs-alpha",
+   "stage": 3,
+   "order": 11,
+   "title": "Distinguish the p-value, alpha and the probability that H0 is true",
+   "new_element": "alpha is a planned error rate given H0; the p-value is a data-based tail probability given H0; neither is P(H0 true)",
+   "cases": "Three-way matching of statements; reports that mix the terms; same alpha with different p-values. No calculator.",
+   "prior": [
+    {
+     "skill": "Type I error and alpha",
+     "topic": "subgoal:type-i-error",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "p-value as a probability of data given H0",
+     "topic": "v2.extension.testing-a-claim-and-comparing-treatments-by-simulation",
+     "level": "accurate",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.p-value-misread",
+    "mc.statistics.p-value-confused-with-alpha"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "multiple-testing",
+   "stage": 3,
+   "order": 12,
+   "title": "Explain why many tests at level alpha produce false rejections",
+   "new_element": "With k tests of true null hypotheses, about k x alpha are rejected by chance; P(at least one) = 1 - (1 - alpha)^k for independent tests",
+   "cases": "k = 5 to 100 tests; independent tests; news stories that report only significant findings; replication as the remedy. Calculator for powers.",
+   "prior": [
+    {
+     "skill": "Type I error and alpha",
+     "topic": "subgoal:type-i-error",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "complement rule and independent events",
+     "topic": "secondary-t7-17-probability-conditional-and-independent-events",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.multiple-tests-ignore-false-positives"
+   ],
+   "standards": [
+    "HSS-IC.B.6",
+    "MA.912.DP.5.11"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "critique-test-report",
+   "stage": 3,
+   "order": 13,
+   "title": "Critique a report of a significance test for error, power and interpretation claims",
+   "new_element": "A complete critique checks the possible error type, the power for an important effect, and the wording of the conclusion",
+   "cases": "Reports with non-significant results from small studies, significant results from huge studies, cherry-picked tests and \"proves\" wording; written critiques of 3-5 sentences. No calculator.",
+   "prior": [
+    {
+     "skill": "alpha-beta trade-off",
+     "topic": "subgoal:alpha-beta-tradeoff",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "multiple testing",
+     "topic": "subgoal:multiple-testing",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "statistical vs practical significance",
+     "topic": "v2.extension.judging-and-reporting-a-statistical-investigation",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.statistics.no-significance-means-no-effect",
+    "mc.statistics.rejection-proves-alternative"
+   ],
+   "standards": [
+    "HSS-IC.B.6",
+    "MA.912.DP.5.11"
+   ],
+   "scope": "extension"
+  }
+ ]
+}

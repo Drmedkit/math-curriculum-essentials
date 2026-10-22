@@ -1,0 +1,552 @@
+{
+ "id": "us.functions.complex-powers-and-roots-de-moivre-theorem",
+ "title": "Powers and roots of complex numbers: De Moivre's theorem",
+ "strand": "Functions & Trigonometry",
+ "grade": "HS",
+ "grade_note": "HS: Precalculus, CCSSM (+) content (grades 11-12). Follow-on to Polar coordinates and complex numbers in trigonometric form; extension, never required by core content.",
+ "scope": "extension",
+ "goals": [
+  {
+   "stage": 1,
+   "text": "Understand: explain division of complex numbers in trigonometric form as rotating back and rescaling, powers as repeated rotation and scaling, and De Moivre's theorem [r(cos θ + i sin θ)]^n = r^n(cos nθ + i sin nθ) for every integer n. Explain why a nonzero complex number has exactly n distinct nth roots."
+  },
+  {
+   "stage": 2,
+   "text": "Perform: compute quotients, positive and negative powers exactly and convert them back to a + bi; find all nth roots of a complex number, including the nth roots of unity; solve z^n = w and z^n + c = 0 completely over the complex numbers."
+  },
+  {
+   "stage": 3,
+   "text": "Justify and apply: check a root list for completeness from its regular-polygon geometry, prove De Moivre's theorem by induction, derive triple-angle identities from it, and find and repair errors in worked power and root solutions."
+  }
+ ],
+ "standards": {
+  "ccss": [
+   "HSN-CN.B.4",
+   "HSN-CN.B.5",
+   "HSN-CN.C.9"
+  ],
+  "teks": [],
+  "best": [
+   "MA.912.NSO.2.2",
+   "MA.912.NSO.2.6",
+   "MA.912.LT.1.3"
+  ]
+ },
+ "requires": [
+  {
+   "topic": "secondary-t8-07-polar-coordinates-and-complex-numbers-in-trig-form",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "divide-trig-form",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "divide-trig-form",
+   "kind": "required",
+   "role": "component",
+   "level": "fluent"
+  },
+  {
+   "topic": "secondary-t7-01-complex-numbers",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "divide-trig-form",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t5-27-integer-exponents-and-scientific-notation",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "de-moivre-statement",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t6-03-radicals-and-rational-exponents",
+   "from_stage": 1,
+   "to_stage": 1,
+   "to_subgoal": "nth-roots-count",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t8-07-polar-coordinates-and-complex-numbers-in-trig-form",
+   "from_stage": 3,
+   "to_stage": 1,
+   "to_subgoal": "nth-roots-count",
+   "kind": "required",
+   "role": "foundation",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t8-13-polynomial-theorems-and-complex-zeros",
+   "from_stage": 2,
+   "to_stage": 1,
+   "to_subgoal": "nth-roots-count",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "understood"
+  },
+  {
+   "topic": "secondary-t8-14-sequences-series-and-mathematical-induction",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "justify-de-moivre",
+   "kind": "required",
+   "role": "component",
+   "level": "accurate"
+  },
+  {
+   "topic": "secondary-t8-18-binomial-theorem-and-pascal-s-triangle",
+   "from_stage": 2,
+   "to_stage": 3,
+   "to_subgoal": "multiple-angle-identities",
+   "kind": "recommended",
+   "role": "transfer",
+   "level": "accurate"
+  }
+ ],
+ "subgoals": [
+  {
+   "id": "divide-trig-form",
+   "stage": 1,
+   "order": 1,
+   "title": "Divide complex numbers in trigonometric form: divide the moduli and subtract the arguments",
+   "new_element": "z1/z2 = (r1/r2)(cos(θ1 − θ2) + i sin(θ1 − θ2)) for z2 ≠ 0, read as undoing a multiplication: rotate back by θ2 and scale by 1/r2",
+   "cases": "Arguments that are multiples of 30° or 45° (π/6, π/4), in degrees and radians; integer or simple radical moduli; quotients converted to a + bi exactly; one quotient per set checked against conjugate division in rectangular form; a difference θ1 − θ2 that is negative or above 360° is reduced to the stated range; z2 = 0 named as excluded. No calculator.",
+   "prior": [
+    {
+     "skill": "multiply complex numbers in trigonometric form (multiply moduli, add arguments)",
+     "topic": "secondary-t8-07-polar-coordinates-and-complex-numbers-in-trig-form",
+     "level": "accurate",
+     "role": "foundation"
+    },
+    {
+     "skill": "convert trigonometric form to a + bi with exact values",
+     "topic": "secondary-t8-07-polar-coordinates-and-complex-numbers-in-trig-form",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "exact sine and cosine values in every quadrant",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "fluent",
+     "role": "component"
+    },
+    {
+     "skill": "divide complex numbers with the conjugate (check)",
+     "topic": "secondary-t7-01-complex-numbers",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.trig-form-quotient-operations-confused"
+   ],
+   "standards": [
+    "HSN-CN.B.4"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "powers-repeated-rotation",
+   "stage": 1,
+   "order": 2,
+   "title": "Explain z^2, z^3, z^4 as repeated scaling by r and rotation by θ",
+   "new_element": "The modulus of z^n is r^n and its argument is nθ, seen as the product rule applied n − 1 times (a pattern, not yet a theorem)",
+   "cases": "z = 2(cos 30° + i sin 30°) with z, z^2, z^3, z^4 plotted on the complex plane; the CCSSM example (−1 + √3 i)^3 = 8 (modulus 2, argument 120°) reviewed; |z| > 1 spirals outward, |z| < 1 inward, |z| = 1 stays on the unit circle. Plotting and exact moduli/arguments only. No calculator.",
+   "prior": [
+    {
+     "skill": "multiply complex numbers in trigonometric form",
+     "topic": "secondary-t8-07-polar-coordinates-and-complex-numbers-in-trig-form",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "modulus as distance and argument as standard-position angle on the complex plane",
+     "topic": "secondary-t8-07-polar-coordinates-and-complex-numbers-in-trig-form",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.power-modulus-multiplied-by-exponent"
+   ],
+   "standards": [
+    "HSN-CN.B.5",
+    "MA.912.NSO.2.2",
+    "MA.912.NSO.2.6"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "de-moivre-statement",
+   "stage": 1,
+   "order": 3,
+   "title": "State De Moivre's theorem [r(cos θ + i sin θ)]^n = r^n(cos nθ + i sin nθ) for every integer n",
+   "new_element": "De Moivre's theorem for all integers n, with z^0 = 1 and z^(−n) = 1/z^n obtained from the quotient rule (z ≠ 0 for n ≤ 0)",
+   "cases": "Positive n from the repeated-rotation pattern; n = 0; n = −1 from 1 = 1(cos 0 + i sin 0) divided by z, giving r^(−1)(cos(−θ) + i sin(−θ)); reading the theorem in degrees and radians and in cis notation; statement and recognition items only (computation follows). No calculator.",
+   "prior": [
+    {
+     "skill": "powers as repeated rotation and scaling",
+     "topic": "subgoal:powers-repeated-rotation",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "division in trigonometric form",
+     "topic": "subgoal:divide-trig-form",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "negative and zero exponents (b^(−n) = 1/b^n, b^0 = 1)",
+     "topic": "secondary-t5-27-integer-exponents-and-scientific-notation",
+     "level": "understood",
+     "role": "foundation"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.reciprocal-argument-inverted-not-negated"
+   ],
+   "standards": [
+    "HSN-CN.B.5"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "nth-roots-count",
+   "stage": 1,
+   "order": 4,
+   "title": "Explain why a nonzero complex number has exactly n distinct nth roots",
+   "new_element": "Solving z^n = w (w ≠ 0): the arguments (θ + 360°k)/n give n different directions for k = 0, 1, ..., n − 1 and then repeat, so there are exactly n roots",
+   "cases": "Square roots of i (2 roots), cube roots of 8 (3 roots: 2, −1 + √3 i, −1 − √3 i, checked with the N-CN.B.5 example), fourth roots of 16 (±2, ±2i); contrast with the single real cube root and the two real fourth roots; link to the count of zeros of z^n − w = 0. No calculator.",
+   "prior": [
+    {
+     "skill": "De Moivre's theorem for positive n",
+     "topic": "subgoal:de-moivre-statement",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "argument family θ + 360°k names the same point",
+     "topic": "secondary-t8-07-polar-coordinates-and-complex-numbers-in-trig-form",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "real nth roots and the principal root",
+     "topic": "secondary-t6-03-radicals-and-rational-exponents",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "a degree-n polynomial has n complex zeros counted with multiplicity",
+     "topic": "secondary-t8-13-polynomial-theorems-and-complex-zeros",
+     "level": "understood",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.only-real-or-principal-nth-root"
+   ],
+   "standards": [
+    "HSN-CN.C.9",
+    "HSN-CN.B.5"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "de-moivre-compute",
+   "stage": 2,
+   "order": 5,
+   "title": "Compute positive integer powers exactly with De Moivre's theorem and convert back to a + bi",
+   "new_element": "The route a + bi → trigonometric form → r^n and nθ → reduce nθ → a + bi, for powers too large to expand",
+   "cases": "(1 + i)^8 = 16, (−1 + √3 i)^6 = 64, (1 − i)^5 = −4 + 4i, (√3 + i)^4 = −8 + 8√3 i; n up to 12; nθ reduced to [0°, 360°) or the stated principal range before reading exact values; one item compared with direct expansion ((1 + i)^4 = −4). Special angles only. No calculator.",
+   "prior": [
+    {
+     "skill": "rectangular to trigonometric form, including quadrant correction",
+     "topic": "secondary-t8-07-polar-coordinates-and-complex-numbers-in-trig-form",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "De Moivre's theorem",
+     "topic": "subgoal:de-moivre-statement",
+     "level": "understood",
+     "role": "component"
+    },
+    {
+     "skill": "exact values in every quadrant and reduction of large angles",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.expressions.multiplies-sums-part-by-part",
+    "mc.advanced-algebra.stops-before-a-plus-bi-form"
+   ],
+   "standards": [
+    "HSN-CN.B.5"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "negative-powers",
+   "stage": 2,
+   "order": 6,
+   "title": "Compute negative integer powers with De Moivre's theorem and check them by rectangular division",
+   "new_element": "z^(−n) = r^(−n)(cos(−nθ) + i sin(−nθ)): the modulus becomes 1/r^n (positive) and the argument is negated",
+   "cases": "(√3 − i)^(−2) = 1/8 + (√3/8)i, (1 + i)^(−4) = −1/4, (2i)^(−3) = i/8; each result checked by computing z^n in rectangular form and dividing 1 by it with the conjugate. No calculator.",
+   "prior": [
+    {
+     "skill": "positive powers with De Moivre",
+     "topic": "subgoal:de-moivre-compute",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "divide complex numbers with the conjugate",
+     "topic": "secondary-t7-01-complex-numbers",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.negative-power-gives-negative-modulus"
+   ],
+   "standards": [
+    "HSN-CN.B.5"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "nth-roots-compute",
+   "stage": 2,
+   "order": 7,
+   "title": "Compute all nth roots of a complex number with r^(1/n)(cos((θ + 360°k)/n) + i sin((θ + 360°k)/n)), k = 0, ..., n − 1",
+   "new_element": "The nth-root formula: the real nth root of the modulus, and the argument family divided by n",
+   "cases": "Square roots of i; cube roots of −8i (2i, −√3 − i, √3 − i); fourth roots of −16; cube roots of 1 + i (modulus 2^(1/6), arguments 15°, 135°, 255°) left in trigonometric form; rectangular form whenever the angles are special, otherwise trigonometric form or a calculator decimal marked \"calculator\".",
+   "prior": [
+    {
+     "skill": "why there are exactly n roots",
+     "topic": "subgoal:nth-roots-count",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "real nth roots of a positive real modulus",
+     "topic": "secondary-t6-03-radicals-and-rational-exponents",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "rectangular to trigonometric form",
+     "topic": "secondary-t8-07-polar-coordinates-and-complex-numbers-in-trig-form",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.root-spacing-added-after-dividing",
+    "mc.advanced-algebra.root-modulus-divided-by-n"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "roots-of-unity",
+   "stage": 2,
+   "order": 8,
+   "title": "Find the nth roots of unity and place them as the vertices of a regular n-gon on the unit circle",
+   "new_element": "The nth roots of 1 are cos(360°k/n) + i sin(360°k/n): equally spaced points on the unit circle, one of them 1, with sum 0",
+   "cases": "n = 2, 3, 4, 6, 8; ω = cos 120° + i sin 120° with 1 + ω + ω^2 = 0; the powers of a root such as ω generate all cube roots; plotting; the sum 0 explained by symmetry. No calculator.",
+   "prior": [
+    {
+     "skill": "nth-root formula",
+     "topic": "subgoal:nth-roots-compute",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "unit circle exact values",
+     "topic": "secondary-t8-01-trigonometric-functions-unit-circle",
+     "level": "fluent",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.roots-of-unity-only-plus-minus-one"
+   ],
+   "standards": [
+    "HSN-CN.B.4"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "solve-z-n-equals-w",
+   "stage": 2,
+   "order": 9,
+   "title": "Solve equations z^n = w and z^n + c = 0 completely over the complex numbers",
+   "new_element": "An equation of the form z^n = w is a root problem: isolate z^n, find all n roots, report them in the requested form",
+   "cases": "z^3 = −8 (1 + √3 i, −2, 1 − √3 i), z^4 + 16 = 0, z^3 − 27i = 0, z^6 = 64; a real root cross-checked by factoring (z^3 + 8 = (z + 2)(z^2 − 2z + 4)); answers in a + bi when angles are special. No calculator.",
+   "prior": [
+    {
+     "skill": "nth-root formula",
+     "topic": "subgoal:nth-roots-compute",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "solve a quadratic with complex solutions after removing a known linear factor",
+     "topic": "secondary-t8-13-polynomial-theorems-and-complex-zeros",
+     "level": "accurate",
+     "role": "transfer"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.only-real-or-principal-nth-root"
+   ],
+   "standards": [
+    "HSN-CN.C.9"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "roots-geometry-check",
+   "stage": 3,
+   "order": 10,
+   "title": "Check that a list of nth roots is complete and correct from its geometry",
+   "new_element": "A complete root list has n points on one circle of radius r^(1/n), with consecutive arguments 360°/n apart; a missing, extra or repeated point shows an error",
+   "cases": "Given lists with a missing root, a duplicate root (k = n repeats k = 0), uneven spacing, or the wrong radius; plotting on the complex plane; deciding from the picture alone, then confirming with one De Moivre check. No calculator.",
+   "prior": [
+    {
+     "skill": "roots of unity as a regular n-gon",
+     "topic": "subgoal:roots-of-unity",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "nth-root formula",
+     "topic": "subgoal:nth-roots-compute",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.duplicate-root-from-k-equals-n"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "justify-de-moivre",
+   "stage": 3,
+   "order": 11,
+   "title": "Prove De Moivre's theorem for positive integers by induction and extend it to negative integers",
+   "new_element": "The inductive step z^(k+1) = z^k · z uses the trigonometric-form product rule; the negative case follows from z^(−n) = 1/z^n and the quotient rule",
+   "cases": "Base case n = 1; inductive step written with r^k(cos kθ + i sin kθ) times r(cos θ + i sin θ); negative n via division; contrast with checking n = 1, 2, 3 only. Proof items. No calculator.",
+   "prior": [
+    {
+     "skill": "derive the product rule from the angle-sum identities",
+     "topic": "secondary-t8-07-polar-coordinates-and-complex-numbers-in-trig-form",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "write a complete induction proof (base case, hypothesis, step)",
+     "topic": "secondary-t8-14-sequences-series-and-mathematical-induction",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "division in trigonometric form",
+     "topic": "subgoal:divide-trig-form",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.reasoning-language.examples-as-proof"
+   ],
+   "standards": [
+    "HSN-CN.B.5",
+    "MA.912.LT.1.3"
+   ],
+   "scope": "extension"
+  },
+  {
+   "id": "multiple-angle-identities",
+   "stage": 3,
+   "order": 12,
+   "title": "Derive cos 3θ and sin 3θ from De Moivre's theorem and the binomial expansion",
+   "new_element": "Expanding (cos θ + i sin θ)^3 and matching real and imaginary parts with cos 3θ + i sin 3θ gives cos 3θ = 4cos^3 θ − 3cos θ and sin 3θ = 3sin θ − 4sin^3 θ",
+   "cases": "Cube by the binomial theorem; i^2 = −1 and i^3 = −i tracked term by term; sin^2 θ = 1 − cos^2 θ to reach one function; a numerical check at θ = 60° or 30°; cos 2θ and sin 2θ rederived as a warm-up. No calculator.",
+   "prior": [
+    {
+     "skill": "De Moivre's theorem",
+     "topic": "subgoal:de-moivre-statement",
+     "level": "understood",
+     "role": "foundation"
+    },
+    {
+     "skill": "expand (a + b)^3 with binomial coefficients",
+     "topic": "secondary-t8-18-binomial-theorem-and-pascal-s-triangle",
+     "level": "accurate",
+     "role": "transfer"
+    },
+    {
+     "skill": "equal complex numbers have equal real and imaginary parts; powers of i",
+     "topic": "secondary-t7-01-complex-numbers",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.i-squared-as-plus-one"
+   ],
+   "standards": [],
+   "scope": "extension"
+  },
+  {
+   "id": "audit-root-lists",
+   "stage": 3,
+   "order": 13,
+   "title": "Find and repair errors in worked power and root solutions",
+   "new_element": "Error audit across the whole route: modulus, argument with quadrant, spacing, count and final form",
+   "cases": "Worked solutions with: one root only; 360°k added after dividing by n; modulus divided by n; argument from arctan without quadrant correction; modulus of a power multiplied by n; a correct solution to be confirmed. No calculator.",
+   "prior": [
+    {
+     "skill": "geometric completeness check",
+     "topic": "subgoal:roots-geometry-check",
+     "level": "accurate",
+     "role": "component"
+    },
+    {
+     "skill": "quadrant correction of the arctan output",
+     "topic": "secondary-t8-07-polar-coordinates-and-complex-numbers-in-trig-form",
+     "level": "accurate",
+     "role": "component"
+    }
+   ],
+   "misconceptions": [
+    "mc.advanced-algebra.root-modulus-divided-by-n",
+    "mc.advanced-algebra.root-spacing-added-after-dividing"
+   ],
+   "standards": [
+    "HSN-CN.B.5"
+   ],
+   "scope": "extension"
+  }
+ ]
+}
