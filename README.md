@@ -6,7 +6,7 @@ A machine-readable map of school mathematics from Kindergarten to high school:
 |---|---|
 | Topics | 422 |
 | Sub-goals (ordered steps inside a topic) | 8,078 |
-| Dependency links between topics | 3,198 |
+| Dependency links between topics | 3,232 |
 | Misconceptions (catalog of known wrong ideas) | 6,327 |
 
 Every topic is aligned to US standards: Common Core (CCSSM), Texas (TEKS) and Florida (B.E.S.T.).
